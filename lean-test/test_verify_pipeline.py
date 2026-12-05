@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Unit tests for MATHNET verify_pipeline.py (Cycle 4, Gemini challenge).
+"""Unit tests for MATHNET verify_pipeline.py (Cycles 4–8, Gemini challenges).
 
 Pure-function tests only — no Lean invocation, no file writes outside
 the pipeline's own helpers. Run: python3 test_verify_pipeline.py
@@ -23,14 +23,17 @@ from verify_pipeline import (  # noqa: E402
     TEST_AXIOM_REASONS,
     TEST_DECLS,
     TEST_EXPECTED_AXIOMS,
+    TEST_MAX_AXIOMS,
     boundary_from_model,
     classify_result,
     classify_subprocess_exit,
     consecutive_error_count,
     mint_decision,
     parse_axioms,
+    run_captured,
+    stderr_sorry_match,
     strip_comments,
-    test_axioms_within_allowed,
+    test_axioms_within_max,
     unique_run_path,
     write_record,
 )
@@ -293,23 +296,52 @@ class TestClassifySubprocessExit(unittest.TestCase):
         self.assertEqual(classify_subprocess_exit(None), "infra")
 
 
-class TestSubsetOnlyAxiomGate(unittest.TestCase):
-    """Cycle 6 (D): the Test.lean gate is subset-only, not exact-match."""
+class TestPerDeclMaxAxiomGate(unittest.TestCase):
+    """Cycle 8 (d): the Test.lean gate is a per-declaration upper
+    bound, not a global subset and not an exact match."""
 
-    def test_current_map_passes_subset_gate(self):
-        self.assertTrue(test_axioms_within_allowed(TEST_EXPECTED_AXIOMS))
+    def test_current_map_passes_max_gate(self):
+        ok, violations = test_axioms_within_max(TEST_EXPECTED_AXIOMS,
+                                                TEST_MAX_AXIOMS)
+        self.assertTrue(ok)
+        self.assertEqual(violations, {})
 
     def test_future_propext_free_map_passes(self):
         # A future constructive Nat.instDecidableDvd that drops
         # [propext] from three_dvd_twelve must PASS, not fail.
         future = dict(TEST_EXPECTED_AXIOMS)
         future["three_dvd_twelve"] = []
-        self.assertTrue(test_axioms_within_allowed(future))
+        ok, _ = test_axioms_within_max(future, TEST_MAX_AXIOMS)
+        self.assertTrue(ok)
 
-    def test_forbidden_axiom_fails_subset_gate(self):
+    def test_forbidden_axiom_fails_max_gate(self):
         bad = dict(TEST_EXPECTED_AXIOMS)
         bad["three_dvd_twelve"] = ["propext", "sorryAx"]
-        self.assertFalse(test_axioms_within_allowed(bad))
+        ok, violations = test_axioms_within_max(bad, TEST_MAX_AXIOMS)
+        self.assertFalse(ok)
+        self.assertEqual(violations, {"three_dvd_twelve": ["sorryAx"]})
+
+    def test_classical_axiom_regression_into_rfl_decl_fails(self):
+        # The Cycle 6 global subset gate let this pass silently:
+        # Classical.choice creeping into two_plus_two (rfl).
+        bad = dict(TEST_EXPECTED_AXIOMS)
+        bad["two_plus_two"] = ["Classical.choice"]
+        ok, violations = test_axioms_within_max(bad, TEST_MAX_AXIOMS)
+        self.assertFalse(ok)
+        self.assertEqual(violations,
+                         {"two_plus_two": ["Classical.choice"]})
+
+    def test_quot_sound_regression_into_add_comm_fails(self):
+        bad = dict(TEST_EXPECTED_AXIOMS)
+        bad["add_comm_example"] = ["Quot.sound"]
+        ok, _ = test_axioms_within_max(bad, TEST_MAX_AXIOMS)
+        self.assertFalse(ok)
+
+    def test_propext_regression_into_sum_first_three_fails(self):
+        bad = dict(TEST_EXPECTED_AXIOMS)
+        bad["sum_first_three"] = ["propext"]
+        ok, _ = test_axioms_within_max(bad, TEST_MAX_AXIOMS)
+        self.assertFalse(ok)
 
     def test_exact_match_is_not_a_gate(self):
         # Deliberately: the pipeline no longer contains a
@@ -319,6 +351,50 @@ class TestSubsetOnlyAxiomGate(unittest.TestCase):
         src = Path(vp.__file__).read_text()
         self.assertNotIn('check("test_axioms_match_expected"', src)
         self.assertNotIn("test_axioms_match_expected\", match", src)
+
+    def test_global_subset_gate_is_gone(self):
+        # The Cycle 6 function must not exist any more, and must not
+        # be called anywhere outside the module docstring (which
+        # legitimately names it once, as removed).
+        self.assertFalse(hasattr(vp, "test_axioms_within_allowed"))
+        src = Path(vp.__file__).read_text()
+        doc_end = src.index('"""', src.index('"""') + 3) + 3
+        self.assertNotIn("test_axioms_within_allowed", src[doc_end:])
+
+
+class TestStderrSorryScan(unittest.TestCase):
+    """Cycle 8 (b): a sorry that only appears in stderr must be
+    caught even when the Lean run did not complete."""
+
+    def test_sorry_in_stderr_found(self):
+        self.assertEqual(
+            stderr_sorry_match("error: declaration uses 'sorry'\n"),
+            "sorry")
+
+    def test_sorry_ax_in_stderr_found(self):
+        self.assertEqual(
+            stderr_sorry_match("depends on sorryAx\n"), "sorryAx")
+
+    def test_clean_stderr_is_none(self):
+        self.assertIsNone(stderr_sorry_match("exit 0\n"))
+        self.assertIsNone(stderr_sorry_match(""))
+        self.assertIsNone(stderr_sorry_match(None))
+
+    def test_run_captured_keeps_timeout_stderr(self):
+        # A sorry printed to stderr before a timeout must survive
+        # the timeout: run_captured returns the exception with its
+        # stderr, where run() would have raised and lost it.
+        proc, _dur, exc = run_captured(
+            ["sh", "-c", "echo sorry >&2; sleep 5"], HERE, timeout=1)
+        self.assertIsNone(proc)
+        self.assertIsNotNone(exc)
+        self.assertEqual(stderr_sorry_match(exc.stderr), "sorry")
+
+    def test_run_captured_pass_returns_proc_no_exc(self):
+        proc, _dur, exc = run_captured(["true"], HERE, timeout=5)
+        self.assertIsNotNone(proc)
+        self.assertIsNone(exc)
+        self.assertEqual(proc.returncode, 0)
 
 
 class TestMintDecision(unittest.TestCase):
@@ -336,10 +412,14 @@ class TestMintDecision(unittest.TestCase):
         d = mint_decision("PASS", "pass", ["verified"])
         self.assertFalse(d["mint_required"])
 
-    def test_fail_with_nothing_verified_still_flags_operator(self):
+    def test_fail_with_nothing_verified_requires_no_mint(self):
+        # Cycle 8 fix (Gemini Cycle 7): the old second branch
+        # returned mint_required True here, contradicting the
+        # docstring and the spec — no verified proof means no
+        # status transition to mint.
         d = mint_decision("FAIL", "verification_failure", ["failed"])
-        self.assertTrue(d["mint_required"])
-        self.assertIn("operator", d["reason"])
+        self.assertFalse(d["mint_required"])
+        self.assertIn("no status transition", d["reason"])
 
 
 class TestConsecutiveErrors(unittest.TestCase):
@@ -369,6 +449,26 @@ class TestConsecutiveErrors(unittest.TestCase):
             self._write_run(d, "run-1.json", "ERROR", "bbb", timeout=True)
             self._write_run(d, "run-2.json", "ERROR", "aaa", timeout=True)
             self.assertEqual(consecutive_error_count(d, "aaa"), (1, 1))
+
+    def test_mixed_streak_timeouts_reset_on_non_timeout_error(self):
+        # Cycle 8 (b): [timeout, oom, timeout, timeout] (oldest to
+        # newest) has trailing timeouts 2, not 3 — the oom ERROR
+        # breaks the timeout run even though the ERROR streak is 4.
+        with tempfile.TemporaryDirectory() as d:
+            self._write_run(d, "run-1.json", "ERROR", "aaa", timeout=True)
+            self._write_run(d, "run-2.json", "ERROR", "aaa", timeout=False)
+            self._write_run(d, "run-3.json", "ERROR", "aaa", timeout=True)
+            self._write_run(d, "run-4.json", "ERROR", "aaa", timeout=True)
+            self.assertEqual(consecutive_error_count(d, "aaa"), (4, 2))
+
+    def test_non_timeout_errors_count_toward_error_streak(self):
+        # Three consecutive non-timeout ERRORs count as 3 errors
+        # with 0 timeouts — the Cycle 8 escalation trigger.
+        with tempfile.TemporaryDirectory() as d:
+            for i in (1, 2, 3):
+                self._write_run(d, f"run-{i}.json", "ERROR", "aaa",
+                                timeout=False)
+            self.assertEqual(consecutive_error_count(d, "aaa"), (3, 0))
 
 
 class TestRealSubprocessClassification(unittest.TestCase):

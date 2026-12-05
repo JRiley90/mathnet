@@ -43,18 +43,25 @@ Checks (backlog MN-BL-02):
   R9  Footer surfaces the latest Lean verification re-run from
       lean-test/runs/latest.json — result, run file, run_finished_utc
       and verify_file_sha256 prefix must match latest.json EXACTLY.
-      If the latest run is ERROR/FAIL, the page must also carry the
-      prominent top-of-page banner (and must not carry one when the
-      latest run is PASS). If latest.json is missing, malformed or
-      SHA-mismatched, R9 FAILS (the generator refuses to ship in
-      that case — see build_prototype.py step 12b).
+      If the latest run is ERROR, the page must also carry the
+      prominent top-of-page banner with the wording "verification
+      status unconfirmed" (and must not carry one when the latest run
+      is PASS). If the latest run is FAIL, the page must carry the
+      banner with the wording "verification FAILED" — and a FAIL
+      banner is only lawful when NO formal proof in the model still
+      claims verification_status == "verified" (the generator refuses
+      a FAIL build otherwise — see build_prototype.py step 12b, Cycle
+      8 fail-closed build). The footer qualification note must be
+      present iff the latest run is not PASS. If latest.json is
+      missing, malformed or SHA-mismatched, R9 FAILS (the generator
+      refuses to ship in that case — see build_prototype.py step 12b).
 """
 import json
 import re
 import sys
 from pathlib import Path
 
-HTML = sys.argv[1] if len(sys.argv) > 1 else "generated-prototype-v9.html"
+HTML = sys.argv[1] if len(sys.argv) > 1 else "generated-prototype-v10.html"
 MODEL = sys.argv[2] if len(sys.argv) > 2 else "mathnet-model-v1.json"
 
 DIM_LABELS = [
@@ -289,10 +296,14 @@ try:
     # --- R9: footer surfaces the latest Lean verification re-run ---
     # Exact equality with latest.json: result, run file,
     # run_finished_utc and verify_file_sha256 prefix. Banner
-    # presence must match the result: present iff ERROR/FAIL.
-    # Missing / malformed / SHA-mismatched latest.json FAILS R9
-    # (the generator refuses to ship in that case, so a committed
-    # page that fails R9 here is stale or hand-edited).
+    # presence AND wording must match the result (Cycle 8): ERROR
+    # -> banner "verification status unconfirmed"; FAIL -> banner
+    # "verification FAILED", lawful only when no formal proof still
+    # claims verified; PASS -> no banner. The footer qualification
+    # note must be present iff the latest run is not PASS. Missing /
+    # malformed / SHA-mismatched latest.json FAILS R9 (the generator
+    # refuses to ship in that case, so a committed page that fails R9
+    # here is stale or hand-edited).
     latest_path = (Path(MODEL).resolve().parent.parent / "lean-test"
                    / "runs" / "latest.json")
     r9_ok = False
@@ -330,31 +341,64 @@ try:
         banner_m = re.search(
             r'<div id="lean-check-banner"[^>]*>.*?Latest automated Lean '
             r"check: <strong>(PASS|FAIL|ERROR)</strong> \(([^)]+)\)"
-            r" — verification status unconfirmed",
+            r" — (verification status unconfirmed|verification FAILED)\.",
             html, re.S)
-        banner_ok = ((run_result in ("FAIL", "ERROR"))
-                     == bool(banner_m))
+        # Banner group(1) must equal the run result; group(2) must
+        # equal run_finished_utc; the wording must match the result.
+        expected_wording = {"ERROR": "verification status unconfirmed",
+                            "FAIL": "verification FAILED"}.get(run_result)
+        # PASS expects no banner at all, so there is no wording to
+        # check; ERROR/FAIL require the banner with the exact wording.
+        banner_wording_ok = (True if run_result == "PASS" else
+                             bool(banner_m) and bool(expected_wording)
+                             and banner_m.group(3) == expected_wording)
+        # A FAIL banner is only lawful when no formal proof still
+        # claims verified (Cycle 8 fail-closed build).
+        still_verified = [f["id"] for f in model.get("formal_proofs", [])
+                          if f.get("verification_status") == "verified"]
+        fail_banner_lawful = run_result != "FAIL" or not still_verified
+        banner_ok = ((run_result in ("FAIL", "ERROR")) == bool(banner_m)
+                     and banner_wording_ok and fail_banner_lawful)
+        # Footer qualification note present iff result != PASS.
+        note_m = re.search(
+            r"Note: the latest re-run (did not pass|FAILED) —",
+            html)
+        note_ok = (run_result != "PASS") == bool(note_m)
+        if note_m and run_result != "PASS":
+            note_ok = note_ok and (
+                (run_result == "ERROR"
+                 and note_m.group(1) == "did not pass")
+                or (run_result == "FAIL"
+                    and note_m.group(1) == "FAILED"))
         if (fm9 and fm9.group(1) == run_result
                 and fm9.group(2) == run_file
                 and fm9.group(3) == run_when
                 and lat_sha.startswith(fm9.group(4))
-                and banner_ok):
+                and banner_ok and note_ok):
             r9_ok = True
             r9_detail = (f"footer shows {run_result} — {run_file} "
                          f"({run_when}, sha {fm9.group(4)}…); "
                          f"banner {'present' if banner_m else 'absent'} "
+                         f"with result wording; footer note "
+                         f"{'present' if note_m else 'absent'} "
                          f"as required for {run_result}")
         else:
             r9_detail = (f"latest.json result={run_result} file={run_file} "
                          f"when={run_when} sha={lat_sha[:12]}; footer="
                          f"{fm9.groups() if fm9 else 'NOT FOUND'}; "
                          f"banner={'present' if banner_m else 'absent'} "
-                         f"(required iff FAIL/ERROR)")
+                         f"(required iff FAIL/ERROR, wording must match "
+                         f"result); banner wording="
+                         f"{banner_m.group(3) if banner_m else 'NONE'}; "
+                         f"footer note={'present' if note_m else 'absent'} "
+                         f"(required iff not PASS); still-verified proofs="
+                         f"{still_verified}")
     except (OSError, ValueError) as e:
         r9_detail = f"latest.json unreadable or mismatched ({latest_path}): {e}"
     check("R9 footer latest Lean re-run matches latest.json exactly "
           "(result + run file + run_finished_utc + sha prefix; banner "
-          "iff FAIL/ERROR)",
+          "iff FAIL/ERROR with result wording; FAIL banner only when "
+          "no proof still claims verified; footer note iff not PASS)",
           r9_ok, r9_detail)
 except Exception as exc:  # the suite fails with a named check, never crashes
     check("suite_error", False, f"{type(exc).__name__}: {exc}")

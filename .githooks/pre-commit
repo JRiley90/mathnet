@@ -1,0 +1,24 @@
+#!/bin/sh
+# MATHNET pre-commit hook (Cycle 8, MN-BL-13).
+#
+# Install (once, in a local clone):
+#   git config core.hooksPath .githooks
+# The hook is committed but NOT installed by default: a fresh clone
+# does not run it until the command above is given. That is by
+# design — a hook that silently installs itself would be a supply
+# chain risk.
+#
+# Runs the same gates as .github/workflows/mathnet-ci.yml, except the
+# anchor-history step compares the working tree against HEAD (the
+# last commit), because there is no push base yet at commit time.
+# The live Lean pipeline is NOT run here (no .olean cache in a hook
+# context is guaranteed, and a full run takes ~3 minutes); run it
+# separately before regenerating the prototype.
+set -e
+cd "$(git rev-parse --show-toplevel)"
+python3 model/test_model.py
+python3 lean-test/test_verify_pipeline.py
+python3 model/test_prototype.py model/generated-prototype-v10.html
+python3 model/check_committed_html.py model/generated-prototype-v10.html
+python3 model/check_anchor_history.py --base-ref HEAD
+echo "MATHNET pre-commit gates PASS"

@@ -22,13 +22,18 @@ Tests (build fails — exit 1 — if any fails):
       'reviewed' (spec §3.4: AI-discovery claims require human review).
   T9  Source↔theorem binding: a source listed in a theorem's
       status_sources must actually support that theorem
-      (source.supports_theorems contains it); a "verified" formal
-      proof must have a passing MN-VRF for its formal_proof_id.
-  T10 Append-only revision integrity: record_manifest counts match the
-      model; MN-PRF / MN-VRF ids are contiguous from 1; every
-      revision_history runs 1..n with no gaps; the revision_chain
-      hash chain recomputes; intentional removals carry a dated
-      tombstone (NQE 8.7).
+      (source.supports_theorems contains it) AND vice versa (T9a2);
+      a "verified" formal proof must have a passing MN-VRF for its
+      own formal_proof_id, with the LATEST run in its log successful
+      (earlier failures allowed, spec §4.5).
+  T10 Append-only revision integrity: record_manifest counts match
+      the model for ALL ten record collections; MN- ids are
+      contiguous from 1 (concepts carry legacy c-* ids and are
+      exempt); every revision_history runs 1..n with no gaps; the
+      revision_chain hash chain recomputes, with unique record_ids
+      and version == revision_history length; the chain tip, length,
+      model SHA and manifest counts are pinned in the external
+      chain-anchor file (T10f).
   T11 Publication-reference integrity: every publication_reference
       entry is a resolvable MN-SRC key whose source has a canonical
       URL; a "present" peer-reviewed-publication claim must be
@@ -38,11 +43,17 @@ Tests (build fails — exit 1 — if any fails):
   T12 Latest-run freshness: lean-test/runs/latest.json exists, parses,
       and its result/SHAs cross-check against the model AND the
       Lean files on disk — a format-only 64-hex dummy SHA in the
-      model environment must FAIL.
+      model environment must FAIL; latest.json must match the run
+      record file it points at (T12f) and its toolchain/Mathlib pins
+      must match the model (T12g); a missing Lean file fails by name,
+      never crashes the suite.
   T13 Statement/author/date integrity + dependency endpoints: every
       theorem's statement is non-empty and distinct, its author
       resolves to a contributor or 'unknown', its date is present;
       every dependency endpoint resolves to a theorem or concept.
+  T14 Model↔Lean declaration binding: the formal_proofs records'
+      mathlib_declaration values are exactly the declarations
+      VerifyClassics.lean prints axioms for.
 """
 import hashlib
 import json
@@ -170,12 +181,36 @@ for t in m["theorems"]:
     check(f"T9a every status_source of {t['id']} actually supports it",
           not bad_bind, f"bad bindings: {bad_bind}" if bad_bind else
           f"{len(t.get('status_sources', []))} sources all support {t['id']}")
+# Reverse direction (Cycle 8, Gemini Cycle 7 (a)): a source's
+# supports_theorems must be reciprocated — every theorem it claims
+# to support must list it in status_sources. Checking only one
+# direction lets a self-consistent swap pass unnoticed.
+for s_id, s in srcs.items():
+    bad_rev = [t for t in s.get("supports_theorems", [])
+               if t not in thms
+               or s_id not in thms[t].get("status_sources", [])]
+    check(f"T9a2 source {s_id} supports_theorems reciprocated by each "
+          f"theorem's status_sources",
+          not bad_rev, f"unreciprocated: {bad_rev}" if bad_rev else
+          f"{len(s.get('supports_theorems', []))} theorem(s) reciprocate")
 for f in m["formal_proofs"]:
     if f["verification_status"] == "verified":
-        runs = [vrfs.get(v) for v in f.get("verification_logs", [])]
-        ok = bool(runs) and all(v and v["build_result"] == "success" for v in runs)
+        logs = f.get("verification_logs", [])
+        runs = [vrfs.get(v) for v in logs]
+        # Cycle 8, Gemini Cycle 7 (a): every attached run must belong
+        # to THIS formal proof (formal_proof_id match — a passing
+        # MN-VRF from another theorem must never satisfy this one),
+        # and the LATEST run in the log must have succeeded. Earlier
+        # failures are allowed: spec §4.5 history shows failures
+        # then success ("Later successful run does not erase failed
+        # runs"). The old all(... == "success") rule contradicted
+        # that history rule.
+        ok = (bool(logs) and all(runs)
+              and all(v.get("formal_proof_id") == f["id"] for v in runs)
+              and runs[-1]["build_result"] == "success")
         check(f"T9b verified formal proof {f['id']} has a passing MN-VRF",
-              ok, f"logs={f.get('verification_logs')}")
+              ok, f"logs={logs} latest="
+              f"{runs[-1]['build_result'] if runs and runs[-1] else None}")
 for p in m["proofs"]:
     if p.get("formalisation"):
         f = fmls.get(p["formalisation"])
@@ -185,22 +220,37 @@ for p in m["proofs"]:
               f"{f['proof_id'] if f else None}")
 
 # T10 append-only revision integrity
+# Cycle 8, Gemini Cycle 7 (a): the chain and manifest cover ALL
+# record collections, not just the four Cycle 6 ones. Deleting a
+# source, dependency, contributor, pathway or concept used to bypass
+# T10a/T10b/T10d entirely, because those collections were not in
+# all_records at all.
+_CHAIN_COLLECTIONS = (("theorems", m["theorems"]),
+                      ("proofs", m["proofs"]),
+                      ("formal_proofs", m["formal_proofs"]),
+                      ("verification_runs", m["verification_runs"]),
+                      ("sources", m["sources"]),
+                      ("dependencies", m["dependencies"]),
+                      ("contributors", m["contributors"]),
+                      ("pathways", m["pathways"]),
+                      ("concepts", m["concepts"]),
+                      ("ai_agents", m["ai_agents"]))
 manifest = m.get("record_manifest", {})
-for key, coll in (("theorems", m["theorems"]), ("proofs", m["proofs"]),
-                  ("formal_proofs", m["formal_proofs"]),
-                  ("verification_runs", m["verification_runs"]),
-                  ("sources", m["sources"])):
+for key, coll in _CHAIN_COLLECTIONS:
     man = manifest.get(key, {})
     ids = sorted(r["id"] for r in coll)
     check(f"T10a manifest count matches {key}",
           man.get("count") == len(coll) and man.get("ids") == ids,
           f"manifest={man.get('count')} actual={len(coll)}")
-    if key in ("proofs", "verification_runs", "theorems", "formal_proofs"):
+    if key != "concepts":
+        # Concepts carry legacy c-* ids, not MN- ids, so contiguity
+        # does not apply to them; every MN- collection is contiguous.
         nums = [int(i.rsplit("-", 1)[1]) for i in ids]
         check(f"T10b {key} ids contiguous from 1 (deletion breaks this)",
               nums == list(range(1, len(ids) + 1)), f"ids={ids}")
-all_records = (m["theorems"] + m["proofs"] + m["formal_proofs"]
-               + m["verification_runs"])
+all_records = []
+for _key, _coll in _CHAIN_COLLECTIONS:
+    all_records += _coll
 for r in all_records:
     vers = [h["version"] for h in r.get("revision_history", [])]
     check(f"T10c revision_history of {r['id']} contiguous from 1",
@@ -214,9 +264,19 @@ def _canon(record):
 _chain = m.get("revision_chain", [])
 _prev = "0" * 64
 _chain_ok = len(_chain) == len(all_records)
+# Cycle 8, Gemini Cycle 7 (a): chain record_ids must be unique and
+# each entry's version must equal the record's revision_history
+# length — repeating one record while omitting another used to pass
+# on length alone.
+_chain_ids = [e.get("record_id") for e in _chain]
+if len(_chain_ids) != len(set(_chain_ids)):
+    _chain_ok = False
 for entry in _chain:
     rec = next((r for r in all_records if r["id"] == entry["record_id"]), None)
     if rec is None:
+        _chain_ok = False
+        break
+    if entry.get("version") != len(rec.get("revision_history", [])):
         _chain_ok = False
         break
     rec_sha = hashlib.sha256(_canon(rec)).hexdigest()
@@ -226,6 +286,40 @@ for entry in _chain:
     _prev = rec_sha
 check("T10d revision_chain recomputes (hash chain over current versions)",
       _chain_ok, f"{len(_chain)} entries, {len(all_records)} records")
+# T10f — external anchor (Cycle 8, Gemini Cycle 7 (a)/(e)): the chain
+# tip, length, model SHA and manifest counts are pinned OUTSIDE the
+# model file in model/chain-anchor.json. A lying manifest plus a
+# regenerated chain inside the model alone can no longer pass: the
+# anchor must match the current model, and re-anchoring records the
+# previous tip, so a tip change is visible in the anchor's own diff.
+# The cumulative tip (SHA-256 of the concatenated record hashes in
+# chain order) is checked as well as the last-record tip: the last
+# record's hash alone does not move when an EARLY record changes,
+# but the cumulative tip moves on any record change anywhere.
+_anchor_path = Path(path).resolve().parent / "chain-anchor.json"
+try:
+    _anchor = json.loads(_anchor_path.read_text(encoding="utf-8"))
+    _model_sha = hashlib.sha256(Path(path).resolve().read_bytes()).hexdigest()
+    _tip = _chain[-1]["record_sha256"] if _chain else ""
+    _cumulative = hashlib.sha256(
+        "".join(e["record_sha256"] for e in _chain).encode()).hexdigest()
+    _anchor_counts = {k: manifest.get(k, {}).get("count")
+                      for k, _c in _CHAIN_COLLECTIONS}
+    check("T10f chain anchor matches the model (tip + cumulative tip + "
+          "length + model SHA + manifest counts)",
+          _anchor.get("model_sha256") == _model_sha
+          and _anchor.get("chain_tip_sha256") == _tip
+          and _anchor.get("chain_cumulative_sha256") == _cumulative
+          and _anchor.get("chain_length") == len(_chain)
+          and _anchor.get("manifest_counts") == _anchor_counts,
+          f"anchor tip={str(_anchor.get('chain_tip_sha256'))[:12]} "
+          f"model tip={_tip[:12]} anchor cumulative="
+          f"{str(_anchor.get('chain_cumulative_sha256'))[:12]} current="
+          f"{_cumulative[:12]} anchor model sha="
+          f"{str(_anchor.get('model_sha256'))[:12]} current="
+          f"{_model_sha[:12]}")
+except (OSError, ValueError) as _e:
+    check("T10f chain anchor exists and parses", False, str(_e))
 tombs = m.get("tombstones", [])
 nqe_tomb = [t for t in tombs if "8.7" in t.get("record", "")
             and t.get("removed_date") and t.get("reason")]
@@ -286,7 +380,15 @@ if _latest is not None:
     _lat_env = _latest.get("environment", {})
     for _field, _rel in (("verify_file_sha256", _env.get("verify_file")),
                          ("test_file_sha256", _env.get("test_file"))):
-        _disk = (_repo_root / _rel).read_bytes() if _rel else b""
+        # Cycle 8, Gemini Cycle 7 (a): the read is guarded — a
+        # missing Lean file must FAIL this check by name, never crash
+        # the suite with an unhandled FileNotFoundError.
+        try:
+            _disk = (_repo_root / _rel).read_bytes() if _rel else b""
+        except OSError as _e:
+            check(f"T12e latest.json {_field} == model pin == on-disk file hash",
+                  False, f"Lean file unreadable ({_rel}): {_e}")
+            continue
         _disk_sha = hashlib.sha256(_disk).hexdigest() if _disk else ""
         # A format-only 64-hex dummy in the model env fails here: it
         # cannot equal the on-disk file hash.
@@ -295,6 +397,36 @@ if _latest is not None:
               and bool(_disk_sha),
               f"latest={str(_lat_env.get(_field))[:12]} "
               f"model={str(_env.get(_field))[:12]} disk={_disk_sha[:12]}")
+    # T12f (Cycle 8, Gemini Cycle 7 (a)): latest.json must match the
+    # run record file it points at — a latest.json edited to claim a
+    # PASS the run record does not show must fail.
+    try:
+        _run_rec = json.loads(
+            (_repo_root / "lean-test" / "runs" / _run_file).read_text(
+                encoding="utf-8"))
+        _run_env = _run_rec.get("environment", {})
+        check("T12f latest.json matches runs/<run_file> on disk",
+              _run_rec.get("result") == _latest.get("result")
+              and _run_rec.get("run_finished_utc")
+              == _latest.get("run_finished_utc")
+              and _run_env.get("verify_file_sha256")
+              == _lat_env.get("verify_file_sha256")
+              and _run_env.get("test_file_sha256")
+              == _lat_env.get("test_file_sha256"),
+              f"run file result={_run_rec.get('result')} "
+              f"latest result={_latest.get('result')}")
+    except (OSError, ValueError) as _e:
+        check("T12f latest.json matches runs/<run_file> on disk",
+              False, f"run record unreadable ({_run_file}): {_e}")
+    # T12g (Cycle 8, Gemini Cycle 7 (a)): latest.json toolchain and
+    # Mathlib pins must match the model pins.
+    check("T12g latest.json lean_toolchain / mathlib_rev match the model",
+          _lat_env.get("pinned_lean_toolchain") == _env.get("lean_toolchain")
+          and _lat_env.get("pinned_mathlib_rev") == _env.get("mathlib_rev"),
+          f"latest toolchain={_lat_env.get('pinned_lean_toolchain')} "
+          f"model={_env.get('lean_toolchain')} latest mathlib="
+          f"{str(_lat_env.get('pinned_mathlib_rev'))[:12]} model="
+          f"{str(_env.get('mathlib_rev'))[:12]}")
 
 # T13 statement/author/date integrity + dependency endpoints
 _statements = [t["informal_statement"] for t in m["theorems"]]
@@ -324,6 +456,30 @@ for d in m["dependencies"]:
           _endpoint_ok(d["from_kind"], d["from_id"])
           and _endpoint_ok(d["to_kind"], d["to_id"]),
           f"{d['from_kind']}:{d['from_id']} -> {d['to_kind']}:{d['to_id']}")
+
+# T14 model<->Lean declaration binding (Cycle 8, Gemini Cycle 7 (e)):
+# the five formal_proofs records' mathlib_declaration values must be
+# exactly the five declarations VerifyClassics.lean prints axioms
+# for. Otherwise the pipeline could verify one set of theorems while
+# the model claims another. The pipeline (verify_pipeline.py v5)
+# derives its EXPECTED_DECLS from the model the same way, so the
+# binding is enforced on both sides.
+try:
+    _vc_text = (_repo_root / "lean-test" / "leantest" / "Leantest"
+                / "VerifyClassics.lean").read_text(encoding="utf-8")
+    _lean_decls = sorted(set(re.findall(
+        r"^#print axioms\s+(\S+)\s*$", _vc_text, re.M)))
+    _vc_err = ""
+except OSError as _e:
+    _lean_decls = []
+    _vc_err = str(_e)
+_fml_decls = sorted(f.get("mathlib_declaration")
+                    for f in m["formal_proofs"])
+check("T14 formal_proofs mathlib_declaration == VerifyClassics.lean "
+      "#print axioms declarations",
+      _lean_decls == _fml_decls and len(_fml_decls) == 5
+      and all(_fml_decls),
+      f"lean={_lean_decls} model={_fml_decls}" if not _vc_err else _vc_err)
 
 print()
 if fails:

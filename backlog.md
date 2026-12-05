@@ -515,7 +515,7 @@ logs use the v2.0 labels; nothing in this backlog certifies itself.)
   model fields. **Dependencies:** MN-BL-01/02 (same discipline).
 
 ## MN-BL-13 — CI / pre-commit wiring for the test suites
-- **Status:** todo (future item — NOT claimed done; noted in Cycle 4)
+- **Status:** done (partial) — Cycle 8, 5 Dec 2026. `.github/workflows/mathnet-ci.yml` is committed: on every push/PR it runs test_model.py, test_verify_pipeline.py, test_prototype.py on the committed v10 HTML, check_committed_html.py, and model/check_anchor_history.py (anchor pinned against the previous commit). `.githooks/pre-commit` is committed (install with `git config core.hooksPath .githooks` — NOT installed by default, by design). Every CI step was run locally and passes on this tree. HONEST LIMIT: the first GitHub Actions run has NOT yet been observed — do NOT claim CI runs in GitHub until a workflow run is seen passing there. Also, the workflow does NOT run the live Lean pipeline (no pre-built Mathlib .olean cache on GitHub runners; a from-source build is impractical) — the live run stays an operator step, and its run record is what R9 checks against.
 - **Cycle 6 precursor:** `model/check_committed_html.py` exists and
   passes on v9 (pre-commit/CI-ready: runs test_prototype.py on the
   committed HTML and checks the footer latest-run line against

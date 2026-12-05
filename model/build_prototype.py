@@ -8,7 +8,7 @@ as the template.
 
   python3 build_prototype.py
 
-Writes: generated-prototype-v9.html (next to this file)
+Writes: generated-prototype-v10.html (next to this file)
 Rules:
   * The model is the source of truth for PROOFS / CONCEPTS / EDGES / POS /
     SHORT_LABEL / LEVELS. The template HTML is never hand-edited.
@@ -26,6 +26,15 @@ Rules:
     banner and qualifies the footer verification-runs count, so no
     per-proof "Formal Lean verification: present" row stands
     unqualified beside a non-PASS latest run.
+  * Cycle 8: ERROR and FAIL are different policies (spec §3.6/§4.5).
+    ERROR keeps the banner + qualified footer. FAIL REFUSES the build
+    (exit 1, ships nothing) while any formal proof still claims
+    verification_status == "verified" in the model — a FAIL build is
+    only possible once every affected proof has already been flipped
+    to failed, so a refuted proof can never be shipped beside a
+    "verified" label. The FAIL banner (reachable only in that
+    already-flipped state) reads "verification FAILED", not
+    "verification status unconfirmed".
 """
 import datetime
 import hashlib
@@ -36,7 +45,7 @@ import sys
 
 MODEL = "mathnet-model-v1.json"
 TEMPLATE = "../../../your_files/mathnet-mathematical-intelligence-network/mathnet-mathematical-intelligence-network.html"
-OUT = "generated-prototype-v9.html"
+OUT = "generated-prototype-v10.html"
 
 m = json.load(open(MODEL))
 html = open(TEMPLATE).read()
@@ -319,7 +328,7 @@ print("v6 fixes confirmed in generated output (scroll restoration + evidence wra
 print("v7 fix confirmed in generated output (lean code block wrap).")
 
 # ---- 12b. Footer: latest Lean verification re-run (Cycle 4, spec §4.5;
-#       Cycle 6 error-state policy, spec §3.6/§4.5) ----
+#       Cycle 6 error-state policy, spec §3.6/§4.5; Cycle 8 ERROR/FAIL split) ----
 # A page must never show a green "verified" indicator on the strength of
 # a stale successful run while the latest re-run is FAIL or ERROR. The
 # footer therefore surfaces the latest run from
@@ -328,15 +337,18 @@ print("v7 fix confirmed in generated output (lean code block wrap).")
 # if latest.json is missing, malformed, or its SHAs do not match the
 # model pins and the Lean files on disk, the build FAILS LOUDLY and
 # ships nothing — a build must never silently carry a stale or
-# unverifiable latest-run line. If the latest run is ERROR/FAIL, the
-# page renders a prominent top-of-page banner and the footer qualifies
-# the verification-runs count, so the per-proof "Formal Lean
-# verification: present" rows (which record the MN-VRF history) and
-# the footer count do not stand unqualified beside a non-PASS latest
-# run. Idempotent: any previous latest-run paragraph is removed
-# first, then the current one is inserted after the Data model
-# paragraph. If no run record exists, the build fails (it does not
-# imply a run).
+# unverifiable latest-run line. ERROR and FAIL are DIFFERENT policies
+# (Cycle 8, spec §3.6/§4.5): an ERROR latest run renders a prominent
+# top-of-page banner and qualifies the footer verification-runs count,
+# so the per-proof "Formal Lean verification: present" rows (which
+# record the MN-VRF history) and the footer count do not stand
+# unqualified beside a non-PASS latest run; a FAIL latest run REFUSES
+# the build while any formal proof still claims verification_status ==
+# "verified" in the model — a FAIL build is only possible once every
+# affected proof has already been flipped to failed. Idempotent: any
+# previous latest-run paragraph is removed first, then the current one
+# is inserted after the Data model paragraph. If no run record exists,
+# the build fails (it does not imply a run).
 _latest_path = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                             "..", "lean-test", "runs", "latest.json")
 try:
@@ -381,6 +393,23 @@ except (OSError, ValueError) as _exc:
           "latest-run line (spec §3.6/§4.5, Cycle 6 error-state policy).",
           file=sys.stderr)
     sys.exit(1)
+if _res == "FAIL":
+    # Cycle 8 fail-closed build (c): a FAIL latest run is a refutation.
+    # Refuse to ship while ANY formal proof still claims verified —
+    # otherwise the page would show "verified" beside a refuted run.
+    # The operator must flip the affected proof(s) to failed first
+    # (minting an MN-VRF, spec §4.5); only then can a FAIL build
+    # proceed, with the FAIL banner below.
+    _still_verified = [f["id"] for f in m.get("formal_proofs", [])
+                       if f.get("verification_status") == "verified"]
+    if _still_verified:
+        print("GENERATOR FAIL: latest Lean run is FAIL but formal "
+              f"proof(s) {_still_verified} still claim verified — "
+              "refusing to ship a refuted proof beside a 'verified' "
+              "label (spec §3.6/§4.5, Cycle 8 fail-closed build). "
+              "Flip the affected proof(s) to failed (mint an MN-VRF) "
+              "first.", file=sys.stderr)
+        sys.exit(1)
 html = re.sub(r"\n    <p>Latest Lean verification re-run:.*?</p>", "", html,
               flags=re.S)
 _data_model_p = ("<p>Data model: <strong>mathnet-model-v1.json</strong> — 4 theorems, "
@@ -389,18 +418,33 @@ _data_model_p = ("<p>Data model: <strong>mathnet-model-v1.json</strong> — 4 th
                  "of truth; this page is generated from it.</p>")
 assert _data_model_p in html, "footer Data model paragraph missing — cannot add latest-run line"
 if _res != "PASS":
+    # Per-result wording (Cycle 8): ERROR is "unconfirmed" (the check
+    # did not complete); FAIL is "FAILED" (the proof is refuted) and is
+    # only reachable here once every affected formal proof has already
+    # been flipped to failed (see the refusal above).
+    if _res == "FAIL":
+        _banner_status = "verification FAILED"
+        _footer_note = (" <em>Note: the latest re-run FAILED — the 6 "
+                        "verification runs above are the recorded MN-VRF "
+                        "records, not the latest re-run outcome; every "
+                        "affected formal proof has already been flipped "
+                        "to failed, and the per-proof “Formal Lean "
+                        "verification: present” rows record that same "
+                        "MN-VRF history.</em></p>")
+    else:  # ERROR
+        _banner_status = "verification status unconfirmed"
+        _footer_note = (" <em>Note: the latest re-run did not pass — the 6 "
+                        "verification runs above are the recorded MN-VRF "
+                        "records, not the latest re-run outcome; per-proof "
+                        "“Formal Lean verification: present” rows record "
+                        "that same MN-VRF history.</em></p>")
     # Qualify the footer count: the 6 verification runs are the
     # recorded MN-VRF records, not the latest re-run's outcome.
-    _data_model_p = _data_model_p.replace(
-        "</p>",
-        " <em>Note: the latest re-run did not pass — the 6 verification runs "
-        "above are the recorded MN-VRF records, not the latest re-run "
-        "outcome; per-proof “Formal Lean verification: present” rows record "
-        "that same MN-VRF history.</em></p>", 1)
+    _data_model_p = _data_model_p.replace("</p>", _footer_note, 1)
     _banner = (f'<div id="lean-check-banner" style="background:#8a1f1f;color:#fff;'
                f'padding:14px 18px;font-weight:bold;font-size:1.05rem;">'
                f"Latest automated Lean check: <strong>{_res}</strong> ({_when}) "
-               f"— verification status unconfirmed. The per-proof “Formal Lean "
+               f"— {_banner_status}. The per-proof “Formal Lean "
                f"verification: present” rows below record the MN-VRF history, "
                f"not this latest re-run.</div>")
     assert html.count("<body>") == 1, "expected exactly one <body> tag"

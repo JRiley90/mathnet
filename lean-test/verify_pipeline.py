@@ -1,5 +1,52 @@
 #!/usr/bin/env python3
-"""MATHNET Cycle 6 — Automated Lean verification pipeline (Step 2, v4).
+"""MATHNET Cycle 8 — Automated Lean verification pipeline (Step 2, v5).
+
+Re-runs the Lean verification that underpins MATHNET Dimension 3 and
+records the run as a machine-readable log, so "Formally Verified" is
+never a hand-typed claim again.
+
+Cycle 8 changes (Gemini Cycle 7 challenge, implemented 5 Dec 2026):
+  - Per-declaration upper-bound axiom gates (d): the global subset
+    gate test_axioms_within_allowed() is REMOVED — it was redundant
+    with parse_axioms() and too permissive (a Classical.choice /
+    Quot.sound regression into two_plus_two passed silently while
+    TEST_AXIOM_REASONS still claimed "no axioms"). The gate is now
+    test_axioms_within_max(): set(got) <= set(TEST_MAX_AXIOMS[decl])
+    — two_plus_two, add_comm_example and sum_first_three have max
+    [], three_dvd_twelve has max ["propext"], so a future
+    constructive Nat.instDecidableDvd that drops [propext] still
+    passes ([] <= {"propext"}) while any classical-axiom regression
+    fails. The same per-declaration <= upper-bound rule now applies
+    to VerifyClassics.lean (VERIFY_MAX_AXIOMS), replacing the exact
+    equality that would have failed a future constructive Mathlib
+    proof dropping an axiom. TEST_AXIOM_REASONS is documentation
+    only and is labelled so in the run record.
+  - ERROR/FAIL split hardened (b): stderr is now scanned for sorry /
+    sorryAx even when a Lean run does not complete — TimeoutExpired
+    stderr/stdout are captured (run_captured), and test_stderr from
+    the Test.lean step (previously captured and never checked) is
+    scanned too. A sorry printed before a timeout/kill is a genuine
+    FAIL, never ERROR. Missing pinned Lean files are a genuine FAIL
+    (presence checks in step 0), not an infrastructure ERROR.
+  - Consecutive-error escalation (b): escalation now fires on
+    _consec_errors >= 3 as well as >=3 consecutive timeouts, and
+    consecutive_error_count() counts only the TRAILING run of
+    timeouts — a non-timeout ERROR resets the timeout count, so a
+    mixed streak [timeout, oom, timeout, timeout] no longer counts
+    3 timeouts.
+  - Contradictions fixed: mint_decision() now returns
+    mint_required False when no formal proof is currently
+    "verified" (its second FAIL branch used to return True,
+    contradicting its own docstring and the spec); and the pipeline
+    now genuinely resolves verify_file / test_file from the model
+    (the Cycle 4 docstring claimed this while main() still hashed
+    and executed the hardcoded VERIFY_FILE / TEST_FILE constants —
+    those constants are deleted).
+  - Model<->Lean declaration binding (e): EXPECTED_DECLS is derived
+    from the model's formal_proofs[*].mathlib_declaration (check
+    formal_proofs_carry_lean_declarations), so the pipeline verifies
+    exactly the declarations the model claims — verified one set
+    while claiming another is now impossible.
 
 Re-runs the Lean verification that underpins MATHNET Dimension 3 and
 records the run as a machine-readable log, so "Formally Verified" is
@@ -52,8 +99,8 @@ Cycle 4 changes (Gemini Cycle 3 challenge, implemented 5 Dec 2026):
     of_decide_eq_true is axiom-free, decide on a plain Nat equality
     is axiom-free, decide on 3 ∣ 12 pulls in [propext]). Each
     Test.lean declaration now carries a per-declaration reason
-    (TEST_AXIOM_REASONS) and is checked as a subset of the allowed
-    axiom set.
+    (TEST_AXIOM_REASONS) and is checked against its own upper-bound
+    max (TEST_MAX_AXIOMS, Cycle 8).
   - The model environment now pins both Lean files by repo-relative
     path (verify_file + test_file, Cycle 3 challenge item (c)); the
     pipeline verifies both paths resolve and reads them from the
@@ -115,8 +162,12 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 LEANTEST = HERE / "leantest"
 MODEL = HERE.parent / "model" / "mathnet-model-v1.json"
-VERIFY_FILE = LEANTEST / "Leantest" / "VerifyClassics.lean"
-TEST_FILE = HERE / "Test.lean"
+# NOTE (Cycle 8): there are deliberately NO hardcoded VERIFY_FILE /
+# TEST_FILE constants any more. The Lean file paths are resolved from
+# the model environment (verify_file / test_file) in main() — the
+# Cycle 4 docstring claimed this while main() still hashed and ran
+# the constants. Resolving from the model is what makes the claim
+# true; a model that points elsewhere is honoured, not overridden.
 RUNS_DIR = HERE / "runs"
 
 ALLOWED_AXIOMS = frozenset({"propext", "Classical.choice", "Quot.sound"})
@@ -154,6 +205,9 @@ TEST_EXPECTED_AXIOMS = {
 }
 # Why each Test.lean declaration has the axioms it has — recorded in
 # the run record so a future change is explained, not just flagged.
+# DOCUMENTATION ONLY: the enforced gate is TEST_MAX_AXIOMS below, not
+# these reasons. A reason string is never evidence by itself (Cycle 8,
+# Gemini Cycle 7 (d)).
 TEST_AXIOM_REASONS = {
     "two_plus_two": "rfl on a closed Nat equality — no axioms.",
     "three_dvd_twelve": "`by decide` on 3 ∣ 12: propext enters via "
@@ -162,6 +216,25 @@ TEST_AXIOM_REASONS = {
     "add_comm_example": "Nat.add_comm is a core-Lean theorem — no axioms.",
     "sum_first_three": "rfl on a closed Nat equality — no axioms.",
 }
+# Per-declaration UPPER-BOUND axiom gates (Cycle 8, Gemini Cycle 7
+# (d)). The gate is set(got) <= set(MAX[decl]): a declaration may use
+# FEWER axioms than its max (a future constructive proof that drops
+# [propext] passes), but never more, and never an axiom outside the
+# allowed set (parse_axioms enforces that first). The old global
+# subset gate allowed Classical.choice / Quot.sound to creep into
+# any Test.lean declaration unnoticed.
+TEST_MAX_AXIOMS = {
+    "two_plus_two": [],
+    "three_dvd_twelve": ["propext"],
+    "add_comm_example": [],
+    "sum_first_three": [],
+}
+# VerifyClassics.lean: today every declaration uses all three standard
+# axioms, so each max is the full allowed set — the SAME per-declaration
+# <= rule, which (unlike the old exact equality) lets a future
+# constructive Mathlib proof drop an axiom without failing the run.
+VERIFY_MAX_AXIOMS = {decl: sorted(ALLOWED_AXIOMS)
+                     for decl in EXPECTED_DECLS}
 
 ELAN_BIN = Path.home() / ".elan" / "bin"
 
@@ -317,17 +390,46 @@ def classify_subprocess_exit(exit_code, timed_out=False):
     return "genuine"
 
 
-def test_axioms_within_allowed(axioms, allowed=ALLOWED_AXIOMS):
-    """Subset-only Test.lean axiom gate (Cycle 6, D).
+def test_axioms_within_max(axioms, max_map):
+    """Per-declaration upper-bound axiom gate (Cycle 8, D).
 
-    True iff every declaration's axiom list is a subset of the
-    allowed set. Deliberately NOT an exact match: a future
+    Returns (ok, violations): True iff every declaration's axiom
+    list is a subset of ITS OWN max (not of the global allowed set).
+    A declaration may use fewer axioms than its max — a future
     constructive Nat.instDecidableDvd that drops [propext] from
-    three_dvd_twelve must pass, not fail the pipeline.
-    Pure function — no I/O.
+    three_dvd_twelve passes — but never more, and never an axiom
+    outside its max. Deliberately NOT an exact match and NOT a
+    global subset: the global subset gate (Cycle 6) let a
+    Classical.choice / Quot.sound regression into two_plus_two pass
+    silently. Pure function — no I/O.
     """
-    return all(set(ax or []) <= set(allowed)
-               for ax in (axioms or {}).values())
+    violations = {}
+    for decl, ax_list in (axioms or {}).items():
+        allowed = set((max_map or {}).get(decl, []))
+        extra = sorted(set(ax_list or []) - allowed)
+        if extra:
+            violations[decl] = extra
+    # A declaration missing from the map has max [] — anything it
+    # uses is a violation; a declaration with no axioms never is.
+    return (not violations), violations
+
+
+def stderr_sorry_match(stderr):
+    """Return the sorry/sorryAx word found in stderr, or None.
+
+    Used to catch a sorry that only appears in stderr when a Lean
+    run did not complete (timeout / kill / non-zero exit), where
+    parse_axioms() never runs. A sorry printed before a timeout is
+    a genuine verification failure, never an infrastructure error
+    (Cycle 8, Gemini Cycle 7 (b)). Accepts str or bytes (timeout
+    exceptions hand stderr back as bytes). Pure function — no I/O.
+    """
+    if isinstance(stderr, bytes):
+        stderr = stderr.decode("utf-8", "replace")
+    if not stderr:
+        return None
+    m = re.search(r"\bsorry(Ax)?\b", stderr, re.IGNORECASE)
+    return m.group(0) if m else None
 
 
 def mint_decision(result, result_kind, formal_statuses):
@@ -337,10 +439,14 @@ def mint_decision(result, result_kind, formal_statuses):
     verification FAIL on a formal proof that is currently
     "verified" requires a mint (the status transition
     verified -> failed, spec §3.6/§4.5). PASS and ERROR never
-    require one; a FAIL when nothing is currently verified is
-    still recorded as mint_required (the operator must confirm
-    the transition — the pipeline never mints itself and never
-    edits the model, so the mint remains an operator step).
+    require one. A genuine FAIL when NO formal proof is currently
+    "verified" requires NO mint — there is no status transition to
+    record (Cycle 8 fix, Gemini Cycle 7: the old second branch
+    returned mint_required True here, contradicting this docstring
+    and the spec). The failure run record itself is the evidence;
+    the operator must still investigate. The pipeline never mints
+    itself and never edits the model, so the mint remains an
+    operator step.
     Pure function — no I/O.
     """
     if result == "FAIL" and result_kind == "verification_failure":
@@ -351,11 +457,12 @@ def mint_decision(result, result_kind, formal_statuses):
                     "transition verified -> failed (spec §3.6/§4.5); "
                     "operator must mint an MN-VRF — this script "
                     "never mints one itself."}
-        return {"mint_required": True,
-                "reason": "genuine verification failure; no formal "
-                "proof is currently 'verified' — operator must "
-                "confirm the status transition and mint an MN-VRF "
-                "if one applies."}
+        return {"mint_required": False,
+                "reason": "genuine verification failure, but no formal "
+                "proof is currently 'verified' — no status transition "
+                "to mint (spec §3.6/§4.5); the failure run record "
+                "itself is the evidence; the operator must still "
+                "investigate."}
     return {"mint_required": False,
             "reason": f"result {result} ({result_kind}) is not a "
             "status-changing verification failure; no mint."}
@@ -369,14 +476,18 @@ def consecutive_error_count(runs_dir, pinned_sha=None):
     trailing run of result == "ERROR" records, restricted to the
     same pinned verify_file SHA when pinned_sha is given and the
     record carries it. Returns (error_count, timeout_count):
-    timeout_count counts trailing ERRORs whose infra_failures or
-    detail mention a timeout. Pure function apart from reads.
+    timeout_count counts only the TRAILING run of timeout-ERRORs —
+    a non-timeout ERROR resets it (Cycle 8, Gemini Cycle 7 (b)):
+    a mixed streak [timeout, oom, timeout, timeout] (oldest to
+    newest) has timeout_count 2, not 3. Pure function apart from
+    reads.
     """
     runs_dir = Path(runs_dir)
     if not runs_dir.is_dir():
         return 0, 0
     files = sorted(p for p in runs_dir.glob("run-*.json"))
     errors = timeouts = 0
+    timeouts_broken = False
     for path in reversed(files):
         try:
             rec = json.loads(path.read_text())
@@ -392,8 +503,12 @@ def consecutive_error_count(runs_dir, pinned_sha=None):
         errors += 1
         blob = json.dumps(rec.get("infra_failures", [])) + " " + \
             json.dumps(rec.get("checks", []))
-        if "timeout" in blob.lower():
+        if timeouts_broken:
+            pass
+        elif "timeout" in blob.lower():
             timeouts += 1
+        else:
+            timeouts_broken = True
     return errors, timeouts
 
 
@@ -445,6 +560,32 @@ def run(cmd, cwd, timeout):
         capture_output=True, text=True, timeout=timeout,
     )
     return proc, time.monotonic() - start
+
+
+def run_captured(cmd, cwd, timeout):
+    """Run a Lean step, capturing timeout output (Cycle 8, (b)).
+
+    Like run(), but a timeout does NOT raise: it returns
+    (None, timeout_seconds, exc) with exc.stdout / exc.stderr
+    captured, so a sorry printed to stderr before the timeout can
+    still be scanned and classified as a genuine FAIL instead of
+    being lost. NOTE: CPython hands TimeoutExpired.stderr back as
+    BYTES even with text=True, so the exception's output is decoded
+    to str here — a caller must never assume its type.
+    FileNotFoundError / OSError (missing binary) still raise, as in
+    run(). Returns (proc, duration, timeout_exc) where exactly one
+    of proc / timeout_exc is not None.
+    """
+    try:
+        proc, dur = run(cmd, cwd, timeout)
+        return proc, dur, None
+    except subprocess.TimeoutExpired as exc:
+        for attr in ("stdout", "stderr"):
+            value = getattr(exc, attr, None)
+            if isinstance(value, bytes):
+                setattr(exc, attr,
+                        value.decode("utf-8", "replace"))
+        return None, float(timeout), exc
 
 
 def unique_run_path():
@@ -517,7 +658,7 @@ def main():
         infra_failures.append(name)
         print(f"  ERROR {name} {detail}")
 
-    print("MATHNET Lean verification pipeline — Cycle 6 (Step 2, v4)")
+    print("MATHNET Lean verification pipeline — Cycle 8 (Step 2, v5)")
     started = datetime.now(timezone.utc).isoformat()
 
     # Defaults so a startup failure still produces a complete record.
@@ -533,38 +674,76 @@ def main():
     verify_exit, verify_dur = None, 0.0
     test_exit, test_dur = None, 0.0
     test_axiom_exit = None
+    # Resolved from the model environment in step 0 (Cycle 8: no
+    # hardcoded Lean paths anywhere in this script).
+    verify_path = None
+    test_path = None
+    expected_decls = list(EXPECTED_DECLS)
 
     try:
         # --- 0. Load model pins (toolchain / Mathlib / file SHAs) ---
         model = json.loads(MODEL.read_text())
         env = model.get("environment", {})
         boundary = boundary_from_model(env)
-        pinned_verify_sha = env["verify_file_sha256"]
-        pinned_toolchain = env["lean_toolchain"]
-        pinned_mathlib_rev = env["mathlib_rev"]
+        pinned_verify_sha = env.get("verify_file_sha256")
+        pinned_toolchain = env.get("lean_toolchain")
+        pinned_mathlib_rev = env.get("mathlib_rev")
         pinned_test_sha = env.get("test_file_sha256")
         if pinned_test_sha is None:
             check("test_file_sha256_pinned_in_model", False,
                   "environment.test_file_sha256 absent from model")
-        actual_verify_sha = sha256(VERIFY_FILE)
-        actual_test_sha = sha256(TEST_FILE)
+        if pinned_verify_sha is None:
+            check("verify_file_sha256_pinned_in_model", False,
+                  "environment.verify_file_sha256 absent from model")
 
         # Both Lean files are pinned by repo-relative path in the model
         # environment (Cycle 3 challenge item (c)); the model is the
-        # single source of truth, and both paths must resolve.
+        # single source of truth. Cycle 8: the paths are RESOLVED from
+        # the model and USED for hashing and execution — the old code
+        # only checked they resolved, then hashed and ran hardcoded
+        # constants. A missing pinned file is a genuine FAIL, never
+        # an infrastructure ERROR (Cycle 8, Gemini Cycle 7 (b)): the
+        # hash is computed only when the file is present, so a
+        # deletion cannot raise FileNotFoundError into the outer
+        # except and be misclassified.
         verify_rel = env.get("verify_file")
         test_rel = env.get("test_file")
         repo_root = HERE.parent
+        verify_path = (repo_root / verify_rel) if verify_rel else None
+        test_path = (repo_root / test_rel) if test_rel else None
         check("verify_file_path_resolves",
-              bool(verify_rel) and (repo_root / verify_rel).is_file(),
+              bool(verify_path) and verify_path.is_file(),
               f"{verify_rel!r} (repo-relative)")
         check("test_file_path_resolves",
-              bool(test_rel) and (repo_root / test_rel).is_file(),
+              bool(test_path) and test_path.is_file(),
               f"{test_rel!r} (repo-relative)")
+        actual_verify_sha = (sha256(verify_path)
+                             if verify_path and verify_path.is_file()
+                             else "")
+        actual_test_sha = (sha256(test_path)
+                           if test_path and test_path.is_file() else "")
+
+        # Model<->Lean declaration binding (Cycle 8, Gemini Cycle 7
+        # (e)): the declarations the pipeline verifies are the ones
+        # the model's formal_proofs records claim, read from
+        # formal_proofs[*].mathlib_declaration. A model that does
+        # not carry them fails this check by name; the run continues
+        # with the module fallback so the remaining checks still
+        # execute and report.
+        _fml_decls = [f.get("mathlib_declaration")
+                      for f in model.get("formal_proofs", [])]
+        check("formal_proofs_carry_lean_declarations",
+              bool(_fml_decls) and all(_fml_decls)
+              and len(_fml_decls) == len(set(_fml_decls)),
+              f"mathlib_declaration values: {_fml_decls}")
+        if _fml_decls and all(_fml_decls):
+            expected_decls = list(_fml_decls)
 
         check("verify_file_sha256_matches_model",
-              actual_verify_sha == pinned_verify_sha,
-              f"{actual_verify_sha[:12]}… vs pinned {pinned_verify_sha[:12]}…")
+              bool(actual_verify_sha)
+              and actual_verify_sha == pinned_verify_sha,
+              f"{actual_verify_sha[:12]}… vs pinned "
+              f"{str(pinned_verify_sha)[:12]}…")
 
         # --- 1. Lean toolchain / Mathlib rev pinned against the model ---
         toolchain = (LEANTEST / "lean-toolchain").read_text().strip()
@@ -623,12 +802,22 @@ def main():
                   f"{len(olean_paths)} expected .olean files present")
 
         # --- 2. No sorry in code (block comments / strings honoured) ---
-        code = strip_comments(VERIFY_FILE.read_text())
-        sorry_hits = re.findall(r"\bsorry\b|\bsorryAx\b", code)
-        check("no_sorry_in_verify_file", not sorry_hits, f"hits={sorry_hits}")
-        test_code = strip_comments(TEST_FILE.read_text())
-        test_sorry = re.findall(r"\bsorry\b|\bsorryAx\b", test_code)
-        check("no_sorry_in_test_file", not test_sorry, f"hits={test_sorry}")
+        if verify_path and verify_path.is_file():
+            code = strip_comments(verify_path.read_text())
+            sorry_hits = re.findall(r"\bsorry\b|\bsorryAx\b", code)
+            check("no_sorry_in_verify_file", not sorry_hits,
+                  f"hits={sorry_hits}")
+        else:
+            print("  SKIP no_sorry_in_verify_file "
+                  "(file missing — see step 0)")
+        if test_path and test_path.is_file():
+            test_code = strip_comments(test_path.read_text())
+            test_sorry = re.findall(r"\bsorry\b|\bsorryAx\b", test_code)
+            check("no_sorry_in_test_file", not test_sorry,
+                  f"hits={test_sorry}")
+        else:
+            print("  SKIP no_sorry_in_test_file "
+                  "(file missing — see step 0)")
 
         # --- 3. Run VerifyClassics.lean ---
         # Exit-code classification (Cycle 6): a negative code or
@@ -637,54 +826,86 @@ def main():
         # same. Only a plain non-zero exit is a genuine failure.
         # FAIL keeps precedence over ERROR for sorry / SHA mismatch
         # — those are genuine checks above/below and are never
-        # downgraded by this classification.
+        # downgraded by this classification. Cycle 8: the Lean file
+        # path comes from the model (verify_path), and a timeout
+        # captures stderr via run_captured so a sorry printed before
+        # the timeout is still scanned (see the sorry scan below).
         if not olean_ok:
             print("  SKIP verifyclassics (no .olean cache — see ERROR above)")
+        elif not (verify_path and verify_path.is_file()):
+            print("  SKIP verifyclassics (file missing — see step 0)")
         else:
             try:
-                proc, verify_dur = run(
-                    ["lake", "env", "lean", "Leantest/VerifyClassics.lean"],
+                _verify_arg = str(verify_path.relative_to(LEANTEST))
+                proc, verify_dur, _texc = run_captured(
+                    ["lake", "env", "lean", _verify_arg],
                     LEANTEST, timeout)
-                verify_exit = proc.returncode
-                verify_stdout = proc.stdout or ""
-                verify_stderr = proc.stderr or ""
-                kind = classify_subprocess_exit(verify_exit)
-                if kind == "pass":
-                    check("verifyclassics_exit_0", True,
-                          f"exit=0 duration={verify_dur:.1f}s")
-                elif kind == "infra":
+                if _texc is not None:
+                    verify_exit = None
+                    verify_stdout = _texc.stdout or ""
+                    verify_stderr = _texc.stderr or ""
                     check_infra("verifyclassics_exit_0",
-                                f"exit={verify_exit} (killed/interrupted) "
-                                f"duration={verify_dur:.1f}s — infrastructure "
-                                "error, not a verification failure")
+                                f"timeout after {timeout}s — infrastructure "
+                                "error, not a verification failure "
+                                "(spec §3.6/§4.5)")
                 else:
-                    check("verifyclassics_exit_0", False,
-                          f"exit={verify_exit} duration={verify_dur:.1f}s")
-            except subprocess.TimeoutExpired:
-                verify_dur = float(timeout)
-                check_infra("verifyclassics_exit_0",
-                            f"timeout after {timeout}s — infrastructure error, "
-                            "not a verification failure (spec §3.6/§4.5)")
+                    verify_exit = proc.returncode
+                    verify_stdout = proc.stdout or ""
+                    verify_stderr = proc.stderr or ""
+                    kind = classify_subprocess_exit(verify_exit)
+                    if kind == "pass":
+                        check("verifyclassics_exit_0", True,
+                              f"exit=0 duration={verify_dur:.1f}s")
+                    elif kind == "infra":
+                        check_infra("verifyclassics_exit_0",
+                                    f"exit={verify_exit} (killed/interrupted) "
+                                    f"duration={verify_dur:.1f}s — infrastructure "
+                                    "error, not a verification failure")
+                    else:
+                        check("verifyclassics_exit_0", False,
+                              f"exit={verify_exit} duration={verify_dur:.1f}s")
             except (FileNotFoundError, OSError) as exc:
                 check_infra("verifyclassics_exit_0",
                             f"could not start Lean: {type(exc).__name__}: "
                             f"{exc} — infrastructure error")
+            # Sorry scan on any non-completed run (Cycle 8, (b)):
+            # parse_axioms() below only runs on exit 0, so without
+            # this a sorry printed to stderr before a timeout/kill
+            # would be classified ERROR. A sorry here is genuine.
+            if verify_exit != 0:
+                _sorry = stderr_sorry_match(verify_stderr)
+                if _sorry:
+                    check("verifyclassics_no_sorry_in_stderr", False,
+                          f"stderr contains {_sorry!r} before a "
+                          f"non-completed run — genuine verification "
+                          f"failure, not infrastructure error")
 
         # --- 4. Parse #print axioms lines (pure function) ---
         # Only parsed when the Lean run completed (exit 0). If it
         # timed out or was killed, parsing empty output would add a
         # spurious genuine failure and misread a timeout as a parse
-        # failure — so the parse is skipped, not failed.
+        # failure — so the parse is skipped, not failed. The sorry
+        # scan above already covers the timeout/kill case.
         if verify_exit == 0:
             try:
-                axioms = parse_axioms(verify_stdout, verify_stderr)
+                axioms = parse_axioms(verify_stdout, verify_stderr,
+                                      expected=expected_decls)
                 check("axioms_parse", True, f"parsed {len(axioms)} declarations")
-                for decl in EXPECTED_DECLS:
+                # Per-declaration upper-bound gate (Cycle 8, (d)):
+                # set(got) <= set(VERIFY_MAX_AXIOMS[decl]). The old
+                # exact equality would fail a future constructive
+                # Mathlib proof that drops an axiom; the max for
+                # each declaration today is the full standard set.
+                _verify_max = {d: VERIFY_MAX_AXIOMS.get(
+                    d, sorted(ALLOWED_AXIOMS)) for d in expected_decls}
+                for decl in expected_decls:
                     got = axioms.get(decl)
-                    check(f"axioms_{decl}", set(got or []) == set(ALLOWED_AXIOMS),
-                          f"got={got}")
-                check("axioms_all_five_present", len(axioms) == 5,
-                      f"found={len(axioms)}")
+                    check(f"axioms_{decl}_within_max",
+                          set(got or []) <= set(_verify_max[decl]),
+                          f"got={got} max={_verify_max[decl]}")
+                check("axioms_all_expected_present",
+                      len(axioms) == len(expected_decls),
+                      f"found={len(axioms)} expected={len(expected_decls)}")
             except ValueError as exc:
                 check("axioms_parse", False, str(exc))
                 axioms = {}
@@ -694,40 +915,60 @@ def main():
         # --- 5. Core-Lean smoke test (Test.lean, LOCAL re-run) ---
         if not olean_ok:
             print("  SKIP test_lean (no .olean cache — see ERROR above)")
+        elif not (test_path and test_path.is_file()):
+            print("  SKIP test_lean (file missing — see step 0)")
         else:
             try:
-                tproc, test_dur = run(["lean", "Test.lean"], HERE, timeout)
-                test_exit = tproc.returncode
-                test_stdout = tproc.stdout or ""
-                test_stderr = tproc.stderr or ""
-                kind = classify_subprocess_exit(test_exit)
-                if kind == "pass":
-                    check("test_lean_exit_0", True,
-                          f"exit=0 duration={test_dur:.1f}s")
-                elif kind == "infra":
+                _test_arg = str(test_path.relative_to(HERE))
+                tproc, test_dur, _texc = run_captured(
+                    ["lean", _test_arg], HERE, timeout)
+                if _texc is not None:
+                    test_exit = None
+                    test_stdout = _texc.stdout or ""
+                    test_stderr = _texc.stderr or ""
                     check_infra("test_lean_exit_0",
-                                f"exit={test_exit} (killed/interrupted) "
-                                f"duration={test_dur:.1f}s — infrastructure "
-                                "error, not a verification failure")
+                                f"timeout after {timeout}s — infrastructure "
+                                "error, not a verification failure "
+                                "(spec §3.6/§4.5)")
                 else:
-                    check("test_lean_exit_0", False,
-                          f"exit={test_exit} duration={test_dur:.1f}s")
-            except subprocess.TimeoutExpired:
-                test_dur = float(timeout)
-                check_infra("test_lean_exit_0",
-                            f"timeout after {timeout}s — infrastructure error, "
-                            "not a verification failure (spec §3.6/§4.5)")
+                    test_exit = tproc.returncode
+                    test_stdout = tproc.stdout or ""
+                    test_stderr = tproc.stderr or ""
+                    kind = classify_subprocess_exit(test_exit)
+                    if kind == "pass":
+                        check("test_lean_exit_0", True,
+                              f"exit=0 duration={test_dur:.1f}s")
+                    elif kind == "infra":
+                        check_infra("test_lean_exit_0",
+                                    f"exit={test_exit} (killed/interrupted) "
+                                    f"duration={test_dur:.1f}s — infrastructure "
+                                    "error, not a verification failure")
+                    else:
+                        check("test_lean_exit_0", False,
+                              f"exit={test_exit} duration={test_dur:.1f}s")
             except (FileNotFoundError, OSError) as exc:
                 check_infra("test_lean_exit_0",
                             f"could not start Lean: {type(exc).__name__}: "
                             f"{exc} — infrastructure error")
+            # Sorry scan (Cycle 8, (b)): test_stderr was captured and
+            # NEVER checked in v4. A sorry here is genuine, whatever
+            # the exit was.
+            if test_exit != 0:
+                _sorry = stderr_sorry_match(test_stderr)
+                if _sorry:
+                    check("test_lean_no_sorry_in_stderr", False,
+                          f"stderr contains {_sorry!r} before a "
+                          f"non-completed run — genuine verification "
+                          f"failure, not infrastructure error")
 
         # --- 6. Test.lean axioms: run a temp copy with #print axioms ---
         # Only probed when Test.lean itself completed (exit 0); a
         # timeout/kill skips the probe instead of failing it.
-        # Gate is SUBSET-ONLY (Cycle 6, D): the old exact-match check
-        # is removed, so a future constructive Nat.instDecidableDvd
-        # that drops [propext] from three_dvd_twelve passes.
+        # Gate is PER-DECLARATION UPPER BOUND (Cycle 8, (d)): the old
+        # global subset check is removed, so a Classical.choice /
+        # Quot.sound regression into two_plus_two fails, while a
+        # future constructive Nat.instDecidableDvd that drops
+        # [propext] from three_dvd_twelve passes.
         if test_exit != 0:
             print("  SKIP test_axioms probe (Test.lean did not complete)")
         else:
@@ -735,50 +976,66 @@ def main():
                 with tempfile.NamedTemporaryFile(
                         mode="w", suffix=".lean", delete=False,
                         prefix="mathnet-test-axioms-") as tmp:
-                    tmp.write(TEST_FILE.read_text())
+                    tmp.write(test_path.read_text())
                     tmp.write("\n")
                     for decl in TEST_DECLS:
                         tmp.write(f"#print axioms {decl}\n")
                     tmp_path = Path(tmp.name)
                 try:
-                    aproc, _adur = run(["lean", str(tmp_path)], HERE, timeout)
-                    test_axiom_exit = aproc.returncode
-                    test_axiom_stdout = aproc.stdout or ""
-                    test_axiom_stderr = aproc.stderr or ""
-                    kind = classify_subprocess_exit(test_axiom_exit)
-                    if kind == "infra":
+                    aproc, _adur, _atexc = run_captured(
+                        ["lean", str(tmp_path)], HERE, timeout)
+                    if _atexc is not None:
+                        test_axiom_exit = None
+                        test_axiom_stdout = _atexc.stdout or ""
+                        test_axiom_stderr = _atexc.stderr or ""
                         check_infra("test_axioms_parse",
-                                    f"axiom probe exit={test_axiom_exit} "
-                                    "(killed/interrupted) — infrastructure error")
-                    elif test_axiom_exit != 0:
-                        check("test_axioms_parse", False,
-                              f"axiom probe exit={test_axiom_exit}")
+                                    f"timeout after {timeout}s — "
+                                    "infrastructure error, not a "
+                                    "verification failure (spec §3.6/§4.5)")
                     else:
-                        test_axioms = parse_axioms(
-                            test_axiom_stdout, test_axiom_stderr,
-                            expected=TEST_DECLS, allowed=ALLOWED_AXIOMS)
-                        check("test_axioms_parse", True,
-                              f"parsed {len(test_axioms)} declarations")
-                        # Subset-only gate (Cycle 6, D): every
-                        # declaration's axioms must lie inside the
-                        # allowed set, with a recorded reason per
-                        # declaration. TEST_EXPECTED_AXIOMS is
-                        # documentation only — it is NOT a gate.
-                        within = test_axioms_within_allowed(test_axioms)
-                        check("test_axioms_within_allowed", within,
-                              f"axioms={test_axioms} "
-                              f"reasons={TEST_AXIOM_REASONS} "
-                              f"(documented expectations, not a gate: "
-                              f"{TEST_EXPECTED_AXIOMS})")
+                        test_axiom_exit = aproc.returncode
+                        test_axiom_stdout = aproc.stdout or ""
+                        test_axiom_stderr = aproc.stderr or ""
+                        kind = classify_subprocess_exit(test_axiom_exit)
+                        if kind == "infra":
+                            check_infra("test_axioms_parse",
+                                        f"axiom probe exit={test_axiom_exit} "
+                                        "(killed/interrupted) — infrastructure error")
+                        elif test_axiom_exit != 0:
+                            check("test_axioms_parse", False,
+                                  f"axiom probe exit={test_axiom_exit}")
+                        else:
+                            test_axioms = parse_axioms(
+                                test_axiom_stdout, test_axiom_stderr,
+                                expected=TEST_DECLS, allowed=ALLOWED_AXIOMS)
+                            check("test_axioms_parse", True,
+                                  f"parsed {len(test_axioms)} declarations")
+                            # Per-declaration upper-bound gate (Cycle 8,
+                            # (d)): every declaration's axioms must lie
+                            # inside ITS OWN max. TEST_EXPECTED_AXIOMS
+                            # is documentation only — it is NOT a gate.
+                            within, violations = test_axioms_within_max(
+                                test_axioms, TEST_MAX_AXIOMS)
+                            check("test_axioms_within_max", within,
+                                  f"axioms={test_axioms} "
+                                  f"violations={violations} "
+                                  f"max_bounds={TEST_MAX_AXIOMS} "
+                                  f"(documented expectations, not a gate: "
+                                  f"{TEST_EXPECTED_AXIOMS})")
+                    # Sorry scan on the probe stderr too (Cycle 8, (b)).
+                    if test_axiom_exit != 0:
+                        _sorry = stderr_sorry_match(test_axiom_stderr)
+                        if _sorry:
+                            check("test_axioms_probe_no_sorry_in_stderr",
+                                  False,
+                                  f"stderr contains {_sorry!r} before a "
+                                  f"non-completed probe — genuine "
+                                  f"verification failure")
                 finally:
                     tmp_path.unlink(missing_ok=True)
             except ValueError as exc:
                 check("test_axioms_parse", False, str(exc))
                 test_axioms = {}
-            except subprocess.TimeoutExpired:
-                check_infra("test_axioms_parse",
-                            f"timeout after {timeout}s — infrastructure error, "
-                            "not a verification failure (spec §3.6/§4.5)")
             except (FileNotFoundError, OSError) as exc:
                 check_infra("test_axioms_parse",
                             f"could not start Lean: {type(exc).__name__}: "
@@ -795,11 +1052,13 @@ def main():
     # infrastructure-only run is ERROR, never FAIL, and mints no MN-VRF.
     result, result_kind = classify_result(failures, infra_failures)
     passed = result == "PASS"
-    # Consecutive-error escalation (Cycle 6): count the trailing
-    # ERROR records on this pinned SHA, including this run if it
-    # is one. >=3 consecutive timeouts is a logged BLOCKER — a
-    # genuinely broken proof hiding as a timeout must surface,
-    # not be logged as ERROR forever.
+    # Consecutive-error escalation (Cycle 6, hardened Cycle 8): count
+    # the trailing ERROR records on this pinned SHA, including this
+    # run if it is one. >=3 consecutive ERRORs of ANY kind — or >=3
+    # consecutive timeouts — is a logged BLOCKER. Cycle 6 escalated
+    # only on timeouts, so three (or fifty) consecutive OOM kills,
+    # SIGKILLs or missing-cache ERRORs logged ERROR forever with
+    # escalation null (Gemini Cycle 7 (b)).
     _prev_errors, _prev_timeouts = consecutive_error_count(
         RUNS_DIR, pinned_sha=environment_record.get("pinned_sha256"))
     if result == "ERROR":
@@ -814,16 +1073,24 @@ def main():
         _consec_errors = 0
         _consec_timeouts = 0
     escalation = None
-    if _consec_timeouts >= 3:
-        escalation = ("BLOCKER: >=3 consecutive timeouts on pinned "
-                      f"verify_file SHA "
+    if _consec_errors >= 3:
+        escalation = (f"BLOCKER: >={_consec_errors} consecutive ERRORs "
+                      f"on pinned verify_file SHA "
+                      f"{str(environment_record.get('pinned_sha256'))[:12]}… "
+                      "— investigate now; a genuinely broken proof may be "
+                      "hiding as an infrastructure error. Do not keep "
+                      "logging ERROR.")
+    elif _consec_timeouts >= 3:
+        escalation = (f"BLOCKER: >={_consec_timeouts} consecutive "
+                      f"timeouts on pinned verify_file SHA "
                       f"{str(environment_record.get('pinned_sha256'))[:12]}… "
                       "— investigate now; a genuinely broken proof may be "
                       "hiding as a timeout. Do not keep logging ERROR.")
+    if escalation:
         print(f"\n{escalation}")
     _mint = mint_decision(result, result_kind, formal_statuses)
     record = {
-        "pipeline": "MATHNET Cycle 6 — automated Lean verification (Step 2, v4)",
+        "pipeline": "MATHNET Cycle 8 — automated Lean verification (Step 2, v5)",
         "run_started_utc": started,
         "run_finished_utc": datetime.now(timezone.utc).isoformat(),
         "result": result,
@@ -849,6 +1116,11 @@ def main():
             "axioms_probe_exit_code": test_axiom_exit,
             "axioms": test_axioms,
             "axiom_reasons": TEST_AXIOM_REASONS,
+            "axiom_reasons_note": ("Documentation only — the enforced "
+                "gate is the per-declaration upper bound "
+                "axiom_max_bounds (Cycle 8); a reason string is never "
+                "evidence by itself."),
+            "axiom_max_bounds": TEST_MAX_AXIOMS,
             "axioms_probe_stdout": test_axiom_stdout,
             "axioms_probe_stderr": test_axiom_stderr,
         },
@@ -877,7 +1149,7 @@ if __name__ == "__main__":
         try:
             RUNS_DIR.mkdir(exist_ok=True)
             record = {
-                "pipeline": "MATHNET Cycle 6 — automated Lean verification (Step 2, v4)",
+                "pipeline": "MATHNET Cycle 8 — automated Lean verification (Step 2, v5)",
                 "run_started_utc": datetime.now(timezone.utc).isoformat(),
                 "run_finished_utc": datetime.now(timezone.utc).isoformat(),
                 "result": "ERROR",

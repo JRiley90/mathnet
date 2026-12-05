@@ -1,0 +1,27 @@
+{
+ "anchor_version": 1,
+ "model_file": "model/mathnet-model-v1.json",
+ "model_sha256": "04f3ba1b3d616abda387ab6e4a226bb091918d6dce9875e270da847a7b410433",
+ "chain_tip_record_id": "MN-AGT-000001",
+ "chain_tip_sha256": "5dda97330319b8711de0d80b378ef7975b80f09ee52f820607c41a799f9a6aab",
+ "chain_cumulative_sha256": "2289645297f0a225204c5719a9ffe8a449587b8ecbe0717cf9e26992db74099b",
+ "chain_length": 63,
+ "manifest_counts": {
+  "theorems": 4,
+  "proofs": 12,
+  "formal_proofs": 5,
+  "verification_runs": 6,
+  "sources": 15,
+  "dependencies": 8,
+  "contributors": 4,
+  "pathways": 3,
+  "concepts": 5,
+  "ai_agents": 1
+ },
+ "prev_chain_tip_sha256": "5dda97330319b8711de0d80b378ef7975b80f09ee52f820607c41a799f9a6aab",
+ "prev_chain_cumulative_sha256": "2289645297f0a225204c5719a9ffe8a449587b8ecbe0717cf9e26992db74099b",
+ "prev_chain_length": 63,
+ "anchored_utc": "2026-12-05T22:21:29.348180+00:00",
+ "anchored_by": "MN-AGT-000001",
+ "anchor_reason": "Cycle 8: add cumulative chain tip (SHA-256 of concatenated record hashes) to the anchor so any record change anywhere moves the pinned tip"
+}

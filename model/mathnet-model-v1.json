@@ -35,7 +35,16 @@
    "supports_theorems": [
     "MN-THM-000001"
    ],
-   "source_type": "critical_edition"
+   "source_type": "critical_edition",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-05",
+     "by": "MN-AGT-000001",
+     "reason": "Initial entry in the relational model (Step 1, 5 Dec 2026); revision_history v1 added Cycle 8 (5 Dec 2026) to bring this record under spec §3.1 — no content change.",
+     "changes": "Added revision_history v1 (no content change)."
+    }
+   ]
   },
   {
    "id": "MN-SRC-000002",
@@ -53,7 +62,16 @@
    "supports_theorems": [
     "MN-THM-000004"
    ],
-   "source_type": "critical_edition"
+   "source_type": "critical_edition",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-05",
+     "by": "MN-AGT-000001",
+     "reason": "Initial entry in the relational model (Step 1, 5 Dec 2026); revision_history v1 added Cycle 8 (5 Dec 2026) to bring this record under spec §3.1 — no content change.",
+     "changes": "Added revision_history v1 (no content change)."
+    }
+   ]
   },
   {
    "id": "MN-SRC-000003",
@@ -71,7 +89,16 @@
    "supports_theorems": [
     "MN-THM-000004"
    ],
-   "source_type": "critical_edition"
+   "source_type": "critical_edition",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-05",
+     "by": "MN-AGT-000001",
+     "reason": "Initial entry in the relational model (Step 1, 5 Dec 2026); revision_history v1 added Cycle 8 (5 Dec 2026) to bring this record under spec §3.1 — no content change.",
+     "changes": "Added revision_history v1 (no content change)."
+    }
+   ]
   },
   {
    "id": "MN-SRC-000004",
@@ -90,7 +117,16 @@
    "supports_theorems": [
     "MN-THM-000002"
    ],
-   "source_type": "critical_edition"
+   "source_type": "critical_edition",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-05",
+     "by": "MN-AGT-000001",
+     "reason": "Initial entry in the relational model (Step 1, 5 Dec 2026); revision_history v1 added Cycle 8 (5 Dec 2026) to bring this record under spec §3.1 — no content change.",
+     "changes": "Added revision_history v1 (no content change)."
+    }
+   ]
   },
   {
    "id": "MN-SRC-000005",
@@ -108,7 +144,16 @@
    "supports_theorems": [
     "MN-THM-000002"
    ],
-   "source_type": "critical_edition"
+   "source_type": "critical_edition",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-05",
+     "by": "MN-AGT-000001",
+     "reason": "Initial entry in the relational model (Step 1, 5 Dec 2026); revision_history v1 added Cycle 8 (5 Dec 2026) to bring this record under spec §3.1 — no content change.",
+     "changes": "Added revision_history v1 (no content change)."
+    }
+   ]
   },
   {
    "id": "MN-SRC-000006",
@@ -128,7 +173,16 @@
    "supports_theorems": [
     "MN-THM-000001"
    ],
-   "source_type": "other"
+   "source_type": "other",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-05",
+     "by": "MN-AGT-000001",
+     "reason": "Initial entry in the relational model (Step 1, 5 Dec 2026); revision_history v1 added Cycle 8 (5 Dec 2026) to bring this record under spec §3.1 — no content change.",
+     "changes": "Added revision_history v1 (no content change)."
+    }
+   ]
   },
   {
    "id": "MN-SRC-000007",
@@ -146,7 +200,16 @@
    "supports_theorems": [
     "MN-THM-000001"
    ],
-   "source_type": "peer_reviewed_journal"
+   "source_type": "peer_reviewed_journal",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-05",
+     "by": "MN-AGT-000001",
+     "reason": "Initial entry in the relational model (Step 1, 5 Dec 2026); revision_history v1 added Cycle 8 (5 Dec 2026) to bring this record under spec §3.1 — no content change.",
+     "changes": "Added revision_history v1 (no content change)."
+    }
+   ]
   },
   {
    "id": "MN-SRC-000008",
@@ -168,7 +231,16 @@
     "MN-THM-000003",
     "MN-THM-000004"
    ],
-   "source_type": "repo"
+   "source_type": "repo",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-05",
+     "by": "MN-AGT-000001",
+     "reason": "Initial entry in the relational model (Step 1, 5 Dec 2026); revision_history v1 added Cycle 8 (5 Dec 2026) to bring this record under spec §3.1 — no content change.",
+     "changes": "Added revision_history v1 (no content change)."
+    }
+   ]
   },
   {
    "id": "MN-SRC-000009",
@@ -186,7 +258,16 @@
    "supports_theorems": [
     "MN-THM-000003"
    ],
-   "source_type": "lecture_notes"
+   "source_type": "lecture_notes",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-05",
+     "by": "MN-AGT-000001",
+     "reason": "Initial entry in the relational model (Step 1, 5 Dec 2026); revision_history v1 added Cycle 8 (5 Dec 2026) to bring this record under spec §3.1 — no content change.",
+     "changes": "Added revision_history v1 (no content change)."
+    }
+   ]
   },
   {
    "id": "MN-SRC-000010",
@@ -204,7 +285,16 @@
    "supports_theorems": [
     "MN-THM-000001"
    ],
-   "source_type": "wiki"
+   "source_type": "wiki",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-05",
+     "by": "MN-AGT-000001",
+     "reason": "Initial entry in the relational model (Step 1, 5 Dec 2026); revision_history v1 added Cycle 8 (5 Dec 2026) to bring this record under spec §3.1 — no content change.",
+     "changes": "Added revision_history v1 (no content change)."
+    }
+   ]
   },
   {
    "id": "MN-SRC-000011",
@@ -222,7 +312,16 @@
    "supports_theorems": [
     "MN-THM-000004"
    ],
-   "source_type": "published_monograph"
+   "source_type": "published_monograph",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-05",
+     "by": "MN-AGT-000001",
+     "reason": "Initial entry in the relational model (Step 1, 5 Dec 2026); revision_history v1 added Cycle 8 (5 Dec 2026) to bring this record under spec §3.1 — no content change.",
+     "changes": "Added revision_history v1 (no content change)."
+    }
+   ]
   },
   {
    "id": "MN-SRC-000012",
@@ -240,7 +339,16 @@
    "supports_theorems": [
     "MN-THM-000002"
    ],
-   "source_type": "other"
+   "source_type": "other",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-05",
+     "by": "MN-AGT-000001",
+     "reason": "Initial entry in the relational model (Step 1, 5 Dec 2026); revision_history v1 added Cycle 8 (5 Dec 2026) to bring this record under spec §3.1 — no content change.",
+     "changes": "Added revision_history v1 (no content change)."
+    }
+   ]
   },
   {
    "id": "MN-SRC-000013",
@@ -258,7 +366,16 @@
    "supports_theorems": [
     "MN-THM-000003"
    ],
-   "source_type": "textbook"
+   "source_type": "textbook",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-05",
+     "by": "MN-AGT-000001",
+     "reason": "Initial entry in the relational model (Step 1, 5 Dec 2026); revision_history v1 added Cycle 8 (5 Dec 2026) to bring this record under spec §3.1 — no content change.",
+     "changes": "Added revision_history v1 (no content change)."
+    }
+   ]
   },
   {
    "id": "MN-SRC-000014",
@@ -276,7 +393,16 @@
    "supports_theorems": [
     "MN-THM-000003"
    ],
-   "source_type": "textbook"
+   "source_type": "textbook",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-05",
+     "by": "MN-AGT-000001",
+     "reason": "Initial entry in the relational model (Step 1, 5 Dec 2026); revision_history v1 added Cycle 8 (5 Dec 2026) to bring this record under spec §3.1 — no content change.",
+     "changes": "Added revision_history v1 (no content change)."
+    }
+   ]
   },
   {
    "id": "MN-SRC-000015",
@@ -294,7 +420,16 @@
    "supports_theorems": [
     "MN-THM-000002"
    ],
-   "source_type": "critical_edition"
+   "source_type": "critical_edition",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-05",
+     "by": "MN-AGT-000001",
+     "reason": "Initial entry in the relational model (Step 1, 5 Dec 2026); revision_history v1 added Cycle 8 (5 Dec 2026) to bring this record under spec §3.1 — no content change.",
+     "changes": "Added revision_history v1 (no content change)."
+    }
+   ]
   }
  ],
  "contributors": [
@@ -305,7 +440,16 @@
     "author"
    ],
    "affiliation": "Alexandria, c. 300 BCE",
-   "source_url": "http://aleph0.clarku.edu/~djoyce/java/elements/bookIX/propIX20.html"
+   "source_url": "http://aleph0.clarku.edu/~djoyce/java/elements/bookIX/propIX20.html",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-05",
+     "by": "MN-AGT-000001",
+     "reason": "Initial entry in the relational model (Step 1, 5 Dec 2026); revision_history v1 added Cycle 8 (5 Dec 2026) to bring this record under spec §3.1 — no content change.",
+     "changes": "Added revision_history v1 (no content change)."
+    }
+   ]
   },
   {
    "id": "MN-CON-000002",
@@ -314,7 +458,16 @@
     "author"
    ],
    "affiliation": "unknown",
-   "source_url": "http://fmwww.bc.edu/gross/MT007/NumSqrt2.html"
+   "source_url": "http://fmwww.bc.edu/gross/MT007/NumSqrt2.html",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-05",
+     "by": "MN-AGT-000001",
+     "reason": "Initial entry in the relational model (Step 1, 5 Dec 2026); revision_history v1 added Cycle 8 (5 Dec 2026) to bring this record under spec §3.1 — no content change.",
+     "changes": "Added revision_history v1 (no content change)."
+    }
+   ]
   },
   {
    "id": "MN-CON-000003",
@@ -323,7 +476,16 @@
     "author"
    ],
    "affiliation": "St. Petersburg Academy",
-   "source_url": "https://content.ems.press/assets/public/full-texts/serials/em/70/1/12902/online/10.4171-em-268.pdf"
+   "source_url": "https://content.ems.press/assets/public/full-texts/serials/em/70/1/12902/online/10.4171-em-268.pdf",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-05",
+     "by": "MN-AGT-000001",
+     "reason": "Initial entry in the relational model (Step 1, 5 Dec 2026); revision_history v1 added Cycle 8 (5 Dec 2026) to bring this record under spec §3.1 — no content change.",
+     "changes": "Added revision_history v1 (no content change)."
+    }
+   ]
   },
   {
    "id": "MN-CON-000004",
@@ -332,7 +494,16 @@
     "author"
    ],
    "affiliation": "Yeshiva University (1955)",
-   "source_url": "https://www.math.auckland.ac.nz/~gauld/750-05/inftlymanyprimes.pdf"
+   "source_url": "https://www.math.auckland.ac.nz/~gauld/750-05/inftlymanyprimes.pdf",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-05",
+     "by": "MN-AGT-000001",
+     "reason": "Initial entry in the relational model (Step 1, 5 Dec 2026); revision_history v1 added Cycle 8 (5 Dec 2026) to bring this record under spec §3.1 — no content change.",
+     "changes": "Added revision_history v1 (no content change)."
+    }
+   ]
   }
  ],
  "ai_agents": [
@@ -347,7 +518,16 @@
     "ai_verification": "evidenced — executed the local MATHNET Lean replay (VerifyClassics.lean, 5 Dec 2026) by a Muse AI subagent (Banzai); an AI-run check of existing Mathlib formalisations, not an AI discovery and not an independent human review"
    },
    "first_seen": "2026-12-05",
-   "last_seen": "2026-12-05"
+   "last_seen": "2026-12-05",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-05",
+     "by": "MN-AGT-000001",
+     "reason": "Initial entry in the relational model (Step 1, 5 Dec 2026); revision_history v1 added Cycle 8 (5 Dec 2026) to bring this record under spec §3.1 — no content change.",
+     "changes": "Added revision_history v1 (no content change)."
+    }
+   ]
   }
  ],
  "concepts": [
@@ -358,7 +538,16 @@
    "definition": "A whole number greater than 1 whose only divisors are 1 and itself.",
    "x": 105,
    "y": 95,
-   "note": "Definition node, not a spec entity (spec §3.1 has no concept type). Carried over from the prototype graph; edges to it are MN-DEP records with sources. See model README gap note."
+   "note": "Definition node, not a spec entity (spec §3.1 has no concept type). Carried over from the prototype graph; edges to it are MN-DEP records with sources. See model README gap note.",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-05",
+     "by": "MN-AGT-000001",
+     "reason": "Initial entry in the relational model (Step 1, 5 Dec 2026); revision_history v1 added Cycle 8 (5 Dec 2026) to bring this record under spec §3.1 — no content change.",
+     "changes": "Added revision_history v1 (no content change)."
+    }
+   ]
   },
   {
    "id": "c-div",
@@ -367,7 +556,16 @@
    "definition": "What it means for one number to divide another exactly; even and odd.",
    "x": 300,
    "y": 55,
-   "note": "Definition node — see c-prime note."
+   "note": "Definition node — see c-prime note.",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-05",
+     "by": "MN-AGT-000001",
+     "reason": "Initial entry in the relational model (Step 1, 5 Dec 2026); revision_history v1 added Cycle 8 (5 Dec 2026) to bring this record under spec §3.1 — no content change.",
+     "changes": "Added revision_history v1 (no content change)."
+    }
+   ]
   },
   {
    "id": "c-contra",
@@ -376,7 +574,16 @@
    "definition": "Assume the claim is false and show the assumption destroys itself.",
    "x": 545,
    "y": 55,
-   "note": "Method node — see c-prime note."
+   "note": "Method node — see c-prime note.",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-05",
+     "by": "MN-AGT-000001",
+     "reason": "Initial entry in the relational model (Step 1, 5 Dec 2026); revision_history v1 added Cycle 8 (5 Dec 2026) to bring this record under spec §3.1 — no content change.",
+     "changes": "Added revision_history v1 (no content change)."
+    }
+   ]
   },
   {
    "id": "c-induct",
@@ -385,7 +592,16 @@
    "definition": "If a claim holds at n = 1, and holding at k forces it to hold at k + 1, it holds for all n.",
    "x": 775,
    "y": 95,
-   "note": "Method node — see c-prime note."
+   "note": "Method node — see c-prime note.",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-05",
+     "by": "MN-AGT-000001",
+     "reason": "Initial entry in the relational model (Step 1, 5 Dec 2026); revision_history v1 added Cycle 8 (5 Dec 2026) to bring this record under spec §3.1 — no content change.",
+     "changes": "Added revision_history v1 (no content change)."
+    }
+   ]
   },
   {
    "id": "c-right",
@@ -394,7 +610,16 @@
    "definition": "Book I's opening definitions: what a right angle is, and what 'the square on a side' means.",
    "x": 105,
    "y": 350,
-   "note": "Definition node — see c-prime note."
+   "note": "Definition node — see c-prime note.",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-05",
+     "by": "MN-AGT-000001",
+     "reason": "Initial entry in the relational model (Step 1, 5 Dec 2026); revision_history v1 added Cycle 8 (5 Dec 2026) to bring this record under spec §3.1 — no content change.",
+     "changes": "Added revision_history v1 (no content change)."
+    }
+   ]
   }
  ],
  "graph_positions": {
@@ -526,7 +751,8 @@
     "MN-SRC-000004",
     "MN-SRC-000005",
     "MN-SRC-000008",
-    "MN-SRC-000012"
+    "MN-SRC-000012",
+    "MN-SRC-000015"
    ],
    "status_sources_note": "PROVED rests on four independent sources from four distinct parties (Aristotle/Loeb-Thomas, Euclidean tradition/Heiberg, Mathlib community, Corry/Tel Aviv). The Two-Person, Two-Source Rule needs two; this record has four.",
    "prerequisites": [
@@ -558,6 +784,13 @@
      "by": "MN-AGT-000001",
      "reason": "Cycle 4 (MN-BL-05): Jenkinson translation of Aristotle I.23 verified live and added (MN-SRC-000015); witness-vs-author nuance recorded; Appendix 27 kept secondary-source-only.",
      "changes": "publication_reference added MN-SRC-000015; author_note and date rewritten with the witness nuance. Status sources unchanged (Jenkinson is the same witness as MN-SRC-000004, a different translation — not a new independent party)."
+    },
+    {
+     "version": 3,
+     "date": "2026-12-05",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 8 (Gemini Cycle 7 (a) T9a2 finding): MN-SRC-000015 (Aristotle, Prior Analytics I.23, Jenkinson translation — earliest surviving textual witness for the sqrt2 reductio, verified live Cycle 4) claimed to support MN-THM-000002 but the theorem did not list it in status_sources; add it so the binding is reciprocated",
+     "changes": "Changed field(s): status_sources"
     }
    ]
   },
@@ -2570,7 +2803,16 @@
    ],
    "source": "MN-SRC-000001",
    "confidence": "traced",
-   "notes": "The proof's first step defines a prime; the definition is in Elements Book VII material, used here via IX.20."
+   "notes": "The proof's first step defines a prime; the definition is in Elements Book VII material, used here via IX.20.",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-05",
+     "by": "MN-AGT-000001",
+     "reason": "Initial entry in the relational model (Step 1, 5 Dec 2026); revision_history v1 added Cycle 8 (5 Dec 2026) to bring this record under spec §3.1 — no content change.",
+     "changes": "Added revision_history v1 (no content change)."
+    }
+   ]
   },
   {
    "id": "MN-DEP-000002",
@@ -2585,7 +2827,16 @@
    ],
    "source": "MN-SRC-000001",
    "confidence": "traced",
-   "notes": "Divisibility is used throughout the construction (q divides the product, q divides N, so q divides 1)."
+   "notes": "Divisibility is used throughout the construction (q divides the product, q divides N, so q divides 1).",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-05",
+     "by": "MN-AGT-000001",
+     "reason": "Initial entry in the relational model (Step 1, 5 Dec 2026); revision_history v1 added Cycle 8 (5 Dec 2026) to bring this record under spec §3.1 — no content change.",
+     "changes": "Added revision_history v1 (no content change)."
+    }
+   ]
   },
   {
    "id": "MN-DEP-000003",
@@ -2598,7 +2849,16 @@
    "author": "unknown",
    "source": "MN-SRC-000004",
    "confidence": "traced",
-   "notes": "The parity argument (p² even forces p even; lowest terms) is the whole proof."
+   "notes": "The parity argument (p² even forces p even; lowest terms) is the whole proof.",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-05",
+     "by": "MN-AGT-000001",
+     "reason": "Initial entry in the relational model (Step 1, 5 Dec 2026); revision_history v1 added Cycle 8 (5 Dec 2026) to bring this record under spec §3.1 — no content change.",
+     "changes": "Added revision_history v1 (no content change)."
+    }
+   ]
   },
   {
    "id": "MN-DEP-000004",
@@ -2611,7 +2871,16 @@
    "author": "unknown",
    "source": "MN-SRC-000004",
    "confidence": "traced",
-   "notes": "Aristotle I.23 describes this proof as the example of arguing per impossibile (from impossibility)."
+   "notes": "Aristotle I.23 describes this proof as the example of arguing per impossibile (from impossibility).",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-05",
+     "by": "MN-AGT-000001",
+     "reason": "Initial entry in the relational model (Step 1, 5 Dec 2026); revision_history v1 added Cycle 8 (5 Dec 2026) to bring this record under spec §3.1 — no content change.",
+     "changes": "Added revision_history v1 (no content change)."
+    }
+   ]
   },
   {
    "id": "MN-DEP-000005",
@@ -2624,7 +2893,16 @@
    "author": "unknown",
    "source": "MN-SRC-000010",
    "confidence": "inferred_from_source",
-   "notes": "Applies to the modern contradiction telling (MN-PRF-000004), which re-dresses Euclid's construction as a proof by contradiction. Confidence is inferred, not traced, because the contradiction framing is a modern textbook re-dressing, not Euclid's own wording."
+   "notes": "Applies to the modern contradiction telling (MN-PRF-000004), which re-dresses Euclid's construction as a proof by contradiction. Confidence is inferred, not traced, because the contradiction framing is a modern textbook re-dressing, not Euclid's own wording.",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-05",
+     "by": "MN-AGT-000001",
+     "reason": "Initial entry in the relational model (Step 1, 5 Dec 2026); revision_history v1 added Cycle 8 (5 Dec 2026) to bring this record under spec §3.1 — no content change.",
+     "changes": "Added revision_history v1 (no content change)."
+    }
+   ]
   },
   {
    "id": "MN-DEP-000006",
@@ -2637,7 +2915,16 @@
    "author": "unknown",
    "source": "MN-SRC-000009",
    "confidence": "traced",
-   "notes": "The induction principle (base case + step) is the method of the main proof."
+   "notes": "The induction principle (base case + step) is the method of the main proof.",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-05",
+     "by": "MN-AGT-000001",
+     "reason": "Initial entry in the relational model (Step 1, 5 Dec 2026); revision_history v1 added Cycle 8 (5 Dec 2026) to bring this record under spec §3.1 — no content change.",
+     "changes": "Added revision_history v1 (no content change)."
+    }
+   ]
   },
   {
    "id": "MN-DEP-000007",
@@ -2652,7 +2939,16 @@
    ],
    "source": "MN-SRC-000002",
    "confidence": "traced",
-   "notes": "Right angle, square and area definitions from Book I, plus the earlier Book I congruence and area results (I.4, I.35–I.41)."
+   "notes": "Right angle, square and area definitions from Book I, plus the earlier Book I congruence and area results (I.4, I.35–I.41).",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-05",
+     "by": "MN-AGT-000001",
+     "reason": "Initial entry in the relational model (Step 1, 5 Dec 2026); revision_history v1 added Cycle 8 (5 Dec 2026) to bring this record under spec §3.1 — no content change.",
+     "changes": "Added revision_history v1 (no content change)."
+    }
+   ]
   },
   {
    "id": "MN-DEP-000008",
@@ -2665,7 +2961,16 @@
    "author": "unknown",
    "source": "MN-SRC-000012",
    "confidence": "traced",
-   "notes": "THEOREM-TO-THEOREM EDGE (first in the graph). The preserved √2 proof's step AC² = 2AB² — the diagonal of a unit square is √2 — is justified by appeal to Proposition I.47, i.e. the Pythagorean theorem (Heath, as noted in Corry's footnote on Aristotle I.23; second source MN-SRC-000004). Nuance, stated plainly: the arithmetic parity argument itself does not use Pythagoras; the geometric framing — that the diagonal of a unit square measures √2 and is incommensurable with the side — does. This edge is about the geometric statement of the result, not the parity proof in isolation."
+   "notes": "THEOREM-TO-THEOREM EDGE (first in the graph). The preserved √2 proof's step AC² = 2AB² — the diagonal of a unit square is √2 — is justified by appeal to Proposition I.47, i.e. the Pythagorean theorem (Heath, as noted in Corry's footnote on Aristotle I.23; second source MN-SRC-000004). Nuance, stated plainly: the arithmetic parity argument itself does not use Pythagoras; the geometric framing — that the diagonal of a unit square measures √2 and is incommensurable with the side — does. This edge is about the geometric statement of the result, not the parity proof in isolation.",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-05",
+     "by": "MN-AGT-000001",
+     "reason": "Initial entry in the relational model (Step 1, 5 Dec 2026); revision_history v1 added Cycle 8 (5 Dec 2026) to bring this record under spec §3.1 — no content change.",
+     "changes": "Added revision_history v1 (no content change)."
+    }
+   ]
   }
  ],
  "pathways": [
@@ -2827,6 +3132,67 @@
     "MN-SRC-000015"
    ],
    "contiguous_from_1": true
+  },
+  "dependencies": {
+   "count": 8,
+   "first_id": "MN-DEP-000001",
+   "last_id": "MN-DEP-000008",
+   "ids": [
+    "MN-DEP-000001",
+    "MN-DEP-000002",
+    "MN-DEP-000003",
+    "MN-DEP-000004",
+    "MN-DEP-000005",
+    "MN-DEP-000006",
+    "MN-DEP-000007",
+    "MN-DEP-000008"
+   ],
+   "contiguous_from_1": true
+  },
+  "contributors": {
+   "count": 4,
+   "first_id": "MN-CON-000001",
+   "last_id": "MN-CON-000004",
+   "ids": [
+    "MN-CON-000001",
+    "MN-CON-000002",
+    "MN-CON-000003",
+    "MN-CON-000004"
+   ],
+   "contiguous_from_1": true
+  },
+  "pathways": {
+   "count": 3,
+   "first_id": "MN-PTH-000001",
+   "last_id": "MN-PTH-000003",
+   "ids": [
+    "MN-PTH-000001",
+    "MN-PTH-000002",
+    "MN-PTH-000003"
+   ],
+   "contiguous_from_1": true
+  },
+  "concepts": {
+   "count": 5,
+   "first_id": "c-contra",
+   "last_id": "c-right",
+   "ids": [
+    "c-contra",
+    "c-div",
+    "c-induct",
+    "c-prime",
+    "c-right"
+   ],
+   "contiguous_from_1": false
+  },
+  "ai_agents": {
+   "count": 1,
+   "first_id": "MN-AGT-000001",
+   "last_id": "MN-AGT-000001",
+   "ids": [
+    "MN-AGT-000001"
+   ],
+   "contiguous_from_1": true
   }
  },
  "tombstones": [
@@ -2848,14 +3214,14 @@
   },
   {
    "record_id": "MN-THM-000002",
-   "version": 2,
+   "version": 3,
    "prev_revision_sha256": "a16f58e508dbcc6951a80cb992e01ce7ccaf388431b57ea7907997c15c0cd6c8",
-   "record_sha256": "8318bcd9eb0d06b88c84d61e80dfcb8ebdf003508f416d2beab6b36399dcc7d0"
+   "record_sha256": "32ab4644b6824af980ef4829ce4d1d2034b87acf63601c05aa30317fd0bbe570"
   },
   {
    "record_id": "MN-THM-000003",
    "version": 2,
-   "prev_revision_sha256": "8318bcd9eb0d06b88c84d61e80dfcb8ebdf003508f416d2beab6b36399dcc7d0",
+   "prev_revision_sha256": "32ab4644b6824af980ef4829ce4d1d2034b87acf63601c05aa30317fd0bbe570",
    "record_sha256": "76cbd9b716ba968dc33d8db8e27b9c44a6eed59853b5d9cbc0449361b81457af"
   },
   {
@@ -3001,6 +3367,222 @@
    "version": 1,
    "prev_revision_sha256": "fcb19ec94bd1f6a57efd75d18f5d29e09e895f84c79168b6ed220ab285e41a4d",
    "record_sha256": "1819a080410a75bacd36df2a5a44c15395d17dbca273ffef65fdfd4c76d2c944"
+  },
+  {
+   "record_id": "MN-SRC-000001",
+   "version": 1,
+   "prev_revision_sha256": "1819a080410a75bacd36df2a5a44c15395d17dbca273ffef65fdfd4c76d2c944",
+   "record_sha256": "1573097c592c4a1d080aa71d4086293ddc1e8e0f38258e1e9c9696bbfa5feac1"
+  },
+  {
+   "record_id": "MN-SRC-000002",
+   "version": 1,
+   "prev_revision_sha256": "1573097c592c4a1d080aa71d4086293ddc1e8e0f38258e1e9c9696bbfa5feac1",
+   "record_sha256": "069510a46c8e4515f9fce89d8662f3a7cbfeffcd6370508d0369438277ad8a61"
+  },
+  {
+   "record_id": "MN-SRC-000003",
+   "version": 1,
+   "prev_revision_sha256": "069510a46c8e4515f9fce89d8662f3a7cbfeffcd6370508d0369438277ad8a61",
+   "record_sha256": "fb81ef418e68f2845e760b33676f79dc1dcce0d6ad8e369f61160b413e377f50"
+  },
+  {
+   "record_id": "MN-SRC-000004",
+   "version": 1,
+   "prev_revision_sha256": "fb81ef418e68f2845e760b33676f79dc1dcce0d6ad8e369f61160b413e377f50",
+   "record_sha256": "8ab3002cb58d241cb13966e252b0c719209d6448f80d88c3dd0de651778035f6"
+  },
+  {
+   "record_id": "MN-SRC-000005",
+   "version": 1,
+   "prev_revision_sha256": "8ab3002cb58d241cb13966e252b0c719209d6448f80d88c3dd0de651778035f6",
+   "record_sha256": "c7136ed306c07fe96acdbf3c38fa0ab0403dc450634a308d736e6fc3e6da5353"
+  },
+  {
+   "record_id": "MN-SRC-000006",
+   "version": 1,
+   "prev_revision_sha256": "c7136ed306c07fe96acdbf3c38fa0ab0403dc450634a308d736e6fc3e6da5353",
+   "record_sha256": "5a4905472a05abe8cb27b4e7afa41e212edda5f0c981222e167c2de6c3b65a0c"
+  },
+  {
+   "record_id": "MN-SRC-000007",
+   "version": 1,
+   "prev_revision_sha256": "5a4905472a05abe8cb27b4e7afa41e212edda5f0c981222e167c2de6c3b65a0c",
+   "record_sha256": "13231b6c1c9d8b6f4a547cb9b4b2ae3bad025adb586a38b891f12f2b9f6ddb77"
+  },
+  {
+   "record_id": "MN-SRC-000008",
+   "version": 1,
+   "prev_revision_sha256": "13231b6c1c9d8b6f4a547cb9b4b2ae3bad025adb586a38b891f12f2b9f6ddb77",
+   "record_sha256": "741035b11d291ad1a45aa3483b05a18b73f7cd84126e45b2badd002aefd6a300"
+  },
+  {
+   "record_id": "MN-SRC-000009",
+   "version": 1,
+   "prev_revision_sha256": "741035b11d291ad1a45aa3483b05a18b73f7cd84126e45b2badd002aefd6a300",
+   "record_sha256": "3581bf76dbf3b3e9aec031ad84c925e725e31078914bc3c6345eb277022cb4bd"
+  },
+  {
+   "record_id": "MN-SRC-000010",
+   "version": 1,
+   "prev_revision_sha256": "3581bf76dbf3b3e9aec031ad84c925e725e31078914bc3c6345eb277022cb4bd",
+   "record_sha256": "9b26534561214ace99ba62d86de2b0aa8fc8f1558844fa286269e3012a683cca"
+  },
+  {
+   "record_id": "MN-SRC-000011",
+   "version": 1,
+   "prev_revision_sha256": "9b26534561214ace99ba62d86de2b0aa8fc8f1558844fa286269e3012a683cca",
+   "record_sha256": "7e4c32c4e7935d4665b32b5e8a4171daacc90c7ac69b744c1b46f4b0dd515942"
+  },
+  {
+   "record_id": "MN-SRC-000012",
+   "version": 1,
+   "prev_revision_sha256": "7e4c32c4e7935d4665b32b5e8a4171daacc90c7ac69b744c1b46f4b0dd515942",
+   "record_sha256": "a536215bd1b909e81a8351f6d5481d0e71f06387f13bda1a7990b567b940ca31"
+  },
+  {
+   "record_id": "MN-SRC-000013",
+   "version": 1,
+   "prev_revision_sha256": "a536215bd1b909e81a8351f6d5481d0e71f06387f13bda1a7990b567b940ca31",
+   "record_sha256": "b265aea191e1fd900f5ba6d3aa973a1a98c1dbd2d624ae816e2ec8a4eca8c32b"
+  },
+  {
+   "record_id": "MN-SRC-000014",
+   "version": 1,
+   "prev_revision_sha256": "b265aea191e1fd900f5ba6d3aa973a1a98c1dbd2d624ae816e2ec8a4eca8c32b",
+   "record_sha256": "f93e31322500b2c583cd4406acc95be82377ee22aed4dffae7a7a84175c42c0c"
+  },
+  {
+   "record_id": "MN-SRC-000015",
+   "version": 1,
+   "prev_revision_sha256": "f93e31322500b2c583cd4406acc95be82377ee22aed4dffae7a7a84175c42c0c",
+   "record_sha256": "eccbdf4d515a658647ff1c46656677059fef9944c4e81d6f64a61e138e25d4b0"
+  },
+  {
+   "record_id": "MN-DEP-000001",
+   "version": 1,
+   "prev_revision_sha256": "eccbdf4d515a658647ff1c46656677059fef9944c4e81d6f64a61e138e25d4b0",
+   "record_sha256": "f4a77e158d3508d1ed1d3d8a9c2541d83df7185c34a5054a815ab335ce7ebf7f"
+  },
+  {
+   "record_id": "MN-DEP-000002",
+   "version": 1,
+   "prev_revision_sha256": "f4a77e158d3508d1ed1d3d8a9c2541d83df7185c34a5054a815ab335ce7ebf7f",
+   "record_sha256": "8adeed5f8c3c9eecd28461b261274eeaee7e85c95d7f428b5dfe3ea06aa68bab"
+  },
+  {
+   "record_id": "MN-DEP-000003",
+   "version": 1,
+   "prev_revision_sha256": "8adeed5f8c3c9eecd28461b261274eeaee7e85c95d7f428b5dfe3ea06aa68bab",
+   "record_sha256": "ec9b9efaa86f3d27387cc563dcc2d403525951edaff0fcbbafcc4c7714289f60"
+  },
+  {
+   "record_id": "MN-DEP-000004",
+   "version": 1,
+   "prev_revision_sha256": "ec9b9efaa86f3d27387cc563dcc2d403525951edaff0fcbbafcc4c7714289f60",
+   "record_sha256": "485df89a40dcc7d054abd53766703b3b2ce40cbd2c386a1d780157dd35b08a83"
+  },
+  {
+   "record_id": "MN-DEP-000005",
+   "version": 1,
+   "prev_revision_sha256": "485df89a40dcc7d054abd53766703b3b2ce40cbd2c386a1d780157dd35b08a83",
+   "record_sha256": "f85eac8bd23be9d10d984f9a408073f09aac11e6c371a010518116968c741bfb"
+  },
+  {
+   "record_id": "MN-DEP-000006",
+   "version": 1,
+   "prev_revision_sha256": "f85eac8bd23be9d10d984f9a408073f09aac11e6c371a010518116968c741bfb",
+   "record_sha256": "b364aab1870b02309577a06a5b869f2625290af456b4cdcdd19ea1336af58547"
+  },
+  {
+   "record_id": "MN-DEP-000007",
+   "version": 1,
+   "prev_revision_sha256": "b364aab1870b02309577a06a5b869f2625290af456b4cdcdd19ea1336af58547",
+   "record_sha256": "23f9d093140b7c84dabdbea5bbb47a5f62a90222fb7f293c4f8e13d435924c7c"
+  },
+  {
+   "record_id": "MN-DEP-000008",
+   "version": 1,
+   "prev_revision_sha256": "23f9d093140b7c84dabdbea5bbb47a5f62a90222fb7f293c4f8e13d435924c7c",
+   "record_sha256": "cdd6ee1236f9e0d6cc8d772a9d67d5b5ac4c057d53159b6f7749d9da526d550a"
+  },
+  {
+   "record_id": "MN-CON-000001",
+   "version": 1,
+   "prev_revision_sha256": "cdd6ee1236f9e0d6cc8d772a9d67d5b5ac4c057d53159b6f7749d9da526d550a",
+   "record_sha256": "81afe4aa9891bfe42ba83df16c48b5ee3611ff1cb50c7c8a7b7e8a97e415c79b"
+  },
+  {
+   "record_id": "MN-CON-000002",
+   "version": 1,
+   "prev_revision_sha256": "81afe4aa9891bfe42ba83df16c48b5ee3611ff1cb50c7c8a7b7e8a97e415c79b",
+   "record_sha256": "9e285b06b38c35e0fa57539ec764779097dd9ad27bbf55c03c75ab3772b7e8d0"
+  },
+  {
+   "record_id": "MN-CON-000003",
+   "version": 1,
+   "prev_revision_sha256": "9e285b06b38c35e0fa57539ec764779097dd9ad27bbf55c03c75ab3772b7e8d0",
+   "record_sha256": "bc13d507c631ddb192b634bac0b4171ebc6cf9fbb841ebc30658b95f155f1137"
+  },
+  {
+   "record_id": "MN-CON-000004",
+   "version": 1,
+   "prev_revision_sha256": "bc13d507c631ddb192b634bac0b4171ebc6cf9fbb841ebc30658b95f155f1137",
+   "record_sha256": "06c65ca248350f05eb47a993845746a8d5df72928796abde7b45ca426558113b"
+  },
+  {
+   "record_id": "MN-PTH-000001",
+   "version": 1,
+   "prev_revision_sha256": "06c65ca248350f05eb47a993845746a8d5df72928796abde7b45ca426558113b",
+   "record_sha256": "2f6c86cf469f0608b2a5bb37f42c22e97506d0abb0e471e3735454eb1413c99a"
+  },
+  {
+   "record_id": "MN-PTH-000002",
+   "version": 1,
+   "prev_revision_sha256": "2f6c86cf469f0608b2a5bb37f42c22e97506d0abb0e471e3735454eb1413c99a",
+   "record_sha256": "1c43d7a65d31d75c097ff8b347ed0be93574bd87ff7d61078bd88b34b7c958e0"
+  },
+  {
+   "record_id": "MN-PTH-000003",
+   "version": 1,
+   "prev_revision_sha256": "1c43d7a65d31d75c097ff8b347ed0be93574bd87ff7d61078bd88b34b7c958e0",
+   "record_sha256": "b88c4a42228fb9555f8083990ec6a8d8b9583ccb207a62ff06a0b56773a7090c"
+  },
+  {
+   "record_id": "c-prime",
+   "version": 1,
+   "prev_revision_sha256": "b88c4a42228fb9555f8083990ec6a8d8b9583ccb207a62ff06a0b56773a7090c",
+   "record_sha256": "360ee331a2f6ae048c26addc23403c1d97c2804153df00e9376d24a4a78bca00"
+  },
+  {
+   "record_id": "c-div",
+   "version": 1,
+   "prev_revision_sha256": "360ee331a2f6ae048c26addc23403c1d97c2804153df00e9376d24a4a78bca00",
+   "record_sha256": "2c1a20454fb8b19dcfade47674d14e52b9088190953b9f28f0d3c0039f53cfe0"
+  },
+  {
+   "record_id": "c-contra",
+   "version": 1,
+   "prev_revision_sha256": "2c1a20454fb8b19dcfade47674d14e52b9088190953b9f28f0d3c0039f53cfe0",
+   "record_sha256": "17192f6a9aa7dff95620e20c8363c306f99ef117143f89133cf80cb89c1e9431"
+  },
+  {
+   "record_id": "c-induct",
+   "version": 1,
+   "prev_revision_sha256": "17192f6a9aa7dff95620e20c8363c306f99ef117143f89133cf80cb89c1e9431",
+   "record_sha256": "016a2e84abc7bf7192c67214ba6e28f907100e9f66a6f0fc26e3d2868289c2c4"
+  },
+  {
+   "record_id": "c-right",
+   "version": 1,
+   "prev_revision_sha256": "016a2e84abc7bf7192c67214ba6e28f907100e9f66a6f0fc26e3d2868289c2c4",
+   "record_sha256": "1fbe6f615805eab5f2c4b685b8dbe0c284c221911ffd757b051ab7e72b631631"
+  },
+  {
+   "record_id": "MN-AGT-000001",
+   "version": 1,
+   "prev_revision_sha256": "1fbe6f615805eab5f2c4b685b8dbe0c284c221911ffd757b051ab7e72b631631",
+   "record_sha256": "5dda97330319b8711de0d80b378ef7975b80f09ee52f820607c41a799f9a6aab"
   }
  ]
 }
