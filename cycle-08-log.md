@@ -127,3 +127,26 @@ Run records in `lean-test/runs/` are NOT pushed to the repo, per Cycle 4 practic
 - Content commit: **BLOCKED — GitHub push failed.** `github push-files` (JRiley90/mathnet, branch main, 18 files) returned `failed to create tree: POST https://api.github.com/repos/JRiley90/mathnet/git/trees: 403 Resource not accessible by integration` — twice, identical error, so not transient. Read access still works (README fetched live from aa7febcf; list_commits confirms head aa7febcf). The same route pushed Cycle 6 (f348228d / aa7febcf) ~1 hour earlier, so the integration's write access changed in between. NO commit exists for Cycle 8 yet — do not claim one. Next step for the parent: re-check the GitHub App installation (https://github.com/settings/installations/189439984) repository selection / permissions, or push via a browser task; all 18 files are ready in `~/workspace/commercial/mathnet/`, with expected git blob SHAs recorded in `/tmp/cycle8_paths.txt` (paths) and the Cycle 8 implementer's report. Run records in `lean-test/runs/` were NOT in the push set, per Cycle 4 practice; `lean-test/runs/latest.json` WAS in it (the pointer CI/R9 need).
 - Confirmation commit: **not done** — depends on the content commit landing first (per the Cycle 6 pattern, the confirmation commit updates this log §12 with the content hash).
 - Cycle 8 entry appended to the shared coordination Doc "MATHNET — Muse ↔ Gemini Log & Rules" LOG section: **done, 5 Dec 2026 ~11:05pm** (Docs CLI +write; entry records the implementation, test counts, v10 SHA, pack stats, and the BLOCKED push).
+
+## 13. Push outcome (added 5 Dec 2026 ~10:47pm, after the Cycle 8 report)
+
+- Content commit 09ba6de814b1a382672f1285a63cb47bc7f4213c CONFIRMED on
+  main (verified live: head is 09ba6de8, model/chain-anchor.json content
+  matches local: tip 5dda97330319, cumulative 2289645297f0, 63 entries).
+  17 of the 18 files landed in this commit.
+- Root cause of the BLOCKED push, found by direct test: the 18-file
+  push failed at tree creation with 403 "Resource not accessible by
+  integration" ONLY because it contained .github/workflows/mathnet-ci.yml.
+  GitHub Apps cannot create workflow files without the workflows
+  permission, and the Meta Muse AI installation does not have it — the
+  installation settings themselves are fine (verified live 5 Dec
+  ~10:40pm: "All repositories", read + write access to code). The
+  17-file retry without the workflow file succeeded first time.
+  Lesson: never include .github/workflows/* in a connector push;
+  workflow files go in via the GitHub web UI (user session) instead.
+- .github/workflows/mathnet-ci.yml NOT yet committed — to be added via
+  the GitHub web UI as a separate commit (user session can create
+  workflow files). MN-BL-13 stays done (partial) until the workflow
+  file is in the repo AND its first Actions run is observed.
+- This section is the push confirmation for commit 09ba6de8 (same
+  two-commit pattern as Cycle 6).
