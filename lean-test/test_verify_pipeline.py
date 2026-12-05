@@ -4,13 +4,19 @@
 Pure-function tests only — no Lean invocation, no file writes outside
 the pipeline's own helpers. Run: python3 test_verify_pipeline.py
 """
+import hashlib
+import json
+import os
+import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
+import verify_pipeline as vp  # noqa: E402
 from verify_pipeline import (  # noqa: E402
     ALLOWED_AXIOMS,
     EXPECTED_DECLS,
@@ -19,9 +25,14 @@ from verify_pipeline import (  # noqa: E402
     TEST_EXPECTED_AXIOMS,
     boundary_from_model,
     classify_result,
+    classify_subprocess_exit,
+    consecutive_error_count,
+    mint_decision,
     parse_axioms,
     strip_comments,
+    test_axioms_within_allowed,
     unique_run_path,
+    write_record,
 )
 
 
@@ -227,6 +238,23 @@ class TestClassifyResult(unittest.TestCase):
                             ["test_lean_exit_0"]),
             ("FAIL", "verification_failure"))
 
+    def test_sorry_is_never_downgraded_to_error(self):
+        # FAIL precedence (Cycle 6, B): a sorry present alongside a
+        # timeout is still FAIL — a sorry must never be downgraded
+        # to ERROR by the infrastructure split.
+        self.assertEqual(
+            classify_result(["no_sorry_in_test_file",
+                             "verifyclassics_exit_0"],
+                            ["verifyclassics_exit_0"]),
+            ("FAIL", "verification_failure"))
+
+    def test_sha_mismatch_is_never_downgraded_to_error(self):
+        self.assertEqual(
+            classify_result(["verify_file_sha256_matches_model",
+                             "test_lean_exit_0"],
+                            ["test_lean_exit_0"]),
+            ("FAIL", "verification_failure"))
+
     def test_pipeline_error_only_is_error(self):
         self.assertEqual(
             classify_result(["pipeline_error"], []),
@@ -236,6 +264,186 @@ class TestClassifyResult(unittest.TestCase):
         self.assertEqual(set(TEST_AXIOM_REASONS), set(TEST_DECLS))
         for decl, reason in TEST_AXIOM_REASONS.items():
             self.assertTrue(reason.strip(), decl)
+
+
+class TestClassifySubprocessExit(unittest.TestCase):
+    """Cycle 6 (B): negative codes and 137/143 are infra, not FAIL."""
+
+    def test_exit_0_is_pass(self):
+        self.assertEqual(classify_subprocess_exit(0), "pass")
+
+    def test_exit_1_is_genuine(self):
+        self.assertEqual(classify_subprocess_exit(1), "genuine")
+
+    def test_negative_return_code_is_infra(self):
+        # subprocess returns -N when the child dies by signal N.
+        self.assertEqual(classify_subprocess_exit(-9), "infra")
+        self.assertEqual(classify_subprocess_exit(-15), "infra")
+
+    def test_137_and_143_are_infra(self):
+        # 137 = OOM-kill (128+9), 143 = SIGTERM under a supervisor.
+        self.assertEqual(classify_subprocess_exit(137), "infra")
+        self.assertEqual(classify_subprocess_exit(143), "infra")
+
+    def test_timeout_is_infra(self):
+        self.assertEqual(classify_subprocess_exit(1, timed_out=True),
+                         "infra")
+
+    def test_none_exit_is_infra(self):
+        self.assertEqual(classify_subprocess_exit(None), "infra")
+
+
+class TestSubsetOnlyAxiomGate(unittest.TestCase):
+    """Cycle 6 (D): the Test.lean gate is subset-only, not exact-match."""
+
+    def test_current_map_passes_subset_gate(self):
+        self.assertTrue(test_axioms_within_allowed(TEST_EXPECTED_AXIOMS))
+
+    def test_future_propext_free_map_passes(self):
+        # A future constructive Nat.instDecidableDvd that drops
+        # [propext] from three_dvd_twelve must PASS, not fail.
+        future = dict(TEST_EXPECTED_AXIOMS)
+        future["three_dvd_twelve"] = []
+        self.assertTrue(test_axioms_within_allowed(future))
+
+    def test_forbidden_axiom_fails_subset_gate(self):
+        bad = dict(TEST_EXPECTED_AXIOMS)
+        bad["three_dvd_twelve"] = ["propext", "sorryAx"]
+        self.assertFalse(test_axioms_within_allowed(bad))
+
+    def test_exact_match_is_not_a_gate(self):
+        # Deliberately: the pipeline no longer contains a
+        # test_axioms_match_expected CHECK call (the name still
+        # appears once in the module docstring, explaining its
+        # removal — that is documentation, not a gate).
+        src = Path(vp.__file__).read_text()
+        self.assertNotIn('check("test_axioms_match_expected"', src)
+        self.assertNotIn("test_axioms_match_expected\", match", src)
+
+
+class TestMintDecision(unittest.TestCase):
+    """Cycle 6 (B): the mint decision is asserted by code, not prose."""
+
+    def test_fail_on_verified_proof_requires_mint(self):
+        d = mint_decision("FAIL", "verification_failure", ["verified"])
+        self.assertTrue(d["mint_required"])
+
+    def test_error_never_requires_mint(self):
+        d = mint_decision("ERROR", "infrastructure_error", ["verified"])
+        self.assertFalse(d["mint_required"])
+
+    def test_pass_never_requires_mint(self):
+        d = mint_decision("PASS", "pass", ["verified"])
+        self.assertFalse(d["mint_required"])
+
+    def test_fail_with_nothing_verified_still_flags_operator(self):
+        d = mint_decision("FAIL", "verification_failure", ["failed"])
+        self.assertTrue(d["mint_required"])
+        self.assertIn("operator", d["reason"])
+
+
+class TestConsecutiveErrors(unittest.TestCase):
+    def _write_run(self, d, name, result, sha, timeout=False):
+        rec = {"result": result,
+               "environment": {"verify_file_sha256": sha},
+               "infra_failures": ["verifyclassics_exit_0"] if timeout else [],
+               "checks": [{"name": "verifyclassics_exit_0", "ok": False,
+                           "detail": "timeout after 900s"}] if timeout else []}
+        (Path(d) / name).write_text(json.dumps(rec))
+
+    def test_counts_trailing_errors_on_same_sha(self):
+        with tempfile.TemporaryDirectory() as d:
+            self._write_run(d, "run-1.json", "PASS", "aaa")
+            self._write_run(d, "run-2.json", "ERROR", "aaa", timeout=True)
+            self._write_run(d, "run-3.json", "ERROR", "aaa", timeout=True)
+            self.assertEqual(consecutive_error_count(d, "aaa"), (2, 2))
+
+    def test_pass_breaks_the_streak(self):
+        with tempfile.TemporaryDirectory() as d:
+            self._write_run(d, "run-1.json", "ERROR", "aaa", timeout=True)
+            self._write_run(d, "run-2.json", "PASS", "aaa")
+            self.assertEqual(consecutive_error_count(d, "aaa"), (0, 0))
+
+    def test_different_sha_breaks_the_streak(self):
+        with tempfile.TemporaryDirectory() as d:
+            self._write_run(d, "run-1.json", "ERROR", "bbb", timeout=True)
+            self._write_run(d, "run-2.json", "ERROR", "aaa", timeout=True)
+            self.assertEqual(consecutive_error_count(d, "aaa"), (1, 1))
+
+
+class TestRealSubprocessClassification(unittest.TestCase):
+    """Cycle 6 (B): classification proved with real subprocesses,
+    not just mocked result strings."""
+
+    def test_sleep_with_short_timeout_raises(self):
+        with self.assertRaises(subprocess.TimeoutExpired):
+            vp.run(["sleep", "5"], HERE, timeout=1)
+
+    def test_nonexistent_binary_raises_file_not_found(self):
+        with self.assertRaises(FileNotFoundError):
+            vp.run(["mathnet-no-such-binary-xyz"], HERE, timeout=5)
+
+    def test_sigkill_gives_negative_return_code(self):
+        proc, _dur = vp.run(["sh", "-c", "kill -9 $$"], HERE, timeout=5)
+        self.assertEqual(proc.returncode, -9)
+        self.assertEqual(classify_subprocess_exit(proc.returncode),
+                         "infra")
+
+    def test_true_exit_0_is_pass(self):
+        proc, _dur = vp.run(["true"], HERE, timeout=5)
+        self.assertEqual(classify_subprocess_exit(proc.returncode), "pass")
+
+    def test_false_exit_1_is_genuine(self):
+        proc, _dur = vp.run(["false"], HERE, timeout=5)
+        self.assertEqual(classify_subprocess_exit(proc.returncode),
+                         "genuine")
+
+
+class TestAtomicWriteAndNoMint(unittest.TestCase):
+    """Cycle 6 (B): latest.json is written atomically, and the
+    no-mint / no-status-change invariant is asserted by a test."""
+
+    def test_write_record_is_atomic_and_valid(self):
+        with tempfile.TemporaryDirectory() as d:
+            old_runs = vp.RUNS_DIR
+            vp.RUNS_DIR = Path(d)
+            try:
+                record = {"pipeline": "test", "result": "PASS",
+                          "result_kind": "pass", "environment": {}}
+                out, sha = write_record(record)
+                self.assertTrue(out.is_file())
+                latest = json.loads((Path(d) / "latest.json").read_text())
+                self.assertEqual(latest["result"], "PASS")
+                self.assertEqual(latest["run_file"], out.name)
+                self.assertEqual(
+                    hashlib.sha256(out.read_bytes()).hexdigest(), sha)
+                # No temp files left behind.
+                self.assertEqual([p.name for p in Path(d).glob(".*.tmp-*")],
+                                 [])
+            finally:
+                vp.RUNS_DIR = old_runs
+
+    def test_write_record_does_not_touch_the_model(self):
+        model = HERE.parent / "model" / "mathnet-model-v1.json"
+        before = hashlib.sha256(model.read_bytes()).hexdigest()
+        with tempfile.TemporaryDirectory() as d:
+            old_runs = vp.RUNS_DIR
+            vp.RUNS_DIR = Path(d)
+            try:
+                write_record({"pipeline": "test", "result": "ERROR",
+                              "result_kind": "infrastructure_error",
+                              "environment": {},
+                              "mint_decision": mint_decision(
+                                  "ERROR", "infrastructure_error",
+                                  ["verified"])})
+                latest = json.loads((Path(d) / "latest.json").read_text())
+            finally:
+                vp.RUNS_DIR = old_runs
+        after = hashlib.sha256(model.read_bytes()).hexdigest()
+        self.assertEqual(before, after)
+        # An ERROR record carries no mint and no status change.
+        self.assertFalse(latest["mint_decision"]["mint_required"])
+        self.assertNotIn("verification_status", latest)
 
 
 if __name__ == "__main__":

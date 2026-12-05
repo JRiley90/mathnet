@@ -1,0 +1,51 @@
+#!/usr/bin/env python3
+"""MATHNET committed-HTML freshness check (Cycle 6, MN-BL-13 precursor).
+
+Checks that the COMMITTED generated prototype HTML on disk is fresh:
+its footer latest-Lean-run line matches lean-test/runs/latest.json
+exactly (result + run file + run_finished_utc + SHA prefix, banner
+iff FAIL/ERROR — R9 in test_prototype.py) and the whole generated
+suite passes on it.
+
+  python3 check_committed_html.py [generated-prototype-v9.html]
+
+Exit 0 only if fresh; exit 1 otherwise, with the failing check
+named. Pre-commit / CI-ready: a hook or workflow can run this
+script before a commit or push. CI itself does NOT exist yet —
+that is backlog item MN-BL-13, and this script does not claim it.
+
+No model file, prototype HTML or GitHub state is changed by this
+script — it only reads them and runs test_prototype.py.
+"""
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+HTML = sys.argv[1] if len(sys.argv) > 1 else "generated-prototype-v9.html"
+
+html_path = HERE / HTML
+if not html_path.is_file():
+    print(f"FAIL committed HTML not found: {html_path}")
+    sys.exit(1)
+
+latest_path = HERE.parent / "lean-test" / "runs" / "latest.json"
+try:
+    latest = json.loads(latest_path.read_text(encoding="utf-8"))
+except (OSError, ValueError) as exc:
+    print(f"FAIL latest.json unreadable ({latest_path}): {exc}")
+    sys.exit(1)
+print(f"latest.json: {latest.get('result')} — "
+      f"{latest.get('run_file')} "
+      f"({latest.get('run_finished_utc')})")
+
+suite = subprocess.run([sys.executable, "test_prototype.py", str(html_path)],
+                       capture_output=True, text=True, cwd=str(HERE))
+print(suite.stdout, end="")
+if suite.returncode != 0:
+    print(suite.stderr, end="", file=sys.stderr)
+    print("RESULT: STALE — committed HTML fails the generated suite; "
+          "regenerate with build_prototype.py before committing.")
+    sys.exit(1)
+print(f"RESULT: FRESH — {HTML} matches the model and latest.json.")

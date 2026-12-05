@@ -31,7 +31,11 @@
    "date": "c. 300 BCE",
    "peer_reviewed": "no",
    "source_party": "Euclid / Heath-Joyce edition",
-   "verified_live": "2026-12-05 (search result: Clark page text confirms Prop 20 wording)"
+   "verified_live": "2026-12-05 (search result: Clark page text confirms Prop 20 wording)",
+   "supports_theorems": [
+    "MN-THM-000001"
+   ],
+   "source_type": "critical_edition"
   },
   {
    "id": "MN-SRC-000002",
@@ -45,7 +49,11 @@
    "date": "c. 300 BCE",
    "peer_reviewed": "no",
    "source_party": "Euclid / Heath-Joyce edition",
-   "verified_live": "2026-12-05 (fetched live, Cycle 4: I.47 statement verified verbatim — \"In right-angled triangles the square on the side opposite the right angle equals the sum of the squares on the sides containing the right angle.\"; Joyce Guide: I.47 \"is often called the Pythagorean theorem, called so by Proclus and others centuries after Pythagoras\"; per Proclus the specific proof in the Elements is Euclid's own)"
+   "verified_live": "2026-12-05 (fetched live, Cycle 4: I.47 statement verified verbatim — \"In right-angled triangles the square on the side opposite the right angle equals the sum of the squares on the sides containing the right angle.\"; Joyce Guide: I.47 \"is often called the Pythagorean theorem, called so by Proclus and others centuries after Pythagoras\"; per Proclus the specific proof in the Elements is Euclid's own)",
+   "supports_theorems": [
+    "MN-THM-000004"
+   ],
+   "source_type": "critical_edition"
   },
   {
    "id": "MN-SRC-000003",
@@ -59,7 +67,11 @@
    "date": "c. 300 BCE",
    "peer_reviewed": "no",
    "source_party": "Euclid / Heath-Joyce edition",
-   "verified_live": "2026-12-05 (fetched live, Cycle 4: I.48 statement verified verbatim — \"If in a triangle the square on one of the sides equals the sum of the squares on the remaining two sides of the triangle, then the angle contained by the remaining two sides of the triangle is right.\")"
+   "verified_live": "2026-12-05 (fetched live, Cycle 4: I.48 statement verified verbatim — \"If in a triangle the square on one of the sides equals the sum of the squares on the remaining two sides of the triangle, then the angle contained by the remaining two sides of the triangle is right.\")",
+   "supports_theorems": [
+    "MN-THM-000004"
+   ],
+   "source_type": "critical_edition"
   },
   {
    "id": "MN-SRC-000004",
@@ -74,7 +86,11 @@
    "date": "c. 350 BCE",
    "peer_reviewed": "no",
    "source_party": "Aristotle / Loeb-Thomas edition",
-   "verified_live": "2026-12-05 (search result: Boston College page quotes the passage and notes the proof interpolated as Euclid X.117). Cycle 4: the Jenkinson translation of I.23 was fetched live separately — see MN-SRC-000015."
+   "verified_live": "2026-12-05 (search result: Boston College page quotes the passage and notes the proof interpolated as Euclid X.117). Cycle 4: the Jenkinson translation of I.23 was fetched live separately — see MN-SRC-000015.",
+   "supports_theorems": [
+    "MN-THM-000002"
+   ],
+   "source_type": "critical_edition"
   },
   {
    "id": "MN-SRC-000005",
@@ -88,7 +104,11 @@
    "date": "unknown (interpolation; date unknown)",
    "peer_reviewed": "no",
    "source_party": "Euclidean tradition / Heiberg edition",
-   "verified_live": "2026-12-05 (secondary-source-only, Cycle 4: Boston College page states the interpolation note; Sangalli 2009 / arXiv:2501.08708 report Heiberg's Appendix 27 relegation; Heath Vol. 3 NOT read verbatim; Joyce Book X contents fetch inconclusive on X.115 — see cycle-04-log.md)"
+   "verified_live": "2026-12-05 (secondary-source-only, Cycle 4: Boston College page states the interpolation note; Sangalli 2009 / arXiv:2501.08708 report Heiberg's Appendix 27 relegation; Heath Vol. 3 NOT read verbatim; Joyce Book X contents fetch inconclusive on X.115 — see cycle-04-log.md)",
+   "supports_theorems": [
+    "MN-THM-000002"
+   ],
+   "source_type": "critical_edition"
   },
   {
    "id": "MN-SRC-000006",
@@ -104,7 +124,11 @@
    "date": "1737 (presented); 1744 (published)",
    "peer_reviewed": "unknown",
    "source_party": "Euler / St. Petersburg Academy",
-   "verified_live": "2026-12-05 (search result: EMS page confirms date, title and Theorem 19, divergence of the sum of reciprocals of the primes)"
+   "verified_live": "2026-12-05 (search result: EMS page confirms date, title and Theorem 19, divergence of the sum of reciprocals of the primes)",
+   "supports_theorems": [
+    "MN-THM-000001"
+   ],
+   "source_type": "other"
   },
   {
    "id": "MN-SRC-000007",
@@ -118,7 +142,11 @@
    "date": "1955",
    "peer_reviewed": "yes",
    "source_party": "Fürstenberg / American Mathematical Monthly",
-   "verified_live": "2026-12-05 (search result: Auckland PDF reproduces the paper in full, p. 353)"
+   "verified_live": "2026-12-05 (search result: Auckland PDF reproduces the paper in full, p. 353)",
+   "supports_theorems": [
+    "MN-THM-000001"
+   ],
+   "source_type": "peer_reviewed_journal"
   },
   {
    "id": "MN-SRC-000008",
@@ -133,7 +161,14 @@
    "peer_reviewed": "no",
    "source_party": "Mathlib community",
    "verified_live": "2026-12-05 (local grep at pinned rev; public per-file doc URLs not yet verified live — see model README gap note)",
-   "note": "Formal source, not literature. Used as the second independent source for every theorem's PROVED status (independent formal check by a different party from the original authors) and as the evidence for dimension 3."
+   "note": "Formal source, not literature. Used as the second independent source for every theorem's PROVED status (independent formal check by a different party from the original authors) and as the evidence for dimension 3.",
+   "supports_theorems": [
+    "MN-THM-000001",
+    "MN-THM-000002",
+    "MN-THM-000003",
+    "MN-THM-000004"
+   ],
+   "source_type": "repo"
   },
   {
    "id": "MN-SRC-000009",
@@ -147,7 +182,11 @@
    "date": "unknown",
    "peer_reviewed": "no",
    "source_party": "UT Austin course text",
-   "verified_live": "2026-12-05 (search result: page states the formula and the induction treatment)"
+   "verified_live": "2026-12-05 (search result: page states the formula and the induction treatment)",
+   "supports_theorems": [
+    "MN-THM-000003"
+   ],
+   "source_type": "lecture_notes"
   },
   {
    "id": "MN-SRC-000010",
@@ -161,7 +200,11 @@
    "date": "unknown",
    "peer_reviewed": "no",
    "source_party": "ProofWiki community",
-   "verified_live": "2026-12-05 (search result: page lists Prop 20 as Euclid's Theorem)"
+   "verified_live": "2026-12-05 (search result: page lists Prop 20 as Euclid's Theorem)",
+   "supports_theorems": [
+    "MN-THM-000001"
+   ],
+   "source_type": "wiki"
   },
   {
    "id": "MN-SRC-000011",
@@ -175,7 +218,11 @@
    "date": "1882",
    "peer_reviewed": "no",
    "source_party": "Todhunter edition (independent edition from Heath-Joyce)",
-   "verified_live": "2026-12-05 (search result: archive text contains Props I.47 and I.48 in full)"
+   "verified_live": "2026-12-05 (search result: archive text contains Props I.47 and I.48 in full)",
+   "supports_theorems": [
+    "MN-THM-000004"
+   ],
+   "source_type": "published_monograph"
   },
   {
    "id": "MN-SRC-000012",
@@ -189,7 +236,11 @@
    "date": "unknown",
    "peer_reviewed": "no",
    "source_party": "Corry / Tel Aviv University",
-   "verified_live": "2026-12-05 (search result: page states Heath justifies the step by I.47)"
+   "verified_live": "2026-12-05 (search result: page states Heath justifies the step by I.47)",
+   "supports_theorems": [
+    "MN-THM-000002"
+   ],
+   "source_type": "other"
   },
   {
    "id": "MN-SRC-000013",
@@ -203,7 +254,11 @@
    "date": "unknown",
    "peer_reviewed": "no",
    "source_party": "Oscar Levin / OpenMathBooks",
-   "verified_live": "2026-12-05 (fetched live, Cycle 4: §4.3 verified verbatim — 'the triangular numbers, the sum of the first n positive integers, have closed formula T_n = n(n+1)/2'; subsection 'Summing Arithmetic Sequences: Reverse and Add' derives 2 T_n = n(n+1), 'Solving for T_n gives us, T_n = n(n+1)/2, as expected.')"
+   "verified_live": "2026-12-05 (fetched live, Cycle 4: §4.3 verified verbatim — 'the triangular numbers, the sum of the first n positive integers, have closed formula T_n = n(n+1)/2'; subsection 'Summing Arithmetic Sequences: Reverse and Add' derives 2 T_n = n(n+1), 'Solving for T_n gives us, T_n = n(n+1)/2, as expected.')",
+   "supports_theorems": [
+    "MN-THM-000003"
+   ],
+   "source_type": "textbook"
   },
   {
    "id": "MN-SRC-000014",
@@ -217,7 +272,11 @@
    "date": "2016",
    "peer_reviewed": "no",
    "source_party": "OpenStax / Strang & Herman",
-   "verified_live": "2026-12-05 (fetched live, Cycle 4: §5.1 'Rule: Sums and Powers of Integers' verified verbatim — 'The sum of n integers is given by ∑_{i=1}^n i = 1+2+⋯+n = n(n+1)/2.'; statement only)"
+   "verified_live": "2026-12-05 (fetched live, Cycle 4: §5.1 'Rule: Sums and Powers of Integers' verified verbatim — 'The sum of n integers is given by ∑_{i=1}^n i = 1+2+⋯+n = n(n+1)/2.'; statement only)",
+   "supports_theorems": [
+    "MN-THM-000003"
+   ],
+   "source_type": "textbook"
   },
   {
    "id": "MN-SRC-000015",
@@ -231,7 +290,11 @@
    "date": "c. 350 BCE",
    "peer_reviewed": "no",
    "source_party": "Aristotle / Jenkinson translation",
-   "verified_live": "2026-12-05 (fetched live, Cycle 4: I.23 Jenkinson text verified verbatim — 'Translated by A. J. Jenkinson, Book I, Chapter 23'; diagonal incommensurate, odd numbers equal to evens if commensurate supposed; Bekker numbers not displayed on the fetched page)"
+   "verified_live": "2026-12-05 (fetched live, Cycle 4: I.23 Jenkinson text verified verbatim — 'Translated by A. J. Jenkinson, Book I, Chapter 23'; diagonal incommensurate, odd numbers equal to evens if commensurate supposed; Bekker numbers not displayed on the fetched page)",
+   "supports_theorems": [
+    "MN-THM-000002"
+   ],
+   "source_type": "critical_edition"
   }
  ],
  "contributors": [
@@ -2319,7 +2382,16 @@
    "timestamp": "2026-12-05T17:46:00Z",
    "worker_id": "muse-subagent-banzai",
    "duration_seconds": 55.8,
-   "status": "FORMALLY VERIFIED"
+   "status": "FORMALLY VERIFIED",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-05",
+     "by": "MN-AGT-000001",
+     "reason": "Initial entry in the relational model (Step 1). Revision history added Cycle 6: MN-VRF records previously carried none, contrary to spec §3.1.",
+     "changes": "Created."
+    }
+   ]
   },
   {
    "id": "MN-VRF-000002",
@@ -2343,7 +2415,16 @@
    "timestamp": "2026-12-05T17:46:00Z",
    "worker_id": "muse-subagent-banzai",
    "duration_seconds": 55.8,
-   "status": "FORMALLY VERIFIED"
+   "status": "FORMALLY VERIFIED",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-05",
+     "by": "MN-AGT-000001",
+     "reason": "Initial entry in the relational model (Step 1). Revision history added Cycle 6: MN-VRF records previously carried none, contrary to spec §3.1.",
+     "changes": "Created."
+    }
+   ]
   },
   {
    "id": "MN-VRF-000003",
@@ -2367,7 +2448,16 @@
    "timestamp": "2026-12-05T17:46:00Z",
    "worker_id": "muse-subagent-banzai",
    "duration_seconds": 55.8,
-   "status": "FORMALLY VERIFIED"
+   "status": "FORMALLY VERIFIED",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-05",
+     "by": "MN-AGT-000001",
+     "reason": "Initial entry in the relational model (Step 1). Revision history added Cycle 6: MN-VRF records previously carried none, contrary to spec §3.1.",
+     "changes": "Created."
+    }
+   ]
   },
   {
    "id": "MN-VRF-000004",
@@ -2391,7 +2481,16 @@
    "timestamp": "2026-12-05T17:46:00Z",
    "worker_id": "muse-subagent-banzai",
    "duration_seconds": 55.8,
-   "status": "FORMALLY VERIFIED"
+   "status": "FORMALLY VERIFIED",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-05",
+     "by": "MN-AGT-000001",
+     "reason": "Initial entry in the relational model (Step 1). Revision history added Cycle 6: MN-VRF records previously carried none, contrary to spec §3.1.",
+     "changes": "Created."
+    }
+   ]
   },
   {
    "id": "MN-VRF-000005",
@@ -2415,7 +2514,16 @@
    "timestamp": "2026-12-05T17:46:00Z",
    "worker_id": "muse-subagent-banzai",
    "duration_seconds": 55.8,
-   "status": "FORMALLY VERIFIED"
+   "status": "FORMALLY VERIFIED",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-05",
+     "by": "MN-AGT-000001",
+     "reason": "Initial entry in the relational model (Step 1). Revision history added Cycle 6: MN-VRF records previously carried none, contrary to spec §3.1.",
+     "changes": "Created."
+    }
+   ]
   },
   {
    "id": "MN-VRF-000006",
@@ -2436,7 +2544,16 @@
    "worker_id": "muse-subagent-banzai",
    "duration_seconds": 0,
    "status": "FORMALLY VERIFIED",
-   "note": "Kept as a separate run record so the smoke test is never confused with the VerifyClassics runs (MN-VRF-000001–000005)."
+   "note": "Kept as a separate run record so the smoke test is never confused with the VerifyClassics runs (MN-VRF-000001–000005).",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-05",
+     "by": "MN-AGT-000001",
+     "reason": "Initial entry in the relational model (Step 1). Revision history added Cycle 6: MN-VRF records previously carried none, contrary to spec §3.1.",
+     "changes": "Created."
+    }
+   ]
   }
  ],
  "dependencies": [
@@ -2626,6 +2743,264 @@
      "changes": "Created."
     }
    ]
+  }
+ ],
+ "record_manifest": {
+  "theorems": {
+   "count": 4,
+   "first_id": "MN-THM-000001",
+   "last_id": "MN-THM-000004",
+   "ids": [
+    "MN-THM-000001",
+    "MN-THM-000002",
+    "MN-THM-000003",
+    "MN-THM-000004"
+   ],
+   "contiguous_from_1": true
+  },
+  "proofs": {
+   "count": 12,
+   "first_id": "MN-PRF-000001",
+   "last_id": "MN-PRF-000012",
+   "ids": [
+    "MN-PRF-000001",
+    "MN-PRF-000002",
+    "MN-PRF-000003",
+    "MN-PRF-000004",
+    "MN-PRF-000005",
+    "MN-PRF-000006",
+    "MN-PRF-000007",
+    "MN-PRF-000008",
+    "MN-PRF-000009",
+    "MN-PRF-000010",
+    "MN-PRF-000011",
+    "MN-PRF-000012"
+   ],
+   "contiguous_from_1": true
+  },
+  "formal_proofs": {
+   "count": 5,
+   "first_id": "MN-FML-000001",
+   "last_id": "MN-FML-000005",
+   "ids": [
+    "MN-FML-000001",
+    "MN-FML-000002",
+    "MN-FML-000003",
+    "MN-FML-000004",
+    "MN-FML-000005"
+   ],
+   "contiguous_from_1": true
+  },
+  "verification_runs": {
+   "count": 6,
+   "first_id": "MN-VRF-000001",
+   "last_id": "MN-VRF-000006",
+   "ids": [
+    "MN-VRF-000001",
+    "MN-VRF-000002",
+    "MN-VRF-000003",
+    "MN-VRF-000004",
+    "MN-VRF-000005",
+    "MN-VRF-000006"
+   ],
+   "contiguous_from_1": true
+  },
+  "sources": {
+   "count": 15,
+   "first_id": "MN-SRC-000001",
+   "last_id": "MN-SRC-000015",
+   "ids": [
+    "MN-SRC-000001",
+    "MN-SRC-000002",
+    "MN-SRC-000003",
+    "MN-SRC-000004",
+    "MN-SRC-000005",
+    "MN-SRC-000006",
+    "MN-SRC-000007",
+    "MN-SRC-000008",
+    "MN-SRC-000009",
+    "MN-SRC-000010",
+    "MN-SRC-000011",
+    "MN-SRC-000012",
+    "MN-SRC-000013",
+    "MN-SRC-000014",
+    "MN-SRC-000015"
+   ],
+   "contiguous_from_1": true
+  }
+ },
+ "tombstones": [
+  {
+   "record": "NQE Theorem 8.7",
+   "removed_date": "2026-12-05",
+   "removed_by": "Jake Riley",
+   "reason": "Pulled from the MATHNET collection pending human review; its only evidence was SymPy (computer algebra), not a formal Lean verification and not human-refereed.",
+   "status": "withdrawn-pending-human-review",
+   "note": "No MN- record was ever minted for it, so nothing was deleted from the model — it was never admitted. This tombstone exists so the removal is on the record."
+  }
+ ],
+ "revision_chain": [
+  {
+   "record_id": "MN-THM-000001",
+   "version": 1,
+   "prev_revision_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+   "record_sha256": "a16f58e508dbcc6951a80cb992e01ce7ccaf388431b57ea7907997c15c0cd6c8"
+  },
+  {
+   "record_id": "MN-THM-000002",
+   "version": 2,
+   "prev_revision_sha256": "a16f58e508dbcc6951a80cb992e01ce7ccaf388431b57ea7907997c15c0cd6c8",
+   "record_sha256": "8318bcd9eb0d06b88c84d61e80dfcb8ebdf003508f416d2beab6b36399dcc7d0"
+  },
+  {
+   "record_id": "MN-THM-000003",
+   "version": 2,
+   "prev_revision_sha256": "8318bcd9eb0d06b88c84d61e80dfcb8ebdf003508f416d2beab6b36399dcc7d0",
+   "record_sha256": "76cbd9b716ba968dc33d8db8e27b9c44a6eed59853b5d9cbc0449361b81457af"
+  },
+  {
+   "record_id": "MN-THM-000004",
+   "version": 2,
+   "prev_revision_sha256": "76cbd9b716ba968dc33d8db8e27b9c44a6eed59853b5d9cbc0449361b81457af",
+   "record_sha256": "00316853fa9a1d5207dd11fecc99bed450857f201e3f3d247ce6a9b28fb9d58f"
+  },
+  {
+   "record_id": "MN-PRF-000001",
+   "version": 1,
+   "prev_revision_sha256": "00316853fa9a1d5207dd11fecc99bed450857f201e3f3d247ce6a9b28fb9d58f",
+   "record_sha256": "8e61b22ee23239a3d2644dd065d378429f4523ec3c90068fbd9b9b1d1ddd962f"
+  },
+  {
+   "record_id": "MN-PRF-000002",
+   "version": 1,
+   "prev_revision_sha256": "8e61b22ee23239a3d2644dd065d378429f4523ec3c90068fbd9b9b1d1ddd962f",
+   "record_sha256": "afe7fbffc37cb4cead20127ad5cf0c5f613f41a9acdbbd4d879afa3178487c46"
+  },
+  {
+   "record_id": "MN-PRF-000003",
+   "version": 1,
+   "prev_revision_sha256": "afe7fbffc37cb4cead20127ad5cf0c5f613f41a9acdbbd4d879afa3178487c46",
+   "record_sha256": "d4f675ad08ab86a67bed1713504de5b42208de0a1ecb7730ce960d65d4b744e1"
+  },
+  {
+   "record_id": "MN-PRF-000004",
+   "version": 1,
+   "prev_revision_sha256": "d4f675ad08ab86a67bed1713504de5b42208de0a1ecb7730ce960d65d4b744e1",
+   "record_sha256": "008bc23085d9d0b234948f7fb3bc7acdcfffdbc3357936f7757ebe05a542fd20"
+  },
+  {
+   "record_id": "MN-PRF-000005",
+   "version": 1,
+   "prev_revision_sha256": "008bc23085d9d0b234948f7fb3bc7acdcfffdbc3357936f7757ebe05a542fd20",
+   "record_sha256": "8587654a4fc4c4269e416c73e35ec570f25baa06b091382901623a4bc8aa7f7e"
+  },
+  {
+   "record_id": "MN-PRF-000006",
+   "version": 1,
+   "prev_revision_sha256": "8587654a4fc4c4269e416c73e35ec570f25baa06b091382901623a4bc8aa7f7e",
+   "record_sha256": "4dfec25aa84747d888718a94100019864e4b432d579d16f853c7a68bd5af1e84"
+  },
+  {
+   "record_id": "MN-PRF-000007",
+   "version": 1,
+   "prev_revision_sha256": "4dfec25aa84747d888718a94100019864e4b432d579d16f853c7a68bd5af1e84",
+   "record_sha256": "b93d8751e21553acab3d0a86110d0122d345d5fa2fbe67a6647174c3eba9f869"
+  },
+  {
+   "record_id": "MN-PRF-000008",
+   "version": 1,
+   "prev_revision_sha256": "b93d8751e21553acab3d0a86110d0122d345d5fa2fbe67a6647174c3eba9f869",
+   "record_sha256": "7f339dc007ef3559edacdd627f8bd06b456f809336dc11fc1bcee10d598f9088"
+  },
+  {
+   "record_id": "MN-PRF-000009",
+   "version": 1,
+   "prev_revision_sha256": "7f339dc007ef3559edacdd627f8bd06b456f809336dc11fc1bcee10d598f9088",
+   "record_sha256": "8a44942edbb2a0e3367689a63d6bff9ee8c7e4b82d9542a93563146493800dac"
+  },
+  {
+   "record_id": "MN-PRF-000010",
+   "version": 1,
+   "prev_revision_sha256": "8a44942edbb2a0e3367689a63d6bff9ee8c7e4b82d9542a93563146493800dac",
+   "record_sha256": "98d79e457ca4ca124aa1bb0ec9b4cfb1aa233fc8d53fe37f641a64fcd3890ac2"
+  },
+  {
+   "record_id": "MN-PRF-000011",
+   "version": 1,
+   "prev_revision_sha256": "98d79e457ca4ca124aa1bb0ec9b4cfb1aa233fc8d53fe37f641a64fcd3890ac2",
+   "record_sha256": "dbb947fbcff6ede92457efb889fdde2fafaeb76fb7a2a7bb56e14ff8ea4a9c50"
+  },
+  {
+   "record_id": "MN-PRF-000012",
+   "version": 1,
+   "prev_revision_sha256": "dbb947fbcff6ede92457efb889fdde2fafaeb76fb7a2a7bb56e14ff8ea4a9c50",
+   "record_sha256": "38ad5c1c52e9c30da0983d7796a6fe416abe0ba046eac8e331996513d4c0c720"
+  },
+  {
+   "record_id": "MN-FML-000001",
+   "version": 1,
+   "prev_revision_sha256": "38ad5c1c52e9c30da0983d7796a6fe416abe0ba046eac8e331996513d4c0c720",
+   "record_sha256": "e057ac3e583860de1c42f21367c005fbc2031f183bf73efc4ce1ef4f43d0dc7b"
+  },
+  {
+   "record_id": "MN-FML-000002",
+   "version": 1,
+   "prev_revision_sha256": "e057ac3e583860de1c42f21367c005fbc2031f183bf73efc4ce1ef4f43d0dc7b",
+   "record_sha256": "3f0a254e94bc01536937705ca3a4a6ec81239852bd88f4a867f135725fc49888"
+  },
+  {
+   "record_id": "MN-FML-000003",
+   "version": 1,
+   "prev_revision_sha256": "3f0a254e94bc01536937705ca3a4a6ec81239852bd88f4a867f135725fc49888",
+   "record_sha256": "a847e152cc23ec2ce916a9ec09881d2f0222032fe5bbcf1ed79b2cbdf8dc9afd"
+  },
+  {
+   "record_id": "MN-FML-000004",
+   "version": 1,
+   "prev_revision_sha256": "a847e152cc23ec2ce916a9ec09881d2f0222032fe5bbcf1ed79b2cbdf8dc9afd",
+   "record_sha256": "78a933c30ca509620c11fe1d05d6a14d9e2e29629cbca419dddca332ccb4af9c"
+  },
+  {
+   "record_id": "MN-FML-000005",
+   "version": 1,
+   "prev_revision_sha256": "78a933c30ca509620c11fe1d05d6a14d9e2e29629cbca419dddca332ccb4af9c",
+   "record_sha256": "cca09dd47b32e5cfe6a4e3d2c7a0c57fcb29e1d3ed61450a05bbd609fb82dee7"
+  },
+  {
+   "record_id": "MN-VRF-000001",
+   "version": 1,
+   "prev_revision_sha256": "cca09dd47b32e5cfe6a4e3d2c7a0c57fcb29e1d3ed61450a05bbd609fb82dee7",
+   "record_sha256": "95e9881e981e7ba36414fac7813290e574853fe2c2d1a64c1c2572d47cd77fd7"
+  },
+  {
+   "record_id": "MN-VRF-000002",
+   "version": 1,
+   "prev_revision_sha256": "95e9881e981e7ba36414fac7813290e574853fe2c2d1a64c1c2572d47cd77fd7",
+   "record_sha256": "f0772daad5cb53b5d4a2aea7af2f1c11a173874e97f692f75ed5640765439c00"
+  },
+  {
+   "record_id": "MN-VRF-000003",
+   "version": 1,
+   "prev_revision_sha256": "f0772daad5cb53b5d4a2aea7af2f1c11a173874e97f692f75ed5640765439c00",
+   "record_sha256": "e260fb0882f479e23d4c1bd181ae2f7f55d420c5aa9c0950fe658c3f43f34872"
+  },
+  {
+   "record_id": "MN-VRF-000004",
+   "version": 1,
+   "prev_revision_sha256": "e260fb0882f479e23d4c1bd181ae2f7f55d420c5aa9c0950fe658c3f43f34872",
+   "record_sha256": "9307434f4b339292562a8bec6daf542feea4bcd36f9f3060ec43db9eedcdd2dd"
+  },
+  {
+   "record_id": "MN-VRF-000005",
+   "version": 1,
+   "prev_revision_sha256": "9307434f4b339292562a8bec6daf542feea4bcd36f9f3060ec43db9eedcdd2dd",
+   "record_sha256": "fcb19ec94bd1f6a57efd75d18f5d29e09e895f84c79168b6ed220ab285e41a4d"
+  },
+  {
+   "record_id": "MN-VRF-000006",
+   "version": 1,
+   "prev_revision_sha256": "fcb19ec94bd1f6a57efd75d18f5d29e09e895f84c79168b6ed220ab285e41a4d",
+   "record_sha256": "1819a080410a75bacd36df2a5a44c15395d17dbca273ffef65fdfd4c76d2c944"
   }
  ]
 }

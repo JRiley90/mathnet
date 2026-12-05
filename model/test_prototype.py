@@ -41,15 +41,20 @@ Checks (backlog MN-BL-02):
       search) contain all 4 theorem legacy ids; no duplicate MN- IDs
       or proof ids in PROOFS.
   R9  Footer surfaces the latest Lean verification re-run from
-      lean-test/runs/latest.json (result + run file), so a non-PASS
-      latest run is visible, never hidden behind a stale "verified".
+      lean-test/runs/latest.json — result, run file, run_finished_utc
+      and verify_file_sha256 prefix must match latest.json EXACTLY.
+      If the latest run is ERROR/FAIL, the page must also carry the
+      prominent top-of-page banner (and must not carry one when the
+      latest run is PASS). If latest.json is missing, malformed or
+      SHA-mismatched, R9 FAILS (the generator refuses to ship in
+      that case — see build_prototype.py step 12b).
 """
 import json
 import re
 import sys
 from pathlib import Path
 
-HTML = sys.argv[1] if len(sys.argv) > 1 else "generated-prototype-v8.html"
+HTML = sys.argv[1] if len(sys.argv) > 1 else "generated-prototype-v9.html"
 MODEL = sys.argv[2] if len(sys.argv) > 2 else "mathnet-model-v1.json"
 
 DIM_LABELS = [
@@ -282,6 +287,12 @@ try:
           f"mnIds={mn_ids}")
 
     # --- R9: footer surfaces the latest Lean verification re-run ---
+    # Exact equality with latest.json: result, run file,
+    # run_finished_utc and verify_file_sha256 prefix. Banner
+    # presence must match the result: present iff ERROR/FAIL.
+    # Missing / malformed / SHA-mismatched latest.json FAILS R9
+    # (the generator refuses to ship in that case, so a committed
+    # page that fails R9 here is stale or hand-edited).
     latest_path = (Path(MODEL).resolve().parent.parent / "lean-test"
                    / "runs" / "latest.json")
     r9_ok = False
@@ -290,18 +301,60 @@ try:
         latest = json.loads(latest_path.read_text(encoding="utf-8"))
         run_result = latest.get("result")
         run_file = latest.get("run_file")
+        run_when = latest.get("run_finished_utc")
+        lat_env = latest.get("environment", {})
+        lat_sha = str(lat_env.get("verify_file_sha256", ""))
+        model_env = model.get("environment", {})
+        disk_sha = ""
+        for _field, _rel in (("verify_file_sha256",
+                              model_env.get("verify_file")),
+                             ("test_file_sha256",
+                              model_env.get("test_file"))):
+            if _rel:
+                import hashlib as _hl
+                disk_sha = _hl.sha256(
+                    (Path(MODEL).resolve().parent.parent / _rel
+                     ).read_bytes()).hexdigest()
+                if not (lat_env.get(_field) == model_env.get(_field)
+                        == disk_sha):
+                    raise ValueError(
+                        f"latest.json {_field} mismatch: latest="
+                        f"{str(lat_env.get(_field))[:12]} model="
+                        f"{str(model_env.get(_field))[:12]} "
+                        f"disk={disk_sha[:12]}")
         fm9 = re.search(
             r"Latest Lean verification re-run: <strong>(PASS|FAIL|ERROR)</strong>"
-            r" — (\S+) \(", html)
-        if fm9 and fm9.group(1) == run_result and fm9.group(2) == run_file:
+            r" — (\S+) \([^;]+; run_finished_utc ([^;]+); "
+            r"verify_file_sha256 ([0-9a-f]{12})",
+            html)
+        banner_m = re.search(
+            r'<div id="lean-check-banner"[^>]*>.*?Latest automated Lean '
+            r"check: <strong>(PASS|FAIL|ERROR)</strong> \(([^)]+)\)"
+            r" — verification status unconfirmed",
+            html, re.S)
+        banner_ok = ((run_result in ("FAIL", "ERROR"))
+                     == bool(banner_m))
+        if (fm9 and fm9.group(1) == run_result
+                and fm9.group(2) == run_file
+                and fm9.group(3) == run_when
+                and lat_sha.startswith(fm9.group(4))
+                and banner_ok):
             r9_ok = True
-            r9_detail = f"footer shows {run_result} — {run_file}"
+            r9_detail = (f"footer shows {run_result} — {run_file} "
+                         f"({run_when}, sha {fm9.group(4)}…); "
+                         f"banner {'present' if banner_m else 'absent'} "
+                         f"as required for {run_result}")
         else:
-            r9_detail = (f"latest.json result={run_result} file={run_file}; "
-                         f"footer match={fm9.groups() if fm9 else 'NOT FOUND'}")
+            r9_detail = (f"latest.json result={run_result} file={run_file} "
+                         f"when={run_when} sha={lat_sha[:12]}; footer="
+                         f"{fm9.groups() if fm9 else 'NOT FOUND'}; "
+                         f"banner={'present' if banner_m else 'absent'} "
+                         f"(required iff FAIL/ERROR)")
     except (OSError, ValueError) as e:
-        r9_detail = f"latest.json unreadable ({latest_path}): {e}"
-    check("R9 footer surfaces latest Lean re-run (result + run file from latest.json)",
+        r9_detail = f"latest.json unreadable or mismatched ({latest_path}): {e}"
+    check("R9 footer latest Lean re-run matches latest.json exactly "
+          "(result + run file + run_finished_utc + sha prefix; banner "
+          "iff FAIL/ERROR)",
           r9_ok, r9_detail)
 except Exception as exc:  # the suite fails with a named check, never crashes
     check("suite_error", False, f"{type(exc).__name__}: {exc}")

@@ -19,6 +19,18 @@ MN-BL-05 done (sources verified live, see below); pipeline v3 +
 generated-HTML suite hardened per Gemini's Cycle 3 challenge;
 MN-BL-13 added (CI / pre-commit wiring, future).
 
+Cycle 6 (5 Dec 2026, Directive v2.0): Gemini Cycle 5 challenge
+implemented — test-suite blind spots closed (T9–T13, MN-BL-15,
+done); pipeline v4 (ERROR/FAIL hardening, atomic latest.json,
+subset-only Test.lean gate, 55 unit tests); R9 error-state policy
+with banner + fail-loud generator, prototype v9; MN-BL-05 re-marked
+done (partial) with Appendix 27 split out as MN-BL-14 (blocked —
+Heath Vol. 3 NOT ACCESSIBLE); check_committed_html.py added as the
+MN-BL-13 precursor (CI itself still todo). Cycle 4's self-reports
+were NOT certified by Gemini (files not in evidence in its chat) —
+Cycle 6 ships a pasteable evidence pack (cycle-06-evidence-pack.md)
+so Cycle 7 can certify from the actual files.
+
 Frozen spec: `02-technical-specification.md` — amended only as
 recorded in its §0 scope-change log (Cycle 3: §§3.6/4.5 MN-VRF reserve
 policy, Jake authorised ~8:43pm; Cycle 4: §§3.2.5/3.6/4.5 failure-vs-
@@ -75,6 +87,24 @@ logs use the v2.0 labels; nothing in this backlog certifies itself.)
   RESOLVED Cycle 3, 5 Dec 2026 ~8:45pm: spec §§3.6/4.5 amended in
   place, §0 scope-change entry added, Jake authorised via "do what
   you suggest best").
+- **Cycle 6 update (5 Dec 2026, Directive v2.0):**
+  pipeline v4 per Gemini's Cycle 5 challenge — negative return
+  codes and 137/143 are infrastructure ERROR, not FAIL; missing
+  `.olean` cache detected upfront (ERROR, Lean runs skipped);
+  FAIL keeps precedence over ERROR for sorry/sorryAx and SHA
+  mismatch (unit-tested); axiom parsing skipped, not failed, when
+  a Lean run does not complete; latest.json written atomically
+  (tmp + os.replace); consecutive ERRORs counted, >=3 consecutive
+  timeouts on the same pinned SHA escalates as a logged BLOCKER;
+  mint_decision computed in code (only a genuine FAIL on a
+  currently-verified proof requires a mint — the pipeline still
+  never mints and never edits the model; the operator mint remains
+  an open control gap, recorded in cycle-06-log.md); Test.lean
+  axiom gate is subset-only (exact-match check REMOVED). 55 unit
+  tests, all passing (29 in Cycle 4 + 26 new Cycle 6, incl. real-
+  subprocess timeout / missing-binary / SIGKILL tests and the
+  atomic-write + no-model-touch invariant test). Full pipeline
+  re-run PASS, 20 checks, run-20261205T214403561977Z.json.
 - **Cycle 4 update (5 Dec 2026, first cycle under Directive v2.0):**
   pipeline v3 per Gemini's Cycle 3 challenge — failure vs
   infrastructure error split (genuine failure: result FAIL, mints
@@ -124,6 +154,21 @@ logs use the v2.0 labels; nothing in this backlog certifies itself.)
   13): the generator runs the suite on its output and exits
   non-zero on failure; a full generator re-run produced a
   byte-identical v7 (SHA-256 `69b97e71…c8c0a10`), so no v8.
+- **Cycle 6 update (5 Dec 2026, Directive v2.0):**
+  R9 hardened per Gemini's Cycle 5 challenge — footer latest-run
+  line must match latest.json EXACTLY (result + run file +
+  run_finished_utc + verify_file_sha256 prefix); banner presence
+  must match the result (present iff FAIL/ERROR); missing /
+  malformed / SHA-mismatched latest.json FAILS R9, and the
+  generator FAILS LOUDLY and ships nothing in that case (exit 1,
+  proven by break test). ERROR-latest break test proven: banner
+  rendered, footer count qualified, R9 PASS. Prototype v9
+  (75,126 bytes, SHA-256 d47f6ad570fa3d1971903be82e7f0e3ea76c26e6ebf7226353fcf6c882d82bfd),
+  R0–R9 ALL PASS. Standalone committed-HTML freshness check
+  added (`model/check_committed_html.py`, pre-commit/CI-ready;
+  CI itself is still MN-BL-13, not claimed done). Live artifact
+  is still v7 — v7 has no latest-run line and is pre-latest-
+  run-line; v8/v9 are generated on disk only, NOT deployed.
 - **Cycle 4 update (5 Dec 2026, first cycle under Directive v2.0):**
   relabelled accurately — this is a generated-HTML **code/data**
   suite, NOT a rendered-page suite (it cannot see 390px layout or
@@ -215,7 +260,8 @@ logs use the v2.0 labels; nothing in this backlog certifies itself.)
   the collection's weakest PROVED label is still thin (Cycle 2).
 
 ## MN-BL-05 — Independently re-verify Gemini-sourced history claims
-- **Status:** done (Cycle 4, 5 Dec 2026 — see `cycle-04-log.md`)
+- **Status:** done (partial) — RE-MARKED Cycle 6, 5 Dec 2026 (see `cycle-06-log.md`). It was marked "done" in Cycle 4 while Appendix 27 remained secondary-source-only (Heath Vol. 3 NOT ACCESSIBLE). That was an overstatement: the I.47/I.48 and Aristotle I.23 parts are done and verified; the Appendix 27 part is NOT done and is now its own tracked item, MN-BL-14, with its blocker stated. MN-BL-05 returns to fully done only when MN-BL-14 is verified.
+- **Cycle 4 status (superseded by the Cycle 6 re-mark above):** done (Cycle 4, 5 Dec 2026 — see `cycle-04-log.md`)
 - **Outcome:** all three history claims re-verified live against
   recognised editions. Joyce I.47 + I.48 (MN-SRC-000002/000003)
   moved to the canonical aleph0.clarku.edu URLs and verified
@@ -405,8 +451,77 @@ logs use the v2.0 labels; nothing in this backlog certifies itself.)
   instead of after a full Lean run.
 - **Test procedure:** `python3 test_verify_pipeline.py` exits 0.
 
+## MN-BL-14 — Verify Heath Vol. 3, Book X Appendix 27, locally
+- **Status:** blocked — Heath Vol. 3 NOT ACCESSIBLE (split out of
+  MN-BL-05, Cycle 6, 5 Dec 2026 — see `cycle-06-log.md`)
+- **Problem:** The √2 record's Appendix 27 claim (Euclid, Elements,
+  Book X, Appendix 27, formerly Proposition 117, a later
+  interpolation relegated by Heiberg) rests on secondary sources
+  only: Sangalli, *Pythagoras' Revenge* (2009) and arXiv:2501.08708
+  report Heiberg's relegation, but Heath Vol. 3 was NOT read
+  verbatim (Internet Archive bookreader could not be browsed
+  directly) and a live fetch of Joyce's Book X contents page could
+  not confirm that Book X ends at Prop. X.115. The model records
+  this honestly (MN-SRC-000005 publication_reference says
+  SECONDARY-SOURCE-ONLY), but the claim must not be presented as
+  primary-source-verified until Vol. 3 is checked.
+- **Proposed improvement:** obtain Heath Vol. 3 (Internet Archive
+  download, library copy, or another verifiable edition) and read
+  the Appendix 27 passage verbatim; record the exact wording,
+  page, and edition in MN-SRC-000005, and only then remove the
+  secondary-source-only note. If Vol. 3 cannot be obtained, record
+  the best available alternative edition explicitly — do not
+  upgrade the claim on secondary evidence.
+- **Expected benefit:** closes the last known secondary-only claim
+  in the collection; MN-BL-05 returns to fully done.
+- **Effort:** low–medium. **Risk:** low. **Dependencies:** access
+  to Heath Vol. 3 or an equivalent verifiable edition.
+- **Test procedure:** verbatim passage quoted from the named
+  edition with page/edition recorded; model + audit updated.
+
+## MN-BL-15 — Model integrity tests T9–T13 (test-suite blind spots)
+- **Status:** done (Cycle 6, 5 Dec 2026 — see `cycle-06-log.md`)
+- **Outcome:** `model/test_model.py` extended with T9–T13, ALL
+  TESTS PASS, each proven by a deliberate-break test (wrong-party
+  source swap, dropped proof 12→11, raw-URL / MN-SRC-999999 /
+  Mathlib-repo publication references, dummy 64-hex SHAs, missing
+  latest.json): T9 source↔theorem binding via
+  `supports_theorems` (new per-source field) + verified formal
+  proofs must have a passing MN-VRF; T10 append-only integrity
+  (record_manifest counts, contiguous MN-PRF/MN-VRF ids,
+  revision_history 1..n, revision_chain hash chain recomputation,
+  dated NQE 8.7 tombstone); T11 publication-reference integrity
+  (MN-SRC key + canonical URL; "present" peer review needs
+  source_type peer_reviewed_journal / published_monograph /
+  critical_edition — new per-source field); T12 latest-run
+  freshness (latest.json result/SHAs vs model AND on-disk files);
+  T13 statement/author/date integrity + dependency endpoints.
+  Model data added: `supports_theorems` + `source_type` on all 15
+  sources, `record_manifest`, `tombstones`, `revision_chain`
+  (27 entries). Gap found and fixed in the cycle: the six MN-VRF
+  records carried no `revision_history` at all (spec §3.1 says
+  every record carries one) — v1 entries added, chain recomputed.
+  Open gaps recorded, not claimed done: the revision chain covers
+  record versions, not full prior-version content (a tampered
+  earlier version is caught only via the manifest/counts, not via
+  a stored prior hash); dependency `date_established` is not
+  validated against ancestor dates.
+- **Problem:** Gemini Cycle 5 challenge: T1–T8 left blind spots —
+  a wrong-party source, a silently dropped revision/proof, a bad
+  publication reference, or a format-only SHA could all pass.
+- **Expected benefit:** model corruption now fails loudly with a
+  named check instead of passing silently.
+- **Effort:** medium. **Risk:** low — tests only, plus additive
+  model fields. **Dependencies:** MN-BL-01/02 (same discipline).
+
 ## MN-BL-13 — CI / pre-commit wiring for the test suites
 - **Status:** todo (future item — NOT claimed done; noted in Cycle 4)
+- **Cycle 6 precursor:** `model/check_committed_html.py` exists and
+  passes on v9 (pre-commit/CI-ready: runs test_prototype.py on the
+  committed HTML and checks the footer latest-run line against
+  latest.json). It is a script, not a hook or workflow — no commit
+  or push is blocked by anything yet. MN-BL-13 stays todo until a
+  hook or CI workflow actually runs it.
 - **Problem:** The three test suites (`test_model.py`,
   `test_verify_pipeline.py`, `test_prototype.py`) and the Lean
   pipeline only run when a human or agent remembers to run them.

@@ -8,7 +8,7 @@ as the template.
 
   python3 build_prototype.py
 
-Writes: generated-prototype-v8.html (next to this file)
+Writes: generated-prototype-v9.html (next to this file)
 Rules:
   * The model is the source of truth for PROOFS / CONCEPTS / EDGES / POS /
     SHORT_LABEL / LEVELS. The template HTML is never hand-edited.
@@ -19,8 +19,16 @@ Rules:
     from lean-test/runs/latest.json (spec §4.5), and step 13 writes
     to a temp file first — a failed suite never leaves a broken
     output on disk as if shipped.
+  * Cycle 6: the latest-run line is load-bearing (spec §3.6/§4.5,
+    error-state policy). If latest.json is missing, malformed or
+    SHA-mismatched the build FAILS LOUDLY and ships nothing. If the
+    latest run is ERROR/FAIL the page renders a prominent top-of-page
+    banner and qualifies the footer verification-runs count, so no
+    per-proof "Formal Lean verification: present" row stands
+    unqualified beside a non-PASS latest run.
 """
 import datetime
+import hashlib
 import json
 import os
 import re
@@ -28,7 +36,7 @@ import sys
 
 MODEL = "mathnet-model-v1.json"
 TEMPLATE = "../../../your_files/mathnet-mathematical-intelligence-network/mathnet-mathematical-intelligence-network.html"
-OUT = "generated-prototype-v8.html"
+OUT = "generated-prototype-v9.html"
 
 m = json.load(open(MODEL))
 html = open(TEMPLATE).read()
@@ -310,32 +318,69 @@ for needle, label in [
 print("v6 fixes confirmed in generated output (scroll restoration + evidence wrap).")
 print("v7 fix confirmed in generated output (lean code block wrap).")
 
-# ---- 12b. Footer: latest Lean verification re-run (Cycle 4, spec §4.5) ----
+# ---- 12b. Footer: latest Lean verification re-run (Cycle 4, spec §4.5;
+#       Cycle 6 error-state policy, spec §3.6/§4.5) ----
 # A page must never show a green "verified" indicator on the strength of
 # a stale successful run while the latest re-run is FAIL or ERROR. The
 # footer therefore surfaces the latest run from
-# lean-test/runs/latest.json (result + run file + date). Idempotent:
-# any previous latest-run paragraph is removed first, then the current
-# one is inserted after the Data model paragraph. If no run record
-# exists, the footer says so honestly instead of implying a run.
+# lean-test/runs/latest.json (result + run file + run_finished_utc +
+# verify_file_sha256 prefix). The latest-run line is LOAD-BEARING:
+# if latest.json is missing, malformed, or its SHAs do not match the
+# model pins and the Lean files on disk, the build FAILS LOUDLY and
+# ships nothing — a build must never silently carry a stale or
+# unverifiable latest-run line. If the latest run is ERROR/FAIL, the
+# page renders a prominent top-of-page banner and the footer qualifies
+# the verification-runs count, so the per-proof "Formal Lean
+# verification: present" rows (which record the MN-VRF history) and
+# the footer count do not stand unqualified beside a non-PASS latest
+# run. Idempotent: any previous latest-run paragraph is removed
+# first, then the current one is inserted after the Data model
+# paragraph. If no run record exists, the build fails (it does not
+# imply a run).
 _latest_path = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                             "..", "lean-test", "runs", "latest.json")
 try:
     _latest = json.load(open(_latest_path))
-    _res = _latest.get("result", "unknown")
-    _file = _latest.get("run_file") or _latest.get("run_record_file") or "unknown"
+    _res = _latest.get("result")
+    _file = _latest.get("run_file")
     _when = _latest.get("run_finished_utc", "")
+    _lat_env = _latest.get("environment", {})
+    if _res not in ("PASS", "FAIL", "ERROR"):
+        raise ValueError(f"latest.json result is {_res!r}, not PASS/FAIL/ERROR")
+    if not _file:
+        raise ValueError("latest.json has no run_file")
+    if not _when:
+        raise ValueError("latest.json has no run_finished_utc")
+    # SHA cross-check: latest.json environment SHAs must equal the
+    # model pins AND the Lean files on disk (same rule as T12).
+    _env = m.get("environment", {})
+    for _field, _rel in (("verify_file_sha256", _env.get("verify_file")),
+                         ("test_file_sha256", _env.get("test_file"))):
+        _disk_sha = hashlib.sha256(
+            open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                              "..", _rel), "rb").read()).hexdigest()
+        if not (_lat_env.get(_field) == _env.get(_field) == _disk_sha):
+            raise ValueError(
+                f"latest.json {_field} mismatch: latest="
+                f"{str(_lat_env.get(_field))[:12]} model="
+                f"{str(_env.get(_field))[:12]} disk={_disk_sha[:12]}")
     try:
-        _date = datetime.datetime.fromisoformat(_when).strftime("%-d %b %Y")
+        _date = datetime.datetime.fromisoformat(_when).strftime("%-d %b %Y, %H:%M UTC")
     except (ValueError, TypeError):
-        _date = _when or "unknown date"
+        raise ValueError(f"latest.json run_finished_utc is not ISO: {_when!r}")
+    _sha_prefix = str(_lat_env.get("verify_file_sha256", ""))[:12]
     _latest_line = (f"<p>Latest Lean verification re-run: <strong>{_res}</strong> — "
-                    f"{_file} ({_date}). Routine re-runs are logged in "
-                    f"<code>lean-test/runs/</code>; formal MN-VRF records are "
-                    f"minted only for material events (spec §3.6).</p>")
-except (OSError, ValueError):
-    _latest_line = ("<p>Latest Lean verification re-run: not recorded — no run "
-                    "record found in <code>lean-test/runs/latest.json</code>.</p>")
+                    f"{_file} ({_date}; run_finished_utc {_when}; "
+                    f"verify_file_sha256 {_sha_prefix}…). Routine re-runs are "
+                    f"logged in <code>lean-test/runs/</code>; formal MN-VRF "
+                    f"records are minted only for material events (spec §3.6).</p>")
+except (OSError, ValueError) as _exc:
+    print(f"GENERATOR FAIL: latest Lean run line is not verifiable: {_exc}",
+          file=sys.stderr)
+    print("Refusing to ship a build with a stale or unverifiable "
+          "latest-run line (spec §3.6/§4.5, Cycle 6 error-state policy).",
+          file=sys.stderr)
+    sys.exit(1)
 html = re.sub(r"\n    <p>Latest Lean verification re-run:.*?</p>", "", html,
               flags=re.S)
 _data_model_p = ("<p>Data model: <strong>mathnet-model-v1.json</strong> — 4 theorems, "
@@ -343,7 +388,30 @@ _data_model_p = ("<p>Data model: <strong>mathnet-model-v1.json</strong> — 4 th
                  "5 formal proofs, 6 verification runs. The model is the source "
                  "of truth; this page is generated from it.</p>")
 assert _data_model_p in html, "footer Data model paragraph missing — cannot add latest-run line"
-html = html.replace(_data_model_p, _data_model_p + "\n    " + _latest_line, 1)
+if _res != "PASS":
+    # Qualify the footer count: the 6 verification runs are the
+    # recorded MN-VRF records, not the latest re-run's outcome.
+    _data_model_p = _data_model_p.replace(
+        "</p>",
+        " <em>Note: the latest re-run did not pass — the 6 verification runs "
+        "above are the recorded MN-VRF records, not the latest re-run "
+        "outcome; per-proof “Formal Lean verification: present” rows record "
+        "that same MN-VRF history.</em></p>", 1)
+    _banner = (f'<div id="lean-check-banner" style="background:#8a1f1f;color:#fff;'
+               f'padding:14px 18px;font-weight:bold;font-size:1.05rem;">'
+               f"Latest automated Lean check: <strong>{_res}</strong> ({_when}) "
+               f"— verification status unconfirmed. The per-proof “Formal Lean "
+               f"verification: present” rows below record the MN-VRF history, "
+               f"not this latest re-run.</div>")
+    assert html.count("<body>") == 1, "expected exactly one <body> tag"
+    html = html.replace("<body>", "<body>\n    " + _banner, 1)
+# Insert the (possibly qualified) Data model paragraph + latest-run line.
+_plain_p = ("<p>Data model: <strong>mathnet-model-v1.json</strong> — 4 theorems, "
+            "12 proof records, 8 dependency edges (1 theorem→theorem), "
+            "5 formal proofs, 6 verification runs. The model is the source "
+            "of truth; this page is generated from it.</p>")
+assert _plain_p in html, "footer Data model paragraph missing — cannot add latest-run line"
+html = html.replace(_plain_p, _data_model_p + "\n    " + _latest_line, 1)
 
 open(OUT + ".tmp", "w").write(html)
 print(f"WROTE {OUT}.tmp ({len(html.encode('utf-8'))} bytes; {len(html)} chars)")
