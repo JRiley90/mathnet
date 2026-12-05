@@ -1230,3 +1230,83 @@ Live re-test of build v6 by the parent's browser task, 5 Dec 2026. £0, nothing 
 - **Verified live:** head is `2484f5d3…`; all five pushed blob SHAs match the staged local blobs exactly (HTML `a920b30b…`, audit `a06018f9…`, README `affb41ab…`, build_prototype.py `4bf12593…`, model README `f955c0a3…`). Sync base confirmed before pushing (remote head was `d8e957ce`, the §21.4 confirmation commit; all five paths' remote blob SHAs matched the pre-change state — HTML `3489fb59…`, audit `ee8212c3…`, README `cc5bd3c2…`, build_prototype.py `4628f907…`, model README `996e663c…`). The 0-NQE check rests on the pushed HTML blob SHA matching the local v7 file exactly, and the local v7 file has 0 "NQE" / 0 "Theorem 8.7" / 0 "Jensen" strings by direct grep.
 - **Sync record:** `workspace/commercial/mathnet-snapshot.muse-github-snapshot-sync.json` updated with the v7 entry (7th entry). Nothing from `lean-test/leantest/.git` touched; no `.lake/` content pushed. £0, nothing published publicly, nothing deleted.
 - **Still open:** live re-test of the v7 fix (Lean Verification Centre at 390px — Test.lean block fully readable, no text cut at the card edge) — code/generated-output verification only so far; other v6 re-test results still to be filled from the parent's handoff (see §22.1); Gemini brief 002 reply; no automated test suite for the rendered page; no independent Lean re-run of Test.lean.
+
+## §23 — Cycle 1: Autonomous Evolution Directive, Step 2 Lean pipeline (5 Dec 2026 ~20:00–20:15 UTC)
+
+First cycle under the MATHNET Autonomous Evolution Directive (Jake's
+re-issue, 5 Dec 2026 ~8:07pm: "you've forgot My MATHNET App!"). MATHNET
+had NOT been forgotten — build v7 was live and verified — but this cycle
+runs the directive properly. £0 spent, nothing published, frozen spec
+NOT amended, NQE 8.7 NOT re-added. Full record:
+`cycle-01-log.md`; ranked backlog: `backlog.md`.
+
+### 23.1 Baseline re-verified (Phase A)
+
+- Model v1 valid: `test_model.py` ALL TESTS PASS (T1–T8),
+  `query_model.py` QUERY OK (4 theorems, 8 edges, 1 theorem→theorem).
+- Prototype v7 re-checked: 74,724 bytes, SHA-256
+  `69b97e71a51bb2ad64db25753668a2843848e8cd54afa282919a250abc8c0a10`,
+  0 "NQE" / 0 "Theorem 8.7" / 0 "Jensen", MN ids 4/4.
+- VerifyClassics.lean SHA-256
+  `ad407d7b1531ed2e4e88b365fbf8bd045268c0411b3363822bcaeaa8ae1c8bbf`
+  matches the model pinned value. Lean 4.36.0, Mathlib rev fc4f59e.
+- GitHub: private repo `JRiley90/mathnet`, head `3df75fc3` (v7
+  confirmation, 5 Dec 2026 7:12pm UTC), verified live.
+- `.git` hooks blocker re-checked: `lean-test/leantest/.git/hooks/`
+  contains ONLY `*.sample` files — no active hooks. Running `lake` /
+  `lean` executes no hook, so the Lean re-run blocker no longer
+  applies to running Lean itself. (A re-run by a genuinely independent
+  *party* is still outstanding.)
+- Known opens re-verified: 390px live check still UNTESTED (backlog
+  MN-BL-03, blocked on parent browser task); Brief 002 Step 2 was not
+  started — implemented now; Step 3 not started; from-source Lean
+  re-run not done (rejected, impractical on this VM); NQE 8.7
+  quarantined, 0 mentions in model/prototype.
+
+### 23.2 Implemented — MN-BL-01, automated Lean verification pipeline
+
+- New `lean-test/verify_pipeline.py`: re-runs `lake env lean
+  Leantest/VerifyClassics.lean` + core `lean Test.lean`, checks the
+  VerifyClassics SHA against the model, checks for `sorry` in code
+  (comments stripped), parses the five `#print axioms` lines (must be
+  exactly [propext, Classical.choice, Quot.sound]), writes a
+  timestamped run record JSON to `lean-test/runs/`. Exit 0 only on
+  full pass. Changes no model, prototype or GitHub state.
+- Run 1 (8:13pm UTC): FAIL — Lean exit 0 (199.5s), Test.lean exit 0
+  (2.0s), SHA match, no sorry, but all five axiom checks failed
+  (`got=None`). Cause: the parser expected `axioms NAME : [...]`;
+  Lean 4.36.0 prints `'NAME' depends on axioms: [...]`, with long
+  lines wrapping mid-list. The Lean run was fine; the parser was
+  wrong. Record kept (`run-20261205T201335Z.json`).
+- Fix: parser matches the real format on whitespace-normalised joined
+  stdout; run record now stores full stdout.
+- Run 2 (8:14pm UTC): PASS — 11 checks, 0 failures. VerifyClassics
+  exit 0 (8.2s, cache warm), all five axioms exactly the standard
+  closure, Test.lean exit 0 (1.0s). Record:
+  `lean-test/runs/run-20261205T201400Z.json`.
+- Regression: `test_model.py` ALL PASS, `query_model.py` QUERY OK,
+  v7 SHA unchanged.
+- No prototype regeneration (change does not affect the prototype);
+  no build v8. Prototype stays v7.
+- Backlog created: `backlog.md`, top 10 ranked (MN-BL-01–MN-BL-10)
+  + rejected items. MN-BL-01 done; next priority MN-BL-02
+  (automated rendered-page test suite). MN-BL-03 blocked on parent
+  browser task; MN-BL-09 (5th theorem) deferred per Gemini's
+  pipeline-first challenge; from-source recompile rejected.
+- Lean toolchain lives at `~/.elan/bin`, not on default PATH — the
+  pipeline prepends it; `du -sh` on `.lake/` hangs and must not be run.
+
+### 23.3 What remains open after §23
+
+- Live re-test of v7 at 390px (MN-BL-03) — parent browser task.
+- Gemini Brief 002 reply — not yet received; parent to launch.
+  Gemini should independently challenge: the pipeline's axiom
+  parsing, whether a standalone run log is enough or an MN-VRF record
+  must be minted in the model (Cycle 2 decision), and the MN-BL-09
+  deferral.
+- No automated rendered-page test suite yet (MN-BL-02, next priority).
+- Independent Lean re-run by a genuinely independent party — still
+  outstanding.
+- Still NOT published or shared externally.
+
+### 23.4 Cycle 1 GitHub push — PENDING (commit SHA to be recorded here after verification)
