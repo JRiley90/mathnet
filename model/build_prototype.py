@@ -312,3 +312,17 @@ print("  theorem->theorem edge present:", '["sqrt2","pythagoras","depends on"' i
 print("  'NQE' mentions:", html.count("NQE"), "| 'Theorem 8.7' mentions:", html.count("Theorem 8.7"))
 print("  back-nav fix present:", "detailOrigin" in html and "Back to Graph" in html)
 print("  detailOrigin occurrences:", html.count("detailOrigin"))
+
+# ---- 13. Rendered-page test suite (MN-BL-02, Cycle 3) ----
+# A generator regression in the HTML users actually see must fail the
+# build, not ship silently. Run test_prototype.py on the just-written
+# output; exit non-zero if it fails.
+import subprocess as _subprocess
+_suite = _subprocess.run([sys.executable, "test_prototype.py", OUT],
+                         capture_output=True, text=True)
+print(_suite.stdout, end="")
+if _suite.returncode != 0:
+    print(_suite.stderr, end="", file=sys.stderr)
+    print("GENERATOR FAIL: rendered-page test suite (MN-BL-02) failed — output NOT shipped.")
+    sys.exit(1)
+print("Rendered-page test suite (MN-BL-02) PASS on generated output.")

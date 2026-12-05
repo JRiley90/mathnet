@@ -52,8 +52,9 @@ Status values: `todo` / `in_progress` / `done` / `blocked` / `deferred` /
   `lean-test/test_verify_pipeline.py`, all passing. MN-VRF policy
   resolved: routine re-runs log standalone records + latest.json;
   MN-VRF minting reserved for material events (see cycle-02-log §6 —
-  spec §3.6/§4.5 tension recorded there, spec amendment pending
-  Jake's decision).
+  RESOLVED Cycle 3, 5 Dec 2026 ~8:45pm: spec §§3.6/4.5 amended in
+  place, §0 scope-change entry added, Jake authorised via "do what
+  you suggest best").
 - **Problem:** Dimension 3 ("Formally Verified") rests on hand-run Lean
   commands recorded in prose (`03-lean-test.md` §6). Nothing re-runs the
   check automatically, so a stale or overstated claim can sit unnoticed
@@ -81,7 +82,16 @@ Status values: `todo` / `in_progress` / `done` / `blocked` / `deferred` /
   `test_model.py` (still ALL PASS).
 
 ## MN-BL-02 — Automated rendered-page test suite (Gemini Brief 002, Step 3a)
-- **Status:** todo
+- **Status:** done (Cycle 3, 5 Dec 2026 — see `cycle-03-log.md`)
+- **Outcome:** `model/test_prototype.py` built (stdlib only); 13
+  checks (R0–R8b) ALL PASS on v7; deliberate-break tests confirm
+  it fails cleanly — MN id deleted in a temp copy fails R1 + R4,
+  wrapping rule removed fails R6, both exit 1 (a first-version
+  `KeyError` crash in R4 on an unknown mnId was caught by the
+  break test and fixed). Wired into `build_prototype.py` (step
+  13): the generator runs the suite on its output and exits
+  non-zero on failure; a full generator re-run produced a
+  byte-identical v7 (SHA-256 `69b97e71…c8c0a10`), so no v8.
 - **Problem:** No automated test suite exists for the rendered page
   (audit §20.6/§22.4). Model data is tested (`test_model.py` T1–T8);
   the HTML that users actually see is checked only by generator

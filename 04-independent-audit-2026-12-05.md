@@ -1412,3 +1412,79 @@ amended, no new theorem, NQE 8.7 NOT re-added.
 - **Files pushed (11):** `lean-test/verify_pipeline.py` (v2), `lean-test/test_verify_pipeline.py` (new, 23 tests), `lean-test/runs/run-20261205T203859150888Z.json` (FAIL record), `lean-test/runs/run-20261205T203931772472Z.json` (PASS record), `lean-test/runs/latest.json` (new pointer), `model/mathnet-model-v1.json` (test_file_sha256 pin), `backlog.md`, `cycle-01-log.md` (corrections section), `cycle-02-log.md`, `04-independent-audit-2026-12-05.md` (§23.1 wording + §24.1–24.3), `README.md` (Cycle 2 ledger row).
 - **Verified live:** head is `56e32fe3…`; parent is `90d5c6f1` (Cycle 1 confirmation); pushed blob SHAs match the local files exactly (verify_pipeline `37f18954…`, unit tests `e1403dd3…`, FAIL run `8c132772…`, PASS run + latest `d03dd9dc…`, model `67f40f6d…`, backlog `c460d32c…`, cycle-01 log `caca386d…`, cycle-02 log `c14b27f7…`, audit `9723692e…`, README `eab00fbd…`). Sync base confirmed before pushing (remote head was `90d5c6f1`; remote verify_pipeline.py at that ref was the Cycle 1 v1 file, 7,826 bytes, no parse_axioms). Nothing from `lean-test/leantest/.git` touched; no `.lake/` content pushed. £0, nothing published publicly, nothing deleted.
 - **Still open:** live re-test of v7 at 390px (MN-BL-03, parent browser task); independent-party Lean re-run (MN-BL-11); MN-VRF policy spec amendment (Jake's decision); no automated rendered-page test suite yet (MN-BL-02, next priority).
+
+## §25 — Cycle 3: MN-VRF spec amendment + rendered-page test suite (5 Dec 2026 ~8:45–9:05 UTC)
+
+### 25.1 Spec amendment — MN-VRF reserve policy (Jake's decision)
+
+Jake was asked: amend the spec to allow the reserve MN-VRF policy, or
+keep the spec as written and mint a record per run. He replied "Do
+what you suggest best" (5 Dec 2026 ~8:43pm). Recommendation
+authorised: **AMEND the spec**. Minting a formal MN-VRF record for
+every routine Lean re-run would inflate model counts, change the
+prototype footer and force a model version bump on every run, without
+adding evidence.
+
+Amended in place (rule text itself changed, not an appended block):
+- **§3.6 "What counts as a change":** a re-run creates a new record;
+  a routine re-run (same formal-proof version, same pinned
+  environment, same outcome as the latest MN-VRF for that proof) is
+  recorded as a standalone run record in `lean-test/runs/`, pointed
+  to by `lean-test/runs/latest.json`
+  (`{run_file, run_finished_utc, result, verify_file_sha256,
+  run_record_sha256}`), and does not mint a new MN-VRF. A new MN-VRF
+  is minted only for a material event: new theorem, changed Lean
+  file SHA, toolchain/Mathlib upgrade, independent re-run, or a run
+  that changes a formal proof's `verification_status` (including a
+  failure).
+- **§4.5 Failure handling, first bullet:** a failed run still creates
+  an MN-VRF record (`build_result = failure`) and sets
+  `verification_status = failed`; a failure is a material event
+  under §3.6 (it changes verification_status), so it always mints
+  an MN-VRF — only a routine re-run that passes with nothing
+  changed logs standalone. The failure carve-out preserves §4.5's
+  original rule in substance.
+- **§0 scope-change log:** dated entry added 5 Dec 2026 ~8:45pm
+  (decision, authorisation, old vs new rule, reason, no MN-VRF
+  minted for the amendment itself), satisfying §10.
+- No other spec rule changed. §3.2.5's MN-VRF table ("One execution
+  of one formal proof") now reads in light of §3.6 as one *material*
+  execution; recorded in cycle-03-log.md, not edited (task boundary).
+- `cycle-02-log.md` §6 / Problems / Outstanding blockers and
+  `backlog.md` MN-BL-01 now read RESOLVED (Cycle 3) instead of
+  open/pending. The §24.3/§24.4 tension is resolved by this
+  amendment.
+
+### 25.2 Implemented — MN-BL-02, automated rendered-page test suite
+
+New `model/test_prototype.py` (stdlib only): 13 checks (R0–R8b)
+against the generated HTML and the model — 4 theorems with MN- IDs,
+0 forbidden strings, 8 resolving edges incl. sqrt2 → pythagoras,
+evidence 5 rows per proof with values matching the model main
+proof, back-nav + scroll-restoration code (11 needles), wrapping
+CSS (`.term pre`, `td.note`), footer counts matching the model,
+LEVELS + POS containing all legacy ids, no duplicate ids. Wired
+into `model/build_prototype.py` (step 13): the generator runs the
+suite on its output and exits non-zero on failure.
+
+### 25.3 Test results
+
+- Suite on v7: ALL CHECKS PASS, exit 0.
+- Deliberate-break test 1 (MN-THM-000003 → MN-THM-XXXXXX in a
+  temp copy): FAILs R1 + R4, exit 1. Caught a real suite bug —
+  R4 crashed with `KeyError` on the unknown mnId instead of
+  failing cleanly; fixed with a guard, re-run clean (v7 PASS,
+  broken copy FAILs R1 + R4, exit 1, no traceback). Temp copies
+  deleted.
+- Deliberate-break test 2 (wrapping rule removed): FAILs R6 only,
+  exit 1.
+- Generator end-to-end re-run with the wiring: exit 0, suite PASS
+  inside the run, output byte-identical to pre-run v7 (SHA-256
+  `69b97e71…c8c0a10`, `cmp` clean). No build v8.
+- Regression: `test_model.py` ALL TESTS PASS; `query_model.py`
+  QUERY OK; `lean-test/test_verify_pipeline.py` 23 tests ALL PASS;
+  v7 SHA unchanged; 0 NQE/Jensen/8.7 in v7.
+- No new theorem; no model change; no Lean run needed (no Lean
+  file/toolchain/environment changed).
+
+### 25.4 Cycle 3 GitHub push — PENDING (commit SHA to be recorded here after the push is verified live)

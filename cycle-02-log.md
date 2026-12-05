@@ -110,10 +110,11 @@ toolchain/Mathlib upgrade, independent re-run — and routine
 re-runs are logged as standalone run records in
 `lean-test/runs/`, pointed to by `lean-test/runs/latest.json`
 (updated by the pipeline on every run; it now points at the
-Cycle 2 PASS record). **This policy is NOT spec-compliant as
-the spec stands** — it needs a spec amendment, which only Jake
-can approve; it is recorded here as an open decision, not
-claimed as compliant. The model-field variant of the pointer
+Cycle 2 PASS record). **RESOLVED 5 Dec 2026 ~8:45pm (Cycle 3):**
+Jake authorised the amendment ("do what you suggest best",
+~8:43pm); spec §§3.6/4.5 were amended in place and a dated entry
+added to the §0 scope-change log. The reserve policy is now
+spec-compliant as amended. The model-field variant of the pointer
 (`environment.latest_verification_run`) was REJECTED: the
 pipeline must never mutate the model (spec §3.6 immutable
 versions), and a hand-maintained pointer would go stale after
@@ -233,8 +234,10 @@ actual files on disk, never against a file-viewer search.
 - **Run 1 (Cycle 1) 6th failure accounted for** (see item 7):
   `axioms_all_five_present` found=0, same parser bug.
 - **MN-VRF policy tension** (item 6): the reserve-minting policy
-  conflicts with spec §3.6/§4.5 as written and needs a spec
-  amendment decision by Jake. Recorded as open, not papered over.
+  conflicts with spec §3.6/§4.5 as written — RESOLVED Cycle 3
+  (5 Dec 2026 ~8:45pm): Jake authorised the spec amendment
+  ("do what you suggest best"); §§3.6/4.5 amended in place, §0
+  entry added. Not papered over — the amendment is the fix.
 
 ## Improvements rejected (this cycle)
 
@@ -243,7 +246,8 @@ actual files on disk, never against a file-viewer search.
   hand-maintained pointer goes stale. `latest.json` is the pointer.
 - **Minting an MN-VRF per routine run** — rejected (item 6):
   inflates verification counts without new evidence; reserved for
-  material events per the Cycle 2 policy (spec amendment pending).
+  material events per the Cycle 2 policy (spec amendment RESOLVED
+  Cycle 3, 5 Dec 2026 ~8:45pm).
 
 ## Outstanding blockers
 
@@ -251,7 +255,7 @@ actual files on disk, never against a file-viewer search.
   claimed as done.
 - MN-BL-11 (independent-party Lean re-run) — needs a genuinely
   independent party.
-- MN-VRF policy spec amendment — Jake's decision.
+- MN-VRF policy spec amendment — RESOLVED Cycle 3 (5 Dec 2026 ~8:45pm, Jake authorised; spec §§3.6/4.5 amended in place).
 - No automated rendered-page test suite yet (MN-BL-02, next priority).
 
 ## Next priority
