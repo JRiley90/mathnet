@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """MATHNET committed-HTML freshness check (Cycle 6, MN-BL-13 precursor;
 Cycle 8: default output is v10, and the banner wording rule is now
-per-result — R9 in test_prototype.py).
+per-result — R9 in test_prototype.py. Cycle 10: default output is
+v11; R9 now also asserts the banner result/timestamp groups and
+the dim3 lawfulness of a FAIL banner).
 
 Checks that the COMMITTED generated prototype HTML on disk is fresh:
 its footer latest-Lean-run line matches lean-test/runs/latest.json
@@ -9,7 +11,7 @@ exactly (result + run file + run_finished_utc + SHA prefix, banner
 iff FAIL/ERROR with the result wording — R9 in test_prototype.py)
 and the whole generated suite passes on it.
 
-  python3 check_committed_html.py [generated-prototype-v10.html]
+  python3 check_committed_html.py [generated-prototype-v11.html]
 
 Exit 0 only if fresh; exit 1 otherwise, with the failing check
 named. Pre-commit / CI-ready: a hook or workflow can run this
@@ -25,7 +27,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-HTML = sys.argv[1] if len(sys.argv) > 1 else "generated-prototype-v10.html"
+HTML = sys.argv[1] if len(sys.argv) > 1 else "generated-prototype-v11.html"
 
 html_path = HERE / HTML
 if not html_path.is_file():

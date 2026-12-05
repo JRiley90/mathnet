@@ -38,6 +38,22 @@ lie impossible — a single-file model has no fully external source
 of truth — it makes a lie detectable in review. That limit is
 stated in cycle-08-log.md, not hidden.
 
+Cycle 10 (Gemini Cycle 9 (b)4): the anchor ALSO pins the
+tombstones list and the environment block, which are NOT chain
+records — a tombstone deletion bundled with a chained-record edit
+and a proper re-anchor used to pass every check (the cumulative
+tip moves on the chained edit, so the anchor-history rules saw a
+normal extension; T10e only protects the single NQE tombstone).
+The anchor now carries tombstones_sha256, environment_sha256 and
+tombstone_count (a high-water mark in check_anchor_history.py
+rule 4: the count may never decrease — tombstones are
+append-only). test_model.py T10g recomputes those pins from the
+model. Residual limit (stated, not hidden): a tombstone SWAP
+(delete the real one, add a fake one, keep the count, re-anchor)
+still passes the automated checks — only the git diff (the
+tombstone content change) catches it, as with the fully
+self-consistent liar.
+
 Usage:
   python3 regenerate_chain.py --reason "why the chain is changing"
   python3 regenerate_chain.py --reason "..." --previous-model <path>
@@ -239,8 +255,20 @@ def cumulative_tip(chain):
         "".join(e["record_sha256"] for e in chain).encode()).hexdigest()
 
 
+def section_sha(model, key):
+    """Canonical SHA-256 of a top-level model section that is NOT a
+    chain record (tombstones, environment). Cycle 10: these sections
+    are pinned in the anchor (T10g) because the chain does not cover
+    them — a tombstone deletion bundled with a chained-record edit
+    and a re-anchor used to pass every check."""
+    return hashlib.sha256(
+        canon(model.get(key, [] if key == "tombstones" else {}))).hexdigest()
+
+
 def write_anchor(model_sha, chain, manifest, prev_tip, prev_length,
-                 reason, prev_cumulative=None):
+                 reason, prev_cumulative=None, prev_tombstones=None,
+                 prev_environment=None, tombstones_sha=None,
+                 environment_sha=None, tombstone_count=None):
     anchor = {
         "anchor_version": 1,
         "model_file": "model/mathnet-model-v1.json",
@@ -253,6 +281,11 @@ def write_anchor(model_sha, chain, manifest, prev_tip, prev_length,
         "prev_chain_tip_sha256": prev_tip,
         "prev_chain_cumulative_sha256": prev_cumulative,
         "prev_chain_length": prev_length,
+        "tombstones_sha256": tombstones_sha,
+        "environment_sha256": environment_sha,
+        "tombstone_count": tombstone_count,
+        "prev_tombstones_sha256": prev_tombstones,
+        "prev_environment_sha256": prev_environment,
         "anchored_utc": datetime.now(timezone.utc).isoformat(),
         "anchored_by": "MN-AGT-000001",
         "anchor_reason": reason,
@@ -299,10 +332,19 @@ def main():
             anchor_ok = (anchor.get("model_sha256") == model_sha
                          and anchor.get("chain_tip_sha256") == tip
                          and anchor.get("chain_length")
-                         == len(model.get("revision_chain", [])))
+                         == len(model.get("revision_chain", []))
+                         and anchor.get("tombstones_sha256")
+                         == section_sha(model, "tombstones")
+                         and anchor.get("environment_sha256")
+                         == section_sha(model, "environment")
+                         and anchor.get("tombstone_count")
+                         == len(model.get("tombstones", [])))
             print(f"anchor: {'OK' if anchor_ok else 'FAIL'} — "
                   f"tip={str(anchor.get('chain_tip_sha256'))[:12]} "
-                  f"model tip={str(tip)[:12]}")
+                  f"model tip={str(tip)[:12]} "
+                  f"tombstones={str(anchor.get('tombstones_sha256'))[:12]} "
+                  f"env={str(anchor.get('environment_sha256'))[:12]} "
+                  f"tombstone_count={anchor.get('tombstone_count')}")
             return 0 if (ok and anchor_ok) else 1
         print("anchor: FAIL — chain-anchor.json missing")
         return 1
@@ -315,6 +357,20 @@ def main():
     prev_tip = old_chain[-1]["record_sha256"] if old_chain else None
     prev_cumulative = cumulative_tip(old_chain) if old_chain else None
     prev_length = len(old_chain)
+    # Cycle 10: prev values for the tombstone/environment pins come
+    # from the anchor on disk before regeneration. The Cycle 8
+    # anchor has no such fields, so they are None on first use —
+    # check_anchor_history.py treats a missing base field as
+    # "nothing to pin against yet" for that field only.
+    _old_anchor = {}
+    if ANCHOR_PATH.is_file():
+        try:
+            _old_anchor = json.loads(
+                ANCHOR_PATH.read_text(encoding="utf-8"))
+        except ValueError:
+            _old_anchor = {}
+    prev_tombstones = _old_anchor.get("tombstones_sha256")
+    prev_environment = _old_anchor.get("environment_sha256")
 
     if not ok:
         # The chain does not verify because records changed. Prove
@@ -378,7 +434,12 @@ def main():
     anchor = write_anchor(model_sha, new_chain,
                           model["record_manifest"], prev_tip,
                           prev_length, args.reason,
-                          prev_cumulative=prev_cumulative)
+                          prev_cumulative=prev_cumulative,
+                          prev_tombstones=prev_tombstones,
+                          prev_environment=prev_environment,
+                          tombstones_sha=section_sha(model, "tombstones"),
+                          environment_sha=section_sha(model, "environment"),
+                          tombstone_count=len(model.get("tombstones", [])))
     ok, detail = verify_chain(model)
     print(f"revision_history v1 added to {len(touched)} record(s): "
           f"{touched}")

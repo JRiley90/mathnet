@@ -1,10 +1,10 @@
 {
  "anchor_version": 1,
  "model_file": "model/mathnet-model-v1.json",
- "model_sha256": "04f3ba1b3d616abda387ab6e4a226bb091918d6dce9875e270da847a7b410433",
+ "model_sha256": "e86a6da19e5763ad7928d49b674c6b217ecf8a7d6505cf57f9fff924c228a7c5",
  "chain_tip_record_id": "MN-AGT-000001",
  "chain_tip_sha256": "5dda97330319b8711de0d80b378ef7975b80f09ee52f820607c41a799f9a6aab",
- "chain_cumulative_sha256": "2289645297f0a225204c5719a9ffe8a449587b8ecbe0717cf9e26992db74099b",
+ "chain_cumulative_sha256": "32d8ce8d6c1cb809af91ee7b66d6e4a856f82f29ad03280606ac040808d1967d",
  "chain_length": 63,
  "manifest_counts": {
   "theorems": 4,
@@ -21,7 +21,12 @@
  "prev_chain_tip_sha256": "5dda97330319b8711de0d80b378ef7975b80f09ee52f820607c41a799f9a6aab",
  "prev_chain_cumulative_sha256": "2289645297f0a225204c5719a9ffe8a449587b8ecbe0717cf9e26992db74099b",
  "prev_chain_length": 63,
- "anchored_utc": "2026-12-05T22:21:29.348180+00:00",
+ "tombstones_sha256": "3f7472b17ed6b2a126b620f2a385c752c673dcd3884312423954c8d50187b478",
+ "environment_sha256": "844977ea1d7acd7ea3e3b8d439aa0994c450ffd05f42d5b6aa2231dff6a005a8",
+ "tombstone_count": 1,
+ "prev_tombstones_sha256": null,
+ "prev_environment_sha256": null,
+ "anchored_utc": "2026-12-05T23:23:47.877682+00:00",
  "anchored_by": "MN-AGT-000001",
- "anchor_reason": "Cycle 8: add cumulative chain tip (SHA-256 of concatenated record hashes) to the anchor so any record change anywhere moves the pinned tip"
+ "anchor_reason": "Cycle 10, Gemini Cycle 9 pack discrepancy 1: MN-THM-000002 status_sources_note said four sources; v3 added MN-SRC-000015, so five"
 }

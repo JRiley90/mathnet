@@ -7,7 +7,7 @@ restoration behaviour, or how the page renders (that is MN-BL-03,
 blocked — it needs a browser task). R5/R6/R6b are code-presence
 checks, honestly labelled as such. Run against a generated prototype:
 
-  python3 test_prototype.py [generated-prototype-v8.html] [mathnet-model-v1.json]
+  python3 test_prototype.py [generated-prototype-v11.html] [mathnet-model-v1.json]
 
 Exit 0 only if every check passes; exit 1 otherwise, with the failing
 check named. No model file, prototype HTML or GitHub state is changed
@@ -49,19 +49,29 @@ Checks (backlog MN-BL-02):
       is PASS). If the latest run is FAIL, the page must carry the
       banner with the wording "verification FAILED" — and a FAIL
       banner is only lawful when NO formal proof in the model still
-      claims verification_status == "verified" (the generator refuses
-      a FAIL build otherwise — see build_prototype.py step 12b, Cycle
-      8 fail-closed build). The footer qualification note must be
-      present iff the latest run is not PASS. If latest.json is
-      missing, malformed or SHA-mismatched, R9 FAILS (the generator
-      refuses to ship in that case — see build_prototype.py step 12b).
+      claims verification_status == "verified" AND no proof with a
+      formalisation still shows dimension 3 as "present" (the
+      generator refuses a FAIL build otherwise — see
+      build_prototype.py step 12b, Cycle 8 fail-closed build,
+      Cycle 10 dim3 refinement). The banner's result group must
+      equal the run result and its timestamp group must equal
+      run_finished_utc (Cycle 10 — the Cycle 8 tightening claimed
+      this but only ever checked the wording group). The footer
+      qualification note must be present iff the latest run is not
+      PASS. If latest.json is missing, malformed or SHA-mismatched,
+      R9 FAILS (the generator refuses to ship in that case — see
+      build_prototype.py step 12b).
+  R10 checkTag matches the model (Cycle 10): a PROOFS entry's
+      checkTag is "lean" iff its main proof's dimension 3
+      ("Formal Lean verification") is "present", else "none" —
+      the generator derives it, never hardcodes it.
 """
 import json
 import re
 import sys
 from pathlib import Path
 
-HTML = sys.argv[1] if len(sys.argv) > 1 else "generated-prototype-v10.html"
+HTML = sys.argv[1] if len(sys.argv) > 1 else "generated-prototype-v11.html"
 MODEL = sys.argv[2] if len(sys.argv) > 2 else "mathnet-model-v1.json"
 
 DIM_LABELS = [
@@ -345,18 +355,35 @@ try:
             html, re.S)
         # Banner group(1) must equal the run result; group(2) must
         # equal run_finished_utc; the wording must match the result.
+        # Cycle 10, Gemini Cycle 9 (c) Gap 3 / (a): the Cycle 8
+        # code only ever checked group(3) — a banner claiming the
+        # wrong result or the wrong timestamp passed. All three
+        # groups are asserted now.
         expected_wording = {"ERROR": "verification status unconfirmed",
                             "FAIL": "verification FAILED"}.get(run_result)
         # PASS expects no banner at all, so there is no wording to
         # check; ERROR/FAIL require the banner with the exact wording.
         banner_wording_ok = (True if run_result == "PASS" else
                              bool(banner_m) and bool(expected_wording)
+                             and banner_m.group(1) == run_result
+                             and banner_m.group(2) == run_when
                              and banner_m.group(3) == expected_wording)
         # A FAIL banner is only lawful when no formal proof still
-        # claims verified (Cycle 8 fail-closed build).
+        # claims verified (Cycle 8 fail-closed build) AND no proof
+        # with a formalisation still shows dimension 3 as "present"
+        # (Cycle 10, Gemini Cycle 9 (c) Gap 2 — the generator
+        # refuses a FAIL build on either condition, so R9 must
+        # mirror both).
         still_verified = [f["id"] for f in model.get("formal_proofs", [])
                           if f.get("verification_status") == "verified"]
-        fail_banner_lawful = run_result != "FAIL" or not still_verified
+        dim3_present = [p["id"] for p in model.get("proofs", [])
+                        if p.get("formalisation")
+                        and p.get("evidence", {}).get(
+                            "formal_lean_verification", {}).get("value")
+                        == "present"]
+        fail_banner_lawful = (run_result != "FAIL"
+                              or (not still_verified
+                                  and not dim3_present))
         banner_ok = ((run_result in ("FAIL", "ERROR")) == bool(banner_m)
                      and banner_wording_ok and fail_banner_lawful)
         # Footer qualification note present iff result != PASS.
@@ -387,19 +414,49 @@ try:
                          f"when={run_when} sha={lat_sha[:12]}; footer="
                          f"{fm9.groups() if fm9 else 'NOT FOUND'}; "
                          f"banner={'present' if banner_m else 'absent'} "
-                         f"(required iff FAIL/ERROR, wording must match "
-                         f"result); banner wording="
-                         f"{banner_m.group(3) if banner_m else 'NONE'}; "
+                         f"(required iff FAIL/ERROR, result + timestamp "
+                         f"+ wording must match latest.json); banner "
+                         f"groups={banner_m.groups() if banner_m else 'NONE'}; "
                          f"footer note={'present' if note_m else 'absent'} "
                          f"(required iff not PASS); still-verified proofs="
-                         f"{still_verified}")
+                         f"{still_verified}; dim3 still present="
+                         f"{dim3_present}")
     except (OSError, ValueError) as e:
         r9_detail = f"latest.json unreadable or mismatched ({latest_path}): {e}"
     check("R9 footer latest Lean re-run matches latest.json exactly "
           "(result + run file + run_finished_utc + sha prefix; banner "
-          "iff FAIL/ERROR with result wording; FAIL banner only when "
-          "no proof still claims verified; footer note iff not PASS)",
+          "iff FAIL/ERROR with result + timestamp + wording; FAIL banner "
+          "only when no proof still claims verified and no formalised "
+          "proof's dim3 is still present; footer note iff not PASS)",
           r9_ok, r9_detail)
+
+    # --- R10: checkTag matches the model (Cycle 10, (c) Gap 2) ---
+    # The generator derives checkTag from the main proof's dimension
+    # 3: "lean" iff "Formal Lean verification" is "present", else
+    # "none". A hardcoded "lean" would keep a flipped proof under
+    # the page's Lean filter.
+    r10_ok = True
+    r10_detail = []
+    for p in proofs:
+        if not isinstance(p, dict):
+            continue
+        main = main_proof.get(p.get("mnId"))
+        if main is None:
+            continue
+        expected_tag = ("lean" if main["evidence"]
+                        ["formal_lean_verification"]["value"] == "present"
+                        else "none")
+        if p.get("checkTag") != expected_tag:
+            r10_ok = False
+            r10_detail.append(
+                f"{p.get('mnId')}: checkTag={p.get('checkTag')!r} "
+                f"expected {expected_tag!r} (dim3="
+                f"{main['evidence']['formal_lean_verification']['value']})")
+    check("R10 checkTag matches the model (lean iff formal Lean "
+          "verification present, else none)",
+          r10_ok and len(proofs) == 4,
+          "; ".join(r10_detail) if r10_detail else
+          "4 proofs, checkTag derived from dim3")
 except Exception as exc:  # the suite fails with a named check, never crashes
     check("suite_error", False, f"{type(exc).__name__}: {exc}")
 

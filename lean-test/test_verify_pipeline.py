@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Unit tests for MATHNET verify_pipeline.py (Cycles 4–8, Gemini challenges).
+"""Unit tests for MATHNET verify_pipeline.py (Cycles 4–10, Gemini challenges).
 
 Pure-function tests only — no Lean invocation, no file writes outside
 the pipeline's own helpers. Run: python3 test_verify_pipeline.py
@@ -28,6 +28,7 @@ from verify_pipeline import (  # noqa: E402
     classify_result,
     classify_subprocess_exit,
     consecutive_error_count,
+    explicit_max_bounds,
     mint_decision,
     parse_axioms,
     run_captured,
@@ -351,6 +352,48 @@ class TestPerDeclMaxAxiomGate(unittest.TestCase):
         src = Path(vp.__file__).read_text()
         self.assertNotIn('check("test_axioms_match_expected"', src)
         self.assertNotIn("test_axioms_match_expected\", match", src)
+
+    def test_empty_axiom_map_fails_max_gate(self):
+        # Cycle 10, Gemini Cycle 9 (d): the old gate iterated over
+        # an empty dict and returned (True, {}) — a vacuous pass.
+        ok, violations = test_axioms_within_max({}, TEST_MAX_AXIOMS)
+        self.assertFalse(ok)
+        self.assertIn("__empty__", violations)
+
+    def test_empty_max_map_with_axioms_fails(self):
+        # A declaration with axioms and no max bound at all fails.
+        ok, violations = test_axioms_within_max(
+            {"two_plus_two": ["propext"]}, {})
+        self.assertFalse(ok)
+        self.assertEqual(violations,
+                         {"two_plus_two": ["propext"]})
+
+    def test_unknown_declaration_has_no_silent_default_max(self):
+        # Cycle 10, Gemini Cycle 9 (d): a declaration with no
+        # explicit entry in VERIFY_MAX_AXIOMS must be reported
+        # missing — never silently given the full allowed set.
+        max_map, missing = explicit_max_bounds(
+            ["Nat.infinite_setOfPred_prime", "Some.New.Decl"])
+        self.assertEqual(missing, ["Some.New.Decl"])
+        self.assertNotIn("Some.New.Decl", max_map)
+        self.assertEqual(
+            max_map["Nat.infinite_setOfPred_prime"],
+            sorted(ALLOWED_AXIOMS))
+
+    def test_known_declarations_all_have_explicit_bounds(self):
+        max_map, missing = explicit_max_bounds(EXPECTED_DECLS)
+        self.assertEqual(missing, [])
+        self.assertEqual(set(max_map), set(EXPECTED_DECLS))
+
+    def test_no_silent_default_max_in_step_4(self):
+        # The old VERIFY_MAX_AXIOMS.get(d, sorted(ALLOWED_AXIOMS))
+        # default must not appear in the pipeline CODE (mirrors the
+        # Cycle 8 test_global_subset_gate_is_gone). The module
+        # docstring legitimately names it once as removed, so the
+        # docstring is excluded from the check.
+        src = Path(vp.__file__).read_text()
+        body = src.split('"""', 2)[-1]
+        self.assertNotIn("VERIFY_MAX_AXIOMS.get(", body)
 
     def test_global_subset_gate_is_gone(self):
         # The Cycle 6 function must not exist any more, and must not

@@ -17,6 +17,10 @@ Tests (build fails — exit 1 — if any fails):
   T6  Every proof's dimension 3 = present has a verification run that exists
       and succeeded with no sorryAx; every formal proof's axioms are only
       the standard three (propext, Classical.choice, Quot.sound).
+      Cycle 10: a formal proof flipped to "failed" passes T6b exactly
+      when the latest run is FAIL and the owning proof's dimension 3
+      is "absent" (the §4.5 genuine-FAIL lifecycle — the test now
+      encodes the rule instead of deadlocking on it).
   T7  No NQE / Theorem 8.7 content anywhere in the model.
   T8  Every proof's ai_discovery is 'none' unless human_review_status is
       'reviewed' (spec §3.4: AI-discovery claims require human review).
@@ -33,7 +37,11 @@ Tests (build fails — exit 1 — if any fails):
       revision_chain hash chain recomputes, with unique record_ids
       and version == revision_history length; the chain tip, length,
       model SHA and manifest counts are pinned in the external
-      chain-anchor file (T10f).
+      chain-anchor file (T10f); the anchor ALSO pins the tombstones
+      list and environment block hashes and the tombstone count
+      (T10g, Cycle 10 — neither is a chain record, so the chain
+      alone cannot catch a tombstone deletion bundled with a
+      chained-record edit and a re-anchor).
   T11 Publication-reference integrity: every publication_reference
       entry is a resolvable MN-SRC key whose source has a canonical
       URL; a "present" peer-reviewed-publication claim must be
@@ -44,8 +52,9 @@ Tests (build fails — exit 1 — if any fails):
       and its result/SHAs cross-check against the model AND the
       Lean files on disk — a format-only 64-hex dummy SHA in the
       model environment must FAIL; latest.json must match the run
-      record file it points at (T12f) and its toolchain/Mathlib pins
-      must match the model (T12g); a missing Lean file fails by name,
+      record file it points at (T12f) and its OBSERVED toolchain /
+      Mathlib values (not only the pinned copies) must match the
+      model (T12g, Cycle 10); a missing Lean file fails by name,
       never crashes the suite.
   T13 Statement/author/date integrity + dependency endpoints: every
       theorem's statement is non-empty and distinct, its author
@@ -53,7 +62,10 @@ Tests (build fails — exit 1 — if any fails):
       every dependency endpoint resolves to a theorem or concept.
   T14 Model↔Lean declaration binding: the formal_proofs records'
       mathlib_declaration values are exactly the declarations
-      VerifyClassics.lean prints axioms for.
+      VerifyClassics.lean prints axioms for. The Lean file is read
+      from the model environment's verify_file (Cycle 10 — never a
+      hardcoded path) and its comments are stripped first, so a
+      "#print axioms" inside a block comment cannot count.
 """
 import hashlib
 import json
@@ -84,6 +96,18 @@ for k in ["theorems", "proofs", "formal_proofs", "verification_runs",
           "dependencies", "sources", "contributors", "ai_agents", "pathways"]:
     all_ids += [r["id"] for r in m[k]]
 all_ids += list(cons)
+
+# Latest-run result, loaded early: T6b needs it (Cycle 10, Gemini
+# Cycle 9 (c) Gap 1 — a formal proof flipped to "failed" is lawful
+# only when the latest run is FAIL). Missing/unreadable latest.json
+# is None here; T12a still fails it by name later.
+_latest_result = None
+try:
+    _latest_result = json.loads(
+        (Path(path).resolve().parent.parent / "lean-test" / "runs"
+         / "latest.json").read_text(encoding="utf-8")).get("result")
+except (OSError, ValueError):
+    _latest_result = None
 
 # T4 referential integrity + duplicates
 check("T4a no duplicate IDs", len(all_ids) == len(set(all_ids)),
@@ -147,8 +171,26 @@ for p in m["proofs"]:
               f"run {d3['evidence_ref']}")
     if p.get("formalisation"):
         f = fmls.get(p["formalisation"])
-        ok = bool(f) and set(f["axioms_used"]) <= STD and f["verification_status"] == "verified"
-        check(f"T6b {p['id']} formalisation {p['formalisation']} verified, standard axioms", ok)
+        # Cycle 10, Gemini Cycle 9 (c) Gap 1: T6b used to require
+        # verification_status == "verified" unconditionally, so
+        # flipping a formal proof to "failed" on a genuine Lean FAIL
+        # (which build_prototype.py step 12b REQUIRES before a FAIL
+        # build can ship) made T6b fail — a model-suite deadlock.
+        # A "failed" status is now lawful exactly when the latest
+        # run is FAIL and the owning proof's dimension 3 has been
+        # flipped to "absent" with it (spec §4.5 lifecycle). Any
+        # other combination — failed with a PASS/ERROR latest run,
+        # or failed while dimension 3 still reads "present" — fails.
+        _failed_ok = (bool(f) and f["verification_status"] == "failed"
+                      and _latest_result == "FAIL"
+                      and d3["value"] == "absent")
+        ok = (bool(f) and set(f["axioms_used"]) <= STD
+              and (f["verification_status"] == "verified" or _failed_ok))
+        check(f"T6b {p['id']} formalisation {p['formalisation']} verified, standard axioms"
+              + (" (failed on a FAIL latest run, dim3 absent)" if _failed_ok else ""),
+              ok,
+              f"status={f['verification_status'] if f else None} "
+              f"latest={_latest_result} dim3={d3['value']}")
 
 # T7 no NQE as content. The model's scope_note names "NQE Theorem 8.7" once,
 # explicitly to say it is EXCLUDED — that mention is allowed. What must be
@@ -325,6 +367,35 @@ nqe_tomb = [t for t in tombs if "8.7" in t.get("record", "")
             and t.get("removed_date") and t.get("reason")]
 check("T10e dated tombstone for the intentional NQE 8.7 removal",
       bool(nqe_tomb), f"{len(tombs)} tombstone(s)")
+# T10g (Cycle 10, Gemini Cycle 9 (b)4): tombstones + environment are
+# pinned in the anchor. They are NOT chain records, so T10d cannot
+# see them: a tombstone deletion bundled with a chained-record edit
+# and a proper re-anchor used to pass every check (the cumulative
+# tip moves on the chained edit, so the anchor-history rules saw a
+# normal extension). The anchor now pins the canonical hashes of
+# both sections plus the tombstone count; the count is a high-water
+# mark in check_anchor_history.py (rule 4) — tombstones are
+# append-only, so a decrease is a deletion. A tombstone SWAP
+# (delete the real one, add a fake one, keep the count) still
+# passes the automated checks — only the git diff catches it;
+# that residual limit is recorded in cycle-10-log.md, not hidden.
+try:
+    _anchor_g = json.loads(_anchor_path.read_text(encoding="utf-8"))
+    _tomb_sha = hashlib.sha256(
+        _canon(m.get("tombstones", []))).hexdigest()
+    _env_sha = hashlib.sha256(_canon(m.get("environment", {}))).hexdigest()
+    check("T10g anchor pins tombstones + environment hashes and tombstone count",
+          _anchor_g.get("tombstones_sha256") == _tomb_sha
+          and _anchor_g.get("environment_sha256") == _env_sha
+          and _anchor_g.get("tombstone_count") == len(tombs),
+          f"anchor tombstones={str(_anchor_g.get('tombstones_sha256'))[:12]} "
+          f"current={_tomb_sha[:12]} anchor env="
+          f"{str(_anchor_g.get('environment_sha256'))[:12]} current="
+          f"{_env_sha[:12]} anchor count="
+          f"{_anchor_g.get('tombstone_count')} actual={len(tombs)}")
+except (OSError, ValueError) as _e:
+    check("T10g anchor pins tombstones + environment hashes and tombstone count",
+          False, f"anchor unreadable: {_e}")
 
 # T11 publication-reference integrity
 SRC_RE = re.compile(r"^MN-SRC-\d{6}$")
@@ -418,14 +489,27 @@ if _latest is not None:
     except (OSError, ValueError) as _e:
         check("T12f latest.json matches runs/<run_file> on disk",
               False, f"run record unreadable ({_run_file}): {_e}")
-    # T12g (Cycle 8, Gemini Cycle 7 (a)): latest.json toolchain and
-    # Mathlib pins must match the model pins.
-    check("T12g latest.json lean_toolchain / mathlib_rev match the model",
-          _lat_env.get("pinned_lean_toolchain") == _env.get("lean_toolchain")
+    # T12g (Cycle 8, Gemini Cycle 7 (a); hardened Cycle 10, Gemini
+    # Cycle 9 (a)/(b)2): latest.json toolchain and Mathlib values
+    # must match the model pins — the OBSERVED values, not only the
+    # pinned copies. The observed lean_toolchain is the full
+    # toolchain string the pipeline read ("leanprover/lean4:v4.36.0")
+    # while the model pins the bare version ("4.36.0"), so both
+    # forms are accepted; a forged latest.json whose observed
+    # toolchain/Mathlib differ from the model must FAIL even when
+    # its pinned_* copies match.
+    _obs_tc = _lat_env.get("lean_toolchain")
+    _obs_rev = _lat_env.get("mathlib_rev")
+    _tc_ok = (_obs_tc == _env.get("lean_toolchain")
+              or _obs_tc == f"leanprover/lean4:v{_env.get('lean_toolchain')}")
+    check("T12g latest.json OBSERVED lean_toolchain / mathlib_rev match the model pins",
+          _tc_ok and _obs_rev == _env.get("mathlib_rev")
+          and _lat_env.get("pinned_lean_toolchain") == _env.get("lean_toolchain")
           and _lat_env.get("pinned_mathlib_rev") == _env.get("mathlib_rev"),
-          f"latest toolchain={_lat_env.get('pinned_lean_toolchain')} "
-          f"model={_env.get('lean_toolchain')} latest mathlib="
-          f"{str(_lat_env.get('pinned_mathlib_rev'))[:12]} model="
+          f"observed toolchain={_obs_tc} mathlib="
+          f"{str(_obs_rev)[:12]} pinned toolchain="
+          f"{_lat_env.get('pinned_lean_toolchain')} model toolchain="
+          f"{_env.get('lean_toolchain')} model mathlib="
           f"{str(_env.get('mathlib_rev'))[:12]}")
 
 # T13 statement/author/date integrity + dependency endpoints
@@ -461,14 +545,67 @@ for d in m["dependencies"]:
 # the five formal_proofs records' mathlib_declaration values must be
 # exactly the five declarations VerifyClassics.lean prints axioms
 # for. Otherwise the pipeline could verify one set of theorems while
-# the model claims another. The pipeline (verify_pipeline.py v5)
+# the model claims another. The pipeline (verify_pipeline.py v6)
 # derives its EXPECTED_DECLS from the model the same way, so the
 # binding is enforced on both sides.
+# Cycle 10, Gemini Cycle 9 (b)3: the Lean file is read from the
+# model environment's verify_file (never a hardcoded path), and its
+# comments are stripped first — a "#print axioms" inside a Lean
+# block comment (/- ... -/) or line comment must not count as a
+# declaration. The stripper honours nesting and string literals,
+# mirroring verify_pipeline.strip_comments.
+def _strip_lean_comments(text):
+    out = []
+    i, n = 0, len(text)
+    depth = 0
+    while i < n:
+        if depth:
+            if text.startswith("/-", i):
+                depth += 1
+                i += 2
+            elif text.startswith("-/", i):
+                depth -= 1
+                i += 2
+            else:
+                if text[i] == "\n":
+                    out.append("\n")
+                i += 1
+            continue
+        if text.startswith("/-", i):
+            depth = 1
+            i += 2
+        elif text.startswith("--", i):
+            j = text.find("\n", i)
+            if j == -1:
+                break
+            out.append("\n")
+            i = j + 1
+        elif text[i] == '"':
+            j = i + 1
+            while j < n:
+                if text[j] == "\\":
+                    j += 2
+                    continue
+                if text[j] == '"':
+                    j += 1
+                    break
+                j += 1
+            out.append(text[i:j])
+            i = j
+        else:
+            out.append(text[i])
+            i += 1
+    return "".join(out)
+
+
+_vc_rel = m.get("environment", {}).get("verify_file")
 try:
-    _vc_text = (_repo_root / "lean-test" / "leantest" / "Leantest"
-                / "VerifyClassics.lean").read_text(encoding="utf-8")
+    if not _vc_rel:
+        raise OSError("model environment.verify_file is absent")
+    _vc_text = (_repo_root / _vc_rel).read_text(encoding="utf-8")
     _lean_decls = sorted(set(re.findall(
-        r"^#print axioms\s+(\S+)\s*$", _vc_text, re.M)))
+        r"^#print axioms\s+(\S+)\s*$",
+        _strip_lean_comments(_vc_text), re.M)))
     _vc_err = ""
 except OSError as _e:
     _lean_decls = []

@@ -8,7 +8,7 @@ as the template.
 
   python3 build_prototype.py
 
-Writes: generated-prototype-v10.html (next to this file)
+Writes: generated-prototype-v11.html (next to this file)
 Rules:
   * The model is the source of truth for PROOFS / CONCEPTS / EDGES / POS /
     SHORT_LABEL / LEVELS. The template HTML is never hand-edited.
@@ -35,6 +35,15 @@ Rules:
     "verified" label. The FAIL banner (reachable only in that
     already-flipped state) reads "verification FAILED", not
     "verification status unconfirmed".
+  * Cycle 10: the FAIL refusal (step 12b) also fires when any
+    proof with a formalisation still shows dimension 3
+    ("Formal Lean verification") as "present" — flipping the
+    formal proof's status alone is not enough; the dimension the
+    page actually displays must be flipped to "absent" with it.
+    And proof_js() derives "checkTag" from dimension 3 ("lean"
+    iff present, else "none") instead of hardcoding "lean", so a
+    flipped proof no longer appears under the page's Lean filter
+    or with a Lean badge.
 """
 import datetime
 import hashlib
@@ -45,7 +54,7 @@ import sys
 
 MODEL = "mathnet-model-v1.json"
 TEMPLATE = "../../../your_files/mathnet-mathematical-intelligence-network/mathnet-mathematical-intelligence-network.html"
-OUT = "generated-prototype-v10.html"
+OUT = "generated-prototype-v11.html"
 
 m = json.load(open(MODEL))
 html = open(TEMPLATE).read()
@@ -89,6 +98,15 @@ def proof_js(t):
     }
     contrib = {c["id"]: c["name"] for c in m["contributors"]}
     src_titles = {s["id"]: s["title"] for s in m["sources"]}
+    # Cycle 10, Gemini Cycle 9 (c) Gap 2: checkTag is derived from
+    # the main proof's dimension 3 ("Formal Lean verification"),
+    # never hardcoded. A proof whose formal verification was
+    # flipped to "absent" (genuine FAIL lifecycle) gets "none", so
+    # it no longer appears under the page's "Has a Lean
+    # formalisation" filter. "ai" is a template value for
+    # AI-verified-only proofs; no model record carries it today.
+    _dim3 = main["evidence"]["formal_lean_verification"]["value"]
+    _check_tag = "lean" if _dim3 == "present" else "none"
     if isinstance(t["author"], list):
         author = ", ".join(contrib.get(a, a) for a in t["author"])
     else:
@@ -108,7 +126,7 @@ def proof_js(t):
         "when": t["date"],
         "badges": t["badges"],
         "badgeLabels": t["badgeLabels"],
-        "checkTag": "lean",
+        "checkTag": _check_tag,
         "evidence": evidence,
         "logical": logical,
         "historical": historical,
@@ -400,14 +418,30 @@ if _res == "FAIL":
     # The operator must flip the affected proof(s) to failed first
     # (minting an MN-VRF, spec §4.5); only then can a FAIL build
     # proceed, with the FAIL banner below.
+    # Cycle 10, Gemini Cycle 9 (c) Gap 2: flipping the formal
+    # proof's status alone is NOT enough — the refusal also fires
+    # while any proof WITH a formalisation still shows dimension 3
+    # ("Formal Lean verification") as "present". That dimension is
+    # what the page actually displays per proof; a FAIL build must
+    # never ship a "present" row beside a refuted run. The flip
+    # (status -> failed AND dimension 3 -> absent) is the one
+    # atomic operator step the §4.5 lifecycle requires.
     _still_verified = [f["id"] for f in m.get("formal_proofs", [])
                        if f.get("verification_status") == "verified"]
-    if _still_verified:
+    _dim3_present = [p["id"] for p in m.get("proofs", [])
+                     if p.get("formalisation")
+                     and p.get("evidence", {}).get(
+                         "formal_lean_verification", {}).get("value")
+                     == "present"]
+    if _still_verified or _dim3_present:
         print("GENERATOR FAIL: latest Lean run is FAIL but formal "
-              f"proof(s) {_still_verified} still claim verified — "
-              "refusing to ship a refuted proof beside a 'verified' "
-              "label (spec §3.6/§4.5, Cycle 8 fail-closed build). "
-              "Flip the affected proof(s) to failed (mint an MN-VRF) "
+              f"proof(s) {_still_verified} still claim verified and/or "
+              f"formalised proof(s) {_dim3_present} still show Formal "
+              "Lean verification as 'present' — refusing to ship a "
+              "refuted proof beside a 'verified' label (spec "
+              "§3.6/§4.5, Cycle 8 fail-closed build, Cycle 10 dim3 "
+              "refinement). Flip the affected proof(s) to failed "
+              "(mint an MN-VRF) AND their dimension 3 to 'absent' "
               "first.", file=sys.stderr)
         sys.exit(1)
 html = re.sub(r"\n    <p>Latest Lean verification re-run:.*?</p>", "", html,

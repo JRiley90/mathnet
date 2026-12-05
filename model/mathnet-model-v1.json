@@ -754,7 +754,7 @@
     "MN-SRC-000012",
     "MN-SRC-000015"
    ],
-   "status_sources_note": "PROVED rests on four independent sources from four distinct parties (Aristotle/Loeb-Thomas, Euclidean tradition/Heiberg, Mathlib community, Corry/Tel Aviv). The Two-Person, Two-Source Rule needs two; this record has four.",
+   "status_sources_note": "PROVED rests on five independent sources from five distinct parties (Aristotle/Loeb-Thomas, Euclidean tradition/Heiberg, Mathlib community, Corry/Tel Aviv, Aristotle/Jenkinson translation). The Two-Person, Two-Source Rule needs two; this record has five.",
    "prerequisites": [
     "MN-THM-000004"
    ],
@@ -791,6 +791,13 @@
      "by": "MN-AGT-000001",
      "reason": "Cycle 8 (Gemini Cycle 7 (a) T9a2 finding): MN-SRC-000015 (Aristotle, Prior Analytics I.23, Jenkinson translation — earliest surviving textual witness for the sqrt2 reductio, verified live Cycle 4) claimed to support MN-THM-000002 but the theorem did not list it in status_sources; add it so the binding is reciprocated",
      "changes": "Changed field(s): status_sources"
+    },
+    {
+     "version": 4,
+     "date": "2026-12-05",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 10, Gemini Cycle 9 pack discrepancy 1: MN-THM-000002 status_sources_note said four sources; v3 added MN-SRC-000015, so five",
+     "changes": "Changed field(s): status_sources_note"
     }
    ]
   },
@@ -3214,14 +3221,14 @@
   },
   {
    "record_id": "MN-THM-000002",
-   "version": 3,
+   "version": 4,
    "prev_revision_sha256": "a16f58e508dbcc6951a80cb992e01ce7ccaf388431b57ea7907997c15c0cd6c8",
-   "record_sha256": "32ab4644b6824af980ef4829ce4d1d2034b87acf63601c05aa30317fd0bbe570"
+   "record_sha256": "0b98d7929ee77dc275472225993f19c12ece433cf134416e9474f89b76cf70be"
   },
   {
    "record_id": "MN-THM-000003",
    "version": 2,
-   "prev_revision_sha256": "32ab4644b6824af980ef4829ce4d1d2034b87acf63601c05aa30317fd0bbe570",
+   "prev_revision_sha256": "0b98d7929ee77dc275472225993f19c12ece433cf134416e9474f89b76cf70be",
    "record_sha256": "76cbd9b716ba968dc33d8db8e27b9c44a6eed59853b5d9cbc0449361b81457af"
   },
   {

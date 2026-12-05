@@ -1,7 +1,7 @@
 {
-  "pipeline": "MATHNET Cycle 8 \u2014 automated Lean verification (Step 2, v5)",
-  "run_started_utc": "2026-12-05T22:33:04.573330+00:00",
-  "run_finished_utc": "2026-12-05T22:34:45.228119+00:00",
+  "pipeline": "MATHNET Cycle 10 \u2014 automated Lean verification (Step 2, v6)",
+  "run_started_utc": "2026-12-05T23:33:52.803366+00:00",
+  "run_finished_utc": "2026-12-05T23:36:40.059514+00:00",
   "result": "PASS",
   "result_kind": "pass",
   "consecutive_errors": 0,
@@ -26,7 +26,7 @@
   },
   "verifyclassics": {
     "exit_code": 0,
-    "duration_seconds": 97.9,
+    "duration_seconds": 164.6,
     "axioms": {
       "Nat.infinite_setOfPred_prime": [
         "propext",
@@ -59,7 +59,7 @@
   },
   "test_lean": {
     "exit_code": 0,
-    "duration_seconds": 1.8,
+    "duration_seconds": 1.7,
     "stdout": "two_plus_two : 2 + 2 = 4\nthree_dvd_twelve : 3 \u2223 12\n",
     "stderr": "",
     "axioms_probe_exit_code": 0,
@@ -143,12 +143,17 @@
     {
       "name": "verifyclassics_exit_0",
       "ok": true,
-      "detail": "exit=0 duration=97.9s"
+      "detail": "exit=0 duration=164.6s"
     },
     {
       "name": "axioms_parse",
       "ok": true,
       "detail": "parsed 5 declarations"
+    },
+    {
+      "name": "axioms_every_declaration_has_explicit_max_bound",
+      "ok": true,
+      "detail": "5 declarations, all with explicit max bounds"
     },
     {
       "name": "axioms_Nat.infinite_setOfPred_prime_within_max",
@@ -183,7 +188,7 @@
     {
       "name": "test_lean_exit_0",
       "ok": true,
-      "detail": "exit=0 duration=1.8s"
+      "detail": "exit=0 duration=1.7s"
     },
     {
       "name": "test_axioms_parse",
@@ -198,5 +203,5 @@
   ],
   "failures": [],
   "infra_failures": [],
-  "run_file": "run-20261205T223445228269Z.json"
+  "run_file": "run-20261205T233640059712Z.json"
 }

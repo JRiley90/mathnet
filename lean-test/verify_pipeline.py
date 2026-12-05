@@ -1,9 +1,20 @@
 #!/usr/bin/env python3
-"""MATHNET Cycle 8 — Automated Lean verification pipeline (Step 2, v5).
+"""MATHNET Cycle 10 — Automated Lean verification pipeline (Step 2, v6).
 
 Re-runs the Lean verification that underpins MATHNET Dimension 3 and
 records the run as a machine-readable log, so "Formally Verified" is
 never a hand-typed claim again.
+
+Cycle 10 changes (Gemini Cycle 9 challenge, implemented 5 Dec 2026):
+  - Axiom-gate hardening (d): test_axioms_within_max() no longer
+    vacuously passes on an empty axiom map — an empty dict is a
+    failure, not a pass. And step 4 no longer silently defaults an
+    unknown declaration to the full ALLOWED_AXIOMS via
+    VERIFY_MAX_AXIOMS.get(d, sorted(ALLOWED_AXIOMS)): every
+    declaration in expected_decls must have an EXPLICIT max bound
+    (explicit_max_bounds()), or the run fails by name — a new
+    formal proof added to the model without a pipeline max bound
+    can no longer pass on the global allowed set.
 
 Cycle 8 changes (Gemini Cycle 7 challenge, implemented 5 Dec 2026):
   - Per-declaration upper-bound axiom gates (d): the global subset
@@ -402,9 +413,19 @@ def test_axioms_within_max(axioms, max_map):
     global subset: the global subset gate (Cycle 6) let a
     Classical.choice / Quot.sound regression into two_plus_two pass
     silently. Pure function — no I/O.
+
+    Cycle 10, Gemini Cycle 9 (d): an EMPTY axiom map is a failure,
+    not a pass. The old code iterated over (axioms or {}).items(),
+    so test_axioms_within_max({}, max_map) returned (True, {}) —
+    a vacuous pass. parse_axioms() would have raised first in the
+    pipeline flow, but the gate itself must not be vacuous.
     """
+    if not axioms:
+        return False, {"__empty__": [
+            "no declarations parsed — an empty axiom map cannot "
+            "pass the gate (Cycle 10)"]}
     violations = {}
-    for decl, ax_list in (axioms or {}).items():
+    for decl, ax_list in axioms.items():
         allowed = set((max_map or {}).get(decl, []))
         extra = sorted(set(ax_list or []) - allowed)
         if extra:
@@ -412,6 +433,22 @@ def test_axioms_within_max(axioms, max_map):
     # A declaration missing from the map has max [] — anything it
     # uses is a violation; a declaration with no axioms never is.
     return (not violations), violations
+
+
+def explicit_max_bounds(expected_decls):
+    """Explicit per-declaration max bounds for step 4 (Cycle 10).
+
+    Returns ({decl: max}, [decls with NO explicit bound]).
+    A declaration with no explicit entry in VERIFY_MAX_AXIOMS must
+    NEVER silently default to the full ALLOWED_AXIOMS: the old
+    .get() default let a new formal proof added to the model pass
+    on the global allowed set — the Cycle 6 hole, reintroduced for
+    unknown declarations. An unknown declaration is a failure (it
+    must be given an explicit max bound in the pipeline), not a
+    pass. Pure function — no I/O."""
+    missing = [d for d in expected_decls if d not in VERIFY_MAX_AXIOMS]
+    return ({d: VERIFY_MAX_AXIOMS[d] for d in expected_decls
+             if d in VERIFY_MAX_AXIOMS}, missing)
 
 
 def stderr_sorry_match(stderr):
@@ -658,7 +695,7 @@ def main():
         infra_failures.append(name)
         print(f"  ERROR {name} {detail}")
 
-    print("MATHNET Lean verification pipeline — Cycle 8 (Step 2, v5)")
+    print("MATHNET Lean verification pipeline — Cycle 10 (Step 2, v6)")
     started = datetime.now(timezone.utc).isoformat()
 
     # Defaults so a startup failure still produces a complete record.
@@ -891,14 +928,28 @@ def main():
                 axioms = parse_axioms(verify_stdout, verify_stderr,
                                       expected=expected_decls)
                 check("axioms_parse", True, f"parsed {len(axioms)} declarations")
-                # Per-declaration upper-bound gate (Cycle 8, (d)):
-                # set(got) <= set(VERIFY_MAX_AXIOMS[decl]). The old
-                # exact equality would fail a future constructive
-                # Mathlib proof that drops an axiom; the max for
-                # each declaration today is the full standard set.
-                _verify_max = {d: VERIFY_MAX_AXIOMS.get(
-                    d, sorted(ALLOWED_AXIOMS)) for d in expected_decls}
+                # Per-declaration upper-bound gate (Cycle 8, (d);
+                # Cycle 10: explicit bounds only — see
+                # explicit_max_bounds()): set(got) <=
+                # set(VERIFY_MAX_AXIOMS[decl]). The old exact equality
+                # would fail a future constructive Mathlib proof that
+                # drops an axiom; the max for each declaration today
+                # is the full standard set. A declaration with NO
+                # explicit bound fails the run by name — it must
+                # never silently default to the full allowed set.
+                _verify_max, _missing_bounds = explicit_max_bounds(
+                    expected_decls)
+                check("axioms_every_declaration_has_explicit_max_bound",
+                      not _missing_bounds,
+                      f"declarations without an explicit max bound: "
+                      f"{_missing_bounds} — add them to "
+                      f"VERIFY_MAX_AXIOMS in verify_pipeline.py"
+                      if _missing_bounds else
+                      f"{len(expected_decls)} declarations, all with "
+                      f"explicit max bounds")
                 for decl in expected_decls:
+                    if decl not in _verify_max:
+                        continue  # already failed by the check above
                     got = axioms.get(decl)
                     check(f"axioms_{decl}_within_max",
                           set(got or []) <= set(_verify_max[decl]),
@@ -1090,7 +1141,7 @@ def main():
         print(f"\n{escalation}")
     _mint = mint_decision(result, result_kind, formal_statuses)
     record = {
-        "pipeline": "MATHNET Cycle 8 — automated Lean verification (Step 2, v5)",
+        "pipeline": "MATHNET Cycle 10 — automated Lean verification (Step 2, v6)",
         "run_started_utc": started,
         "run_finished_utc": datetime.now(timezone.utc).isoformat(),
         "result": result,
@@ -1149,7 +1200,7 @@ if __name__ == "__main__":
         try:
             RUNS_DIR.mkdir(exist_ok=True)
             record = {
-                "pipeline": "MATHNET Cycle 8 — automated Lean verification (Step 2, v5)",
+                "pipeline": "MATHNET Cycle 10 — automated Lean verification (Step 2, v6)",
                 "run_started_utc": datetime.now(timezone.utc).isoformat(),
                 "run_finished_utc": datetime.now(timezone.utc).isoformat(),
                 "result": "ERROR",
