@@ -104,7 +104,7 @@
   table.evidence th,table.evidence td{border-bottom:1px solid var(--line-soft);padding:11px 10px;text-align:left;vertical-align:top}
   table.evidence th{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint);font-weight:500}
   table.evidence td.dim-name{width:34%;color:var(--ink);font-weight:600}
-  table.evidence td.note{color:var(--ink-dim)}
+  table.evidence td.note{color:var(--ink-dim);overflow-wrap:anywhere;word-break:break-word}
   .status{display:inline-block;font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:6px;white-space:nowrap}
   .status.present{background:rgba(127,224,178,.1);color:var(--green);border:1px solid #2c5c43}
   .status.absent{background:rgba(232,138,138,.08);color:var(--red);border:1px solid #5e3d3d}
@@ -570,10 +570,14 @@ renderCards();
 
 /* ================= DETAIL ================= */
 var detailOrigin = 'explore';
+var detailReturnScroll = 0;
+var detailReturnLevel = null;
+var backFromDetail = false;
 function statusClass(s){ return s==="present"?"present":(s==="absent"?"absent":"unknown"); }
 function statusWord(s){ return s==="present"?"Present":(s==="absent"?"Absent":"Unknown"); }
 function openDetail(id, origin){
   detailOrigin = origin || 'explore';
+  detailReturnScroll = window.scrollY;
   var p=null; PROOFS.forEach(function(x){ if(x.id===id) p=x; });
   if(!p) return;
   selectedId=id; renderGraph();
@@ -630,7 +634,7 @@ function openDetail(id, origin){
     '<h3 class="block">Alternative proofs — preserved, not picked over</h3>'+
     '<div class="prose" style="max-width:760px"><p>There is no single “official” route to a theorem. Each alternative below keeps its <strong>own</strong> ancestry and its <strong>own</strong> evidence, so you can compare the different roads to the same truth.</p></div>'+ alts + excluded;
 
-  document.getElementById('back-btn').addEventListener('click',function(){ showView(detailOrigin); });
+  document.getElementById('back-btn').addEventListener('click',function(){ backFromDetail = true; showView(detailOrigin); });
   showView('detail');
   window.scrollTo({top:0});
 }
@@ -666,7 +670,7 @@ LEVELS.forEach(function(L){
     '<ul class="scaffold">'+ L.scaffold.map(function(s){ return '<li class="'+s[2]+'"><b>'+s[0]+'</b>'+s[1]+'</li>'; }).join("") +'</ul>'+
     '<h3 class="block">Proofs used at this level</h3><div class="visit">'+visitBtns+'</div>';
   div.querySelectorAll('[data-proof]').forEach(function(b){
-    b.addEventListener('click',function(){ openDetail(b.getAttribute('data-proof'), 'journey'); });
+    b.addEventListener('click',function(){ detailReturnLevel = L.n; openDetail(b.getAttribute('data-proof'), 'journey'); });
   });
   levelsBox.appendChild(div);
 });
@@ -679,7 +683,7 @@ function showView(name){
   document.querySelectorAll('.tab').forEach(function(t){
     t.setAttribute('aria-selected', t.getAttribute('data-view')===name ? 'true':'false');
   });
-  if (name!=="detail") window.scrollTo({top:0});
+  if (name!=="detail") { if (backFromDetail) { backFromDetail = false; window.scrollTo({top:detailReturnScroll}); } else { window.scrollTo({top:0}); } }
 }
 document.querySelectorAll('.tab').forEach(function(t){
   t.addEventListener('click',function(){ showView(t.getAttribute('data-view')); });

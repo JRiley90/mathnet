@@ -2,11 +2,13 @@
 """MATHNET Step 1 — build_prototype.py.
 
 Generates the prototype HTML from the relational model
-(mathnet-model-v1.json) using the v3 export as the template.
+(mathnet-model-v1.json) using the on-disk export
+(workspace/your_files/mathnet-mathematical-intelligence-network/mathnet-mathematical-intelligence-network.html)
+as the template.
 
   python3 build_prototype.py
 
-Writes: generated-prototype-v5.html (next to this file)
+Writes: generated-prototype-v6.html (next to this file)
 Rules:
   * The model is the source of truth for PROOFS / CONCEPTS / EDGES / POS /
     SHORT_LABEL / LEVELS. The template HTML is never hand-edited.
@@ -20,7 +22,7 @@ import sys
 
 MODEL = "mathnet-model-v1.json"
 TEMPLATE = "../../../your_files/mathnet-mathematical-intelligence-network/mathnet-mathematical-intelligence-network.html"
-OUT = "generated-prototype-v5.html"
+OUT = "generated-prototype-v6.html"
 
 m = json.load(open(MODEL))
 html = open(TEMPLATE).read()
@@ -102,6 +104,18 @@ def patch_once(old, new, label):
     html = html.replace(old, new)
 
 
+def patch_once_idempotent(old, new, label):
+    """Apply patch_once, but skip cleanly if the new text is already present
+    (re-running the generator against its own earlier output, e.g. the v5
+    export as template — steps 5/8/9 were already applied there)."""
+    global html
+    if new in html:
+        assert html.count(new) == 1, f"PATCH CHECK [{label}]: new text present {html.count(new)} times, expected 1"
+        print(f"  [skip {label}: already applied]")
+        return
+    patch_once(old, new, label)
+
+
 def patch_block(start_re, end_marker, new_text, label):
     """Replace from the regex match of start_re up to (not incl.) end_marker."""
     global html
@@ -170,7 +184,8 @@ for t in m["theorems"]:
 short_js = "var SHORT_LABEL = " + json.dumps(short, ensure_ascii=False) + ";"
 # SHORT_LABEL is a single line — replace that line only (a block patch to the
 # next section header would delete the whole graph-logic section).
-patch_once('var SHORT_LABEL = { sum:"Sum of the First n Numbers" };', short_js, "SHORT_LABEL")
+# Idempotent: the v5 export already carries the model-generated form.
+patch_once_idempotent('var SHORT_LABEL = { sum:"Sum of the First n Numbers" };', short_js, "SHORT_LABEL")
 
 # ---- 6. LEVELS visit lists: legacy ids -> MN ids (graph uses legacy keys) ----
 # LEVELS live in the PROOFS-derived section; visit arrays use legacy ids.
@@ -200,23 +215,78 @@ assert_present("btn.onclick=function(){ openDetail(id, 'graph'); };", "graph cal
 print("Back-nav fix (§19.1) confirmed present in template — not re-applied.")
 
 # ---- 8. MN- ID display in cards and detail pages ----
-patch_once(
+# Idempotent: already applied in the v5 export.
+patch_once_idempotent(
     "'<p class=\"meta\">'+p.source+'<br>Author: '+p.author+' · '+p.when+'</p>'+",
     "'<p class=\"meta\">'+p.mnId+' · '+p.source+'<br>Author: '+p.author+' · '+p.when+'</p>'+",
     "card MN id")
-patch_once(
+patch_once_idempotent(
     "'+p.field+' · Proof Journey Level '+p.level+'</p>'+",
     "'+p.mnId+' · '+p.field+' · Proof Journey Level '+p.level+'</p>'+",
     "detail MN id")
 
 # ---- 9. Footer: model provenance note ----
-patch_once(
+# Idempotent: already applied in the v5 export.
+patch_once_idempotent(
     "<p>Access to browse the proven collection is free — <strong>£0</strong>. No paid tier is on sale in this prototype, and no price is quoted anywhere until pricing is properly researched.</p>",
     "<p>Access to browse the proven collection is free — <strong>£0</strong>. No paid tier is on sale in this prototype, and no price is quoted anywhere until pricing is properly researched.</p>\n    <p>Data model: <strong>mathnet-model-v1.json</strong> — 4 theorems, 12 proof records, 8 dependency edges (1 theorem→theorem), 5 formal proofs, 6 verification runs. The model is the source of truth; this page is generated from it.</p>",
     "footer model note")
 
+# ---- 10. Scroll restoration on Back (§19.3 fix, build v6) ----
+# Defect 1 (live v5 click-through, Q3 FAIL): Back from a detail page always
+# returned to the TOP of the list page (Journey Level 3 -> detail -> Back
+# landed at Level 1; same for Graph). Cause: showView() scrolls to top on
+# every non-detail return. Fix per §19.3: record window.scrollY (and the
+# originating Journey level) before openDetail() and restore it on Back.
+# Tab clicks still scroll to top — only the Back button restores position.
+patch_once_idempotent(
+    "var detailOrigin = 'explore';",
+    "var detailOrigin = 'explore';\nvar detailReturnScroll = 0;\nvar detailReturnLevel = null;\nvar backFromDetail = false;",
+    "scroll-restore state vars")
+patch_once_idempotent(
+    "  detailOrigin = origin || 'explore';",
+    "  detailOrigin = origin || 'explore';\n  detailReturnScroll = window.scrollY;",
+    "record scrollY in openDetail")
+patch_once_idempotent(
+    "b.addEventListener('click',function(){ openDetail(b.getAttribute('data-proof'), 'journey'); });",
+    "b.addEventListener('click',function(){ detailReturnLevel = L.n; openDetail(b.getAttribute('data-proof'), 'journey'); });",
+    "record originating Journey level")
+patch_once_idempotent(
+    "document.getElementById('back-btn').addEventListener('click',function(){ showView(detailOrigin); });",
+    "document.getElementById('back-btn').addEventListener('click',function(){ backFromDetail = true; showView(detailOrigin); });",
+    "Back button sets restore flag")
+patch_once_idempotent(
+    '  if (name!=="detail") window.scrollTo({top:0});',
+    '  if (name!=="detail") { if (backFromDetail) { backFromDetail = false; window.scrollTo({top:detailReturnScroll}); } else { window.scrollTo({top:0}); } }',
+    "showView restores scroll on Back only")
+
+# ---- 11. Evidence-cell wrapping at narrow width (§21, build v6) ----
+# Defect 2 (live v5 click-through, Q5): on the Pythagoras detail page at
+# narrow width the "Formal Lean verification" evidence cell was clipped at
+# the right edge — long unbroken Lean identifiers (e.g.
+# EuclideanGeometry.dist_sq_eq_dist_sq_add_dist_sq_iff_angle_eq_pi_div_two,
+# Mathlib/Geometry/Euclidean/Angle/Unoriented/RightAngle.lean:326) ran off
+# the card/viewport. The note cell had no wrapping rule. Fix: long
+# identifiers wrap/break inside the evidence cell. Ancestry timeline
+# untouched (it was fine).
+patch_once_idempotent(
+    "  table.evidence td.note{color:var(--ink-dim)}",
+    "  table.evidence td.note{color:var(--ink-dim);overflow-wrap:anywhere;word-break:break-word}",
+    "evidence note cell wraps long identifiers")
+
+# Post-generation assertions: both v6 fixes must be present in the output.
+for needle, label in [
+    ("detailReturnScroll = window.scrollY;", "scroll recorded in openDetail"),
+    ("detailReturnLevel = L.n;", "originating level recorded"),
+    ("backFromDetail = true; showView(detailOrigin);", "Back sets restore flag"),
+    ("window.scrollTo({top:detailReturnScroll});", "scroll restored on Back"),
+    ("table.evidence td.note{color:var(--ink-dim);overflow-wrap:anywhere;word-break:break-word}", "evidence cell wrap rule"),
+]:
+    assert needle in html, f"V6 FIX CHECK FAIL [{label}]: missing from generated output: {needle[:70]!r}"
+print("v6 fixes confirmed in generated output (scroll restoration + evidence wrap).")
+
 open(OUT, "w").write(html)
-print(f"WROTE {OUT} ({len(html)} bytes)")
+print(f"WROTE {OUT} ({len(html.encode('utf-8'))} bytes; {len(html)} chars)")
 print("Checks:")
 print("  MN ids present:", sum(1 for t in m['theorems'] if t['id'] in html), "/ 4")
 print("  theorem->theorem edge present:", '["sqrt2","pythagoras","depends on"' in html)

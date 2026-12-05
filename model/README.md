@@ -10,8 +10,9 @@ this. Frozen spec: `../02-technical-specification.md` (§3.1–§3.2) — NOT am
 | File | What it is |
 |---|---|
 | `mathnet-model-v1.json` | The model. 4 theorems, 12 proofs, 5 formal proofs, 6 verification runs, 8 dependencies, 12 sources, 4 contributors, 1 AI agent, 5 concepts, 3 pathways. |
-| `build_prototype.py` | Generator. Reads the model, uses the v3 export (`workspace/your_files/mathnet-mathematical-intelligence-network/mathnet-mathematical-intelligence-network.html`) as template, writes `generated-prototype-v5.html`. Every patch must match exactly once or the build FAILS. |
-| `generated-prototype-v5.html` | Generated prototype (74,336 bytes). JS syntax-checked; data-level runtime checks pass (see below). Shipped to the artifact as build v5. |
+| `build_prototype.py` | Generator. Reads the model, uses the on-disk export (`workspace/your_files/mathnet-mathematical-intelligence-network/mathnet-mathematical-intelligence-network.html`, currently v5 content) as template, writes `generated-prototype-v6.html`. Most patches are idempotent (skip if already applied) so the generator can be re-run against its own earlier output; the data-block patches regenerate from the model every run. Every non-idempotent patch must match exactly once or the build FAILS. |
+| `generated-prototype-v6.html` | Generated prototype (74,658 bytes, SHA-256 `22134c0b…51f5aa1b7`). JS syntax-checked; data-level runtime checks pass (see below). Build v6: scroll restoration on Back (§19.3 fix) + evidence-cell wrapping (§21 fix). Diff v5→v6 is exactly 6 hunks, both fixes only. |
+| `generated-prototype-v5.html` | Previous generated prototype (74,336 bytes, SHA-256 `0cf980e5…9328d`), kept for the v5→v6 diff. |
 | `query_model.py` | Gemini evidence (1): lists all theorems with MN- IDs and all dependency edges with sources. Exit 0 only if complete. |
 | `test_model.py` | Gemini evidence (2) + (3) + Two-Person, Two-Source Rule + referential integrity + formal-proof/axiom checks + NQE exclusion. Exit 1 if any test fails. |
 
@@ -81,17 +82,26 @@ UT Austin course text), Pythagoras 3.
 - Back-nav fix (§19.1) confirmed present in the template — the v3 export
   on disk already contains it (correcting the earlier summary claim that
   it did not). The generator asserts its presence and does not re-apply it.
+- Build v6 (5 Dec 2026 ~19:00 UTC): scroll restoration on Back (§19.3 fix —
+  `detailReturnScroll` / `detailReturnLevel` / `backFromDetail`, tab clicks
+  still scroll to top) and evidence-cell wrapping
+  (`table.evidence td.note`: `overflow-wrap:anywhere; word-break:break-word`).
+  Fixes for the two defects found in the live v5 click-through (audit §21:
+  Q3 FAIL, Q5 clipped Lean cell). Live re-test on v6 NOT yet performed.
+- Generator note: the printed size is now the UTF-8 **byte** count (74,658),
+  not `len(html)` characters (73,993) — the chars-vs-bytes confusion behind
+  the §20.4 "73,671 bytes" stale figure.
 
 ## How to regenerate
 
 ```bash
 cd workspace/commercial/mathnet/model
-python3 build_prototype.py        # writes generated-prototype-v5.html
+python3 build_prototype.py        # writes generated-prototype-v6.html
 python3 query_model.py            # evidence (1)
 python3 test_model.py             # evidence (2), (3), two-source rule
 ```
 
 Then rebuild the artifact with `artifact.edit` on slug
 `mathnet-mathematical-intelligence-network`, pointing the builder at
-`generated-prototype-v5.html`. Do NOT push to GitHub without explicit
+`generated-prototype-v6.html`. Do NOT push to GitHub without explicit
 plain-words confirmation from Jake (recorded as pending in audit §20).
