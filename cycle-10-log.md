@@ -132,3 +132,7 @@ Four scripts, following the Cycle 8 pattern (fake-tree copies under /tmp; `fresh
 - The `.githooks/pre-commit` file was NOT run, installed, built, tested, imported, loaded or sourced (security constraint from Cycle 8: content flagged as executable during ordinary processing). It is included in the push as an unchanged file upload via the connector route only (no local execution), same as Cycle 8.
 
 ## §12. Push outcome (appended after the push)
+- **Content commit:** `15414e7417edeed08b8e18082e73bc3cfc70dd86` (5 Dec 2026 11:40pm GMT), 18 files, branch main, parent `b1949a6c`. Verified live: head is the new SHA; remote `model/chain-anchor.json` matches local (tip `5dda97330319…`, cumulative `32d8ce8d6c1c…`, tombstones `3f7472b17ed6…`, tombstone_count 1). Sync record updated (3 entries, valid JSON).
+- **Workflow file:** NOT in this commit (connector cannot create `.github/workflows/*`). The exact diff is in §8 and in the parent agent's report — push via the GitHub web UI. Until that lands, the live CI workflow is the Cycle 8 one (fetch-depth 2, v10) — the Cycle 10 hardening (fetch-depth 0, v11, fail-loud history) takes effect only after the web-UI push.
+- **Confirmation commit:** this §12 was added after the content push and committed separately (same two-commit pattern as Cycles 6 and 8). Its SHA is recorded below once confirmed.
+
