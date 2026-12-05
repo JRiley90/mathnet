@@ -1,16 +1,17 @@
-# MATHNET CI gate (Cycle 8, backlog MN-BL-13).
+# MATHNET CI gate (Cycle 8, backlog MN-BL-13; Cycle 10 hardening).
 #
 # Runs on every push and every pull request:
 #   1. test_model.py            — model integrity (T1–T14), incl. the
 #                                revision-chain + external anchor checks
-#   2. test_verify_pipeline.py  — pipeline unit tests (66 in Cycle 8)
-#   3. test_prototype.py        — generated-HTML suite (R0–R9) on the
+#   2. test_verify_pipeline.py  — pipeline unit tests (71 in Cycle 10)
+#   3. test_prototype.py        — generated-HTML suite (R0–R10) on the
 #                                committed prototype
 #   4. check_committed_html.py  — committed HTML is fresh vs latest.json
 #   5. check_anchor_history.py  — the revision-chain anchor is pinned
 #                                against the previous commit (model edits
 #                                without re-anchoring fail; anchor
-#                                rewrites fail; manifest counts are
+#                                rewrites fail; manifest counts, chain
+#                                length and tombstone_count are
 #                                high-water marks)
 #
 # LIMITATION (honest, do not claim otherwise): this workflow does NOT
@@ -19,15 +20,25 @@
 # toolchain, and a from-source Mathlib build is impractical (a full
 # lake build was killed at 18,270/27,379 jobs on the MATHNET VM).
 # The live pipeline is therefore run locally by the operator and its
-# run record (lean-test/runs/latest.json + run-*.json) is what the
-# generator and R9 check against. The unit suites above cover the
-# pipeline's pure functions and gates; the live run itself is NOT
-# CI-verified until a cached-olean runner exists.
+# run record (lean-test/runs/latest.json + the run-*.json file it
+# points at) is what the generator and R9 check against. The
+# referenced run-*.json MUST be committed with latest.json —
+# test_model.py T12c/T12f require the run record file on disk, so
+# a pointer move without committing its run file fails CI here.
+# The unit suites above cover the pipeline's pure functions and
+# gates; the live run itself is NOT CI-verified until a cached-olean
+# runner exists.
 #
 # The anchor-history step needs the previous commit: for a pull
 # request it uses the PR base SHA; for a push it uses the `before`
 # SHA of the push event. A first commit (no previous commit) skips
 # the history rules by design (see check_anchor_history.py).
+# Cycle 10: the checkout is FULL history (fetch-depth: 0). A
+# shallow checkout (fetch-depth: 2) silently disabled the
+# anchor-history gate on any multi-commit push — the base SHA was
+# not in the clone, git show failed, and the tool skipped every
+# history rule. check_anchor_history.py now FAILS LOUDLY when its
+# base ref is missing instead of skipping.
 name: MATHNET CI
 
 on:
@@ -41,7 +52,7 @@ jobs:
       - name: Check out
         uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 0
 
       - name: Set up Python 3.12
         uses: actions/setup-python@v5
@@ -54,11 +65,11 @@ jobs:
       - name: Pipeline unit suite
         run: python3 lean-test/test_verify_pipeline.py
 
-      - name: Generated-HTML suite (R0–R9)
-        run: python3 model/test_prototype.py model/generated-prototype-v10.html
+      - name: Generated-HTML suite (R0–R10)
+        run: python3 model/test_prototype.py model/generated-prototype-v11.html
 
       - name: Committed HTML freshness
-        run: python3 model/check_committed_html.py model/generated-prototype-v10.html
+        run: python3 model/check_committed_html.py model/generated-prototype-v11.html
 
       - name: Anchor history (previous commit)
         env:
