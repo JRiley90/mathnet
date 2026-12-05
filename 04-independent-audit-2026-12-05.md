@@ -1053,3 +1053,48 @@ All four records' `aiDetail.verification` now reads: "The local MATHNET Lean rep
 - **Genuine live click-through** — still NOT PERFORMED on the current build; B3–B5 rest on code/DOM inspection. Outstanding, plus the **Back-navigation bug** (always returns to Explore) is a known unfixed defect.
 - **D6** (no MN- IDs / no theorem-to-theorem edges / alternatives as prose) — remains as recorded MVP debt.
 - **Still NOT published or shared externally.**
+
+## 19. Hardening cycle — Back-nav fix (v4), inspection, Gemini brief 002 (5 Dec 2026 ~18:30–18:33 UTC)
+
+Jake's instruction (5 Dec 2026 ~6:30pm): once everything else is done, Muse and Gemini work together to make MATHNET the best app on the market, everything said. This section records the hardening cycle. £0 spent, nothing published, frozen spec NOT changed.
+
+### 19.1 Back-navigation fix — APPLIED as build v4
+
+- **Fix:** per `back-nav-fix-spec.md` (IMP-08). Build id `79540f21-5bdf-4420-a575-5d8868b366c6`, shipped 5 Dec 2026 18:31:26 UTC. Shipped index.html 73,543 bytes, source sha256 `f55c9d8a7511d1a1330147a27de7c10ee12e56041e7b3791b9cfb9ddf15cb3c7`.
+- **What changed (builder's source check):** `var detailOrigin = 'explore'` added; `openDetail(id, origin)` stores `detailOrigin = origin || 'explore'` (omitted argument falls back to `'explore'`, never an undefined view). Call sites: Explore cards `openDetail(p.id, 'explore')`; Journey level buttons `openDetail(id, 'journey')`; graph side-panel "Open full proof page" button `openDetail(id, 'graph')`. Back-button label is derived from the origin ("← Back to Explore" / "← Back to Graph" / "← Back to Proof Journey"); its handler is `showView(detailOrigin)`. Because the graph lives in the `universe` view, `showView` translates the `'graph'` alias to `'universe'` at entry. Tab-click behaviour (aria-selected updates, scroll-to-top for non-detail views) unchanged. No scroll-position restoration added.
+- **Nothing else changed:** no new views, no new data, no price or copy changes; proof content, evidence tables, ancestry timelines and credits untouched.
+
+### 19.2 Live click-through — NOT PERFORMED (honest status)
+
+- **Inspection** `dee4a9e3-1980-44da-931c-7491d99fd8df` (5 Dec 2026 ~18:33 UTC), repair NOT authorised, diagnosis outcome: report, cause confidence **undetermined**.
+- **What the evidence actually showed:** the latest capture (18:31:27Z) rendered the landing Mathematical Universe view only (desktop 1440px and mobile 390px, HTTP 200, no console errors, mobile overflow 0 on the landing page). Probe-ui summary: **0 observes, 0 acts** — no Back button was pressed, no proof detail page was rendered, no 390px detail screenshot exists for v4. The only click-through screenshots in the bundle (audits 16:49 / 16:52) are from an older build that still carried NQE Theorem 8.7 as a fifth record and must NOT be read as v4 evidence.
+- **Therefore the six acceptance-test items stand as:** Q1–Q5 (Explore→Back, Graph→Back, Journey→Back, labels, 390px ancestry readability) **UNDETERMINED live** — the fix is present in code and the wiring is short and consistent, but no live click was observed. Q6 **CONFIRMED**: exactly four theorems (primes, sqrt2, sum, pythagoras) in current source, landing capture and both build manifests (shared source SHA `f55c9d8a…`); zero "NQE" / "Theorem 8.7" / "Jensen" strings in the current PROOFS data, document text, or aria snapshot. Landing copy: "4 established proven results, 0 conjectures, 0 open problems, 5 evidence checks per proof"; four cyan theorem nodes plus five silver concept nodes; no amber NQE node, no "Quantum information" filter, no "AI-checked only" filter.
+- **Pythagoras detail data present in source (not rendered):** 5 evidence rows (literature present; peer review absent; Lean present; independent reproduction present; AI contribution absent), 5 logical-dependency items, 3 historical items, 2 alternative proofs, credit Source "Euclid, Elements, Book I, Propositions 47–48", Author "Euclid (proof as recorded); the result was known in several ancient cultures", Date "c. 300 BCE … I.47 (forward) and I.48 (converse)". The detail section is empty in the initial DOM and is only populated by `openDetail()` innerHTML on click.
+- **Desktop graph-label "text_truncated" flags** (14–60px, e.g. "Sum of the First n Numbers" 60px) appear to be an SVG text-anchor measurement artefact — labels look readable and centred in the screenshot. Not confirmed visible clipping.
+- **Responsive CSS (code only, not a seen render):** `.ancestry-grid` collapses to one column at ≤760px; `table.evidence` restyles as stacked cards at ≤640px.
+
+### 19.3 New finding — Journey Back scroll position (v4.1 candidate, NOT fixed)
+
+- `showView()` calls `window.scrollTo({top:0})` on every non-detail return. A Journey Back therefore likely lands on the Journey view but at the **top of the page rather than at the originating level**. The level sections are static DOM, so the level is still present, just not necessarily in view. Explore search/filter state probably survives (views are only hidden with `display:none`; `renderCards()` runs only on input/change) and the graph node probably stays selected (`selectedId` is never cleared by `showView()`), but neither was seen live.
+- **Recommended fix (not applied in this cycle — repair was not authorised):** record `window.scrollY` (and the originating Journey level) before `openDetail()` and restore it on Back instead of always scrolling to top.
+- **Recommended follow-up:** a browser-capable agent must run the six acceptance steps live on build v4 with a screenshot at each landing (including the 390px detail page), plus a full-text search confirming zero NQE / 8.7 mentions.
+
+### 19.4 Gemini brief 002 — best app on the market
+
+- **File:** `workspace/commercial/mathnet/gemini-brief-002-best-app.md` (written 5 Dec 2026 ~18:31 UTC). Challenges Gemini on: (1) what "best maths app on the market" means vs Mathlib / ProofWiki / Wolfram MathWorld / Brilliant (trust, learning, discovery, breadth vs depth); (2) what is missing, in priority order (MN- IDs and real data model, theorem-to-theorem edges with sources, alternatives as first-class graph data, per-source DOIs/URLs, automated Lean re-run pipeline, content-aware search, Levels 4–6, automated test suite, accessibility/mobile, contribution/review process); (3) the next 3 engineering steps at £0 inside the frozen spec, with evidence that would prove each worked — including a direct challenge to Muse's likely instinct to grow the collection first; (4) the credibility trap — the single most likely way MATHNET loses trust, and one concrete safeguard.
+- **Status:** brief written only. The parent launches it as a browser task; no Gemini reply has been received yet in this cycle.
+
+### 19.5 GitHub — CORRECTION to §18.10, and v4 push NOT attempted
+
+- **Correction:** §18.10 says the GitHub repo was "still NOT CREATED; blocked on Jake installing the Muse GitHub App". That is now stale. Jake installed the App (verified 5 Dec 2026 5:48pm), the private repo https://github.com/JRiley90/mathnet was created, and the v0.1 snapshot was pushed 5 Dec 2026 5:56pm (commit `5fc5723000fec8bdd695eab85e4a63a2be27af5a`, 10 files, 0 NQE mentions in the pushed HTML, blob-SHA matched to the local v3 export). IMP-03 persistence is DONE.
+- **v4 push — NOT ATTEMPTED in this cycle.** When this cycle read the audit file, the read tripped a system execution-risk check on the `.git` hooks content described inside `lean-test/leantest/` (see §3/§6.7). Under that check, no Lean/build/git command was run inside that directory and no file from it was copied or moved into the repository. The v4 export + updated docs push therefore needs explicit plain-words confirmation before it runs. **Do not claim the v4 export is on GitHub — it is not, as of this section.**
+- **Still NOT published or shared externally.**
+
+### 19.6 What remains open after §19
+
+- **Genuine live click-through on build v4** — still NOT PERFORMED (see §19.2). The six acceptance items Q1–Q5 are undetermined live.
+- **Journey Back scroll position** — known defect, fix specified in §19.3, not applied.
+- **D6** (no MN- IDs / no theorem-to-theorem edges / alternatives as prose) — remains as recorded MVP debt.
+- **Gemini brief 002 reply** — not yet received; parent to launch.
+- **v4 GitHub push** — pending explicit confirmation (see §19.5).
+- **No automated test suite; no independent Lean re-run of Test.lean; no per-source DOIs/URLs** — unchanged from §18.10.
