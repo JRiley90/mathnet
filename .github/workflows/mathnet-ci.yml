@@ -1,0 +1,71 @@
+# MATHNET CI gate (Cycle 8, backlog MN-BL-13).
+#
+# Runs on every push and every pull request:
+#   1. test_model.py            — model integrity (T1–T14), incl. the
+#                                revision-chain + external anchor checks
+#   2. test_verify_pipeline.py  — pipeline unit tests (66 in Cycle 8)
+#   3. test_prototype.py        — generated-HTML suite (R0–R9) on the
+#                                committed prototype
+#   4. check_committed_html.py  — committed HTML is fresh vs latest.json
+#   5. check_anchor_history.py  — the revision-chain anchor is pinned
+#                                against the previous commit (model edits
+#                                without re-anchoring fail; anchor
+#                                rewrites fail; manifest counts are
+#                                high-water marks)
+#
+# LIMITATION (honest, do not claim otherwise): this workflow does NOT
+# run the live Lean pipeline (verify_pipeline.py main()). GitHub's
+# runners have no pre-built Mathlib .olean cache for the pinned
+# toolchain, and a from-source Mathlib build is impractical (a full
+# lake build was killed at 18,270/27,379 jobs on the MATHNET VM).
+# The live pipeline is therefore run locally by the operator and its
+# run record (lean-test/runs/latest.json + run-*.json) is what the
+# generator and R9 check against. The unit suites above cover the
+# pipeline's pure functions and gates; the live run itself is NOT
+# CI-verified until a cached-olean runner exists.
+#
+# The anchor-history step needs the previous commit: for a pull
+# request it uses the PR base SHA; for a push it uses the `before`
+# SHA of the push event. A first commit (no previous commit) skips
+# the history rules by design (see check_anchor_history.py).
+name: MATHNET CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  mathnet:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Model suite (T1–T14)
+        run: python3 model/test_model.py
+
+      - name: Pipeline unit suite
+        run: python3 lean-test/test_verify_pipeline.py
+
+      - name: Generated-HTML suite (R0–R9)
+        run: python3 model/test_prototype.py model/generated-prototype-v10.html
+
+      - name: Committed HTML freshness
+        run: python3 model/check_committed_html.py model/generated-prototype-v10.html
+
+      - name: Anchor history (previous commit)
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ -z "$BASE_SHA" ] || [ "$BASE_SHA" = "0000000000000000000000000000000000000000" ]; then
+            echo "No base commit available (first push) — history rules skipped by design."
+          else
+            python3 model/check_anchor_history.py --base-ref "$BASE_SHA"
+          fi
