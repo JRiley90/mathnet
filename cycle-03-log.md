@@ -207,5 +207,8 @@ environment or in a separate environment manifest.
 ## Repo version / commit(s)
 
 - Baseline head (verified live): `6c61c10a` (Cycle 2 confirmation).
-- Cycle 3 push — PENDING (commit SHA to be recorded in audit
-  §25.4 after the push is verified live).
+- Cycle 3 push — CONFIRMED LIVE 5 Dec 2026 ~8:50pm UTC: commit
+  `51e37c66ced06abc2651b2448c72f0e3eac937f2` — "MATHNET Cycle 3:
+  MN-VRF spec amendment (§§3.6/4.5) + rendered-page test suite
+  (MN-BL-02) + audit §25", 8 files, all pushed blob SHAs verified
+  live against local files. See audit §25.4.

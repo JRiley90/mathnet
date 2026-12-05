@@ -1487,4 +1487,9 @@ suite on its output and exits non-zero on failure.
 - No new theorem; no model change; no Lean run needed (no Lean
   file/toolchain/environment changed).
 
-### 25.4 Cycle 3 GitHub push — PENDING (commit SHA to be recorded here after the push is verified live)
+### 25.4 Cycle 3 GitHub push — CONFIRMED LIVE 5 Dec 2026 ~8:50pm UTC
+
+- **Commit:** `51e37c66ced06abc2651b2448c72f0e3eac937f2` — "MATHNET Cycle 3: MN-VRF spec amendment (§§3.6/4.5) + rendered-page test suite (MN-BL-02) + audit §25", 5 Dec 2026, branch `main`, private repo https://github.com/JRiley90/mathnet.
+- **Files pushed (8):** `02-technical-specification.md` (amended §§3.6/4.5 + §0 entry), `backlog.md` (MN-BL-02 done), `cycle-02-log.md` (MN-VRF resolved), `cycle-03-log.md` (new), `04-independent-audit-2026-12-05.md` (§25.1–25.3), `README.md` (ledger rows), `model/test_prototype.py` (new, MN-BL-02), `model/build_prototype.py` (step 13 wiring).
+- **Verified live:** head is `51e37c66…`; parent is `6c61c10a` (Cycle 2 confirmation); pushed blob SHAs match the local files exactly (spec `b10bb928…`, backlog `b1164d18…`, cycle-02 log `c0a3afba…`, cycle-03 log `094ede45…`, audit `ad0a2ef5…`, README `8b8e1250…`, test_prototype `909d9e5e…`, build_prototype `54fd7ec9…`). Sync base confirmed before pushing (remote head was `6c61c10a`; remote spec had no amendment, remote build_prototype.py had no step 13, test_prototype.py did not exist remotely). Nothing from `lean-test/leantest/.git` touched; no `.lake/` content pushed. £0, nothing published publicly, nothing deleted.
+- **Still open:** live re-test of v7 at 390px (MN-BL-03, parent browser task); independent-party Lean re-run (MN-BL-11); MN-BL-04/05 still block MN-BL-09 (5th theorem).
