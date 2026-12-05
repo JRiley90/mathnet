@@ -152,3 +152,44 @@ deferral.
   automated Lean verification pipeline (Step 2) + ranked backlog +
   audit §23", 7 files, all pushed blob SHAs verified live against
   local files. See audit §23.4.
+
+## Corrections recorded in Cycle 2 (5 Dec 2026, ~8:40pm UTC)
+
+These correct the Cycle 1 record above; the original sections are
+left as written and the corrections are listed here, with evidence.
+
+1. **d25e9e52 "paradox" — resolved, no paradox.** A committed file
+   cannot contain the hash of the commit introducing that version of
+   itself — and neither file did. Checked live via the GitHub
+   connector at both refs: `cycle-01-log.md` at `d25e9e52` ends
+   "Cycle 1 push: see audit §23.4 (commit SHA to be recorded there
+   after the push is verified live)" and contains no `d25e9e52`
+   string; audit §23.4 at `d25e9e52` reads "PENDING (commit SHA to
+   be recorded here after verification)". The hash first appears in
+   confirmation commit `90d5c6f11050ddbdd6de4be6e20ce9a1f458c547`,
+   which updated both files. Two-commit pattern (work, then
+   push-confirmation) worked as designed.
+2. **Run 1's 6th failure.** The log explained the five `got=None`
+   axiom failures but not the sixth. The sixth was
+   `axioms_all_five_present` (`found=0`) — the same parser bug
+   (no declarations parsed at all), not a separate defect.
+   Run record `run-20261205T201335Z.json` confirms: 11 checks,
+   6 failures, the five per-decl `got=None` plus the count check.
+3. **NQE wording.** This log's §"Known open items" wording was
+   already the tightened form (0 mentions in model/prototype
+   "only the model's scope_note names it to say it is EXCLUDED").
+   The looser wording ("0 mentions in model/prototype") stood in
+   audit §23.1 and in `backlog.md`; both were corrected in Cycle 2
+   to Gemini's tightening: "0 mentions in prototype HTML and
+   theorem/proof records; 1 exclusion notice in model.scope_note".
+4. **"Independent re-run" wording.** Cycle 1's pipeline comment
+   called the Test.lean step an "independent re-run". It is a
+   local re-run, not an independent one. Fixed in pipeline v2
+   (Cycle 2); the Test.lean step is now labelled "LOCAL re-run".
+5. **Hooks verification completed.** Cycle 1 checked only
+   `lean-test/leantest/.git/hooks/` (samples only). Cycle 2 also
+   verified: global `core.hooksPath` is unset, and all 9
+   `.lake/packages/*/.git/hooks/` hold 0 non-sample hooks. The
+   independent-party re-run is therefore blocked only on finding
+   an independent party, not on hooks — it moved from Rejected to
+   Blocked in the backlog as MN-BL-11.

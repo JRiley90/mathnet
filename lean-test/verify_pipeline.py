@@ -1,33 +1,48 @@
 #!/usr/bin/env python3
-"""MATHNET Cycle 1 — Automated Lean verification pipeline (Step 2).
+"""MATHNET Cycle 2 — Automated Lean verification pipeline (Step 2, v2).
 
 Re-runs the Lean verification that underpins MATHNET Dimension 3 and
 records the run as a machine-readable log, so "Formally Verified" is
 never a hand-typed claim again.
 
-What it does, in order:
-  1. Checks VerifyClassics.lean's SHA-256 against the pinned value in
-     mathnet-model-v1.json (environment.verify_file_sha256).
-  2. Checks the file contains no `sorry` / `sorryAx` as code (comment
-     mentions of "no sorryAx" do not count — comments are stripped first).
-  3. Runs `lake env lean Leantest/VerifyClassics.lean` in leantest/
-     (Lean 4.36.0, Mathlib rev fc4f59e, pre-built .olean cache) and
-     captures exit code, duration and stdout.
-  4. Parses the five `#print axioms` lines from stdout — each must be
-     exactly [propext, Classical.choice, Quot.sound], no sorryAx.
-  5. Runs the core-Lean smoke test `lean Test.lean` (lean-test/Test.lean)
-     and requires exit 0.
-  6. Writes a run record JSON to lean-test/runs/run-<UTC timestamp>.json
-     and prints a PASS/FAIL summary.
+Cycle 2 changes (Gemini Cycle 1 challenge, implemented 5 Dec 2026):
+  - parse_axioms() is a pure function: rejects duplicate declarations,
+    parses the zero-axiom form ("'Decl' does not depend on any axioms")
+    as [], checks axiom sets order-independently against the allowed
+    set, forbids sorryAx / Lean.ofReduceBool / Lean.trustCompiler /
+    any custom axiom, asserts the parsed declaration set equals the
+    expected set, and fails on sorry/error text in stderr.
+  - strip_comments() handles Lean block comments (/- ... -/, nested)
+    and "--" inside string literals; the old line-split version did
+    neither.
+  - lean-toolchain, mathlib_rev and test_file_sha256 are pinned
+    against the model environment; the BOUNDARY string is derived
+    from the model's verification_boundary (Lean version no longer
+    hardcoded).
+  - Test.lean is checked the same way as VerifyClassics.lean
+    (sorry/sorryAx, #print axioms on a temp copy, stdout/stderr
+    recorded). The Test.lean step is a LOCAL re-run, not an
+    independent one — the old "independent re-run" wording is gone.
+  - Startup and subprocess errors write a FAIL run record instead of
+    crashing with no record; --timeout applies to Test.lean too;
+    run filenames use microsecond resolution plus a collision counter.
+  - MN-VRF policy (frozen spec §3.6/§4.5 tension, see cycle-02-log):
+    routine re-runs are logged as standalone run records and pointed
+    to by lean-test/runs/latest.json; MN-VRF minting is reserved for
+    material events (new theorem, changed Lean file SHA, toolchain /
+    Mathlib upgrade, independent re-run). No MN-VRF is minted per
+    routine run, and this script never edits the model.
 
-Boundary (frozen, from the model + audit §18.3): this type-checks locally
-against the Mathlib v4.36.0 pre-built .olean cache; upstream Mathlib
-proofs are NOT recompiled from source. The run record states that
-boundary verbatim — it never claims a from-source recompile.
+Boundary (from the model environment.verification_boundary): this
+type-checks locally against the Mathlib pre-built .olean cache;
+upstream Mathlib proofs are NOT recompiled from source. The run
+record states that boundary verbatim — it never claims a
+from-source recompile.
 
 Exit 0 only if every check passes; exit 1 otherwise, with the failing
 check named. No model file, prototype HTML or GitHub state is changed
-by this script — it only reads them and writes its own run log.
+by this script — it only reads them and writes its own run log plus
+latest.json.
 
 Usage:
   python3 verify_pipeline.py [--timeout 900]
@@ -38,6 +53,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -49,11 +65,10 @@ VERIFY_FILE = LEANTEST / "Leantest" / "VerifyClassics.lean"
 TEST_FILE = HERE / "Test.lean"
 RUNS_DIR = HERE / "runs"
 
-BOUNDARY = (
-    "Type-checked locally against Mathlib v4.36.0 pre-built .olean cache, "
-    "upstream proofs not recompiled from source."
+ALLOWED_AXIOMS = frozenset({"propext", "Classical.choice", "Quot.sound"})
+FORBIDDEN_AXIOMS = frozenset(
+    {"sorryAx", "Lean.ofReduceBool", "Lean.trustCompiler"}
 )
-EXPECTED_AXIOMS = ["propext", "Classical.choice", "Quot.sound"]
 EXPECTED_DECLS = [
     "Nat.infinite_setOfPred_prime",
     "irrational_sqrt_two",
@@ -61,6 +76,23 @@ EXPECTED_DECLS = [
     "EuclideanGeometry.dist_sq_eq_dist_sq_add_dist_sq_iff_angle_eq_pi_div_two",
     "norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero",
 ]
+TEST_DECLS = [
+    "two_plus_two",
+    "three_dvd_twelve",
+    "add_comm_example",
+    "sum_first_three",
+]
+# Test.lean theorems are core-Lean only. Three depend on no axioms;
+# three_dvd_twelve depends on [propext] — the `decide` tactic's proof
+# goes through of_decide_eq_true, which uses propext (verified live
+# 5 Dec 2026; Cycle 2 first assumed all four were axiom-free, and the
+# hardened parser caught that error — the probe run failed honestly).
+TEST_EXPECTED_AXIOMS = {
+    "two_plus_two": [],
+    "three_dvd_twelve": ["propext"],
+    "add_comm_example": [],
+    "sum_first_three": [],
+}
 
 ELAN_BIN = Path.home() / ".elan" / "bin"
 
@@ -76,8 +108,139 @@ def sha256(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+def sha256_text(text):
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
 def strip_comments(text):
-    return "\n".join(line.split("--", 1)[0] for line in text.splitlines())
+    """Remove Lean comments, honouring string literals and nesting.
+
+    - Line comments: -- to end of line.
+    - Block comments: /- ... -/, nestable in Lean.
+    - String literals "..." (with \\ escapes) are preserved verbatim,
+      so "--" or "/-" inside a string is NOT treated as a comment.
+    Newlines are preserved so line numbers survive stripping.
+    """
+    out = []
+    i, n = 0, len(text)
+    block_depth = 0
+    while i < n:
+        if block_depth:
+            if text.startswith("/-", i):
+                block_depth += 1
+                i += 2
+            elif text.startswith("-/", i):
+                block_depth -= 1
+                i += 2
+            else:
+                if text[i] == "\n":
+                    out.append("\n")
+                i += 1
+            continue
+        if text.startswith("/-", i):
+            block_depth = 1
+            i += 2
+        elif text.startswith("--", i):
+            j = text.find("\n", i)
+            if j == -1:
+                break
+            out.append("\n")
+            i = j + 1
+        elif text[i] == '"':
+            j = i + 1
+            while j < n:
+                if text[j] == "\\":
+                    j += 2
+                    continue
+                if text[j] == '"':
+                    j += 1
+                    break
+                j += 1
+            out.append(text[i:j])
+            i = j
+        else:
+            out.append(text[i])
+            i += 1
+    return "".join(out)
+
+
+def parse_axioms(stdout, stderr="", expected=EXPECTED_DECLS,
+                 allowed=ALLOWED_AXIOMS):
+    """Parse Lean `#print axioms` output into {declaration: [axioms]}.
+
+    Pure function — no I/O. Raises ValueError on any of:
+      - sorry/error text in stderr,
+      - a declaration reported twice (duplicate),
+      - a declaration outside `expected` (extra) or missing from it,
+      - an axiom outside `allowed` (includes sorryAx,
+        Lean.ofReduceBool, Lean.trustCompiler and any custom axiom).
+
+    Understands both Lean 4 forms:
+      'Decl' depends on axioms: [a, b, c]
+      'Decl' does not depend on any axioms   -> []
+    Long lines may wrap mid-list: the output is whitespace-normalised
+    before parsing, so wrapping cannot split a declaration's list.
+    """
+    if stderr:
+        m = re.search(r"\bsorry\b", stderr, re.IGNORECASE)
+        if m:
+            raise ValueError(f"stderr contains sorry text: {stderr.strip()[:200]!r}")
+        m = re.search(r"\berror\b", stderr, re.IGNORECASE)
+        if m:
+            raise ValueError(f"stderr contains error text: {stderr.strip()[:200]!r}")
+    flat = re.sub(r"\s+", " ", stdout or "")
+    axioms = {}
+    for pattern, is_zero in (
+        (r"'([^']+)' depends on axioms: \[([^\]]*)\]", False),
+        (r"'([^']+)' does not depend on any axioms", True),
+    ):
+        for m in re.finditer(pattern, flat):
+            decl = m.group(1)
+            if decl in axioms:
+                raise ValueError(f"duplicate axiom report for {decl!r}")
+            if is_zero:
+                axioms[decl] = []
+            else:
+                axioms[decl] = [a.strip() for a in m.group(2).split(",")
+                                if a.strip()]
+    missing = sorted(set(expected) - set(axioms))
+    extra = sorted(set(axioms) - set(expected))
+    if missing or extra:
+        raise ValueError(
+            f"axiom declarations do not match expected set: "
+            f"missing={missing} extra={extra}"
+        )
+    for decl, ax_list in axioms.items():
+        bad = sorted(set(ax_list) - set(allowed))
+        if bad:
+            raise ValueError(
+                f"forbidden/custom axioms for {decl!r}: {bad} "
+                f"(allowed: {sorted(allowed)})"
+            )
+        forbidden = sorted(set(ax_list) & FORBIDDEN_AXIOMS)
+        if forbidden:
+            raise ValueError(
+                f"forbidden axioms for {decl!r}: {forbidden}"
+            )
+    return axioms
+
+
+def boundary_from_model(environment):
+    """Derive the run-record boundary from the pinned model environment.
+
+    Uses environment.verification_boundary verbatim when present; the
+    Lean/Mathlib version is never hardcoded in this script.
+    """
+    boundary = (environment or {}).get("verification_boundary")
+    if boundary:
+        return boundary
+    lean = (environment or {}).get("lean_toolchain", "unknown")
+    mathlib = (environment or {}).get("mathlib_version", "unknown")
+    return (
+        f"Type-checked locally against Mathlib {mathlib} "
+        f"(Lean {lean}) pre-built .olean cache, "
+        f"upstream proofs not recompiled from source."
+    )
 
 
 def run(cmd, cwd, timeout):
@@ -87,6 +250,27 @@ def run(cmd, cwd, timeout):
         capture_output=True, text=True, timeout=timeout,
     )
     return proc, time.monotonic() - start
+
+
+def unique_run_path():
+    """Collision-safe run-record path (microsecond stamp + counter)."""
+    RUNS_DIR.mkdir(exist_ok=True)
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+    candidate = RUNS_DIR / f"run-{stamp}.json"
+    counter = 1
+    while candidate.exists():
+        candidate = RUNS_DIR / f"run-{stamp}-{counter}.json"
+        counter += 1
+    return candidate
+
+
+def write_record(record):
+    """Write a run record, update latest.json, return (path, sha256)."""
+    out = unique_run_path()
+    text = json.dumps(record, indent=2) + "\n"
+    out.write_text(text)
+    (RUNS_DIR / "latest.json").write_text(text)
+    return out, sha256_text(text)
 
 
 def main():
@@ -103,105 +287,221 @@ def main():
             failures.append(name)
         print(f"  {'PASS' if ok else 'FAIL'} {name} {detail}")
 
-    print("MATHNET Lean verification pipeline — Cycle 1 (Step 2)")
+    print("MATHNET Lean verification pipeline — Cycle 2 (Step 2, v2)")
     started = datetime.now(timezone.utc).isoformat()
 
-    # --- 1. Pinned file hash ---
-    model = json.loads(MODEL.read_text())
-    pinned = model["environment"]["verify_file_sha256"]
-    actual = sha256(VERIFY_FILE)
-    check("verify_file_sha256_matches_model", actual == pinned,
-          f"{actual[:12]}… vs pinned {pinned[:12]}…")
-
-    # --- 2. No sorry in code ---
-    code = strip_comments(VERIFY_FILE.read_text())
-    sorry_hits = re.findall(r"\bsorry\b|\bsorryAx\b", code)
-    check("no_sorry_in_verify_file", not sorry_hits, f"hits={sorry_hits}")
-    test_code = strip_comments(TEST_FILE.read_text())
-    check("no_sorry_in_test_file", not re.findall(r"\bsorry\b", test_code))
-
-    # --- 3. Lean toolchain / Mathlib rev (recorded, from the project files) ---
-    toolchain = (LEANTEST / "lean-toolchain").read_text().strip()
-    manifest = json.loads((LEANTEST / "lake-manifest.json").read_text())
-    mathlib_rev = next(
-        (p["rev"] for p in manifest.get("packages", [])
-         if p.get("name") == "mathlib"), "unknown")
-    print(f"  toolchain={toolchain} mathlib_rev={mathlib_rev}")
-
-    # --- 4. Run VerifyClassics.lean ---
-    try:
-        proc, dur = run(["lake", "env", "lean", "Leantest/VerifyClassics.lean"],
-                        LEANTEST, timeout)
-        check("verifyclassics_exit_0", proc.returncode == 0,
-              f"exit={proc.returncode} duration={dur:.1f}s")
-        stdout = proc.stdout or ""
-        stderr = proc.stderr or ""
-    except subprocess.TimeoutExpired:
-        check("verifyclassics_exit_0", False, f"timeout after {timeout}s")
-        stdout, stderr, dur = "", "", float(timeout)
-
-    # --- 5. Parse #print axioms lines ---
-    # Lean 4 prints:  'Decl.name' depends on axioms: [propext, ...]
-    # Long lines may wrap mid-list, so parse the joined stdout with
-    # whitespace normalised, not line by line.
+    # Defaults so a startup failure still produces a complete record.
+    boundary = "unknown (model could not be read)"
+    environment_record = {}
     axioms = {}
-    flat = re.sub(r"\s+", " ", stdout)
-    for m in re.finditer(r"'([^']+)' depends on axioms: \[([^\]]*)\]", flat):
-        axioms[m.group(1)] = [a.strip() for a in m.group(2).split(",") if a.strip()]
-    for decl in EXPECTED_DECLS:
-        got = axioms.get(decl)
-        check(f"axioms_{decl}", got == EXPECTED_AXIOMS, f"got={got}")
-    check("axioms_all_five_present", len(axioms) == 5, f"found={len(axioms)}")
+    test_axioms = {}
+    verify_stdout, verify_stderr = "", ""
+    test_stdout, test_stderr = "", ""
+    test_axiom_stdout, test_axiom_stderr = "", ""
+    verify_exit, verify_dur = None, 0.0
+    test_exit, test_dur = None, 0.0
+    test_axiom_exit = None
 
-    # --- 6. Core-Lean smoke test (Test.lean, independent re-run) ---
     try:
-        tproc, tdur = run(["lean", "Test.lean"], HERE, 180)
-        check("test_lean_exit_0", tproc.returncode == 0,
-              f"exit={tproc.returncode} duration={tdur:.1f}s")
-    except subprocess.TimeoutExpired:
-        check("test_lean_exit_0", False, "timeout after 180s")
-        tproc, tdur = None, 180.0
+        # --- 0. Load model pins (toolchain / Mathlib / file SHAs) ---
+        model = json.loads(MODEL.read_text())
+        env = model.get("environment", {})
+        boundary = boundary_from_model(env)
+        pinned_verify_sha = env["verify_file_sha256"]
+        pinned_toolchain = env["lean_toolchain"]
+        pinned_mathlib_rev = env["mathlib_rev"]
+        pinned_test_sha = env.get("test_file_sha256")
+        if pinned_test_sha is None:
+            check("test_file_sha256_pinned_in_model", False,
+                  "environment.test_file_sha256 absent from model")
+        actual_verify_sha = sha256(VERIFY_FILE)
+        actual_test_sha = sha256(TEST_FILE)
+
+        check("verify_file_sha256_matches_model",
+              actual_verify_sha == pinned_verify_sha,
+              f"{actual_verify_sha[:12]}… vs pinned {pinned_verify_sha[:12]}…")
+
+        # --- 1. Lean toolchain / Mathlib rev pinned against the model ---
+        toolchain = (LEANTEST / "lean-toolchain").read_text().strip()
+        expected_toolchain = f"leanprover/lean4:v{pinned_toolchain}"
+        check("lean_toolchain_matches_model", toolchain == expected_toolchain,
+              f"{toolchain!r} vs pinned {expected_toolchain!r}")
+        manifest = json.loads((LEANTEST / "lake-manifest.json").read_text())
+        mathlib_rev = next(
+            (p["rev"] for p in manifest.get("packages", [])
+             if p.get("name") == "mathlib"), "unknown")
+        check("mathlib_rev_matches_model", mathlib_rev == pinned_mathlib_rev,
+              f"{mathlib_rev[:12]}… vs pinned {pinned_mathlib_rev[:12]}…")
+        if pinned_test_sha is not None:
+            check("test_file_sha256_matches_model",
+                  actual_test_sha == pinned_test_sha,
+                  f"{actual_test_sha[:12]}… vs pinned {pinned_test_sha[:12]}…")
+
+        environment_record = {
+            "lean_toolchain": toolchain,
+            "pinned_lean_toolchain": pinned_toolchain,
+            "mathlib_rev": mathlib_rev,
+            "pinned_mathlib_rev": pinned_mathlib_rev,
+            "verify_file": "lean-test/leantest/Leantest/VerifyClassics.lean",
+            "verify_file_sha256": actual_verify_sha,
+            "pinned_sha256": pinned_verify_sha,
+            "test_file": "lean-test/Test.lean",
+            "test_file_sha256": actual_test_sha,
+            "pinned_test_file_sha256": pinned_test_sha,
+        }
+
+        # --- 2. No sorry in code (block comments / strings honoured) ---
+        code = strip_comments(VERIFY_FILE.read_text())
+        sorry_hits = re.findall(r"\bsorry\b|\bsorryAx\b", code)
+        check("no_sorry_in_verify_file", not sorry_hits, f"hits={sorry_hits}")
+        test_code = strip_comments(TEST_FILE.read_text())
+        test_sorry = re.findall(r"\bsorry\b|\bsorryAx\b", test_code)
+        check("no_sorry_in_test_file", not test_sorry, f"hits={test_sorry}")
+
+        # --- 3. Run VerifyClassics.lean ---
+        try:
+            proc, verify_dur = run(
+                ["lake", "env", "lean", "Leantest/VerifyClassics.lean"],
+                LEANTEST, timeout)
+            verify_exit = proc.returncode
+            verify_stdout = proc.stdout or ""
+            verify_stderr = proc.stderr or ""
+            check("verifyclassics_exit_0", verify_exit == 0,
+                  f"exit={verify_exit} duration={verify_dur:.1f}s")
+        except subprocess.TimeoutExpired:
+            verify_dur = float(timeout)
+            check("verifyclassics_exit_0", False,
+                  f"timeout after {timeout}s")
+
+        # --- 4. Parse #print axioms lines (pure function) ---
+        try:
+            axioms = parse_axioms(verify_stdout, verify_stderr)
+            check("axioms_parse", True, f"parsed {len(axioms)} declarations")
+            for decl in EXPECTED_DECLS:
+                got = axioms.get(decl)
+                check(f"axioms_{decl}", set(got or []) == set(ALLOWED_AXIOMS),
+                      f"got={got}")
+            check("axioms_all_five_present", len(axioms) == 5,
+                  f"found={len(axioms)}")
+        except ValueError as exc:
+            check("axioms_parse", False, str(exc))
+            axioms = {}
+
+        # --- 5. Core-Lean smoke test (Test.lean, LOCAL re-run) ---
+        try:
+            tproc, test_dur = run(["lean", "Test.lean"], HERE, timeout)
+            test_exit = tproc.returncode
+            test_stdout = tproc.stdout or ""
+            test_stderr = tproc.stderr or ""
+            check("test_lean_exit_0", test_exit == 0,
+                  f"exit={test_exit} duration={test_dur:.1f}s")
+        except subprocess.TimeoutExpired:
+            test_dur = float(timeout)
+            check("test_lean_exit_0", False, f"timeout after {timeout}s")
+
+        # --- 6. Test.lean axioms: run a temp copy with #print axioms ---
+        try:
+            with tempfile.NamedTemporaryFile(
+                    mode="w", suffix=".lean", delete=False,
+                    prefix="mathnet-test-axioms-") as tmp:
+                tmp.write(TEST_FILE.read_text())
+                tmp.write("\n")
+                for decl in TEST_DECLS:
+                    tmp.write(f"#print axioms {decl}\n")
+                tmp_path = Path(tmp.name)
+            try:
+                aproc, _adur = run(["lean", str(tmp_path)], HERE, timeout)
+                test_axiom_exit = aproc.returncode
+                test_axiom_stdout = aproc.stdout or ""
+                test_axiom_stderr = aproc.stderr or ""
+                if test_axiom_exit != 0:
+                    check("test_axioms_parse", False,
+                          f"axiom probe exit={test_axiom_exit}")
+                else:
+                    test_axioms = parse_axioms(
+                        test_axiom_stdout, test_axiom_stderr,
+                        expected=TEST_DECLS, allowed=ALLOWED_AXIOMS)
+                    check("test_axioms_parse", True,
+                          f"parsed {len(test_axioms)} declarations")
+                    match = all(
+                        set(test_axioms.get(d, [])) == set(exp)
+                        for d, exp in TEST_EXPECTED_AXIOMS.items())
+                    check("test_axioms_match_expected", match,
+                          f"axioms={test_axioms}")
+            finally:
+                tmp_path.unlink(missing_ok=True)
+        except ValueError as exc:
+            check("test_axioms_parse", False, str(exc))
+            test_axioms = {}
+        except subprocess.TimeoutExpired:
+            check("test_axioms_parse", False, f"timeout after {timeout}s")
+    except Exception as exc:  # startup / unexpected failure: record, don't crash
+        check("pipeline_error", False, f"{type(exc).__name__}: {exc}")
 
     passed = not failures
     record = {
-        "pipeline": "MATHNET Cycle 1 — automated Lean verification (Step 2)",
+        "pipeline": "MATHNET Cycle 2 — automated Lean verification (Step 2, v2)",
         "run_started_utc": started,
         "run_finished_utc": datetime.now(timezone.utc).isoformat(),
         "result": "PASS" if passed else "FAIL",
-        "boundary": BOUNDARY,
-        "environment": {
-            "lean_toolchain": toolchain,
-            "mathlib_rev": mathlib_rev,
-            "verify_file": "lean-test/leantest/Leantest/VerifyClassics.lean",
-            "verify_file_sha256": actual,
-            "pinned_sha256": pinned,
-            "test_file": "lean-test/Test.lean",
-            "test_file_sha256": sha256(TEST_FILE),
-        },
+        "boundary": boundary,
+        "environment": environment_record,
         "verifyclassics": {
-            "exit_code": proc.returncode if 'proc' in locals() else None,
-            "duration_seconds": round(dur, 1),
+            "exit_code": verify_exit,
+            "duration_seconds": round(verify_dur, 1),
             "axioms": axioms,
-            "stdout": stdout,
-            "stderr": stderr,
+            "stdout": verify_stdout,
+            "stderr": verify_stderr,
         },
         "test_lean": {
-            "exit_code": tproc.returncode if tproc else None,
-            "duration_seconds": round(tdur, 1),
+            "exit_code": test_exit,
+            "duration_seconds": round(test_dur, 1),
+            "stdout": test_stdout,
+            "stderr": test_stderr,
+            "axioms_probe_exit_code": test_axiom_exit,
+            "axioms": test_axioms,
+            "axioms_probe_stdout": test_axiom_stdout,
+            "axioms_probe_stderr": test_axiom_stderr,
         },
         "checks": checks,
         "failures": failures,
     }
 
-    RUNS_DIR.mkdir(exist_ok=True)
-    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    out = RUNS_DIR / f"run-{stamp}.json"
-    out.write_text(json.dumps(record, indent=2) + "\n")
-    print(f"\nRun record: {out}")
+    try:
+        out, record_sha = write_record(record)
+        record["run_record_file"] = out.name
+        record["run_record_sha256"] = record_sha
+        print(f"\nRun record: {out} (sha256 {record_sha[:12]}…) "
+              f"+ latest.json")
+    except Exception as exc:
+        print(f"\nWARNING: could not write run record: {exc}",
+              file=sys.stderr)
     print(f"RESULT: {'PASS' if passed else 'FAIL'} — {len(checks)} checks, "
           f"{len(failures)} failures: {failures}")
     return 0 if passed else 1
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except Exception as exc:  # last-resort FAIL record, never silent
+        try:
+            RUNS_DIR.mkdir(exist_ok=True)
+            record = {
+                "pipeline": "MATHNET Cycle 2 — automated Lean verification (Step 2, v2)",
+                "run_started_utc": datetime.now(timezone.utc).isoformat(),
+                "run_finished_utc": datetime.now(timezone.utc).isoformat(),
+                "result": "FAIL",
+                "boundary": "unknown (pipeline crashed before model load)",
+                "environment": {},
+                "error": f"{type(exc).__name__}: {exc}",
+                "checks": [{"name": "pipeline_crash", "ok": False,
+                            "detail": str(exc)}],
+                "failures": ["pipeline_crash"],
+            }
+            out, _sha = write_record(record)
+            print(f"FAIL record written: {out}", file=sys.stderr)
+        except Exception:
+            pass
+        print(f"pipeline crashed: {exc}", file=sys.stderr)
+        sys.exit(1)

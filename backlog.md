@@ -6,12 +6,20 @@ usefulness and implementation cost, per the Autonomous Evolution Directive
 collection growth (Gemini Brief 002 challenge — pipeline/tests before a
 5th theorem).
 
+Cycle 2 (5 Dec 2026): MN-BL-01 hardened (pipeline v2 + 22 unit tests,
+see `test_verify_pipeline.py`); MN-BL-11 added (independent-party
+re-run, blocked — moved out of Rejected, Cycle 2 correction);
+MN-BL-12 added (parser unit tests, done in Cycle 2); MN-BL-09
+candidate list corrected (see below).
+
 Frozen spec: `02-technical-specification.md` — none of these items amends
 it. Proven, checkable world proofs only; every proof credited by name or
 'unknown' plainly; five evidence dimensions never conflated; discovery
 order ≠ dependency order; alternative proofs preserved. NQE 8.7 stays
 QUARANTINED (pulled by Jake 5 Dec ~5:10pm, SymPy-only, awaiting human
-review) — 0 NQE mentions in the collection.
+review) — 0 mentions in prototype HTML and theorem/proof records;
+1 exclusion notice in model.scope_note (which names NQE 8.7 only to
+say it is EXCLUDED).
 
 Baseline at backlog creation: build v7 live, 74,724 bytes,
 SHA-256 `69b97e71a51bb2ad64db25753668a2843848e8cd54afa282919a250abc8c0a10`;
@@ -33,6 +41,19 @@ Status values: `todo` / `in_progress` / `done` / `blocked` / `deferred` /
   [propext, Classical.choice, Quot.sound]; Test.lean exit 0). Run 1
   FAIL kept on record (axiom parser bug, fixed). Run records in
   `lean-test/runs/`.
+- **Cycle 2 update (5 Dec 2026):** pipeline hardened to v2 per
+  Gemini's Cycle 1 challenge — pure `parse_axioms()` (duplicates,
+  zero-axiom form, order-independent allowed-set check, forbidden
+  axioms), `strip_comments()` handling nested block comments and
+  strings, toolchain/Mathlib/Test.lean SHAs pinned against the model,
+  boundary derived from the model, Test.lean axiom probe, FAIL
+  records on startup errors, microsecond run filenames,
+  `lean-test/runs/latest.json` pointer. 22 unit tests in
+  `lean-test/test_verify_pipeline.py`, all passing. MN-VRF policy
+  resolved: routine re-runs log standalone records + latest.json;
+  MN-VRF minting reserved for material events (see cycle-02-log §6 —
+  spec §3.6/§4.5 tension recorded there, spec amendment pending
+  Jake's decision).
 - **Problem:** Dimension 3 ("Formally Verified") rests on hand-run Lean
   commands recorded in prose (`03-lean-test.md` §6). Nothing re-runs the
   check automatically, so a stale or overstated claim can sit unnoticed
@@ -100,6 +121,10 @@ Status values: `todo` / `in_progress` / `done` / `blocked` / `deferred` /
   browser run). **Risk:** low. **Dependencies:** live v7 artifact link.
 - **Test procedure:** the browser handoff itself is the evidence —
   screenshots + verbatim Q1–Q6 results.
+- **Cycle 2 note:** Gemini suggested combining this live check with
+  the MN-BL-02 rendered-page suite in one pass where possible
+  (correct pair: MN-BL-02 + MN-BL-03 — not MN-BL-03 + MN-BL-06,
+  which was an item-number error in Gemini's reply).
 
 ## MN-BL-04 — Strengthen the sum theorem's second source (thin, 2 parties)
 - **Status:** todo
@@ -119,6 +144,8 @@ Status values: `todo` / `in_progress` / `done` / `blocked` / `deferred` /
   **Dependencies:** web research; no spec change.
 - **Test procedure:** `test_model.py` T3 shows sum ≥3 parties; new
   source URL resolves live to the cited text.
+- **Blocks MN-BL-09:** the 5th theorem must not be admitted while
+  the collection's weakest PROVED label is still thin (Cycle 2).
 
 ## MN-BL-05 — Independently re-verify Gemini-sourced history claims
 - **Status:** todo
@@ -135,6 +162,9 @@ Status values: `todo` / `in_progress` / `done` / `blocked` / `deferred` /
   **Dependencies:** access to the cited editions (public web).
 - **Test procedure:** cited passage found verbatim in the named edition;
   audit note updated with the check.
+- **Blocks MN-BL-09:** the 5th theorem must not be admitted while
+  the collection's largest unverified factual claim is still
+  Gemini-sourced only (Cycle 2).
 
 ## MN-BL-06 — Per-source Mathlib doc URLs / DOI coverage
 - **Status:** todo
@@ -198,14 +228,24 @@ Status values: `todo` / `in_progress` / `done` / `blocked` / `deferred` /
   record must independently meet the admission bar (established
   literature + human review, two-source rule, Lean check where claimed).
 - **Proposed improvement:** when MN-BL-01/02 are done, admit ONE new
-  classical theorem (candidate: Fundamental Theorem of Arithmetic, or
-  Euclid's proof of the infinitude of primes in a second form — to be
-  chosen on evidence, not assumed) through the full admission process.
+  classical theorem through the full admission process.
+  **PRIMARY candidate: Fundamental Theorem of Arithmetic** (unique
+  prime factorisation). It is the primary candidate because it
+  directly closes the unmodelled dependency flagged in MN-BL-07:
+  unique factorisation is used by MN-PRF-000006 (√2) but is not a
+  record in the collection; admitting it as MN-THM-000005 turns that
+  flagged dependency into a traced one. (Cycle 2 correction: the
+  earlier candidate "Euclid's proof of the infinitude of primes in
+  a second form" is REMOVED — infinitude of primes is already
+  MN-THM-000001 / Nat.infinite_setOfPred_prime; a second proof of
+  it would be a new MN-PRF record, not a new MN-THM.)
 - **Expected benefit:** proves the ingestion pipeline works for a new
   record, not just the seed four. **Effort:** high. **Risk:** medium —
   the credibility trap (wrong statement, misattribution, overstated
   Lean claim) is highest here. **Dependencies:** MN-BL-01, MN-BL-02,
-  human review.
+  human review. **Blockers:** MN-BL-04 (sum theorem thin source)
+  and MN-BL-05 (Gemini-sourced history claims) — both must be done
+  first (Cycle 2).
 - **Test procedure:** `test_model.py` passes with 5 theorems;
   two-source rule holds for the new label; Lean run recorded if claimed.
 
@@ -223,6 +263,48 @@ Status values: `todo` / `in_progress` / `done` / `blocked` / `deferred` /
 - **Test procedure:** each pathway step is an admitted theorem; every
   prerequisite appears earlier in the pathway (spec §7 rule, tested).
 
+## MN-BL-11 — Independent-party Lean re-run
+- **Status:** blocked — needs a genuinely independent party (not just
+  a re-run on this machine); moved out of Rejected in Cycle 2
+  (it was never rejected on merit — it was blocked on who can run it)
+- **Problem:** Every Lean run so far was run by Muse on this machine.
+  MN-BL-01 re-runs Test.lean as part of its pipeline, and the
+  `.git` hooks blocker no longer applies (Cycle 1 re-check: only
+  `*.sample` files in `lean-test/leantest/.git/hooks/`; global
+  `core.hooksPath` unset; all 9 `.lake/packages/*/.git/hooks/`
+  hold 0 non-sample hooks — verified Cycle 2), but that is still
+  Muse re-running its own work, not independent verification.
+- **Proposed improvement:** a second party (Gemini on its own
+  machine, or a human) re-runs `lake env lean
+  Leantest/VerifyClassics.lean` + `lean Test.lean` from the pinned
+  environment and confirms exit 0 + the same five axiom lists.
+- **Expected benefit:** closes the last "AI agreeing with AI is not
+  independent verification" gap (directive §4 / Phase E).
+  **Effort:** low (one run elsewhere). **Risk:** low.
+  **Dependencies:** MN-BL-01 (pipeline defines the exact commands).
+- **Test procedure:** the independent party's run log (exit codes,
+  axiom lists, SHAs) matches the Cycle 1/2 records.
+
+## MN-BL-12 — Parser unit tests for the Lean pipeline
+- **Status:** done (Cycle 2, 5 Dec 2026 — Gemini noted their absence
+  in the Cycle 1 challenge)
+- **Outcome:** `lean-test/test_verify_pipeline.py`, 22 tests, all
+  passing: wrapped output, reordered/empty axiom lists, sorryAx,
+  custom axioms, Lean.ofReduceBool / Lean.trustCompiler,
+  duplicates (both forms), extra/missing declarations, stderr
+  sorry/error, block-comment and string handling, boundary
+  derivation, run-filename uniqueness.
+- **Problem:** Cycle 1 shipped `parse_axioms` inline with no unit
+  tests; its first failure mode (wrong `#print axioms` format) was
+  caught only by a full 200s Lean run.
+- **Proposed improvement:** a `unittest` suite over the pure
+  functions (`parse_axioms`, `strip_comments`,
+  `boundary_from_model`, `unique_run_path`) with fixtures for every
+  failure mode above.
+- **Expected benefit:** parser regressions fail in milliseconds
+  instead of after a full Lean run.
+- **Test procedure:** `python3 test_verify_pipeline.py` exits 0.
+
 ---
 
 ## Rejected / not in the top 10
@@ -234,14 +316,10 @@ Status values: `todo` / `in_progress` / `done` / `blocked` / `deferred` /
   exit 0, standard axioms) is the honest one and is now re-checked by
   MN-BL-01. Revisit only if a stronger machine is available.
 - **Independent Lean re-run of Test.lean by an independent party:**
-  previously blocked by the `.git` hooks execution-risk check in
-  `lean-test/leantest/` (audit §§6.7, 19.5). Re-checked Cycle 1:
-  `.git/hooks/` contains ONLY `*.sample` files — no active hooks exist
-  — so the blocker no longer applies to running Lean itself, and
-  MN-BL-01 re-runs Test.lean as part of its pipeline. A re-run by a
-  genuinely independent *party* (not just a re-run on this machine)
-  is still outstanding and is a Gemini-challenge item, not a Cycle 1
-  build item.
+  MOVED to MN-BL-11 (blocked) in Cycle 2 — it was never rejected on
+  merit. The `.git` hooks blocker no longer applies to running Lean
+  itself (only `*.sample` hooks; see MN-BL-11); what is outstanding
+  is a genuinely independent *party*.
 - **Content-aware mathematical search** (search by symbol / MN-ID /
   formula): useful, but text search already exists and the collection
   is 4 theorems — premature at this size. Revisit after MN-BL-09.

@@ -13,6 +13,7 @@
     "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
     "verify_file": "workspace/commercial/mathnet/lean-test/leantest/Leantest/VerifyClassics.lean",
     "verify_file_sha256": "ad407d7b1531ed2e4e88b365fbf8bd045268c0411b3363822bcaeaa8ae1c8bbf",
+    "test_file_sha256": "6aba60dad63505614c2eb0abfdb2f24d1fb4f2edda94a11206a6536cb3c71e9a",
     "verification_boundary": "Type-checked locally against Mathlib v4.36.0 (fc4f59e) pre-built .olean cache with exit 0 and standard axiom closure (propext, Classical.choice, Quot.sound); upstream proofs not recompiled from source."
   },
   "sources": [

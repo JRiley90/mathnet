@@ -1261,7 +1261,10 @@ NOT amended, NQE 8.7 NOT re-added. Full record:
   MN-BL-03, blocked on parent browser task); Brief 002 Step 2 was not
   started — implemented now; Step 3 not started; from-source Lean
   re-run not done (rejected, impractical on this VM); NQE 8.7
-  quarantined, 0 mentions in model/prototype.
+  quarantined, 0 mentions in prototype HTML and theorem/proof
+  records; 1 exclusion notice in model.scope_note (which names
+  NQE 8.7 only to say it is EXCLUDED). [Wording corrected Cycle 2;
+  the Cycle 1 text said "0 mentions in model/prototype".]
 
 ### 23.2 Implemented — MN-BL-01, automated Lean verification pipeline
 
@@ -1315,3 +1318,92 @@ NOT amended, NQE 8.7 NOT re-added. Full record:
 - **Files pushed (7):** `lean-test/verify_pipeline.py`, `lean-test/runs/run-20261205T201335Z.json` (FAIL record), `lean-test/runs/run-20261205T201400Z.json` (PASS record), `backlog.md`, `cycle-01-log.md`, `04-independent-audit-2026-12-05.md` (§23.1–23.3), `README.md` (Cycle 1 ledger row).
 - **Verified live:** head is `d25e9e52…`; parent is `3df75fc3` (v7 confirmation); pushed blob SHAs match the local files exactly (backlog `344a1f8b…`, cycle log `71219f5d…`, verify_pipeline `41cc5319…`, PASS run JSON `1a5225b0…`). Sync base confirmed before pushing (remote head was `3df75fc3`; remote README blob `67a0ef4a…` and audit blob `fb971426…` matched the pre-change local versions). Nothing from `lean-test/leantest/.git` touched; no `.lake/` content pushed. £0, nothing published publicly, nothing deleted.
 - **Still open:** live re-test of v7 at 390px (MN-BL-03, parent browser task); Gemini Brief 002 reply; no automated rendered-page test suite yet (MN-BL-02, next priority); independent Lean re-run by a genuinely independent party.
+
+## §24 — Cycle 2: Gemini's Cycle 1 challenge, pipeline v2 (5 Dec 2026 ~8:20–8:45 UTC)
+
+Second cycle under the Autonomous Evolution Directive. Gemini's
+Cycle 1 reply ("Mathnet Review Challenge" chat): overall PASS WITH
+CHANGES — 8 required changes. All 8 addressed; full record:
+`cycle-02-log.md`. £0 spent, nothing published, frozen spec NOT
+amended, no new theorem, NQE 8.7 NOT re-added.
+
+### 24.1 What changed
+
+- **Pipeline v2** (`lean-test/verify_pipeline.py`, rewritten):
+  pure `parse_axioms()` — duplicate rejection, zero-axiom form,
+  order-independent allowed-set check, sorryAx /
+  Lean.ofReduceBool / Lean.trustCompiler / custom axioms forbidden,
+  declaration-set assertion, stderr sorry/error failure.
+  `strip_comments()` scanner — nested `/- ... -/` block comments,
+  `"..."` strings preserved. Toolchain, Mathlib rev and Test.lean
+  SHA pinned against the model; boundary derived from the model's
+  `verification_boundary` (no hardcoded version). Test.lean axiom
+  probe on a temp copy, stdout/stderr recorded. Startup errors
+  write FAIL records; `--timeout` applies to Test.lean too;
+  microsecond run filenames; `lean-test/runs/latest.json` pointer.
+- **Unit tests** (`lean-test/test_verify_pipeline.py`, new): 23
+  tests, all passing (wrapped/reordered/empty axiom lists, sorryAx,
+  duplicates, extra/missing declarations, stderr checks, comment
+  handling, boundary derivation, filename uniqueness).
+- **Model:** `environment.test_file_sha256` added (Test.lean SHA-256
+  `6aba60da…`, measured). `model_version` stays 1 — no MN- record
+  changed; prototype output unaffected (v7 SHA unchanged).
+- **Backlog:** MN-BL-04 + MN-BL-05 now explicit blockers on
+  MN-BL-09; MN-BL-09 candidate corrected — Euclid second-form
+  removed (already MN-THM-000001), Fundamental Theorem of
+  Arithmetic promoted to PRIMARY candidate (closes the MN-BL-07
+  unique-factorisation dependency on MN-PRF-000006); MN-BL-11
+  added (independent-party re-run, blocked — moved out of
+  Rejected); MN-BL-12 added (parser unit tests, done); merge pair
+  corrected to MN-BL-02 + MN-BL-03 (Gemini's "MN-BL-03 + MN-BL-06"
+  was an item-number error).
+- **Corrections:** d25e9e52 "paradox" resolved — no paradox
+  (placeholder wording in d25e9e52, hash first in confirmation
+  commit 90d5c6f1; verified live at both refs). Run 1 (Cycle 1)
+  6th failure accounted for (`axioms_all_five_present`,
+  found=0, same parser bug). NQE wording tightened in backlog +
+  §23.1. Hooks verified: global `core.hooksPath` unset, all 9
+  `.lake/packages/*/.git/hooks/` 0 non-sample hooks.
+- **Browser assertions:** the three Gemini assertions the browser
+  agent called unverifiable ARE in the Cycle 1 file on disk
+  (toolchain/manifest reads, `axioms_all_five_present`, the
+  §6 comment) — the browser's file-viewer search was wrong.
+
+### 24.2 Test results
+
+- Unit tests 23/23 PASS. Pipeline run 1 (v2): FAIL, 16 checks,
+  1 failure — `test_axioms_parse`: `three_dvd_twelve` depends on
+  [propext] (the `decide` tactic), not on no axioms as Cycle 2
+  first assumed. The pipeline caught a real error in its own
+  expectation; the expectation was fixed, not the parser. Record
+  kept: `run-20261205T203859150888Z.json` (SHA-256
+  `3fa26149d40ac412b9970c2f54e77e7e26be4a224e10937b108055f574ed8f2e`).
+- Pipeline run 2 (v2): PASS, 17/17 checks, exit 0.
+  VerifyClassics exit 0 (7.2s), all five axioms exactly
+  [propext, Classical.choice, Quot.sound], Test.lean exit 0 (0.9s),
+  Test.lean axioms match the corrected expected map. Record:
+  `run-20261205T203931772472Z.json` (SHA-256
+  `8602e2a2096e03812f12af4d254c6aca444138555786860e3a1d8ba551ae7756`);
+  `latest.json` identical to it (verified).
+- Regression: `test_model.py` ALL TESTS PASS; `query_model.py`
+  QUERY OK; v7 SHA unchanged (`69b97e71…c8c0a10`).
+
+### 24.3 Open decisions / what remains
+
+- **MN-VRF policy tension (open, needs Jake's spec decision):**
+  spec §3.6/§4.5 as written mint a new MN-VRF per re-run; Cycle 2
+  reserves minting for material events (new theorem, changed Lean
+  file SHA, toolchain/Mathlib upgrade, independent re-run) and
+  logs routine re-runs as standalone records + `latest.json`.
+  The model-field pointer variant was rejected (pipeline must
+  never mutate the model; a hand-maintained pointer goes stale).
+  This policy is recorded as a documented interpretation, NOT
+  claimed spec-compliant.
+- Live re-test of v7 at 390px (MN-BL-03) — parent browser task.
+- Independent-party Lean re-run (MN-BL-11) — needs an independent
+  party.
+- No automated rendered-page test suite yet (MN-BL-02, next
+  priority).
+- Still NOT published or shared externally.
+
+### 24.4 Cycle 2 GitHub push — PENDING (commit SHA to be recorded here after verification)
