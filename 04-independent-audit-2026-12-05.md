@@ -1309,4 +1309,9 @@ NOT amended, NQE 8.7 NOT re-added. Full record:
   outstanding.
 - Still NOT published or shared externally.
 
-### 23.4 Cycle 1 GitHub push — PENDING (commit SHA to be recorded here after verification)
+### 23.4 Cycle 1 GitHub push — CONFIRMED LIVE 5 Dec 2026 ~20:15 UTC
+
+- **Commit:** `d25e9e52e8b577d2ac0de1efc0a1315de9d08bca` — "MATHNET Cycle 1: automated Lean verification pipeline (Step 2) + ranked backlog + audit §23", 5 Dec 2026, branch `main`, private repo https://github.com/JRiley90/mathnet.
+- **Files pushed (7):** `lean-test/verify_pipeline.py`, `lean-test/runs/run-20261205T201335Z.json` (FAIL record), `lean-test/runs/run-20261205T201400Z.json` (PASS record), `backlog.md`, `cycle-01-log.md`, `04-independent-audit-2026-12-05.md` (§23.1–23.3), `README.md` (Cycle 1 ledger row).
+- **Verified live:** head is `d25e9e52…`; parent is `3df75fc3` (v7 confirmation); pushed blob SHAs match the local files exactly (backlog `344a1f8b…`, cycle log `71219f5d…`, verify_pipeline `41cc5319…`, PASS run JSON `1a5225b0…`). Sync base confirmed before pushing (remote head was `3df75fc3`; remote README blob `67a0ef4a…` and audit blob `fb971426…` matched the pre-change local versions). Nothing from `lean-test/leantest/.git` touched; no `.lake/` content pushed. £0, nothing published publicly, nothing deleted.
+- **Still open:** live re-test of v7 at 390px (MN-BL-03, parent browser task); Gemini Brief 002 reply; no automated rendered-page test suite yet (MN-BL-02, next priority); independent Lean re-run by a genuinely independent party.

@@ -147,5 +147,8 @@ deferral.
 ## Repo version / commit(s)
 
 - Baseline head (verified live): `3df75fc3` (v7 confirmation).
-- Cycle 1 push: see audit §23.4 (commit SHA to be recorded there
-  after the push is verified live).
+- Cycle 1 push — CONFIRMED LIVE 5 Dec 2026 ~20:15 UTC: commit
+  `d25e9e52e8b577d2ac0de1efc0a1315de9d08bca` — "MATHNET Cycle 1:
+  automated Lean verification pipeline (Step 2) + ranked backlog +
+  audit §23", 7 files, all pushed blob SHAs verified live against
+  local files. See audit §23.4.
