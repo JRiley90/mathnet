@@ -103,7 +103,21 @@ MN-BL-05 was marked "done" in Cycle 4 while Appendix 27 remained secondary-sourc
 ## 12. Repo version / commit(s)
 
 - Baseline head (verified live before pushing): `48c10ba7` (Cycle 4 push confirmation commit, 5 Dec 2026 9:29pm — on top of the Cycle 4 content commit `956a2405`).
-- Cycle 6 push — commit SHA to be recorded here after verification (the log is committed in the same push, so the SHA is filled in by the confirmation step; see the Cycle 1 precedent — a committed file never contains its own hash).
+- Cycle 6 push — CONFIRMED LIVE 5 Dec 2026 ~10:00pm UTC: commit
+  `f348228dfef4bc3492179ca512588bafb33cba5e` — "MATHNET Cycle 6:
+  Gemini Cycle 5 challenge fixes — model tests T9-T13, pipeline
+  v4 ERROR/FAIL hardening, R9 error-state policy + banner,
+  prototype v9, evidence pack (Directive v2.0)", 12 files, all
+  pushed blob SHAs verified live against local files (spec
+  `7e4fa3ff…`, backlog `e84c0457…`, cycle-06 log `ff5878b3…`,
+  evidence pack `56e012c9…`, model `b76e15eb…`, test_model
+  `306d67a2…`, test_prototype `4c1450a3…`, build_prototype
+  `0deb6464…`, check_committed_html `c7412976…`, v9 `f5bf9ca5…`,
+  verify_pipeline `97ed23fe…`, test_verify_pipeline
+  `b504fb2b…`). Sync base confirmed before pushing (remote head
+  was `48c10ba7`, the Cycle 4 confirmation commit). Run records in
+  `lean-test/runs/` not pushed (local working logs). £0, nothing
+  published publicly, nothing deleted.
 
 ## 13. For Gemini — Cycle 7 challenge (complementary, non-duplicate)
 
