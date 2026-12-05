@@ -11,8 +11,8 @@ this. Frozen spec: `../02-technical-specification.md` (§3.1–§3.2) — NOT am
 |---|---|
 | `mathnet-model-v1.json` | The model. 4 theorems, 12 proofs, 5 formal proofs, 6 verification runs, 8 dependencies, 12 sources, 4 contributors, 1 AI agent, 5 concepts, 3 pathways. |
 | `build_prototype.py` | Generator. Reads the model, uses the on-disk export (`workspace/your_files/mathnet-mathematical-intelligence-network/mathnet-mathematical-intelligence-network.html`, currently v5 content) as template, writes `generated-prototype-v6.html`. Most patches are idempotent (skip if already applied) so the generator can be re-run against its own earlier output; the data-block patches regenerate from the model every run. Every non-idempotent patch must match exactly once or the build FAILS. |
-| `generated-prototype-v6.html` | Generated prototype (74,658 bytes, SHA-256 `22134c0b…51f5aa1b7`). JS syntax-checked; data-level runtime checks pass (see below). Build v6: scroll restoration on Back (§19.3 fix) + evidence-cell wrapping (§21 fix). Diff v5→v6 is exactly 6 hunks, both fixes only. |
-| `generated-prototype-v5.html` | Previous generated prototype (74,336 bytes, SHA-256 `0cf980e5…9328d`), kept for the v5→v6 diff. |
+| `generated-prototype-v7.html` | Generated prototype (74,724 bytes, SHA-256 `69b97e71…c8c0a10`). JS syntax-checked; data-level runtime checks pass (see below). Build v7: Lean code-block wrapping (§22 fix). Diff v6→v7 is exactly 1 line, the fix only. |
+| `generated-prototype-v6.html` | Previous generated prototype (74,658 bytes, SHA-256 `22134c0b…51f5aa1b7`), kept for the v6→v7 diff. |
 | `query_model.py` | Gemini evidence (1): lists all theorems with MN- IDs and all dependency edges with sources. Exit 0 only if complete. |
 | `test_model.py` | Gemini evidence (2) + (3) + Two-Person, Two-Source Rule + referential integrity + formal-proof/axiom checks + NQE exclusion. Exit 1 if any test fails. |
 
@@ -82,12 +82,23 @@ UT Austin course text), Pythagoras 3.
 - Back-nav fix (§19.1) confirmed present in the template — the v3 export
   on disk already contains it (correcting the earlier summary claim that
   it did not). The generator asserts its presence and does not re-apply it.
+- Build v7 (5 Dec 2026 ~19:10 UTC): Lean code-block wrapping
+  (`.term pre`: `white-space:pre-wrap; overflow-wrap:anywhere;
+  word-break:break-word`, `overflow-x:auto` kept as fallback). Fixes the
+  defect found in the live v6 re-test (§22: Test.lean `<pre>` cut at the
+  card's right edge at narrow width). Same wrapping pattern as the §21
+  evidence-cell fix. Applies to all four Lean `<pre>` blocks in the
+  Verification Centre — the VerifyClassics lines are far longer than
+  Test.lean's, so the same latent cut applied to them. Diff v6→v7 is
+  exactly 1 line, the fix only. Generated v7: 74,724 bytes, SHA-256
+  `69b97e71a51bb2ad64db25753668a2843848e8cd54afa282919a250abc8c0a10`.
 - Build v6 (5 Dec 2026 ~19:00 UTC): scroll restoration on Back (§19.3 fix —
   `detailReturnScroll` / `detailReturnLevel` / `backFromDetail`, tab clicks
   still scroll to top) and evidence-cell wrapping
   (`table.evidence td.note`: `overflow-wrap:anywhere; word-break:break-word`).
   Fixes for the two defects found in the live v5 click-through (audit §21:
-  Q3 FAIL, Q5 clipped Lean cell). Live re-test on v6 NOT yet performed.
+  Q3 FAIL, Q5 clipped Lean cell). Live re-test on v6 performed 5 Dec 2026
+  (audit §22) — found one further defect (Lean `<pre>` cut), fixed in v7.
 - Generator note: the printed size is now the UTF-8 **byte** count (74,658),
   not `len(html)` characters (73,993) — the chars-vs-bytes confusion behind
   the §20.4 "73,671 bytes" stale figure.
@@ -96,12 +107,12 @@ UT Austin course text), Pythagoras 3.
 
 ```bash
 cd workspace/commercial/mathnet/model
-python3 build_prototype.py        # writes generated-prototype-v6.html
+python3 build_prototype.py        # writes generated-prototype-v7.html
 python3 query_model.py            # evidence (1)
 python3 test_model.py             # evidence (2), (3), two-source rule
 ```
 
 Then rebuild the artifact with `artifact.edit` on slug
 `mathnet-mathematical-intelligence-network`, pointing the builder at
-`generated-prototype-v6.html`. Do NOT push to GitHub without explicit
+`generated-prototype-v7.html`. Do NOT push to GitHub without explicit
 plain-words confirmation from Jake (recorded as pending in audit §20).

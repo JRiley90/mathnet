@@ -8,7 +8,7 @@ as the template.
 
   python3 build_prototype.py
 
-Writes: generated-prototype-v6.html (next to this file)
+Writes: generated-prototype-v7.html (next to this file)
 Rules:
   * The model is the source of truth for PROOFS / CONCEPTS / EDGES / POS /
     SHORT_LABEL / LEVELS. The template HTML is never hand-edited.
@@ -22,7 +22,7 @@ import sys
 
 MODEL = "mathnet-model-v1.json"
 TEMPLATE = "../../../your_files/mathnet-mathematical-intelligence-network/mathnet-mathematical-intelligence-network.html"
-OUT = "generated-prototype-v6.html"
+OUT = "generated-prototype-v7.html"
 
 m = json.load(open(MODEL))
 html = open(TEMPLATE).read()
@@ -274,6 +274,23 @@ patch_once_idempotent(
     "  table.evidence td.note{color:var(--ink-dim);overflow-wrap:anywhere;word-break:break-word}",
     "evidence note cell wraps long identifiers")
 
+# ---- 12. Lean code-block wrapping at narrow width (§22, build v7) ----
+# Defect (live v6 re-test, 5 Dec 2026): in the Lean Verification Centre the
+# Test.lean <pre> block is cut at the card's right edge at narrow width
+# ("theorem three_dvd_twelve : 3 ∣ 12 := by d…"). Cause: .term pre relied
+# on overflow-x:auto alone — the lines scroll sideways inside the block but
+# the visible text is truncated at the card edge with no wrap, unlike the
+# evidence cell which §21 made wrap. Fix: same pattern as the §21 evidence
+# fix — long lines wrap inside the block at all widths. Applies to every
+# .term pre (Test.lean, terminal transcript, VerifyClassics.lean, axiom
+# audit): the VerifyClassics lines are far longer than Test.lean's, so the
+# same latent cut applies to them at narrow width. overflow-x:auto is kept
+# as a fallback for any single unbreakable token wider than the card.
+patch_once_idempotent(
+    "  .term pre{margin:0;padding:16px;overflow-x:auto;font-family:var(--mono);font-size:.84rem;line-height:1.65;color:#cfe6e9}",
+    "  .term pre{margin:0;padding:16px;overflow-x:auto;font-family:var(--mono);font-size:.84rem;line-height:1.65;color:#cfe6e9;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}",
+    "lean code block wraps at narrow width")
+
 # Post-generation assertions: both v6 fixes must be present in the output.
 for needle, label in [
     ("detailReturnScroll = window.scrollY;", "scroll recorded in openDetail"),
@@ -281,9 +298,11 @@ for needle, label in [
     ("backFromDetail = true; showView(detailOrigin);", "Back sets restore flag"),
     ("window.scrollTo({top:detailReturnScroll});", "scroll restored on Back"),
     ("table.evidence td.note{color:var(--ink-dim);overflow-wrap:anywhere;word-break:break-word}", "evidence cell wrap rule"),
+    ("  .term pre{margin:0;padding:16px;overflow-x:auto;font-family:var(--mono);font-size:.84rem;line-height:1.65;color:#cfe6e9;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}", "lean code block wrap rule"),
 ]:
     assert needle in html, f"V6 FIX CHECK FAIL [{label}]: missing from generated output: {needle[:70]!r}"
 print("v6 fixes confirmed in generated output (scroll restoration + evidence wrap).")
+print("v7 fix confirmed in generated output (lean code block wrap).")
 
 open(OUT, "w").write(html)
 print(f"WROTE {OUT} ({len(html.encode('utf-8'))} bytes; {len(html)} chars)")
