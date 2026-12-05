@@ -1593,10 +1593,11 @@ here and in cycle-04-log.md Part 1.
   `cycle-03-log.md` confirmation commit `d3377687` added
   (verified live).
 
-### 26.4 Cycle 4 GitHub push — to be confirmed live after pushing
+### 26.4 Cycle 4 GitHub push — CONFIRMED LIVE 5 Dec 2026 ~9:35pm UTC
 
-- (Filled in by the push confirmation step — see cycle-04-log.md
-  "Repo version / commit(s)".)
+- **Commit:** `956a24059b5106c1d57429b9bef26385d787b126` — "MATHNET Cycle 4: Gemini Cycle 3 challenge fixes + MN-BL-04/05 sources + prototype v8 (Directive v2.0)", 5 Dec 2026, branch `main`, private repo https://github.com/JRiley90/mathnet.
+- **Files pushed (14):** `02-technical-specification.md` (amended §§3.2.5/3.6/4.5 + §0 entry), `backlog.md` (MN-BL-04/05 done, MN-BL-13 added, counts corrected), `cycle-03-log.md` (d3377687 added), `cycle-04-log.md` (new), `04-independent-audit-2026-12-05.md` (§26.1–26.3), `README.md` (ledger rows), `directive-v2.0-2026-12-05.md` (new — standing mission), `model/README.md`, `model/mathnet-model-v1.json` (15 sources), `model/test_prototype.py`, `model/build_prototype.py`, `model/generated-prototype-v8.html` (new), `lean-test/verify_pipeline.py` (v3), `lean-test/test_verify_pipeline.py` (29 tests).
+- **Verified live:** head is `956a2405…`; parent is `d3377687` (Cycle 3 confirmation); pushed blob SHAs match the local files exactly (spec `846c1d17…`, backlog `76e8a07f…`, cycle-03 log `d5a5939f…`, cycle-04 log `db7928d5…`, audit `bd1c5b0f…`, README `9f792f72…`, directive `b1b06eff…`, model README `22ccf18e…`, model `c10cc9bc…`, test_prototype `478c3efa…`, build_prototype `6a55ecf3…`, v8 `c481f235…`, verify_pipeline `1c157b21…`, test_verify_pipeline `20d03bf8…`). Sync base confirmed before pushing (remote head was `d3377687`; all 11 previously-pushed paths matched their last-synced blobs). Nothing from `lean-test/leantest/.git` touched; no `.lake/` content pushed; run records not pushed. £0, nothing published publicly, nothing deleted.
 
 ### 26.5 Still open
 

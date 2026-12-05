@@ -331,18 +331,22 @@ private.
 ## Repo version / commit(s)
 
 - Baseline head (verified live): `d3377687` (Cycle 3 confirmation).
-- Cycle 4 push — to be confirmed live after pushing; see audit
-  §26.4. Files in this cycle: `02-technical-specification.md`
-  (§§3.2.5/3.6/4.5 + §0 entry), `backlog.md`, `cycle-03-log.md`
-  (d3377687 added), `cycle-04-log.md` (new),
-  `04-independent-audit-2026-12-05.md` (§26),
-  `model/README.md`, `model/mathnet-model-v1.json`,
-  `model/test_prototype.py`, `model/build_prototype.py`,
-  `model/generated-prototype-v8.html` (new),
-  `lean-test/verify_pipeline.py`,
-  `lean-test/test_verify_pipeline.py`.
-  (Run records in `lean-test/runs/` are local working logs, not
-  pushed — same as Cycles 1–3.)
+- Cycle 4 push — CONFIRMED LIVE 5 Dec 2026 ~9:35pm UTC: commit
+  `956a24059b5106c1d57429b9bef26385d787b126` — "MATHNET Cycle 4:
+  Gemini Cycle 3 challenge fixes + MN-BL-04/05 sources +
+  prototype v8 (Directive v2.0)", 14 files, all pushed blob SHAs
+  verified live against local files (spec `846c1d17…`, backlog
+  `76e8a07f…`, cycle-03 log `d5a5939f…`, cycle-04 log `db7928d5…`,
+  audit `bd1c5b0f…`, README `9f792f72…`, directive v2.0
+  `b1b06eff…`, model README `22ccf18e…`, model `c10cc9bc…`,
+  test_prototype `478c3efa…`, build_prototype `6a55ecf3…`, v8
+  `c481f235…`, verify_pipeline `1c157b21…`,
+  test_verify_pipeline `20d03bf8…`). Sync base confirmed before
+  pushing (remote head was `d3377687`; all 11 previously-pushed
+  paths matched their last-synced blobs). Nothing from
+  `lean-test/leantest/.git` touched; no `.lake/` content pushed.
+  Run records in `lean-test/runs/` not pushed (local working logs).
+  £0, nothing published publicly, nothing deleted. See audit §26.4.
 
 ## For Gemini — Cycle 5 challenge (complementary, non-duplicate)
 
