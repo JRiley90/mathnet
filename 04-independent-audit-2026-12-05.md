@@ -1493,3 +1493,118 @@ suite on its output and exits non-zero on failure.
 - **Files pushed (8):** `02-technical-specification.md` (amended §§3.6/4.5 + §0 entry), `backlog.md` (MN-BL-02 done), `cycle-02-log.md` (MN-VRF resolved), `cycle-03-log.md` (new), `04-independent-audit-2026-12-05.md` (§25.1–25.3), `README.md` (ledger rows), `model/test_prototype.py` (new, MN-BL-02), `model/build_prototype.py` (step 13 wiring).
 - **Verified live:** head is `51e37c66…`; parent is `6c61c10a` (Cycle 2 confirmation); pushed blob SHAs match the local files exactly (spec `b10bb928…`, backlog `b1164d18…`, cycle-02 log `c0a3afba…`, cycle-03 log `094ede45…`, audit `ad0a2ef5…`, README `8b8e1250…`, test_prototype `909d9e5e…`, build_prototype `54fd7ec9…`). Sync base confirmed before pushing (remote head was `6c61c10a`; remote spec had no amendment, remote build_prototype.py had no step 13, test_prototype.py did not exist remotely). Nothing from `lean-test/leantest/.git` touched; no `.lake/` content pushed. £0, nothing published publicly, nothing deleted.
 - **Still open:** live re-test of v7 at 390px (MN-BL-03, parent browser task); independent-party Lean re-run (MN-BL-11); MN-BL-04/05 still block MN-BL-09 (5th theorem).
+
+## §26 — Cycle 4: Gemini Cycle 3 challenge + MN-BL-04/05 (5 Dec 2026 ~9:01–9:35 UTC, first cycle under Directive v2.0)
+
+Directive v2.0 (authorised by Jake 5 Dec 2026 ~9:11pm) supersedes
+the v1 Autonomous Evolution Directive as the standing mission;
+v1's hard gates carry forward unchanged. Cycle 4 is the first
+cycle under v2.0. This section is Muse's own audit of its own
+work — it is NOT independent verification; Gemini's Cycle 5
+challenge is the independent review and has not run. Evidence
+labels follow Directive v2.0.
+
+### 26.1 Spec amendment — failure vs infrastructure error
+
+§§3.2.5/3.6/4.5 amended in place + §0 scope-change entry
+(5 Dec 2026 ~9:05pm), authorised under the Directive as a
+correction to the just-made Cycle 3 amendment. Genuine failure
+mints an MN-VRF on status transition; transient infrastructure
+error logs standalone with result ERROR, no status change, no
+mint. The model/prototype must surface a non-PASS latest.json —
+implemented as a footer latest-run line + suite check R9.
+
+**Correction recorded:** the Cycle 3 §0 entry overstated
+`latest.json`'s contents — it claimed `{run_file,
+run_finished_utc, result, verify_file_sha256,
+run_record_sha256}`, but the Cycle 3 pipeline never wrote a file
+name into the stored record (`run_record_file` was added to the
+in-memory dict only after writing), and `run_record_sha256` is a
+post-write value that can never be inside the file it hashes.
+Cycle 4 fixes the first half (`write_record()` injects `run_file`
+before serialising; latest.json now carries it — VERIFIED).
+The §0 wording is left as history; the correction is recorded
+here and in cycle-04-log.md Part 1.
+
+### 26.2 Implemented — pipeline v3, suite hardening, model sources
+
+- **Pipeline v3** (`lean-test/verify_pipeline.py`): pure
+  `classify_result()` (FAIL / ERROR / pipeline_error / PASS);
+  timeouts in all three Lean steps record as infra errors;
+  last-resort crash handler writes ERROR, not FAIL.
+  Test.lean comment corrected: [propext] on `three_dvd_twelve`
+  comes from Nat's Decidable instance for (∣), NOT
+  `of_decide_eq_true` — probe-verified (EXACTLY VERIFIED: Lean
+  run exit 0; decide on 3 ∣ 12 → [propext], decide on plain Nat
+  equality → [], ⟨4, rfl⟩ → [], `of_decide_eq_true` → []).
+  `decide` kept (safer option, no Test.lean/pin change).
+  Model environment now pins both Lean files by repo-relative
+  path; pipeline verifies both resolve.
+- **Suite** (`model/test_prototype.py`): relabelled as a
+  generated-HTML code/data suite (not rendered-page); R8 now
+  parses POS + LEVELS visit arrays; R3 count from the model +
+  short-edge guard; R2 case-insensitive; R5/R6/R6b code-presence
+  labels; crash paths fail named, never traceback; new R9
+  (footer surfaces latest run); step-13 temp-file + ship-on-PASS.
+- **Model** (`mathnet-model-v1.json`): MN-SRC-000013 (Levin §4.3)
+  + MN-SRC-000014 (OpenStax §5.1) added — sum now 4 parties
+  (VERIFIED, both fetched live verbatim); MN-SRC-000015
+  (Jenkinson I.23) added (VERIFIED, fetched live verbatim);
+  MN-SRC-000002/000003 moved to canonical aleph0 Joyce URLs
+  (VERIFIED); MN-SRC-000005 Appendix 27 kept
+  secondary-source-only (REPORTED — Heath Vol. 3 NOT ACCESSIBLE,
+  Joyce Book X fetch FAILED/inconclusive on X.115); author notes
+  for √2 / Pythagoras rewritten with the verified nuances
+  (revision v2 on three theorems). No Gemini claim added to the
+  model failed its live check; one Gemini claim was corrected
+  (of_decide_eq_true), one stayed REPORTED (Appendix 27).
+
+### 26.3 Test results
+
+- Pipeline v3: PASS — 20 checks, 0 failures (run
+  `run-20261205T211733519042Z.json`, SHA-256 `0acccf9814b4…`;
+  VerifyClassics exit 0, 69.2s warm; five declarations exactly
+  [propext, Classical.choice, Quot.sound]; Test.lean exit 0).
+  First v3 run also PASS 20/20
+  (run-20261205T211547917617Z.json, `ac1121886f09…`, 244.6s cold).
+  No MN-VRF minted for either run (routine re-runs, §3.6).
+- `test_verify_pipeline.py`: 29 tests, ALL PASS.
+- Prototype v8: 75,028 bytes, SHA-256
+  `aa1d74c80819fdd8d0ca5e11af86fba88f2ce5a96d429b16967cb3f26ef50db4`;
+  footer latest-run line present (PASS —
+  run-20261205T211733519042Z.json, 5 Dec 2026); 0 NQE / Theorem
+  8.7 / Jensen / 8.7. Generator re-run after the R3 fix:
+  byte-identical v8 (`cmp` clean).
+- `test_prototype.py` on v8: ALL CHECKS PASS (R0–R9);
+  `test_model.py` ALL TESTS PASS; `query_model.py` QUERY OK.
+- Deliberate-break tests (temp copies, deleted): B1 MN id
+  deleted → R1+R4; B2 wrapping removed → R6; B3 POS entry
+  removed → R8; B4 footer result tampered → R9; B5 truncated
+  edge → R3+R3b (after the `edge_endpoints()` fix — the first
+  B5 attempt exposed an `IndexError` crash path in the
+  `unresolved` comprehension, fixed and re-tested). No traceback
+  in any case. One B5 attempt was a no-op (replacement string did
+  not match the rendered edge) and was re-done, not counted.
+- Step-13 temp behaviour proven live: the first v8 attempt failed
+  R9, the temp file was removed, no v8 shipped, v7 SHA unchanged.
+- Backlog: MN-BL-04 + MN-BL-05 done; MN-BL-02 relabelled;
+  MN-BL-12 count corrected (22 → 23 → 29); MN-BL-13 added (CI,
+  future); MN-BL-09 blockers cleared except human review.
+  `cycle-03-log.md` confirmation commit `d3377687` added
+  (verified live).
+
+### 26.4 Cycle 4 GitHub push — to be confirmed live after pushing
+
+- (Filled in by the push confirmation step — see cycle-04-log.md
+  "Repo version / commit(s)".)
+
+### 26.5 Still open
+
+- Gemini Cycle 5 challenge of Cycle 4 (independent review —
+  not run yet); test-suite blind-spot audit (Cycle 5 assignment).
+- Live re-test at 390px (MN-BL-03, parent browser task);
+  independent-party Lean re-run (MN-BL-11).
+- MN-BL-06/07/08; CI (MN-BL-13); MN-BL-09 (5th theorem, FTA)
+  still deferred pending human review.
+- The v8 artifact is generated on disk only — NOT deployed
+  publicly; the live artifact is still v7.

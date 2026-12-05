@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Unit tests for MATHNET verify_pipeline.py (Cycle 2, Gemini challenge).
+"""Unit tests for MATHNET verify_pipeline.py (Cycle 4, Gemini challenge).
 
 Pure-function tests only — no Lean invocation, no file writes outside
 the pipeline's own helpers. Run: python3 test_verify_pipeline.py
@@ -14,9 +14,11 @@ sys.path.insert(0, str(HERE))
 from verify_pipeline import (  # noqa: E402
     ALLOWED_AXIOMS,
     EXPECTED_DECLS,
+    TEST_AXIOM_REASONS,
     TEST_DECLS,
     TEST_EXPECTED_AXIOMS,
     boundary_from_model,
+    classify_result,
     parse_axioms,
     strip_comments,
     unique_run_path,
@@ -201,6 +203,39 @@ class TestBoundaryAndPaths(unittest.TestCase):
         first = unique_run_path()
         second = unique_run_path()
         self.assertNotEqual(first, second)
+
+
+class TestClassifyResult(unittest.TestCase):
+    def test_no_failures_is_pass(self):
+        self.assertEqual(classify_result([], []), ("PASS", "pass"))
+
+    def test_genuine_failure_is_fail(self):
+        self.assertEqual(
+            classify_result(["verifyclassics_exit_0"], []),
+            ("FAIL", "verification_failure"))
+
+    def test_infra_only_is_error_not_fail(self):
+        self.assertEqual(
+            classify_result(["verifyclassics_exit_0"],
+                            ["verifyclassics_exit_0"]),
+            ("ERROR", "infrastructure_error"))
+
+    def test_genuine_failure_outranks_infra_error(self):
+        # A run that both timed out and failed a check is FAIL, not ERROR.
+        self.assertEqual(
+            classify_result(["test_lean_exit_0", "axioms_parse"],
+                            ["test_lean_exit_0"]),
+            ("FAIL", "verification_failure"))
+
+    def test_pipeline_error_only_is_error(self):
+        self.assertEqual(
+            classify_result(["pipeline_error"], []),
+            ("ERROR", "pipeline_error"))
+
+    def test_axiom_reasons_cover_every_test_decl(self):
+        self.assertEqual(set(TEST_AXIOM_REASONS), set(TEST_DECLS))
+        for decl, reason in TEST_AXIOM_REASONS.items():
+            self.assertTrue(reason.strip(), decl)
 
 
 if __name__ == "__main__":

@@ -1,25 +1,36 @@
 # MATHNET — Ranked Improvement Backlog (permanent)
 
 Created Cycle 1, 5 Dec 2026. Ranked by mathematical value, reliability,
-usefulness and implementation cost, per the Autonomous Evolution Directive
-§10. Verification infrastructure outranks superficial expansion and
-collection growth (Gemini Brief 002 challenge — pipeline/tests before a
-5th theorem).
+usefulness and implementation cost, per Directive v2.0 (authorised by
+Jake 5 Dec 2026 ~9:11pm; supersedes the v1 Autonomous Evolution
+Directive). Verification infrastructure outranks superficial expansion
+and collection growth (Gemini Brief 002 challenge — pipeline/tests
+before a 5th theorem).
 
-Cycle 2 (5 Dec 2026): MN-BL-01 hardened (pipeline v2 + 22 unit tests,
-see `test_verify_pipeline.py`); MN-BL-11 added (independent-party
+Cycle 2 (5 Dec 2026): MN-BL-01 hardened (pipeline v2 + 23 unit tests —
+the backlog's earlier "22" was a count error; `grep -c "def test_"`
+= 23, counted on disk); MN-BL-11 added (independent-party
 re-run, blocked — moved out of Rejected, Cycle 2 correction);
 MN-BL-12 added (parser unit tests, done in Cycle 2); MN-BL-09
 candidate list corrected (see below).
 
-Frozen spec: `02-technical-specification.md` — none of these items amends
-it. Proven, checkable world proofs only; every proof credited by name or
-'unknown' plainly; five evidence dimensions never conflated; discovery
-order ≠ dependency order; alternative proofs preserved. NQE 8.7 stays
-QUARANTINED (pulled by Jake 5 Dec ~5:10pm, SymPy-only, awaiting human
-review) — 0 mentions in prototype HTML and theorem/proof records;
-1 exclusion notice in model.scope_note (which names NQE 8.7 only to
-say it is EXCLUDED).
+Cycle 4 (5 Dec 2026, first cycle under Directive v2.0): MN-BL-04 and
+MN-BL-05 done (sources verified live, see below); pipeline v3 +
+generated-HTML suite hardened per Gemini's Cycle 3 challenge;
+MN-BL-13 added (CI / pre-commit wiring, future).
+
+Frozen spec: `02-technical-specification.md` — amended only as
+recorded in its §0 scope-change log (Cycle 3: §§3.6/4.5 MN-VRF reserve
+policy, Jake authorised ~8:43pm; Cycle 4: §§3.2.5/3.6/4.5 failure-vs-
+infrastructure-error split, under the Directive as a correction to a
+just-made amendment). No other spec rule is amended by any backlog
+item. Proven, checkable world proofs only; every proof credited by
+name or 'unknown' plainly; five evidence dimensions never conflated;
+discovery order ≠ dependency order; alternative proofs preserved.
+NQE 8.7 stays QUARANTINED (pulled by Jake 5 Dec ~5:10pm, SymPy-only,
+awaiting human review) — 0 mentions in prototype HTML and
+theorem/proof records; 1 exclusion notice in model.scope_note (which
+names NQE 8.7 only to say it is EXCLUDED).
 
 Baseline at backlog creation: build v7 live, 74,724 bytes,
 SHA-256 `69b97e71a51bb2ad64db25753668a2843848e8cd54afa282919a250abc8c0a10`;
@@ -30,7 +41,15 @@ VerifyClassics.lean SHA-256
 axioms [propext, Classical.choice, Quot.sound] only, no sorryAx.
 
 Status values: `todo` / `in_progress` / `done` / `blocked` / `deferred` /
-`rejected`.
+`rejected`. (These are backlog-item statuses, distinct from Directive
+v2.0's mathematical acceptance statuses — UNREVIEWED / SOURCE
+IDENTIFIED / FORMALISATION IN PROGRESS / VERIFICATION FAILED /
+VERIFICATION BLOCKED / VERIFIED / INDEPENDENTLY REPRODUCED /
+SUPERSEDED / WITHDRAWN — which describe collection records, and from
+its evidence labels — VERIFIED / EXACTLY VERIFIED / DERIVED /
+REPORTED / PROPOSED / BLOCKED / NOT ACCESSIBLE / FAILED — which
+describe how strongly each claim in a cycle log is evidenced. Cycle
+logs use the v2.0 labels; nothing in this backlog certifies itself.)
 
 ---
 
@@ -48,13 +67,26 @@ Status values: `todo` / `in_progress` / `done` / `blocked` / `deferred` /
   strings, toolchain/Mathlib/Test.lean SHAs pinned against the model,
   boundary derived from the model, Test.lean axiom probe, FAIL
   records on startup errors, microsecond run filenames,
-  `lean-test/runs/latest.json` pointer. 22 unit tests in
-  `lean-test/test_verify_pipeline.py`, all passing. MN-VRF policy
+  `lean-test/runs/latest.json` pointer. 23 unit tests in
+  `lean-test/test_verify_pipeline.py`, all passing (the "22" in the
+  first Cycle 2 note was a count error). MN-VRF policy
   resolved: routine re-runs log standalone records + latest.json;
   MN-VRF minting reserved for material events (see cycle-02-log §6 —
   RESOLVED Cycle 3, 5 Dec 2026 ~8:45pm: spec §§3.6/4.5 amended in
   place, §0 scope-change entry added, Jake authorised via "do what
   you suggest best").
+- **Cycle 4 update (5 Dec 2026, first cycle under Directive v2.0):**
+  pipeline v3 per Gemini's Cycle 3 challenge — failure vs
+  infrastructure error split (genuine failure: result FAIL, mints
+  MN-VRF on status transition; transient infra error: result ERROR,
+  no status change, no mint; pure `classify_result()` with 6 unit
+  tests); Test.lean axiom comment corrected ([propext] on
+  three_dvd_twelve comes from Nat's Decidable instance for (∣),
+  NOT of_decide_eq_true — probe-verified; per-declaration reasons
+  recorded; subset gate added alongside the exact-match check);
+  model environment pins both Lean files by repo-relative path
+  (verify_file + test_file) and the pipeline verifies both paths
+  resolve. 29 unit tests, all passing.
 - **Problem:** Dimension 3 ("Formally Verified") rests on hand-run Lean
   commands recorded in prose (`03-lean-test.md` §6). Nothing re-runs the
   check automatically, so a stale or overstated claim can sit unnoticed
@@ -81,7 +113,7 @@ Status values: `todo` / `in_progress` / `done` / `blocked` / `deferred` /
   run-record JSON written with matching SHAs and axiom lists; re-run
   `test_model.py` (still ALL PASS).
 
-## MN-BL-02 — Automated rendered-page test suite (Gemini Brief 002, Step 3a)
+## MN-BL-02 — Automated generated-HTML code/data test suite (Gemini Brief 002, Step 3a)
 - **Status:** done (Cycle 3, 5 Dec 2026 — see `cycle-03-log.md`)
 - **Outcome:** `model/test_prototype.py` built (stdlib only); 13
   checks (R0–R8b) ALL PASS on v7; deliberate-break tests confirm
@@ -92,6 +124,19 @@ Status values: `todo` / `in_progress` / `done` / `blocked` / `deferred` /
   13): the generator runs the suite on its output and exits
   non-zero on failure; a full generator re-run produced a
   byte-identical v7 (SHA-256 `69b97e71…c8c0a10`), so no v8.
+- **Cycle 4 update (5 Dec 2026, first cycle under Directive v2.0):**
+  relabelled accurately — this is a generated-HTML **code/data**
+  suite, NOT a rendered-page suite (it cannot see 390px layout or
+  browser rendering; that is MN-BL-03, blocked). R8 fixed to
+  actually parse POS and LEVELS visit arrays (the old substring
+  check was a false-pass); R3 no longer hardcodes 8 edges (count
+  derived from the model) and is guarded against short edges;
+  R2 case-insensitive; R5/R6/R6b relabelled as code-presence
+  checks; JSONDecodeError / missing-mnId / StopIteration crash
+  paths now fail with a named check, never a traceback; step-13
+  wiring writes to a temp file and only ships on PASS; new R9
+  checks the footer surfaces the latest Lean re-run from
+  `lean-test/runs/latest.json` (result + run file).
 - **Problem:** No automated test suite exists for the rendered page
   (audit §20.6/§22.4). Model data is tested (`test_model.py` T1–T8);
   the HTML that users actually see is checked only by generator
@@ -137,7 +182,19 @@ Status values: `todo` / `in_progress` / `done` / `blocked` / `deferred` /
   which was an item-number error in Gemini's reply).
 
 ## MN-BL-04 — Strengthen the sum theorem's second source (thin, 2 parties)
-- **Status:** todo
+- **Status:** done (Cycle 4, 5 Dec 2026 — see `cycle-04-log.md`)
+- **Outcome:** MN-THM-000003 (sum 1..n) now has **4 parties** —
+  UT Austin course text (MN-SRC-000009) + Mathlib (MN-SRC-000008)
+  + Oscar Levin, Discrete Mathematics: An Open Introduction, 4th
+  edition, §4.3 (MN-SRC-000013, **VERIFIED** — fetched live,
+  reverse-and-add proof of T_n = n(n+1)/2 verified verbatim) +
+  Strang & Herman, Calculus Volume 1 (OpenStax, 2016), §5.1
+  (MN-SRC-000014, **VERIFIED** — fetched live, sum formula stated
+  verbatim as a rule; statement only, not a proof). `test_model.py`
+  T3 passes with sum at 4 parties; theorem revision_history v2.
+  Evidence labels per Directive v2.0: Levin + OpenStax = VERIFIED;
+  author/edition attributions = REPORTED (as cited in the Cycle 4
+  brief, not shown on the fetched page excerpts).
 - **Problem:** MN-THM-000003 (sum 1..n) passes the Two-Source Rule with
   only 2 independent parties — Mathlib (MN-SRC-000008, a repo link, not
   a publication) + UT Austin course text (MN-SRC-000009). It is the
@@ -158,7 +215,30 @@ Status values: `todo` / `in_progress` / `done` / `blocked` / `deferred` /
   the collection's weakest PROVED label is still thin (Cycle 2).
 
 ## MN-BL-05 — Independently re-verify Gemini-sourced history claims
-- **Status:** todo
+- **Status:** done (Cycle 4, 5 Dec 2026 — see `cycle-04-log.md`)
+- **Outcome:** all three history claims re-verified live against
+  recognised editions. Joyce I.47 + I.48 (MN-SRC-000002/000003)
+  moved to the canonical aleph0.clarku.edu URLs and verified
+  verbatim (**VERIFIED**); the Proclus nuance ("often called the
+  Pythagorean theorem, called so by Proclus and others centuries
+  after Pythagoras"; per Proclus the Elements proof is Euclid's
+  own) and the Old Babylonian ca. 1900–1600 BCE note are recorded
+  in MN-THM-000004's author note (revision v2). Aristotle
+  Prior Analytics I.23 (Jenkinson translation, MN-SRC-000015)
+  fetched live and verified verbatim (**VERIFIED** — diagonal
+  incommensurate, odd numbers equal to evens if commensurate
+  supposed); the witness-vs-author nuance is recorded
+  (Aristotle is the earliest surviving textual witness, NOT the
+  discoverer; c. 350 BCE is a scholarly estimate, not stated in
+  the text). Book X Appendix 27 stays **REPORTED**
+  (secondary-source-only): Sangalli 2009 / arXiv:2501.08708 report
+  Heiberg's relegation, but Heath Vol. 3 was NOT read verbatim
+  (**NOT ACCESSIBLE** — Internet Archive could not be browsed
+  directly) and a live fetch of Joyce's Book X contents page could
+  not confirm X.115 (**FAILED** — fetch inconclusive, not a
+  refutation). Bekker numbers 41a23–30 were not displayed on the
+  fetched Jenkinson page — not claimed as verified from that fetch.
+  Evidence labels per Directive v2.0; audit §26 records the limits.
 - **Problem:** The √2 credit (Aristotle, Prior Analytics I.23, c. 350 BCE;
   proof as a later interpolation in Elements Book X, Appendix 27) and
   the Pythagoras I.47+I.48 credit are Gemini-sourced and were NOT
@@ -249,6 +329,12 @@ Status values: `todo` / `in_progress` / `done` / `blocked` / `deferred` /
   a second form" is REMOVED — infinitude of primes is already
   MN-THM-000001 / Nat.infinite_setOfPred_prime; a second proof of
   it would be a new MN-PRF record, not a new MN-THM.)
+- **Blockers update (Cycle 4):** MN-BL-04 and MN-BL-05 are now DONE,
+  so the source-discipline blockers are cleared. The 5th theorem
+  still needs **human review** before admission (Directive v2.0
+  acceptance policy — Muse/Gemini cannot admit a theorem on their
+  own say-so), and MN-BL-07's unmodelled-dependency question still
+  stands. Do NOT treat MN-BL-04/05 completion as admission.
 - **Expected benefit:** proves the ingestion pipeline works for a new
   record, not just the seed four. **Effort:** high. **Risk:** medium —
   the credibility trap (wrong statement, misattribution, overstated
@@ -298,12 +384,16 @@ Status values: `todo` / `in_progress` / `done` / `blocked` / `deferred` /
 ## MN-BL-12 — Parser unit tests for the Lean pipeline
 - **Status:** done (Cycle 2, 5 Dec 2026 — Gemini noted their absence
   in the Cycle 1 challenge)
-- **Outcome:** `lean-test/test_verify_pipeline.py`, 22 tests, all
-  passing: wrapped output, reordered/empty axiom lists, sorryAx,
-  custom axioms, Lean.ofReduceBool / Lean.trustCompiler,
-  duplicates (both forms), extra/missing declarations, stderr
-  sorry/error, block-comment and string handling, boundary
-  derivation, run-filename uniqueness.
+- **Outcome:** `lean-test/test_verify_pipeline.py`, 23 tests in
+  Cycle 2, all passing (the "22" in earlier notes was a count
+  error — counted on disk, 23): wrapped output, reordered/empty
+  axiom lists, sorryAx, custom axioms, Lean.ofReduceBool /
+  Lean.trustCompiler, duplicates (both forms), extra/missing
+  declarations, stderr sorry/error, block-comment and string
+  handling, boundary derivation, run-filename uniqueness.
+- **Cycle 4 update:** 6 more tests for `classify_result()`
+  (failure-vs-infrastructure-error split) + axiom-reason coverage
+  — 29 tests total, all passing.
 - **Problem:** Cycle 1 shipped `parse_axioms` inline with no unit
   tests; its first failure mode (wrong `#print axioms` format) was
   caught only by a full 200s Lean run.
@@ -314,6 +404,24 @@ Status values: `todo` / `in_progress` / `done` / `blocked` / `deferred` /
 - **Expected benefit:** parser regressions fail in milliseconds
   instead of after a full Lean run.
 - **Test procedure:** `python3 test_verify_pipeline.py` exits 0.
+
+## MN-BL-13 — CI / pre-commit wiring for the test suites
+- **Status:** todo (future item — NOT claimed done; noted in Cycle 4)
+- **Problem:** The three test suites (`test_model.py`,
+  `test_verify_pipeline.py`, `test_prototype.py`) and the Lean
+  pipeline only run when a human or agent remembers to run them.
+  The generator's step-13 wiring catches prototype regressions
+  at build time, but nothing enforces the model/pipeline suites
+  before a commit.
+- **Proposed improvement:** a pre-commit hook or CI workflow that
+  runs all three suites (and the pipeline on a schedule) before a
+  push; a failing suite blocks the push. Keep it £0 (local hooks
+  and/or GitHub Actions free tier).
+- **Expected benefit:** regressions fail at commit time, not after.
+  **Effort:** low–medium. **Risk:** low. **Dependencies:** MN-BL-01,
+  MN-BL-02 (the suites it wires up).
+- **Test procedure:** a deliberately broken suite fails the hook;
+  a clean tree passes it.
 
 ---
 

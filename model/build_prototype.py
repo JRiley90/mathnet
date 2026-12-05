@@ -8,21 +8,27 @@ as the template.
 
   python3 build_prototype.py
 
-Writes: generated-prototype-v7.html (next to this file)
+Writes: generated-prototype-v8.html (next to this file)
 Rules:
   * The model is the source of truth for PROOFS / CONCEPTS / EDGES / POS /
     SHORT_LABEL / LEVELS. The template HTML is never hand-edited.
   * Re-applies the §19.1 (build v4) back-nav fix, which lives in the
     artifact only — the v3 export does NOT contain it.
   * Every patch must match exactly once, or the build FAILS.
+  * Cycle 4: the footer surfaces the latest Lean verification re-run
+    from lean-test/runs/latest.json (spec §4.5), and step 13 writes
+    to a temp file first — a failed suite never leaves a broken
+    output on disk as if shipped.
 """
+import datetime
 import json
+import os
 import re
 import sys
 
 MODEL = "mathnet-model-v1.json"
 TEMPLATE = "../../../your_files/mathnet-mathematical-intelligence-network/mathnet-mathematical-intelligence-network.html"
-OUT = "generated-prototype-v7.html"
+OUT = "generated-prototype-v8.html"
 
 m = json.load(open(MODEL))
 html = open(TEMPLATE).read()
@@ -304,8 +310,43 @@ for needle, label in [
 print("v6 fixes confirmed in generated output (scroll restoration + evidence wrap).")
 print("v7 fix confirmed in generated output (lean code block wrap).")
 
-open(OUT, "w").write(html)
-print(f"WROTE {OUT} ({len(html.encode('utf-8'))} bytes; {len(html)} chars)")
+# ---- 12b. Footer: latest Lean verification re-run (Cycle 4, spec §4.5) ----
+# A page must never show a green "verified" indicator on the strength of
+# a stale successful run while the latest re-run is FAIL or ERROR. The
+# footer therefore surfaces the latest run from
+# lean-test/runs/latest.json (result + run file + date). Idempotent:
+# any previous latest-run paragraph is removed first, then the current
+# one is inserted after the Data model paragraph. If no run record
+# exists, the footer says so honestly instead of implying a run.
+_latest_path = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                            "..", "lean-test", "runs", "latest.json")
+try:
+    _latest = json.load(open(_latest_path))
+    _res = _latest.get("result", "unknown")
+    _file = _latest.get("run_file") or _latest.get("run_record_file") or "unknown"
+    _when = _latest.get("run_finished_utc", "")
+    try:
+        _date = datetime.datetime.fromisoformat(_when).strftime("%-d %b %Y")
+    except (ValueError, TypeError):
+        _date = _when or "unknown date"
+    _latest_line = (f"<p>Latest Lean verification re-run: <strong>{_res}</strong> — "
+                    f"{_file} ({_date}). Routine re-runs are logged in "
+                    f"<code>lean-test/runs/</code>; formal MN-VRF records are "
+                    f"minted only for material events (spec §3.6).</p>")
+except (OSError, ValueError):
+    _latest_line = ("<p>Latest Lean verification re-run: not recorded — no run "
+                    "record found in <code>lean-test/runs/latest.json</code>.</p>")
+html = re.sub(r"\n    <p>Latest Lean verification re-run:.*?</p>", "", html,
+              flags=re.S)
+_data_model_p = ("<p>Data model: <strong>mathnet-model-v1.json</strong> — 4 theorems, "
+                 "12 proof records, 8 dependency edges (1 theorem→theorem), "
+                 "5 formal proofs, 6 verification runs. The model is the source "
+                 "of truth; this page is generated from it.</p>")
+assert _data_model_p in html, "footer Data model paragraph missing — cannot add latest-run line"
+html = html.replace(_data_model_p, _data_model_p + "\n    " + _latest_line, 1)
+
+open(OUT + ".tmp", "w").write(html)
+print(f"WROTE {OUT}.tmp ({len(html.encode('utf-8'))} bytes; {len(html)} chars)")
 print("Checks:")
 print("  MN ids present:", sum(1 for t in m['theorems'] if t['id'] in html), "/ 4")
 print("  theorem->theorem edge present:", '["sqrt2","pythagoras","depends on"' in html)
@@ -313,16 +354,26 @@ print("  'NQE' mentions:", html.count("NQE"), "| 'Theorem 8.7' mentions:", html.
 print("  back-nav fix present:", "detailOrigin" in html and "Back to Graph" in html)
 print("  detailOrigin occurrences:", html.count("detailOrigin"))
 
-# ---- 13. Rendered-page test suite (MN-BL-02, Cycle 3) ----
+# ---- 13. Generated-HTML test suite (MN-BL-02, Cycle 4) ----
 # A generator regression in the HTML users actually see must fail the
 # build, not ship silently. Run test_prototype.py on the just-written
-# output; exit non-zero if it fails.
+# TEMP output; only on PASS is it moved into place as the shipped
+# output. A failure leaves the previous shipped output untouched and
+# removes the broken temp file — a broken build never sits on disk
+# as if shipped. (CI / pre-commit wiring is a future item, MN-BL-13,
+# not claimed done.)
 import subprocess as _subprocess
-_suite = _subprocess.run([sys.executable, "test_prototype.py", OUT],
+_suite = _subprocess.run([sys.executable, "test_prototype.py", OUT + ".tmp"],
                          capture_output=True, text=True)
 print(_suite.stdout, end="")
 if _suite.returncode != 0:
     print(_suite.stderr, end="", file=sys.stderr)
-    print("GENERATOR FAIL: rendered-page test suite (MN-BL-02) failed — output NOT shipped.")
+    try:
+        os.remove(OUT + ".tmp")
+    except OSError:
+        pass
+    print("GENERATOR FAIL: generated-HTML test suite (MN-BL-02) failed — broken output NOT shipped; previous output untouched.")
     sys.exit(1)
-print("Rendered-page test suite (MN-BL-02) PASS on generated output.")
+os.replace(OUT + ".tmp", OUT)
+print(f"SHIPPED {OUT}")
+print("Generated-HTML test suite (MN-BL-02) PASS on generated output.")

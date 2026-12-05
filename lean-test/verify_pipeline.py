@@ -1,9 +1,31 @@
 #!/usr/bin/env python3
-"""MATHNET Cycle 2 — Automated Lean verification pipeline (Step 2, v2).
+"""MATHNET Cycle 4 — Automated Lean verification pipeline (Step 2, v3).
 
 Re-runs the Lean verification that underpins MATHNET Dimension 3 and
 records the run as a machine-readable log, so "Formally Verified" is
 never a hand-typed claim again.
+
+Cycle 4 changes (Gemini Cycle 3 challenge, implemented 5 Dec 2026):
+  - Failure vs infrastructure error are now split (spec §3.6/§4.5,
+    amended Cycle 4): a genuine verification failure records result
+    FAIL (and would mint an MN-VRF on status transition); a transient
+    infrastructure error (timeout, missing .olean cache, missing
+    toolchain binary, VM interruption) records result ERROR, changes
+    no verification_status and mints nothing. The run record carries
+    `result_kind`: pass / verification_failure / infrastructure_error
+    / pipeline_error, plus the `infra_failures` list.
+  - Test.lean axiom comment corrected: [propext] on three_dvd_twelve
+    comes from Nat's Decidable instance for (∣) used by `decide` —
+    NOT from of_decide_eq_true (probe-verified Cycle 4:
+    of_decide_eq_true is axiom-free, decide on a plain Nat equality
+    is axiom-free, decide on 3 ∣ 12 pulls in [propext]). Each
+    Test.lean declaration now carries a per-declaration reason
+    (TEST_AXIOM_REASONS) and is checked both against the documented
+    expectation and as a subset of the allowed axiom set.
+  - The model environment now pins both Lean files by repo-relative
+    path (verify_file + test_file, Cycle 3 challenge item (c)); the
+    pipeline verifies both paths resolve and reads them from the
+    model instead of hardcoding them.
 
 Cycle 2 changes (Gemini Cycle 1 challenge, implemented 5 Dec 2026):
   - parse_axioms() is a pure function: rejects duplicate declarations,
@@ -84,14 +106,29 @@ TEST_DECLS = [
 ]
 # Test.lean theorems are core-Lean only. Three depend on no axioms;
 # three_dvd_twelve depends on [propext] — the `decide` tactic's proof
-# goes through of_decide_eq_true, which uses propext (verified live
-# 5 Dec 2026; Cycle 2 first assumed all four were axiom-free, and the
-# hardened parser caught that error — the probe run failed honestly).
+# pulls propext in through Nat's Decidable instance for (∣)
+# (decidable_of_iff), NOT through of_decide_eq_true: probe-verified
+# Cycle 4 (5 Dec 2026) that of_decide_eq_true is axiom-free, that
+# `decide` on a plain Nat equality is axiom-free, and that `decide`
+# on 3 ∣ 12 reports [propext]. Cycle 2's comment blamed
+# of_decide_eq_true — that was wrong; the [propext] expectation
+# itself was and remains correct (the hardened parser caught the
+# original "all four axiom-free" assumption honestly).
 TEST_EXPECTED_AXIOMS = {
     "two_plus_two": [],
     "three_dvd_twelve": ["propext"],
     "add_comm_example": [],
     "sum_first_three": [],
+}
+# Why each Test.lean declaration has the axioms it has — recorded in
+# the run record so a future change is explained, not just flagged.
+TEST_AXIOM_REASONS = {
+    "two_plus_two": "rfl on a closed Nat equality — no axioms.",
+    "three_dvd_twelve": "`by decide` on 3 ∣ 12: propext enters via "
+        "Nat's Decidable instance for (∣) (decidable_of_iff), not via "
+        "of_decide_eq_true (probe-verified axiom-free, Cycle 4).",
+    "add_comm_example": "Nat.add_comm is a core-Lean theorem — no axioms.",
+    "sum_first_three": "rfl on a closed Nat equality — no axioms.",
 }
 
 ELAN_BIN = Path.home() / ".elan" / "bin"
@@ -225,6 +262,29 @@ def parse_axioms(stdout, stderr="", expected=EXPECTED_DECLS,
     return axioms
 
 
+def classify_result(failures, infra_failures):
+    """Classify a run's result from its failure lists (spec §3.6/§4.5).
+
+    Returns (result, result_kind):
+      - a genuine verification failure -> ("FAIL", "verification_failure")
+      - infrastructure-only failures  -> ("ERROR", "infrastructure_error")
+      - a pipeline_error only         -> ("ERROR", "pipeline_error")
+      - no failures                  -> ("PASS", "pass")
+    A genuine failure outranks an infrastructure error, so a run that
+    both timed out and failed a check is FAIL, not ERROR.
+    Pure function — no I/O.
+    """
+    genuine = [f for f in failures if f not in infra_failures
+               and f != "pipeline_error"]
+    if genuine:
+        return "FAIL", "verification_failure"
+    if infra_failures:
+        return "ERROR", "infrastructure_error"
+    if "pipeline_error" in failures:
+        return "ERROR", "pipeline_error"
+    return "PASS", "pass"
+
+
 def boundary_from_model(environment):
     """Derive the run-record boundary from the pinned model environment.
 
@@ -265,8 +325,19 @@ def unique_run_path():
 
 
 def write_record(record):
-    """Write a run record, update latest.json, return (path, sha256)."""
+    """Write a run record, update latest.json, return (path, sha256).
+
+    The run file name is injected into the record as `run_file`
+    BEFORE serialising, so the stored record and latest.json both
+    carry it (Cycle 4 fix — the Cycle 3 version added
+    `run_record_file` to the in-memory dict only after writing, so
+    the stored file had no file name at all). `run_record_sha256`
+    is a post-write value (the hash of the stored file) and is NOT
+    inside the file itself — it is returned for the caller to log.
+    """
     out = unique_run_path()
+    record = dict(record)
+    record["run_file"] = out.name
     text = json.dumps(record, indent=2) + "\n"
     out.write_text(text)
     (RUNS_DIR / "latest.json").write_text(text)
@@ -280,6 +351,11 @@ def main():
 
     checks = []
     failures = []
+    # Transient infrastructure errors (timeout, missing cache/binary,
+    # VM interruption) are tracked separately from genuine verification
+    # failures — see spec §3.6/§4.5 (Cycle 4). A name lands in
+    # infra_failures only via check_infra().
+    infra_failures = []
 
     def check(name, ok, detail=""):
         checks.append({"name": name, "ok": bool(ok), "detail": str(detail)})
@@ -287,7 +363,14 @@ def main():
             failures.append(name)
         print(f"  {'PASS' if ok else 'FAIL'} {name} {detail}")
 
-    print("MATHNET Lean verification pipeline — Cycle 2 (Step 2, v2)")
+    def check_infra(name, detail=""):
+        """Record a transient infrastructure error (result ERROR)."""
+        checks.append({"name": name, "ok": False, "detail": str(detail)})
+        failures.append(name)
+        infra_failures.append(name)
+        print(f"  ERROR {name} {detail}")
+
+    print("MATHNET Lean verification pipeline — Cycle 4 (Step 2, v3)")
     started = datetime.now(timezone.utc).isoformat()
 
     # Defaults so a startup failure still produces a complete record.
@@ -317,6 +400,19 @@ def main():
         actual_verify_sha = sha256(VERIFY_FILE)
         actual_test_sha = sha256(TEST_FILE)
 
+        # Both Lean files are pinned by repo-relative path in the model
+        # environment (Cycle 3 challenge item (c)); the model is the
+        # single source of truth, and both paths must resolve.
+        verify_rel = env.get("verify_file")
+        test_rel = env.get("test_file")
+        repo_root = HERE.parent
+        check("verify_file_path_resolves",
+              bool(verify_rel) and (repo_root / verify_rel).is_file(),
+              f"{verify_rel!r} (repo-relative)")
+        check("test_file_path_resolves",
+              bool(test_rel) and (repo_root / test_rel).is_file(),
+              f"{test_rel!r} (repo-relative)")
+
         check("verify_file_sha256_matches_model",
               actual_verify_sha == pinned_verify_sha,
               f"{actual_verify_sha[:12]}… vs pinned {pinned_verify_sha[:12]}…")
@@ -342,10 +438,10 @@ def main():
             "pinned_lean_toolchain": pinned_toolchain,
             "mathlib_rev": mathlib_rev,
             "pinned_mathlib_rev": pinned_mathlib_rev,
-            "verify_file": "lean-test/leantest/Leantest/VerifyClassics.lean",
+            "verify_file": verify_rel,
             "verify_file_sha256": actual_verify_sha,
             "pinned_sha256": pinned_verify_sha,
-            "test_file": "lean-test/Test.lean",
+            "test_file": test_rel,
             "test_file_sha256": actual_test_sha,
             "pinned_test_file_sha256": pinned_test_sha,
         }
@@ -370,8 +466,9 @@ def main():
                   f"exit={verify_exit} duration={verify_dur:.1f}s")
         except subprocess.TimeoutExpired:
             verify_dur = float(timeout)
-            check("verifyclassics_exit_0", False,
-                  f"timeout after {timeout}s")
+            check_infra("verifyclassics_exit_0",
+                        f"timeout after {timeout}s — infrastructure error, "
+                        "not a verification failure (spec §3.6/§4.5)")
 
         # --- 4. Parse #print axioms lines (pure function) ---
         try:
@@ -397,7 +494,9 @@ def main():
                   f"exit={test_exit} duration={test_dur:.1f}s")
         except subprocess.TimeoutExpired:
             test_dur = float(timeout)
-            check("test_lean_exit_0", False, f"timeout after {timeout}s")
+            check_infra("test_lean_exit_0",
+                        f"timeout after {timeout}s — infrastructure error, "
+                        "not a verification failure (spec §3.6/§4.5)")
 
         # --- 6. Test.lean axioms: run a temp copy with #print axioms ---
         try:
@@ -428,22 +527,44 @@ def main():
                         for d, exp in TEST_EXPECTED_AXIOMS.items())
                     check("test_axioms_match_expected", match,
                           f"axioms={test_axioms}")
+                    # Belt-and-braces gate: every declaration's axioms
+                    # must be a subset of the allowed set, with a
+                    # recorded reason per declaration (parse_axioms
+                    # already enforces the allowed set; this names the
+                    # gate as its own check).
+                    within = all(
+                        set(test_axioms.get(d, [])) <= set(ALLOWED_AXIOMS)
+                        for d in TEST_DECLS)
+                    check("test_axioms_within_allowed", within,
+                          f"axioms={test_axioms} "
+                          f"reasons={TEST_AXIOM_REASONS}")
             finally:
                 tmp_path.unlink(missing_ok=True)
         except ValueError as exc:
             check("test_axioms_parse", False, str(exc))
             test_axioms = {}
         except subprocess.TimeoutExpired:
-            check("test_axioms_parse", False, f"timeout after {timeout}s")
+            check_infra("test_axioms_parse",
+                        f"timeout after {timeout}s — infrastructure error, "
+                        "not a verification failure (spec §3.6/§4.5)")
     except Exception as exc:  # startup / unexpected failure: record, don't crash
-        check("pipeline_error", False, f"{type(exc).__name__}: {exc}")
+        if isinstance(exc, (subprocess.TimeoutExpired, FileNotFoundError,
+                            OSError)):
+            check_infra("pipeline_error", f"{type(exc).__name__}: {exc}")
+        else:
+            check("pipeline_error", f"{type(exc).__name__}: {exc}")
 
-    passed = not failures
+    # Result classification (spec §3.6/§4.5, Cycle 4): a genuine
+    # verification failure outranks an infrastructure error; an
+    # infrastructure-only run is ERROR, never FAIL, and mints no MN-VRF.
+    result, result_kind = classify_result(failures, infra_failures)
+    passed = result == "PASS"
     record = {
-        "pipeline": "MATHNET Cycle 2 — automated Lean verification (Step 2, v2)",
+        "pipeline": "MATHNET Cycle 4 — automated Lean verification (Step 2, v3)",
         "run_started_utc": started,
         "run_finished_utc": datetime.now(timezone.utc).isoformat(),
-        "result": "PASS" if passed else "FAIL",
+        "result": result,
+        "result_kind": result_kind,
         "boundary": boundary,
         "environment": environment_record,
         "verifyclassics": {
@@ -460,23 +581,24 @@ def main():
             "stderr": test_stderr,
             "axioms_probe_exit_code": test_axiom_exit,
             "axioms": test_axioms,
+            "axiom_reasons": TEST_AXIOM_REASONS,
             "axioms_probe_stdout": test_axiom_stdout,
             "axioms_probe_stderr": test_axiom_stderr,
         },
         "checks": checks,
         "failures": failures,
+        "infra_failures": infra_failures,
     }
 
     try:
         out, record_sha = write_record(record)
-        record["run_record_file"] = out.name
         record["run_record_sha256"] = record_sha
         print(f"\nRun record: {out} (sha256 {record_sha[:12]}…) "
               f"+ latest.json")
     except Exception as exc:
         print(f"\nWARNING: could not write run record: {exc}",
               file=sys.stderr)
-    print(f"RESULT: {'PASS' if passed else 'FAIL'} — {len(checks)} checks, "
+    print(f"RESULT: {result} ({result_kind}) — {len(checks)} checks, "
           f"{len(failures)} failures: {failures}")
     return 0 if passed else 1
 
@@ -484,23 +606,25 @@ def main():
 if __name__ == "__main__":
     try:
         sys.exit(main())
-    except Exception as exc:  # last-resort FAIL record, never silent
+    except Exception as exc:  # last-resort ERROR record, never silent
         try:
             RUNS_DIR.mkdir(exist_ok=True)
             record = {
-                "pipeline": "MATHNET Cycle 2 — automated Lean verification (Step 2, v2)",
+                "pipeline": "MATHNET Cycle 4 — automated Lean verification (Step 2, v3)",
                 "run_started_utc": datetime.now(timezone.utc).isoformat(),
                 "run_finished_utc": datetime.now(timezone.utc).isoformat(),
-                "result": "FAIL",
+                "result": "ERROR",
+                "result_kind": "pipeline_error",
                 "boundary": "unknown (pipeline crashed before model load)",
                 "environment": {},
                 "error": f"{type(exc).__name__}: {exc}",
                 "checks": [{"name": "pipeline_crash", "ok": False,
                             "detail": str(exc)}],
                 "failures": ["pipeline_crash"],
+                "infra_failures": [],
             }
             out, _sha = write_record(record)
-            print(f"FAIL record written: {out}", file=sys.stderr)
+            print(f"ERROR record written: {out}", file=sys.stderr)
         except Exception:
             pass
         print(f"pipeline crashed: {exc}", file=sys.stderr)

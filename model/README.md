@@ -10,8 +10,9 @@ this. Frozen spec: `../02-technical-specification.md` (§3.1–§3.2) — NOT am
 | File | What it is |
 |---|---|
 | `mathnet-model-v1.json` | The model. 4 theorems, 12 proofs, 5 formal proofs, 6 verification runs, 8 dependencies, 12 sources, 4 contributors, 1 AI agent, 5 concepts, 3 pathways. |
-| `build_prototype.py` | Generator. Reads the model, uses the on-disk export (`workspace/your_files/mathnet-mathematical-intelligence-network/mathnet-mathematical-intelligence-network.html`, currently v5 content) as template, writes `generated-prototype-v6.html`. Most patches are idempotent (skip if already applied) so the generator can be re-run against its own earlier output; the data-block patches regenerate from the model every run. Every non-idempotent patch must match exactly once or the build FAILS. |
-| `generated-prototype-v7.html` | Generated prototype (74,724 bytes, SHA-256 `69b97e71…c8c0a10`). JS syntax-checked; data-level runtime checks pass (see below). Build v7: Lean code-block wrapping (§22 fix). Diff v6→v7 is exactly 1 line, the fix only. |
+| `build_prototype.py` | Generator. Reads the model, uses the on-disk export (`workspace/your_files/mathnet-mathematical-intelligence-network/mathnet-mathematical-intelligence-network.html`, currently v5 content) as template, writes `generated-prototype-v8.html`. Most patches are idempotent (skip if already applied) so the generator can be re-run against its own earlier output; the data-block patches regenerate from the model every run. Every non-idempotent patch must match exactly once or the build FAILS. |
+| `generated-prototype-v8.html` | Generated prototype (75,028 bytes, SHA-256 `aa1d74c80819fdd8d0ca5e11af86fba88f2ce5a96d429b16967cb3f26ef50db4`). JS syntax-checked; data-level runtime checks pass (see below). Build v8: footer surfaces the latest Lean verification re-run from `lean-test/runs/latest.json` (spec §4.5, Cycle 4). Diff v7→v8 is the footer latest-run line only. |
+| `generated-prototype-v7.html` | Previous generated prototype (74,724 bytes, SHA-256 `69b97e71…c8c0a10`), kept for the v7→v8 diff. |
 | `generated-prototype-v6.html` | Previous generated prototype (74,658 bytes, SHA-256 `22134c0b…51f5aa1b7`), kept for the v6→v7 diff. |
 | `query_model.py` | Gemini evidence (1): lists all theorems with MN- IDs and all dependency edges with sources. Exit 0 only if complete. |
 | `test_model.py` | Gemini evidence (2) + (3) + Two-Person, Two-Source Rule + referential integrity + formal-proof/axiom checks + NQE exclusion. Exit 1 if any test fails. |
@@ -51,8 +52,9 @@ this. Frozen spec: `../02-technical-specification.md` (§3.1–§3.2) — NOT am
 Every theorem's PROVED label must have ≥2 independent sources
 (distinct `source_party` values in `status_sources`). Enforced by
 `test_model.py` T3 — the build fails if any label has fewer.
-Current counts: primes 5 parties, √2 4, sum 2 (only just — Mathlib +
-UT Austin course text), Pythagoras 3.
+Current counts: primes 5 parties, √2 4, sum 4 (Cycle 4: Levin §4.3
++ OpenStax §5.1 added, both verified live — was 2, "only just"),
+Pythagoras 3.
 
 ## Known gaps / debts (recorded in the model, not hidden)
 
@@ -65,9 +67,14 @@ UT Austin course text), Pythagoras 3.
 - MN-DEP-000005 (primes ↔ proof by contradiction) is
   `inferred_from_source`, not `traced` — the contradiction framing is a
   modern textbook re-dressing, not Euclid's wording.
-- The Aristotle / Euclid X Appendix 27 claims are Gemini-sourced, not
-  independently re-verified against a primary source (§18.6).
+- The Aristotle / Euclid X Appendix 27 claims were Gemini-sourced,
+  not independently re-verified against a primary source (§18.6) —
+  RESOLVED Cycle 4: Joyce I.47/I.48 + Jenkinson I.23 verified live
+  verbatim against the canonical editions; Appendix 27 remains
+  SECONDARY-SOURCE-ONLY (Heath Vol. 3 not read verbatim; Joyce Book
+  X fetch inconclusive on X.115) — see cycle-04-log.md.
 - Sum's second source is thin (2 parties only) — see the Two-Source Rule note.
+  RESOLVED Cycle 4: sum now has 4 parties (Levin + OpenStax added).
 
 ## Verification (5 Dec 2026)
 
@@ -82,6 +89,17 @@ UT Austin course text), Pythagoras 3.
 - Back-nav fix (§19.1) confirmed present in the template — the v3 export
   on disk already contains it (correcting the earlier summary claim that
   it did not). The generator asserts its presence and does not re-apply it.
+- Build v8 (5 Dec 2026 ~21:17 UTC, Cycle 4): footer surfaces the latest
+  Lean verification re-run from `lean-test/runs/latest.json` (spec §4.5
+  — a page must never show a green "verified" on a stale successful
+  run while the latest re-run is FAIL/ERROR). Latest run at build time:
+  PASS, run-20261205T211733519042Z.json (pipeline v3, 20 checks).
+  Diff v7→v8 is the footer latest-run line only. Generated v8:
+  75,028 bytes, SHA-256
+  `aa1d74c80819fdd8d0ca5e11af86fba88f2ce5a96d429b16967cb3f26ef50db4`.
+  Suite on v8: ALL CHECKS PASS (R0–R9, incl. new R9 latest-run
+  surfacing); deliberate-break tests B1–B5 all fail cleanly with
+  named checks, no traceback.
 - Build v7 (5 Dec 2026 ~19:10 UTC): Lean code-block wrapping
   (`.term pre`: `white-space:pre-wrap; overflow-wrap:anywhere;
   word-break:break-word`, `overflow-x:auto` kept as fallback). Fixes the
@@ -107,12 +125,12 @@ UT Austin course text), Pythagoras 3.
 
 ```bash
 cd workspace/commercial/mathnet/model
-python3 build_prototype.py        # writes generated-prototype-v7.html
+python3 build_prototype.py        # writes generated-prototype-v8.html
 python3 query_model.py            # evidence (1)
 python3 test_model.py             # evidence (2), (3), two-source rule
 ```
 
 Then rebuild the artifact with `artifact.edit` on slug
 `mathnet-mathematical-intelligence-network`, pointing the builder at
-`generated-prototype-v7.html`. Do NOT push to GitHub without explicit
+`generated-prototype-v8.html`. Do NOT push to GitHub without explicit
 plain-words confirmation from Jake (recorded as pending in audit §20).

@@ -1,1178 +1,2631 @@
 {
-  "model": "MATHNET relational data model",
-  "model_version": 1,
-  "model_id": "mathnet-model-v1",
-  "created": "2026-12-05",
-  "created_by": "Muse (Banzai) — MATHNET Step 1, Gemini Brief 002 top-ranked next step",
-  "spec": "workspace/commercial/mathnet/02-technical-specification.md (FROZEN 5 Dec 2026, §3.1–§3.2). This file is the single source of truth for the prototype's collection data. The prototype HTML is generated from this model by build_prototype.py; do not hand-edit the prototype data after this.",
-  "scope_note": "Proven, checkable world proofs only. Four classical theorems. NQE Theorem 8.7 is NOT in this model (pulled out by Jake, 5 Dec 2026, awaiting human review). No conjecture, open problem or unproven claim is content here.",
-  "environment": {
+ "model": "MATHNET relational data model",
+ "model_version": 1,
+ "model_id": "mathnet-model-v1",
+ "created": "2026-12-05",
+ "created_by": "Muse (Banzai) — MATHNET Step 1, Gemini Brief 002 top-ranked next step",
+ "spec": "workspace/commercial/mathnet/02-technical-specification.md (FROZEN 5 Dec 2026, §3.1–§3.2). This file is the single source of truth for the prototype's collection data. The prototype HTML is generated from this model by build_prototype.py; do not hand-edit the prototype data after this.",
+ "scope_note": "Proven, checkable world proofs only. Four classical theorems. NQE Theorem 8.7 is NOT in this model (pulled out by Jake, 5 Dec 2026, awaiting human review). No conjecture, open problem or unproven claim is content here.",
+ "environment": {
+  "lean_toolchain": "4.36.0",
+  "lake": "5.0.0",
+  "mathlib_version": "v4.36.0",
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "verify_file": "lean-test/leantest/Leantest/VerifyClassics.lean",
+  "verify_file_sha256": "ad407d7b1531ed2e4e88b365fbf8bd045268c0411b3363822bcaeaa8ae1c8bbf",
+  "test_file_sha256": "6aba60dad63505614c2eb0abfdb2f24d1fb4f2edda94a11206a6536cb3c71e9a",
+  "verification_boundary": "Type-checked locally against Mathlib v4.36.0 (fc4f59e) pre-built .olean cache with exit 0 and standard axiom closure (propext, Classical.choice, Quot.sound); upstream proofs not recompiled from source.",
+  "test_file": "lean-test/Test.lean"
+ },
+ "sources": [
+  {
+   "id": "MN-SRC-000001",
+   "type": "book",
+   "title": "Euclid, Elements, Book IX, Proposition 20",
+   "authors": [
+    "MN-CON-000001"
+   ],
+   "publication_reference": "Euclid, Elements, Book IX, Proposition 20 (Heath translation, ed. D. E. Joyce, Clark University)",
+   "source_url": "http://aleph0.clarku.edu/~djoyce/java/elements/bookIX/propIX20.html",
+   "second_url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0086:book=9:type=Prop:number=20",
+   "date": "c. 300 BCE",
+   "peer_reviewed": "no",
+   "source_party": "Euclid / Heath-Joyce edition",
+   "verified_live": "2026-12-05 (search result: Clark page text confirms Prop 20 wording)"
+  },
+  {
+   "id": "MN-SRC-000002",
+   "type": "book",
+   "title": "Euclid, Elements, Book I, Proposition 47",
+   "authors": [
+    "MN-CON-000001"
+   ],
+   "publication_reference": "Euclid, Elements, Book I, Proposition 47 (Heath translation, ed. D. E. Joyce)",
+   "source_url": "http://aleph0.clarku.edu/~djoyce/elements/bookI/propI47.html",
+   "date": "c. 300 BCE",
+   "peer_reviewed": "no",
+   "source_party": "Euclid / Heath-Joyce edition",
+   "verified_live": "2026-12-05 (fetched live, Cycle 4: I.47 statement verified verbatim — \"In right-angled triangles the square on the side opposite the right angle equals the sum of the squares on the sides containing the right angle.\"; Joyce Guide: I.47 \"is often called the Pythagorean theorem, called so by Proclus and others centuries after Pythagoras\"; per Proclus the specific proof in the Elements is Euclid's own)"
+  },
+  {
+   "id": "MN-SRC-000003",
+   "type": "book",
+   "title": "Euclid, Elements, Book I, Proposition 48 (converse)",
+   "authors": [
+    "MN-CON-000001"
+   ],
+   "publication_reference": "Euclid, Elements, Book I, Proposition 48 (Heath translation, ed. D. E. Joyce)",
+   "source_url": "http://aleph0.clarku.edu/~djoyce/elements/bookI/propI48.html",
+   "date": "c. 300 BCE",
+   "peer_reviewed": "no",
+   "source_party": "Euclid / Heath-Joyce edition",
+   "verified_live": "2026-12-05 (fetched live, Cycle 4: I.48 statement verified verbatim — \"If in a triangle the square on one of the sides equals the sum of the squares on the remaining two sides of the triangle, then the angle contained by the remaining two sides of the triangle is right.\")"
+  },
+  {
+   "id": "MN-SRC-000004",
+   "type": "book",
+   "title": "Aristotle, Prior Analytics, Book I, chapter 23 (41a26-27)",
+   "authors": [
+    "MN-CON-000002"
+   ],
+   "publication_reference": "Aristotle, Prior Analytics I.23, 41a26-27; quoted in Ivor Thomas, Selections Illustrating the History of Greek Mathematics, Loeb Classical Library 335, p. 110",
+   "source_url": "http://fmwww.bc.edu/gross/MT007/NumSqrt2.html",
+   "second_url": "http://classics.mit.edu/Aristotle/prior.1.i.html",
+   "date": "c. 350 BCE",
+   "peer_reviewed": "no",
+   "source_party": "Aristotle / Loeb-Thomas edition",
+   "verified_live": "2026-12-05 (search result: Boston College page quotes the passage and notes the proof interpolated as Euclid X.117). Cycle 4: the Jenkinson translation of I.23 was fetched live separately — see MN-SRC-000015."
+  },
+  {
+   "id": "MN-SRC-000005",
+   "type": "book",
+   "title": "Euclid, Elements, Book X, Appendix 27 (formerly Proposition 117) — later interpolation",
+   "authors": [
+    "unknown"
+   ],
+   "publication_reference": "Euclid, Elements, Book X, Appendix 27 in Heiberg's edition (formerly numbered X.117); widely agreed since Heiberg's 19th-century edition to be a later interpolation, not Euclid's original text. Recorded as SECONDARY-SOURCE-ONLY (Cycle 4): secondary literature (Sangalli, Pythagoras' Revenge, 2009; arXiv:2501.08708) reports Heiberg relegated it to Appendix 27, but Heath Vol. 3 was NOT read verbatim, and a live fetch of Joyce's Book X contents page (5 Dec 2026) could not confirm that Book X ends at Prop. X.115 — so the Appendix 27 claim rests on secondary sources, not on a primary source read live.",
+   "source_url": "http://fmwww.bc.edu/gross/MT007/NumSqrt2.html",
+   "date": "unknown (interpolation; date unknown)",
+   "peer_reviewed": "no",
+   "source_party": "Euclidean tradition / Heiberg edition",
+   "verified_live": "2026-12-05 (secondary-source-only, Cycle 4: Boston College page states the interpolation note; Sangalli 2009 / arXiv:2501.08708 report Heiberg's Appendix 27 relegation; Heath Vol. 3 NOT read verbatim; Joyce Book X contents fetch inconclusive on X.115 — see cycle-04-log.md)"
+  },
+  {
+   "id": "MN-SRC-000006",
+   "type": "journal_article",
+   "title": "Euler, Variae observationes circa series infinitas (various observations about infinite series)",
+   "authors": [
+    "MN-CON-000003"
+   ],
+   "publication_reference": "Leonhard Euler, Variae observationes circa series infinitas, Commentarii Academiae Scientiarum Petropolitanae 9 (1744), 160-188; presented to the St. Petersburg Academy 25 April 1737",
+   "source_url": "https://content.ems.press/assets/public/full-texts/serials/em/70/1/12902/online/10.4171-em-268.pdf",
+   "doi": "10.4171/EM/268",
+   "doi_note": "DOI is for Pollack (2015), 'Euler and the partial sums of the prime harmonic series', Elemente der Mathematik 70 (2015), 13-20, which discusses and reconstructs Euler's 1737 proof — not for Euler's original paper itself, which has no DOI. The original paper is cited by journal, volume and pages.",
+   "date": "1737 (presented); 1744 (published)",
+   "peer_reviewed": "unknown",
+   "source_party": "Euler / St. Petersburg Academy",
+   "verified_live": "2026-12-05 (search result: EMS page confirms date, title and Theorem 19, divergence of the sum of reciprocals of the primes)"
+  },
+  {
+   "id": "MN-SRC-000007",
+   "type": "journal_article",
+   "title": "Fürstenberg, On the infinitude of primes",
+   "authors": [
+    "MN-CON-000004"
+   ],
+   "publication_reference": "Hillel (Harry) Fürstenberg, 'On the infinitude of primes', American Mathematical Monthly 62 (1955), 353",
+   "source_url": "https://www.math.auckland.ac.nz/~gauld/750-05/inftlymanyprimes.pdf",
+   "date": "1955",
+   "peer_reviewed": "yes",
+   "source_party": "Fürstenberg / American Mathematical Monthly",
+   "verified_live": "2026-12-05 (search result: Auckland PDF reproduces the paper in full, p. 353)"
+  },
+  {
+   "id": "MN-SRC-000008",
+   "type": "other",
+   "title": "Mathlib v4.36.0 (Lean 4 formal mathematics library), pinned revision",
+   "authors": [
+    "unknown"
+   ],
+   "publication_reference": "Mathlib v4.36.0, commit fc4f59e577feb1a4956671bc04ac18aaaf8cd842; declarations verified live by grep against .lake/packages/mathlib/ at that revision, 5 Dec 2026 (audit §6.6, §18.8)",
+   "source_url": "https://github.com/leanprover-community/mathlib4",
+   "date": "2026",
+   "peer_reviewed": "no",
+   "source_party": "Mathlib community",
+   "verified_live": "2026-12-05 (local grep at pinned rev; public per-file doc URLs not yet verified live — see model README gap note)",
+   "note": "Formal source, not literature. Used as the second independent source for every theorem's PROVED status (independent formal check by a different party from the original authors) and as the evidence for dimension 3."
+  },
+  {
+   "id": "MN-SRC-000009",
+   "type": "lecture_notes",
+   "title": "The Sum of the First n Positive Integers (University of Texas at Austin course text)",
+   "authors": [
+    "unknown"
+   ],
+   "publication_reference": "University of Texas at Austin, 'The Sum of the First n Positive Integers', Frege course text, section 8.8.3 — pairing argument and induction treatment of 1 + ... + n = n(n+1)/2",
+   "source_url": "https://www.cs.utexas.edu/~dnp/frege/the-sum-of-the-first-n-positive-integers.html",
+   "date": "unknown",
+   "peer_reviewed": "no",
+   "source_party": "UT Austin course text",
+   "verified_live": "2026-12-05 (search result: page states the formula and the induction treatment)"
+  },
+  {
+   "id": "MN-SRC-000010",
+   "type": "other",
+   "title": "ProofWiki — Euclid, The Elements, Book IX",
+   "authors": [
+    "unknown"
+   ],
+   "publication_reference": "ProofWiki, 'Euclid: The Elements: Book IX', Proposition 20",
+   "source_url": "https://proofwiki.org/wiki/Book:Euclid/The_Elements/Book_IX",
+   "date": "unknown",
+   "peer_reviewed": "no",
+   "source_party": "ProofWiki community",
+   "verified_live": "2026-12-05 (search result: page lists Prop 20 as Euclid's Theorem)"
+  },
+  {
+   "id": "MN-SRC-000011",
+   "type": "book",
+   "title": "Euclid's Elements (Todhunter edition, 1882) — Books I, Propositions 47-48",
+   "authors": [
+    "MN-CON-000001"
+   ],
+   "publication_reference": "I. Todhunter, The Elements of Euclid for the Use of Schools and Colleges, new edition, Copp, Clark & Co., 1882, Book I, Propositions 47-48",
+   "source_url": "https://ia600500.us.archive.org/1/items/elementsofeuclid00eucl_0/elementsofeuclid00eucl_0_djvu.txt",
+   "date": "1882",
+   "peer_reviewed": "no",
+   "source_party": "Todhunter edition (independent edition from Heath-Joyce)",
+   "verified_live": "2026-12-05 (search result: archive text contains Props I.47 and I.48 in full)"
+  },
+  {
+   "id": "MN-SRC-000012",
+   "type": "other",
+   "title": "Corry — footnote on Aristotle on incommensurability (Heath's I.47 justification)",
+   "authors": [
+    "unknown"
+   ],
+   "publication_reference": "Leo Corry, Mathematics and Narrative, footnote: Aristotle on incommensurability — notes Heath justifies the step AC^2 = 2AB^2 by appeal to Proposition I.47 of the Elements",
+   "source_url": "https://www.tau.ac.il/~corry/Narrative/notes/aristo.html",
+   "date": "unknown",
+   "peer_reviewed": "no",
+   "source_party": "Corry / Tel Aviv University",
+   "verified_live": "2026-12-05 (search result: page states Heath justifies the step by I.47)"
+  },
+  {
+   "id": "MN-SRC-000013",
+   "type": "book",
+   "title": "Levin, Discrete Mathematics: An Open Introduction, 4th edition, §4.3 Polynomial Sequences",
+   "authors": [
+    "unknown"
+   ],
+   "publication_reference": "Oscar Levin, Discrete Mathematics: An Open Introduction, 4th edition, §4.3 'Polynomial Sequences', subsection 'Summing Arithmetic Sequences: Reverse and Add' — states the triangular numbers T_n = n(n+1)/2 and proves it by reverse-and-add (2 T_n = n(n+1)). Author/edition as cited in the Cycle 4 brief.",
+   "source_url": "https://discrete.openmathbooks.org/dmoi4/sec_seq-polynomial.html",
+   "date": "unknown",
+   "peer_reviewed": "no",
+   "source_party": "Oscar Levin / OpenMathBooks",
+   "verified_live": "2026-12-05 (fetched live, Cycle 4: §4.3 verified verbatim — 'the triangular numbers, the sum of the first n positive integers, have closed formula T_n = n(n+1)/2'; subsection 'Summing Arithmetic Sequences: Reverse and Add' derives 2 T_n = n(n+1), 'Solving for T_n gives us, T_n = n(n+1)/2, as expected.')"
+  },
+  {
+   "id": "MN-SRC-000014",
+   "type": "book",
+   "title": "Strang & Herman, Calculus Volume 1 (OpenStax), §5.1 Approximating Areas",
+   "authors": [
+    "unknown"
+   ],
+   "publication_reference": "Gilbert Strang & Edwin Herman, Calculus Volume 1, OpenStax, 2016, §5.1 — 'Rule: Sums and Powers of Integers' states the sum of n integers as ∑_{i=1}^n i = 1+2+⋯+n = n(n+1)/2 (statement only, not a proof of the sum formula). Author/year as cited in the Cycle 4 brief.",
+   "source_url": "https://openstax.org/books/calculus-volume-1/pages/5-1-approximating-areas",
+   "date": "2016",
+   "peer_reviewed": "no",
+   "source_party": "OpenStax / Strang & Herman",
+   "verified_live": "2026-12-05 (fetched live, Cycle 4: §5.1 'Rule: Sums and Powers of Integers' verified verbatim — 'The sum of n integers is given by ∑_{i=1}^n i = 1+2+⋯+n = n(n+1)/2.'; statement only)"
+  },
+  {
+   "id": "MN-SRC-000015",
+   "type": "book",
+   "title": "Aristotle, Prior Analytics, Book I, Chapter 23 (Jenkinson translation)",
+   "authors": [
+    "MN-CON-000002"
+   ],
+   "publication_reference": "Aristotle, Prior Analytics I.23, translated by A. J. Jenkinson (Logos Virtual Library) — 'e.g. that the diagonal of the square is incommensurate with the side, because odd numbers are equal to evens if it is supposed to be commensurate.' Aristotle is the earliest surviving textual witness citing an already-known odd/even reductio, NOT its discoverer/author. Bekker numbers 41a23–30 were NOT displayed on the fetched page.",
+   "source_url": "http://www.logoslibrary.org/aristotle/prior/123.html",
+   "date": "c. 350 BCE",
+   "peer_reviewed": "no",
+   "source_party": "Aristotle / Jenkinson translation",
+   "verified_live": "2026-12-05 (fetched live, Cycle 4: I.23 Jenkinson text verified verbatim — 'Translated by A. J. Jenkinson, Book I, Chapter 23'; diagonal incommensurate, odd numbers equal to evens if commensurate supposed; Bekker numbers not displayed on the fetched page)"
+  }
+ ],
+ "contributors": [
+  {
+   "id": "MN-CON-000001",
+   "name": "Euclid",
+   "role": [
+    "author"
+   ],
+   "affiliation": "Alexandria, c. 300 BCE",
+   "source_url": "http://aleph0.clarku.edu/~djoyce/java/elements/bookIX/propIX20.html"
+  },
+  {
+   "id": "MN-CON-000002",
+   "name": "Aristotle",
+   "role": [
+    "author"
+   ],
+   "affiliation": "unknown",
+   "source_url": "http://fmwww.bc.edu/gross/MT007/NumSqrt2.html"
+  },
+  {
+   "id": "MN-CON-000003",
+   "name": "Leonhard Euler",
+   "role": [
+    "author"
+   ],
+   "affiliation": "St. Petersburg Academy",
+   "source_url": "https://content.ems.press/assets/public/full-texts/serials/em/70/1/12902/online/10.4171-em-268.pdf"
+  },
+  {
+   "id": "MN-CON-000004",
+   "name": "Hillel (Harry) Fürstenberg",
+   "role": [
+    "author"
+   ],
+   "affiliation": "Yeshiva University (1955)",
+   "source_url": "https://www.math.auckland.ac.nz/~gauld/750-05/inftlymanyprimes.pdf"
+  }
+ ],
+ "ai_agents": [
+  {
+   "id": "MN-AGT-000001",
+   "system_name": "Muse",
+   "version": "Muse Spark 1.3",
+   "provider": "Meta",
+   "capabilities_recorded": {
+    "ai_discovery": "none evidenced anywhere in this model",
+    "ai_formalisation": "none evidenced — Mathlib formalisations are community work, not AI work",
+    "ai_verification": "evidenced — executed the local MATHNET Lean replay (VerifyClassics.lean, 5 Dec 2026) by a Muse AI subagent (Banzai); an AI-run check of existing Mathlib formalisations, not an AI discovery and not an independent human review"
+   },
+   "first_seen": "2026-12-05",
+   "last_seen": "2026-12-05"
+  }
+ ],
+ "concepts": [
+  {
+   "id": "c-prime",
+   "label": "Prime number",
+   "sub": "definition",
+   "definition": "A whole number greater than 1 whose only divisors are 1 and itself.",
+   "x": 105,
+   "y": 95,
+   "note": "Definition node, not a spec entity (spec §3.1 has no concept type). Carried over from the prototype graph; edges to it are MN-DEP records with sources. See model README gap note."
+  },
+  {
+   "id": "c-div",
+   "label": "Divisibility & parity",
+   "sub": "definitions",
+   "definition": "What it means for one number to divide another exactly; even and odd.",
+   "x": 300,
+   "y": 55,
+   "note": "Definition node — see c-prime note."
+  },
+  {
+   "id": "c-contra",
+   "label": "Proof by contradiction",
+   "sub": "method",
+   "definition": "Assume the claim is false and show the assumption destroys itself.",
+   "x": 545,
+   "y": 55,
+   "note": "Method node — see c-prime note."
+  },
+  {
+   "id": "c-induct",
+   "label": "Induction",
+   "sub": "method",
+   "definition": "If a claim holds at n = 1, and holding at k forces it to hold at k + 1, it holds for all n.",
+   "x": 775,
+   "y": 95,
+   "note": "Method node — see c-prime note."
+  },
+  {
+   "id": "c-right",
+   "label": "Right angle & area",
+   "sub": "definitions",
+   "definition": "Book I's opening definitions: what a right angle is, and what 'the square on a side' means.",
+   "x": 105,
+   "y": 350,
+   "note": "Definition node — see c-prime note."
+  }
+ ],
+ "graph_positions": {
+  "MN-THM-000001": {
+   "x": 290,
+   "y": 225
+  },
+  "MN-THM-000002": {
+   "x": 545,
+   "y": 225
+  },
+  "MN-THM-000003": {
+   "x": 775,
+   "y": 265
+  },
+  "MN-THM-000004": {
+   "x": 290,
+   "y": 430
+  }
+ },
+ "theorems": [
+  {
+   "id": "MN-THM-000001",
+   "legacy_id": "primes",
+   "discipline": "number theory",
+   "title": "Infinitude of Primes",
+   "informal_statement": "Prime numbers are more than any assigned multitude of prime numbers. In modern words: there is no largest prime — the primes never run out.",
+   "plain": "However many primes you list, there is always another one you missed. The list of primes goes on forever.",
+   "formal_statement": "{ p : ℕ | Nat.Prime p }.Infinite",
+   "definitions": [
+    {
+     "term": "prime number",
+     "definition": "A whole number greater than 1 whose only divisors are 1 and itself.",
+     "source_id": "MN-SRC-000001"
+    },
+    {
+     "term": "divisibility",
+     "definition": "What it means for one number to divide another exactly, with nothing left over.",
+     "source_id": "MN-SRC-000001"
+    }
+   ],
+   "assumptions": [],
+   "difficulty": "intermediate",
+   "level": 2,
+   "author": [
+    "MN-CON-000001"
+   ],
+   "date": "c. 300 BCE",
+   "publication_reference": [
+    "MN-SRC-000001"
+   ],
+   "source_url": [
+    "http://aleph0.clarku.edu/~djoyce/java/elements/bookIX/propIX20.html"
+   ],
+   "formalisation_status": "formalised_and_verified",
+   "verification_status": "verified",
+   "human_review_status": "unreviewed",
+   "status": "PROVED",
+   "status_sources": [
+    "MN-SRC-000001",
+    "MN-SRC-000008",
+    "MN-SRC-000006",
+    "MN-SRC-000007",
+    "MN-SRC-000010"
+   ],
+   "status_sources_note": "PROVED rests on five independent sources from four distinct parties (Euclid/Heath-Joyce, Mathlib community, Euler, Fürstenberg, ProofWiki community). The Two-Person, Two-Source Rule needs two; this record has five.",
+   "prerequisites": [],
+   "dependents": [],
+   "field": "Number theory",
+   "technique_main": "Construction, with contradiction in the modern telling",
+   "badges": [
+    "human",
+    "repro"
+   ],
+   "badgeLabels": [
+    "Human-discovered",
+    "Independently reproduced"
+   ],
+   "checkTag": "lean",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-05",
+     "by": "MN-AGT-000001",
+     "reason": "Initial entry in the relational model (Step 1). Content carried verbatim from the prototype record, with MN- IDs, sources and evidence refs added.",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-THM-000002",
+   "legacy_id": "sqrt2",
+   "discipline": "number theory",
+   "title": "Irrationality of √2",
+   "informal_statement": "√2 is irrational: there are no whole numbers p and q with √2 = p/q. The diagonal of a unit square cannot be measured exactly as a ratio of whole numbers.",
+   "plain": "No fraction — however clever — is exactly equal to the square root of 2. You can get fractions that come closer and closer, but never one that lands exactly on it.",
+   "formal_statement": "Irrational (Real.sqrt 2)",
+   "definitions": [
+    {
+     "term": "rational number",
+     "definition": "A number that can be written as p/q with p, q whole numbers and q ≠ 0.",
+     "source_id": "MN-SRC-000005"
+    },
+    {
+     "term": "lowest terms",
+     "definition": "A fraction with no common factor left to cancel.",
+     "source_id": "MN-SRC-000005"
+    }
+   ],
+   "assumptions": [],
+   "difficulty": "intermediate",
+   "level": 3,
+   "author": "unknown",
+   "author_note": "Unknown — traditionally attributed to the Pythagoreans. Shown as unknown rather than guessing. Aristotle (Prior Analytics I.23, c. 350 BCE) is the earliest surviving textual witness citing an already-known odd/even reductio, NOT its discoverer/author; c. 350 BCE is a standard scholarly date estimate, not stated in the text.",
+   "date": "Earliest surviving reference in Aristotle, Prior Analytics I.23 (c. 350 BCE — standard scholarly estimate, not stated in the text)",
+   "publication_reference": [
+    "MN-SRC-000004",
+    "MN-SRC-000005",
+    "MN-SRC-000015"
+   ],
+   "source_url": [
+    "http://fmwww.bc.edu/gross/MT007/NumSqrt2.html"
+   ],
+   "formalisation_status": "formalised_and_verified",
+   "verification_status": "verified",
+   "human_review_status": "unreviewed",
+   "status": "PROVED",
+   "status_sources": [
+    "MN-SRC-000004",
+    "MN-SRC-000005",
+    "MN-SRC-000008",
+    "MN-SRC-000012"
+   ],
+   "status_sources_note": "PROVED rests on four independent sources from four distinct parties (Aristotle/Loeb-Thomas, Euclidean tradition/Heiberg, Mathlib community, Corry/Tel Aviv). The Two-Person, Two-Source Rule needs two; this record has four.",
+   "prerequisites": [
+    "MN-THM-000004"
+   ],
+   "dependents": [],
+   "field": "Number theory",
+   "technique_main": "Proof by contradiction, using parity (even and odd)",
+   "badges": [
+    "human",
+    "repro"
+   ],
+   "badgeLabels": [
+    "Human-discovered",
+    "Independently reproduced"
+   ],
+   "checkTag": "lean",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-05",
+     "by": "MN-AGT-000001",
+     "reason": "Initial entry in the relational model (Step 1).",
+     "changes": "Created."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-05",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 4 (MN-BL-05): Jenkinson translation of Aristotle I.23 verified live and added (MN-SRC-000015); witness-vs-author nuance recorded; Appendix 27 kept secondary-source-only.",
+     "changes": "publication_reference added MN-SRC-000015; author_note and date rewritten with the witness nuance. Status sources unchanged (Jenkinson is the same witness as MN-SRC-000004, a different translation — not a new independent party)."
+    }
+   ]
+  },
+  {
+   "id": "MN-THM-000003",
+   "legacy_id": "sum",
+   "discipline": "algebra",
+   "title": "Sum of the First n Numbers, by Induction",
+   "informal_statement": "For every positive whole number n: 1 + 2 + 3 + … + n = n(n + 1)/2.",
+   "plain": "Add up all the numbers from 1 to n and the answer is always n times (n+1), halved. Add 1 to 100 and you get 100 × 101 ÷ 2 = 5,050 — no long adding required.",
+   "formal_statement": "(∑ i ∈ Finset.range (n + 1), i) = (n + 1) * n / 2",
+   "definitions": [
+    {
+     "term": "the sum 1 + … + n",
+     "definition": "What is being calculated, for a general positive whole number n.",
+     "source_id": "MN-SRC-000009"
+    },
+    {
+     "term": "mathematical induction",
+     "definition": "If a claim holds at n = 1, and holding at k forces it to hold at k + 1, it holds for all n.",
+     "source_id": "MN-SRC-000009"
+    }
+   ],
+   "assumptions": [
+    "n is a positive whole number"
+   ],
+   "difficulty": "intermediate",
+   "level": 3,
+   "author": "unknown",
+   "author_note": "Unknown (result known since antiquity; the induction proof is the standard modern form). The famous classroom anecdote about the young Gauss is a story, not a traceable proof record, so it is not used as evidence here.",
+   "date": "Unknown for the original result",
+   "publication_reference": [
+    "MN-SRC-000009",
+    "MN-SRC-000013",
+    "MN-SRC-000014"
+   ],
+   "source_url": [
+    "https://www.cs.utexas.edu/~dnp/frege/the-sum-of-the-first-n-positive-integers.html"
+   ],
+   "formalisation_status": "formalised_and_verified",
+   "verification_status": "verified",
+   "human_review_status": "unreviewed",
+   "status": "PROVED",
+   "status_sources": [
+    "MN-SRC-000009",
+    "MN-SRC-000008",
+    "MN-SRC-000013",
+    "MN-SRC-000014"
+   ],
+   "status_sources_note": "PROVED rests on four independent sources from four distinct parties (UT Austin course text, Mathlib community, Oscar Levin / OpenMathBooks, OpenStax / Strang & Herman). The Two-Person, Two-Source Rule needs two; this record has four. The Levin source proves the formula by reverse-and-add; the OpenStax source states it as a rule (statement only).",
+   "prerequisites": [],
+   "dependents": [],
+   "field": "Algebra & series",
+   "technique_main": "Mathematical induction",
+   "badges": [
+    "human",
+    "repro"
+   ],
+   "badgeLabels": [
+    "Human-discovered",
+    "Independently reproduced"
+   ],
+   "checkTag": "lean",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-05",
+     "by": "MN-AGT-000001",
+     "reason": "Initial entry in the relational model (Step 1).",
+     "changes": "Created."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-05",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 4 (MN-BL-04): sum source strengthened — Levin §4.3 and OpenStax §5.1 verified live and added as status sources.",
+     "changes": "status_sources 2 -> 4 parties (added MN-SRC-000013, MN-SRC-000014); publication_reference now lists three sources; status_sources_note rewritten."
+    }
+   ]
+  },
+  {
+   "id": "MN-THM-000004",
+   "legacy_id": "pythagoras",
+   "discipline": "geometry",
+   "title": "Pythagorean Theorem",
+   "informal_statement": "In a right-angled triangle, the square on the hypotenuse equals the sum of the squares on the other two sides: a² + b² = c².",
+   "plain": "If a triangle has a true right angle, then the square of the longest side is exactly the other two squares added together. It's the rule surveyors, builders and navigators have used for centuries to get distances right.",
+   "formal_statement": "dist p₁ p₃ * dist p₁ p₃ = dist p₁ p₂ * dist p₁ p₂ + dist p₃ p₂ * dist p₃ p₂ ↔ EuclideanGeometry.angle p₁ p₂ p₃ = Real.pi / 2",
+   "definitions": [
+    {
+     "term": "right angle",
+     "definition": "Book I's opening definitions: what a right angle is.",
+     "source_id": "MN-SRC-000002"
+    },
+    {
+     "term": "the square on a side",
+     "definition": "What 'the square on a side' means.",
+     "source_id": "MN-SRC-000002"
+    }
+   ],
+   "assumptions": [
+    "The triangle has a right angle"
+   ],
+   "difficulty": "introductory",
+   "level": 1,
+   "author": [
+    "MN-CON-000001"
+   ],
+   "author_note": "Euclid (proof as recorded in Elements I.47/I.48, c. 300 BCE); the result was known in several ancient cultures — the relation was known to Old Babylonians ca. 1900–1600 BCE (Plimpton 322). I.47 is \"often called the Pythagorean theorem, called so by Proclus and others centuries after Pythagoras\"; per Proclus the specific proof in the Elements is Euclid's own. Pythagorean attribution is traditional/via Proclus, not Pythagoras's own proof. No single inventor is named because none can be traced.",
+   "date": "c. 300 BCE for Euclid's proof, Elements Book I, Proposition 47 (forward) and Proposition 48 (converse)",
+   "publication_reference": [
+    "MN-SRC-000002",
+    "MN-SRC-000003"
+   ],
+   "source_url": [
+    "https://webspace.ship.edu/mrcohe/inside-out/vu1/d_joyce/elements/bookI/propI47.html"
+   ],
+   "formalisation_status": "formalised_and_verified",
+   "verification_status": "verified",
+   "human_review_status": "unreviewed",
+   "status": "PROVED",
+   "status_sources": [
+    "MN-SRC-000002",
+    "MN-SRC-000003",
+    "MN-SRC-000008",
+    "MN-SRC-000011"
+   ],
+   "status_sources_note": "PROVED rests on four independent sources from three distinct parties (Euclid/Heath-Joyce I.47 and I.48, Mathlib community, Todhunter 1882 edition). The Two-Person, Two-Source Rule needs two; this record has four.",
+   "prerequisites": [],
+   "dependents": [
+    "MN-THM-000002"
+   ],
+   "field": "Geometry",
+   "technique_main": "Geometric proof using congruent triangles and equal areas (Euclid's “windmill” proof)",
+   "badges": [
+    "human",
+    "repro"
+   ],
+   "badgeLabels": [
+    "Human-discovered",
+    "Independently reproduced"
+   ],
+   "checkTag": "lean",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-05",
+     "by": "MN-AGT-000001",
+     "reason": "Initial entry in the relational model (Step 1).",
+     "changes": "Created."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-05",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 4 (MN-BL-05): I.47/I.48 source URLs moved to the canonical Joyce edition (aleph0.clarku.edu) and verified live; Proclus/Babylonian nuance recorded.",
+     "changes": "author_note rewritten with the verified Proclus/Babylonian nuance. Status sources unchanged."
+    }
+   ]
+  }
+ ],
+ "proofs": [
+  {
+   "id": "MN-PRF-000001",
+   "theorem_id": "MN-THM-000001",
+   "title": "Euclid's construction (Elements IX.20) — the main proof",
+   "route_class": "main",
+   "proof": [
+    "<strong>Start with any finite list of primes</strong> — say <span class='math'>p₁, p₂, …, pₙ</span>. The claim is that this list can never be complete.",
+    "<strong>Multiply them all together and add 1:</strong> <span class='math'>N = p₁·p₂·…·pₙ + 1</span>.",
+    "<strong>N is bigger than 1</strong>, so N has at least one prime divisor — call it <span class='math'>q</span>. (Every whole number bigger than 1 is either prime itself or built from primes.)",
+    "<strong>q cannot be on the list.</strong> Every listed prime divides the product exactly, so if q were listed it would divide both the product and N — and so it would divide their difference, which is 1. No prime divides 1.",
+    "<strong>So q is a prime that was not on the list.</strong> Any finite list misses at least one prime, therefore there are infinitely many primes. ∎"
+   ],
+   "mistakes": "A common slip is claiming N itself must be prime. It doesn't — N might be a product of new primes. The proof only needs N to have a prime divisor that isn't on the list.",
+   "technique": "construction",
+   "author": [
+    "MN-CON-000001"
+   ],
+   "date": "c. 300 BCE",
+   "publication_reference": [
+    "MN-SRC-000001"
+   ],
+   "source_url": [
+    "http://aleph0.clarku.edu/~djoyce/java/elements/bookIX/propIX20.html"
+   ],
+   "formalisation": "MN-FML-000001",
+   "verification_status": "verified",
+   "human_review_status": "unreviewed",
+   "status": "PROVED",
+   "evidence": {
+    "established_proof_in_literature": {
+     "value": "present",
+     "evidence_ref": "MN-SRC-000001",
+     "note": "Euclid's Elements, Book IX, Proposition 20 — one of the most reprinted and studied proofs in history."
+    },
+    "peer_reviewed_publication": {
+     "value": "absent",
+     "evidence_ref": null,
+     "note": "Predates the modern journal system by about 2,000 years, so there is no journal peer review to point to. Its standing comes from the literature itself, not from a modern review process."
+    },
+    "formal_lean_verification": {
+     "value": "present",
+     "evidence_ref": "MN-VRF-000001",
+     "note": "Formalised in Mathlib as Nat.infinite_setOfPred_prime (Mathlib/Data/Nat/PrimeFin.lean:27). Local MATHNET replay: VerifyClassics.lean type-checked it against the Mathlib v4.36.0 pre-built cache, exit 0, standard axioms only (propext, Classical.choice, Quot.sound); upstream proofs not recompiled from source. Separate from the core-Lean demonstration run shown in the Lean Centre."
+    },
+    "independent_reproduction": {
+     "value": "present",
+     "evidence_ref": "MN-PRF-000002",
+     "note": "Re-proved and re-taught continuously for over two thousand years, in countless textbooks and courses. Independent routes on record: Euler's analytic proof (MN-PRF-000002) and Fürstenberg's topological proof (MN-PRF-000003)."
+    },
+    "ai_contribution": {
+     "value": "absent",
+     "evidence_ref": null,
+     "note": "None in the original discovery — this is a human proof from around 300 BCE. AI formalisation of a classic like this would be translation work, not a new discovery, and none is claimed here."
+    }
+   },
+   "ai_contribution": {
+    "ai_discovery": {
+     "value": "none",
+     "agent_id": null,
+     "evidence_ref": null,
+     "note": "Absent — human discovery, c. 300 BCE."
+    },
+    "ai_formalisation": {
+     "value": "none",
+     "agent_id": null,
+     "evidence_ref": null,
+     "note": "Machine formalisation of this classic exists in the Lean/Mathlib ecosystem; that is translation of an existing proof, not a discovery."
+    },
+    "ai_verification": {
+     "value": "evidenced",
+     "agent_id": "MN-AGT-000001",
+     "evidence_ref": "MN-VRF-000001",
+     "note": "The local MATHNET Lean replay (VerifyClassics.lean, 5 Dec 2026) was executed by a Muse AI subagent (Banzai) — an AI-run check of existing Mathlib formalisations, not an AI discovery and not an independent human review."
+    }
+   },
+   "ancestry_logical": [
+    {
+     "title": "Definition — prime number",
+     "kind": "concept",
+     "concept_id": "c-prime",
+     "desc": "A whole number greater than 1 whose only divisors are 1 and itself. Everything starts here."
+    },
+    {
+     "title": "Definition — divisibility",
+     "kind": "concept",
+     "concept_id": "c-div",
+     "desc": "What it means for one number to divide another exactly, with nothing left over."
+    },
+    {
+     "title": "Fact — every number > 1 has a prime divisor",
+     "kind": "concept",
+     "concept_id": "c-div",
+     "desc": "Established earlier in the Elements (Book VII/VIII material in Euclid's ordering) and used as a building block."
+    },
+    {
+     "title": "Construction — multiply the list and add 1",
+     "kind": "concept",
+     "concept_id": "c-prime",
+     "desc": "Builds the number N that no listed prime can divide."
+    },
+    {
+     "title": "Theorem — Infinitude of Primes",
+     "kind": "theorem",
+     "theorem_id": "MN-THM-000001",
+     "desc": "The conclusion: no finite list of primes is complete."
+    }
+   ],
+   "ancestry_historical": [
+    {
+     "when": "c. 300 BCE",
+     "title": "Euclid, Elements Book IX, Proposition 20",
+     "desc": "The earliest surviving traceable proof, written in Alexandria."
+    },
+    {
+     "when": "1737",
+     "title": "Euler's analytic proof",
+     "desc": "Euler showed the primes must be infinite by a completely different route, using the divergence of the sum of reciprocals of the primes."
+    },
+    {
+     "when": "1955",
+     "title": "Fürstenberg's topological proof",
+     "desc": "A proof using topology — evidence the result kept being re-established by new methods, in a different order from its logical building blocks."
+    }
+   ],
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-05",
+     "by": "MN-AGT-000001",
+     "reason": "Initial entry in the relational model (Step 1).",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-PRF-000002",
+   "theorem_id": "MN-THM-000001",
+   "title": "Euler's analytic proof (1737)",
+   "route_class": "independent_route",
+   "proof": [
+    "Euler considered the sum 1/p over all primes. If there were only finitely many primes, that sum would settle to a finite value; Euler showed it grows without bound, so the primes cannot be finite in number. A genuinely different route — analysis instead of construction."
+   ],
+   "mistakes": "",
+   "technique": "analytic",
+   "author": [
+    "MN-CON-000003"
+   ],
+   "date": "1737 (presented); 1744 (published)",
+   "publication_reference": [
+    "MN-SRC-000006"
+   ],
+   "source_url": [
+    "https://content.ems.press/assets/public/full-texts/serials/em/70/1/12902/online/10.4171-em-268.pdf"
+   ],
+   "formalisation": null,
+   "verification_status": "not_attempted",
+   "human_review_status": "unreviewed",
+   "status": "PROVED",
+   "evidence": {
+    "established_proof_in_literature": {
+     "value": "present",
+     "evidence_ref": "MN-SRC-000006",
+     "note": "Euler's published work, 1737/1744."
+    },
+    "peer_reviewed_publication": {
+     "value": "unknown",
+     "evidence_ref": null,
+     "note": "Peer-review status of the 18th-century academy proceedings has not been established; not counted either way."
+    },
+    "formal_lean_verification": {
+     "value": "absent",
+     "evidence_ref": null,
+     "note": "No recorded Lean run for this route. The divergence result exists in the formalised analysis literature, but no MATHNET run of it is recorded — so this dimension is absent, not present."
+    },
+    "independent_reproduction": {
+     "value": "present",
+     "evidence_ref": "MN-PRF-000001",
+     "note": "Independent of Euclid's route: a different method proving the same theorem."
+    },
+    "ai_contribution": {
+     "value": "absent",
+     "evidence_ref": null,
+     "note": "None."
+    }
+   },
+   "ai_contribution": {
+    "ai_discovery": {
+     "value": "none",
+     "agent_id": null,
+     "evidence_ref": null,
+     "note": "Absent — human discovery, 1737."
+    },
+    "ai_formalisation": {
+     "value": "none",
+     "agent_id": null,
+     "evidence_ref": null,
+     "note": "None recorded."
+    },
+    "ai_verification": {
+     "value": "none",
+     "agent_id": null,
+     "evidence_ref": null,
+     "note": "None recorded."
+    }
+   },
+   "ancestry_logical": [
+    {
+     "title": "Definition of prime",
+     "kind": "concept",
+     "concept_id": "c-prime",
+     "desc": "As in the main proof."
+    },
+    {
+     "title": "Harmonic series behaviour",
+     "kind": "text",
+     "desc": "The harmonic series diverges."
+    },
+    {
+     "title": "Product formula for the zeta function",
+     "kind": "text",
+     "desc": "Euler's product formula linking primes and the harmonic series."
+    },
+    {
+     "title": "Divergence of Σ 1/p",
+     "kind": "text",
+     "desc": "The sum of reciprocals of the primes grows without bound."
+    },
+    {
+     "title": "Theorem — Infinitude of Primes",
+     "kind": "theorem",
+     "theorem_id": "MN-THM-000001",
+     "desc": "The conclusion."
+    }
+   ],
+   "ancestry_historical": [
+    {
+     "when": "1737",
+     "title": "Euler's analytic proof",
+     "desc": "Presented to the St. Petersburg Academy, 25 April 1737."
+    }
+   ],
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-05",
+     "by": "MN-AGT-000001",
+     "reason": "Initial entry in the relational model (Step 1). Formerly prose in the prototype's alternatives list; now a first-class proof record.",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-PRF-000003",
+   "theorem_id": "MN-THM-000001",
+   "title": "Fürstenberg's topological proof (1955)",
+   "route_class": "independent_route",
+   "proof": [
+    "Define a topology on the integers using arithmetic progressions as a basis. Every non-empty open set is infinite, and every arithmetic progression is both open and closed. The integers other than ±1 are the union of the sets of multiples of each prime; if there were only finitely many primes that union would be a finite union of closed sets, hence closed — but its complement {−1, +1} is finite and non-empty, so it cannot be closed. Contradiction: there are infinitely many primes."
+   ],
+   "mistakes": "",
+   "technique": "topological",
+   "author": [
+    "MN-CON-000004"
+   ],
+   "date": "1955",
+   "publication_reference": [
+    "MN-SRC-000007"
+   ],
+   "source_url": [
+    "https://www.math.auckland.ac.nz/~gauld/750-05/inftlymanyprimes.pdf"
+   ],
+   "formalisation": null,
+   "verification_status": "not_attempted",
+   "human_review_status": "unreviewed",
+   "status": "PROVED",
+   "evidence": {
+    "established_proof_in_literature": {
+     "value": "present",
+     "evidence_ref": "MN-SRC-000007",
+     "note": "American Mathematical Monthly 62 (1955), 353."
+    },
+    "peer_reviewed_publication": {
+     "value": "present",
+     "evidence_ref": "MN-SRC-000007",
+     "note": "Published in the American Mathematical Monthly, a peer-reviewed journal."
+    },
+    "formal_lean_verification": {
+     "value": "absent",
+     "evidence_ref": null,
+     "note": "No recorded Lean run for this route."
+    },
+    "independent_reproduction": {
+     "value": "present",
+     "evidence_ref": "MN-PRF-000001",
+     "note": "Independent of Euclid's and Euler's routes."
+    },
+    "ai_contribution": {
+     "value": "absent",
+     "evidence_ref": null,
+     "note": "None."
+    }
+   },
+   "ai_contribution": {
+    "ai_discovery": {
+     "value": "none",
+     "agent_id": null,
+     "evidence_ref": null,
+     "note": "Absent — human discovery, 1955."
+    },
+    "ai_formalisation": {
+     "value": "none",
+     "agent_id": null,
+     "evidence_ref": null,
+     "note": "None recorded."
+    },
+    "ai_verification": {
+     "value": "none",
+     "agent_id": null,
+     "evidence_ref": null,
+     "note": "None recorded."
+    }
+   },
+   "ancestry_logical": [
+    {
+     "title": "Definition of prime",
+     "kind": "concept",
+     "concept_id": "c-prime",
+     "desc": "As in the main proof."
+    },
+    {
+     "title": "Evenly spaced integer topology",
+     "kind": "text",
+     "desc": "Arithmetic progressions as a basis for a topology on the integers."
+    },
+    {
+     "title": "Open and closed arithmetic progressions",
+     "kind": "text",
+     "desc": "Every arithmetic progression is both open and closed in this topology."
+    },
+    {
+     "title": "Theorem — Infinitude of Primes",
+     "kind": "theorem",
+     "theorem_id": "MN-THM-000001",
+     "desc": "The conclusion."
+    }
+   ],
+   "ancestry_historical": [
+    {
+     "when": "1955",
+     "title": "Fürstenberg's topological proof",
+     "desc": "Published while Fürstenberg was an undergraduate at Yeshiva University."
+    }
+   ],
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-05",
+     "by": "MN-AGT-000001",
+     "reason": "Initial entry in the relational model (Step 1). Formerly prose in the prototype's alternatives list; now a first-class proof record.",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-PRF-000004",
+   "theorem_id": "MN-THM-000001",
+   "title": "Modern contradiction telling",
+   "route_class": "variant",
+   "proof": [
+    "The version most textbooks teach today: suppose there are only finitely many primes, build N = (product of all of them) + 1, and derive a contradiction. Same heart as Euclid's construction, re-dressed as a proof by contradiction."
+   ],
+   "mistakes": "",
+   "technique": "contradiction",
+   "author": "unknown",
+   "author_note": "Standard textbook form; no single traceable author.",
+   "date": "unknown",
+   "publication_reference": [
+    "MN-SRC-000010"
+   ],
+   "source_url": [
+    "https://proofwiki.org/wiki/Book:Euclid/The_Elements/Book_IX"
+   ],
+   "formalisation": null,
+   "verification_status": "not_attempted",
+   "human_review_status": "unreviewed",
+   "status": "PROVED",
+   "evidence": {
+    "established_proof_in_literature": {
+     "value": "present",
+     "evidence_ref": "MN-SRC-000010",
+     "note": "Standard textbook form of Euclid's argument."
+    },
+    "peer_reviewed_publication": {
+     "value": "absent",
+     "evidence_ref": null,
+     "note": "Textbook literature, not a journal publication."
+    },
+    "formal_lean_verification": {
+     "value": "absent",
+     "evidence_ref": null,
+     "note": "No separate formalisation of this telling recorded; the theorem's main proof is formally verified (MN-VRF-000001)."
+    },
+    "independent_reproduction": {
+     "value": "present",
+     "evidence_ref": "MN-PRF-000001",
+     "note": "Reproduced in textbooks worldwide — but note this is a variant of Euclid's construction, not an independent route."
+    },
+    "ai_contribution": {
+     "value": "absent",
+     "evidence_ref": null,
+     "note": "None."
+    }
+   },
+   "ai_contribution": {
+    "ai_discovery": {
+     "value": "none",
+     "agent_id": null,
+     "evidence_ref": null,
+     "note": "Absent."
+    },
+    "ai_formalisation": {
+     "value": "none",
+     "agent_id": null,
+     "evidence_ref": null,
+     "note": "None recorded."
+    },
+    "ai_verification": {
+     "value": "none",
+     "agent_id": null,
+     "evidence_ref": null,
+     "note": "None recorded."
+    }
+   },
+   "ancestry_logical": [
+    {
+     "title": "Definition of prime",
+     "kind": "concept",
+     "concept_id": "c-prime",
+     "desc": "As in the main proof."
+    },
+    {
+     "title": "Assumption of a complete finite list",
+     "kind": "concept",
+     "concept_id": "c-contra",
+     "desc": "Suppose the list of all primes is finite."
+    },
+    {
+     "title": "Construction of N",
+     "kind": "concept",
+     "concept_id": "c-prime",
+     "desc": "N = (product of all of them) + 1."
+    },
+    {
+     "title": "Contradiction",
+     "kind": "concept",
+     "concept_id": "c-contra",
+     "desc": "N has a prime divisor not on the list."
+    },
+    {
+     "title": "Theorem — Infinitude of Primes",
+     "kind": "theorem",
+     "theorem_id": "MN-THM-000001",
+     "desc": "The conclusion."
+    }
+   ],
+   "ancestry_historical": [
+    {
+     "when": "Modern era",
+     "title": "Standard textbook telling",
+     "desc": "The contradiction form becomes the version most textbooks teach."
+    }
+   ],
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-05",
+     "by": "MN-AGT-000001",
+     "reason": "Initial entry in the relational model (Step 1). Classed honestly as a variant of Euclid's construction, not an independent route — the prototype listed it as an alternative without that distinction.",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-PRF-000005",
+   "theorem_id": "MN-THM-000002",
+   "title": "Parity proof by contradiction — the main proof",
+   "route_class": "main",
+   "proof": [
+    "<strong>Suppose the opposite:</strong> that <span class='math'>√2 = p/q</span> for whole numbers p and q, written in lowest terms — the fraction fully cancelled down, so p and q share no common factor.",
+    "<strong>Square both sides:</strong> <span class='math'>p² = 2q²</span>. So p² is even, which forces <span class='math'>p itself to be even</span> — write p = 2r.",
+    "<strong>Substitute back:</strong> <span class='math'>(2r)² = 2q²</span>, so <span class='math'>q² = 2r²</span>. By the same argument, <span class='math'>q is even too</span>.",
+    "<strong>Contradiction:</strong> p and q are both even, so the fraction was never in lowest terms — it could have been cancelled by 2. That clashes with how we chose it.",
+    "<strong>So the supposition was impossible.</strong> No such fraction exists, and √2 is irrational. ∎"
+   ],
+   "mistakes": "The proof collapses without the “lowest terms” starting point — the contradiction comes precisely from the fraction being both fully reduced and reducible by 2. Forgetting that step is the most common error.",
+   "technique": "contradiction",
+   "author": "unknown",
+   "author_note": "Traditionally attributed to the Pythagoreans; no surviving document names the individual discoverer.",
+   "date": "Earliest surviving reference in Aristotle, Prior Analytics I.23 (c. 350 BCE)",
+   "publication_reference": [
+    "MN-SRC-000004",
+    "MN-SRC-000005"
+   ],
+   "source_url": [
+    "http://fmwww.bc.edu/gross/MT007/NumSqrt2.html"
+   ],
+   "formalisation": "MN-FML-000002",
+   "verification_status": "verified",
+   "human_review_status": "unreviewed",
+   "status": "PROVED",
+   "evidence": {
+    "established_proof_in_literature": {
+     "value": "present",
+     "evidence_ref": "MN-SRC-000005",
+     "note": "Preserved as a later interpolation in the Euclidean tradition (Elements, Book X, Appendix 27); earliest surviving reference in Aristotle, Prior Analytics I.23 (c. 350 BCE); in every standard number theory text since."
+    },
+    "peer_reviewed_publication": {
+     "value": "absent",
+     "evidence_ref": null,
+     "note": "Ancient result; it predates the modern journal system, so there is no peer-reviewed journal publication. Its authority is the literature record itself."
+    },
+    "formal_lean_verification": {
+     "value": "present",
+     "evidence_ref": "MN-VRF-000002",
+     "note": "Formalised in Mathlib as irrational_sqrt_two (Mathlib/NumberTheory/Real/Irrational.lean:139). Local MATHNET replay: VerifyClassics.lean type-checked it against the Mathlib v4.36.0 pre-built cache, exit 0, standard axioms only (propext, Classical.choice, Quot.sound); upstream proofs not recompiled from source. Separate from the core-Lean demonstration run in the Lean Centre."
+    },
+    "independent_reproduction": {
+     "value": "present",
+     "evidence_ref": "MN-PRF-000006",
+     "note": "Reproduced in textbooks and courses worldwide for centuries; one of the most re-taught proofs in mathematics. An independent route (unique factorisation) is on record as MN-PRF-000006."
+    },
+    "ai_contribution": {
+     "value": "absent",
+     "evidence_ref": null,
+     "note": "None in the discovery. The author is unknown and the attribution to the Pythagoreans is traditional, not a documented byline — this record shows the author as unknown rather than guessing."
+    }
+   },
+   "ai_contribution": {
+    "ai_discovery": {
+     "value": "none",
+     "agent_id": null,
+     "evidence_ref": null,
+     "note": "Absent — ancient human result; exact discoverer unknown."
+    },
+    "ai_formalisation": {
+     "value": "none",
+     "agent_id": null,
+     "evidence_ref": null,
+     "note": "Formalised versions exist in Lean/Mathlib — translation of an existing proof, not a new discovery."
+    },
+    "ai_verification": {
+     "value": "evidenced",
+     "agent_id": "MN-AGT-000001",
+     "evidence_ref": "MN-VRF-000002",
+     "note": "The local MATHNET Lean replay (VerifyClassics.lean, 5 Dec 2026) was executed by a Muse AI subagent (Banzai) — an AI-run check of existing Mathlib formalisations, not an AI discovery and not an independent human review."
+    }
+   },
+   "ancestry_logical": [
+    {
+     "title": "Definition — rational number",
+     "kind": "concept",
+     "concept_id": "c-div",
+     "desc": "A number that can be written as p/q with p, q whole numbers and q ≠ 0."
+    },
+    {
+     "title": "Definition — lowest terms",
+     "kind": "concept",
+     "concept_id": "c-div",
+     "desc": "A fraction with no common factor left to cancel."
+    },
+    {
+     "title": "Lemma — if p² is even, p is even",
+     "kind": "concept",
+     "concept_id": "c-div",
+     "desc": "A parity fact proved from the definitions of even and odd."
+    },
+    {
+     "title": "Method — proof by contradiction",
+     "kind": "concept",
+     "concept_id": "c-contra",
+     "desc": "Assume the claim is false and show the assumption destroys itself."
+    },
+    {
+     "title": "Theorem — √2 is irrational",
+     "kind": "theorem",
+     "theorem_id": "MN-THM-000002",
+     "desc": "The conclusion: no fraction equals √2."
+    }
+   ],
+   "ancestry_historical": [
+    {
+     "when": "Unknown date",
+     "title": "Attribution to the Pythagoreans",
+     "desc": "Tradition credits the Pythagorean school, but no surviving document names the individual discoverer. Shown as unknown — not guessed."
+    },
+    {
+     "when": "c. 300 BCE",
+     "title": "Euclidean tradition, Elements Book X",
+     "desc": "The proof survives through the Elements tradition; the version in some editions appears as Proposition 117, whose authenticity scholars have debated — the record keeps that uncertainty visible."
+    },
+    {
+     "when": "Modern era",
+     "title": "Standard textbook proof",
+     "desc": "The contradiction-and-parity proof above becomes the canonical classroom version."
+    }
+   ],
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-05",
+     "by": "MN-AGT-000001",
+     "reason": "Initial entry in the relational model (Step 1).",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-PRF-000006",
+   "theorem_id": "MN-THM-000002",
+   "title": "Proof using unique prime factorisation",
+   "route_class": "independent_route",
+   "proof": [
+    "Write p² = 2q² and count how many times the prime 2 appears on each side. On the left it appears an even number of times (everything is squared), on the right an odd number of times. A number can't have both counts, so the equation is impossible. This route leans on the fundamental theorem of arithmetic — a heavier tool that was only proved much later, which is why its logical ancestry is longer even though the idea is quick."
+   ],
+   "mistakes": "",
+   "technique": "combinatorial",
+   "author": "unknown",
+   "author_note": "Standard number theory argument; no single traceable author.",
+   "date": "unknown",
+   "publication_reference": [
+    "MN-SRC-000005"
+   ],
+   "source_url": [
+    "http://fmwww.bc.edu/gross/MT007/NumSqrt2.html"
+   ],
+   "formalisation": null,
+   "verification_status": "not_attempted",
+   "human_review_status": "unreviewed",
+   "status": "PROVED",
+   "evidence": {
+    "established_proof_in_literature": {
+     "value": "present",
+     "evidence_ref": "MN-SRC-000005",
+     "note": "Established in recognised literature: present (standard number theory)."
+    },
+    "peer_reviewed_publication": {
+     "value": "absent",
+     "evidence_ref": null,
+     "note": "Textbook literature, not a journal publication."
+    },
+    "formal_lean_verification": {
+     "value": "absent",
+     "evidence_ref": null,
+     "note": "No separate formalisation of this route recorded; the theorem's main proof is formally verified (MN-VRF-000002)."
+    },
+    "independent_reproduction": {
+     "value": "present",
+     "evidence_ref": "MN-PRF-000005",
+     "note": "Independent of the parity route. Note the dependency order differs from history: unique factorisation was formalised long after the parity proof existed."
+    },
+    "ai_contribution": {
+     "value": "absent",
+     "evidence_ref": null,
+     "note": "None."
+    }
+   },
+   "ai_contribution": {
+    "ai_discovery": {
+     "value": "none",
+     "agent_id": null,
+     "evidence_ref": null,
+     "note": "Absent."
+    },
+    "ai_formalisation": {
+     "value": "none",
+     "agent_id": null,
+     "evidence_ref": null,
+     "note": "None recorded."
+    },
+    "ai_verification": {
+     "value": "none",
+     "agent_id": null,
+     "evidence_ref": null,
+     "note": "None recorded."
+    }
+   },
+   "ancestry_logical": [
+    {
+     "title": "Definition of prime",
+     "kind": "concept",
+     "concept_id": "c-prime",
+     "desc": "As in the primes record."
+    },
+    {
+     "title": "Fundamental theorem of arithmetic (unique factorisation)",
+     "kind": "text",
+     "desc": "Every whole number factors uniquely into primes. NOTE: this is NOT a record in the collection — it is an unmodelled dependency. See model README gap note."
+    },
+    {
+     "title": "Count the factor 2 in p² = 2q²",
+     "kind": "text",
+     "desc": "Even count on the left, odd count on the right."
+    },
+    {
+     "title": "Contradiction",
+     "kind": "concept",
+     "concept_id": "c-contra",
+     "desc": "A number can't have both counts."
+    },
+    {
+     "title": "Theorem — √2 is irrational",
+     "kind": "theorem",
+     "theorem_id": "MN-THM-000002",
+     "desc": "The conclusion."
+    }
+   ],
+   "ancestry_historical": [
+    {
+     "when": "unknown",
+     "title": "Unique factorisation proof",
+     "desc": "Standard number theory argument; date of first use unknown."
+    }
+   ],
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-05",
+     "by": "MN-AGT-000001",
+     "reason": "Initial entry in the relational model (Step 1). Formerly prose in the prototype's alternatives list; now a first-class proof record. Its reliance on unique factorisation is flagged as an unmodelled dependency.",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-PRF-000007",
+   "theorem_id": "MN-THM-000003",
+   "title": "Induction proof — the main proof",
+   "route_class": "main",
+   "proof": [
+    "<strong>Base case — check n = 1:</strong> the sum is just 1, and the formula gives <span class='math'>1 × 2 / 2 = 1</span>. It works at the start.",
+    "<strong>Induction step — assume it works for n = k:</strong> <span class='math'>1 + … + k = k(k + 1)/2</span>. This assumption is the “induction hypothesis”.",
+    "<strong>Add the next term, k + 1, to both sides:</strong> <span class='math'>1 + … + k + (k+1) = k(k+1)/2 + (k+1)</span>.",
+    "<strong>Tidy the right-hand side:</strong> <span class='math'>k(k+1)/2 + (k+1) = (k+1)(k+2)/2</span> — which is exactly the formula with n = k + 1.",
+    "<strong>Conclusion:</strong> the formula holds for 1, and whenever it holds for k it holds for k + 1 — so it holds for every positive whole number n. ∎"
+   ],
+   "mistakes": "Skipping the base case. The induction step alone proves nothing: a chain of “if it works here it works next” needs a verified first link, or the whole chain floats.",
+   "technique": "induction",
+   "author": "unknown",
+   "author_note": "Result known since antiquity; the induction proof is the standard modern form.",
+   "date": "Unknown for the original result",
+   "publication_reference": [
+    "MN-SRC-000009"
+   ],
+   "source_url": [
+    "https://www.cs.utexas.edu/~dnp/frege/the-sum-of-the-first-n-positive-integers.html"
+   ],
+   "formalisation": "MN-FML-000003",
+   "verification_status": "verified",
+   "human_review_status": "unreviewed",
+   "status": "PROVED",
+   "evidence": {
+    "established_proof_in_literature": {
+     "value": "present",
+     "evidence_ref": "MN-SRC-000009",
+     "note": "A standard result in recognised literature; the closed form was known in antiquity and the induction proof is the canonical modern treatment."
+    },
+    "peer_reviewed_publication": {
+     "value": "absent",
+     "evidence_ref": null,
+     "note": "The result predates the modern journal system and lives in the textbook literature; there is no single peer-reviewed paper that “is” this theorem."
+    },
+    "formal_lean_verification": {
+     "value": "present",
+     "evidence_ref": "MN-VRF-000003",
+     "note": "Formalised in Mathlib as Finset.sum_range_id (Mathlib/Algebra/BigOperators/Intervals.lean:185): ∑ i ∈ range (n+1), i = (n+1) * n / 2. Local MATHNET replay: VerifyClassics.lean type-checked it against the Mathlib v4.36.0 pre-built cache, exit 0, standard axioms only (propext, Classical.choice, Quot.sound); upstream proofs not recompiled from source. Separate from the core-Lean demonstration run in the Lean Centre."
+    },
+    "independent_reproduction": {
+     "value": "present",
+     "evidence_ref": "MN-PRF-000008",
+     "note": "Reproduced in essentially every introductory proof course; the induction argument is a standard teaching proof. Independent routes on record: pairing (MN-PRF-000008) and the picture proof (MN-PRF-000009)."
+    },
+    "ai_contribution": {
+     "value": "absent",
+     "evidence_ref": null,
+     "note": "None claimed. The original discoverer is unknown and shown as unknown; the famous classroom anecdote about the young Gauss is a story, not a traceable proof record, so it is not used as evidence here."
+    }
+   },
+   "ai_contribution": {
+    "ai_discovery": {
+     "value": "none",
+     "agent_id": null,
+     "evidence_ref": null,
+     "note": "Absent — ancient result, discoverer unknown."
+    },
+    "ai_formalisation": {
+     "value": "none",
+     "agent_id": null,
+     "evidence_ref": null,
+     "note": "Formalised in Lean/Mathlib as a library result — translation of an existing result, not a discovery."
+    },
+    "ai_verification": {
+     "value": "evidenced",
+     "agent_id": "MN-AGT-000001",
+     "evidence_ref": "MN-VRF-000003",
+     "note": "The local MATHNET Lean replay (VerifyClassics.lean, 5 Dec 2026) was executed by a Muse AI subagent (Banzai) — an AI-run check of existing Mathlib formalisations, not an AI discovery and not an independent human review."
+    }
+   },
+   "ancestry_logical": [
+    {
+     "title": "Definition — the sum 1 + … + n",
+     "kind": "concept",
+     "concept_id": "c-induct",
+     "desc": "What is being calculated, for a general positive whole number n."
+    },
+    {
+     "title": "Principle — mathematical induction",
+     "kind": "concept",
+     "concept_id": "c-induct",
+     "desc": "If a claim holds at n = 1, and holding at k forces it to hold at k + 1, it holds for all n."
+    },
+    {
+     "title": "Base case — n = 1",
+     "kind": "concept",
+     "concept_id": "c-induct",
+     "desc": "The first link of the chain, checked directly."
+    },
+    {
+     "title": "Induction step — k to k + 1",
+     "kind": "concept",
+     "concept_id": "c-induct",
+     "desc": "Pure algebra: add (k + 1) and rearrange into the formula's shape."
+    },
+    {
+     "title": "Theorem — sum formula",
+     "kind": "theorem",
+     "theorem_id": "MN-THM-000003",
+     "desc": "The conclusion: the formula holds for every n."
+    }
+   ],
+   "ancestry_historical": [
+    {
+     "when": "Antiquity (exact date unknown)",
+     "title": "The closed form is known",
+     "desc": "Triangular-number results of this kind were known in the ancient world; no single traceable discoverer, so the record says unknown."
+    },
+    {
+     "when": "17th century onwards",
+     "title": "Induction becomes a named, formal method",
+     "desc": "Mathematicians such as Pascal made induction an explicit, rigorous proof technique — centuries after the result itself was known. Discovery order and logical order part company here."
+    },
+    {
+     "when": "Modern era",
+     "title": "Standard first induction proof",
+     "desc": "This becomes the classic first example used to teach induction."
+    }
+   ],
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-05",
+     "by": "MN-AGT-000001",
+     "reason": "Initial entry in the relational model (Step 1).",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-PRF-000008",
+   "theorem_id": "MN-THM-000003",
+   "title": "The pairing proof",
+   "route_class": "independent_route",
+   "proof": [
+    "Write the sum forwards and backwards and add the two rows. Each column adds to n + 1, there are n columns, so twice the sum is n(n + 1). No induction needed — a completely different route to the same formula, resting on symmetry rather than a chain."
+   ],
+   "mistakes": "",
+   "technique": "combinatorial",
+   "author": "unknown",
+   "author_note": "Standard elementary argument; no single traceable author. The young-Gauss anecdote is not used as evidence.",
+   "date": "unknown",
+   "publication_reference": [
+    "MN-SRC-000009"
+   ],
+   "source_url": [
+    "https://www.cs.utexas.edu/~dnp/frege/the-sum-of-the-first-n-positive-integers.html"
+   ],
+   "formalisation": null,
+   "verification_status": "not_attempted",
+   "human_review_status": "unreviewed",
+   "status": "PROVED",
+   "evidence": {
+    "established_proof_in_literature": {
+     "value": "present",
+     "evidence_ref": "MN-SRC-000009",
+     "note": "Established in recognised literature: present (standard elementary argument)."
+    },
+    "peer_reviewed_publication": {
+     "value": "absent",
+     "evidence_ref": null,
+     "note": "Textbook literature, not a journal publication."
+    },
+    "formal_lean_verification": {
+     "value": "absent",
+     "evidence_ref": null,
+     "note": "No separate formalisation of this route recorded; the theorem's main proof is formally verified (MN-VRF-000003)."
+    },
+    "independent_reproduction": {
+     "value": "present",
+     "evidence_ref": "MN-PRF-000007",
+     "note": "Independent of the induction route. Its ancestry is shorter than the induction proof's — a good example of two routes with different logical foundations."
+    },
+    "ai_contribution": {
+     "value": "absent",
+     "evidence_ref": null,
+     "note": "None."
+    }
+   },
+   "ai_contribution": {
+    "ai_discovery": {
+     "value": "none",
+     "agent_id": null,
+     "evidence_ref": null,
+     "note": "Absent."
+    },
+    "ai_formalisation": {
+     "value": "none",
+     "agent_id": null,
+     "evidence_ref": null,
+     "note": "None recorded."
+    },
+    "ai_verification": {
+     "value": "none",
+     "agent_id": null,
+     "evidence_ref": null,
+     "note": "None recorded."
+    }
+   },
+   "ancestry_logical": [
+    {
+     "title": "Definition of the sum",
+     "kind": "text",
+     "desc": "The sum 1 + … + n."
+    },
+    {
+     "title": "Write it in reverse",
+     "kind": "text",
+     "desc": "The same sum written backwards."
+    },
+    {
+     "title": "Pair terms (1+n), (2+(n−1)), …",
+     "kind": "text",
+     "desc": "Each pair totals n+1."
+    },
+    {
+     "title": "2S = n(n+1)",
+     "kind": "text",
+     "desc": "Adding the two rows."
+    },
+    {
+     "title": "Theorem — sum formula",
+     "kind": "theorem",
+     "theorem_id": "MN-THM-000003",
+     "desc": "The conclusion."
+    }
+   ],
+   "ancestry_historical": [
+    {
+     "when": "unknown",
+     "title": "Pairing proof",
+     "desc": "Standard elementary argument; date of first use unknown."
+    }
+   ],
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-05",
+     "by": "MN-AGT-000001",
+     "reason": "Initial entry in the relational model (Step 1). Formerly prose in the prototype's alternatives list; now a first-class proof record.",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-PRF-000009",
+   "theorem_id": "MN-THM-000003",
+   "title": "The picture proof (triangular numbers)",
+   "route_class": "independent_route",
+   "proof": [
+    "Stack rows of 1, 2, 3, …, n dots into a triangle. Two copies of the triangle fit together into an n by (n + 1) rectangle, so one triangle holds n(n + 1)/2 dots. This is an illustrative geometric argument — a genuine proof idea, presented as a diagram rather than algebra."
+   ],
+   "mistakes": "",
+   "technique": "construction",
+   "author": "unknown",
+   "author_note": "Standard elementary visual argument; no single traceable author.",
+   "date": "unknown",
+   "publication_reference": [
+    "MN-SRC-000009"
+   ],
+   "source_url": [
+    "https://www.cs.utexas.edu/~dnp/frege/the-sum-of-the-first-n-positive-integers.html"
+   ],
+   "formalisation": null,
+   "verification_status": "not_attempted",
+   "human_review_status": "unreviewed",
+   "status": "PROVED",
+   "evidence": {
+    "established_proof_in_literature": {
+     "value": "present",
+     "evidence_ref": "MN-SRC-000009",
+     "note": "Established as an elementary visual argument in the literature: present. Classified in MATHNET as an exact construction for this finite case, not a mere illustration — the counting is exact."
+    },
+    "peer_reviewed_publication": {
+     "value": "absent",
+     "evidence_ref": null,
+     "note": "Textbook literature, not a journal publication."
+    },
+    "formal_lean_verification": {
+     "value": "absent",
+     "evidence_ref": null,
+     "note": "No separate formalisation of this route recorded; the theorem's main proof is formally verified (MN-VRF-000003)."
+    },
+    "independent_reproduction": {
+     "value": "present",
+     "evidence_ref": "MN-PRF-000007",
+     "note": "Independent of the induction and pairing routes."
+    },
+    "ai_contribution": {
+     "value": "absent",
+     "evidence_ref": null,
+     "note": "None."
+    }
+   },
+   "ai_contribution": {
+    "ai_discovery": {
+     "value": "none",
+     "agent_id": null,
+     "evidence_ref": null,
+     "note": "Absent."
+    },
+    "ai_formalisation": {
+     "value": "none",
+     "agent_id": null,
+     "evidence_ref": null,
+     "note": "None recorded."
+    },
+    "ai_verification": {
+     "value": "none",
+     "agent_id": null,
+     "evidence_ref": null,
+     "note": "None recorded."
+    }
+   },
+   "ancestry_logical": [
+    {
+     "title": "Triangular arrangement of dots",
+     "kind": "text",
+     "desc": "Rows of 1, 2, 3, …, n dots."
+    },
+    {
+     "title": "Two copies form a rectangle",
+     "kind": "text",
+     "desc": "An n by (n + 1) rectangle."
+    },
+    {
+     "title": "Rectangle has n(n+1) dots",
+     "kind": "text",
+     "desc": "Exact counting."
+    },
+    {
+     "title": "Theorem — sum formula",
+     "kind": "theorem",
+     "theorem_id": "MN-THM-000003",
+     "desc": "One triangle has n(n+1)/2 dots."
+    }
+   ],
+   "ancestry_historical": [
+    {
+     "when": "unknown",
+     "title": "Picture proof",
+     "desc": "Standard elementary visual argument; date of first use unknown."
+    }
+   ],
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-05",
+     "by": "MN-AGT-000001",
+     "reason": "Initial entry in the relational model (Step 1). Formerly prose in the prototype's alternatives list; now a first-class proof record.",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-PRF-000010",
+   "theorem_id": "MN-THM-000004",
+   "title": "Euclid's windmill proof (Elements I.47) — the main proof",
+   "route_class": "main",
+   "proof": [
+    "<strong>Set up the figure:</strong> a right-angled triangle with squares built outward on all three sides — Euclid's famous “windmill” diagram.",
+    "<strong>Draw the altitude line</strong> from the right angle straight through the square on the hypotenuse, splitting that big square into two rectangles.",
+    "<strong>Show two triangles are congruent</strong> (same size and shape) using the side-angle-side criterion established earlier in Book I.",
+    "<strong>Convert congruence into areas:</strong> each small square is shown to have exactly the same area as one of the two rectangles inside the big square.",
+    "<strong>Add the pieces:</strong> the two small squares together fill the big square exactly — <span class='math'>a² + b² = c²</span>. ∎"
+   ],
+   "mistakes": "Assuming the theorem while proving it — for example, using coordinates and the distance formula, which is itself built on Pythagoras. Euclid's route carefully uses only results proved earlier in Book I.",
+   "technique": "construction",
+   "author": [
+    "MN-CON-000001"
+   ],
+   "date": "c. 300 BCE",
+   "publication_reference": [
+    "MN-SRC-000002",
+    "MN-SRC-000003"
+   ],
+   "source_url": [
+    "https://webspace.ship.edu/mrcohe/inside-out/vu1/d_joyce/elements/bookI/propI47.html"
+   ],
+   "formalisation": "MN-FML-000004",
+   "verification_status": "verified",
+   "human_review_status": "unreviewed",
+   "status": "PROVED",
+   "evidence": {
+    "established_proof_in_literature": {
+     "value": "present",
+     "evidence_ref": "MN-SRC-000002",
+     "note": "Euclid's Elements, Book I, Propositions 47–48 — the capstone of Book I and one of the most famous proofs ever written."
+    },
+    "peer_reviewed_publication": {
+     "value": "absent",
+     "evidence_ref": null,
+     "note": "Predates the modern journal system; its standing rests on the literature record, not journal review."
+    },
+    "formal_lean_verification": {
+     "value": "present",
+     "evidence_ref": "MN-VRF-000004",
+     "note": "Formalised in Mathlib's geometry library as EuclideanGeometry.dist_sq_eq_dist_sq_add_dist_sq_iff_angle_eq_pi_div_two (Mathlib/Geometry/Euclidean/Angle/Unoriented/RightAngle.lean:326): for three points in a real Euclidean space, the squared distances satisfy dist p₁ p₃² = dist p₁ p₂² + dist p₃ p₂² exactly when the angle at p₂ is π/2. A vector inner-product form (norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero, Mathlib/Analysis/InnerProductSpace/Basic.lean:579) was also type-checked. Local MATHNET replay: exit 0, standard axioms only (propext, Classical.choice, Quot.sound); upstream proofs not recompiled from source. Separate from the core-Lean demonstration run in the Lean Centre."
+    },
+    "independent_reproduction": {
+     "value": "present",
+     "evidence_ref": "MN-PRF-000011",
+     "note": "Hundreds of distinct proofs have been published over the centuries — one of the most independently re-proved results in all of mathematics. Independent routes on record: rearrangement (MN-PRF-000011) and similar triangles (MN-PRF-000012)."
+    },
+    "ai_contribution": {
+     "value": "absent",
+     "evidence_ref": null,
+     "note": "None in the original result. The theorem was known in several ancient cultures before Euclid; this record credits Euclid's traceable proof and shows earlier knowledge honestly rather than naming an inventor who can't be traced."
+    }
+   },
+   "ai_contribution": {
+    "ai_discovery": {
+     "value": "none",
+     "agent_id": null,
+     "evidence_ref": null,
+     "note": "Absent — ancient human result, known in several cultures."
+    },
+    "ai_formalisation": {
+     "value": "none",
+     "agent_id": null,
+     "evidence_ref": null,
+     "note": "Formalised in Lean/Mathlib geometry — translation of an existing theorem, not a discovery."
+    },
+    "ai_verification": {
+     "value": "evidenced",
+     "agent_id": "MN-AGT-000001",
+     "evidence_ref": "MN-VRF-000004",
+     "note": "The local MATHNET Lean replay (VerifyClassics.lean, 5 Dec 2026) was executed by a Muse AI subagent (Banzai) — an AI-run check of existing Mathlib formalisations, not an AI discovery and not an independent human review."
+    }
+   },
+   "ancestry_logical": [
+    {
+     "title": "Definitions — right angle, square, area",
+     "kind": "concept",
+     "concept_id": "c-right",
+     "desc": "Book I's opening definitions: what a right angle is, and what “the square on a side” means."
+    },
+    {
+     "title": "Earlier Book I results — congruence criteria",
+     "kind": "concept",
+     "concept_id": "c-right",
+     "desc": "Side-angle-side congruence (I.4) and related results, proved before this point in the book."
+    },
+    {
+     "title": "Earlier Book I results — parallelograms and areas",
+     "kind": "concept",
+     "concept_id": "c-right",
+     "desc": "Results on equal areas (I.35–I.41) that let Euclid trade shapes for areas."
+    },
+    {
+     "title": "Construction — the windmill figure",
+     "kind": "concept",
+     "concept_id": "c-right",
+     "desc": "Squares on all three sides, plus the line splitting the hypotenuse square."
+    },
+    {
+     "title": "Theorem — I.47, a² + b² = c²",
+     "kind": "theorem",
+     "theorem_id": "MN-THM-000004",
+     "desc": "The conclusion, placed by Euclid as the capstone of Book I precisely because so much of the book feeds into it."
+    }
+   ],
+   "ancestry_historical": [
+    {
+     "when": "Before Euclid (dates vary by culture)",
+     "title": "The relationship is known and used",
+     "desc": "Several ancient cultures knew and used the relationship for practical measurement. Specific claims are hard to trace to a single document, so this record doesn't pin the discovery on one person or date."
+    },
+    {
+     "when": "c. 300 BCE",
+     "title": "Euclid, Elements Book I, Proposition 47",
+     "desc": "The earliest surviving complete, traceable proof in the Euclidean record."
+    },
+    {
+     "when": "Later centuries",
+     "title": "Hundreds of alternative proofs",
+     "desc": "Rearrangement, similarity and algebraic proofs accumulate — the theorem becomes the most re-proved result in the collection."
+    }
+   ],
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-05",
+     "by": "MN-AGT-000001",
+     "reason": "Initial entry in the relational model (Step 1).",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-PRF-000011",
+   "theorem_id": "MN-THM-000004",
+   "title": "The rearrangement (dissection) proof",
+   "route_class": "independent_route",
+   "proof": [
+    "Take four copies of the triangle and arrange them inside a square of side a + b, leaving a tilted square of area c² in the middle. Rearrange the same four triangles and the leftover area is a² + b² instead. Same pieces, same total — so c² = a² + b². Its ancestry rests on area conservation, not on Euclid's congruence chain."
+   ],
+   "mistakes": "",
+   "technique": "construction",
+   "author": "unknown",
+   "author_note": "Classic dissection argument; no single traceable author.",
+   "date": "unknown",
+   "publication_reference": [
+    "MN-SRC-000002"
+   ],
+   "source_url": [
+    "https://webspace.ship.edu/mrcohe/inside-out/vu1/d_joyce/elements/bookI/propI47.html"
+   ],
+   "formalisation": null,
+   "verification_status": "not_attempted",
+   "human_review_status": "unreviewed",
+   "status": "PROVED",
+   "evidence": {
+    "established_proof_in_literature": {
+     "value": "present",
+     "evidence_ref": "MN-SRC-000002",
+     "note": "Established in recognised literature: present (a classic dissection argument, presented in many sources). Independent reproduction: present. Classified here as an exact construction — the area bookkeeping is exact, not approximate."
+    },
+    "peer_reviewed_publication": {
+     "value": "absent",
+     "evidence_ref": null,
+     "note": "Textbook literature, not a journal publication."
+    },
+    "formal_lean_verification": {
+     "value": "absent",
+     "evidence_ref": null,
+     "note": "No separate formalisation of this route recorded; the theorem's main proof is formally verified (MN-VRF-000004)."
+    },
+    "independent_reproduction": {
+     "value": "present",
+     "evidence_ref": "MN-PRF-000010",
+     "note": "Independent of Euclid's windmill route."
+    },
+    "ai_contribution": {
+     "value": "absent",
+     "evidence_ref": null,
+     "note": "None."
+    }
+   },
+   "ai_contribution": {
+    "ai_discovery": {
+     "value": "none",
+     "agent_id": null,
+     "evidence_ref": null,
+     "note": "Absent."
+    },
+    "ai_formalisation": {
+     "value": "none",
+     "agent_id": null,
+     "evidence_ref": null,
+     "note": "None recorded."
+    },
+    "ai_verification": {
+     "value": "none",
+     "agent_id": null,
+     "evidence_ref": null,
+     "note": "None recorded."
+    }
+   },
+   "ancestry_logical": [
+    {
+     "title": "Area of a square",
+     "kind": "concept",
+     "concept_id": "c-right",
+     "desc": "Area bookkeeping."
+    },
+    {
+     "title": "Four congruent copies of the triangle",
+     "kind": "text",
+     "desc": "Arranged inside a square of side a + b."
+    },
+    {
+     "title": "Two arrangements with equal leftover area",
+     "kind": "text",
+     "desc": "First arrangement leaves c²; second leaves a² + b²."
+    },
+    {
+     "title": "Theorem — a² + b² = c²",
+     "kind": "theorem",
+     "theorem_id": "MN-THM-000004",
+     "desc": "The conclusion."
+    }
+   ],
+   "ancestry_historical": [
+    {
+     "when": "unknown",
+     "title": "Rearrangement proof",
+     "desc": "Classic dissection argument; date of first use unknown."
+    }
+   ],
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-05",
+     "by": "MN-AGT-000001",
+     "reason": "Initial entry in the relational model (Step 1). Formerly prose in the prototype's alternatives list; now a first-class proof record.",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-PRF-000012",
+   "theorem_id": "MN-THM-000004",
+   "title": "The similar-triangles proof",
+   "route_class": "independent_route",
+   "proof": [
+    "Drop a perpendicular from the right angle to the hypotenuse. It splits the triangle into two smaller triangles, each similar to the original. Writing the proportions out and adding gives a² + b² = c². Short and algebraic, but it rests on the theory of similarity, which Euclid only develops in Book VI — so logically it depends on more machinery than I.47, even though it reads more simply."
+   ],
+   "mistakes": "",
+   "technique": "analytic",
+   "author": "unknown",
+   "author_note": "Standard proof; no single traceable author.",
+   "date": "unknown",
+   "publication_reference": [
+    "MN-SRC-000002"
+   ],
+   "source_url": [
+    "https://webspace.ship.edu/mrcohe/inside-out/vu1/d_joyce/elements/bookI/propI47.html"
+   ],
+   "formalisation": null,
+   "verification_status": "not_attempted",
+   "human_review_status": "unreviewed",
+   "status": "PROVED",
+   "evidence": {
+    "established_proof_in_literature": {
+     "value": "present",
+     "evidence_ref": "MN-SRC-000002",
+     "note": "Established in recognised literature: present (standard proof). Independent reproduction: present. A clear case where the simpler-looking route has the deeper logical ancestry."
+    },
+    "peer_reviewed_publication": {
+     "value": "absent",
+     "evidence_ref": null,
+     "note": "Textbook literature, not a journal publication."
+    },
+    "formal_lean_verification": {
+     "value": "absent",
+     "evidence_ref": null,
+     "note": "No separate formalisation of this route recorded; the theorem's main proof is formally verified (MN-VRF-000004)."
+    },
+    "independent_reproduction": {
+     "value": "present",
+     "evidence_ref": "MN-PRF-000010",
+     "note": "Independent of Euclid's windmill route."
+    },
+    "ai_contribution": {
+     "value": "absent",
+     "evidence_ref": null,
+     "note": "None."
+    }
+   },
+   "ai_contribution": {
+    "ai_discovery": {
+     "value": "none",
+     "agent_id": null,
+     "evidence_ref": null,
+     "note": "Absent."
+    },
+    "ai_formalisation": {
+     "value": "none",
+     "agent_id": null,
+     "evidence_ref": null,
+     "note": "None recorded."
+    },
+    "ai_verification": {
+     "value": "none",
+     "agent_id": null,
+     "evidence_ref": null,
+     "note": "None recorded."
+    }
+   },
+   "ancestry_logical": [
+    {
+     "title": "Definition of similar triangles",
+     "kind": "text",
+     "desc": "Euclid's Book VI theory of similarity. NOTE: Book VI similarity theory is NOT a record in the collection — it is an unmodelled dependency. See model README gap note."
+    },
+    {
+     "title": "Altitude to the hypotenuse",
+     "kind": "text",
+     "desc": "Drops a perpendicular from the right angle."
+    },
+    {
+     "title": "Two similarity relations",
+     "kind": "text",
+     "desc": "Each smaller triangle is similar to the original."
+    },
+    {
+     "title": "Add the relations",
+     "kind": "text",
+     "desc": "Writing the proportions out and adding."
+    },
+    {
+     "title": "Theorem — a² + b² = c²",
+     "kind": "theorem",
+     "theorem_id": "MN-THM-000004",
+     "desc": "The conclusion."
+    }
+   ],
+   "ancestry_historical": [
+    {
+     "when": "unknown",
+     "title": "Similar-triangles proof",
+     "desc": "Standard proof; date of first use unknown."
+    }
+   ],
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-05",
+     "by": "MN-AGT-000001",
+     "reason": "Initial entry in the relational model (Step 1). Formerly prose in the prototype's alternatives list; now a first-class proof record. Its reliance on Book VI similarity theory is flagged as an unmodelled dependency.",
+     "changes": "Created."
+    }
+   ]
+  }
+ ],
+ "formal_proofs": [
+  {
+   "id": "MN-FML-000001",
+   "proof_id": "MN-PRF-000001",
+   "lean_source": "example : { p : ℕ | Nat.Prime p }.Infinite := Nat.infinite_setOfPred_prime",
+   "mathlib_declaration": "Nat.infinite_setOfPred_prime",
+   "mathlib_file": "Mathlib/Data/Nat/PrimeFin.lean",
+   "mathlib_line": 27,
+   "mathlib_line_note": "Nat.infinite_setOf_prime is a deprecated alias of it, line 30, since 2026-07-09.",
+   "lean_version": "4.36.0",
+   "mathlib_version": "v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)",
+   "dependencies": [
+    "Mathlib v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)"
+   ],
+   "verification_logs": [
+    "MN-VRF-000001"
+   ],
+   "verification_status": "verified",
+   "axioms_used": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "author": [
+    "MN-AGT-000001"
+   ],
+   "author_note": "Formalisation written by a Muse AI subagent (Banzai) as an exact application of the named Mathlib declaration — translation of an existing result, not a discovery.",
+   "date": "2026-12-05",
+   "status": "FORMALLY VERIFIED",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-05",
+     "by": "MN-AGT-000001",
+     "reason": "Initial entry in the relational model (Step 1).",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-FML-000002",
+   "proof_id": "MN-PRF-000005",
+   "lean_source": "example : Irrational (Real.sqrt 2) := irrational_sqrt_two",
+   "mathlib_declaration": "irrational_sqrt_two",
+   "mathlib_file": "Mathlib/NumberTheory/Real/Irrational.lean",
+   "mathlib_line": 139,
+   "lean_version": "4.36.0",
+   "mathlib_version": "v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)",
+   "dependencies": [
+    "Mathlib v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)"
+   ],
+   "verification_logs": [
+    "MN-VRF-000002"
+   ],
+   "verification_status": "verified",
+   "axioms_used": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "author": [
+    "MN-AGT-000001"
+   ],
+   "date": "2026-12-05",
+   "status": "FORMALLY VERIFIED",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-05",
+     "by": "MN-AGT-000001",
+     "reason": "Initial entry in the relational model (Step 1).",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-FML-000003",
+   "proof_id": "MN-PRF-000007",
+   "lean_source": "example (n : ℕ) : (∑ i ∈ Finset.range (n + 1), i) = (n + 1) * n / 2 := Finset.sum_range_id (n + 1)",
+   "mathlib_declaration": "Finset.sum_range_id",
+   "mathlib_file": "Mathlib/Algebra/BigOperators/Intervals.lean",
+   "mathlib_line": 185,
+   "mathlib_line_note": "The doubled form Finset.sum_range_id_mul_two is the same file, line 175; it states (∑ i ∈ range n, i) * 2 = n * (n - 1) and is NOT the /2 form.",
+   "lean_version": "4.36.0",
+   "mathlib_version": "v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)",
+   "dependencies": [
+    "Mathlib v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)"
+   ],
+   "verification_logs": [
+    "MN-VRF-000003"
+   ],
+   "verification_status": "verified",
+   "axioms_used": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "author": [
+    "MN-AGT-000001"
+   ],
+   "date": "2026-12-05",
+   "status": "FORMALLY VERIFIED",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-05",
+     "by": "MN-AGT-000001",
+     "reason": "Initial entry in the relational model (Step 1).",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-FML-000004",
+   "proof_id": "MN-PRF-000010",
+   "lean_source": "example {V P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P] [NormedAddTorsor V P] (p₁ p₂ p₃ : P) : dist p₁ p₃ * dist p₁ p₃ = dist p₁ p₂ * dist p₁ p₂ + dist p₃ p₂ * dist p₃ p₂ ↔ EuclideanGeometry.angle p₁ p₂ p₃ = Real.pi / 2 := EuclideanGeometry.dist_sq_eq_dist_sq_add_dist_sq_iff_angle_eq_pi_div_two p₁ p₂ p₃",
+   "mathlib_declaration": "EuclideanGeometry.dist_sq_eq_dist_sq_add_dist_sq_iff_angle_eq_pi_div_two",
+   "mathlib_file": "Mathlib/Geometry/Euclidean/Angle/Unoriented/RightAngle.lean",
+   "mathlib_line": 326,
+   "lean_version": "4.36.0",
+   "mathlib_version": "v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)",
+   "dependencies": [
+    "Mathlib v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)"
+   ],
+   "verification_logs": [
+    "MN-VRF-000004"
+   ],
+   "verification_status": "verified",
+   "axioms_used": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "author": [
+    "MN-AGT-000001"
+   ],
+   "date": "2026-12-05",
+   "status": "FORMALLY VERIFIED",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-05",
+     "by": "MN-AGT-000001",
+     "reason": "Initial entry in the relational model (Step 1). Geometry iff form; real Euclidean space, not just a plane.",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-FML-000005",
+   "proof_id": "MN-PRF-000010",
+   "lean_source": "example {𝕜 E : Type*} [RCLike 𝕜] [SeminormedAddCommGroup E] [InnerProductSpace 𝕜 E] (x y : E) (h : inner 𝕜 x y = 0) : ‖x + y‖ * ‖x + y‖ = ‖x‖ * ‖x‖ + ‖y‖ * ‖y‖ := norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero x y h",
+   "mathlib_declaration": "norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero",
+   "mathlib_file": "Mathlib/Analysis/InnerProductSpace/Basic.lean",
+   "mathlib_line": 579,
+   "mathlib_line_note": "Mathlib doc comment: 'Pythagorean theorem, vector inner product form.' Hypothesis written as inner 𝕜 x y = 0 because the ⟨x, y⟩ notation is scoped.",
+   "lean_version": "4.36.0",
+   "mathlib_version": "v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)",
+   "dependencies": [
+    "Mathlib v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)"
+   ],
+   "verification_logs": [
+    "MN-VRF-000005"
+   ],
+   "verification_status": "verified",
+   "axioms_used": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "author": [
+    "MN-AGT-000001"
+   ],
+   "date": "2026-12-05",
+   "status": "FORMALLY VERIFIED",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-05",
+     "by": "MN-AGT-000001",
+     "reason": "Initial entry in the relational model (Step 1). Vector inner-product form, kept alongside the geometry iff form.",
+     "changes": "Created."
+    }
+   ]
+  }
+ ],
+ "verification_runs": [
+  {
+   "id": "MN-VRF-000001",
+   "formal_proof_id": "MN-FML-000001",
+   "formal_proof_version": 1,
+   "environment": {
     "lean_toolchain": "4.36.0",
-    "lake": "5.0.0",
-    "mathlib_version": "v4.36.0",
     "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
-    "verify_file": "workspace/commercial/mathnet/lean-test/leantest/Leantest/VerifyClassics.lean",
-    "verify_file_sha256": "ad407d7b1531ed2e4e88b365fbf8bd045268c0411b3363822bcaeaa8ae1c8bbf",
-    "test_file_sha256": "6aba60dad63505614c2eb0abfdb2f24d1fb4f2edda94a11206a6536cb3c71e9a",
-    "verification_boundary": "Type-checked locally against Mathlib v4.36.0 (fc4f59e) pre-built .olean cache with exit 0 and standard axiom closure (propext, Classical.choice, Quot.sound); upstream proofs not recompiled from source."
+    "manifest": "VerifyClassics.lean, SHA-256 ad407d7b1531ed2e4e88b365fbf8bd045268c0411b3363822bcaeaa8ae1c8bbf",
+    "worker": "local MATHNET replay, Muse AI subagent (Banzai)"
+   },
+   "build_result": "success",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "assumptions": [],
+   "log": "lake env lean Leantest/VerifyClassics.lean, exit 0 (~17:46 UTC 5 Dec 2026); lake build Leantest.VerifyClassics, exit 0, 4,709 jobs (~17:47 UTC). Full logs in 03-lean-test.md §6.3–§6.4. Boundary: type-checked against the Mathlib v4.36.0 pre-built .olean cache; upstream proofs not recompiled from source.",
+   "log_hash": "not recorded as a separate hash — see 03-lean-test.md §6 for the full logs",
+   "timestamp": "2026-12-05T17:46:00Z",
+   "worker_id": "muse-subagent-banzai",
+   "duration_seconds": 55.8,
+   "status": "FORMALLY VERIFIED"
   },
-  "sources": [
-    {
-      "id": "MN-SRC-000001",
-      "type": "book",
-      "title": "Euclid, Elements, Book IX, Proposition 20",
-      "authors": ["MN-CON-000001"],
-      "publication_reference": "Euclid, Elements, Book IX, Proposition 20 (Heath translation, ed. D. E. Joyce, Clark University)",
-      "source_url": "http://aleph0.clarku.edu/~djoyce/java/elements/bookIX/propIX20.html",
-      "second_url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0086:book=9:type=Prop:number=20",
-      "date": "c. 300 BCE",
-      "peer_reviewed": "no",
-      "source_party": "Euclid / Heath-Joyce edition",
-      "verified_live": "2026-12-05 (search result: Clark page text confirms Prop 20 wording)"
-    },
-    {
-      "id": "MN-SRC-000002",
-      "type": "book",
-      "title": "Euclid, Elements, Book I, Proposition 47",
-      "authors": ["MN-CON-000001"],
-      "publication_reference": "Euclid, Elements, Book I, Proposition 47 (Heath translation, ed. D. E. Joyce)",
-      "source_url": "https://webspace.ship.edu/mrcohe/inside-out/vu1/d_joyce/elements/bookI/propI47.html",
-      "date": "c. 300 BCE",
-      "peer_reviewed": "no",
-      "source_party": "Euclid / Heath-Joyce edition",
-      "verified_live": "2026-12-05 (search result: page text confirms I.47 wording)"
-    },
-    {
-      "id": "MN-SRC-000003",
-      "type": "book",
-      "title": "Euclid, Elements, Book I, Proposition 48 (converse)",
-      "authors": ["MN-CON-000001"],
-      "publication_reference": "Euclid, Elements, Book I, Proposition 48 (Heath translation, ed. D. E. Joyce)",
-      "source_url": "https://webspace.ship.edu/mrcohe/inside-out/vu1/d_joyce/elements/bookI/propI48.html",
-      "date": "c. 300 BCE",
-      "peer_reviewed": "no",
-      "source_party": "Euclid / Heath-Joyce edition",
-      "verified_live": "2026-12-05 (search result: page text confirms I.48 wording and that it is the converse of I.47)"
-    },
-    {
-      "id": "MN-SRC-000004",
-      "type": "book",
-      "title": "Aristotle, Prior Analytics, Book I, chapter 23 (41a26-27)",
-      "authors": ["MN-CON-000002"],
-      "publication_reference": "Aristotle, Prior Analytics I.23, 41a26-27; quoted in Ivor Thomas, Selections Illustrating the History of Greek Mathematics, Loeb Classical Library 335, p. 110",
-      "source_url": "http://fmwww.bc.edu/gross/MT007/NumSqrt2.html",
-      "second_url": "http://classics.mit.edu/Aristotle/prior.1.i.html",
-      "date": "c. 350 BCE",
-      "peer_reviewed": "no",
-      "source_party": "Aristotle / Loeb-Thomas edition",
-      "verified_live": "2026-12-05 (search result: Boston College page quotes the passage and notes the proof interpolated as Euclid X.117)"
-    },
-    {
-      "id": "MN-SRC-000005",
-      "type": "book",
-      "title": "Euclid, Elements, Book X, Appendix 27 (formerly Proposition 117) — later interpolation",
-      "authors": ["unknown"],
-      "publication_reference": "Euclid, Elements, Book X, Appendix 27 in Heiberg's edition (formerly numbered X.117); widely agreed since Heiberg's 19th-century edition to be a later interpolation, not Euclid's original text",
-      "source_url": "http://fmwww.bc.edu/gross/MT007/NumSqrt2.html",
-      "date": "unknown (interpolation; date unknown)",
-      "peer_reviewed": "no",
-      "source_party": "Euclidean tradition / Heiberg edition",
-      "verified_live": "2026-12-05 (search result: Boston College page states the interpolation note; Gemini-sourced, recorded as such in audit §18.6)"
-    },
-    {
-      "id": "MN-SRC-000006",
-      "type": "journal_article",
-      "title": "Euler, Variae observationes circa series infinitas (various observations about infinite series)",
-      "authors": ["MN-CON-000003"],
-      "publication_reference": "Leonhard Euler, Variae observationes circa series infinitas, Commentarii Academiae Scientiarum Petropolitanae 9 (1744), 160-188; presented to the St. Petersburg Academy 25 April 1737",
-      "source_url": "https://content.ems.press/assets/public/full-texts/serials/em/70/1/12902/online/10.4171-em-268.pdf",
-      "doi": "10.4171/EM/268",
-      "doi_note": "DOI is for Pollack (2015), 'Euler and the partial sums of the prime harmonic series', Elemente der Mathematik 70 (2015), 13-20, which discusses and reconstructs Euler's 1737 proof — not for Euler's original paper itself, which has no DOI. The original paper is cited by journal, volume and pages.",
-      "date": "1737 (presented); 1744 (published)",
-      "peer_reviewed": "unknown",
-      "source_party": "Euler / St. Petersburg Academy",
-      "verified_live": "2026-12-05 (search result: EMS page confirms date, title and Theorem 19, divergence of the sum of reciprocals of the primes)"
-    },
-    {
-      "id": "MN-SRC-000007",
-      "type": "journal_article",
-      "title": "Fürstenberg, On the infinitude of primes",
-      "authors": ["MN-CON-000004"],
-      "publication_reference": "Hillel (Harry) Fürstenberg, 'On the infinitude of primes', American Mathematical Monthly 62 (1955), 353",
-      "source_url": "https://www.math.auckland.ac.nz/~gauld/750-05/inftlymanyprimes.pdf",
-      "date": "1955",
-      "peer_reviewed": "yes",
-      "source_party": "Fürstenberg / American Mathematical Monthly",
-      "verified_live": "2026-12-05 (search result: Auckland PDF reproduces the paper in full, p. 353)"
-    },
-    {
-      "id": "MN-SRC-000008",
-      "type": "other",
-      "title": "Mathlib v4.36.0 (Lean 4 formal mathematics library), pinned revision",
-      "authors": ["unknown"],
-      "publication_reference": "Mathlib v4.36.0, commit fc4f59e577feb1a4956671bc04ac18aaaf8cd842; declarations verified live by grep against .lake/packages/mathlib/ at that revision, 5 Dec 2026 (audit §6.6, §18.8)",
-      "source_url": "https://github.com/leanprover-community/mathlib4",
-      "date": "2026",
-      "peer_reviewed": "no",
-      "source_party": "Mathlib community",
-      "verified_live": "2026-12-05 (local grep at pinned rev; public per-file doc URLs not yet verified live — see model README gap note)",
-      "note": "Formal source, not literature. Used as the second independent source for every theorem's PROVED status (independent formal check by a different party from the original authors) and as the evidence for dimension 3."
-    },
-    {
-      "id": "MN-SRC-000009",
-      "type": "lecture_notes",
-      "title": "The Sum of the First n Positive Integers (University of Texas at Austin course text)",
-      "authors": ["unknown"],
-      "publication_reference": "University of Texas at Austin, 'The Sum of the First n Positive Integers', Frege course text, section 8.8.3 — pairing argument and induction treatment of 1 + ... + n = n(n+1)/2",
-      "source_url": "https://www.cs.utexas.edu/~dnp/frege/the-sum-of-the-first-n-positive-integers.html",
-      "date": "unknown",
-      "peer_reviewed": "no",
-      "source_party": "UT Austin course text",
-      "verified_live": "2026-12-05 (search result: page states the formula and the induction treatment)"
-    },
-    {
-      "id": "MN-SRC-000010",
-      "type": "other",
-      "title": "ProofWiki — Euclid, The Elements, Book IX",
-      "authors": ["unknown"],
-      "publication_reference": "ProofWiki, 'Euclid: The Elements: Book IX', Proposition 20",
-      "source_url": "https://proofwiki.org/wiki/Book:Euclid/The_Elements/Book_IX",
-      "date": "unknown",
-      "peer_reviewed": "no",
-      "source_party": "ProofWiki community",
-      "verified_live": "2026-12-05 (search result: page lists Prop 20 as Euclid's Theorem)"
-    },
-    {
-      "id": "MN-SRC-000011",
-      "type": "book",
-      "title": "Euclid's Elements (Todhunter edition, 1882) — Books I, Propositions 47-48",
-      "authors": ["MN-CON-000001"],
-      "publication_reference": "I. Todhunter, The Elements of Euclid for the Use of Schools and Colleges, new edition, Copp, Clark & Co., 1882, Book I, Propositions 47-48",
-      "source_url": "https://ia600500.us.archive.org/1/items/elementsofeuclid00eucl_0/elementsofeuclid00eucl_0_djvu.txt",
-      "date": "1882",
-      "peer_reviewed": "no",
-      "source_party": "Todhunter edition (independent edition from Heath-Joyce)",
-      "verified_live": "2026-12-05 (search result: archive text contains Props I.47 and I.48 in full)"
-    },
-    {
-      "id": "MN-SRC-000012",
-      "type": "other",
-      "title": "Corry — footnote on Aristotle on incommensurability (Heath's I.47 justification)",
-      "authors": ["unknown"],
-      "publication_reference": "Leo Corry, Mathematics and Narrative, footnote: Aristotle on incommensurability — notes Heath justifies the step AC^2 = 2AB^2 by appeal to Proposition I.47 of the Elements",
-      "source_url": "https://www.tau.ac.il/~corry/Narrative/notes/aristo.html",
-      "date": "unknown",
-      "peer_reviewed": "no",
-      "source_party": "Corry / Tel Aviv University",
-      "verified_live": "2026-12-05 (search result: page states Heath justifies the step by I.47)"
-    }
-  ],
-  "contributors": [
-    {"id": "MN-CON-000001", "name": "Euclid", "role": ["author"], "affiliation": "Alexandria, c. 300 BCE", "source_url": "http://aleph0.clarku.edu/~djoyce/java/elements/bookIX/propIX20.html"},
-    {"id": "MN-CON-000002", "name": "Aristotle", "role": ["author"], "affiliation": "unknown", "source_url": "http://fmwww.bc.edu/gross/MT007/NumSqrt2.html"},
-    {"id": "MN-CON-000003", "name": "Leonhard Euler", "role": ["author"], "affiliation": "St. Petersburg Academy", "source_url": "https://content.ems.press/assets/public/full-texts/serials/em/70/1/12902/online/10.4171-em-268.pdf"},
-    {"id": "MN-CON-000004", "name": "Hillel (Harry) Fürstenberg", "role": ["author"], "affiliation": "Yeshiva University (1955)", "source_url": "https://www.math.auckland.ac.nz/~gauld/750-05/inftlymanyprimes.pdf"}
-  ],
-  "ai_agents": [
-    {
-      "id": "MN-AGT-000001",
-      "system_name": "Muse",
-      "version": "Muse Spark 1.3",
-      "provider": "Meta",
-      "capabilities_recorded": {
-        "ai_discovery": "none evidenced anywhere in this model",
-        "ai_formalisation": "none evidenced — Mathlib formalisations are community work, not AI work",
-        "ai_verification": "evidenced — executed the local MATHNET Lean replay (VerifyClassics.lean, 5 Dec 2026) by a Muse AI subagent (Banzai); an AI-run check of existing Mathlib formalisations, not an AI discovery and not an independent human review"
-      },
-      "first_seen": "2026-12-05",
-      "last_seen": "2026-12-05"
-    }
-  ],
-  "concepts": [
-    {"id": "c-prime", "label": "Prime number", "sub": "definition", "definition": "A whole number greater than 1 whose only divisors are 1 and itself.", "x": 105, "y": 95, "note": "Definition node, not a spec entity (spec §3.1 has no concept type). Carried over from the prototype graph; edges to it are MN-DEP records with sources. See model README gap note."},
-    {"id": "c-div", "label": "Divisibility & parity", "sub": "definitions", "definition": "What it means for one number to divide another exactly; even and odd.", "x": 300, "y": 55, "note": "Definition node — see c-prime note."},
-    {"id": "c-contra", "label": "Proof by contradiction", "sub": "method", "definition": "Assume the claim is false and show the assumption destroys itself.", "x": 545, "y": 55, "note": "Method node — see c-prime note."},
-    {"id": "c-induct", "label": "Induction", "sub": "method", "definition": "If a claim holds at n = 1, and holding at k forces it to hold at k + 1, it holds for all n.", "x": 775, "y": 95, "note": "Method node — see c-prime note."},
-    {"id": "c-right", "label": "Right angle & area", "sub": "definitions", "definition": "Book I's opening definitions: what a right angle is, and what 'the square on a side' means.", "x": 105, "y": 350, "note": "Definition node — see c-prime note."}
-  ],
-  "graph_positions": {
-    "MN-THM-000001": {"x": 290, "y": 225},
-    "MN-THM-000002": {"x": 545, "y": 225},
-    "MN-THM-000003": {"x": 775, "y": 265},
-    "MN-THM-000004": {"x": 290, "y": 430}
+  {
+   "id": "MN-VRF-000002",
+   "formal_proof_id": "MN-FML-000002",
+   "formal_proof_version": 1,
+   "environment": {
+    "lean_toolchain": "4.36.0",
+    "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "manifest": "VerifyClassics.lean, SHA-256 ad407d7b1531ed2e4e88b365fbf8bd045268c0411b3363822bcaeaa8ae1c8bbf",
+    "worker": "local MATHNET replay, Muse AI subagent (Banzai)"
+   },
+   "build_result": "success",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "assumptions": [],
+   "log": "Same run as MN-VRF-000001 (all five declarations type-checked in one VerifyClassics.lean run).",
+   "log_hash": "not recorded as a separate hash — see 03-lean-test.md §6",
+   "timestamp": "2026-12-05T17:46:00Z",
+   "worker_id": "muse-subagent-banzai",
+   "duration_seconds": 55.8,
+   "status": "FORMALLY VERIFIED"
   },
-  "theorems": [
+  {
+   "id": "MN-VRF-000003",
+   "formal_proof_id": "MN-FML-000003",
+   "formal_proof_version": 1,
+   "environment": {
+    "lean_toolchain": "4.36.0",
+    "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "manifest": "VerifyClassics.lean, SHA-256 ad407d7b1531ed2e4e88b365fbf8bd045268c0411b3363822bcaeaa8ae1c8bbf",
+    "worker": "local MATHNET replay, Muse AI subagent (Banzai)"
+   },
+   "build_result": "success",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "assumptions": [],
+   "log": "Same run as MN-VRF-000001 (all five declarations type-checked in one VerifyClassics.lean run).",
+   "log_hash": "not recorded as a separate hash — see 03-lean-test.md §6",
+   "timestamp": "2026-12-05T17:46:00Z",
+   "worker_id": "muse-subagent-banzai",
+   "duration_seconds": 55.8,
+   "status": "FORMALLY VERIFIED"
+  },
+  {
+   "id": "MN-VRF-000004",
+   "formal_proof_id": "MN-FML-000004",
+   "formal_proof_version": 1,
+   "environment": {
+    "lean_toolchain": "4.36.0",
+    "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "manifest": "VerifyClassics.lean, SHA-256 ad407d7b1531ed2e4e88b365fbf8bd045268c0411b3363822bcaeaa8ae1c8bbf",
+    "worker": "local MATHNET replay, Muse AI subagent (Banzai)"
+   },
+   "build_result": "success",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "assumptions": [],
+   "log": "Same run as MN-VRF-000001 (all five declarations type-checked in one VerifyClassics.lean run).",
+   "log_hash": "not recorded as a separate hash — see 03-lean-test.md §6",
+   "timestamp": "2026-12-05T17:46:00Z",
+   "worker_id": "muse-subagent-banzai",
+   "duration_seconds": 55.8,
+   "status": "FORMALLY VERIFIED"
+  },
+  {
+   "id": "MN-VRF-000005",
+   "formal_proof_id": "MN-FML-000005",
+   "formal_proof_version": 1,
+   "environment": {
+    "lean_toolchain": "4.36.0",
+    "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "manifest": "VerifyClassics.lean, SHA-256 ad407d7b1531ed2e4e88b365fbf8bd045268c0411b3363822bcaeaa8ae1c8bbf",
+    "worker": "local MATHNET replay, Muse AI subagent (Banzai)"
+   },
+   "build_result": "success",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "assumptions": [],
+   "log": "Same run as MN-VRF-000001 (all five declarations type-checked in one VerifyClassics.lean run).",
+   "log_hash": "not recorded as a separate hash — see 03-lean-test.md §6",
+   "timestamp": "2026-12-05T17:46:00Z",
+   "worker_id": "muse-subagent-banzai",
+   "duration_seconds": 55.8,
+   "status": "FORMALLY VERIFIED"
+  },
+  {
+   "id": "MN-VRF-000006",
+   "formal_proof_id": null,
+   "formal_proof_version": 0,
+   "environment": {
+    "lean_toolchain": "4.36.0",
+    "mathlib_rev": "none — core Lean only, no Mathlib",
+    "manifest": "Test.lean (four trivial core-Lean smoke-test theorems)",
+    "worker": "local run, Muse AI subagent (Banzai)"
+   },
+   "build_result": "success",
+   "axioms": [],
+   "assumptions": [],
+   "log": "lean Test.lean, exit 0, 5 Dec 2026 16:35:58 UTC; lake build 11/11 jobs, exit 0. Full record in 03-lean-test.md §2. This run proves only the four smoke-test lemmas (2+2=4, 3 ∣ 12, a+b=b+a, 1+2+3=6) — it is NOT a verification of any collection theorem.",
+   "log_hash": "not recorded as a separate hash — see 03-lean-test.md §2",
+   "timestamp": "2026-12-05T16:35:58Z",
+   "worker_id": "muse-subagent-banzai",
+   "duration_seconds": 0,
+   "status": "FORMALLY VERIFIED",
+   "note": "Kept as a separate run record so the smoke test is never confused with the VerifyClassics runs (MN-VRF-000001–000005)."
+  }
+ ],
+ "dependencies": [
+  {
+   "id": "MN-DEP-000001",
+   "from_id": "MN-THM-000001",
+   "from_kind": "theorem",
+   "to_id": "c-prime",
+   "to_kind": "concept",
+   "relationship": "depends_on",
+   "date_established": "c. 300 BCE",
+   "author": [
+    "MN-CON-000001"
+   ],
+   "source": "MN-SRC-000001",
+   "confidence": "traced",
+   "notes": "The proof's first step defines a prime; the definition is in Elements Book VII material, used here via IX.20."
+  },
+  {
+   "id": "MN-DEP-000002",
+   "from_id": "MN-THM-000001",
+   "from_kind": "theorem",
+   "to_id": "c-div",
+   "to_kind": "concept",
+   "relationship": "uses_definition",
+   "date_established": "c. 300 BCE",
+   "author": [
+    "MN-CON-000001"
+   ],
+   "source": "MN-SRC-000001",
+   "confidence": "traced",
+   "notes": "Divisibility is used throughout the construction (q divides the product, q divides N, so q divides 1)."
+  },
+  {
+   "id": "MN-DEP-000003",
+   "from_id": "MN-THM-000002",
+   "from_kind": "theorem",
+   "to_id": "c-div",
+   "to_kind": "concept",
+   "relationship": "uses_definition",
+   "date_established": "c. 350 BCE",
+   "author": "unknown",
+   "source": "MN-SRC-000004",
+   "confidence": "traced",
+   "notes": "The parity argument (p² even forces p even; lowest terms) is the whole proof."
+  },
+  {
+   "id": "MN-DEP-000004",
+   "from_id": "MN-THM-000002",
+   "from_kind": "theorem",
+   "to_id": "c-contra",
+   "to_kind": "concept",
+   "relationship": "proves_using",
+   "date_established": "c. 350 BCE",
+   "author": "unknown",
+   "source": "MN-SRC-000004",
+   "confidence": "traced",
+   "notes": "Aristotle I.23 describes this proof as the example of arguing per impossibile (from impossibility)."
+  },
+  {
+   "id": "MN-DEP-000005",
+   "from_id": "MN-THM-000001",
+   "from_kind": "theorem",
+   "to_id": "c-contra",
+   "to_kind": "concept",
+   "relationship": "proves_using",
+   "date_established": "unknown",
+   "author": "unknown",
+   "source": "MN-SRC-000010",
+   "confidence": "inferred_from_source",
+   "notes": "Applies to the modern contradiction telling (MN-PRF-000004), which re-dresses Euclid's construction as a proof by contradiction. Confidence is inferred, not traced, because the contradiction framing is a modern textbook re-dressing, not Euclid's own wording."
+  },
+  {
+   "id": "MN-DEP-000006",
+   "from_id": "MN-THM-000003",
+   "from_kind": "theorem",
+   "to_id": "c-induct",
+   "to_kind": "concept",
+   "relationship": "proves_using",
+   "date_established": "unknown",
+   "author": "unknown",
+   "source": "MN-SRC-000009",
+   "confidence": "traced",
+   "notes": "The induction principle (base case + step) is the method of the main proof."
+  },
+  {
+   "id": "MN-DEP-000007",
+   "from_id": "MN-THM-000004",
+   "from_kind": "theorem",
+   "to_id": "c-right",
+   "to_kind": "concept",
+   "relationship": "depends_on",
+   "date_established": "c. 300 BCE",
+   "author": [
+    "MN-CON-000001"
+   ],
+   "source": "MN-SRC-000002",
+   "confidence": "traced",
+   "notes": "Right angle, square and area definitions from Book I, plus the earlier Book I congruence and area results (I.4, I.35–I.41)."
+  },
+  {
+   "id": "MN-DEP-000008",
+   "from_id": "MN-THM-000002",
+   "from_kind": "theorem",
+   "to_id": "MN-THM-000004",
+   "to_kind": "theorem",
+   "relationship": "depends_on",
+   "date_established": "c. 350 BCE",
+   "author": "unknown",
+   "source": "MN-SRC-000012",
+   "confidence": "traced",
+   "notes": "THEOREM-TO-THEOREM EDGE (first in the graph). The preserved √2 proof's step AC² = 2AB² — the diagonal of a unit square is √2 — is justified by appeal to Proposition I.47, i.e. the Pythagorean theorem (Heath, as noted in Corry's footnote on Aristotle I.23; second source MN-SRC-000004). Nuance, stated plainly: the arithmetic parity argument itself does not use Pythagoras; the geometric framing — that the diagonal of a unit square measures √2 and is incommensurable with the side — does. This edge is about the geometric statement of the result, not the parity proof in isolation."
+  }
+ ],
+ "pathways": [
+  {
+   "id": "MN-PTH-000001",
+   "title": "Level 1 — Mathematical Foundations",
+   "discipline": "geometry",
+   "level": 1,
+   "steps": [
+    "MN-THM-000004"
+   ],
+   "prerequisites": [],
+   "author": [
+    "MN-CON-000001"
+   ],
+   "status": "PROVED",
+   "revision_history": [
     {
-      "id": "MN-THM-000001",
-      "legacy_id": "primes",
-      "discipline": "number theory",
-      "title": "Infinitude of Primes",
-      "informal_statement": "Prime numbers are more than any assigned multitude of prime numbers. In modern words: there is no largest prime — the primes never run out.",
-      "plain": "However many primes you list, there is always another one you missed. The list of primes goes on forever.",
-      "formal_statement": "{ p : ℕ | Nat.Prime p }.Infinite",
-      "definitions": [
-        {"term": "prime number", "definition": "A whole number greater than 1 whose only divisors are 1 and itself.", "source_id": "MN-SRC-000001"},
-        {"term": "divisibility", "definition": "What it means for one number to divide another exactly, with nothing left over.", "source_id": "MN-SRC-000001"}
-      ],
-      "assumptions": [],
-      "difficulty": "intermediate",
-      "level": 2,
-      "author": ["MN-CON-000001"],
-      "date": "c. 300 BCE",
-      "publication_reference": ["MN-SRC-000001"],
-      "source_url": ["http://aleph0.clarku.edu/~djoyce/java/elements/bookIX/propIX20.html"],
-      "formalisation_status": "formalised_and_verified",
-      "verification_status": "verified",
-      "human_review_status": "unreviewed",
-      "status": "PROVED",
-      "status_sources": ["MN-SRC-000001", "MN-SRC-000008", "MN-SRC-000006", "MN-SRC-000007", "MN-SRC-000010"],
-      "status_sources_note": "PROVED rests on five independent sources from four distinct parties (Euclid/Heath-Joyce, Mathlib community, Euler, Fürstenberg, ProofWiki community). The Two-Person, Two-Source Rule needs two; this record has five.",
-      "prerequisites": [],
-      "dependents": [],
-      "field": "Number theory",
-      "technique_main": "Construction, with contradiction in the modern telling",
-      "badges": ["human", "repro"],
-      "badgeLabels": ["Human-discovered", "Independently reproduced"],
-      "checkTag": "lean",
-      "revision_history": [{"version": 1, "date": "2026-12-05", "by": "MN-AGT-000001", "reason": "Initial entry in the relational model (Step 1). Content carried verbatim from the prototype record, with MN- IDs, sources and evidence refs added.", "changes": "Created."}]
-    },
-    {
-      "id": "MN-THM-000002",
-      "legacy_id": "sqrt2",
-      "discipline": "number theory",
-      "title": "Irrationality of √2",
-      "informal_statement": "√2 is irrational: there are no whole numbers p and q with √2 = p/q. The diagonal of a unit square cannot be measured exactly as a ratio of whole numbers.",
-      "plain": "No fraction — however clever — is exactly equal to the square root of 2. You can get fractions that come closer and closer, but never one that lands exactly on it.",
-      "formal_statement": "Irrational (Real.sqrt 2)",
-      "definitions": [
-        {"term": "rational number", "definition": "A number that can be written as p/q with p, q whole numbers and q ≠ 0.", "source_id": "MN-SRC-000005"},
-        {"term": "lowest terms", "definition": "A fraction with no common factor left to cancel.", "source_id": "MN-SRC-000005"}
-      ],
-      "assumptions": [],
-      "difficulty": "intermediate",
-      "level": 3,
-      "author": "unknown",
-      "author_note": "Unknown — traditionally attributed to the Pythagoreans. Shown as unknown rather than guessing.",
-      "date": "Earliest surviving reference in Aristotle, Prior Analytics I.23 (c. 350 BCE)",
-      "publication_reference": ["MN-SRC-000004", "MN-SRC-000005"],
-      "source_url": ["http://fmwww.bc.edu/gross/MT007/NumSqrt2.html"],
-      "formalisation_status": "formalised_and_verified",
-      "verification_status": "verified",
-      "human_review_status": "unreviewed",
-      "status": "PROVED",
-      "status_sources": ["MN-SRC-000004", "MN-SRC-000005", "MN-SRC-000008", "MN-SRC-000012"],
-      "status_sources_note": "PROVED rests on four independent sources from four distinct parties (Aristotle/Loeb-Thomas, Euclidean tradition/Heiberg, Mathlib community, Corry/Tel Aviv). The Two-Person, Two-Source Rule needs two; this record has four.",
-      "prerequisites": ["MN-THM-000004"],
-      "dependents": [],
-      "field": "Number theory",
-      "technique_main": "Proof by contradiction, using parity (even and odd)",
-      "badges": ["human", "repro"],
-      "badgeLabels": ["Human-discovered", "Independently reproduced"],
-      "checkTag": "lean",
-      "revision_history": [{"version": 1, "date": "2026-12-05", "by": "MN-AGT-000001", "reason": "Initial entry in the relational model (Step 1).", "changes": "Created."}]
-    },
-    {
-      "id": "MN-THM-000003",
-      "legacy_id": "sum",
-      "discipline": "algebra",
-      "title": "Sum of the First n Numbers, by Induction",
-      "informal_statement": "For every positive whole number n: 1 + 2 + 3 + … + n = n(n + 1)/2.",
-      "plain": "Add up all the numbers from 1 to n and the answer is always n times (n+1), halved. Add 1 to 100 and you get 100 × 101 ÷ 2 = 5,050 — no long adding required.",
-      "formal_statement": "(∑ i ∈ Finset.range (n + 1), i) = (n + 1) * n / 2",
-      "definitions": [
-        {"term": "the sum 1 + … + n", "definition": "What is being calculated, for a general positive whole number n.", "source_id": "MN-SRC-000009"},
-        {"term": "mathematical induction", "definition": "If a claim holds at n = 1, and holding at k forces it to hold at k + 1, it holds for all n.", "source_id": "MN-SRC-000009"}
-      ],
-      "assumptions": ["n is a positive whole number"],
-      "difficulty": "intermediate",
-      "level": 3,
-      "author": "unknown",
-      "author_note": "Unknown (result known since antiquity; the induction proof is the standard modern form). The famous classroom anecdote about the young Gauss is a story, not a traceable proof record, so it is not used as evidence here.",
-      "date": "Unknown for the original result",
-      "publication_reference": ["MN-SRC-000009"],
-      "source_url": ["https://www.cs.utexas.edu/~dnp/frege/the-sum-of-the-first-n-positive-integers.html"],
-      "formalisation_status": "formalised_and_verified",
-      "verification_status": "verified",
-      "human_review_status": "unreviewed",
-      "status": "PROVED",
-      "status_sources": ["MN-SRC-000009", "MN-SRC-000008"],
-      "status_sources_note": "PROVED rests on exactly two independent sources from two distinct parties (UT Austin course text, Mathlib community). That meets the Two-Person, Two-Source Rule — and only just. If either source is ever withdrawn, this record fails the rule and must be flagged. The 'standard textbook literature' claim in the prototype is NOT counted as a source here because no specific textbook was verified.",
-      "prerequisites": [],
-      "dependents": [],
-      "field": "Algebra & series",
-      "technique_main": "Mathematical induction",
-      "badges": ["human", "repro"],
-      "badgeLabels": ["Human-discovered", "Independently reproduced"],
-      "checkTag": "lean",
-      "revision_history": [{"version": 1, "date": "2026-12-05", "by": "MN-AGT-000001", "reason": "Initial entry in the relational model (Step 1).", "changes": "Created."}]
-    },
-    {
-      "id": "MN-THM-000004",
-      "legacy_id": "pythagoras",
-      "discipline": "geometry",
-      "title": "Pythagorean Theorem",
-      "informal_statement": "In a right-angled triangle, the square on the hypotenuse equals the sum of the squares on the other two sides: a² + b² = c².",
-      "plain": "If a triangle has a true right angle, then the square of the longest side is exactly the other two squares added together. It's the rule surveyors, builders and navigators have used for centuries to get distances right.",
-      "formal_statement": "dist p₁ p₃ * dist p₁ p₃ = dist p₁ p₂ * dist p₁ p₂ + dist p₃ p₂ * dist p₃ p₂ ↔ EuclideanGeometry.angle p₁ p₂ p₃ = Real.pi / 2",
-      "definitions": [
-        {"term": "right angle", "definition": "Book I's opening definitions: what a right angle is.", "source_id": "MN-SRC-000002"},
-        {"term": "the square on a side", "definition": "What 'the square on a side' means.", "source_id": "MN-SRC-000002"}
-      ],
-      "assumptions": ["The triangle has a right angle"],
-      "difficulty": "introductory",
-      "level": 1,
-      "author": ["MN-CON-000001"],
-      "author_note": "Euclid (proof as recorded); the result was known in several ancient cultures. No single inventor is named because none can be traced.",
-      "date": "c. 300 BCE for Euclid's proof, Elements Book I, Proposition 47 (forward) and Proposition 48 (converse)",
-      "publication_reference": ["MN-SRC-000002", "MN-SRC-000003"],
-      "source_url": ["https://webspace.ship.edu/mrcohe/inside-out/vu1/d_joyce/elements/bookI/propI47.html"],
-      "formalisation_status": "formalised_and_verified",
-      "verification_status": "verified",
-      "human_review_status": "unreviewed",
-      "status": "PROVED",
-      "status_sources": ["MN-SRC-000002", "MN-SRC-000003", "MN-SRC-000008", "MN-SRC-000011"],
-      "status_sources_note": "PROVED rests on four independent sources from three distinct parties (Euclid/Heath-Joyce I.47 and I.48, Mathlib community, Todhunter 1882 edition). The Two-Person, Two-Source Rule needs two; this record has four.",
-      "prerequisites": [],
-      "dependents": ["MN-THM-000002"],
-      "field": "Geometry",
-      "technique_main": "Geometric proof using congruent triangles and equal areas (Euclid's “windmill” proof)",
-      "badges": ["human", "repro"],
-      "badgeLabels": ["Human-discovered", "Independently reproduced"],
-      "checkTag": "lean",
-      "revision_history": [{"version": 1, "date": "2026-12-05", "by": "MN-AGT-000001", "reason": "Initial entry in the relational model (Step 1).", "changes": "Created."}]
+     "version": 1,
+     "date": "2026-12-05",
+     "by": "MN-AGT-000001",
+     "reason": "Initial entry in the relational model (Step 1).",
+     "changes": "Created."
     }
-  ],
-  "proofs": [
+   ]
+  },
+  {
+   "id": "MN-PTH-000002",
+   "title": "Level 2 — First-Principles Reasoning",
+   "discipline": "number theory",
+   "level": 2,
+   "steps": [
+    "MN-THM-000001",
+    "MN-THM-000002"
+   ],
+   "prerequisites": [
+    "MN-PTH-000001"
+   ],
+   "author": [
+    "MN-CON-000001"
+   ],
+   "status": "PROVED",
+   "revision_history": [
     {
-      "id": "MN-PRF-000001",
-      "theorem_id": "MN-THM-000001",
-      "title": "Euclid's construction (Elements IX.20) — the main proof",
-      "route_class": "main",
-      "proof": [
-        "<strong>Start with any finite list of primes</strong> — say <span class='math'>p₁, p₂, …, pₙ</span>. The claim is that this list can never be complete.",
-        "<strong>Multiply them all together and add 1:</strong> <span class='math'>N = p₁·p₂·…·pₙ + 1</span>.",
-        "<strong>N is bigger than 1</strong>, so N has at least one prime divisor — call it <span class='math'>q</span>. (Every whole number bigger than 1 is either prime itself or built from primes.)",
-        "<strong>q cannot be on the list.</strong> Every listed prime divides the product exactly, so if q were listed it would divide both the product and N — and so it would divide their difference, which is 1. No prime divides 1.",
-        "<strong>So q is a prime that was not on the list.</strong> Any finite list misses at least one prime, therefore there are infinitely many primes. ∎"
-      ],
-      "mistakes": "A common slip is claiming N itself must be prime. It doesn't — N might be a product of new primes. The proof only needs N to have a prime divisor that isn't on the list.",
-      "technique": "construction",
-      "author": ["MN-CON-000001"],
-      "date": "c. 300 BCE",
-      "publication_reference": ["MN-SRC-000001"],
-      "source_url": ["http://aleph0.clarku.edu/~djoyce/java/elements/bookIX/propIX20.html"],
-      "formalisation": "MN-FML-000001",
-      "verification_status": "verified",
-      "human_review_status": "unreviewed",
-      "status": "PROVED",
-      "evidence": {
-        "established_proof_in_literature": {"value": "present", "evidence_ref": "MN-SRC-000001", "note": "Euclid's Elements, Book IX, Proposition 20 — one of the most reprinted and studied proofs in history."},
-        "peer_reviewed_publication": {"value": "absent", "evidence_ref": null, "note": "Predates the modern journal system by about 2,000 years, so there is no journal peer review to point to. Its standing comes from the literature itself, not from a modern review process."},
-        "formal_lean_verification": {"value": "present", "evidence_ref": "MN-VRF-000001", "note": "Formalised in Mathlib as Nat.infinite_setOfPred_prime (Mathlib/Data/Nat/PrimeFin.lean:27). Local MATHNET replay: VerifyClassics.lean type-checked it against the Mathlib v4.36.0 pre-built cache, exit 0, standard axioms only (propext, Classical.choice, Quot.sound); upstream proofs not recompiled from source. Separate from the core-Lean demonstration run shown in the Lean Centre."},
-        "independent_reproduction": {"value": "present", "evidence_ref": "MN-PRF-000002", "note": "Re-proved and re-taught continuously for over two thousand years, in countless textbooks and courses. Independent routes on record: Euler's analytic proof (MN-PRF-000002) and Fürstenberg's topological proof (MN-PRF-000003)."},
-        "ai_contribution": {"value": "absent", "evidence_ref": null, "note": "None in the original discovery — this is a human proof from around 300 BCE. AI formalisation of a classic like this would be translation work, not a new discovery, and none is claimed here."}
-      },
-      "ai_contribution": {
-        "ai_discovery": {"value": "none", "agent_id": null, "evidence_ref": null, "note": "Absent — human discovery, c. 300 BCE."},
-        "ai_formalisation": {"value": "none", "agent_id": null, "evidence_ref": null, "note": "Machine formalisation of this classic exists in the Lean/Mathlib ecosystem; that is translation of an existing proof, not a discovery."},
-        "ai_verification": {"value": "evidenced", "agent_id": "MN-AGT-000001", "evidence_ref": "MN-VRF-000001", "note": "The local MATHNET Lean replay (VerifyClassics.lean, 5 Dec 2026) was executed by a Muse AI subagent (Banzai) — an AI-run check of existing Mathlib formalisations, not an AI discovery and not an independent human review."}
-      },
-      "ancestry_logical": [
-        {"title": "Definition — prime number", "kind": "concept", "concept_id": "c-prime", "desc": "A whole number greater than 1 whose only divisors are 1 and itself. Everything starts here."},
-        {"title": "Definition — divisibility", "kind": "concept", "concept_id": "c-div", "desc": "What it means for one number to divide another exactly, with nothing left over."},
-        {"title": "Fact — every number > 1 has a prime divisor", "kind": "concept", "concept_id": "c-div", "desc": "Established earlier in the Elements (Book VII/VIII material in Euclid's ordering) and used as a building block."},
-        {"title": "Construction — multiply the list and add 1", "kind": "concept", "concept_id": "c-prime", "desc": "Builds the number N that no listed prime can divide."},
-        {"title": "Theorem — Infinitude of Primes", "kind": "theorem", "theorem_id": "MN-THM-000001", "desc": "The conclusion: no finite list of primes is complete."}
-      ],
-      "ancestry_historical": [
-        {"when": "c. 300 BCE", "title": "Euclid, Elements Book IX, Proposition 20", "desc": "The earliest surviving traceable proof, written in Alexandria."},
-        {"when": "1737", "title": "Euler's analytic proof", "desc": "Euler showed the primes must be infinite by a completely different route, using the divergence of the sum of reciprocals of the primes."},
-        {"when": "1955", "title": "Fürstenberg's topological proof", "desc": "A proof using topology — evidence the result kept being re-established by new methods, in a different order from its logical building blocks."}
-      ],
-      "revision_history": [{"version": 1, "date": "2026-12-05", "by": "MN-AGT-000001", "reason": "Initial entry in the relational model (Step 1).", "changes": "Created."}]
-    },
-    {
-      "id": "MN-PRF-000002",
-      "theorem_id": "MN-THM-000001",
-      "title": "Euler's analytic proof (1737)",
-      "route_class": "independent_route",
-      "proof": ["Euler considered the sum 1/p over all primes. If there were only finitely many primes, that sum would settle to a finite value; Euler showed it grows without bound, so the primes cannot be finite in number. A genuinely different route — analysis instead of construction."],
-      "mistakes": "",
-      "technique": "analytic",
-      "author": ["MN-CON-000003"],
-      "date": "1737 (presented); 1744 (published)",
-      "publication_reference": ["MN-SRC-000006"],
-      "source_url": ["https://content.ems.press/assets/public/full-texts/serials/em/70/1/12902/online/10.4171-em-268.pdf"],
-      "formalisation": null,
-      "verification_status": "not_attempted",
-      "human_review_status": "unreviewed",
-      "status": "PROVED",
-      "evidence": {
-        "established_proof_in_literature": {"value": "present", "evidence_ref": "MN-SRC-000006", "note": "Euler's published work, 1737/1744."},
-        "peer_reviewed_publication": {"value": "unknown", "evidence_ref": null, "note": "Peer-review status of the 18th-century academy proceedings has not been established; not counted either way."},
-        "formal_lean_verification": {"value": "absent", "evidence_ref": null, "note": "No recorded Lean run for this route. The divergence result exists in the formalised analysis literature, but no MATHNET run of it is recorded — so this dimension is absent, not present."},
-        "independent_reproduction": {"value": "present", "evidence_ref": "MN-PRF-000001", "note": "Independent of Euclid's route: a different method proving the same theorem."},
-        "ai_contribution": {"value": "absent", "evidence_ref": null, "note": "None."}
-      },
-      "ai_contribution": {
-        "ai_discovery": {"value": "none", "agent_id": null, "evidence_ref": null, "note": "Absent — human discovery, 1737."},
-        "ai_formalisation": {"value": "none", "agent_id": null, "evidence_ref": null, "note": "None recorded."},
-        "ai_verification": {"value": "none", "agent_id": null, "evidence_ref": null, "note": "None recorded."}
-      },
-      "ancestry_logical": [
-        {"title": "Definition of prime", "kind": "concept", "concept_id": "c-prime", "desc": "As in the main proof."},
-        {"title": "Harmonic series behaviour", "kind": "text", "desc": "The harmonic series diverges."},
-        {"title": "Product formula for the zeta function", "kind": "text", "desc": "Euler's product formula linking primes and the harmonic series."},
-        {"title": "Divergence of Σ 1/p", "kind": "text", "desc": "The sum of reciprocals of the primes grows without bound."},
-        {"title": "Theorem — Infinitude of Primes", "kind": "theorem", "theorem_id": "MN-THM-000001", "desc": "The conclusion."}
-      ],
-      "ancestry_historical": [{"when": "1737", "title": "Euler's analytic proof", "desc": "Presented to the St. Petersburg Academy, 25 April 1737."}],
-      "revision_history": [{"version": 1, "date": "2026-12-05", "by": "MN-AGT-000001", "reason": "Initial entry in the relational model (Step 1). Formerly prose in the prototype's alternatives list; now a first-class proof record.", "changes": "Created."}]
-    },
-    {
-      "id": "MN-PRF-000003",
-      "theorem_id": "MN-THM-000001",
-      "title": "Fürstenberg's topological proof (1955)",
-      "route_class": "independent_route",
-      "proof": ["Define a topology on the integers using arithmetic progressions as a basis. Every non-empty open set is infinite, and every arithmetic progression is both open and closed. The integers other than ±1 are the union of the sets of multiples of each prime; if there were only finitely many primes that union would be a finite union of closed sets, hence closed — but its complement {−1, +1} is finite and non-empty, so it cannot be closed. Contradiction: there are infinitely many primes."],
-      "mistakes": "",
-      "technique": "topological",
-      "author": ["MN-CON-000004"],
-      "date": "1955",
-      "publication_reference": ["MN-SRC-000007"],
-      "source_url": ["https://www.math.auckland.ac.nz/~gauld/750-05/inftlymanyprimes.pdf"],
-      "formalisation": null,
-      "verification_status": "not_attempted",
-      "human_review_status": "unreviewed",
-      "status": "PROVED",
-      "evidence": {
-        "established_proof_in_literature": {"value": "present", "evidence_ref": "MN-SRC-000007", "note": "American Mathematical Monthly 62 (1955), 353."},
-        "peer_reviewed_publication": {"value": "present", "evidence_ref": "MN-SRC-000007", "note": "Published in the American Mathematical Monthly, a peer-reviewed journal."},
-        "formal_lean_verification": {"value": "absent", "evidence_ref": null, "note": "No recorded Lean run for this route."},
-        "independent_reproduction": {"value": "present", "evidence_ref": "MN-PRF-000001", "note": "Independent of Euclid's and Euler's routes."},
-        "ai_contribution": {"value": "absent", "evidence_ref": null, "note": "None."}
-      },
-      "ai_contribution": {
-        "ai_discovery": {"value": "none", "agent_id": null, "evidence_ref": null, "note": "Absent — human discovery, 1955."},
-        "ai_formalisation": {"value": "none", "agent_id": null, "evidence_ref": null, "note": "None recorded."},
-        "ai_verification": {"value": "none", "agent_id": null, "evidence_ref": null, "note": "None recorded."}
-      },
-      "ancestry_logical": [
-        {"title": "Definition of prime", "kind": "concept", "concept_id": "c-prime", "desc": "As in the main proof."},
-        {"title": "Evenly spaced integer topology", "kind": "text", "desc": "Arithmetic progressions as a basis for a topology on the integers."},
-        {"title": "Open and closed arithmetic progressions", "kind": "text", "desc": "Every arithmetic progression is both open and closed in this topology."},
-        {"title": "Theorem — Infinitude of Primes", "kind": "theorem", "theorem_id": "MN-THM-000001", "desc": "The conclusion."}
-      ],
-      "ancestry_historical": [{"when": "1955", "title": "Fürstenberg's topological proof", "desc": "Published while Fürstenberg was an undergraduate at Yeshiva University."}],
-      "revision_history": [{"version": 1, "date": "2026-12-05", "by": "MN-AGT-000001", "reason": "Initial entry in the relational model (Step 1). Formerly prose in the prototype's alternatives list; now a first-class proof record.", "changes": "Created."}]
-    },
-    {
-      "id": "MN-PRF-000004",
-      "theorem_id": "MN-THM-000001",
-      "title": "Modern contradiction telling",
-      "route_class": "variant",
-      "proof": ["The version most textbooks teach today: suppose there are only finitely many primes, build N = (product of all of them) + 1, and derive a contradiction. Same heart as Euclid's construction, re-dressed as a proof by contradiction."],
-      "mistakes": "",
-      "technique": "contradiction",
-      "author": "unknown",
-      "author_note": "Standard textbook form; no single traceable author.",
-      "date": "unknown",
-      "publication_reference": ["MN-SRC-000010"],
-      "source_url": ["https://proofwiki.org/wiki/Book:Euclid/The_Elements/Book_IX"],
-      "formalisation": null,
-      "verification_status": "not_attempted",
-      "human_review_status": "unreviewed",
-      "status": "PROVED",
-      "evidence": {
-        "established_proof_in_literature": {"value": "present", "evidence_ref": "MN-SRC-000010", "note": "Standard textbook form of Euclid's argument."},
-        "peer_reviewed_publication": {"value": "absent", "evidence_ref": null, "note": "Textbook literature, not a journal publication."},
-        "formal_lean_verification": {"value": "absent", "evidence_ref": null, "note": "No separate formalisation of this telling recorded; the theorem's main proof is formally verified (MN-VRF-000001)."},
-        "independent_reproduction": {"value": "present", "evidence_ref": "MN-PRF-000001", "note": "Reproduced in textbooks worldwide — but note this is a variant of Euclid's construction, not an independent route."},
-        "ai_contribution": {"value": "absent", "evidence_ref": null, "note": "None."}
-      },
-      "ai_contribution": {
-        "ai_discovery": {"value": "none", "agent_id": null, "evidence_ref": null, "note": "Absent."},
-        "ai_formalisation": {"value": "none", "agent_id": null, "evidence_ref": null, "note": "None recorded."},
-        "ai_verification": {"value": "none", "agent_id": null, "evidence_ref": null, "note": "None recorded."}
-      },
-      "ancestry_logical": [
-        {"title": "Definition of prime", "kind": "concept", "concept_id": "c-prime", "desc": "As in the main proof."},
-        {"title": "Assumption of a complete finite list", "kind": "concept", "concept_id": "c-contra", "desc": "Suppose the list of all primes is finite."},
-        {"title": "Construction of N", "kind": "concept", "concept_id": "c-prime", "desc": "N = (product of all of them) + 1."},
-        {"title": "Contradiction", "kind": "concept", "concept_id": "c-contra", "desc": "N has a prime divisor not on the list."},
-        {"title": "Theorem — Infinitude of Primes", "kind": "theorem", "theorem_id": "MN-THM-000001", "desc": "The conclusion."}
-      ],
-      "ancestry_historical": [{"when": "Modern era", "title": "Standard textbook telling", "desc": "The contradiction form becomes the version most textbooks teach."}],
-      "revision_history": [{"version": 1, "date": "2026-12-05", "by": "MN-AGT-000001", "reason": "Initial entry in the relational model (Step 1). Classed honestly as a variant of Euclid's construction, not an independent route — the prototype listed it as an alternative without that distinction.", "changes": "Created."}]
-    },
-    {
-      "id": "MN-PRF-000005",
-      "theorem_id": "MN-THM-000002",
-      "title": "Parity proof by contradiction — the main proof",
-      "route_class": "main",
-      "proof": [
-        "<strong>Suppose the opposite:</strong> that <span class='math'>√2 = p/q</span> for whole numbers p and q, written in lowest terms — the fraction fully cancelled down, so p and q share no common factor.",
-        "<strong>Square both sides:</strong> <span class='math'>p² = 2q²</span>. So p² is even, which forces <span class='math'>p itself to be even</span> — write p = 2r.",
-        "<strong>Substitute back:</strong> <span class='math'>(2r)² = 2q²</span>, so <span class='math'>q² = 2r²</span>. By the same argument, <span class='math'>q is even too</span>.",
-        "<strong>Contradiction:</strong> p and q are both even, so the fraction was never in lowest terms — it could have been cancelled by 2. That clashes with how we chose it.",
-        "<strong>So the supposition was impossible.</strong> No such fraction exists, and √2 is irrational. ∎"
-      ],
-      "mistakes": "The proof collapses without the “lowest terms” starting point — the contradiction comes precisely from the fraction being both fully reduced and reducible by 2. Forgetting that step is the most common error.",
-      "technique": "contradiction",
-      "author": "unknown",
-      "author_note": "Traditionally attributed to the Pythagoreans; no surviving document names the individual discoverer.",
-      "date": "Earliest surviving reference in Aristotle, Prior Analytics I.23 (c. 350 BCE)",
-      "publication_reference": ["MN-SRC-000004", "MN-SRC-000005"],
-      "source_url": ["http://fmwww.bc.edu/gross/MT007/NumSqrt2.html"],
-      "formalisation": "MN-FML-000002",
-      "verification_status": "verified",
-      "human_review_status": "unreviewed",
-      "status": "PROVED",
-      "evidence": {
-        "established_proof_in_literature": {"value": "present", "evidence_ref": "MN-SRC-000005", "note": "Preserved as a later interpolation in the Euclidean tradition (Elements, Book X, Appendix 27); earliest surviving reference in Aristotle, Prior Analytics I.23 (c. 350 BCE); in every standard number theory text since."},
-        "peer_reviewed_publication": {"value": "absent", "evidence_ref": null, "note": "Ancient result; it predates the modern journal system, so there is no peer-reviewed journal publication. Its authority is the literature record itself."},
-        "formal_lean_verification": {"value": "present", "evidence_ref": "MN-VRF-000002", "note": "Formalised in Mathlib as irrational_sqrt_two (Mathlib/NumberTheory/Real/Irrational.lean:139). Local MATHNET replay: VerifyClassics.lean type-checked it against the Mathlib v4.36.0 pre-built cache, exit 0, standard axioms only (propext, Classical.choice, Quot.sound); upstream proofs not recompiled from source. Separate from the core-Lean demonstration run in the Lean Centre."},
-        "independent_reproduction": {"value": "present", "evidence_ref": "MN-PRF-000006", "note": "Reproduced in textbooks and courses worldwide for centuries; one of the most re-taught proofs in mathematics. An independent route (unique factorisation) is on record as MN-PRF-000006."},
-        "ai_contribution": {"value": "absent", "evidence_ref": null, "note": "None in the discovery. The author is unknown and the attribution to the Pythagoreans is traditional, not a documented byline — this record shows the author as unknown rather than guessing."}
-      },
-      "ai_contribution": {
-        "ai_discovery": {"value": "none", "agent_id": null, "evidence_ref": null, "note": "Absent — ancient human result; exact discoverer unknown."},
-        "ai_formalisation": {"value": "none", "agent_id": null, "evidence_ref": null, "note": "Formalised versions exist in Lean/Mathlib — translation of an existing proof, not a new discovery."},
-        "ai_verification": {"value": "evidenced", "agent_id": "MN-AGT-000001", "evidence_ref": "MN-VRF-000002", "note": "The local MATHNET Lean replay (VerifyClassics.lean, 5 Dec 2026) was executed by a Muse AI subagent (Banzai) — an AI-run check of existing Mathlib formalisations, not an AI discovery and not an independent human review."}
-      },
-      "ancestry_logical": [
-        {"title": "Definition — rational number", "kind": "concept", "concept_id": "c-div", "desc": "A number that can be written as p/q with p, q whole numbers and q ≠ 0."},
-        {"title": "Definition — lowest terms", "kind": "concept", "concept_id": "c-div", "desc": "A fraction with no common factor left to cancel."},
-        {"title": "Lemma — if p² is even, p is even", "kind": "concept", "concept_id": "c-div", "desc": "A parity fact proved from the definitions of even and odd."},
-        {"title": "Method — proof by contradiction", "kind": "concept", "concept_id": "c-contra", "desc": "Assume the claim is false and show the assumption destroys itself."},
-        {"title": "Theorem — √2 is irrational", "kind": "theorem", "theorem_id": "MN-THM-000002", "desc": "The conclusion: no fraction equals √2."}
-      ],
-      "ancestry_historical": [
-        {"when": "Unknown date", "title": "Attribution to the Pythagoreans", "desc": "Tradition credits the Pythagorean school, but no surviving document names the individual discoverer. Shown as unknown — not guessed."},
-        {"when": "c. 300 BCE", "title": "Euclidean tradition, Elements Book X", "desc": "The proof survives through the Elements tradition; the version in some editions appears as Proposition 117, whose authenticity scholars have debated — the record keeps that uncertainty visible."},
-        {"when": "Modern era", "title": "Standard textbook proof", "desc": "The contradiction-and-parity proof above becomes the canonical classroom version."}
-      ],
-      "revision_history": [{"version": 1, "date": "2026-12-05", "by": "MN-AGT-000001", "reason": "Initial entry in the relational model (Step 1).", "changes": "Created."}]
-    },
-    {
-      "id": "MN-PRF-000006",
-      "theorem_id": "MN-THM-000002",
-      "title": "Proof using unique prime factorisation",
-      "route_class": "independent_route",
-      "proof": ["Write p² = 2q² and count how many times the prime 2 appears on each side. On the left it appears an even number of times (everything is squared), on the right an odd number of times. A number can't have both counts, so the equation is impossible. This route leans on the fundamental theorem of arithmetic — a heavier tool that was only proved much later, which is why its logical ancestry is longer even though the idea is quick."],
-      "mistakes": "",
-      "technique": "combinatorial",
-      "author": "unknown",
-      "author_note": "Standard number theory argument; no single traceable author.",
-      "date": "unknown",
-      "publication_reference": ["MN-SRC-000005"],
-      "source_url": ["http://fmwww.bc.edu/gross/MT007/NumSqrt2.html"],
-      "formalisation": null,
-      "verification_status": "not_attempted",
-      "human_review_status": "unreviewed",
-      "status": "PROVED",
-      "evidence": {
-        "established_proof_in_literature": {"value": "present", "evidence_ref": "MN-SRC-000005", "note": "Established in recognised literature: present (standard number theory)."},
-        "peer_reviewed_publication": {"value": "absent", "evidence_ref": null, "note": "Textbook literature, not a journal publication."},
-        "formal_lean_verification": {"value": "absent", "evidence_ref": null, "note": "No separate formalisation of this route recorded; the theorem's main proof is formally verified (MN-VRF-000002)."},
-        "independent_reproduction": {"value": "present", "evidence_ref": "MN-PRF-000005", "note": "Independent of the parity route. Note the dependency order differs from history: unique factorisation was formalised long after the parity proof existed."},
-        "ai_contribution": {"value": "absent", "evidence_ref": null, "note": "None."}
-      },
-      "ai_contribution": {
-        "ai_discovery": {"value": "none", "agent_id": null, "evidence_ref": null, "note": "Absent."},
-        "ai_formalisation": {"value": "none", "agent_id": null, "evidence_ref": null, "note": "None recorded."},
-        "ai_verification": {"value": "none", "agent_id": null, "evidence_ref": null, "note": "None recorded."}
-      },
-      "ancestry_logical": [
-        {"title": "Definition of prime", "kind": "concept", "concept_id": "c-prime", "desc": "As in the primes record."},
-        {"title": "Fundamental theorem of arithmetic (unique factorisation)", "kind": "text", "desc": "Every whole number factors uniquely into primes. NOTE: this is NOT a record in the collection — it is an unmodelled dependency. See model README gap note."},
-        {"title": "Count the factor 2 in p² = 2q²", "kind": "text", "desc": "Even count on the left, odd count on the right."},
-        {"title": "Contradiction", "kind": "concept", "concept_id": "c-contra", "desc": "A number can't have both counts."},
-        {"title": "Theorem — √2 is irrational", "kind": "theorem", "theorem_id": "MN-THM-000002", "desc": "The conclusion."}
-      ],
-      "ancestry_historical": [{"when": "unknown", "title": "Unique factorisation proof", "desc": "Standard number theory argument; date of first use unknown."}],
-      "revision_history": [{"version": 1, "date": "2026-12-05", "by": "MN-AGT-000001", "reason": "Initial entry in the relational model (Step 1). Formerly prose in the prototype's alternatives list; now a first-class proof record. Its reliance on unique factorisation is flagged as an unmodelled dependency.", "changes": "Created."}]
-    },
-    {
-      "id": "MN-PRF-000007",
-      "theorem_id": "MN-THM-000003",
-      "title": "Induction proof — the main proof",
-      "route_class": "main",
-      "proof": [
-        "<strong>Base case — check n = 1:</strong> the sum is just 1, and the formula gives <span class='math'>1 × 2 / 2 = 1</span>. It works at the start.",
-        "<strong>Induction step — assume it works for n = k:</strong> <span class='math'>1 + … + k = k(k + 1)/2</span>. This assumption is the “induction hypothesis”.",
-        "<strong>Add the next term, k + 1, to both sides:</strong> <span class='math'>1 + … + k + (k+1) = k(k+1)/2 + (k+1)</span>.",
-        "<strong>Tidy the right-hand side:</strong> <span class='math'>k(k+1)/2 + (k+1) = (k+1)(k+2)/2</span> — which is exactly the formula with n = k + 1.",
-        "<strong>Conclusion:</strong> the formula holds for 1, and whenever it holds for k it holds for k + 1 — so it holds for every positive whole number n. ∎"
-      ],
-      "mistakes": "Skipping the base case. The induction step alone proves nothing: a chain of “if it works here it works next” needs a verified first link, or the whole chain floats.",
-      "technique": "induction",
-      "author": "unknown",
-      "author_note": "Result known since antiquity; the induction proof is the standard modern form.",
-      "date": "Unknown for the original result",
-      "publication_reference": ["MN-SRC-000009"],
-      "source_url": ["https://www.cs.utexas.edu/~dnp/frege/the-sum-of-the-first-n-positive-integers.html"],
-      "formalisation": "MN-FML-000003",
-      "verification_status": "verified",
-      "human_review_status": "unreviewed",
-      "status": "PROVED",
-      "evidence": {
-        "established_proof_in_literature": {"value": "present", "evidence_ref": "MN-SRC-000009", "note": "A standard result in recognised literature; the closed form was known in antiquity and the induction proof is the canonical modern treatment."},
-        "peer_reviewed_publication": {"value": "absent", "evidence_ref": null, "note": "The result predates the modern journal system and lives in the textbook literature; there is no single peer-reviewed paper that “is” this theorem."},
-        "formal_lean_verification": {"value": "present", "evidence_ref": "MN-VRF-000003", "note": "Formalised in Mathlib as Finset.sum_range_id (Mathlib/Algebra/BigOperators/Intervals.lean:185): ∑ i ∈ range (n+1), i = (n+1) * n / 2. Local MATHNET replay: VerifyClassics.lean type-checked it against the Mathlib v4.36.0 pre-built cache, exit 0, standard axioms only (propext, Classical.choice, Quot.sound); upstream proofs not recompiled from source. Separate from the core-Lean demonstration run in the Lean Centre."},
-        "independent_reproduction": {"value": "present", "evidence_ref": "MN-PRF-000008", "note": "Reproduced in essentially every introductory proof course; the induction argument is a standard teaching proof. Independent routes on record: pairing (MN-PRF-000008) and the picture proof (MN-PRF-000009)."},
-        "ai_contribution": {"value": "absent", "evidence_ref": null, "note": "None claimed. The original discoverer is unknown and shown as unknown; the famous classroom anecdote about the young Gauss is a story, not a traceable proof record, so it is not used as evidence here."}
-      },
-      "ai_contribution": {
-        "ai_discovery": {"value": "none", "agent_id": null, "evidence_ref": null, "note": "Absent — ancient result, discoverer unknown."},
-        "ai_formalisation": {"value": "none", "agent_id": null, "evidence_ref": null, "note": "Formalised in Lean/Mathlib as a library result — translation of an existing result, not a discovery."},
-        "ai_verification": {"value": "evidenced", "agent_id": "MN-AGT-000001", "evidence_ref": "MN-VRF-000003", "note": "The local MATHNET Lean replay (VerifyClassics.lean, 5 Dec 2026) was executed by a Muse AI subagent (Banzai) — an AI-run check of existing Mathlib formalisations, not an AI discovery and not an independent human review."}
-      },
-      "ancestry_logical": [
-        {"title": "Definition — the sum 1 + … + n", "kind": "concept", "concept_id": "c-induct", "desc": "What is being calculated, for a general positive whole number n."},
-        {"title": "Principle — mathematical induction", "kind": "concept", "concept_id": "c-induct", "desc": "If a claim holds at n = 1, and holding at k forces it to hold at k + 1, it holds for all n."},
-        {"title": "Base case — n = 1", "kind": "concept", "concept_id": "c-induct", "desc": "The first link of the chain, checked directly."},
-        {"title": "Induction step — k to k + 1", "kind": "concept", "concept_id": "c-induct", "desc": "Pure algebra: add (k + 1) and rearrange into the formula's shape."},
-        {"title": "Theorem — sum formula", "kind": "theorem", "theorem_id": "MN-THM-000003", "desc": "The conclusion: the formula holds for every n."}
-      ],
-      "ancestry_historical": [
-        {"when": "Antiquity (exact date unknown)", "title": "The closed form is known", "desc": "Triangular-number results of this kind were known in the ancient world; no single traceable discoverer, so the record says unknown."},
-        {"when": "17th century onwards", "title": "Induction becomes a named, formal method", "desc": "Mathematicians such as Pascal made induction an explicit, rigorous proof technique — centuries after the result itself was known. Discovery order and logical order part company here."},
-        {"when": "Modern era", "title": "Standard first induction proof", "desc": "This becomes the classic first example used to teach induction."}
-      ],
-      "revision_history": [{"version": 1, "date": "2026-12-05", "by": "MN-AGT-000001", "reason": "Initial entry in the relational model (Step 1).", "changes": "Created."}]
-    },
-    {
-      "id": "MN-PRF-000008",
-      "theorem_id": "MN-THM-000003",
-      "title": "The pairing proof",
-      "route_class": "independent_route",
-      "proof": ["Write the sum forwards and backwards and add the two rows. Each column adds to n + 1, there are n columns, so twice the sum is n(n + 1). No induction needed — a completely different route to the same formula, resting on symmetry rather than a chain."],
-      "mistakes": "",
-      "technique": "combinatorial",
-      "author": "unknown",
-      "author_note": "Standard elementary argument; no single traceable author. The young-Gauss anecdote is not used as evidence.",
-      "date": "unknown",
-      "publication_reference": ["MN-SRC-000009"],
-      "source_url": ["https://www.cs.utexas.edu/~dnp/frege/the-sum-of-the-first-n-positive-integers.html"],
-      "formalisation": null,
-      "verification_status": "not_attempted",
-      "human_review_status": "unreviewed",
-      "status": "PROVED",
-      "evidence": {
-        "established_proof_in_literature": {"value": "present", "evidence_ref": "MN-SRC-000009", "note": "Established in recognised literature: present (standard elementary argument)."},
-        "peer_reviewed_publication": {"value": "absent", "evidence_ref": null, "note": "Textbook literature, not a journal publication."},
-        "formal_lean_verification": {"value": "absent", "evidence_ref": null, "note": "No separate formalisation of this route recorded; the theorem's main proof is formally verified (MN-VRF-000003)."},
-        "independent_reproduction": {"value": "present", "evidence_ref": "MN-PRF-000007", "note": "Independent of the induction route. Its ancestry is shorter than the induction proof's — a good example of two routes with different logical foundations."},
-        "ai_contribution": {"value": "absent", "evidence_ref": null, "note": "None."}
-      },
-      "ai_contribution": {
-        "ai_discovery": {"value": "none", "agent_id": null, "evidence_ref": null, "note": "Absent."},
-        "ai_formalisation": {"value": "none", "agent_id": null, "evidence_ref": null, "note": "None recorded."},
-        "ai_verification": {"value": "none", "agent_id": null, "evidence_ref": null, "note": "None recorded."}
-      },
-      "ancestry_logical": [
-        {"title": "Definition of the sum", "kind": "text", "desc": "The sum 1 + … + n."},
-        {"title": "Write it in reverse", "kind": "text", "desc": "The same sum written backwards."},
-        {"title": "Pair terms (1+n), (2+(n−1)), …", "kind": "text", "desc": "Each pair totals n+1."},
-        {"title": "2S = n(n+1)", "kind": "text", "desc": "Adding the two rows."},
-        {"title": "Theorem — sum formula", "kind": "theorem", "theorem_id": "MN-THM-000003", "desc": "The conclusion."}
-      ],
-      "ancestry_historical": [{"when": "unknown", "title": "Pairing proof", "desc": "Standard elementary argument; date of first use unknown."}],
-      "revision_history": [{"version": 1, "date": "2026-12-05", "by": "MN-AGT-000001", "reason": "Initial entry in the relational model (Step 1). Formerly prose in the prototype's alternatives list; now a first-class proof record.", "changes": "Created."}]
-    },
-    {
-      "id": "MN-PRF-000009",
-      "theorem_id": "MN-THM-000003",
-      "title": "The picture proof (triangular numbers)",
-      "route_class": "independent_route",
-      "proof": ["Stack rows of 1, 2, 3, …, n dots into a triangle. Two copies of the triangle fit together into an n by (n + 1) rectangle, so one triangle holds n(n + 1)/2 dots. This is an illustrative geometric argument — a genuine proof idea, presented as a diagram rather than algebra."],
-      "mistakes": "",
-      "technique": "construction",
-      "author": "unknown",
-      "author_note": "Standard elementary visual argument; no single traceable author.",
-      "date": "unknown",
-      "publication_reference": ["MN-SRC-000009"],
-      "source_url": ["https://www.cs.utexas.edu/~dnp/frege/the-sum-of-the-first-n-positive-integers.html"],
-      "formalisation": null,
-      "verification_status": "not_attempted",
-      "human_review_status": "unreviewed",
-      "status": "PROVED",
-      "evidence": {
-        "established_proof_in_literature": {"value": "present", "evidence_ref": "MN-SRC-000009", "note": "Established as an elementary visual argument in the literature: present. Classified in MATHNET as an exact construction for this finite case, not a mere illustration — the counting is exact."},
-        "peer_reviewed_publication": {"value": "absent", "evidence_ref": null, "note": "Textbook literature, not a journal publication."},
-        "formal_lean_verification": {"value": "absent", "evidence_ref": null, "note": "No separate formalisation of this route recorded; the theorem's main proof is formally verified (MN-VRF-000003)."},
-        "independent_reproduction": {"value": "present", "evidence_ref": "MN-PRF-000007", "note": "Independent of the induction and pairing routes."},
-        "ai_contribution": {"value": "absent", "evidence_ref": null, "note": "None."}
-      },
-      "ai_contribution": {
-        "ai_discovery": {"value": "none", "agent_id": null, "evidence_ref": null, "note": "Absent."},
-        "ai_formalisation": {"value": "none", "agent_id": null, "evidence_ref": null, "note": "None recorded."},
-        "ai_verification": {"value": "none", "agent_id": null, "evidence_ref": null, "note": "None recorded."}
-      },
-      "ancestry_logical": [
-        {"title": "Triangular arrangement of dots", "kind": "text", "desc": "Rows of 1, 2, 3, …, n dots."},
-        {"title": "Two copies form a rectangle", "kind": "text", "desc": "An n by (n + 1) rectangle."},
-        {"title": "Rectangle has n(n+1) dots", "kind": "text", "desc": "Exact counting."},
-        {"title": "Theorem — sum formula", "kind": "theorem", "theorem_id": "MN-THM-000003", "desc": "One triangle has n(n+1)/2 dots."}
-      ],
-      "ancestry_historical": [{"when": "unknown", "title": "Picture proof", "desc": "Standard elementary visual argument; date of first use unknown."}],
-      "revision_history": [{"version": 1, "date": "2026-12-05", "by": "MN-AGT-000001", "reason": "Initial entry in the relational model (Step 1). Formerly prose in the prototype's alternatives list; now a first-class proof record.", "changes": "Created."}]
-    },
-    {
-      "id": "MN-PRF-000010",
-      "theorem_id": "MN-THM-000004",
-      "title": "Euclid's windmill proof (Elements I.47) — the main proof",
-      "route_class": "main",
-      "proof": [
-        "<strong>Set up the figure:</strong> a right-angled triangle with squares built outward on all three sides — Euclid's famous “windmill” diagram.",
-        "<strong>Draw the altitude line</strong> from the right angle straight through the square on the hypotenuse, splitting that big square into two rectangles.",
-        "<strong>Show two triangles are congruent</strong> (same size and shape) using the side-angle-side criterion established earlier in Book I.",
-        "<strong>Convert congruence into areas:</strong> each small square is shown to have exactly the same area as one of the two rectangles inside the big square.",
-        "<strong>Add the pieces:</strong> the two small squares together fill the big square exactly — <span class='math'>a² + b² = c²</span>. ∎"
-      ],
-      "mistakes": "Assuming the theorem while proving it — for example, using coordinates and the distance formula, which is itself built on Pythagoras. Euclid's route carefully uses only results proved earlier in Book I.",
-      "technique": "construction",
-      "author": ["MN-CON-000001"],
-      "date": "c. 300 BCE",
-      "publication_reference": ["MN-SRC-000002", "MN-SRC-000003"],
-      "source_url": ["https://webspace.ship.edu/mrcohe/inside-out/vu1/d_joyce/elements/bookI/propI47.html"],
-      "formalisation": "MN-FML-000004",
-      "verification_status": "verified",
-      "human_review_status": "unreviewed",
-      "status": "PROVED",
-      "evidence": {
-        "established_proof_in_literature": {"value": "present", "evidence_ref": "MN-SRC-000002", "note": "Euclid's Elements, Book I, Propositions 47–48 — the capstone of Book I and one of the most famous proofs ever written."},
-        "peer_reviewed_publication": {"value": "absent", "evidence_ref": null, "note": "Predates the modern journal system; its standing rests on the literature record, not journal review."},
-        "formal_lean_verification": {"value": "present", "evidence_ref": "MN-VRF-000004", "note": "Formalised in Mathlib's geometry library as EuclideanGeometry.dist_sq_eq_dist_sq_add_dist_sq_iff_angle_eq_pi_div_two (Mathlib/Geometry/Euclidean/Angle/Unoriented/RightAngle.lean:326): for three points in a real Euclidean space, the squared distances satisfy dist p₁ p₃² = dist p₁ p₂² + dist p₃ p₂² exactly when the angle at p₂ is π/2. A vector inner-product form (norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero, Mathlib/Analysis/InnerProductSpace/Basic.lean:579) was also type-checked. Local MATHNET replay: exit 0, standard axioms only (propext, Classical.choice, Quot.sound); upstream proofs not recompiled from source. Separate from the core-Lean demonstration run in the Lean Centre."},
-        "independent_reproduction": {"value": "present", "evidence_ref": "MN-PRF-000011", "note": "Hundreds of distinct proofs have been published over the centuries — one of the most independently re-proved results in all of mathematics. Independent routes on record: rearrangement (MN-PRF-000011) and similar triangles (MN-PRF-000012)."},
-        "ai_contribution": {"value": "absent", "evidence_ref": null, "note": "None in the original result. The theorem was known in several ancient cultures before Euclid; this record credits Euclid's traceable proof and shows earlier knowledge honestly rather than naming an inventor who can't be traced."}
-      },
-      "ai_contribution": {
-        "ai_discovery": {"value": "none", "agent_id": null, "evidence_ref": null, "note": "Absent — ancient human result, known in several cultures."},
-        "ai_formalisation": {"value": "none", "agent_id": null, "evidence_ref": null, "note": "Formalised in Lean/Mathlib geometry — translation of an existing theorem, not a discovery."},
-        "ai_verification": {"value": "evidenced", "agent_id": "MN-AGT-000001", "evidence_ref": "MN-VRF-000004", "note": "The local MATHNET Lean replay (VerifyClassics.lean, 5 Dec 2026) was executed by a Muse AI subagent (Banzai) — an AI-run check of existing Mathlib formalisations, not an AI discovery and not an independent human review."}
-      },
-      "ancestry_logical": [
-        {"title": "Definitions — right angle, square, area", "kind": "concept", "concept_id": "c-right", "desc": "Book I's opening definitions: what a right angle is, and what “the square on a side” means."},
-        {"title": "Earlier Book I results — congruence criteria", "kind": "concept", "concept_id": "c-right", "desc": "Side-angle-side congruence (I.4) and related results, proved before this point in the book."},
-        {"title": "Earlier Book I results — parallelograms and areas", "kind": "concept", "concept_id": "c-right", "desc": "Results on equal areas (I.35–I.41) that let Euclid trade shapes for areas."},
-        {"title": "Construction — the windmill figure", "kind": "concept", "concept_id": "c-right", "desc": "Squares on all three sides, plus the line splitting the hypotenuse square."},
-        {"title": "Theorem — I.47, a² + b² = c²", "kind": "theorem", "theorem_id": "MN-THM-000004", "desc": "The conclusion, placed by Euclid as the capstone of Book I precisely because so much of the book feeds into it."}
-      ],
-      "ancestry_historical": [
-        {"when": "Before Euclid (dates vary by culture)", "title": "The relationship is known and used", "desc": "Several ancient cultures knew and used the relationship for practical measurement. Specific claims are hard to trace to a single document, so this record doesn't pin the discovery on one person or date."},
-        {"when": "c. 300 BCE", "title": "Euclid, Elements Book I, Proposition 47", "desc": "The earliest surviving complete, traceable proof in the Euclidean record."},
-        {"when": "Later centuries", "title": "Hundreds of alternative proofs", "desc": "Rearrangement, similarity and algebraic proofs accumulate — the theorem becomes the most re-proved result in the collection."}
-      ],
-      "revision_history": [{"version": 1, "date": "2026-12-05", "by": "MN-AGT-000001", "reason": "Initial entry in the relational model (Step 1).", "changes": "Created."}]
-    },
-    {
-      "id": "MN-PRF-000011",
-      "theorem_id": "MN-THM-000004",
-      "title": "The rearrangement (dissection) proof",
-      "route_class": "independent_route",
-      "proof": ["Take four copies of the triangle and arrange them inside a square of side a + b, leaving a tilted square of area c² in the middle. Rearrange the same four triangles and the leftover area is a² + b² instead. Same pieces, same total — so c² = a² + b². Its ancestry rests on area conservation, not on Euclid's congruence chain."],
-      "mistakes": "",
-      "technique": "construction",
-      "author": "unknown",
-      "author_note": "Classic dissection argument; no single traceable author.",
-      "date": "unknown",
-      "publication_reference": ["MN-SRC-000002"],
-      "source_url": ["https://webspace.ship.edu/mrcohe/inside-out/vu1/d_joyce/elements/bookI/propI47.html"],
-      "formalisation": null,
-      "verification_status": "not_attempted",
-      "human_review_status": "unreviewed",
-      "status": "PROVED",
-      "evidence": {
-        "established_proof_in_literature": {"value": "present", "evidence_ref": "MN-SRC-000002", "note": "Established in recognised literature: present (a classic dissection argument, presented in many sources). Independent reproduction: present. Classified here as an exact construction — the area bookkeeping is exact, not approximate."},
-        "peer_reviewed_publication": {"value": "absent", "evidence_ref": null, "note": "Textbook literature, not a journal publication."},
-        "formal_lean_verification": {"value": "absent", "evidence_ref": null, "note": "No separate formalisation of this route recorded; the theorem's main proof is formally verified (MN-VRF-000004)."},
-        "independent_reproduction": {"value": "present", "evidence_ref": "MN-PRF-000010", "note": "Independent of Euclid's windmill route."},
-        "ai_contribution": {"value": "absent", "evidence_ref": null, "note": "None."}
-      },
-      "ai_contribution": {
-        "ai_discovery": {"value": "none", "agent_id": null, "evidence_ref": null, "note": "Absent."},
-        "ai_formalisation": {"value": "none", "agent_id": null, "evidence_ref": null, "note": "None recorded."},
-        "ai_verification": {"value": "none", "agent_id": null, "evidence_ref": null, "note": "None recorded."}
-      },
-      "ancestry_logical": [
-        {"title": "Area of a square", "kind": "concept", "concept_id": "c-right", "desc": "Area bookkeeping."},
-        {"title": "Four congruent copies of the triangle", "kind": "text", "desc": "Arranged inside a square of side a + b."},
-        {"title": "Two arrangements with equal leftover area", "kind": "text", "desc": "First arrangement leaves c²; second leaves a² + b²."},
-        {"title": "Theorem — a² + b² = c²", "kind": "theorem", "theorem_id": "MN-THM-000004", "desc": "The conclusion."}
-      ],
-      "ancestry_historical": [{"when": "unknown", "title": "Rearrangement proof", "desc": "Classic dissection argument; date of first use unknown."}],
-      "revision_history": [{"version": 1, "date": "2026-12-05", "by": "MN-AGT-000001", "reason": "Initial entry in the relational model (Step 1). Formerly prose in the prototype's alternatives list; now a first-class proof record.", "changes": "Created."}]
-    },
-    {
-      "id": "MN-PRF-000012",
-      "theorem_id": "MN-THM-000004",
-      "title": "The similar-triangles proof",
-      "route_class": "independent_route",
-      "proof": ["Drop a perpendicular from the right angle to the hypotenuse. It splits the triangle into two smaller triangles, each similar to the original. Writing the proportions out and adding gives a² + b² = c². Short and algebraic, but it rests on the theory of similarity, which Euclid only develops in Book VI — so logically it depends on more machinery than I.47, even though it reads more simply."],
-      "mistakes": "",
-      "technique": "analytic",
-      "author": "unknown",
-      "author_note": "Standard proof; no single traceable author.",
-      "date": "unknown",
-      "publication_reference": ["MN-SRC-000002"],
-      "source_url": ["https://webspace.ship.edu/mrcohe/inside-out/vu1/d_joyce/elements/bookI/propI47.html"],
-      "formalisation": null,
-      "verification_status": "not_attempted",
-      "human_review_status": "unreviewed",
-      "status": "PROVED",
-      "evidence": {
-        "established_proof_in_literature": {"value": "present", "evidence_ref": "MN-SRC-000002", "note": "Established in recognised literature: present (standard proof). Independent reproduction: present. A clear case where the simpler-looking route has the deeper logical ancestry."},
-        "peer_reviewed_publication": {"value": "absent", "evidence_ref": null, "note": "Textbook literature, not a journal publication."},
-        "formal_lean_verification": {"value": "absent", "evidence_ref": null, "note": "No separate formalisation of this route recorded; the theorem's main proof is formally verified (MN-VRF-000004)."},
-        "independent_reproduction": {"value": "present", "evidence_ref": "MN-PRF-000010", "note": "Independent of Euclid's windmill route."},
-        "ai_contribution": {"value": "absent", "evidence_ref": null, "note": "None."}
-      },
-      "ai_contribution": {
-        "ai_discovery": {"value": "none", "agent_id": null, "evidence_ref": null, "note": "Absent."},
-        "ai_formalisation": {"value": "none", "agent_id": null, "evidence_ref": null, "note": "None recorded."},
-        "ai_verification": {"value": "none", "agent_id": null, "evidence_ref": null, "note": "None recorded."}
-      },
-      "ancestry_logical": [
-        {"title": "Definition of similar triangles", "kind": "text", "desc": "Euclid's Book VI theory of similarity. NOTE: Book VI similarity theory is NOT a record in the collection — it is an unmodelled dependency. See model README gap note."},
-        {"title": "Altitude to the hypotenuse", "kind": "text", "desc": "Drops a perpendicular from the right angle."},
-        {"title": "Two similarity relations", "kind": "text", "desc": "Each smaller triangle is similar to the original."},
-        {"title": "Add the relations", "kind": "text", "desc": "Writing the proportions out and adding."},
-        {"title": "Theorem — a² + b² = c²", "kind": "theorem", "theorem_id": "MN-THM-000004", "desc": "The conclusion."}
-      ],
-      "ancestry_historical": [{"when": "unknown", "title": "Similar-triangles proof", "desc": "Standard proof; date of first use unknown."}],
-      "revision_history": [{"version": 1, "date": "2026-12-05", "by": "MN-AGT-000001", "reason": "Initial entry in the relational model (Step 1). Formerly prose in the prototype's alternatives list; now a first-class proof record. Its reliance on Book VI similarity theory is flagged as an unmodelled dependency.", "changes": "Created."}]
+     "version": 1,
+     "date": "2026-12-05",
+     "by": "MN-AGT-000001",
+     "reason": "Initial entry in the relational model (Step 1).",
+     "changes": "Created."
     }
-  ],
-  "formal_proofs": [
+   ]
+  },
+  {
+   "id": "MN-PTH-000003",
+   "title": "Level 3 — Intermediate Proof Techniques",
+   "discipline": "algebra",
+   "level": 3,
+   "steps": [
+    "MN-THM-000002",
+    "MN-THM-000003"
+   ],
+   "prerequisites": [
+    "MN-PTH-000002"
+   ],
+   "author": [
+    "MN-CON-000001"
+   ],
+   "status": "PROVED",
+   "revision_history": [
     {
-      "id": "MN-FML-000001",
-      "proof_id": "MN-PRF-000001",
-      "lean_source": "example : { p : ℕ | Nat.Prime p }.Infinite := Nat.infinite_setOfPred_prime",
-      "mathlib_declaration": "Nat.infinite_setOfPred_prime",
-      "mathlib_file": "Mathlib/Data/Nat/PrimeFin.lean",
-      "mathlib_line": 27,
-      "mathlib_line_note": "Nat.infinite_setOf_prime is a deprecated alias of it, line 30, since 2026-07-09.",
-      "lean_version": "4.36.0",
-      "mathlib_version": "v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)",
-      "dependencies": ["Mathlib v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)"],
-      "verification_logs": ["MN-VRF-000001"],
-      "verification_status": "verified",
-      "axioms_used": ["propext", "Classical.choice", "Quot.sound"],
-      "author": ["MN-AGT-000001"],
-      "author_note": "Formalisation written by a Muse AI subagent (Banzai) as an exact application of the named Mathlib declaration — translation of an existing result, not a discovery.",
-      "date": "2026-12-05",
-      "status": "FORMALLY VERIFIED",
-      "revision_history": [{"version": 1, "date": "2026-12-05", "by": "MN-AGT-000001", "reason": "Initial entry in the relational model (Step 1).", "changes": "Created."}]
-    },
-    {
-      "id": "MN-FML-000002",
-      "proof_id": "MN-PRF-000005",
-      "lean_source": "example : Irrational (Real.sqrt 2) := irrational_sqrt_two",
-      "mathlib_declaration": "irrational_sqrt_two",
-      "mathlib_file": "Mathlib/NumberTheory/Real/Irrational.lean",
-      "mathlib_line": 139,
-      "lean_version": "4.36.0",
-      "mathlib_version": "v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)",
-      "dependencies": ["Mathlib v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)"],
-      "verification_logs": ["MN-VRF-000002"],
-      "verification_status": "verified",
-      "axioms_used": ["propext", "Classical.choice", "Quot.sound"],
-      "author": ["MN-AGT-000001"],
-      "date": "2026-12-05",
-      "status": "FORMALLY VERIFIED",
-      "revision_history": [{"version": 1, "date": "2026-12-05", "by": "MN-AGT-000001", "reason": "Initial entry in the relational model (Step 1).", "changes": "Created."}]
-    },
-    {
-      "id": "MN-FML-000003",
-      "proof_id": "MN-PRF-000007",
-      "lean_source": "example (n : ℕ) : (∑ i ∈ Finset.range (n + 1), i) = (n + 1) * n / 2 := Finset.sum_range_id (n + 1)",
-      "mathlib_declaration": "Finset.sum_range_id",
-      "mathlib_file": "Mathlib/Algebra/BigOperators/Intervals.lean",
-      "mathlib_line": 185,
-      "mathlib_line_note": "The doubled form Finset.sum_range_id_mul_two is the same file, line 175; it states (∑ i ∈ range n, i) * 2 = n * (n - 1) and is NOT the /2 form.",
-      "lean_version": "4.36.0",
-      "mathlib_version": "v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)",
-      "dependencies": ["Mathlib v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)"],
-      "verification_logs": ["MN-VRF-000003"],
-      "verification_status": "verified",
-      "axioms_used": ["propext", "Classical.choice", "Quot.sound"],
-      "author": ["MN-AGT-000001"],
-      "date": "2026-12-05",
-      "status": "FORMALLY VERIFIED",
-      "revision_history": [{"version": 1, "date": "2026-12-05", "by": "MN-AGT-000001", "reason": "Initial entry in the relational model (Step 1).", "changes": "Created."}]
-    },
-    {
-      "id": "MN-FML-000004",
-      "proof_id": "MN-PRF-000010",
-      "lean_source": "example {V P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P] [NormedAddTorsor V P] (p₁ p₂ p₃ : P) : dist p₁ p₃ * dist p₁ p₃ = dist p₁ p₂ * dist p₁ p₂ + dist p₃ p₂ * dist p₃ p₂ ↔ EuclideanGeometry.angle p₁ p₂ p₃ = Real.pi / 2 := EuclideanGeometry.dist_sq_eq_dist_sq_add_dist_sq_iff_angle_eq_pi_div_two p₁ p₂ p₃",
-      "mathlib_declaration": "EuclideanGeometry.dist_sq_eq_dist_sq_add_dist_sq_iff_angle_eq_pi_div_two",
-      "mathlib_file": "Mathlib/Geometry/Euclidean/Angle/Unoriented/RightAngle.lean",
-      "mathlib_line": 326,
-      "lean_version": "4.36.0",
-      "mathlib_version": "v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)",
-      "dependencies": ["Mathlib v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)"],
-      "verification_logs": ["MN-VRF-000004"],
-      "verification_status": "verified",
-      "axioms_used": ["propext", "Classical.choice", "Quot.sound"],
-      "author": ["MN-AGT-000001"],
-      "date": "2026-12-05",
-      "status": "FORMALLY VERIFIED",
-      "revision_history": [{"version": 1, "date": "2026-12-05", "by": "MN-AGT-000001", "reason": "Initial entry in the relational model (Step 1). Geometry iff form; real Euclidean space, not just a plane.", "changes": "Created."}]
-    },
-    {
-      "id": "MN-FML-000005",
-      "proof_id": "MN-PRF-000010",
-      "lean_source": "example {𝕜 E : Type*} [RCLike 𝕜] [SeminormedAddCommGroup E] [InnerProductSpace 𝕜 E] (x y : E) (h : inner 𝕜 x y = 0) : ‖x + y‖ * ‖x + y‖ = ‖x‖ * ‖x‖ + ‖y‖ * ‖y‖ := norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero x y h",
-      "mathlib_declaration": "norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero",
-      "mathlib_file": "Mathlib/Analysis/InnerProductSpace/Basic.lean",
-      "mathlib_line": 579,
-      "mathlib_line_note": "Mathlib doc comment: 'Pythagorean theorem, vector inner product form.' Hypothesis written as inner 𝕜 x y = 0 because the ⟨x, y⟩ notation is scoped.",
-      "lean_version": "4.36.0",
-      "mathlib_version": "v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)",
-      "dependencies": ["Mathlib v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)"],
-      "verification_logs": ["MN-VRF-000005"],
-      "verification_status": "verified",
-      "axioms_used": ["propext", "Classical.choice", "Quot.sound"],
-      "author": ["MN-AGT-000001"],
-      "date": "2026-12-05",
-      "status": "FORMALLY VERIFIED",
-      "revision_history": [{"version": 1, "date": "2026-12-05", "by": "MN-AGT-000001", "reason": "Initial entry in the relational model (Step 1). Vector inner-product form, kept alongside the geometry iff form.", "changes": "Created."}]
+     "version": 1,
+     "date": "2026-12-05",
+     "by": "MN-AGT-000001",
+     "reason": "Initial entry in the relational model (Step 1). Levels 4–6 do not exist yet — no pathway may point at unadmitted material.",
+     "changes": "Created."
     }
-  ],
-  "verification_runs": [
-    {
-      "id": "MN-VRF-000001",
-      "formal_proof_id": "MN-FML-000001",
-      "formal_proof_version": 1,
-      "environment": {"lean_toolchain": "4.36.0", "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842", "manifest": "VerifyClassics.lean, SHA-256 ad407d7b1531ed2e4e88b365fbf8bd045268c0411b3363822bcaeaa8ae1c8bbf", "worker": "local MATHNET replay, Muse AI subagent (Banzai)"},
-      "build_result": "success",
-      "axioms": ["propext", "Classical.choice", "Quot.sound"],
-      "assumptions": [],
-      "log": "lake env lean Leantest/VerifyClassics.lean, exit 0 (~17:46 UTC 5 Dec 2026); lake build Leantest.VerifyClassics, exit 0, 4,709 jobs (~17:47 UTC). Full logs in 03-lean-test.md §6.3–§6.4. Boundary: type-checked against the Mathlib v4.36.0 pre-built .olean cache; upstream proofs not recompiled from source.",
-      "log_hash": "not recorded as a separate hash — see 03-lean-test.md §6 for the full logs",
-      "timestamp": "2026-12-05T17:46:00Z",
-      "worker_id": "muse-subagent-banzai",
-      "duration_seconds": 55.8,
-      "status": "FORMALLY VERIFIED"
-    },
-    {
-      "id": "MN-VRF-000002",
-      "formal_proof_id": "MN-FML-000002",
-      "formal_proof_version": 1,
-      "environment": {"lean_toolchain": "4.36.0", "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842", "manifest": "VerifyClassics.lean, SHA-256 ad407d7b1531ed2e4e88b365fbf8bd045268c0411b3363822bcaeaa8ae1c8bbf", "worker": "local MATHNET replay, Muse AI subagent (Banzai)"},
-      "build_result": "success",
-      "axioms": ["propext", "Classical.choice", "Quot.sound"],
-      "assumptions": [],
-      "log": "Same run as MN-VRF-000001 (all five declarations type-checked in one VerifyClassics.lean run).",
-      "log_hash": "not recorded as a separate hash — see 03-lean-test.md §6",
-      "timestamp": "2026-12-05T17:46:00Z",
-      "worker_id": "muse-subagent-banzai",
-      "duration_seconds": 55.8,
-      "status": "FORMALLY VERIFIED"
-    },
-    {
-      "id": "MN-VRF-000003",
-      "formal_proof_id": "MN-FML-000003",
-      "formal_proof_version": 1,
-      "environment": {"lean_toolchain": "4.36.0", "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842", "manifest": "VerifyClassics.lean, SHA-256 ad407d7b1531ed2e4e88b365fbf8bd045268c0411b3363822bcaeaa8ae1c8bbf", "worker": "local MATHNET replay, Muse AI subagent (Banzai)"},
-      "build_result": "success",
-      "axioms": ["propext", "Classical.choice", "Quot.sound"],
-      "assumptions": [],
-      "log": "Same run as MN-VRF-000001 (all five declarations type-checked in one VerifyClassics.lean run).",
-      "log_hash": "not recorded as a separate hash — see 03-lean-test.md §6",
-      "timestamp": "2026-12-05T17:46:00Z",
-      "worker_id": "muse-subagent-banzai",
-      "duration_seconds": 55.8,
-      "status": "FORMALLY VERIFIED"
-    },
-    {
-      "id": "MN-VRF-000004",
-      "formal_proof_id": "MN-FML-000004",
-      "formal_proof_version": 1,
-      "environment": {"lean_toolchain": "4.36.0", "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842", "manifest": "VerifyClassics.lean, SHA-256 ad407d7b1531ed2e4e88b365fbf8bd045268c0411b3363822bcaeaa8ae1c8bbf", "worker": "local MATHNET replay, Muse AI subagent (Banzai)"},
-      "build_result": "success",
-      "axioms": ["propext", "Classical.choice", "Quot.sound"],
-      "assumptions": [],
-      "log": "Same run as MN-VRF-000001 (all five declarations type-checked in one VerifyClassics.lean run).",
-      "log_hash": "not recorded as a separate hash — see 03-lean-test.md §6",
-      "timestamp": "2026-12-05T17:46:00Z",
-      "worker_id": "muse-subagent-banzai",
-      "duration_seconds": 55.8,
-      "status": "FORMALLY VERIFIED"
-    },
-    {
-      "id": "MN-VRF-000005",
-      "formal_proof_id": "MN-FML-000005",
-      "formal_proof_version": 1,
-      "environment": {"lean_toolchain": "4.36.0", "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842", "manifest": "VerifyClassics.lean, SHA-256 ad407d7b1531ed2e4e88b365fbf8bd045268c0411b3363822bcaeaa8ae1c8bbf", "worker": "local MATHNET replay, Muse AI subagent (Banzai)"},
-      "build_result": "success",
-      "axioms": ["propext", "Classical.choice", "Quot.sound"],
-      "assumptions": [],
-      "log": "Same run as MN-VRF-000001 (all five declarations type-checked in one VerifyClassics.lean run).",
-      "log_hash": "not recorded as a separate hash — see 03-lean-test.md §6",
-      "timestamp": "2026-12-05T17:46:00Z",
-      "worker_id": "muse-subagent-banzai",
-      "duration_seconds": 55.8,
-      "status": "FORMALLY VERIFIED"
-    },
-    {
-      "id": "MN-VRF-000006",
-      "formal_proof_id": null,
-      "formal_proof_version": 0,
-      "environment": {"lean_toolchain": "4.36.0", "mathlib_rev": "none — core Lean only, no Mathlib", "manifest": "Test.lean (four trivial core-Lean smoke-test theorems)", "worker": "local run, Muse AI subagent (Banzai)"},
-      "build_result": "success",
-      "axioms": [],
-      "assumptions": [],
-      "log": "lean Test.lean, exit 0, 5 Dec 2026 16:35:58 UTC; lake build 11/11 jobs, exit 0. Full record in 03-lean-test.md §2. This run proves only the four smoke-test lemmas (2+2=4, 3 ∣ 12, a+b=b+a, 1+2+3=6) — it is NOT a verification of any collection theorem.",
-      "log_hash": "not recorded as a separate hash — see 03-lean-test.md §2",
-      "timestamp": "2026-12-05T16:35:58Z",
-      "worker_id": "muse-subagent-banzai",
-      "duration_seconds": 0,
-      "status": "FORMALLY VERIFIED",
-      "note": "Kept as a separate run record so the smoke test is never confused with the VerifyClassics runs (MN-VRF-000001–000005)."
-    }
-  ],
-  "dependencies": [
-    {
-      "id": "MN-DEP-000001",
-      "from_id": "MN-THM-000001",
-      "from_kind": "theorem",
-      "to_id": "c-prime",
-      "to_kind": "concept",
-      "relationship": "depends_on",
-      "date_established": "c. 300 BCE",
-      "author": ["MN-CON-000001"],
-      "source": "MN-SRC-000001",
-      "confidence": "traced",
-      "notes": "The proof's first step defines a prime; the definition is in Elements Book VII material, used here via IX.20."
-    },
-    {
-      "id": "MN-DEP-000002",
-      "from_id": "MN-THM-000001",
-      "from_kind": "theorem",
-      "to_id": "c-div",
-      "to_kind": "concept",
-      "relationship": "uses_definition",
-      "date_established": "c. 300 BCE",
-      "author": ["MN-CON-000001"],
-      "source": "MN-SRC-000001",
-      "confidence": "traced",
-      "notes": "Divisibility is used throughout the construction (q divides the product, q divides N, so q divides 1)."
-    },
-    {
-      "id": "MN-DEP-000003",
-      "from_id": "MN-THM-000002",
-      "from_kind": "theorem",
-      "to_id": "c-div",
-      "to_kind": "concept",
-      "relationship": "uses_definition",
-      "date_established": "c. 350 BCE",
-      "author": "unknown",
-      "source": "MN-SRC-000004",
-      "confidence": "traced",
-      "notes": "The parity argument (p² even forces p even; lowest terms) is the whole proof."
-    },
-    {
-      "id": "MN-DEP-000004",
-      "from_id": "MN-THM-000002",
-      "from_kind": "theorem",
-      "to_id": "c-contra",
-      "to_kind": "concept",
-      "relationship": "proves_using",
-      "date_established": "c. 350 BCE",
-      "author": "unknown",
-      "source": "MN-SRC-000004",
-      "confidence": "traced",
-      "notes": "Aristotle I.23 describes this proof as the example of arguing per impossibile (from impossibility)."
-    },
-    {
-      "id": "MN-DEP-000005",
-      "from_id": "MN-THM-000001",
-      "from_kind": "theorem",
-      "to_id": "c-contra",
-      "to_kind": "concept",
-      "relationship": "proves_using",
-      "date_established": "unknown",
-      "author": "unknown",
-      "source": "MN-SRC-000010",
-      "confidence": "inferred_from_source",
-      "notes": "Applies to the modern contradiction telling (MN-PRF-000004), which re-dresses Euclid's construction as a proof by contradiction. Confidence is inferred, not traced, because the contradiction framing is a modern textbook re-dressing, not Euclid's own wording."
-    },
-    {
-      "id": "MN-DEP-000006",
-      "from_id": "MN-THM-000003",
-      "from_kind": "theorem",
-      "to_id": "c-induct",
-      "to_kind": "concept",
-      "relationship": "proves_using",
-      "date_established": "unknown",
-      "author": "unknown",
-      "source": "MN-SRC-000009",
-      "confidence": "traced",
-      "notes": "The induction principle (base case + step) is the method of the main proof."
-    },
-    {
-      "id": "MN-DEP-000007",
-      "from_id": "MN-THM-000004",
-      "from_kind": "theorem",
-      "to_id": "c-right",
-      "to_kind": "concept",
-      "relationship": "depends_on",
-      "date_established": "c. 300 BCE",
-      "author": ["MN-CON-000001"],
-      "source": "MN-SRC-000002",
-      "confidence": "traced",
-      "notes": "Right angle, square and area definitions from Book I, plus the earlier Book I congruence and area results (I.4, I.35–I.41)."
-    },
-    {
-      "id": "MN-DEP-000008",
-      "from_id": "MN-THM-000002",
-      "from_kind": "theorem",
-      "to_id": "MN-THM-000004",
-      "to_kind": "theorem",
-      "relationship": "depends_on",
-      "date_established": "c. 350 BCE",
-      "author": "unknown",
-      "source": "MN-SRC-000012",
-      "confidence": "traced",
-      "notes": "THEOREM-TO-THEOREM EDGE (first in the graph). The preserved √2 proof's step AC² = 2AB² — the diagonal of a unit square is √2 — is justified by appeal to Proposition I.47, i.e. the Pythagorean theorem (Heath, as noted in Corry's footnote on Aristotle I.23; second source MN-SRC-000004). Nuance, stated plainly: the arithmetic parity argument itself does not use Pythagoras; the geometric framing — that the diagonal of a unit square measures √2 and is incommensurable with the side — does. This edge is about the geometric statement of the result, not the parity proof in isolation."
-    }
-  ],
-  "pathways": [
-    {
-      "id": "MN-PTH-000001",
-      "title": "Level 1 — Mathematical Foundations",
-      "discipline": "geometry",
-      "level": 1,
-      "steps": ["MN-THM-000004"],
-      "prerequisites": [],
-      "author": ["MN-CON-000001"],
-      "status": "PROVED",
-      "revision_history": [{"version": 1, "date": "2026-12-05", "by": "MN-AGT-000001", "reason": "Initial entry in the relational model (Step 1).", "changes": "Created."}]
-    },
-    {
-      "id": "MN-PTH-000002",
-      "title": "Level 2 — First-Principles Reasoning",
-      "discipline": "number theory",
-      "level": 2,
-      "steps": ["MN-THM-000001", "MN-THM-000002"],
-      "prerequisites": ["MN-PTH-000001"],
-      "author": ["MN-CON-000001"],
-      "status": "PROVED",
-      "revision_history": [{"version": 1, "date": "2026-12-05", "by": "MN-AGT-000001", "reason": "Initial entry in the relational model (Step 1).", "changes": "Created."}]
-    },
-    {
-      "id": "MN-PTH-000003",
-      "title": "Level 3 — Intermediate Proof Techniques",
-      "discipline": "algebra",
-      "level": 3,
-      "steps": ["MN-THM-000002", "MN-THM-000003"],
-      "prerequisites": ["MN-PTH-000002"],
-      "author": ["MN-CON-000001"],
-      "status": "PROVED",
-      "revision_history": [{"version": 1, "date": "2026-12-05", "by": "MN-AGT-000001", "reason": "Initial entry in the relational model (Step 1). Levels 4–6 do not exist yet — no pathway may point at unadmitted material.", "changes": "Created."}]
-    }
-  ]
+   ]
+  }
+ ]
 }
