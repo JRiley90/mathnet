@@ -1,0 +1,225 @@
+#!/usr/bin/env python3
+"""MATHNET Step 1 — build_prototype.py.
+
+Generates the prototype HTML from the relational model
+(mathnet-model-v1.json) using the v3 export as the template.
+
+  python3 build_prototype.py
+
+Writes: generated-prototype-v5.html (next to this file)
+Rules:
+  * The model is the source of truth for PROOFS / CONCEPTS / EDGES / POS /
+    SHORT_LABEL / LEVELS. The template HTML is never hand-edited.
+  * Re-applies the §19.1 (build v4) back-nav fix, which lives in the
+    artifact only — the v3 export does NOT contain it.
+  * Every patch must match exactly once, or the build FAILS.
+"""
+import json
+import re
+import sys
+
+MODEL = "mathnet-model-v1.json"
+TEMPLATE = "../../../your_files/mathnet-mathematical-intelligence-network/mathnet-mathematical-intelligence-network.html"
+OUT = "generated-prototype-v5.html"
+
+m = json.load(open(MODEL))
+html = open(TEMPLATE).read()
+
+LEGACY = {}  # MN id -> legacy id (prototype keys)
+for t in m["theorems"]:
+    LEGACY[t["id"]] = t["legacy_id"]
+
+DIM_LABELS = {
+    "established_proof_in_literature": "Established literature proof",
+    "peer_reviewed_publication": "Peer-reviewed publication",
+    "formal_lean_verification": "Formal Lean verification",
+    "independent_reproduction": "Independent reproduction",
+    "ai_contribution": "AI contribution",
+}
+
+
+def proof_js(t):
+    """One prototype PROOFS entry, from the main proof record."""
+    main = next(p for p in m["proofs"] if p["theorem_id"] == t["id"] and p["route_class"] == "main")
+    alts = [p for p in m["proofs"] if p["theorem_id"] == t["id"] and p["route_class"] != "main"]
+    ev = main["evidence"]
+    evidence = [[DIM_LABELS[k], v["value"], v["note"]] for k, v in ev.items()]
+    logical = [[a["title"], a["kind"], a["desc"]] for a in main["ancestry_logical"]]
+    historical = [[a["when"], a["title"], a["desc"]] for a in main["ancestry_historical"]]
+    alternatives = []
+    for a in alts:
+        anc = " → ".join(x["title"] for x in a["ancestry_logical"])
+        dims = "; ".join(f"{DIM_LABELS[k]}: {v['value']}" for k, v in a["evidence"].items())
+        alternatives.append({
+            "name": a["title"],
+            "desc": a["proof"][0] if a["proof"] else "",
+            "ancestry": anc,
+            "evidenceNote": dims,
+        })
+    ai = main["ai_contribution"]
+    ai_detail = {
+        "discovery": ai["ai_discovery"]["note"],
+        "formalisation": ai["ai_formalisation"]["note"],
+        "verification": ai["ai_verification"]["note"],
+    }
+    contrib = {c["id"]: c["name"] for c in m["contributors"]}
+    src_titles = {s["id"]: s["title"] for s in m["sources"]}
+    if isinstance(t["author"], list):
+        author = ", ".join(contrib.get(a, a) for a in t["author"])
+    else:
+        author = "Unknown" if t["author"] == "unknown" else str(t["author"])
+    source = src_titles.get(t["publication_reference"][0], "") if t.get("publication_reference") else ""
+    obj = {
+        "id": t["legacy_id"],
+        "mnId": t["id"],
+        "title": t["title"],
+        "field": t["field"],  # display field — must match the filter <option> values exactly ("Number theory", "Geometry", "Algebra & series"); t["discipline"] is the lowercase taxonomy value and would break filtering
+        "level": t["level"],
+        "statement": t["informal_statement"],
+        "plain": t["plain"],
+        "technique": main["technique"],
+        "source": source,
+        "author": author,
+        "when": t["date"],
+        "badges": t["badges"],
+        "badgeLabels": t["badgeLabels"],
+        "checkTag": "lean",
+        "evidence": evidence,
+        "logical": logical,
+        "historical": historical,
+        "alternatives": alternatives,
+        "proofSteps": main["proof"],
+        "mistakes": main["mistakes"],
+        "aiDetail": ai_detail,
+    }
+    return "  " + json.dumps(obj, ensure_ascii=False) + ","
+
+
+def patch_once(old, new, label):
+    global html
+    n = html.count(old)
+    assert n == 1, f"PATCH FAIL [{label}]: expected exactly 1 match, found {n} for: {old[:80]!r}"
+    html = html.replace(old, new)
+
+
+def patch_block(start_re, end_marker, new_text, label):
+    """Replace from the regex match of start_re up to (not incl.) end_marker."""
+    global html
+    mo = re.search(start_re, html)
+    assert mo, f"PATCH FAIL [{label}]: start pattern not found: {start_re}"
+    end = html.index(end_marker, mo.start())
+    html = html[:mo.start()] + new_text + html[end:]
+
+
+# ---- 1. PROOFS (from the model, main proof + alternatives as records) ----
+proofs_js = "var PROOFS = [\n" + "\n".join(proof_js(t) for t in m["theorems"])[:-1] + "\n];"
+patch_block(r"var PROOFS = \[", "/* ================= GRAPH ================= */", proofs_js + "\n\n", "PROOFS")
+
+# ---- 2. CONCEPTS ----
+concepts_js = "var CONCEPTS = [\n" + ",\n".join(
+    "  " + json.dumps({"id": c["id"], "label": c["label"], "sub": c["sub"], "x": c["x"], "y": c["y"]}, ensure_ascii=False)
+    for c in m["concepts"]) + "\n];"
+patch_block(r"var CONCEPTS = \[", "var EDGES =", concepts_js + "\n", "CONCEPTS")
+
+# ---- 3. EDGES ----
+# The model stores dependencies theorem→concept (the theorem depends on the
+# concept). The graph renderer needs edges concept→theorem: concept visibility
+# is computed as EDGES.some(e => e[0]===concept && visible[e[1]]), so a
+# theorem→concept edge would hide the concept node. Flip them on emission.
+# The theorem→theorem edge keeps its direction (sqrt2 depends on pythagoras).
+EDGE_LABEL = {"depends_on": "depends on", "uses_definition": "uses", "proves_using": "proved by"}
+# Label positions carried over from the v3 export (tuned by hand there);
+# keyed by (from, to) in emitted direction.
+EDGE_POS = {
+    ("c-prime", "primes"): (0.5, -4, -10),
+    ("c-div", "primes"): (0.45, -32, -6),
+    ("c-div", "sqrt2"): (0.62, 34, -8),
+    ("c-contra", "sqrt2"): (0.5, 46, -4),
+    ("c-contra", "primes"): (0.40, 0, -14),
+    ("c-induct", "sum"): (0.5, 40, -6),
+    ("c-right", "pythagoras"): (0.5, 20, -10),
+    ("sqrt2", "pythagoras"): (0.5, 0, -12),
+}
+edge_lines = []
+for d in m["dependencies"]:
+    frm = LEGACY.get(d["from_id"], d["from_id"])
+    to = LEGACY.get(d["to_id"], d["to_id"])
+    if d["from_kind"] == "theorem" and d["to_kind"] == "concept":
+        frm, to = to, frm  # flip so the concept is the edge source
+    label = EDGE_LABEL[d["relationship"]]
+    if d["id"] == "MN-DEP-000005":
+        label = "modern telling uses"  # modern re-dressing, not Euclid's wording
+    frac, ox, oy = EDGE_POS[(frm, to)]
+    edge_lines.append(f'  ["{frm}","{to}","{label}",{frac},{ox},{oy}],')
+edges_js = "var EDGES = [\n" + "\n".join(edge_lines)[:-1] + "\n];"
+patch_block(r"var EDGES = \[", "var POS =", edges_js + "\n", "EDGES")
+
+# ---- 4. POS (object form {x,y} — the renderer reads POS[id].x / .y) ----
+pos_js = "var POS = { " + ", ".join(
+    f'{LEGACY[t["id"]]}:{{x:{m["graph_positions"][t["id"]]["x"]},y:{m["graph_positions"][t["id"]]["y"]}}}'
+    for t in m["theorems"]) + " };"
+patch_block(r"var POS = \{", "var SHORT_LABEL", pos_js + "\n", "POS")
+
+# ---- 5. SHORT_LABEL ----
+# The v3 prototype only overrides one graph label (the sum theorem's title is
+# long); the rest fall back to the title. Derive it from the model title.
+short = {}
+for t in m["theorems"]:
+    if ", by " in t["title"]:
+        short[t["legacy_id"]] = t["title"].split(", by ")[0]
+short_js = "var SHORT_LABEL = " + json.dumps(short, ensure_ascii=False) + ";"
+# SHORT_LABEL is a single line — replace that line only (a block patch to the
+# next section header would delete the whole graph-logic section).
+patch_once('var SHORT_LABEL = { sum:"Sum of the First n Numbers" };', short_js, "SHORT_LABEL")
+
+# ---- 6. LEVELS visit lists: legacy ids -> MN ids (graph uses legacy keys) ----
+# LEVELS live in the PROOFS-derived section; visit arrays use legacy ids.
+# They are correct as-is (render uses p.id = legacy id). No change needed,
+# but assert all four legacy ids still appear in LEVELS.
+for legacy in LEGACY.values():
+    assert f'"{legacy}"' in html, f"LEVELS missing legacy id {legacy}"
+
+# ---- 7. Back-nav fix (§19.1, build v4) ----
+# NOTE: the v3 export on disk ALREADY contains the full fix — the summary's
+# claim that it does not was wrong. Verify it is present; do not re-apply.
+# (openDetail(id, origin), detailOrigin, dynamic backLabel, graph/journey/
+# explore call sites, showView 'graph'→'universe' alias.)
+def assert_present(needle, label):
+    assert needle in html, f"BACK-NAV CHECK FAIL [{label}]: missing from template: {needle[:70]!r}"
+
+
+assert_present("var detailOrigin = 'explore';", "detailOrigin declaration")
+assert_present("function openDetail(id, origin){", "openDetail signature")
+assert_present("detailOrigin = origin || 'explore';", "origin stored")
+assert_present("var backLabel = detailOrigin === 'graph' ? '← Back to Graph' : (detailOrigin === 'journey' ? '← Back to Proof Journey' : '← Back to Explore');", "dynamic back label")
+assert_present("showView(detailOrigin)", "back handler uses detailOrigin")
+assert_present("if (name === 'graph') name = 'universe';", "showView graph alias")
+assert_present("openDetail(p.id, 'explore')", "explore call site")
+assert_present("openDetail(b.getAttribute('data-proof'), 'journey')", "journey call site")
+assert_present("btn.onclick=function(){ openDetail(id, 'graph'); };", "graph call site")
+print("Back-nav fix (§19.1) confirmed present in template — not re-applied.")
+
+# ---- 8. MN- ID display in cards and detail pages ----
+patch_once(
+    "'<p class=\"meta\">'+p.source+'<br>Author: '+p.author+' · '+p.when+'</p>'+",
+    "'<p class=\"meta\">'+p.mnId+' · '+p.source+'<br>Author: '+p.author+' · '+p.when+'</p>'+",
+    "card MN id")
+patch_once(
+    "'+p.field+' · Proof Journey Level '+p.level+'</p>'+",
+    "'+p.mnId+' · '+p.field+' · Proof Journey Level '+p.level+'</p>'+",
+    "detail MN id")
+
+# ---- 9. Footer: model provenance note ----
+patch_once(
+    "<p>Access to browse the proven collection is free — <strong>£0</strong>. No paid tier is on sale in this prototype, and no price is quoted anywhere until pricing is properly researched.</p>",
+    "<p>Access to browse the proven collection is free — <strong>£0</strong>. No paid tier is on sale in this prototype, and no price is quoted anywhere until pricing is properly researched.</p>\n    <p>Data model: <strong>mathnet-model-v1.json</strong> — 4 theorems, 12 proof records, 8 dependency edges (1 theorem→theorem), 5 formal proofs, 6 verification runs. The model is the source of truth; this page is generated from it.</p>",
+    "footer model note")
+
+open(OUT, "w").write(html)
+print(f"WROTE {OUT} ({len(html)} bytes)")
+print("Checks:")
+print("  MN ids present:", sum(1 for t in m['theorems'] if t['id'] in html), "/ 4")
+print("  theorem->theorem edge present:", '["sqrt2","pythagoras","depends on"' in html)
+print("  'NQE' mentions:", html.count("NQE"), "| 'Theorem 8.7' mentions:", html.count("Theorem 8.7"))
+print("  back-nav fix present:", "detailOrigin" in html and "Back to Graph" in html)
+print("  detailOrigin occurrences:", html.count("detailOrigin"))
