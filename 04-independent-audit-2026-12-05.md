@@ -1406,4 +1406,9 @@ amended, no new theorem, NQE 8.7 NOT re-added.
   priority).
 - Still NOT published or shared externally.
 
-### 24.4 Cycle 2 GitHub push — PENDING (commit SHA to be recorded here after verification)
+### 24.4 Cycle 2 GitHub push — CONFIRMED LIVE 5 Dec 2026 ~8:45pm UTC
+
+- **Commit:** `56e32fe361d4bdf3158e24589cf72d6f12c04153` — "MATHNET Cycle 2: Gemini Cycle 1 challenge — hardened Lean pipeline v2 + unit tests + backlog + audit §24", 5 Dec 2026, branch `main`, private repo https://github.com/JRiley90/mathnet.
+- **Files pushed (11):** `lean-test/verify_pipeline.py` (v2), `lean-test/test_verify_pipeline.py` (new, 23 tests), `lean-test/runs/run-20261205T203859150888Z.json` (FAIL record), `lean-test/runs/run-20261205T203931772472Z.json` (PASS record), `lean-test/runs/latest.json` (new pointer), `model/mathnet-model-v1.json` (test_file_sha256 pin), `backlog.md`, `cycle-01-log.md` (corrections section), `cycle-02-log.md`, `04-independent-audit-2026-12-05.md` (§23.1 wording + §24.1–24.3), `README.md` (Cycle 2 ledger row).
+- **Verified live:** head is `56e32fe3…`; parent is `90d5c6f1` (Cycle 1 confirmation); pushed blob SHAs match the local files exactly (verify_pipeline `37f18954…`, unit tests `e1403dd3…`, FAIL run `8c132772…`, PASS run + latest `d03dd9dc…`, model `67f40f6d…`, backlog `c460d32c…`, cycle-01 log `caca386d…`, cycle-02 log `c14b27f7…`, audit `9723692e…`, README `eab00fbd…`). Sync base confirmed before pushing (remote head was `90d5c6f1`; remote verify_pipeline.py at that ref was the Cycle 1 v1 file, 7,826 bytes, no parse_axioms). Nothing from `lean-test/leantest/.git` touched; no `.lake/` content pushed. £0, nothing published publicly, nothing deleted.
+- **Still open:** live re-test of v7 at 390px (MN-BL-03, parent browser task); independent-party Lean re-run (MN-BL-11); MN-VRF policy spec amendment (Jake's decision); no automated rendered-page test suite yet (MN-BL-02, next priority).

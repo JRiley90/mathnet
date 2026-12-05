@@ -269,5 +269,8 @@ separate environment manifest.
 ## Repo version / commit(s)
 
 - Baseline head (verified live): `90d5c6f1` (Cycle 1 confirmation).
-- Cycle 2 push: see audit §24.4 (commit SHA to be recorded there
-  after the push is verified live).
+- Cycle 2 push — CONFIRMED LIVE 5 Dec 2026 ~8:45pm UTC: commit
+  `56e32fe361d4bdf3158e24589cf72d6f12c04153` — "MATHNET Cycle 2:
+  Gemini Cycle 1 challenge — hardened Lean pipeline v2 + unit
+  tests + backlog + audit §24", 11 files, all pushed blob SHAs
+  verified live against local files. See audit §24.4.
