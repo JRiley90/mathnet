@@ -1,12 +1,12 @@
 # MATHNET CI gate (Cycle 8, backlog MN-BL-13; Cycle 10 hardening;
 # Cycle 12: suites are CWD-independent and the committed prototype
-# is v14 — Euclid's lemma admitted as theorem #6 in Cycle 14).
+# is v15 — Bézout's Identity admitted as theorem #7 in Cycle 15).
 #
 # Runs on every push and every pull request:
 #   1. test_model.py            — model integrity (T1–T14), incl. the
 #                                revision-chain + external anchor checks
 #   2. test_verify_pipeline.py  — pipeline unit tests (71 in Cycle 10)
-#   3. test_prototype.py        — generated-HTML suite (R0–R10) on the
+#   3. test_prototype.py        — generated-HTML suite (R0–R11) on the
 #                                committed prototype
 #   4. check_committed_html.py  — committed HTML is fresh vs latest.json
 #   5. check_anchor_history.py  — the revision-chain anchor is pinned
@@ -67,11 +67,11 @@ jobs:
       - name: Pipeline unit suite
         run: python3 lean-test/test_verify_pipeline.py
 
-      - name: Generated-HTML suite (R0–R10)
-        run: python3 model/test_prototype.py model/generated-prototype-v14.html
+      - name: Generated-HTML suite (R0–R11)
+        run: python3 model/test_prototype.py model/generated-prototype-v15.html
 
       - name: Committed HTML freshness
-        run: python3 model/check_committed_html.py model/generated-prototype-v14.html
+        run: python3 model/check_committed_html.py model/generated-prototype-v15.html
 
       - name: Anchor history (previous commit)
         env:
