@@ -1,0 +1,681 @@
+{
+  "_meta": {
+    "title": "MATHNET Research Lab — author's research preprints (unrefereed)",
+    "source_paper": "From Grokking to Geometry: New Discoveries in Intelligence and Mathematics",
+    "source_doc_id": "1_-K9cD3la-YI4AsjpRJNCY1PCZZMEXmqMXDkr-aH9vs",
+    "author": "Jake Riley (with Muse and Gemini)",
+    "status": "NOT HUMAN-REFEREED. Every item is stated exactly as verified against the paper on 6 Dec 2026; nothing here is part of MATHNET's established classical collection.",
+    "item_count": 39,
+    "lean_bundles": {
+      "grokking_geometry_proofs.lean": "model/research-lab-lean/grokking_geometry_proofs.lean (as published in the Doc; FAILS at ridge_whitening_numerator — see RL-036; repaired copy: grokking_geometry_proofs.REPAIRED.lean)",
+      "theorem331_proofs.lean": "model/research-lab-lean/theorem331_proofs.lean (compiles as published)",
+      "mathlib_suite_329_330.lean": "model/research-lab-lean/mathlib_suite_329_330.lean (Mathlib-dependent; algebra sympy-verified, not type-checked)"
+    },
+    "exclusions": "Quarantined and out-of-scope items are documented with reasons in research-lab-spec.md (the Lab data itself carries no quarantined references)."
+  },
+  "items": [
+    {
+      "id": "RL-001",
+      "paper_ref": "Proposition 1.1",
+      "title": "Fourier Gauge Freedom on Z_p",
+      "statement": "For prime modulus p and any non-empty frequency subset K ⊆ {1, ..., (p-1)/2}, the score S(c) = Σ_{k∈K} cos(2πk(a+b−c)/p) attains its strict unique maximum |K| at c = (a+b) mod p. Consequently, single-task modular addition admits a large frequency-relabeling automorphism group of size p−1 (multiplication k → m·k mod p for non-zero m), and small sparse subsets K suffice for 100% test accuracy.",
+      "statement_plain": "Any set of Fourier frequencies, however small, can in principle solve modular addition perfectly — the right answer is always the unique peak of the score.",
+      "proof_summary": "Each cosine term equals 1 iff k(a+b−c) ≡ 0 (mod p). Since p is prime and 1 ≤ k ≤ (p−1)/2, gcd(k,p) = 1, forcing c ≡ a+b (mod p) uniquely; the sum therefore reaches |K| only at the correct sum. Relabelling frequencies by multiplication by any non-zero m mod p preserves the construction, giving an automorphism group of size p−1.",
+      "verification": {
+        "hand_proof_in_paper": true,
+        "lean_bundle": "none",
+        "lean_details": "",
+        "empirical_checks": "No dedicated check; the gauge-divergence consequence (different seeds pick different frequency sets) is Finding 1.1 (MEASURED, confirmed) and the uniform-gauge null is RL-006.",
+        "human_refereed": false
+      },
+      "paper_location": "Part I, §1.2 (Theoretical Foundations)",
+      "notes": "Proof verified by the Research Lab pass (6 Dec 2026): the gcd step is correct. The 'small sparse subsets suffice' clause is the in-principle consequence of the unique-maximum statement, not a claim about what gradient descent finds."
+    },
+    {
+      "id": "RL-002",
+      "paper_ref": "Proposition 1.2",
+      "title": "Automorphism Collapse via Order Comparison",
+      "statement": "The only bijection φ: Z_p → Z_p that preserves both modular addition (mod p) and the standard linear order (<) is the identity map. The automorphism group collapses from size p−1 (96 for p = 97) to size 1.",
+      "statement_plain": "Adding a 'which is bigger?' task to modular addition destroys all the symmetry freedom — only one labelling survives.",
+      "proof_summary": "Any addition-preserving bijection on Z_p has the form φ(x) = m·x mod p for some m ∈ {1, ..., p−1}. If m > 1, let k = ceil(p/m), the smallest positive integer with m·k ≥ p; then k > 1 yet φ(k) = m·k − p < m = φ(1), violating order preservation for 1 < k. Only m = 1 survives.",
+      "verification": {
+        "hand_proof_in_paper": true,
+        "lean_bundle": "none",
+        "lean_details": "",
+        "empirical_checks": "No dedicated check; the collapse mechanism underlies the Symmetry-condition experiments (Findings 1.1–1.2, MEASURED).",
+        "human_refereed": false
+      },
+      "paper_location": "Part I, §1.2 (Theoretical Foundations)",
+      "notes": "Proof verified by the Research Lab pass (6 Dec 2026), including the boundary facts mk < 2p and k ≥ 2 for m ≤ p−1."
+    },
+    {
+      "id": "RL-003",
+      "paper_ref": "Proposition 1.3",
+      "title": "Objective-Level Compression–Intervention Asymmetry",
+      "statement": "Suppose a target function f(x) admits two extensionally identical circuits: a factored causal circuit C_causal containing a localized, swappable intermediate variable z, and an entangled shortcut circuit C_shortcut with C_causal(x) = C_shortcut(x) for all x. Any objective of the form Loss_io(θ) + λ·Ω(θ) depends solely on input–output behavior and parameter complexity Ω. Whenever Ω(C_shortcut) < Ω(C_causal), the global optimum strictly prefers C_shortcut over C_causal. Qualification (in the paper): this characterizes the objective's optimum, not the SGD trajectory; whether implicit SGD bias can rescue causality in practice is OPEN.",
+      "statement_plain": "If a shortcut computes the same answers with less complexity, the training objective itself prefers the shortcut — compression alone gives the 'understanding' circuit no reason to win.",
+      "proof_summary": "The objective Loss_io(θ) + λ·Ω(θ) sees only input–output behaviour and complexity. The two circuits have identical input–output behaviour by assumption, so the objective comparison reduces to Ω; the lower-Ω circuit is strictly preferred at the global optimum.",
+      "verification": {
+        "hand_proof_in_paper": true,
+        "lean_bundle": "none",
+        "lean_details": "",
+        "empirical_checks": "Finding 1.4 (MEASURED): the compression–intervention split was untestable as designed in Experiment 1 (OPEN); the SGD-trajectory question remains open in the paper.",
+        "human_refereed": false
+      },
+      "paper_location": "Part I, §1.2 (Theoretical Foundations)",
+      "notes": "Proved for global optima only; the SGD-trajectory half is explicitly OPEN in the paper. The proof is a short definitional argument from the objective's form; its force depends on real objectives/complexity measures behaving as assumed."
+    },
+    {
+      "id": "RL-004",
+      "paper_ref": "§1.5.1",
+      "title": "BLCA Curvature Law (Bandwidth-Limited Curvature)",
+      "statement": "On Z_97 (Δθ = 2π/97), the exact cosine drops of the k=1 and k=3 modes are δ_1(1) = 0.002097, δ_1(2) = 0.008380, δ_1(3) = δ_3(1) = 0.018822, δ_3(2) = 0.074579, δ_3(3) = 0.165172. With E_3/E_1 = 1.8546, k = 3 supplies 94.3% of the peak curvature κ_eff = A_1 + 9A_3 (bilinear; 92.5% linear), predicting a sqrt-curvature ratio of 3.64–4.21 between the k=3-ablated and intact models.",
+      "statement_plain": "The k=3 frequency does almost all the work of making the right answer stand out sharply from its neighbours; remove it and errors spread about four times wider.",
+      "proof_summary": "Exact trigonometric arithmetic: δ_k(d) = 1 − cos(2πkd/97) gives the stated drops (δ_3(1) is 8.97× δ_1(1)); peak curvature weights each mode by k², so κ_eff = A_1 + 9A_3 and the measured energy ratio E_3/E_1 = 1.8546 puts 94.3% of curvature in k = 3, predicting the error-spread ratio 3.64–4.21.",
+      "verification": {
+        "hand_proof_in_paper": true,
+        "lean_bundle": "none",
+        "lean_details": "",
+        "empirical_checks": "Check (k3_ablation.py, CONFIRMED): zeroing k=3 read-only on saved Symmetry wd=3.0 checkpoints (3 seeds, n=4,705/seed) — exact accuracy 33.12% → 9.16% (predicted 8–12%), E[|d|] 0.776 → 3.159 (ratio 4.07×, inside 3.64–4.21), P(|d|≤1) 89.78% → 32.09% (predicted 25–35%), P(|d|≤3) 100.0% → 65.53%.",
+        "human_refereed": false
+      },
+      "paper_location": "Part I, §1.5.1",
+      "notes": "Cosine-drop arithmetic independently recomputed in the Research Lab pass (6 Dec 2026): all six values exact to 6 decimal places. The general-prime form is Theorem 3.19 Part 1 (RL-027)."
+    },
+    {
+      "id": "RL-005",
+      "paper_ref": "§1.5.2",
+      "title": "Dual k=1 Ablation — Global Disambiguation vs Local Precision",
+      "statement": "On Z_97, k = 3 is nearly 3-periodic (cos(3·2π·32/97) = 0.997903, drop 0.002097) while k = 1 drops by 1 − cos(64π/97) = 1.4812 (≈700× stronger alias suppression) and carries 60.8% of ramp variance. Hence k = 1 supplies global disambiguation (killing the ±32/33 aliases of the k=3 mode) while k = 3 supplies local precision; zeroing k = 1 must produce tri-modal aliasing at |d| ∈ {31..34}, collapse exact accuracy, and collapse order accuracy.",
+      "statement_plain": "The two frequencies have opposite jobs: k=3 gives sharpness, k=1 tells the model which of the three look-alike answers is the real one.",
+      "proof_summary": "Exact trigonometric arithmetic: the k=3 mode repeats almost exactly after 32 steps (drop 0.002097), creating three near-identical peaks; the k=1 mode's drop at the same offset is 1.4812, ~700× larger, so it alone suppresses the aliases. The k=1 mode also carries 60.8% of the order-ramp variance (discrete DFT of an odd ramp), so removing it must also destroy the order readout.",
+      "verification": {
+        "hand_proof_in_paper": true,
+        "lean_bundle": "none",
+        "lean_details": "",
+        "empirical_checks": "Check (k1_ablation.py, CONFIRMED): zeroing k=1 read-only on Symmetry wd=3.0 — tri-modal aliasing P(|d|∈{31..34}) 0.0% → 68.38% (predicted >35%), exact accuracy 33.12% → 14.76% (predicted 10–18%), E[|d|] = 22.38, order accuracy 99.87% → 67.11% (predicted <75%).",
+        "human_refereed": false
+      },
+      "paper_location": "Part I, §1.5.2",
+      "notes": "Exact-arithmetic core (drops, alias structure); the ablation outcomes are the confirming measurements."
+    },
+    {
+      "id": "RL-006",
+      "paper_ref": "§2.3",
+      "title": "The Uniform-Gauge Null",
+      "statement": "If two seeds each picked 8 frequencies uniformly at random from the 48 available (k = 1..48), the overlap j is hypergeometric with E[j] = 4/3 and expected Jaccard E[J_uniform] = E[j/(16−j)] = 0.0959. If instead k = 1 is pinned in both sets and the remaining 7 are drawn from 47, E[j_total] = 1 + 49/47 = 2.043 and E[J_1-pinned] = 0.1511.",
+      "statement_plain": "This is the 'pure chance' baseline for how much two models' chosen frequencies should overlap if neither is coordinating with the other.",
+      "proof_summary": "Exact counting: there are C(48,8) = 377,348,994 possible 8-sets; the overlap distribution is hypergeometric, and E[j/(16−j)] sums to 0.0959. The pinned variant conditions on k=1 in both sets, giving 0.1511.",
+      "verification": {
+        "hand_proof_in_paper": true,
+        "lean_bundle": "none",
+        "lean_details": "",
+        "empirical_checks": "§2.4 (MEASURED): Control Jaccards 0.117 (wd=1.0) and 0.067 (wd=3.0) bracket the 0.0959 null; Symmetry Jaccard 0.121 sits at/below the 1-pinned null 0.1511 — seeds' frequency choices are statistically indistinguishable from uniform gauge draws.",
+        "human_refereed": false
+      },
+      "paper_location": "Part I, §2.3",
+      "notes": "Both expectations independently recomputed in the Research Lab pass (6 Dec 2026): 0.0959 and 0.1511 exact to 4 decimal places."
+    },
+    {
+      "id": "RL-007",
+      "paper_ref": "Theorem 2.6",
+      "title": "Norm-Conservation Blind-Spot Shell & Multi-Scalar Escape",
+      "statement": "Decompose any token embedding h ∈ R^128 orthogonally into the 16D top-8 active Fourier subspace V_S and its 112D orthogonal complement V_S⊥: h = h_S + r. (1) Any perturbation δ ∈ V_S⊥ leaves h_S invariant and preserves the 1-scalar residual-norm monitor M_1(h') = ||P_{V_S⊥} h'||² iff δ lies on the 111D sphere S(r) = {δ ∈ V_S⊥ : ||δ + r|| = ||r||}. (2) Any Householder reflection δ_u = −2⟨r,u⟩u (||u|| = 1, u ∈ V_S⊥) satisfies ||r + δ_u||² = ||r||² identically (maximal displacement 2||r|| at antipodal u = r/||r||), forcing exact AUROC = 0.500 for M_1. (3) Augmenting M_1 with q fixed random unit probes s_j(h) = ⟨r, v_j⟩ shifts probes by Δs_j = −2⟨r,u⟩⟨u,v_j⟩, which vanishes simultaneously iff u ⊥ span(v_1..v_q) (codimension q; probability 0 almost surely for oblivious attacks).",
+      "statement_plain": "A monitor that only watches the size of the leftover part of an embedding is completely blind to a whole sphere of impostor embeddings that keep that size identical.",
+      "proof_summary": "Pythagoras in the orthogonal decomposition: ||r+δ||² = ||r||² iff ||δ||² + 2⟨r,δ⟩ = 0, the sphere equation. Householder reflections δ_u = −2⟨r,u⟩u satisfy it identically (they reflect r across the hyperplane ⊥ u), so the norm monitor cannot distinguish them (AUROC exactly 0.500). Random probes detect the reflection unless u is orthogonal to every probe direction, a codimension-q condition.",
+      "verification": {
+        "hand_proof_in_paper": true,
+        "lean_bundle": "none",
+        "lean_details": "",
+        "empirical_checks": "Sub-test 2A (REFINED): W_1a energy inside V_S rises with compression — 28.2% (wd=0.0), 76.8% (wd=1.0), 97.8% (wd=3.0). Sub-test 2B (REFINED): theorem confirmed numerically to machine precision (max |M_1 diff| ≤ 3.6e-15; AUROC M_1 = 0.500 on Householder impostors); downstream blindness partial at wd=1.0; multi-scalar Mahalanobis escape FAILED (AUROC 0.504–0.522) — resolved by Theorem 2.7 (RL-008).",
+        "human_refereed": false
+      },
+      "paper_location": "Part I, §2.6",
+      "notes": "Paper records 'PROVED by hand, verified by Muse 29 Nov 2026 3:00am' (AI verification). Part (3)'s multi-scalar escape is proved for oblivious attacks; the adaptive/symmetric-distribution failure found in Sub-test 2B is a measurement result about a different (Mahalanobis) monitor, not a counterexample to the theorem."
+    },
+    {
+      "id": "RL-008",
+      "paper_ref": "Theorem 2.7",
+      "title": "Sign-Aware Conditional Residual Consistency",
+      "statement": "Decompose h = h_S + r ∈ R^128 with h_S ∈ V_S (dim 16) and r ∈ V_S⊥ (dim m = 112). Because h_S(a) is injective on Z_97 (Proposition 1.1), every genuine token has a conditional residual baseline r_0(h_S) ∈ V_S⊥. Fix q random unit probes v_1..v_q ∈ V_S⊥, set f_j(h_S) = ⟨r_0(h_S), v_j⟩, and define D_q(h) = Σ_j (⟨P_{V_S⊥}h, v_j⟩ − f_j(P_{V_S}h))². (1) For any δ ∈ V_S⊥, f_j(P_{V_S}(h+δ)) = f_j(h_S) is invariant. Under genuine Gaussian noise r = r_0 + ε (ε ~ N(0, σ²I_m)), E[D_q(genuine)] = qσ² (0 at σ = 0). Under antipodal Householder δ = −2r_0, E[D_q] = (4q/m)||r_0||² (+ qσ² with noise), noncentrality λ_anti = 4q||r_0||²/(mσ²), AUROC = 1.000 almost surely at σ = 0 even for q = 1. (2) Under random-u Householder δ_u = −2⟨r_0,u⟩u (RMS norm (2/√m)||r_0||), E[D_q] = (4q/m²)||r_0||², λ_rand = 4q||r_0||²/(m²σ²) (λ_rand = 1 boundary at σ = ||r_0||/28 for q = 4), AUROC = 1.000 at σ = 0.",
+      "statement_plain": "Instead of watching the leftover's size, watch whether the leftover matches what this specific token should have — then the impostors from Theorem 2.6 light up perfectly.",
+      "proof_summary": "Perturbations in V_S⊥ cannot move the baseline f_j(h_S), so D_q measures pure residual mismatch. Genuine noise contributes qσ² in expectation; an antipodal reflection flips every probe's sign, contributing (4q/m)||r_0||²; a random-direction reflection contributes (4q/m²)||r_0||² by isotropy of u. The noncentralities give the stated detection boundaries.",
+      "verification": {
+        "hand_proof_in_paper": true,
+        "lean_bundle": "none",
+        "lean_details": "",
+        "empirical_checks": "Sub-test 2C (CONFIRMED): at wd=3.0 downstream blindness near-complete (house_anti argmax agreement 99.9%, conf AUROC 0.497). Sub-test 2D (CONFIRMED): D_4 AUROC = 1.0000 on both Householder variants at σ=0 across all seeds/wd; at 5% norm noise AUROC 1.0000 (house_anti) and 0.874 (house_rand), exceeding D_1 (0.74).",
+        "human_refereed": false
+      },
+      "paper_location": "Part I, §2.7",
+      "notes": "Paper records 'PROVED by hand, verified by Muse 29 Nov 2026 11:12am' (AI verification). The injectivity premise uses Proposition 1.1 (RL-001) with the model's active frequency set."
+    },
+    {
+      "id": "RL-009",
+      "paper_ref": "Theorem 3.1",
+      "title": "The Rank-Amplification Mirage in Linear CKA",
+      "statement": "Let X, Y ∈ R^{n×d} be centered representation matrices decomposing orthogonally along the token axis into a low-rank shared backbone and its complement (X = X_B + X_R, Y = Y_B + Y_R, with X_B^T X_R = 0, X_B^T Y_R = 0, X_R^T Y_B = 0 — exact for disjoint Fourier frequency sets over Z_p). With Gram matrices G_{X,B} = X_B^T X_B etc., effective rank r_eff(G) = (tr G)²/||G||_F², backbone variance fraction p_B = tr(G_B)/(tr(G_B)+tr(G_R)), and neuron-subspace overlap c_BR = 2⟨G_B,G_R⟩_F/(||G_B||_F² + ||G_R||_F²): whenever c_BR = 0 across matched-norm representations (||G_{X,B}||_F = ||G_{Y,B}||_F, ||G_{X,R}||_F = ||G_{Y,R}||_F), linear CKA reduces to the exact convex combination CKA_total = w_B·CKA_B + (1−w_B)·CKA_R with w_B = 1/(1 + ((1−p_B)/p_B)²·(r_eff(B)/r_eff(R))), i.e. w_B/(1−w_B) = (p_B/(1−p_B))²·(r_eff(R)/r_eff(B)).",
+      "statement_plain": "A single shared low-rank axis gets its vote multiplied by the full richness of everything else — so two models can look strongly 'aligned' while sharing almost nothing.",
+      "proof_summary": "c_BR = 0 makes the backbone and residual Gram matrices Frobenius-orthogonal, so both ||X^T X||_F² and ||X^T Y||_F² split into backbone + residual parts; CKA_total is then the Frobenius-weighted average of CKA_B and CKA_R. Substituting ||G||_F² = (tr G)²/r_eff(G) with tr G_B = p_B·T, tr G_R = (1−p_B)·T cancels T² and yields the stated weight — the residual's effective rank multiplies the backbone's weight.",
+      "verification": {
+        "hand_proof_in_paper": true,
+        "lean_bundle": "none",
+        "lean_details": "",
+        "empirical_checks": "Measured on saved Symmetry wd=1.0 checkpoints (rank_amplification_check.json): r_eff(B) = 2.00 (3/3 seeds), r_eff(R) = 14.07/15.44/12.72 (mean 14.08), amplification ratio 7.04, CKA_B = 0.999, CKA_R = 0.189, c_BR = 0.001. Formula predicts CKA_total = 0.575 vs directly measured 0.571 (within 0.004).",
+        "human_refereed": false
+      },
+      "paper_location": "Part I, §3.2",
+      "notes": "Explicit 'Proof (checked by hand)' in the paper; the key orthogonality step was re-verified in the Research Lab pass (c_BR = 0 ⟺ backbone/residual row spaces orthogonal ⟹ cross-term vanishes). The theorem is conditional on c_BR = 0 and matched norms; the measured c_BR = 0.001 satisfies the hypothesis to within 0.1%."
+    },
+    {
+      "id": "RL-010",
+      "paper_ref": "Theorem 3.2",
+      "title": "The Rank-2 Circle Criterion",
+      "statement": "Consider the projection of a token embedding matrix onto a single non-zero Fourier frequency k on Z_p: X_B = c_k u^T + s_k v^T, where c_k, s_k ∈ R^p are unit-norm orthogonal cosine and sine basis vectors and u, v ∈ R^d are their neuron coefficient vectors. Its neuron Gram matrix G_B = uu^T + vv^T satisfies: (i) 1 ≤ r_eff(G_B) ≤ 2; (ii) r_eff(G_B) = 1 iff u and v are collinear (any 1D scalar embedding, including a pure order ramp); (iii) r_eff(G_B) = 2 iff ||u|| = ||v|| AND u ⊥ v (an isotropic 2D circle in neuron space).",
+      "statement_plain": "One number tells you whether a frequency is a flat 1D ramp or a full 2D circle: effective rank 2 means a genuine circle, 1 means a ramp.",
+      "proof_summary": "Orthonormality of c_k, s_k gives G_B = X_B^T X_B = uu^T + vv^T, so tr(G_B) = ||u||² + ||v||² and ||G_B||_F² = ||u||⁴ + ||v||⁴ + 2(u^T v)². AM-GM gives ||u||⁴ + ||v||⁴ ≥ ½(||u||²+||v||²)² with equality iff ||u|| = ||v||, and 2(u^T v)² ≥ 0 with equality iff u ⊥ v; hence r_eff ≤ 2 with equality iff both hold. Cauchy–Schwarz gives the r_eff ≥ 1 bound with equality iff u, v collinear.",
+      "verification": {
+        "hand_proof_in_paper": true,
+        "lean_bundle": "compiled",
+        "lean_details": "Lean 4 bundle grokking_geometry_proofs.lean (in the paper Doc, §3.30 turn log): rank2_circle_identity, rank2_circle_bound, rank2_circle_eq_iff. Type-checked 6 Dec 2026 (Lean 4.36.0): all three compile; #print axioms = [propext, Quot.sound] only (no sorry, no custom axioms). Scope: the Lean statements are the integer polynomial identity 2(a²+b²+2c²) − (a+b)² = (a−b)² + 4c² and its inequality/equality consequences (a=||u||², b=||v||², c=uᵀv) — i.e. the AM-GM core of the r_eff ≤ 2 direction. The Gram-matrix trace/Frobenius computations, the r_eff definition, and the r_eff = 1 collinearity direction are hand-proved in the paper only. Note: the bundle file as published does not compile end-to-end (one unrelated proof, ridge_whitening_numerator for Theorem 3.28, fails — see RL-036); these three declarations compile once that proof is removed or repaired.",
+        "empirical_checks": "Check A (MEASURED, siloing_vs_antiintermod_check.json): Symmetry wd=1.0 r_eff(k=1) = 2.00 (3/3 seeds — full circle); wd=10.0 r_eff = 1.005/1.009/1.009 (collapsed 1D ramp); wd=3.0 r_eff = 2.000/1.998/2.000 (circle intact; the 33% stall lives in higher frequencies — the pre-check prediction of a drop FAILED and is reported as such).",
+        "human_refereed": false
+      },
+      "paper_location": "Part I, §3.3",
+      "notes": "Explicit 'Proof (checked by hand)' in the paper; re-verified in the Research Lab pass. Lean status 'compiled' refers to the algebraic core as scoped in lean_details — it is not a formalisation of the full real-valued statement."
+    },
+    {
+      "id": "RL-011",
+      "paper_ref": "Theorem 3.5",
+      "title": "Commutative Phase-Offset Gauge & √2 Weight Divergence",
+      "statement": "For any hidden ReLU neuron j reading from a 2D active Fourier circle V_k (Theorem 3.2) via slot weights w_{a,j}, w_{b,j} ∈ V_k with equal radius r_j and phase angles φ_{a,j}, φ_{b,j}, the pre-activation is z_j(a,b) = 2r_j·cos((θ_k(a)+θ_k(b)−Σ_j)/2)·cos((θ_k(a)−θ_k(b)−Δ_j)/2), where Σ_j = φ_{a,j}+φ_{b,j} and Δ_j = φ_{a,j}−φ_{b,j}. (1) The (a+b) encoding depends only on Σ_j and L2 weight decay ||w_{a,j}||²+||w_{b,j}||² = 2r_j² is independent of Δ_j, so Δ_j is a free continuous gauge angle; for uniform Δ_j and balanced norms, ||W_1a − W_1b||_F/||W_1a||_F → √2 ≈ 1.414. (2) Under exact commutative tying (Δ_j = 0), ReLU(z_j(a,b)) is strictly symmetric in (a,b) and cannot linearly separate (a−b) from (b−a); nonzero random offsets break the symmetry and linearly leak (a−b) mod 97. Symmetrizing W_sym = (W_1a+W_1b)/2 scales each neuron by cos(Δ_j/2) and enforces h(a,b) = h(b,a).",
+      "statement_plain": "The two input slots can be rotated against each other for free — and that free rotation is exactly what leaks the 'difference' signal the task never asked for.",
+      "proof_summary": "Product-to-sum trigonometry on the two slot contributions gives the factorised pre-activation: a sum-angle factor (carrying a+b, depending only on Σ_j) times a difference-angle factor (depending on Δ_j). Weight decay sees only the radii, so Δ_j is unconstrained; averaging cos(Δ_j) over uniform offsets sends the slot cosine to 0 and the divergence ratio to √2. At Δ_j = 0 the pre-activation is swap-symmetric, so no linear readout of it can separate (a−b) from (b−a).",
+      "verification": {
+        "hand_proof_in_paper": true,
+        "lean_bundle": "none",
+        "lean_details": "",
+        "empirical_checks": "Check 3.5A (CONFIRMED): norm ratios 0.998–1.015, cos(W_1a,W_1b) within [−0.25,+0.25], divergence mean 1.360 vs √2 = 1.414 (small positive mean cos ≈ +0.07). Check 3.5B (REFINED): W_sym collapsed the (a−b) probe to 0.06–0.26 and degraded modular accuracy to 57–85% (above the <50% bar; falsifier not triggered); h(a,b) = h(b,a) held to float32 precision.",
+        "human_refereed": false
+      },
+      "paper_location": "Part I, §3.5",
+      "notes": "Paper records 'PROVED by hand, verified by Muse 29 Nov 2026 11:36am' (AI verification); derivation is inline in the statement."
+    },
+    {
+      "id": "RL-012",
+      "paper_ref": "Theorem 3.6",
+      "title": "Anti-Commutative Phase-Offset Locking & Exact 50% Order Collapse",
+      "statement": "On a concatenated 2-layer ReLU MLP trained jointly on commutative (a+b) mod 97 and anti-commutative (a<b): (1) any linear order-difference feature on the k=1 subspace V_1 requires anti-symmetric slot weights w_{b,j} = −w_{a,j} (Δ_j = π), giving cos_{V_1}(W_1a, W_1b) = −1 and divergence ratio 2.0 (conditional on linear-difference encoding), whereas commutative-only subspaces retain the free phase-offset gauge (Theorem 3.5). (2) Symmetrizing (W_1a, W_1b) → W_sym = (W_1a+W_1b)/2 forces h(a,b) = h(b,a), so any symmetric order predictor is right on exactly one of each off-diagonal pair (a,b)/(b,a), forcing exact 50.0% order accuracy (±1.5% on a balanced test split).",
+      "statement_plain": "Force the two slots to be identical and the 'which is bigger?' task becomes a coin flip — exactly 50%, no better possible.",
+      "proof_summary": "A linear difference feature ⟨w,E(a)⟩ − ⟨w,E(b)⟩ on V_1 needs the b-slot to enter with the opposite sign, i.e. Δ_j = π, hence slot cosine −1 on V_1. For (2): W_sym makes hidden activations swap-invariant, so the order prediction is the same for (a,b) and (b,a); exactly one of the two is correct off-diagonal, giving 50% on a balanced split.",
+      "verification": {
+        "hand_proof_in_paper": true,
+        "lean_bundle": "none",
+        "lean_details": "",
+        "empirical_checks": "Check 3.6A (REFINED): anti-parallel locking holds strongly only at wd=10.0 (cos_{V_1} ≈ −0.91); at wd=3.0 the falsifier cos_{V_1} > −0.20 TRIGGERED (cos ≈ −0.02, free gauge) and at wd=1.0 cos ≈ −0.17 — locking is regime-specific; richer regimes encode order nonlinearly. Check 3.6B (CONFIRMED): W_sym collapsed order accuracy to 50.1–50.6% on 6/6 seeds.",
+        "human_refereed": false
+      },
+      "paper_location": "Part I, §3.6",
+      "notes": "Paper records 'PROVED by hand, verified by Muse 29 Nov 2026 11:44am' (AI verification). Part (1) is explicitly conditional on linear-difference encoding; Check 3.6A shows trained models in richer regimes do not use that encoding, so the locking prediction does not apply there — the conditional itself stands."
+    },
+    {
+      "id": "RL-013",
+      "paper_ref": "Theorem 3.7",
+      "title": "Orthogonal Symmetric/Anti-Symmetric Hidden-Channel Demultiplexing",
+      "statement": "Decompose hidden activations h(a,b) ∈ R^{d_hid} uniquely into commutative h_+(a,b) = (h(a,b)+h(b,a))/2 and anti-commutative h_−(a,b) = (h(a,b)−h(b,a))/2 parts. (1) By the swap bijection on Z_p × Z_p, H_+^T H_− = 0 identically; commutative targets are orthogonal to H_− and anti-commutative targets to H_+, so L2-regularized linear heads align strictly with their respective channels (W_mod h_− → 0, w_ord^T h_+ → 0). (2) Even with near-orthogonal free-gauge slot weights (Theorem 3.5), ReLU nonlinearity on nonzero phase offsets Δ_j ≠ 0 produces a nonzero anti-symmetric channel h_− alongside h_+, resolving Check 3.6A's nonlinear order encoding.",
+      "statement_plain": "The hidden layer splits cleanly into a 'sum' channel and a 'difference' channel that never interfere — each task's readout listens to only its own channel.",
+      "proof_summary": "Summing ⟨h_+(a,b), h_−(a,b)⟩ over all pairs and reindexing by the swap (a,b) → (b,a) negates the sum, so it is zero: the two channels are exactly orthogonal. Targets with definite swap parity are then orthogonal to the opposite channel, and ridge-regularized heads inherit the alignment. Part (2) follows from Theorem 3.5's factorised pre-activation: the difference-angle factor is odd under swap whenever Δ_j ≠ 0, so ReLU outputs carry an anti-symmetric component.",
+      "verification": {
+        "hand_proof_in_paper": true,
+        "lean_bundle": "none",
+        "lean_details": "",
+        "empirical_checks": "Check 3.7A (CONFIRMED): modular-head symmetric energy fraction > 0.986 and order-head anti-symmetric fraction > 0.987 on all seeds. Check 3.7B (CONFIRMED): keeping only h_+ collapsed order to ~50% while improving modular accuracy (98.0–99.9% at wd=1.0); keeping only h_− preserved order (98.8–100%) while collapsing modular accuracy to 0.1–0.6%.",
+        "human_refereed": false
+      },
+      "paper_location": "Part I, §3.7",
+      "notes": "Paper records 'PROVED by hand, verified by Muse 29 Nov 2026 11:51am' (AI verification)."
+    },
+    {
+      "id": "RL-014",
+      "paper_ref": "Theorem 3.8",
+      "title": "Inference-Time Symmetry-Projection Denoising",
+      "statement": "For any modular logit vector L(a,b) = W_mod h(a,b) + b_mod on a commutative target y(a,b) = y(b,a), decompose L = L_+ + L_− with L_+(a,b) = (L(a,b)+L(b,a))/2 and L_−(a,b) = (L(a,b)−L(b,a))/2. (1) Linearity: W_mod h_+(a,b) + b_mod = L_+(a,b) identically (bias cancels; zero hidden-layer access needed at inference time). (2) Strict cross-entropy reduction: CE(L,y) = −L_y + log Σ_c exp(L_c) is convex in L (strictly, modulo L + c·1), so Jensen's inequality gives CE(L_+(a,b), y) ≤ (CE(L(a,b),y) + CE(L(b,a),y))/2, with strict inequality whenever L_− ≠ c·1 — strictly reducing CE over any swap-symmetric evaluation set with zero retraining. (3) BLCA amplification: because the d=0 vs d=±1 margin scales with peak curvature κ_eff (RL-004), stripping even ~0.5% anti-symmetric noise yields amplified accuracy gains in low-curvature regimes.",
+      "statement_plain": "Average each answer with its swapped twin and the model's loss provably drops — free accuracy, no retraining, just Jensen's inequality.",
+      "proof_summary": "Part (1) is linearity of the readout (the bias is swap-invariant and cancels in the average). Part (2) is Jensen's inequality applied to cross-entropy, which is convex in the logits (log-sum-exp is convex; strict modulo constant shifts), so averaging the two swapped logit vectors cannot increase CE and strictly decreases it whenever the anti-symmetric part is non-constant. Part (3) connects the gain's size to the BLCA margin scaling of RL-004.",
+      "verification": {
+        "hand_proof_in_paper": true,
+        "lean_bundle": "none",
+        "lean_details": "",
+        "empirical_checks": "Check 3.8A (CONFIRMED, Symmetry wd=3.0): logit equivalence to <6e-6; CE reduced 3/3 seeds; E[|d|] narrowed below 0.70; exact accuracy 32–34% → 40–41%. Check 3.8B (CONFIRMED, Control wd=1.0/3.0): CE reduced 6/6 seeds; accuracy improved 6/6 (pooled 99.02% → 99.82% at wd=1.0); E[|d|] collapsed (0.42 → 0.00 on one seed).",
+        "human_refereed": false
+      },
+      "paper_location": "Part I, §3.8",
+      "notes": "Paper records 'PROVED by hand, verified by Muse 29 Nov 2026 11:58am' (AI verification). Parts (1)–(2) are exact; part (3) is the mechanism explaining the gain's size. 'Jensen' here is Jensen's inequality (classical)."
+    },
+    {
+      "id": "RL-015",
+      "paper_ref": "Theorem 3.9",
+      "title": "Full Group-Orbit Jensen Denoising & Exact (a−b) Noise Elimination",
+      "statement": "For any finite symmetry group G acting on Z_p × Z_p that preserves the target y(g·(a,b)) = y(a,b), define the orbit-averaged logit vector L_G(a,b) = (1/|G|) Σ_{g∈G} L(g·(a,b)). (1) Monotone subgroup Jensen hierarchy: by convexity of cross-entropy in L, for any subgroup H ⊂ G, avg CE(L_G) ≤ avg CE(L_H) ≤ avg CE(L) over any G-invariant evaluation set. (2) Exact elimination of (a−b) noise: under the diagonal-shift group Z_97 acting by g_s(a,b) = ((a+s) mod 97, (b−s) mod 97), the sum angle is invariant while the difference angle shifts by 2θ_k(s); since gcd(2k,97) = 1 for 1 ≤ k ≤ 48, averaging over s sweeps uniformly over all 97 difference residues and eliminates 100% of (a−b)-dependent jitter, leaving only the pure sum-dependent profile L̄(a+b).",
+      "statement_plain": "Average over every symmetry of the task and the noise that depends on the wrong variable cancels exactly — bigger symmetry group, provably lower loss.",
+      "proof_summary": "Part (1) iterates Jensen's inequality (RL-014) over cosets: averaging over a larger group is a further convex combination, so CE is monotone down the subgroup lattice. Part (2): diagonal shifts fix a+b and move a−b by 2s; because 2k is invertible mod 97, the difference-angle phases run through all residues uniformly, so every (a−b)-dependent Fourier component of the jitter averages to exactly zero.",
+      "verification": {
+        "hand_proof_in_paper": true,
+        "lean_bundle": "none",
+        "lean_details": "",
+        "empirical_checks": "Check 3.9A (REFINED, Symmetry wd=3.0): CE decreased monotonically 3/3 seeds; accuracy 33% → 52.5–60.3% under shift averaging — missing the >85% bar (<60% falsifier triggered 2/3): an irreducible sum-dependent bias, not (a−b) jitter, dominates the stall. Check 3.9B (CONFIRMED, Control): CE monotone 6/6; shift-averaged accuracy 100.00% with E[|d|] = 0.000 on 6/6 seeds.",
+        "human_refereed": false
+      },
+      "paper_location": "Part I, §3.9",
+      "notes": "Paper records 'PROVED by hand, verified by Muse 29 Nov 2026 12:03pm' (AI verification). The theorem is exact; Check 3.9A's refinement concerns what remains after the (a−b) noise is removed, not the elimination itself. 'Jensen' = Jensen's inequality (classical)."
+    },
+    {
+      "id": "RL-016",
+      "paper_ref": "Theorem 3.10",
+      "title": "Exact Circulant–Bias Decomposition & Column-Centering Recovery",
+      "statement": "Let L̄ be the 97×97 orbit-averaged logit matrix (row c = true sum, column c' = output class), μ its global mean, L_circ(d) the mean of L̄ over diagonal d = (c'−c) mod 97, C the circulant matrix C[c,c'] = L_circ((c'−c) mod 97), β(c') the column mean of L̄ minus μ, B = 1β^T, and R = L̄ − C − B. (Part 1) The decomposition is exactly orthogonal in the centered Frobenius inner product: ⟨C − μ11^T, B⟩_F = 0, ⟨B, R⟩_F = 0, ⟨C − μ11^T, R⟩_F = 0, so centered variance shares sum to 1. (Part 2) Column-centering L̄ − 1β^T = C + R leaves the circulant signal C invariant; β(c'±1) − β(c') > L_circ(0) − L_circ(±1) is necessary and sufficient for the bias alone to flip a prediction at sum c.",
+      "statement_plain": "The averaged answer table splits into three perfectly non-overlapping parts: the true signal, a per-answer bias, and a leftover distortion.",
+      "proof_summary": "Every column of C has mean μ, so C − μ11^T is orthogonal to any column-constant matrix, including B. R has zero column sums by construction, so ⟨B,R⟩ = 0. And Σ_d (L_circ(d) − μ) = 0 makes C − μ11^T orthogonal to R. Column-centering subtracts exactly B, leaving C untouched; the flip condition compares the bias step against the circulant margin.",
+      "verification": {
+        "hand_proof_in_paper": true,
+        "lean_bundle": "none",
+        "lean_details": "",
+        "empirical_checks": "Check 3.10 (REFINED; falsifier TRIGGERED): variance shares C = 0.93–0.97, B = 0.016–0.036, R = 0.019–0.030 sum to 1.000 (decomposition CONFIRMED); C alone achieves 100.0% accuracy 3/3 seeds; but column-centering reached only 51.7–59.1% (predicted >80%) — the output-class-bias hypothesis is FALSIFIED; the stall driver is R, not B.",
+        "human_refereed": false
+      },
+      "paper_location": "Part I, §3.10",
+      "notes": "'Proof verified by hand' stated in the paper with the three orthogonality steps given explicitly. The falsified item is the empirical hypothesis that B dominates the stall — the decomposition theorem itself was confirmed."
+    },
+    {
+      "id": "RL-017",
+      "paper_ref": "Theorem 3.10B",
+      "title": "Exact 2D Fourier Support & Targeted R-Correction Invariance",
+      "statement": "Let F ∈ C^{97×97} be the unitary DFT matrix and M̂ = F M F^H for any 97×97 logit matrix M (row frequency u indexing true sum c; column frequency v indexing output class c'). (Part 1) Exact orthogonal 2D Fourier support: (i) Ĉ_{u,v} = δ_{u,v} Σ_d L_circ(d) exp(i2πdv/97) is supported strictly on the main diagonal u = v; (ii) B̂_{u,v} = δ_{u,0} Σ_{c'} β(c') exp(i2πc'v/97) is supported strictly on the DC-sum row u = 0 with v ≠ 0; (iii) consequently R = L̄ − C − B is supported strictly on the off-diagonal non-DC entries {(u,v) : u ≠ v and u ≠ 0}. (Part 2) Subtracting either the off-diagonal low-frequency projection P_{H_low}(R) or the rank-4 SVD approximation R_4 from L̄_debiased = C + R leaves C invariant.",
+      "statement_plain": "In frequency space the signal, the bias, and the distortion live in three disjoint regions — so you can delete the distortion's region without touching the signal.",
+      "proof_summary": "A circulant matrix is diagonalised by the DFT, so Ĉ lives on u = v. A column-constant matrix B = 1β^T has DFT supported on the u = 0 row. Since R = L̄ − C − B and L̄'s diagonal/DC content is exhausted by C and B, R̂ vanishes on u = v and u = 0. Any correction supported off the diagonal therefore cannot alter C.",
+      "verification": {
+        "hand_proof_in_paper": true,
+        "lean_bundle": "none",
+        "lean_details": "",
+        "empirical_checks": "Check 3.10B (REFINED): R is strongly low-rank (top-4 singular energy 0.94–0.96; r_eff(R) = 5.3–6.0); rank-4 SVD correction lifted accuracy to 94.3–97.1% (inside predictions 3/3), but the low-frequency notch P_{H_low} barely moved accuracy (56–64%, FAILED 3/3) — R is low-rank rather than purely low-frequency. Falsifier not triggered.",
+        "human_refereed": false
+      },
+      "paper_location": "Part I, §3.10B",
+      "notes": "Paper records 'PROVED by hand, verified by Muse 29 Nov 2026 12:27pm' (AI verification)."
+    },
+    {
+      "id": "RL-018",
+      "paper_ref": "Theorem 3.10C",
+      "title": "One-Sided 4D Row-Frequency Rank Bound & Circulant Invariance",
+      "statement": "Let U_{1,3} = span{cos(2πc/97), sin(2πc/97), cos(6πc/97), sin(6πc/97)} ⊂ R^97 be the 4-dimensional real row-frequency subspace for u ∈ {±1, ±3}. (Part 1) Any real matrix M ∈ R^{97×97} whose columns lie in U_{1,3} (M̂_{u,v} = 0 for u ∉ {±1,±3}) has rank(M) ≤ 4 identically, independent of column bandwidth v. (Part 2) The fixed, data-independent off-diagonal row-frequency projection P_{U_{1,3},off}(R) (keeping only R̂_{u,v} with u ∈ {±1,±3}, v ≠ u), subtracted from L̄_debiased = C + R, leaves C 100% invariant with zero SVD fitting (Ĉ is diagonal-supported and R̂_{u,u} = 0 by Theorem 3.10B).",
+      "statement_plain": "The distortion lives in just four row-frequencies, so one fixed formula — no fitting, no peeking at answers — deletes it and restores near-perfect accuracy.",
+      "proof_summary": "Part (1): columns in a 4-dimensional subspace force rank ≤ 4. Part (2): by Theorem 3.10B, C occupies only u = v and R vanishes on the diagonal, so a projection keeping only off-diagonal entries in rows u ∈ {±1,±3} touches R alone; subtracting it leaves C exactly unchanged.",
+      "verification": {
+        "hand_proof_in_paper": true,
+        "lean_bundle": "none",
+        "lean_details": "",
+        "empirical_checks": "Check 3.10C (CONFIRMED): E(U_{1,3}) = 0.910–0.920 of R's energy (k=3 alone 81–87%); the fixed row projection lifted accuracy 51.7–59.1% → 96.7–100.0% and collapsed E[|d|] to 0.000–0.033 on 3/3 seeds, outperforming rank-4 SVD. Falsifier not triggered.",
+        "human_refereed": false
+      },
+      "paper_location": "Part I, §3.10C",
+      "notes": "Paper records 'PROVED by hand, verified by Muse 29 Nov 2026 12:36pm' (AI verification)."
+    },
+    {
+      "id": "RL-019",
+      "paper_ref": "Theorem 3.11",
+      "title": "Exact Weight-Space Bilinear 2D DFT Factorization & Spectral Readout Filtering",
+      "statement": "Let L̄ = H̄ W_mod^T + 1 b_mod^T ∈ R^{97×97}, with H̄ the orbit-averaged hidden activation matrix, W_mod the modular readout weights, and F the unitary DFT matrix (Ĥ = F H̄, Ŵ_mod = F W_mod). (Part 1) For every u ≠ 0 and every v, L̄̂_{u,v} = (F L̄ F^H)_{u,v} = ⟨Ĥ_{u,:}, (Ŵ_mod)_{v,:}⟩ identically; off-diagonal leakage R̂_{u,v} (u ≠ v, u ≠ 0) exists iff Ĥ_{u,:} has nonzero inner product with a mismatched readout vector (Ŵ_mod)_{v,:}. (Part 2) For any conjugate-symmetric S = −S (specifically S = {±1,±3}), the filtered readout W_mod^{(S)} = F^H P_S F W_mod (b_mod = 0) preserves diagonal circulant entries Ĉ_{u,u} for u ∈ S, eliminates 100% of out-of-band leakage (v ∉ S) and out-of-band column bias directly in the weights, and leaves only intra-band couplings inside S×S (while zeroing diagonal entries at u ∉ S).",
+      "statement_plain": "Every leak in the answer table is exactly a mismatch between a hidden frequency and a readout frequency — and you can filter the readout's frequencies directly in the weights.",
+      "proof_summary": "Part (1) is the DFT of a matrix product: (F H̄ W_mod^T F^H)_{u,v} = ⟨Ĥ_{u,:}, (Ŵ_mod)_{v,:}⟩ by unitarity of F. Part (2): projecting Ŵ_mod onto rows v ∈ S zeroes every inner product with v ∉ S (out-of-band leakage and bias) while keeping the diagonal pairings u = v ∈ S intact.",
+      "verification": {
+        "hand_proof_in_paper": true,
+        "lean_bundle": "none",
+        "lean_details": "",
+        "empirical_checks": "Check 3.11A (CONFIRMED): bilinear identity holds to <9e-7; out-of-band leakage E_out(R) = 0.70–0.83. Check 3.11B (REFINED): single-pass accuracy 33% → 41–53% (inside predictions), but orbit-averaged accuracy stayed 44–62% (predicted >70% FAILED 3/3; <65% falsifier clause triggered) — surviving intra-band (3,−3), (3,±1) couplings still flip predictions.",
+        "human_refereed": false
+      },
+      "paper_location": "Part I, §3.11",
+      "notes": "Paper records 'PROVED by hand, verified by Muse 29 Nov 2026 1:04pm' (AI verification)."
+    },
+    {
+      "id": "RL-020",
+      "paper_ref": "Theorem 3.12",
+      "title": "Exact Zero-Leakage Band-Limited Weight-Space Readout Projection W_mod^*",
+      "statement": "Let S = {±1,±3} ⊂ Z_97 and Ĥ_{u,:} ∈ C^128 (u ∈ S) the four hidden sum-frequency vectors. For each v ∈ S let P_{⊥(S\\{v})} project onto the orthogonal complement of span{Ĥ_{u,:} : u ∈ S\\{v}}. Define (Ŵ_mod^*)_{v,:} = P_{⊥(S\\{v})}(Ŵ_mod)_{v,:} for v ∈ S, 0 for v ∉ S, W_mod^* = F^H Ŵ_mod^*, b_mod = 0. (Part 1) By Theorem 3.11 Part 1, L̄̂^*_{u,v} = 0 identically for all v ∉ S and for all u ∈ S\\{v}, v ∈ S — annihilating 100% of U_{1,3} off-diagonal leakage. (Part 2, conditional) Whenever {Ĥ_{u,:} : u ∈ S} are mutually orthogonal, diagonal circulant entries Ĉ^*_{v,v} = Ĉ_{v,v} (v ∈ S) are 100% preserved.",
+      "statement_plain": "Rotate each readout frequency to be perpendicular to the wrong hidden frequencies and the leakage inside the band vanishes exactly.",
+      "proof_summary": "By Theorem 3.11, leakage L̄̂_{u,v} is the inner product ⟨Ĥ_u, Ŵ_v⟩. Projecting Ŵ_v off span{Ĥ_u : u ∈ S, u ≠ v} makes every mismatched inner product exactly zero while keeping the matched one ⟨Ĥ_v, Ŵ_v⟩ unchanged whenever Ĥ_v is already orthogonal to the others.",
+      "verification": {
+        "hand_proof_in_paper": true,
+        "lean_bundle": "none",
+        "lean_details": "",
+        "empirical_checks": "Check 3.12 (REFINED): E(U_{1,3}) of R^* = 1e-29 (machine zero, inside 3/3); hidden vectors near-orthogonal (max |cos| 0.073–0.110) so diagonals preserved to 98.8–100%; best single-pass denoiser so far (43.5–57.0%); but orbit-averaged recovery only 40–73% (predicted >95% FAILED 3/3) because zeroing v ∉ S also zeroes load-bearing higher-harmonic signal.",
+        "human_refereed": false
+      },
+      "paper_location": "Part I, §3.12",
+      "notes": "Paper records 'PROVED by hand, verified by Muse 29 Nov 2026 1:13pm' (AI verification). Part 2 is conditional on mutual orthogonality; measured near-orthogonality gives 98.8–100% preservation, not literally 100%."
+    },
+    {
+      "id": "RL-021",
+      "paper_ref": "Theorem 3.13",
+      "title": "Full-Bandwidth Zero-U_{1,3}-Leakage Weight-Space Projection W_mod†",
+      "statement": "With S = {±1,±3} and Ĥ_{u,:} as in Theorem 3.12, define Ŵ_mod† by (Ŵ_mod†)_{0,:} = 0, (Ŵ_mod†)_{v,:} = P_{⊥(S\\{v})}(Ŵ_mod)_{v,:} for v ∈ S, and (Ŵ_mod†)_{v,:} = P_{⊥(S)}(Ŵ_mod)_{v,:} for v ∉ S ∪ {0}; W_mod† = F^H Ŵ_mod†, b_mod = 0. (Part 1) By Theorem 3.11 Part 1, P_{U_{1,3},off}(R†) = 0 identically across all column frequencies v. (Part 2, conditional) Whenever Ĥ_{v,:} ⊥ span(Ĥ_{S\\{v}}), diagonal harmonics Ĉ†_{v,v} = Ĉ_{v,v} are preserved for all v ≠ 0.",
+      "statement_plain": "Extend the perpendicular trick to every frequency, not just the band — the leakage still vanishes exactly, at every frequency at once.",
+      "proof_summary": "Same inner-product argument as Theorem 3.12, applied at every column frequency: projecting each Ŵ_v off the span of the mismatched hidden vectors in S annihilates every U_{1,3} off-diagonal inner product, while near-orthogonality of the hidden vectors preserves each diagonal pairing.",
+      "verification": {
+        "hand_proof_in_paper": true,
+        "lean_bundle": "none",
+        "lean_details": "",
+        "empirical_checks": "Check 3.13 (REFINED; falsifier TRIGGERED on both clauses): leakage annihilated to 1e-29 and diagonals preserved 98.8–100% as proved, but orbit-averaged recovery only 52–61% (predicted >95%) and single-pass collapsed to ~33% — the DC-row bias B survived in W_mod† (diagnosed in Check 3.14).",
+        "human_refereed": false
+      },
+      "paper_location": "Part I, §3.13",
+      "notes": "Paper records 'PROVED by hand, verified by Muse 29 Nov 2026 1:22pm' (AI verification). The theorem's exact claims held; the failed predictions were about recovery, traced to the surviving bias B — fixed by Theorem 3.14 (RL-022)."
+    },
+    {
+      "id": "RL-022",
+      "paper_ref": "Theorem 3.14",
+      "title": "DC-Augmented Weight-Space Orthogonalization",
+      "statement": "Let S_0 = {0, ±1, ±3} ⊂ Z_97 (five hidden sum-frequency vectors Ĥ_{u,:}, u ∈ S_0). Define Ŵ_mod‡ by (Ŵ_mod‡)_{0,:} = 0, (Ŵ_mod‡)_{v,:} = P_{⊥(S_0\\{v})}(Ŵ_mod)_{v,:} for v ∈ {±1,±3}, and (Ŵ_mod‡)_{v,:} = P_{⊥(S_0)}(Ŵ_mod)_{v,:} for v ∉ S_0 (W_mod‡ = F^H Ŵ_mod‡, b_mod = 0); define band-limited W_mod^{*,0} analogously with rows zeroed outside {±1,±3}. (Part 1) By Theorem 3.11 Part 1, for every v ≠ 0, B̂‡_{0,v} = ⟨Ĥ_{0,:}, (Ŵ_mod‡)_{v,:}⟩ = 0 identically (eliminating 100% of output-class bias B in weight space) and for every u ∈ {±1,±3}, v ≠ u, L̄̂‡_{u,v} = 0 identically (eliminating 100% of U_{1,3} leakage). (Part 2, conditional) Whenever Ĥ_{v,:} ⊥ span(Ĥ_{S_0\\{v}}), diagonal harmonics are preserved for all v ≠ 0.",
+      "statement_plain": "Add the constant (DC) direction to the perpendicular trick and the last hidden bottleneck — the answer bias — disappears too; accuracy jumps to 100%.",
+      "proof_summary": "Including the DC hidden vector Ĥ_0 in the projected-out span makes every readout row orthogonal to it, so the bias row B̂_{0,v} = ⟨Ĥ_0, Ŵ_v⟩ vanishes identically; the U_{1,3} annihilation follows as in Theorems 3.12–3.13, and diagonal preservation follows from near-orthogonality.",
+      "verification": {
+        "hand_proof_in_paper": true,
+        "lean_bundle": "none",
+        "lean_details": "",
+        "empirical_checks": "Check 3.14 (CONFIRMED): B‡ collapsed to ~1e-31 (predicted <1e-25); orbit-averaged accuracy 96.7–100.0% reproducing Check 3.10C exactly in weight space; band-limited W_mod^{*,0} reached 100.0% orbit-averaged on 3/3 seeds and 60.6–77.7% single-pass with zero retraining/oracle. Falsifier not triggered.",
+        "human_refereed": false
+      },
+      "paper_location": "Part I, §3.14",
+      "notes": "Paper records 'PROVED by hand, verified by Muse 29 Nov 2026 1:29pm' (AI verification)."
+    },
+    {
+      "id": "RL-023",
+      "paper_ref": "Theorem 3.15",
+      "title": "Exact Z_2 Anti-Symmetric Jitter Cancellation & Strided-Shift Recovery",
+      "statement": "Write L^{*,0}(a,b) = W_mod^{*,0} h(a,b) = L̄^{*,0}(a+b) + ξ(a,b), where L̄^{*,0} is the Z_97 orbit-averaged signal (Σ_s ξ(a+s, b−s) = 0 identically). Part 1 (Exact 2-query Z_2 cancellation): decomposing ξ = ξ_+ + ξ_− into swap-symmetric and swap-anti-symmetric parts, the 2-query swap average (L^{*,0}(a,b) + L^{*,0}(b,a))/2 = L̄^{*,0}(a+b) + ξ_+(a,b) eliminates 100% of ξ_− in 2 forward passes while strictly reducing cross-entropy (Theorem 3.8). Part 2 (exact statements): for strided shifts s_r = round(r·97/m), the m-query average preserves L̄^{*,0}(a+b) identically and equals it exactly at m = 97. The O(1/m) variance scaling and monotone accuracy are NOT proved (they depend on ξ's orbit spectrum) and are stated separately as Conjecture 3.15-S.",
+      "statement_plain": "Two swapped forward passes delete half the noise exactly; a handful of strided passes delete nearly all of it — 8 passes do the work of 97.",
+      "proof_summary": "The signal L̄(a+b) is swap-symmetric, so swap-averaging cancels the anti-symmetric jitter component ξ_− exactly and Jensen (Theorem 3.8) gives the strict CE drop. Strided diagonal-shift averages preserve the sum profile because diagonal shifts fix a+b (Theorem 3.9), and at m = 97 the stride exhausts the full orbit.",
+      "verification": {
+        "hand_proof_in_paper": true,
+        "lean_bundle": "none",
+        "lean_details": "",
+        "empirical_checks": "Check 3.15 (REFINED): 2-query swap reached 65.8–85.2% (>80% prediction held 1/3 seeds; CE fell strictly 3/3 as proved; ξ_− carries only 24–34% of jitter energy). Strided averaging: m=4 → 99.3–100.0%, m=8 → 100.0% on 3/3 seeds (E[|d|] = 0.000), 12× cheaper than full orbit averaging. Conjecture 3.15-S's O(1/m) scaling not supported as stated — collapse is faster than 1/m.",
+        "human_refereed": false
+      },
+      "paper_location": "Part I, §3.15",
+      "notes": "Paper records 'PROVED by hand, verified by Muse 29 Nov 2026 1:45pm' (AI verification) for the exact core. Conjecture 3.15-S is labelled a conjecture in the paper and is not part of the proved content."
+    },
+    {
+      "id": "RL-024",
+      "paper_ref": "Theorem 3.16",
+      "title": "Exact ReLU Orbit-Spectrum & Strided-Shift Dirichlet Aliasing Law",
+      "statement": "Let p = 97, c = (a+b) mod p, δ = (a−b) mod p, g_s(a,b) = ((a+s) mod p, (b−s) mod p). Part 1 (Exact orbit harmonic support): by Theorem 3.5, any hidden ReLU neuron reading from circle V_k has pre-activation z_j(a+s, b−s) = A_j(c)·cos(ψ_j(δ) + 2πks/p) + b_{1,j}, a pure sinusoid of frequency k in s; ReLU(z) = (z+|z|)/2 then has non-DC orbit spectrum supported strictly on multiples ω = ±nk mod p. In the zero-bias regime |cos u| = (2/π) + (4/π)Σ_n (−1)^{n+1}/(4n²−1)·cos(2nu) places 95.09% of rectified AC variance in n=1 (ω = ±2k), 3.80% in n=2, 1.11% in n ≥ 3 (nonzero biases shift energy across harmonics but preserve the support). Part 2 (Exact Dirichlet filter): each orbit frequency ω is multiplied by D_m(ω) = (1/m)Σ_r exp(i2πωs_r/p); resonance (m | ω): |D_m(ω)| ≈ 1; cancellation (m ∤ ω): exact-grid sum 0, leaving only O(|ω|/p) rounding leakage. Part 3 (conditional on the measured spectrum): with k ∈ {1,3} dominant, m=4 cancels all dominant modes {±1,±2,±3,±6}, m=3 aliases {±3,±6}, m=6 aliases ±6, m=5 cancels every dominant mode.",
+      "statement_plain": "More averaging passes can make the answer worse: certain pass counts resonate with the noise instead of cancelling it, and the law predicts exactly which.",
+      "proof_summary": "Part 1: a sinusoid through ReLU has Fourier support only on its own harmonics (the |cos| series gives the exact energy split). Part 2: strided averaging multiplies each orbit frequency by a roots-of-unity sum D_m(ω), which is 1 when m divides ω and 0 (up to rounding) otherwise. Part 3 applies the divisibility table to the measured dominant modes.",
+      "verification": {
+        "hand_proof_in_paper": true,
+        "lean_bundle": "none",
+        "lean_details": "",
+        "empirical_checks": "Check 3.16 (REFINED): resonance traps CONFIRMED decisively 3/3 seeds (m=3 stalls 62–81%, m=6 collapses below m=4, m=5 perfect 100%, variance jumps 21–49× from m=5 to m=6); but E_dom > 85% FAILED 2/3 seeds (78.7%, 81.8%, 88.4%; pooled 83.0%) — residual leaks into |ω|=4 and higher harmonics, consistent with the bias scope note. Falsifier not triggered.",
+        "human_refereed": false
+      },
+      "paper_location": "Part I, §3.16",
+      "notes": "Paper records 'PROVED by hand, verified by Muse 29 Nov 2026 1:59pm' (AI verification) for the exact core (Parts 1–2); Part 3 is explicitly conditional on the measured orbit spectrum."
+    },
+    {
+      "id": "RL-025",
+      "paper_ref": "Theorem 3.17",
+      "title": "Exact Parseval Transfer Identity & Closed-Form Strided-Shift Transfer Functions",
+      "statement": "Let p be an odd prime (p = 97), L(a,b) = L̄(a+b) + ξ(a,b) any modular-addition logit map, Ξ_ω the unitary 1D DFT of ξ(a+s, b−s) over s ∈ Z_p, and D_m(ω) = (1/m)Σ_r exp(i2πωs_r/p) for strided shifts s_r = round(rp/m). Part 1 (Exact Parseval variance transfer): Var(ξ_m) = Σ_{ω≠0} |D_m(ω)|²·E[||Ξ_ω||²] identically for every m and every model. Part 2 (Closed forms): for m=2 (s_1 = (p−1)/2): |D_2(ω)| = cos(π|ω|/(2p)) if 2|ω, sin(π|ω|/(2p)) if 2∤ω. For m=3 on p ≡ 1 (mod 3) (s_1 = (p−1)/3, s_2 = p−s_1): D_3(ω) = (1 + 2cos(2πωs_1/p))/3 is strictly real; with θ = 2πω/(3p), D_3(ω) = (1+2cos θ)/3 if 3|ω (exactly 0.9986 at ω=3, 0.9944 at ω=6) and (1 − cos θ ± √3 sin θ)/3 if ω ≡ ±1 (mod 3). Part 3 (conditional on anti-intermodulation packing, §3.4): on multi-frequency Control models the jitter spectrum concentrates on single-frequency ReLU harmonics {±k, ±2k : k ∈ K}, making resonance traps seed-specific (gauge fingerprints).",
+      "statement_plain": "The noise left after any number of averaging passes is exactly predictable from the noise's frequency recipe — no fitting, machine-precision exact.",
+      "proof_summary": "Part 1: strided averaging is circular convolution with an impulse train; the convolution theorem turns it into per-frequency multiplication by D_m(ω), and Parseval converts the result into the variance identity. Part 2 evaluates the 2- and 3-term exponential sums in closed form using s_2 = p − s_1 (conjugate pairing makes D_3 real). Part 3 combines Theorem 3.16's harmonic support with the §3.4 packing measurement.",
+      "verification": {
+        "hand_proof_in_paper": true,
+        "lean_bundle": "none",
+        "lean_details": "",
+        "empirical_checks": "Check 3.17 (CONFIRMED): Parseval identity holds to under 2.2e-15 relative error across 6 Control checkpoints; D_2/D_3 closed forms verify to ~1e-14; single-frequency harmonic set captures 73.7–97.7% of jitter variance (6/6 above 70%); m=8 lifts Control to 100.0% 6/6; no universal m=6 trap on Control (Var ratios 0.48–1.05 vs Symmetry's 21–49×). Falsifier not triggered.",
+        "human_refereed": false
+      },
+      "paper_location": "Part I, §3.17",
+      "notes": "Parts 1–2 proved with explicit derivations in the paper; Part 3 conditional on the §3.4 packing measurement (c ≈ 0.001)."
+    },
+    {
+      "id": "RL-026",
+      "paper_ref": "Theorem 3.18",
+      "title": "General-m Strided Rounding Law, Exact Attenuation Conservation & the Modular-Inverse Gauge Trap",
+      "statement": "Let p be an odd prime (p = 97) and S any set of m distinct diagonal shifts with D_S(ω) = (1/m)Σ_{r∈S} exp(i2πωs_r/p). Part 1 (Rounding bound): for strided shifts s_r = round(rp/m) = rp/m + ε_r (|ε_r| ≤ 1/2), |D_m(ω) − 1_{m|ω}| ≤ ((m−1)/m)·(π|ω|/p) for every m ≥ 2 and ω. Part 2 (Attenuation conservation): for ANY m-element shift set S, (1/(p−1))Σ_{ω≠0} |D_S(ω)|² = (p−m)/(m(p−1)) identically (89/768 = 0.11589 for p=97, m=8) — no m-query scheme suppresses all frequencies below this mean. Part 3 (Modular-inverse gauge trap): for the arithmetic-progression shift set S_{m,Δ} = {rΔ mod p} with Δ = (k*)^{−1} mod p, |D_{m,Δ}(ω)| = |sin(πmωΔ/p)/(m·sin(πωΔ/p))| exactly; the dominant family is trapped with |D_{8,Δ}(±k*)|² = 0.9782 and |D_{8,Δ}(±2k*)|² = 0.9149 at p=97, m=8, regardless of k*. Gauge-selectivity (a seed's own key traps it, others sit near the conservation mean) is conditional on Finding 1.1 gauge divergence and §3.4 packing.",
+      "statement_plain": "Averaging can never beat a fixed noise floor on average — but aimed with a model's own frequency key, the same averaging becomes a trap that amplifies its noise up to 17-fold.",
+      "proof_summary": "Part 1: split each exponential into the exact roots-of-unity term and a rounding perturbation exp(i2πωε_r/p) − 1 bounded by π|ω|/p; the exact terms sum to 1_{m|ω} and the triangle inequality gives the bound. Part 2: summing |D_S(ω)|² over all ω collapses via orthogonality to p/m; subtracting the ω=0 term and dividing by p−1 gives the conservation mean. Part 3: the AP shift set gives a geometric series — the Dirichlet kernel — and k*Δ ≡ 1 (mod p) evaluates it at the trapped frequencies.",
+      "verification": {
+        "hand_proof_in_paper": true,
+        "lean_bundle": "none",
+        "lean_details": "",
+        "empirical_checks": "Check 3.18 (CONFIRMED): 0 violations of the Part 1 bound across m ∈ {2,3,4,5,6,8} × ω ∈ [−48,48] (essentially tight, max ratio 0.99996); conservation average equals 89/768 to ~3e-16; Dirichlet kernel verifies to 1.7e-13; matched-seed trapping inflates variance 1.20–16.75× over standard m=8 (above 2× on 5/6 seeds, dose-response in f_{k*}); trap-matrix diagonal exceeds off-diagonal in both wd groups. Falsifier not triggered.",
+        "human_refereed": false
+      },
+      "paper_location": "Part I, §3.18",
+      "notes": "Parts 1–2 carry explicit proofs in the paper; Part 3(i)–(ii) exact closed forms, (iii) conditional. Precision notes in the paper: two wd=3.0 seeds share k*=15, so the trap is gauge-selective but not cryptographic; on Control the trap inflates variance without breaking accuracy."
+    },
+    {
+      "id": "RL-027",
+      "paper_ref": "Theorem 3.19",
+      "title": "General-Prime BLCA Universality & Exact Absorbing-Zero Shortcut Floors",
+      "statement": "Let p be an odd prime (p = 23 Main, p = 97 Control/Symmetry), y_1 = (a·b + c) mod p, y_2 = ((a·b)² + c) mod p. Part 1 (BLCA universality): any circuit computing y_1 via a circulant Fourier readout over K ⊆ {1,...,(p−1)/2} with amplitudes A_k ≥ 0 has nearest-neighbour margin ΔL_p(1) = 2Σ_{k∈K} A_k sin²(πk/p) ≤ (2π²/p²)κ_eff, κ_eff = Σ k²A_k — the k²-weighted curvature law (RL-004) on every prime-field task (a·b+c) mod p; uniform-random circular error E_rand[|d|] = (p²−1)/(4p) (132/23 = 5.7391 on Z_23). Part 2 (Exact shortcut floors): with Z_0 = {a=0 or b=0}, Z_* = {a≠0, b≠0}: (i) c-copy floor |Z_0|/p³ = (2p−1)/p² (45/529 = 8.51% at p=23); (ii) absorbing-zero-gated bulk-chance floor on y_1: (3p²−3p+1)/p³ (1519/12167 = 12.48%); (iii) QR-collapse floor on y_2: (4p−3)/p² (89/529 = 16.82%); trivial slice a∈{0,±1} or b∈{0,±1} has exact size (6p−9)/p² = 129/529 = 24.39%. Part 3 (Dose-response bound): Var(ξ_{m,Δ})/Var(ξ) ≥ α_2·f_{k*} exactly (≥ 0.9149·f_{k*} at p=97, m=8), with unaligned-background expectation ≈ c_m + (ᾱ − c_m)f_{k*}.",
+      "statement_plain": "The Main models' 'above-chance' scores are exactly the score of a cheat: copy c whenever a or b is zero, guess otherwise. The floors are exact fractions, and the models sit on them.",
+      "proof_summary": "Part 1: the circulant margin is a sum of cosine drops 2A_k sin²(πk/p), bounded by the k²-weighted curvature via sin x ≤ x. Part 2 is exact counting: |Z_0| = (2p−1)p triples have y_1 = c deterministically; on Z_* uniform guessing hits with probability 1/p (y_1) or 2/(p−1) over QR shifts (y_2, since z² is 2-to-1 onto QR^*). Part 3 combines Theorems 3.17–3.18: the trapped family transmits ≥ α_2 of its variance share f_{k*}, and all other frequencies average to the conservation mean.",
+      "verification": {
+        "hand_proof_in_paper": true,
+        "lean_bundle": "none",
+        "lean_details": "",
+        "empirical_checks": "Check 3.19 (CONFIRMED, all 9 Main checkpoints): acc(Z_0) ≈ 100% (A/C) and ~89% (B); bulk acc(Z_*) = 0.58–2.28%, BELOW the 4.35% chance level; bulk E[|d|] = 5.85–5.97 (above random 5.739 — no local error clustering); Model C y_2 predictions land in QR^* 99.95–100.00% on Z_*; dose-response bound holds 6/6 Control seeds (Pearson r = 0.9875). Falsifier not triggered. Conclusion in paper: no multiplicative generalization in any Main checkpoint.",
+        "human_refereed": false
+      },
+      "paper_location": "Part I, §3.19",
+      "notes": "Floor fractions independently recomputed in the Research Lab pass (6 Dec 2026): 45/529, 1519/12167, 89/529, 132/23 all exact."
+    },
+    {
+      "id": "RL-028",
+      "paper_ref": "Theorem 3.20",
+      "title": "Latin-Square Fiber Anti-Correlation & Sign-Twin Multiplicity",
+      "statement": "Let p be an odd prime (p = 23), Z_* = {(a,b,c) : a≠0, b≠0}, Z_* = T_train ⊔ T_test. Part 1 (Exact fiber exclusion on y_1): for fixed c, M_c[a,b] = (a·b+c) mod p is a Latin square on Z_p\\{c}; hence for EVERY test triple with true label y^* = (a·b+c) mod p, the 2-way fiber training counts satisfy N_a(y^*) = 0 and N_b(y^*) = 0 IDENTICALLY, so N_ab(y^*) = 0. For every wrong label y ∈ Z_p\\{c,y^*}, N_a(y), N_b(y) are independent Bern(1/2) under a uniform 50/50 split: E[N_ab(y)] = 1.0, P(N_ab(y) ≥ 1) = 3/4, P(N_ab(y) = 2) = 1/4; averaged over all p−1 nonzero-shift labels: E[N_ab] = (p−2)/(p−1) = 21/22, P(≥1) = 63/88, P(=2) = 21/88. Part 2 (0% floor): any model whose bulk logits are additive in fiber memorizers strictly increasing in N_a(y), N_b(y) scores y^* below every label seen in either fiber — exact acc(Z_*) = 0.00% (probability ≥ 1 − 4^{−(p−2)}); with d=0 suppressed and other errors uniform, E[|d| | d≠0] = (p+1)/4 = 6.0000 at p=23. Part 3 (Sign-twins on y_2): each test triple has 3 distinct sign-twins sharing y_2^* exactly; their train count t ~ Bin(3, 1/2) (P(t≥1) = 7/8), breaking the exclusion.",
+      "statement_plain": "The true answer is the ONLY answer that never appears in the training rows and columns the model can see — so a memorizing model is mathematically forced to rank it last.",
+      "proof_summary": "In each row a and column b of the Latin square M_c, the value y^* occurs exactly once — at the test triple itself — so no training triple in the (a,c) or (b,c) fiber carries label y^*: N_ab(y^*) = 0 identically, for any split. Every wrong label has two distinct fiber witnesses, each in train with probability 1/2 independently. A memorizer increasing in fiber counts therefore ranks y^* below all seen labels; the error floor (p+1)/4 is the mean of |d| over nonzero circular errors. On y_2 the three sign-twins share the label, restoring train witnesses.",
+      "verification": {
+        "hand_proof_in_paper": true,
+        "lean_bundle": "none",
+        "lean_details": "",
+        "empirical_checks": "Check 3.20 (CONFIRMED, 9 Main checkpoints): N_ab(y^*) = 0 on 100.00% of Z_*∩T_test; E[N_ab(ŷ_1)] = 1.44–1.56 (random 0.9545); P(N_ab(ŷ_1)=2) = 52–61% (random 23.86%); logit gap favouring N_ab=2 labels over y^* +0.5 to +4.1 on 9/9; mean rank of y^* 13.3–15.1 of 22 (random 11.5). On y_2: acc(Z_*|t) rises 1.8% → 6% → 17% → 32% for t = 0..3, collapsing below the 9.09% QR baseline at t=0. Falsifier not triggered.",
+        "human_refereed": false
+      },
+      "paper_location": "Part I, §3.20",
+      "notes": "Part 1's exclusion is split-independent combinatorics (holds for any disjoint partition); the Bern(1/2) baselines assume the uniform 50/50 split."
+    },
+    {
+      "id": "RL-029",
+      "paper_ref": "Theorem 3.21",
+      "title": "Universal Group-Cayley Latin-Square Anti-Correlation Law",
+      "statement": "Let (G,·) be any finite group of order n (e.g. (Z_97,+) n=97, or (Z_23^*,×) n=22 per c-slice), G×G = T_train ⊔ T_test with uniform split fraction 1/2. Part 1 (Universal exclusion): the Cayley table M[a,b] = a·b is an n×n Latin square, so for EVERY test pair (a,b) with y^* = a·b: N_a(y^*) = N_b(y^*) = N_ab(y^*) = 0 IDENTICALLY. For every wrong label y, the row-witness (a, a^{−1}y) and column-witness (yb^{−1}, b) are distinct; under a uniform 50/50 split E[N_ab(y)] = 1.0, P(≥1) = 3/4, P(=2) = 1/4; averaged over all n classes: E_rand[N_ab] = (n−1)/n (96/97), P_rand(≥1) = 3(n−1)/(4n) (72/97), P_rand(=2) = (n−1)/(4n) (24/97). Part 2 (Memorization floor & separation): any additive 1-way fiber memorizer strictly increasing in N_a, N_b scores y^* below every seen label — exact acc(T_test) = 0.00% (probability ≥ 1 − 4^{−(n−1)}); a collapsed model (predictions independent of T_train) sits at the random baselines, so (E[N_ab(ŷ)], ΔL_fiber) separates Memorization from Collapse. Part 3 (Abelian swap-twin diagnostic): on (Z_97,+), conditioning wd=0.0 accuracy on s_swap = 1_{(b,a)∈T_train} tests slot-ordered vs swap-coupled memorization.",
+      "statement_plain": "The forced-last-place effect isn't special to one task — it holds for the multiplication table of ANY group, which makes it a universal detector for memorization.",
+      "proof_summary": "Every group's Cayley table is a Latin square (rows/columns are bijections by cancellation), so the Theorem 3.20 argument applies verbatim with witnesses (a, a^{−1}y) and (yb^{−1}, b). The baselines average the Bern(1/2) witness probabilities over the n−1 wrong labels plus the excluded true label.",
+      "verification": {
+        "hand_proof_in_paper": true,
+        "lean_bundle": "none",
+        "lean_details": "",
+        "empirical_checks": "Check 3.21 (REFINED, 12 checkpoints): exclusion N_ab(y^*) = 0 on 100.00% of T_test (12/12). wd=0.0 memorization CONFIRMED (E[N_ab(ŷ)] ≈ 1.77, P(=2) ≈ 78%, positive logit gaps 6/6). Separation REFINED to quantitative: collapsed wd=10.0 models ALSO show fiber enrichment (E[N_ab] = 1.14–1.22 vs random 0.9897; falsifier TRIGGERED on the wd=10.0 clause, 5/6 seeds > 1.15), but 100% separation holds (max wd=10.0 1.218 < min wd=0.0 1.766). Symmetry rank prediction FAILED (y^* rank 35–41, better than random — explained by the order head, Check 3.22). Swap-twin diagnostic: memorization strictly slot-ordered.",
+        "human_refereed": false
+      },
+      "paper_location": "Part I, §3.21",
+      "notes": "Part 2's clean qualitative separation was refined by measurement to a quantitative one; the exact exclusion (Part 1) and the 0% memorizer floor stand as proved."
+    },
+    {
+      "id": "RL-030",
+      "paper_ref": "Theorem 3.22",
+      "title": "Training-Marginal Bias Identity for Constant-Logit Collapse",
+      "statement": "Let (G,·) be a finite group of order n (n = 97), G×G = T_train ⊔ T_test, M_train(y) the training frequency of class y. Part 1 (Exact row-marginal sum identity — PROVED): Σ_{a∈G} N_a(y) = M_train(y) and Σ_{b∈G} N_b(y) = M_train(y) identically. Part 2 (REFINED — not an identity): the claimed exact formula E_{T_test}[N_ab(y)] = 2·M_train(y)(n − M_train(y))/|T_test| does NOT hold per class (live-split values range 0.7607–1.2584 vs formula 0.9224–0.9998; max deviation 0.336). It confuses row-degree with class marginal; the correct exact statement is the definitional sum E[N_ab(y)] = (1/|T_test|)Σ_{(a,b)∈T_test} [1_{(a, ya^{−1})∈T_train} + 1_{(yb^{−1}, b)∈T_train}], and the quadratic is an average approximation (means match: 0.9904 vs 0.9901). The exact per-class formula is Theorem 3.23 Part 1 (RL-031).",
+      "statement_plain": "Counting how often each answer appears in training rows or columns gives back its total training count exactly — but the tidy quadratic shortcut for per-class averages is only an average, not exact.",
+      "proof_summary": "Part 1: each row a contains exactly one cell with product y, so summing N_a(y) over rows counts each training pair with product y once. Part 2's correction: the number of test pairs in row a′ is n − deg_row_train(a′), not n − M_train(y); substituting the class marginal for the row degree is the error, and the live split exhibits deviations up to 0.336.",
+      "verification": {
+        "hand_proof_in_paper": true,
+        "lean_bundle": "none",
+        "lean_details": "",
+        "empirical_checks": "Check 3.22 (REFINED): bias-only ablation on wd=10.0 — the pre-registered prediction (bias-only E[N_ab] ∈ [0.95,1.02]) FAILED 6/6; the collapsed models' fiber enrichment is mostly marginal-bias-driven (47–108% of the excess survives input ablation) with a small input-driven residue (−0.01 to +0.11). Symmetry wd=0.0 order mechanism CONFIRMED (order acc ≈ 97%, Spearman +0.51..+0.63).",
+        "human_refereed": false
+      },
+      "paper_location": "Part I, §3.22",
+      "notes": "Included for Part 1 (proved exact) with Part 2 recorded as refuted-as-identity in the paper itself — the Lab entry must not present the quadratic as exact. Two arithmetic corrections are recorded in the paper ((n−1)/n = 0.9897; |T_test| = 4,705)."
+    },
+    {
+      "id": "RL-031",
+      "paper_ref": "Theorem 3.23",
+      "title": "Exact Row/Column-Degree Expansion of E[N_ab(y)]",
+      "statement": "Let (G,·) be a finite group of order n (n = 97), r_train(a), c_train(b) the training row/column degrees, A_train(y) = {a′ : (a′, a′^{−1}y) ∈ T_train}, B_train(y) = {b′ : (yb′^{−1}, b′) ∈ T_train} (|A_train(y)| = |B_train(y)| = M_train(y) by Theorem 3.22 Part 1). Part 1 (Exact formula — PROVED): E_{T_test}[N_ab(y)] = (1/|T_test|)[Σ_{a′∈A_train(y)} (n − r_train(a′)) + Σ_{b′∈B_train(y)} (n − c_train(b′))] = [2M_train(y)(n − M_train(y)) − M_train(y)(Δr̄(y) + Δc̄(y))]/|T_test| identically, where Δr̄, Δc̄ are the excess mean training row/column degrees of y's witnesses; the exact deviation from the quadratic is −M_train(y)(Δr̄ + Δc̄)/|T_test|. Part 2 (REFINED): the claimed fluctuation sd ≈ 2/n ≈ 0.021 is wrong by ~4.8× (true sd 0.098) — it ignores that Δr̄ subtracts M_train(y), whose own fluctuation (variance n/4) dominates; corrected by Theorem 3.24 (RL-032). Part 3 (FALSIFIED as stated): Model C's y_2 head carries NO smooth c-fiber BLCA profile — errors are flat across QR^* (pure sign-twin memorization).",
+      "statement_plain": "The exact per-answer average depends on how crowded the training rows of its witnesses are — sparse rows push the average up to 1.26, dense rows pull it down to 0.76.",
+      "proof_summary": "Part 1: if row a′ witnesses y in train, then all n − r_train(a′) test pairs in that row have product ≠ y and each contributes N_a(y) = 1; summing over witness rows and columns gives the identity, and expanding r_train(a′) = M_train(y) + (excess) yields the quadratic-plus-correction form. Part 3's falsification is empirical (Check 3.23(ii)): on the t=0 slice, near-miss rates sit below the exact sparse-QR baselines.",
+      "verification": {
+        "hand_proof_in_paper": true,
+        "lean_bundle": "none",
+        "lean_details": "",
+        "empirical_checks": "Check 3.23 (REFINED): Part 1 identity CONFIRMED exactly (max |E[N_ab(y)] − formula(y)| = 0.000 over all 97 classes; y=3 deviation +0.3360 matched to 1.1e-16). Part 2's sd estimate wrong by ~4.8× (measured sd 0.098). Part 3 FALSIFIED: P(|d|≤2 | Z_*, t=0) = 22–23% vs 26.5% exact baseline (falsifier triggered 3/3) — no smooth BLCA profile; the pre-registered QR baselines were themselves overestimated (correct: 8.2%/25.6%/33.9%).",
+        "human_refereed": false
+      },
+      "paper_location": "Part I, §3.23",
+      "notes": "Part 1 is the proved content; Parts 2–3 are recorded with their in-paper corrections/falsification. The Lab card must show all three part statuses."
+    },
+    {
+      "id": "RL-032",
+      "paper_ref": "Theorem 3.24",
+      "title": "Exact Uniform-Split Variance Law & Sign-Twin-Gated QR Margin Law",
+      "statement": "Part 1 (Exact variance — PROVED, exact core): under an i.i.d. Bern(1/2) split of G×G (n = 97), with X_i the train indicators of the n cells with product y and U_i, V_i the off-diagonal row/column train counts (independent of X_i), the numerator S(y) = Σ_i X_i[(n−1−U_i) + (n−1−V_i)] has exact variance Var(S(y)) = n(n−1)(2n+1)/8, giving sd(E_{T_test}[N_ab(y)]) = sqrt((n−1)(2n+1)/(2n³)) = (1/√n)(1 + O(1/n)) across classes — 0.10127 at n = 97, dominated by the M_train(y) fluctuation, not 2/n. Part 2 (Sign-twin-gated QR margin law — PROVED under the stated noise model): decomposing Model C's y_2 logit as β_twin·t·1_{r=q^*} + ε_r with ε near-exchangeable across the 11 QR classes, the expected margin ΔL_{y2}(t) = Δ_0 + β_twin·t grows linearly in the sign-twin count t (Δ_0 < 0 < β_twin), driving accuracy along a probit dose-response from below 1/11 at t=0 to ~31% at t=3.",
+      "statement_plain": "The per-answer averages fluctuate with a precise 1/√n law, and each extra sign-twin in training adds the same ~0.5 logit boost — accuracy follows a clean dose-response curve.",
+      "proof_summary": "Part 1: law of total variance over the split indicators — Var(S|X) collects the row/column count fluctuations (including the O(1) intersection covariance Cov(U_i,V_k) = 1/4), Var(E[S|X]) = (n−1)²·n/4 dominates; the closed form follows by exact algebra (the paper records a (2n−1)→(2n+1) factoring correction, 0.5%). Part 2: with the t-gated decomposition and Gaussian/logistic noise across wrong QR classes, E[max of noise] is t-independent, so the margin is exactly linear in t.",
+      "verification": {
+        "hand_proof_in_paper": true,
+        "lean_bundle": "none",
+        "lean_details": "",
+        "empirical_checks": "Check 3.24 (CONFIRMED): empirical sd = 0.0976 vs closed form 0.10127 (ratio 0.964, inside the [0.090, 0.111] window); dominant-term decomposition confirmed. Margin law: ΔL_{y2}(t) strictly monotone 3/3 seeds, β_twin = +0.49..+0.53, linear R² = 0.992–0.995; acc(t) = 2.0%/6.6%/17.3%/30.9%. Falsifier not triggered.",
+        "human_refereed": false
+      },
+      "paper_location": "Part I, §3.24",
+      "notes": "Part 2 is a derivation conditional on the stated logit-decomposition + noise model; its empirical confirmation (R² > 0.99 on cell means) is part of the record."
+    },
+    {
+      "id": "RL-033",
+      "paper_ref": "Theorem 3.25",
+      "title": "2-to-1 QR Fiber Multiplicity, Mixture-Linearity & Gaussian-Margin Probit Law",
+      "statement": "Let p = 23, (a,b,c) ∈ Z_* ∩ T_test, q^* = (a·b)² mod p ∈ QR_p^* (|QR_p^*| = 11); sign-twins split into s_1 = s_a + s_b ∈ {0,1,2} (single-flip fiber twins) and s_2 ∈ {0,1} (double-flip), t = s_1 + s_2. Part 1(i) (Exact 2-to-1 multiplicity — PROVED): the table ((a·b)²+c) mod p maps every row/column exactly 2-to-1 onto {c+r : r ∈ QR_p^*}; the true class has fiber count N_ab^{(y2)}(y_2^*) = s_1 identically, every wrong QR class has 4 distinct fiber witnesses (Bin(4,1/2) under uniform split), and E[max of 10 Bin(4,1/2)] = 3.4519 — so even at t=3 the true class lags the best wrong competitor by ~1.45 counts. Part 1(ii) (Mixture-linearity — PROVED): conditional on t, (s_a, s_b, s_2) is exchangeable, so E[ΔL|t] = Δ_0 + ((β_a+β_b+β_2)/3)·t for ANY additive twin-weight model — strictly linear in t even when β_2 = 0. Part 2 (Probit law — PROVED conditional on Gaussian margin): acc_pred(t) = Φ(μ_M(t)/σ_M(t)) with zero free parameters; under homoscedasticity Φ^{−1}(acc(t)) is linear in t.",
+      "statement_plain": "Even with every sign-twin in training, the true answer still trails the best wrong answer by about 1.45 sightings — which is why accuracy stops at ~31%, on an exact probit curve.",
+      "proof_summary": "Part 1(i): x² ≡ y² (mod p) iff x ≡ ±y, so each row/column hits each QR shift exactly twice; the true class's witnesses are precisely its fiber twins (itself being in test caps s_1 at 2), while wrong classes have 4 witnesses; the max-of-binomials expectation is the stated exact sum. Part 1(ii): permutation symmetry of the split makes the three twin indicators exchangeable given their sum. Part 2: acc = P(M > 0) with M|t Gaussian gives the probit form directly.",
+      "verification": {
+        "hand_proof_in_paper": true,
+        "lean_bundle": "none",
+        "lean_details": "",
+        "empirical_checks": "Check 3.25 (CONFIRMED): N_ab^{(y2)}(y_2^*) = s_1 on 5,562/5,562 triples; empirical E[max wrong-QR count] = 3.459 (exact 3.452); regression β_1 = +0.63..+0.68, β_2 = +0.19..+0.24 (β_2/β_1 = 0.31–0.35) — pure 2-way fiber memorization confirmed; probit predictions match measured accuracy within ≤0.97 percentage points (threshold 3.0) with zero fitted parameters. Falsifier not triggered.",
+        "human_refereed": false
+      },
+      "paper_location": "Part I, §3.25",
+      "notes": "The 3.4519 ceiling independently recomputed in the Research Lab pass (6 Dec 2026): exact. Part 2 is conditional on the Gaussian-margin assumption, which the check validates empirically (σ_M(t) ∈ [0.80, 1.15] on all clauses)."
+    },
+    {
+      "id": "RL-034",
+      "paper_ref": "Theorem 3.26",
+      "title": "Sign-Even/Sign-Odd Orthogonal Decomposition & Additive Fiber-Kernel Sign-Twin Ratio Law",
+      "statement": "Let p be an odd prime (p = 23), Z_p^* partitioning into 11 sign-pairs {x, −x}. Part 1 (Exact decomposition — PROVED): for any representation map E: Z_p^* → R^d with sign-even part E_+(x) = (E(x)+E(−x))/2 and sign-odd part E_−(x) = (E(x)−E(−x))/2, Σ_{x∈Z_p^*} ⟨E_+(x), E_−(x)⟩ = (1/4)Σ_x (||E(x)||² − ||E(−x)||²) = 0 IDENTICALLY (x → −x is a bijection), so ||E||_F² = ||E_+||_F² + ||E_−||_F² and the sign-even energy fraction is f_even(E) = (1 + cos_sign(E))/2 identically, where cos_sign(E) = Σ_x⟨E(x),E(−x)⟩/||E||_F². Part 2 (Ratio law — PROVED for symmetric additive fiber kernels): for a symmetric additive 2-way fiber kernel with sign-pair similarity ρ, each single-flip twin contributes β_1 = 1 + ρ and the double-flip twin β_2 = 2ρ, giving β_2/β_1 = 2ρ/(1+ρ), i.e. ρ = (β_2/β_1)/(2 − β_2/β_1) (ρ=0: ratio 0; ρ=1: ratio 1).",
+      "statement_plain": "Every representation splits exactly into a sign-even and sign-odd part with no cross-talk, and the twin-contribution ratio is a clean formula in the sign-pair similarity.",
+      "proof_summary": "Part 1: ⟨E_+(x), E_−(x)⟩ = (||E(x)||² − ||E(−x)||²)/4 per pair; summing over Z_p^* cancels identically because negation is a bijection. The f_even identity follows by expanding ||E_+||². Part 2: count kernel contributions — a single-flip twin matches exactly on one slot (1) and with similarity ρ on the flipped slot; the double-flip matches with ρ on both.",
+      "verification": {
+        "hand_proof_in_paper": true,
+        "lean_bundle": "compiled",
+        "lean_details": "Lean 4 bundle grokking_geometry_proofs.lean: sign_even_odd_orthogonality proves (x+y)(x−y) + (y+x)(y−x) = 0 over Int — the scalar per-sign-pair cancellation kernel of Part 1. Type-checked 6 Dec 2026: compiles; #print axioms = [propext, Quot.sound]. Scope: the R^d inner-product sum over Z_p^*, the f_even = (1+cos_sign)/2 identity, and all of Part 2 are hand-proved in the paper only. (Bundle-file caveat as RL-010: the file as published fails at the unrelated ridge_whitening_numerator proof.)",
+        "empirical_checks": "Check 3.26 (REFINED): f_even identity verified to <1e-12 on all 9 checkpoints; Model C cos_sign on slot projections +0.31..+0.44 (f_even 0.65–0.72), strictly above Models A/B — sign-even alignment confirmed in substance. Two quantitative refinements: measured cos_sign exceeds the ratio-law ρ ≈ +0.20, and β_2 is 4.1–5.1× the generic marginal β_c (not >5× on all seeds; falsifier not triggered).",
+        "human_refereed": false
+      },
+      "paper_location": "Part I, §3.26",
+      "notes": "Part 2 is proved for the stated symmetric additive fiber-kernel class; Check 3.26 shows the trained model's slot-projection alignment is stronger than the kernel ρ, so ρ ≠ cos_sign of the slot projections."
+    },
+    {
+      "id": "RL-035",
+      "paper_ref": "Theorem 3.27",
+      "title": "DC Mean-Vector Inflation Identity & ReLU Arc-Cosine Convexity Suppression",
+      "statement": "Let p = 23, m = 22, u: Z_p^* → R^d non-constant, u = μ + v with μ the mean vector and Σ_x v(x) = 0; f_mean(u) = m||μ||²/||u||_F². Part 1 (Exact inflation identity — PROVED): cos_sign(u) = f_mean(u) + (1 − f_mean(u))·cos_sign(v) IDENTICALLY; the non-twin background is cos_bg(u) = f_mean(u) − ((1−f_mean(u))/(m−2))(1 + cos_sign(v)); and the shift-invariant index α_even(u) = (cos_sign(u) − cos_bg(u))/(1 − cos_bg(u)) = ((m−1)cos_sign(v) + 1)/((m−1) + cos_sign(v)) identically. Part 2 (ReLU convexity suppression — PROVED for isotropic zero-bias Gaussian ReLU kernels): g(c) = E_w[ReLU(wᵀx)ReLU(wᵀy)] = (√(1−c²) + (π − arccos c)c)/(2π) has g''(c) = 1/(2π√(1−c²)) > 0 strictly, so γ_ReLU = (g(c_2)−g(c_bg))/(g(c_1)−g(c_bg)) < 2ᾱ_even/(1+ᾱ_even) STRICTLY — ReLU suppresses the hidden twin ratio below the linear ratio. Part 3 (Klein-four y_1 bridge): y_1(−a,−b,c) = y_1(a,b,c) identically (exact invariance); the y_1 double-flip lift prediction is conditional on Check 3.26's confirmed hidden alignment.",
+      "statement_plain": "A constant offset inflates the apparent sign-alignment by an exact amount, and ReLU's curvature provably shrinks the twin-transfer ratio below its linear value.",
+      "proof_summary": "Part 1: cross-terms with μ vanish in both ||u||_F² and Σ⟨u(x),u(−x)⟩ because Σv = Σv(−·) = 0; dividing gives the inflation identity, and ||Σ_x v(x)||² = 0 summed over non-twin pairs gives cos_bg and α_even. Part 2: polar integration over the active wedge gives the arc-cosine kernel g(c); g'' > 0 makes g strictly convex, and the convex-combination weight of c_2 between c_bg and c_1 is exactly 2ᾱ_even/(1+ᾱ_even), so strict convexity yields the strict suppression inequality.",
+      "verification": {
+        "hand_proof_in_paper": true,
+        "lean_bundle": "none",
+        "lean_details": "",
+        "empirical_checks": "Check 3.27 (REFINED): both Part 1 identities exact to ~1e-16 on 9/9 checkpoints; DC inflation real (f_mean 0.06–0.15) but A/B ᾱ_even does not collapse to ~0 (only 3/6 seeds < 0.08) and Model C ᾱ_even ≈ uncentered cos_sign — de-inflation does not resolve the ρ discrepancy. ReLU suppression CONFIRMED directionally (γ_h below linear ratio 3/3 seeds, by 0.009–0.029) but γ_h exceeds β_2/β_1 by 0.15–0.23 (prediction of ±0.10 match FAILED). y_1 bridge CONFIRMED on accuracy (Model C lift 3–5× A/B) but margin lift is not Model-C-specific. Falsifier not triggered.",
+        "human_refereed": false
+      },
+      "paper_location": "Part I, §3.27",
+      "notes": "Parts 1–2 proved exact (Part 2 for the isotropic zero-bias Gaussian kernel class); Part 3's invariance is exact, its lift prediction conditional. The γ_h vs β_2/β_1 gap left by this check is resolved by Theorem 3.28 (RL-036)."
+    },
+    {
+      "id": "RL-036",
+      "paper_ref": "Theorem 3.28",
+      "title": "Exact Klein-Four 4-Channel Orthogonal Decomposition & Ridge-Whitening Twin-Suppression Law",
+      "statement": "Let p = 23, V_4 = {e, g_a, g_b, g_ab} acting on Z_* by sign flips. Part 1 (Exact V_4 decomposition — PROVED): for any F: Z_* → R^D with character projections F_{++}, F_{+−}, F_{−+}, F_{−−} and energies E_α, C_0 = E[||F||²], C_1 = mean single-flip inner product, C_2 = double-flip inner product, C_bg = non-twin background: (i) C_0 = E_{++} + E_1 + E_{−−}, C_1 = E_{++} − E_{−−}, C_2 = E_{++} − E_1 + E_{−−} identically; (ii) all three odd channels have exactly zero non-twin background (C_bg lives 100% in F_{++}), giving γ(F) = (C_2 − C_bg)/(C_1 − C_bg) = (E_{++}^{ex} − E_1 + E_{−−})/(E_{++}^{ex} − E_{−−}) identically; (iii) additive maps have F_{−−} = 0; y_2 lies 100% in χ_{++}, y_1 in χ_{++} + χ_{−−}. Part 2 (Ridge-whitening law — PROVED for symmetric additive 2-way fiber ridge): with 2×2 sign-pair Gram blocks [[1,α],[α,1]] and κ = λ/n_0, the hat matrix has eigenvalues p_+ = (1+α)/(1+α+κ), p_− = (1−α)/(1−α+κ); (i) β_2/β_1 = 1 − r = 2κα/[(1+α)(1−α+κ)] with r = p_−/p_+ (κ→∞ recovers Theorem 3.26; κ→0+ gives 0); (ii) γ_L = 1 − r² = (β_2/β_1)(2 − β_2/β_1) > β_2/β_1 (quadratic-to-linear separation). Part 3 (Exact partition + probit bridge): the (c, y_1^*) sibling partition is exact (s_2 disjoint from N_c^{(y1)} ~ Bin(20, 1/2)); under the marginal null β_2^{(y1)} = β_c^{(y1)} identically; accuracy depends on the probit-normalized lift Δz = ΔL/σ_M.",
+      "statement_plain": "Splitting every signal into four sign-channels explains the whole twin-ratio puzzle: the output head's ridge shrinkage suppresses the odd channel by an exact factor, and the logit ratio is the square-law shadow of the regression ratio.",
+      "proof_summary": "Part 1: V_4 character orthogonality on each 4-element orbit kills cross-terms, giving the C/E relations; odd channels sum to zero over any non-twin fiber (pairing b' with −b'), so the background is purely even. Part 2: the 2×2 hat matrix G_2(n_0G_2 + λI)^{−1} is diagonal in the sign-even/odd basis with eigenvalues p±; β_1 = p_+, β_2 = p_+ − p_− gives the ratio law, and equal-variance target components give E ∝ p², hence γ_L = 1 − r². Part 3 is exact counting on the c-slice plus the probit rescaling of Theorem 3.25 Part 2.",
+      "verification": {
+        "hand_proof_in_paper": true,
+        "lean_bundle": "present_not_compiled",
+        "lean_details": "Lean 4 bundle grokking_geometry_proofs.lean: v4_parseval_identities proves the three per-orbit Parseval identities over Int (Σp² = 4Σf²; p_{++}² − p_{−−}² = 4(f00f01 + f00f10 + f01f11 + f10f11); p_{++}² − p_{+−}² − p_{−+}² + p_{−−}² = 8(f00f11 + f01f10)) — compiles; axioms [propext, Quot.sound]. ridge_whitening_numerator proves (1+a)(1−a+k) − (1−a)(1+a+k) = 2ak — the numerator algebra of Part 2(i)'s γ_ridge = 2ακ/[(1+α)(1−α+κ)] — but AS PUBLISHED its proof FAILS: the h2 rewrite chain leaves the unsolved goal 1 + a + k − a(1+a+k) = 1 + a + k − (a(1+a) + ak) (Lean 4.36.0, exit 1, verified 6 Dec 2026). The identity is true; adding one Int.mul_add rewrite to h2 makes the whole bundle compile (axioms [propext, Quot.sound]). Bundle status is therefore 'present_not_compiled' as published. Scope: R^D expectations, the zero-background argument, the eigenvalue derivation, Part 2(ii)'s variance step, and Part 3 are hand-proved only.",
+        "empirical_checks": "Check 3.28 (REFINED): V_4 identities exact to ~1e-14 on complete orbits (test-set values hold only to sampling noise — incomplete orbits; the <1e-12 test-set prediction FAILED as specified, a specification artifact); γ(L_{y2}) > β_2/β_1 on 3/3 seeds but below the 1−r² prediction (nonzero E_{−−}); ridge sweep moves the ratio in the right direction but spans only 0.08–0.11 and never reaches the idealized limits (κ scale + frozen-h non-additivity); probit z-lift CONFIRMED (σ_M(B) ≈ 6× σ_M(C); Δz(C) exceeds 6/6 A/B seeds) while the >2× sibling ratio FAILED (1.90–2.79×). Erratum recorded: first-folded sweep values used a capped s_1 regressor (see RL-038).",
+        "human_refereed": false
+      },
+      "paper_location": "Part I, §3.28",
+      "notes": "Parts 1–2 proved exact (Part 2 for the symmetric additive ridge class; scope note in paper); Part 3 exact partition + probit scaling. The Lean repair (one rewrite) should be folded into the Doc bundle; the repaired file is saved with the Lab data."
+    },
+    {
+      "id": "RL-037",
+      "paper_ref": "Theorem 3.29",
+      "title": "Exact Odd-Odd V_4 Channel Identity & Quadratic-Shortfall Decomposition",
+      "statement": "Part 1 (PROVED exact as corrected): (i) F_{−−} = 0 iff F is additive across slots a, b; the integer-lifted product f(a,b) = a·b lies 100% in χ_{−−}, and the y_1 target has y_{1,+−} = y_{1,−+} = 0 with E_{−−}(Y_1) = 1/2. (ii) Quadratic-shortfall decomposition: γ(L) = γ_add(L) + Δ_{−−}(L) = γ_quad − Δ_ridge(L) + Δ_{−−}(L) exactly, where Δ_{−−}(L) = [E_{−−}/(E_{++}^{ex} − E_{−−})]·(1 + γ_add(L)) ≥ 0 — the odd-odd channel LIFTS γ(L) (first draft had the sign backwards; corrected by self-audit). Exact target constants: C_bg(Y_1) = 1/20, E_{++}^{ex}(Y_1) = 9/20, γ(Y_1) = −19; γ(Y_2) = +1. Part 2 (Ridge-sweep limit law — PROVED exact limits): as λ → ∞ the frozen-h ridge tends to the exact Hebbian kernel readout; as λ → 0+ it tends to the Moore–Penrose floor γ_OLS(h) > 0 (ReLU non-separability). Part 3: V_4 orthogonality of the odd-odd channel is exact, but the alignment implication (Model C stronger) is FALSIFIED — alignment is strongest in single-task models and is train-orbit leakage (RL-038).",
+      "statement_plain": "The shortfall below the ideal ratio splits exactly into a ridge part and an odd-odd lift — and the odd-odd channel's apparent signal turns out to be memorized leakage, not understanding.",
+      "proof_summary": "Part 1(ii) is exact algebra on γ = (E_{++}^{ex} − E_1 + E_{−−})/(E_{++}^{ex} − E_{−−}) versus γ_add = 1 − E_1/E_{++}^{ex}: the difference has numerator E_{−−}(2E_{++}^{ex} − E_1) > 0. The target constants count background pairs with a'b' = ab (exactly p−3 = 20 of (p−3)²). Part 2: λW_λ → Y^T H as λ → ∞ and W_λ → pseudoinverse solution as λ → 0+ by standard ridge limits, with κ_eff = λ/N_tr the dimensionless scale.",
+      "verification": {
+        "hand_proof_in_paper": true,
+        "lean_bundle": "compiled",
+        "lean_details": "Pure-core bundle grokking_geometry_proofs.lean: shortfall_odd_odd_lift_identity proves (Epp − E1 + Emm)·Epp − (Epp − E1)(Epp − Emm) = Emm·(2Epp − E1) over Int — the numerator algebra of Δ_{−−}. Type-checked 6 Dec 2026: compiles; axioms [propext, Quot.sound]. (Bundle-file caveat as RL-010.) Additionally a Mathlib suite in the Doc (thm329_y1_constants: (9/20 + 1/2)/(9/20 − 1/2) = −19; thm329_shortfall_identity: the full γ = γ_add + Δ_{−−} over Rat) — NOT type-checked in this pass (Mathlib dependency); both identities verified symbolically with sympy 6 Dec 2026. Scope: Part 1(i) characterization, the division step, Part 2 limits, and Part 3 are hand-proved/empirical only.",
+        "empirical_checks": "Check 3.29 (REFINED): shortfall identity CONFIRMED to ≤1.1e-15 on complete orbits (12/12 seed-map combinations); Δ_{−−} > 0 on 3/3 seeds; Δ_ridge exceeds 100% of the net shortfall; target constants verified exactly. Full-range sweep reaches both limits (OLS floor 0.35–0.44; Hebbian ceiling 0.72–0.81) but the ceiling OVERSHOOTS γ_h (+0.23..+0.28) — 'approaching γ_h' clause fails. Odd-odd alignment FALSIFIED (Model C weaker 3/3; leak-free alignment negative 9/9 — see RL-038). Capped-s_1 erratum: first-folded sweep ratios understated ×1.23–1.36.",
+        "human_refereed": false
+      },
+      "paper_location": "Part I, §3.29",
+      "notes": "The theorem's first draft contained two algebra errors (Δ_{−−} sign; p−2 vs p−3 constants), caught by the authors' self-audit before the check ran and corrected in the paper; the corrected form is what is verified. Audit verdict in the Doc: ACCEPTED and LOCKED."
+    },
+    {
+      "id": "RL-038",
+      "paper_ref": "Theorem 3.30 (adjudicated)",
+      "title": "Self-Adjoint Train-Test Odd-Odd Leakage Identity & Held-Out Sign-Flip Anti-Correlation",
+      "statement": "Adjudicated surviving content of Theorem 3.30 (two competing drafts tested head-to-head in Check 3.30). (1) Self-adjoint leakage identity (v2 Part 2 — PROVED exact): E_train[Δ_sign] = (1/(p−3))·Σ_{a,b} N_ab·Δ_ab holds exactly, with fiber combinatorics N_ab(y_1^{anti}) = s_1. (2) Held-out anti-correlation (v2 Part 3 — CONFIRMED): E_test[Δ_sign] < 0 strictly, and E_test[Δ | s_1=0, s_2=0] ≤ 0. (3) Corrected sign-flip margin identity (v1 Part 2, corrected form — PROVED): [M_flip]_{−−} = ⟨W, h_{++}⟩ + (b_{y1+} − b_{y1−}), and for the fixed-class-pair gap E(z) = L(z)_{y1*} − L(z)_{y1^{anti}}, [E]_{−−} = ⟨W, h_{−−}⟩; ablating h_{−−} leaves E[M_flip] = 0 exactly. (4) Baseline-shift algebra (v2 Part 1): the shift-identity algebra is exact, but its quantitative level mapping (cslice within ±0.03 of f(E_glob+E_c)) is FALSIFIED. Falsified drafts: v1 Part 1 (Hebbian ratio law γ_ip ≈ 0.59; row-normalization → γ_h) and v1 Part 3 (odd-odd channel carries suppressed multiplicative signal) — the odd-odd channel carries NO held-out multiplicative y_1 signal; the +0.15 complete-orbit alignment is 100% train-orbit-mate leakage.",
+      "statement_plain": "Two rival explanations were put head-to-head: the 'hidden signal' story died, and the survivor is an exact identity proving the apparent signal was training-set leakage all along.",
+      "proof_summary": "(1) Self-adjointness of the V_4 projection: averaging the sign-flip margin gap over train triples pairs each test triple with its orbit-mates, giving the exact identity with N_ab = s_1 by the Latin-square fiber count. (2) On leak-free test triples (whole orbit in test) no train mate can enter the projection, forcing the held-out gap negative. (3) Under single flips the class labels swap AND h changes; tracking both gives the corrected margin identity, whose h_{−−} ablation consequence is exact. (4) The baseline-shift f(E) algebra is exact rational manipulation; its level predictions fail against measurement.",
+      "verification": {
+        "hand_proof_in_paper": true,
+        "lean_bundle": "compiled",
+        "lean_details": "Pure-core bundle grokking_geometry_proofs.lean: hebbian_baseline_shift_identity proves (C2−s1)(C1−s2) − (C2−s2)(C1−s1) = (s2−s1)(C1−C2) over Int — the baseline-shift algebra kernel of item (4). Type-checked 6 Dec 2026: compiles; axioms [propext, Quot.sound]. (Bundle-file caveat as RL-010.) Mathlib suite in the Doc (thm330_baseline_shift_identity over Rat; thm330_pure_memorizer_v4_cosine_sq: (M/4)²/((3M²/16)·(1/2)) = 2/3) — not type-checked here; both verified symbolically with sympy 6 Dec 2026. Scope: the self-adjoint identity (1), anti-correlation (2), and corrected margin identity (3) are hand-proved + numerically confirmed only; the Lean algebra covers the part of v2 Part 1 that survived as exact (its level claims were falsified).",
+        "empirical_checks": "Check 3.30 (REFINED; falsifiers pre-registered): v1 Part 1 FALSIFIED both margins (row-normalization ≈ raw, not γ_h); v1 Part 2 falsified as written (errors 2.93–21.0), corrected form holds to float32 floor (≤3.4e-6), ablation E[M_flip(h−h_{−−})] = 0.000000 on 9/9; v1 Part 3 FALSIFIED leak-free (readout ≈ 0, mean −0.03). v2 Part 1 algebra exact (5.55e-17) but levels outside ±0.03 on 3/3; v2 Part 2 identity err ≤ 1.39e-17 on 9/9, N_ab = s_1 on 5,562/5,562 triples × 9 checkpoints; v2 Part 3 E_test[Δ_sign] < 0 on 9/9. Leak-free cos(L_{−−},Y_{−−}) NEGATIVE on 9/9 vs +0.04..+0.17 complete-orbit. Neither Hebbian law predicts the measured ratio (twin response is nonlinear — RL-039). Capped-s_1 erratum corrected throughout (sweep ratios ×1.23–1.36).",
+        "human_refereed": false
+      },
+      "paper_location": "Part I, §3.30 (adjudication; drafts v1/v2 and Check 3.30)",
+      "notes": "The two draft statements (Doc turn log) each claimed 'Parts 1-2 PROVED exact by hand'; the §3.30 adjudication supersedes those claims. The Lab entry presents only the adjudicated surviving content as the statement, with falsified parts named. This is the paper's clearest example of its own falsification loop working."
+    },
+    {
+      "id": "RL-039",
+      "paper_ref": "Theorem 3.31",
+      "title": "Exact 6-Cell Quadratic Twin-Response Decomposition & ReLU-Threshold Super-Additivity",
+      "statement": "Let μ(s_1,s_2) = E[M | s_1, s_2] on {0,1,2}×{0,1} for any scalar margin M. Part 1 (PROVED exact): every such 6-cell surface admits a UNIQUE exact 6-parameter representation μ(s_1,s_2) = μ_00 + b_1 s_1 + b_2 s_2 + c_11·[s_1(s_1−1)/2] + I_12·(s_1 s_2) + c_112·[s_1(s_1−1)/2]s_2, with b_1 = μ(1,0)−μ(0,0), b_2 = μ(0,1)−μ(0,0), c_11 = μ(2,0)−2μ(1,0)+μ(0,0), I_12 = μ(1,1)−μ(1,0)−μ(0,1)+μ(0,0), c_112 = [μ(2,1)−2μ(1,1)+μ(0,1)] − c_11. Under a uniform 50/50 split, conditioning on t = s_1+s_2 gives E[M|t] with exact second differences Δ²μ(0→1→2) = (c_11 + 2I_12)/3 and Δ²μ(1→2→3) = (c_11 + 2I_12 + 3c_112)/3. Part 2 (PROVED for thresholded fiber-coincidence detectors): (i) train-vs-test norm/gate amplification mechanism (training twins jointly activate both (a,c) and (b,c) ReLU detector subsets); (ii) exact 2-neuron coincidence: for ReLU(Z_a + Z_b − θ), θ ∈ (0,1), firing is 0 at (0,0), 1−θ at (1,0)/(0,1), 2−θ at (1,1), giving c_11 = (2−θ) − 2(1−θ) + 0 = +θ > 0 identically. Part 3 (CONDITIONAL): cross-model ordering of (c_11, I_12) and norm-inflation ratio R_norm predicted B >> A > C, following the measured memorization hierarchy.",
+      "statement_plain": "The margin's response to twin counts is an exact quadratic with six interpretable knobs — and the positive curvature comes from ReLU thresholds firing only when both twins coincide.",
+      "proof_summary": "Part 1: the six parameters are defined by successive differences of the six cell means; substituting them reproduces all six cells exactly (triangular system, hence unique), and the t-mixture identities follow from Theorem 3.25 Part 1(ii)'s exchangeable weights. Part 2(ii) is direct evaluation of the thresholded sum at the four indicator corners. Part 2(i) argues from training dynamics: twins in T_train were optimized to clear ReLU thresholds, so coincident twins super-additively activate shared detector subsets.",
+      "verification": {
+        "hand_proof_in_paper": true,
+        "lean_bundle": "compiled",
+        "lean_details": "Lean 4 bundle theorem331_proofs.lean (in the paper Doc, §3.31): exact_6cell_interpolation proves the six interpolation equations for the defined parameters over Int; exchangeable_t_mixture_second_diff proves the two second-difference identities in ×3-scaled integer form; relu_coincidence_superadditivity proves (2−θ) − 2(1−θ) + 0 = θ over Int. Type-checked 6 Dec 2026: file compiles clean (exit 0; two unused-variable linter warnings only); #print axioms = [propext, Quot.sound] for all three. Scope: uniqueness of the 6-parameter representation is not formalised (the interpolation equations are); Part 2(i)'s mechanism and Part 3 are hand-argued/conditional only.",
+        "empirical_checks": "Check 3.31 (per paper §3.31 audit): exact 6-cell identities verified to <1e-12 across checkpoints (6-parameter interpolation and t-mixture second differences); Model C Seed 0 Hebbian mean-QR cell means give μ_00 = −433.2, b_1 = +172.1, b_2 = +68.9, c_11 = +204.7, I_12 = +201.7, c_112 = −234.3 (positive synergy with 3-body saturation), pooled t-means −433.2/−295.5/−55.4/+353.7.",
+        "human_refereed": false
+      },
+      "paper_location": "Part I, §3.31",
+      "notes": "Parts 1–2 PROVED exact by hand (Part 2 for thresholded fiber-coincidence detectors); Part 3 conditional on memorization-shaped activations. The Lean bundle is the only one of the paper's bundles that compiles exactly as published."
+    }
+  ]
+}

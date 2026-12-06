@@ -1,0 +1,25 @@
+MN-THM-000001 primes         PASS            (0.00s)
+MN-THM-000002 sqrt2          PASS            (1.80s)
+MN-THM-000003 sum            PASS            (0.01s)
+MN-THM-000004 pythagoras     PASS            (0.09s)
+MN-THM-000005 fta            PASS            (0.12s)
+MN-THM-000006 euclid-lemma   PASS            (0.18s)
+MN-THM-000007 bezout         PASS            (0.33s)
+MN-THM-000008 fermat         PASS            (0.02s)
+MN-THM-000009 angle-sum      PASS            (0.01s)
+MN-THM-000010 geom-sum       PASS            (0.00s)
+MN-THM-000011 pigeonhole     PASS            (0.06s)
+MN-THM-000012 binomial       PASS            (0.00s)
+MN-THM-000013 cantor         NOT_APPLICABLE  (0.00s)
+MN-THM-000014 harmonic       PASS            (0.00s)
+MN-THM-000015 am-gm          PASS            (1.44s)
+MN-THM-000016 ivt            PASS            (0.01s)
+MN-THM-000017 wilson         PASS            (0.00s)
+MN-THM-000018 crt            PASS            (0.45s)
+MN-THM-000019 euler          PASS            (0.00s)
+MN-THM-000020 rational-root  PASS            (8.68s)
+MN-THM-000021 cauchy-schwarz PASS            (81.80s)
+Total check runtime: 94.99s
+Wrote /home/hatch/workspace/commercial/mathnet/model/comp-checks-run.json
+script_sha256: 39c7a760965e6ee0616eaef4cbd72ae96fb1f6ccf65f8431680687e445198581
+Results: 20 pass, 1 not_applicable, 0 fail

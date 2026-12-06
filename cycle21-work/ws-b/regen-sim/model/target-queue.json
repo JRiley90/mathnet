@@ -1,0 +1,91 @@
+[
+ {
+  "rank": 1,
+  "title": "Well-Ordering Principle on ℕ",
+  "statement": "Every non-empty set of natural numbers has a least element.",
+  "candidate_declaration": "Nat.find_spec / Nat.find_min' (Mathlib/Data/Nat/Find.lean:70,78) — Nat.find H is the least witness, verified at fc4f59e",
+  "unlocks": {
+   "paths": [
+    "Path B (Peano → FTA)"
+   ],
+   "edges": "Foundation for strong induction, FTA existence (least counterexample), Bézout via least positive combination; prerequisite edge into MN-THM-000005/000007 ancestry"
+  },
+  "wave": "3"
+ },
+ {
+  "rank": 2,
+  "title": "Division Algorithm (Euclidean division)",
+  "statement": "For integers a and b > 0 there exist unique q, r with a = bq + r and 0 ≤ r < b.",
+  "candidate_declaration": "Nat.div_add_mod (Lean core; used at Mathlib/Data/Nat/ModEq.lean:53) with Nat.mod_lt; general form EuclideanDomain.div_add_mod (Mathlib/Algebra/EuclideanDomain/Defs.lean:127) — verified at fc4f59e",
+  "unlocks": {
+   "paths": [
+    "Path B (Peano → FTA)"
+   ],
+   "edges": "Engine of Euclid's algorithm → Bézout (MN-THM-000007) ancestry becomes fully modelled; gcd existence"
+  },
+  "wave": "3"
+ },
+ {
+  "rank": 3,
+  "title": "Completeness (Least Upper Bound Property)",
+  "statement": "Every non-empty set of real numbers that is bounded above has a least upper bound in ℝ.",
+  "candidate_declaration": "Real.exists_isLUB (Mathlib/Algebra/Order/Archimedean/Real/Basic.lean:54) — verified at fc4f59e",
+  "unlocks": {
+   "paths": [
+    "Path C (Building the Real Numbers)"
+   ],
+   "edges": "The hypothesis the IVT (MN-THM-000016) proof actually uses; prerequisite edge into IVT and Bolzano–Weierstrass; anchors concept c-cont"
+  },
+  "wave": "3"
+ },
+ {
+  "rank": 4,
+  "title": "Archimedean Property",
+  "statement": "For every real x there is a natural number n with x < n (the naturals are unbounded in ℝ).",
+  "candidate_declaration": "exists_nat_gt (Mathlib/Algebra/Order/Archimedean/Defs.lean:76) — verified at fc4f59e",
+  "unlocks": {
+   "paths": [
+    "Path C (Building the Real Numbers)"
+   ],
+   "edges": "Needed for limit arguments, density of ℚ, and Bolzano–Weierstrass; pairs with Completeness to characterise ℝ"
+  },
+  "wave": "3"
+ },
+ {
+  "rank": 5,
+  "title": "Irrationality of √p (prime p)",
+  "statement": "For every prime p, √p is irrational; more generally √n is irrational for every non-square n.",
+  "candidate_declaration": "Nat.Prime.irrational_sqrt (Mathlib/NumberTheory/Real/Irrational.lean:137) and irrational_sqrt_of_multiplicity_odd (:91) — verified at fc4f59e",
+  "unlocks": {
+   "paths": [
+    "Path A enrichment (Cycle 21, per Gemini Part 2(d))"
+   ],
+   "edges": "Generalises MN-THM-000002 via MN-PRF-000006's valuation route; dependent edge sqrt-p → FTA (MN-THM-000005)"
+  },
+  "wave": "3"
+ },
+ {
+  "rank": 6,
+  "title": "Bolzano–Weierstrass Theorem",
+  "statement": "Every bounded sequence of real numbers has a convergent subsequence.",
+  "candidate_declaration": "tendsto_subseq_of_bounded (Mathlib/Topology/MetricSpace/Sequences.lean:39) — verified at fc4f59e",
+  "unlocks": {
+   "paths": [
+    "Path C (Building the Real Numbers)"
+   ],
+   "edges": "Capstone of Path C; depends on Completeness + Archimedean; unlocks compactness arguments in Level 4+"
+  },
+  "wave": "4"
+ },
+ {
+  "rank": 7,
+  "title": "Euclid VI.31 (similarity proof of Pythagoras)",
+  "statement": "In a right-angled triangle, the figure on the hypotenuse equals the sum of the similar figures on the other two sides (the Book VI similarity generalisation of I.47).",
+  "candidate_declaration": "candidate unverified — no similar-triangles Pythagoras declaration found by grep at fc4f59e; closest formal relatives are the angle/right-angle forms already admitted (MN-FML-000004/000005)",
+  "unlocks": {
+   "paths": [],
+   "edges": "Would model the Book VI similarity dependency currently flagged unmodelled in MN-PRF-000012's ancestry; edge pythagoras → VI.31"
+  },
+  "wave": "5"
+ }
+]
