@@ -1,4 +1,4 @@
--- MATHNET Dimension 3 (strong path): Lean verification of ten classical theorems
+-- MATHNET Dimension 3 (strong path): Lean verification of thirteen classical theorems
 -- Project: leantest, Mathlib v4.36.0 (rev fc4f59e577feb1a4956671bc04ac18aaaf8cd842)
 -- Each `example` below is proved by `exact` applied to the exact Mathlib
 -- declaration named in the comment, so the Lean kernel must resolve and
@@ -26,6 +26,9 @@ import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Geometry.Euclidean.Angle.Unoriented.RightAngle
 import Mathlib.Geometry.Euclidean.Triangle
 import Mathlib.Algebra.Field.GeomSum
+import Mathlib.Data.Fintype.Pigeonhole
+import Mathlib.Data.Nat.Choose.Sum
+import Mathlib.Logic.Function.Basic
 
 open Finset
 
@@ -175,6 +178,48 @@ example {K : Type*} [DivisionRing K] (x : K) (hx : x ≠ 1) (n : ℕ) :
     ∑ i ∈ Finset.range n, x ^ i = (x ^ n - 1) / (x - 1) :=
   geom_sum_eq hx n
 
+/- Pigeonhole Principle, finite form (MN-THM-000011): if there are more
+    pigeons than pigeonholes — a map f : α → β with Fintype.card β <
+    Fintype.card α — then two distinct pigeons share a hole: ∃ x y,
+    x ≠ y ∧ f x = f y.
+    Mathlib declaration: `Fintype.exists_ne_map_eq_of_card_lt`
+    Source: Mathlib/Data/Fintype/Pigeonhole.lean, line 47 (verified
+    6 Dec 2026 against rev fc4f59e; doc comment: "The pigeonhole
+    principle for finitely many pigeons and pigeonholes."). The
+    declaration's variables are [Fintype α] [Fintype β] and the card
+    comparison is `Fintype.card β < Fintype.card α` (holes < pigeons). -/
+example {α β : Type*} [Fintype α] [Fintype β] (f : α → β)
+    (h : Fintype.card β < Fintype.card α) :
+    ∃ x y, x ≠ y ∧ f x = f y :=
+  Fintype.exists_ne_map_eq_of_card_lt f h
+
+/- Binomial Theorem (MN-THM-000012): (x + y) ^ n expands to the sum
+    over m = 0..n of x ^ m * y ^ (n - m) * (n choose m).
+    Mathlib declaration: `add_pow`
+    Source: Mathlib/Data/Nat/Choose/Sum.lean, line 76 (verified
+    6 Dec 2026 against rev fc4f59e; doc comment: "The **binomial
+    theorem**"). The declaration is stated for [CommSemiring R] with
+    the sum over `range (n + 1)` (Finset.range, via `open Finset` in
+    that file) and the coefficient written `n.choose m` (Nat.choose,
+    coerced into R). NOT `Commute.add_pow` (same file, line 34 — the
+    commuting-elements form) and NOT `add_pow'` (line 68). -/
+example {R : Type*} [CommSemiring R] (x y : R) (n : ℕ) :
+    (x + y) ^ n = ∑ m ∈ Finset.range (n + 1), x ^ m * y ^ (n - m) * n.choose m :=
+  add_pow x y n
+
+/- Cantor's Theorem (MN-THM-000013): no function from a set α to its
+    power set Set α is surjective — the diagonal set
+    {x | x ∉ f x} is missed by every f.
+    Mathlib declaration: `Function.cantor_surjective`
+    Source: Mathlib/Logic/Function/Basic.lean, line 374 (verified
+    6 Dec 2026 against rev fc4f59e; doc comment: "**Cantor's diagonal
+    argument** implies that there are no surjective functions from α
+    to Set α."). The declaration sits in `namespace Function`, so the
+    full name is `Function.cantor_surjective` and its statement is
+    ¬Surjective f for f : α → Set α. -/
+example {α : Type*} (f : α → Set α) : ¬ Function.Surjective f :=
+  Function.cantor_surjective f
+
 -- Axiom cleanliness audit (each must report only standard axioms, no sorryAx).
 #print axioms Nat.infinite_setOfPred_prime
 #print axioms irrational_sqrt_two
@@ -187,3 +232,6 @@ example {K : Type*} [DivisionRing K] (x : K) (hx : x ≠ 1) (n : ℕ) :
 #print axioms ZMod.pow_card_sub_one_eq_one
 #print axioms EuclideanGeometry.angle_add_angle_add_angle_eq_pi
 #print axioms geom_sum_eq
+#print axioms Fintype.exists_ne_map_eq_of_card_lt
+#print axioms add_pow
+#print axioms Function.cantor_surjective

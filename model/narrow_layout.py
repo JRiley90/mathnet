@@ -33,15 +33,19 @@ same rule, no hand-maintained second copy of the data):
   * Column x: 175 / 385 in a 560-wide viewBox. Row pitch 115;
     the right column is staggered +58 so cross-column label zones
     never share a y band.
-  * Concepts: affinity = the majority column of the concept's
-    theorem neighbours (ties / no neighbours -> column 0).
-    Concepts are sorted by (affinity, model order) and packed
-    first-fit into band rows at the top: a concept joins the
-    first row whose packed label width (narrow metrics) plus its
-    own still fits the viewBox minus margins, else a new row.
-    Each row is packed by label width with 8-unit gaps and
-    centred. Rows are 90 units apart starting at y=60. A new
-    concept re-packs the band; the theorem area starts below it.
+  * Concepts: packed first-fit into band rows at the top in
+    ascending neighbour-degree order (ties -> model order), so
+    the concepts with the most theorem neighbours land in the
+    LAST band row, closest to the theorems — the most-used
+    concept edges stay shortest (Cycle 19: this ordering cuts
+    line-vs-label crossings from 97 to 87 at 13 theorems vs the
+    Cycle 18b affinity order). A concept joins the first row
+    whose packed width (the wider of its label/sub widths,
+    narrow metrics) plus its own still fits the viewBox minus
+    margins, else a new row. Each row is packed by that width
+    with 8-unit gaps and centred. Rows are 90 units apart
+    starting at y=60. A new concept re-packs the band; the
+    theorem area starts below it.
   * viewBox height is computed: last theorem row + label zone +
     30 units of bottom margin. The generator emits the CSS
     aspect-ratio from the same numbers, so the stage always
@@ -64,7 +68,16 @@ Rendered sizes at a 390px viewport: the stage is 348px wide
 """
 
 FIELD_COLUMN = {"Number theory": 0, "Geometry": 1,
-                "Algebra & series": 1}
+                "Algebra & series": 1,
+                # Cycle 19 (Wave 2 Batch 1): explicit homes for the
+                # two new fields so the columns stay balanced
+                # (7 left / 6 right at 13 theorems) instead of the
+                # unmapped-field rule stacking both new theorems on
+                # the right. "Combinatorics" sits with the other
+                # counting/algebra material on the right;
+                # "Set theory & logic" with the foundations column
+                # on the left.
+                "Combinatorics": 1, "Set theory & logic": 0}
 # Narrow-only edge-label abbreviations, by dependency id. The
 # portrait layout cannot place the 201-unit "modern telling uses"
 # label (MN-DEP-000005) anywhere near its short c-contra->primes
@@ -90,8 +103,9 @@ CONCEPT_ROW_PITCH = 90
 CONCEPT_GAP = 8
 CONCEPT_MARGIN = 8
 # Clearance from the concept band's label-zone bottom to the first
-# theorem row centre: label zone ends at row_y+54; the first
-# theorem hit circle (r=34) must clear it: 54 + 34 + 12 margin.
+# theorem row centre: label zone ends at row_y+49 (glyph extents,
+# Cycle 19); the first theorem hit circle (r=34) must clear it:
+# 49 + 34 + 12 margin = 95; 100 kept for breathing room.
 THEOREM_Y_CLEARANCE = 100
 BOTTOM_MARGIN = 30
 
@@ -101,12 +115,16 @@ FONT_TITLE, FONT_SUB, FONT_EDGE = 18, 16.5, 16.5
 W_TITLE, W_SUB, W_EDGE = 10.1, 10.1, 10.6
 # Label box extents relative to the node centre (the renderer puts
 # theorem titles at y+48, subs at y+63, concept titles at y+30,
-# concept subs at y+44; boxes are baseline +/- ~0.56em, scaled).
-THM_TITLE_BOX = (38, 58)
-THM_SUB_BOX = (53, 73)
-CPT_TITLE_BOX = (20, 40)
-CPT_SUB_BOX = (34, 54)
-EDGE_BOX_HALF = 10
+# concept subs at y+44). Cycle 19: boxes at glyph extents
+# (baseline -0.8em .. +0.3em, rounded outward) — the Cycle 18b
+# centred boxes (baseline +/- ~0.56em) under-measured glyph tops
+# by ~4 units, part of the metric-vs-render gap the v17 live test
+# exposed. R16 asserts with these same numbers.
+THM_TITLE_BOX = (33, 54)
+THM_SUB_BOX = (49, 68)
+CPT_TITLE_BOX = (15, 36)
+CPT_SUB_BOX = (30, 49)
+EDGE_BOX = (-13, 5)
 HIT_R = {"theorem": 34, "concept": 26}
 CORE_R = {"theorem": 19, "concept": 11}
 # Stage width at a 390px viewport (390 - 40 wrap padding - 2
@@ -159,12 +177,23 @@ def compute_narrow_layout(model, short):
     for c in (0, 1):
         by_col[c].sort(key=lambda t: (t["level"], order[t["legacy_id"]]))
 
-    # --- concepts: first-fit band rows, packed by label width ---
-    aff = concept_affinity(model, cols)
+    # --- concepts: first-fit band rows, packed by the wider of
+    #     label/sub (Cycle 19: a concept whose sub is wider than
+    #     its label would otherwise be packed too tight and its
+    #     sub box would spill into its neighbour's). Packing
+    #     order is ascending neighbour degree so the most-used
+    #     concepts land in the last band row, nearest the
+    #     theorems (Cycle 19 tuning: 97 -> 87 line-vs-label
+    #     crossings at 13 theorems). ---
+    _deg = {c["id"]: 0 for c in model["concepts"]}
+    for _d in model["dependencies"]:
+        if _d["to_kind"] == "concept":
+            _deg[_d["to_id"]] += 1
+    _mid = {c["id"]: i for i, c in enumerate(model["concepts"])}
     concepts = sorted(model["concepts"],
-                      key=lambda c: (aff[c["id"]],
-                                     [x["id"] for x in model["concepts"]].index(c["id"])))
-    half_w = {c["id"]: len(c["label"]) * W_TITLE / 2 for c in concepts}
+                      key=lambda c: (_deg[c["id"]], _mid[c["id"]]))
+    half_w = {c["id"]: max(len(c["label"]) * W_TITLE,
+                           len(c["sub"]) * W_SUB) / 2 for c in concepts}
     rows = []  # list of concept lists
     row_w = []  # packed width (labels + gaps) per row
     for c in concepts:
@@ -254,10 +283,43 @@ def _box_circle(bx0, by0, bx1, by1, cx, cy, r):
     return (nx - cx) ** 2 + (ny - cy) ** 2 < r ** 2
 
 
+def _seg_hits_box(x1, y1, x2, y2, bx0, by0, bx1, by1):
+    dx, dy = x2 - x1, y2 - y1
+    t0, t1 = 0.0, 1.0
+    for p, q in ((-dx, x1 - bx0), (dx, bx1 - x1),
+                 (-dy, y1 - by0), (dy, by1 - y1)):
+        if p == 0:
+            if q < 0:
+                return False
+        else:
+            t = q / p
+            if p < 0:
+                t0 = max(t0, t)
+            else:
+                t1 = min(t1, t)
+            if t0 > t1:
+                return False
+    return True
+
+
+# Cycle 19 (strengthened R16): overlap/crossing tests inflate
+# boxes by this clearance margin, and a non-incident edge line
+# crossing a node label/sub box is a hard violation (the v17 live
+# test found labels struck through by lines the old metric called
+# clean). Lines incident to the box's own node are excluded.
+MARGIN = 2.0
+
+
+def _inflate(b):
+    return (b[2] - MARGIN, b[3] - MARGIN, b[4] + MARGIN, b[5] + MARGIN)
+
+
 def verify_node_geometry(model, layout, short):
     """Hard violations of the node-label geometry (edge labels are
     verified separately once NARROW_EDGE_POS is tuned). Empty list
-    = the layout is sound. Mirrors R16's node checks exactly."""
+    = the layout is sound. Mirrors R16's node checks exactly,
+    including the Cycle 19 margin and the non-incident
+    line-vs-node-label crossing check."""
     vb_w, vb_h = layout["vb_w"], layout["vb_h"]
     boxes = node_boxes(model, layout, short)
     circs = circles(model, layout)
@@ -274,17 +336,46 @@ def verify_node_geometry(model, layout, short):
             a, b = boxes[i], boxes[j]
             if a[1] == b[1]:
                 continue
-            if a[2] < b[4] and b[2] < a[4] and a[3] < b[5] and b[3] < a[5]:
+            ia = _inflate(a)
+            if ia[0] < b[4] and b[2] < ia[2] and ia[1] < b[5] and b[3] < ia[3]:
                 bad.append(f"label overlap: {a[0]} {a[1]} {a[6]!r} vs "
                            f"{b[0]} {b[1]} {b[6]!r}")
     for b in boxes:
+        ib = _inflate(b)
         for (cid, cx, cy, hr, _cr) in circs:
             if cid == b[1]:
                 continue
-            if _box_circle(b[2], b[3], b[4], b[5], cx, cy, hr):
+            if _box_circle(ib[0], ib[1], ib[2], ib[3], cx, cy, hr):
                 bad.append(f"label on node: {b[0]} {b[1]} {b[6]!r} "
                            f"overlaps node {cid} hit r={hr}")
     return bad
+
+
+def narrow_line_crossings(model, layout, short):
+    """Count non-incident edge lines crossing node label/sub
+    boxes (Cycle 19 metric). In the two-column portrait layout
+    straight edges from lower theorem rows to the concept band
+    must pass upper label zones, so zero is geometrically
+    impossible; R16 bounds this count as a no-regression guard
+    and the narrow node-text halo is strengthened to mask the
+    glyphs. Returns (count, detail list)."""
+    boxes = node_boxes(model, layout, short)
+    legacy = {t["id"]: t["legacy_id"] for t in model["theorems"]}
+    pos = layout["pos"]
+    detail = []
+    for b in boxes:
+        ib = _inflate(b)
+        for d in model["dependencies"]:
+            frm = legacy.get(d["from_id"], d["from_id"])
+            to = legacy.get(d["to_id"], d["to_id"])
+            if b[1] in (frm, to):
+                continue
+            a, bb = pos[frm], pos[to]
+            if _seg_hits_box(a["x"], a["y"], bb["x"], bb["y"],
+                             ib[0], ib[1], ib[2], ib[3]):
+                detail.append(f"line {frm}->{to} crosses {b[0]} "
+                              f"{b[1]} {b[6]!r}")
+    return len(detail), detail
 
 
 def rendered_sizes(vb_w):

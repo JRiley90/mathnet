@@ -5,14 +5,14 @@
  "created": "2026-12-05",
  "created_by": "Muse (Banzai) — MATHNET Step 1, Gemini Brief 002 top-ranked next step",
  "spec": "workspace/commercial/mathnet/02-technical-specification.md (FROZEN 5 Dec 2026, §3.1–§3.2). This file is the single source of truth for the prototype's collection data. The prototype HTML is generated from this model by build_prototype.py; do not hand-edit the prototype data after this.",
- "scope_note": "Proven, checkable world proofs only. Ten classical theorems. NQE Theorem 8.7 is NOT in this model (pulled out by Jake, 5 Dec 2026, awaiting human review). No conjecture, open problem or unproven claim is content here.",
+ "scope_note": "Proven, checkable world proofs only. Thirteen classical theorems. NQE Theorem 8.7 is NOT in this model (pulled out by Jake, 5 Dec 2026, awaiting human review). No conjecture, open problem or unproven claim is content here.",
  "environment": {
   "lean_toolchain": "4.36.0",
   "lake": "5.0.0",
   "mathlib_version": "v4.36.0",
   "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
   "verify_file": "lean-test/leantest/Leantest/VerifyClassics.lean",
-  "verify_file_sha256": "bbbe2121a95618753437bce75b910ec7fde17a36aec27ea71b9a14326d81f9e4",
+  "verify_file_sha256": "c01fccbb99331170e4efb1c4dab1b6516d3176e3bc13296d4b14794e9c9c1083",
   "test_file_sha256": "6aba60dad63505614c2eb0abfdb2f24d1fb4f2edda94a11206a6536cb3c71e9a",
   "verification_boundary": "Type-checked locally against Mathlib v4.36.0 (fc4f59e) pre-built .olean cache with exit 0 and standard axiom closure (propext, Classical.choice, Quot.sound); upstream proofs not recompiled from source.",
   "test_file": "lean-test/Test.lean"
@@ -235,7 +235,10 @@
     "MN-THM-000007",
     "MN-THM-000008",
     "MN-THM-000009",
-    "MN-THM-000010"
+    "MN-THM-000010",
+    "MN-THM-000011",
+    "MN-THM-000012",
+    "MN-THM-000013"
    ],
    "source_type": "repo",
    "revision_history": [
@@ -279,6 +282,13 @@
      "date": "2026-12-06",
      "by": "MN-AGT-000001",
      "reason": "Cycle 18: re-chain from the Cycle 16 base carrying the Cycle 17 Wave 1 admissions, with the geometric-series field value corrected to match the area filter exactly (Gemini Cycle 18 verdict); the filter-option parity guard and the graph usability fixes are generator and test changes that add no model records",
+     "changes": "Changed field(s): supports_theorems"
+    },
+    {
+     "version": 7,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 19: Wave 2 Batch 1 admissions (Pigeonhole Principle, Binomial Theorem, Cantor's Theorem) with Lean verification, plus pathway steps and the VerifyClassics pin update",
      "changes": "Changed field(s): supports_theorems"
     }
    ]
@@ -894,6 +904,202 @@
      "changes": "Created."
     }
    ]
+  },
+  {
+   "id": "MN-SRC-000031",
+   "type": "other",
+   "title": "Wikipedia — Pigeonhole principle",
+   "authors": [
+    "unknown"
+   ],
+   "publication_reference": "Wikipedia, 'Pigeonhole principle' — 'if n items are put into m containers, with n > m, then at least one container must contain more than one item'; the formal statement that there does not exist an injective function whose codomain is smaller than its domain; history: Jean Leurechon, Selectæ Propositiones (1622), and Dirichlet's 1834 Schubfachprinzip.",
+   "source_url": "https://en.wikipedia.org/wiki/Pigeonhole_principle",
+   "date": "unknown",
+   "peer_reviewed": "no",
+   "source_party": "Wikipedia community",
+   "verified_live": "2026-12-06 (Wikipedia page fetched live: the pigeonhole statement verbatim, the formal injective-function form, Leurechon 1622 and Dirichlet 1834 history)",
+   "supports_theorems": [
+    "MN-THM-000011"
+   ],
+   "source_type": "wiki",
+   "note": "Secondary exposition, not the primary text — used as an independent source for the statement and history, never as the primary source for its PROVED status.",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 19: admitted with the Pigeonhole Principle (MN-THM-000011) — independent source for the statement, formal form and history.",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-SRC-000032",
+   "type": "book",
+   "title": "Ilioaea, Logical Thinking through Discrete Mathematics, §6.3 The Pigeonhole Principle (University of Louisiana Pressbooks)",
+   "authors": [
+    "Irina Ilioaea"
+   ],
+   "publication_reference": "Irina Ilioaea, Logical Thinking through Discrete Mathematics (University of Louisiana at Lafayette, Pressbooks), §6.3 — 'if n pigeons fly into k pigeonholes and n > k, then there is at least one hole containing at least 2 pigeons'; the function form 'A function f: X→Y with |X| > |Y| cannot be injective'; the counting proof by contradiction; Dirichlet 'first stated the principle formally', Leurechon 1622.",
+   "source_url": "https://louis.pressbooks.pub/discretemathematics/chapter/the-pigeonhole-principle/",
+   "date": "unknown",
+   "peer_reviewed": "no",
+   "source_party": "University of Louisiana / Ilioaea",
+   "verified_live": "2026-12-06 (Pressbooks chapter fetched live: the pigeonhole statement, the function form, the counting proof, and the Dirichlet/Leurechon history)",
+   "supports_theorems": [
+    "MN-THM-000011"
+   ],
+   "source_type": "textbook",
+   "note": "A modern university textbook treatment — the primary literature source for this record's statement and proof.",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 19: admitted with the Pigeonhole Principle (MN-THM-000011) — primary literature source, a university textbook.",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-SRC-000033",
+   "type": "book",
+   "title": "OpenStax College Algebra 2e, §9.6 Binomial Theorem",
+   "authors": [
+    "unknown"
+   ],
+   "publication_reference": "OpenStax, College Algebra 2e, §9.6 Binomial Theorem — 'The Binomial Theorem is a formula that can be used to expand any binomial. (x+y)^n = Σ (n choose k) x^(n−k) y^k'; Pascal's triangle; history note: Pingala (2nd century BCE), Omar Khayyam's graphical form, Pascal's repopularisation.",
+   "source_url": "https://openstax.org/books/college-algebra-2e/pages/9-6-binomial-theorem",
+   "date": "unknown",
+   "peer_reviewed": "no",
+   "source_party": "OpenStax",
+   "verified_live": "2026-12-06 (OpenStax §9.6 page fetched live: the binomial theorem statement, Pascal's triangle, the Pingala/Khayyam/Pascal history note)",
+   "supports_theorems": [
+    "MN-THM-000012"
+   ],
+   "source_type": "textbook",
+   "note": "A modern university textbook treatment — the primary literature source for this record's statement.",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 19: admitted with the Binomial Theorem (MN-THM-000012) — primary literature source, a university textbook.",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-SRC-000034",
+   "type": "other",
+   "title": "Wikipedia — Binomial theorem",
+   "authors": [
+    "unknown"
+   ],
+   "publication_reference": "Wikipedia, 'Binomial theorem' — 'the expansion of any nonnegative integer power n of the binomial x + y is a sum of the form (x+y)^n = Σ (n choose k) x^(n−k) y^k'; a combinatorial proof (counting k-element subsets) and the induction proof; history: Euclid's n = 2 case, Piṅgala/Halāyudha's meru-prastāra, al-Karajī (953–1029) 'often credited as their first appearance', al-Samawʾal's explicit statement, Pascal's rigorous induction proof of 1654, Newton's generalised theorem of 1664–65 (a different theorem).",
+   "source_url": "https://en.wikipedia.org/wiki/Binomial_theorem",
+   "date": "unknown",
+   "peer_reviewed": "no",
+   "source_party": "Wikipedia community",
+   "verified_live": "2026-12-06 (Wikipedia page fetched live: the statement, the combinatorial proof section, and the full history including al-Karajī, al-Samawʾal, Pascal 1654 and Newton 1664–65)",
+   "supports_theorems": [
+    "MN-THM-000012"
+   ],
+   "source_type": "wiki",
+   "note": "Secondary exposition, not the primary text — used as an independent source for both proof routes and the history, never as the primary source for its PROVED status.",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 19: admitted with the Binomial Theorem (MN-THM-000012) — independent source for the combinatorial proof and the history.",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-SRC-000035",
+   "type": "other",
+   "title": "Wikipedia — Cantor's theorem",
+   "authors": [
+    "unknown"
+   ],
+   "publication_reference": "Wikipedia, 'Cantor's theorem' — 'Let f be a map from set A to its power set P(A). Then f : A → P(A) is not surjective'; the diagonal set B = {x ∈ A : x ∉ f(x)}; 'named for Georg Cantor, who first stated and proved it at the end of the 19th century'.",
+   "source_url": "https://en.wikipedia.org/wiki/Cantor%27s_theorem",
+   "date": "unknown",
+   "peer_reviewed": "no",
+   "source_party": "Wikipedia community",
+   "verified_live": "2026-12-06 (Wikipedia page fetched live: the theorem statement verbatim, the diagonal-set proof, the Cantor attribution)",
+   "supports_theorems": [
+    "MN-THM-000013"
+   ],
+   "source_type": "wiki",
+   "note": "Secondary exposition, not the primary text — used as an independent source for the statement, never as the primary source for its PROVED status.",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 19: admitted with Cantor's Theorem (MN-THM-000013) — independent source for the statement and diagonal proof.",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-SRC-000036",
+   "type": "journal_article",
+   "title": "Cantor (1891), Ueber eine elementare Frage der Mannigfaltigkeitslehre, Jahresbericht der Deutschen Mathematiker-Vereinigung 1, 75–78",
+   "authors": [
+    "Georg Cantor"
+   ],
+   "publication_reference": "Georg Cantor, 'Ueber eine elementare Frage der Mannigfaltigkeitslehre' ('On an elementary question in set theory'), Jahresbericht der Deutschen Mathematiker-Vereinigung 1 (1891), pp. 75–78 — the diagonal construction (b_ν different from a_νν, so the constructed E₀ coincides with no E_μ) and the general proposition: 'the cardinalities of well defined sets have no maximum; or, equivalently, that for any given set L we can find another set M of larger cardinality than L', proved for the set of 0/1-valued functions via g(x) differing from φ(x,x).",
+   "source_url": "https://math.stonybrook.edu/~tony/archive/336s20/documents/cantor.html",
+   "date": "1891",
+   "peer_reviewed": "yes",
+   "source_party": "Georg Cantor / Jahresbericht DMV",
+   "verified_live": "2026-12-06 (English translation read in full at Stony Brook University MAT 336 History of Mathematics: the diagonal construction and the general larger-cardinality proposition in Cantor's own words; journal citation Jahresbericht DMV 1:75–78 (1890–91) cross-checked on the Wikipedia 'Cantor's diagonal argument' reference list; original scan held at GDZ, https://gdz.sub.uni-goettingen.de/id/PPN37721857X_0001)",
+   "supports_theorems": [
+    "MN-THM-000013"
+   ],
+   "source_type": "peer_reviewed_journal",
+   "note": "The primary publication of the diagonal argument. The source_url is the Stony Brook English translation that was read for this record; the original German scan is at GDZ (see verified_live).",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 19: admitted with Cantor's Theorem (MN-THM-000013) — the primary 1891 journal publication of the diagonal argument.",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-SRC-000037",
+   "type": "lecture_notes",
+   "title": "Dorr, Functions and Cardinality Comparisons (NYU, Lecture 3, 14 Sept 2022)",
+   "authors": [
+    "Cian Dorr"
+   ],
+   "publication_reference": "Cian Dorr, 'Functions and Cardinality Comparisons', Lecture 3 of Logic (NYU, 14 September 2022) — 'Cantor's Theorem: For any set A, A ≺ PA: the power set of any set is strictly bigger than it'; proof via the diagonal set Df := {x ∈ A : x ∉ fx} and the contradiction y ∈ fy iff y ∉ fy.",
+   "source_url": "https://ciandorr.github.io/teaching/logic2022/Lecture03.pdf",
+   "date": "2022",
+   "peer_reviewed": "no",
+   "source_party": "NYU / Cian Dorr",
+   "verified_live": "2026-12-06 (lecture PDF fetched live: Cantor's Theorem stated as 'the power set of any set is strictly bigger than it', with the diagonal-set proof)",
+   "supports_theorems": [
+    "MN-THM-000013"
+   ],
+   "source_type": "lecture_notes",
+   "note": "A modern university lecture treatment stating the theorem in its power-set form with the diagonal proof — the primary modern source for this record's statement.",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 19: admitted with Cantor's Theorem (MN-THM-000013) — primary modern source, university lecture notes.",
+     "changes": "Created."
+    }
+   ]
   }
  ],
  "contributors": [
@@ -1040,6 +1246,96 @@
      "changes": "Created."
     }
    ]
+  },
+  {
+   "id": "MN-CON-000009",
+   "name": "Jean Leurechon",
+   "role": [
+    "author"
+   ],
+   "affiliation": "France, early 17th century",
+   "source_url": "https://en.wikipedia.org/wiki/Pigeonhole_principle",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 19: admitted with the Pigeonhole Principle (MN-THM-000011) — first written reference to the principle, Selectæ Propositiones (1622).",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-CON-000010",
+   "name": "Peter Gustav Lejeune Dirichlet",
+   "role": [
+    "author"
+   ],
+   "affiliation": "Germany, 19th century",
+   "source_url": "https://en.wikipedia.org/wiki/Pigeonhole_principle",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 19: admitted with the Pigeonhole Principle (MN-THM-000011) — first formal treatment of the principle, the Schubfachprinzip (1834).",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-CON-000011",
+   "name": "Abu Bakr ibn Muhammad ibn al-Husayn al-Karajī",
+   "role": [
+    "author"
+   ],
+   "affiliation": "Persia, c. 953–1029",
+   "source_url": "https://en.wikipedia.org/wiki/Binomial_theorem",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 19: admitted with the Binomial Theorem (MN-THM-000012) — credited with the theorem's first appearance and a table of binomial coefficients (c. 1000).",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-CON-000012",
+   "name": "Blaise Pascal",
+   "role": [
+    "author"
+   ],
+   "affiliation": "France, 17th century",
+   "source_url": "https://en.wikipedia.org/wiki/Binomial_theorem",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 19: admitted with the Binomial Theorem (MN-THM-000012) — first rigorous proof, by complete induction, in the Traité du triangle arithmétique (1654).",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-CON-000013",
+   "name": "Georg Cantor",
+   "role": [
+    "author"
+   ],
+   "affiliation": "Germany, late 19th century",
+   "source_url": "https://math.stonybrook.edu/~tony/archive/336s20/documents/cantor.html",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 19: admitted with Cantor's Theorem (MN-THM-000013) — the diagonal argument, published 1891.",
+     "changes": "Created."
+    }
+   ]
   }
  ],
  "ai_agents": [
@@ -1072,8 +1368,8 @@
    "label": "Prime number",
    "sub": "definition",
    "definition": "A whole number greater than 1 whose only divisors are 1 and itself.",
-   "x": 105,
-   "y": 95,
+   "x": 125,
+   "y": 106,
    "note": "Definition node, not a spec entity (spec §3.1 has no concept type). Carried over from the prototype graph; edges to it are MN-DEP records with sources. See model README gap note.",
    "revision_history": [
     {
@@ -1082,6 +1378,13 @@
      "by": "MN-AGT-000001",
      "reason": "Initial entry in the relational model (Step 1, 5 Dec 2026); revision_history v1 added Cycle 8 (5 Dec 2026) to bring this record under spec §3.1 — no content change.",
      "changes": "Added revision_history v1 (no content change)."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 19: Wave 2 Batch 1 admissions (Pigeonhole Principle, Binomial Theorem, Cantor's Theorem) with Lean verification, plus pathway steps and the VerifyClassics pin update",
+     "changes": "Changed field(s): x, y"
     }
    ]
   },
@@ -1090,8 +1393,8 @@
    "label": "Divisibility & parity",
    "sub": "definitions",
    "definition": "What it means for one number to divide another exactly; even and odd.",
-   "x": 450,
-   "y": 55,
+   "x": 416,
+   "y": 110,
    "note": "Definition node — see c-prime note.",
    "revision_history": [
     {
@@ -1107,6 +1410,13 @@
      "by": "MN-AGT-000001",
      "reason": "Cycle 16: Fermat's Little Theorem admitted as theorem #8 (MN-THM-000008) with MN-VRF-000010 minted from pipeline PASS run run-20261206T021246938187Z.json; pre-upload fix per Gemini Cycle 17 verdict: duplicate Euler contributor record deduplicated - Leonhard Euler reuses the existing contributor record",
      "changes": "Changed field(s): x"
+    },
+    {
+     "version": 3,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 19: Wave 2 Batch 1 admissions (Pigeonhole Principle, Binomial Theorem, Cantor's Theorem) with Lean verification, plus pathway steps and the VerifyClassics pin update",
+     "changes": "Changed field(s): x, y"
     }
    ]
   },
@@ -1115,8 +1425,8 @@
    "label": "Proof by contradiction",
    "sub": "method",
    "definition": "Assume the claim is false and show the assumption destroys itself.",
-   "x": 650,
-   "y": 55,
+   "x": 645,
+   "y": 53,
    "note": "Method node — see c-prime note.",
    "revision_history": [
     {
@@ -1132,6 +1442,13 @@
      "by": "MN-AGT-000001",
      "reason": "Cycle 16: Fermat's Little Theorem admitted as theorem #8 (MN-THM-000008) with MN-VRF-000010 minted from pipeline PASS run run-20261206T021246938187Z.json; pre-upload fix per Gemini Cycle 17 verdict: duplicate Euler contributor record deduplicated - Leonhard Euler reuses the existing contributor record",
      "changes": "Changed field(s): x"
+    },
+    {
+     "version": 3,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 19: Wave 2 Batch 1 admissions (Pigeonhole Principle, Binomial Theorem, Cantor's Theorem) with Lean verification, plus pathway steps and the VerifyClassics pin update",
+     "changes": "Changed field(s): x, y"
     }
    ]
   },
@@ -1140,8 +1457,8 @@
    "label": "Induction",
    "sub": "method",
    "definition": "If a claim holds at n = 1, and holding at k forces it to hold at k + 1, it holds for all n.",
-   "x": 775,
-   "y": 95,
+   "x": 757,
+   "y": 83,
    "note": "Method node — see c-prime note.",
    "revision_history": [
     {
@@ -1150,6 +1467,13 @@
      "by": "MN-AGT-000001",
      "reason": "Initial entry in the relational model (Step 1, 5 Dec 2026); revision_history v1 added Cycle 8 (5 Dec 2026) to bring this record under spec §3.1 — no content change.",
      "changes": "Added revision_history v1 (no content change)."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 19: Wave 2 Batch 1 admissions (Pigeonhole Principle, Binomial Theorem, Cantor's Theorem) with Lean verification, plus pathway steps and the VerifyClassics pin update",
+     "changes": "Changed field(s): x, y"
     }
    ]
   },
@@ -1159,7 +1483,7 @@
    "sub": "definitions",
    "definition": "Book I's opening definitions: what a right angle is, and what 'the square on a side' means.",
    "x": 105,
-   "y": 350,
+   "y": 352,
    "note": "Definition node — see c-prime note.",
    "revision_history": [
     {
@@ -1168,50 +1492,69 @@
      "by": "MN-AGT-000001",
      "reason": "Initial entry in the relational model (Step 1, 5 Dec 2026); revision_history v1 added Cycle 8 (5 Dec 2026) to bring this record under spec §3.1 — no content change.",
      "changes": "Added revision_history v1 (no content change)."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 19: Wave 2 Batch 1 admissions (Pigeonhole Principle, Binomial Theorem, Cantor's Theorem) with Lean verification, plus pathway steps and the VerifyClassics pin update",
+     "changes": "Changed field(s): y"
     }
    ]
   }
  ],
  "graph_positions": {
   "MN-THM-000001": {
-   "x": 290,
-   "y": 170
+   "x": 289,
+   "y": 124
   },
   "MN-THM-000002": {
-   "x": 545,
-   "y": 170
+   "x": 566,
+   "y": 168
   },
   "MN-THM-000003": {
    "x": 775,
-   "y": 300
+   "y": 292
   },
   "MN-THM-000004": {
-   "x": 290,
-   "y": 430
+   "x": 313,
+   "y": 441
   },
   "MN-THM-000005": {
-   "x": 545,
-   "y": 430
+   "x": 463,
+   "y": 406
   },
   "MN-THM-000006": {
-   "x": 775,
-   "y": 430
+   "x": 754,
+   "y": 434
   },
   "MN-THM-000007": {
-   "x": 545,
-   "y": 300
+   "x": 555,
+   "y": 302
   },
   "MN-THM-000008": {
-   "x": 290,
-   "y": 300
+   "x": 299,
+   "y": 313
   },
   "MN-THM-000009": {
-   "x": 105,
-   "y": 210
+   "x": 106,
+   "y": 431
   },
   "MN-THM-000010": {
-   "x": 740,
-   "y": 185
+   "x": 182,
+   "y": 245
+  },
+  "MN-THM-000011": {
+   "x": 639,
+   "y": 454
+  },
+  "MN-THM-000012": {
+   "x": 703,
+   "y": 141
+  },
+  "MN-THM-000013": {
+   "x": 839,
+   "y": 85
   }
  },
  "theorems": [
@@ -1996,6 +2339,221 @@
      "date": "2026-12-06",
      "by": "MN-AGT-000001",
      "reason": "Cycle 17: admitted (Wave 1 completion, batched — Sum of a Geometric Series second) — Euclid IX.35, the earliest surviving general finite geometric-sum proof.",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-THM-000011",
+   "legacy_id": "pigeonhole",
+   "discipline": "combinatorics",
+   "title": "Pigeonhole Principle",
+   "informal_statement": "If n items are put into m containers with n > m, at least one container holds more than one item. In function form: any function f from a finite set α to a finite set β with |β| < |α| fails to be injective — there exist distinct x, y with f x = f y.",
+   "plain": "Five pigeons, four holes: one hole gets two pigeons. There is no clever arrangement that avoids it — with more things than boxes, a clash is unavoidable. That is the whole theorem, and it is one of the most-used proof tools in mathematics: whenever a problem has more objects than slots, two of them must collide.",
+   "formal_statement": "∀ {α β : Type*} [Fintype α] [Fintype β] (f : α → β), Fintype.card β < Fintype.card α → ∃ x y, x ≠ y ∧ f x = f y",
+   "definitions": [
+    {
+     "term": "injective function",
+     "definition": "A function that never sends two different inputs to the same output: f(x) = f(y) forces x = y. Also called one-to-one.",
+     "source_id": "MN-SRC-000032"
+    },
+    {
+     "term": "finite cardinality",
+     "definition": "The number of elements in a finite set, written |α| in ordinary mathematics and Fintype.card α in Lean.",
+     "source_id": "MN-SRC-000032"
+    }
+   ],
+   "assumptions": [],
+   "difficulty": "elementary",
+   "level": 1,
+   "author": [
+    "MN-CON-000009",
+    "MN-CON-000010"
+   ],
+   "author_note": "The principle's first written reference is Jean Leurechon's Selectæ Propositiones (1622); Peter Gustav Lejeune Dirichlet gave it its first formal treatment in 1834 under the name Schubfachprinzip ('drawer principle'), using it in Diophantine approximation. Both sources below agree on this history.",
+   "date": "1622 (first written reference); 1834 (Dirichlet's formal treatment)",
+   "publication_reference": [
+    "MN-SRC-000032",
+    "MN-SRC-000031"
+   ],
+   "source_url": [
+    "https://louis.pressbooks.pub/discretemathematics/chapter/the-pigeonhole-principle/",
+    "https://en.wikipedia.org/wiki/Pigeonhole_principle"
+   ],
+   "formalisation_status": "formalised_and_verified",
+   "verification_status": "verified",
+   "human_review_status": "unreviewed",
+   "status": "PROVED",
+   "status_sources": [
+    "MN-SRC-000032",
+    "MN-SRC-000031",
+    "MN-SRC-000008"
+   ],
+   "status_sources_note": "PROVED rests on a university textbook treatment (Ilioaea, Logical Thinking through Discrete Mathematics §6.3 — statement in both pigeon and function form, with the counting proof) plus the Wikipedia article (statement, formal injective form, Leurechon 1622 / Dirichlet 1834 history) and the Mathlib formalisation — three sources from three distinct parties. The Two-Person, Two-Source Rule needs two; this record has three.",
+   "prerequisites": [],
+   "dependents": [],
+   "field": "Combinatorics",
+   "technique_main": "Counting by contradiction — if every hole held at most one pigeon, the total could not exceed the number of holes",
+   "badges": [
+    "human",
+    "repro"
+   ],
+   "badgeLabels": [
+    "Human-discovered",
+    "Independently reproduced"
+   ],
+   "checkTag": "lean",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 19: admitted (Wave 2 Batch 1, Pigeonhole Principle) — Leurechon 1622 / Dirichlet 1834.",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-THM-000012",
+   "legacy_id": "binomial",
+   "discipline": "algebra",
+   "title": "Binomial Theorem",
+   "informal_statement": "For any nonnegative integer n, (x + y)ⁿ = Σₖ₌₀ⁿ (n choose k) xⁿ⁻ᵏ yᵏ — the expansion of a power of a sum, where (n choose k) = n! / (k!(n−k)!) counts the ways to choose k of the n factors.",
+   "plain": "Squaring (x + y) gives x² + 2xy + y² — the 2 counts the two ways to pick one x and one y. Cubing gives x³ + 3x²y + 3xy² + y³ — the 3s count the ways to pick which factors contribute the odd one out. The binomial theorem is that pattern for every power: each coefficient (n choose k) counts the ways to choose k of the n factors to supply the x's. It is why Pascal's triangle — each entry the sum of the two above — gives the coefficients row by row.",
+   "formal_statement": "∀ {R : Type*} [CommSemiring R] (x y : R) (n : ℕ), (x + y) ^ n = ∑ m ∈ Finset.range (n + 1), x ^ m * y ^ (n - m) * n.choose m",
+   "definitions": [
+    {
+     "term": "binomial coefficient",
+     "definition": "(n choose k) = n! / (k!(n−k)!): the number of ways to choose k elements from an n-element set. Written n.choose k in Lean.",
+     "source_id": "MN-SRC-000034"
+    },
+    {
+     "term": "Pascal's triangle",
+     "definition": "The triangle of binomial coefficients where each entry is the sum of the two entries above it: (n+1 choose k) = (n choose k−1) + (n choose k).",
+     "source_id": "MN-SRC-000033"
+    }
+   ],
+   "assumptions": [],
+   "difficulty": "intermediate",
+   "level": 3,
+   "author": [
+    "MN-CON-000011",
+    "MN-CON-000012"
+   ],
+   "author_note": "The theorem's first appearance is credited to al-Karajī (c. 1000), whose now-lost book contained the binomial theorem and a table of binomial coefficients; al-Samawʾal's al-Bāhir (12th century) states it explicitly. Blaise Pascal's Traité du triangle arithmétique (1654) gave the first rigorous proof, by complete induction. Special cases are far older — Euclid's Elements gives n = 2 geometrically (4th century BCE) and the coefficient triangle appears in Piṅgala's and Halāyudha's work on Sanskrit prosody. Newton's generalised binomial theorem (1664–65), for fractional and negative exponents, is a different theorem and is not recorded here.",
+   "date": "c. 1000 (first appearance); 1654 (rigorous proof)",
+   "publication_reference": [
+    "MN-SRC-000033",
+    "MN-SRC-000034"
+   ],
+   "source_url": [
+    "https://openstax.org/books/college-algebra-2e/pages/9-6-binomial-theorem",
+    "https://en.wikipedia.org/wiki/Binomial_theorem"
+   ],
+   "formalisation_status": "formalised_and_verified",
+   "verification_status": "verified",
+   "human_review_status": "unreviewed",
+   "status": "PROVED",
+   "status_sources": [
+    "MN-SRC-000033",
+    "MN-SRC-000034",
+    "MN-SRC-000008"
+   ],
+   "status_sources_note": "PROVED rests on a university textbook treatment (OpenStax College Algebra 2e §9.6 — the expansion formula through Pascal's triangle) plus the Wikipedia article (statement, both the combinatorial and induction proofs, and the al-Karajī / al-Samawʾal / Pascal history) and the Mathlib formalisation — three sources from three distinct parties. The Two-Person, Two-Source Rule needs two; this record has three.",
+   "prerequisites": [],
+   "dependents": [],
+   "field": "Algebra & series",
+   "technique_main": "Induction via Pascal's rule — each coefficient splits into the two above it (the counting proof is recorded as an independent route)",
+   "badges": [
+    "human",
+    "repro"
+   ],
+   "badgeLabels": [
+    "Human-discovered",
+    "Independently reproduced"
+   ],
+   "checkTag": "lean",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 19: admitted (Wave 2 Batch 1, Binomial Theorem) — al-Karajī c. 1000 / Pascal 1654; Newton's generalised form recorded as a different theorem.",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-THM-000013",
+   "legacy_id": "cantor",
+   "discipline": "set theory",
+   "title": "Cantor's Theorem",
+   "informal_statement": "For every set A, no function f : A → P(A) from A to its power set is surjective: the diagonal set {x ∈ A : x ∉ f(x)} is always missed. The power set of any set is strictly bigger than the set itself.",
+   "plain": "Take any set and try to label all of its subsets using the set's own elements — one label per element, every subset labelled. Cantor showed this is impossible, always: from any labelling you can build a subset that dodges its own label, so the labelling misses it. The collection of subsets is genuinely bigger than the set — even for infinite sets, where 'bigger' seemed to stop meaning anything. Repeat the trick and infinities come in endless sizes.",
+   "formal_statement": "∀ {α : Type*} (f : α → Set α), ¬ Function.Surjective f",
+   "definitions": [
+    {
+     "term": "power set",
+     "definition": "The set of all subsets of a set A, written P(A) in ordinary mathematics and Set α (the type of subsets of α) in Lean.",
+     "source_id": "MN-SRC-000037"
+    },
+    {
+     "term": "surjective function",
+     "definition": "A function that reaches every possible output: for every subset S there is an input a with f(a) = S. Also called onto.",
+     "source_id": "MN-SRC-000037"
+    },
+    {
+     "term": "diagonal set",
+     "definition": "Given f : A → P(A), the set D = {x ∈ A : x ∉ f(x)} of elements not in their own assigned subset — the subset f must miss.",
+     "source_id": "MN-SRC-000035"
+    }
+   ],
+   "assumptions": [],
+   "difficulty": "intermediate",
+   "level": 3,
+   "author": [
+    "MN-CON-000013"
+   ],
+   "author_note": "Georg Cantor published the diagonal argument in 1891 ('Ueber eine elementare Frage der Mannigfaltigkeitslehre', Jahresbericht der Deutschen Mathematiker-Vereinigung 1, 75–78), including the general proposition that for any given set there is a set of larger cardinality. His first proof that the reals are uncountable (1874) used a different, nested-interval argument.",
+   "date": "1891",
+   "publication_reference": [
+    "MN-SRC-000036",
+    "MN-SRC-000037"
+   ],
+   "source_url": [
+    "https://math.stonybrook.edu/~tony/archive/336s20/documents/cantor.html",
+    "https://ciandorr.github.io/teaching/logic2022/Lecture03.pdf"
+   ],
+   "formalisation_status": "formalised_and_verified",
+   "verification_status": "verified",
+   "human_review_status": "unreviewed",
+   "status": "PROVED",
+   "status_sources": [
+    "MN-SRC-000036",
+    "MN-SRC-000037",
+    "MN-SRC-000035",
+    "MN-SRC-000008"
+   ],
+   "status_sources_note": "PROVED rests on Cantor's 1891 journal paper (the diagonal construction and the general larger-cardinality proposition in his own words) plus a modern university lecture treatment (Dorr, NYU — the power-set statement with the diagonal proof), the Wikipedia article, and the Mathlib formalisation — four sources from four distinct parties. The Two-Person, Two-Source Rule needs two; this record has four.",
+   "prerequisites": [],
+   "dependents": [],
+   "field": "Set theory & logic",
+   "technique_main": "Diagonalisation — build the subset that disagrees with every label at its own diagonal entry",
+   "badges": [
+    "human",
+    "repro"
+   ],
+   "badgeLabels": [
+    "Human-discovered",
+    "Independently reproduced"
+   ],
+   "checkTag": "lean",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 19: admitted (Wave 2 Batch 1, Cantor's Theorem) — Cantor 1891.",
      "changes": "Created."
     }
    ]
@@ -4261,6 +4819,493 @@
      "changes": "Created."
     }
    ]
+  },
+  {
+   "id": "MN-PRF-000019",
+   "theorem_id": "MN-THM-000011",
+   "title": "The counting proof — the main proof",
+   "route_class": "main",
+   "proof": [
+    "<strong>Suppose, to get a contradiction, that no hole holds more than one pigeon.</strong> Say there are n pigeons and k holes with n > k — five pigeons, four holes. If every hole holds at most one pigeon, the holes between them hold at most k pigeons in total.",
+    "<strong>But there are n pigeons and n > k.</strong> At most k pigeons placed means at least n − k pigeons — at least one — have nowhere to go. Contradiction: the supposition that every hole holds at most one pigeon cannot stand.",
+    "<strong>So some hole holds at least two pigeons.</strong> In function language: a map f from a larger finite set to a smaller one cannot be one-to-one — two distinct inputs x ≠ y must land on the same output, f x = f y. ∎"
+   ],
+   "mistakes": "The common slip is applying it backwards — with more holes than pigeons nothing is forced. Another is concluding that a <em>particular</em> hole is doubled: the principle guarantees a clash exists, not where it is. And the counting needs finite sets: with infinite pigeons and infinite holes the simple 'more than' comparison breaks down — that is where Cantor's theorem takes over.",
+   "technique": "proof by contradiction (counting)",
+   "author": [
+    "MN-CON-000010"
+   ],
+   "author_note": "Dirichlet's 1834 Schubfachprinzip ('drawer principle') is the first formal statement; Leurechon's 1622 Selectæ Propositiones holds the first written reference. The counting-by-contradiction argument above is the standard proof in modern textbooks.",
+   "date": "1834",
+   "publication_reference": [
+    "MN-SRC-000032"
+   ],
+   "source_url": [
+    "https://louis.pressbooks.pub/discretemathematics/chapter/the-pigeonhole-principle/"
+   ],
+   "formalisation": "MN-FML-000012",
+   "verification_status": "verified",
+   "human_review_status": "unreviewed",
+   "status": "PROVED",
+   "evidence": {
+    "established_proof_in_literature": {
+     "value": "present",
+     "evidence_ref": "MN-SRC-000032",
+     "note": "Ilioaea, Logical Thinking through Discrete Mathematics §6.3 — states the principle ('if n pigeons fly into k pigeonholes and n > k, then there is at least one hole containing at least 2 pigeons'), gives the function form ('A function f: X→Y with |X| > |Y| cannot be injective') and proves it by counting."
+    },
+    "peer_reviewed_publication": {
+     "value": "absent",
+     "evidence_ref": null,
+     "note": "Dirichlet's 1834 treatment (the Schubfachprinzip) appeared within his Diophantine-approximation work rather than as a standalone journal statement of this theorem, and it is not among this record's verified sources; the record cites a university textbook and an encyclopedia article, so no peer-reviewed journal publication is claimed. Its authority is the literature record itself."
+    },
+    "formal_lean_verification": {
+     "value": "present",
+     "evidence_ref": "MN-VRF-000013",
+     "note": "Formalised in Mathlib as Fintype.exists_ne_map_eq_of_card_lt (Mathlib/Data/Fintype/Pigeonhole.lean:47: Fintype.card β < Fintype.card α → ∃ x y, x ≠ y ∧ f x = f y). Local MATHNET replay: VerifyClassics.lean type-checked it against the Mathlib v4.36.0 pre-built cache, exit 0, standard axioms only; upstream proofs not recompiled from source. Separate from the core-Lean demonstration run shown in the Lean Centre."
+    },
+    "independent_reproduction": {
+     "value": "present",
+     "evidence_ref": "MN-SRC-000031",
+     "note": "Wikipedia's 'Pigeonhole principle' gives the same statement, the formal injective-function form and the Leurechon 1622 / Dirichlet 1834 history — an independent modern exposition of the same result, reproduced in discrete-mathematics textbooks everywhere. (No independent re-run of MATHNET's own Lean check exists yet — that is backlog item MN-BL-11, not claimed here.)"
+    },
+    "ai_contribution": {
+     "value": "absent",
+     "evidence_ref": null,
+     "note": "None in the discovery — a 17th-century result. AI formalisation of a classic like this would be translation work, not a new discovery, and none is claimed here."
+    }
+   },
+   "ai_contribution": {
+    "ai_discovery": {
+     "value": "none",
+     "agent_id": null,
+     "evidence_ref": null,
+     "note": "Absent — human discovery, 1622/1834."
+    },
+    "ai_formalisation": {
+     "value": "none",
+     "agent_id": null,
+     "evidence_ref": null,
+     "note": "Formalised versions exist in Lean/Mathlib — translation of an existing result, not a new discovery."
+    },
+    "ai_verification": {
+     "value": "evidenced",
+     "agent_id": "MN-AGT-000001",
+     "evidence_ref": "MN-VRF-000013",
+     "note": "The local MATHNET Lean replay (VerifyClassics.lean, 6 Dec 2026) was executed by a Muse AI subagent (Banzai) — an AI-run check of existing Mathlib formalisations, not an AI discovery and not an independent human review."
+    }
+   },
+   "ancestry_logical": [
+    {
+     "title": "Definition — proof by contradiction",
+     "kind": "concept",
+     "concept_id": "c-contra",
+     "desc": "Assume the claim is false and show the assumption destroys itself — here, assume every hole holds at most one pigeon."
+    },
+    {
+     "title": "Count the holes",
+     "kind": "text",
+     "desc": "With k holes holding at most one pigeon each, at most k pigeons can be placed."
+    },
+    {
+     "title": "The total falls short",
+     "kind": "text",
+     "desc": "There are n > k pigeons, so at least one is left over — the assumption collapses."
+    },
+    {
+     "title": "Theorem — pigeonhole principle",
+     "kind": "theorem",
+     "theorem_id": "MN-THM-000011",
+     "desc": "The conclusion: some hole holds at least two pigeons; no map from a larger finite set to a smaller one is injective."
+    }
+   ],
+   "ancestry_historical": [
+    {
+     "when": "1622",
+     "title": "Leurechon's reference",
+     "desc": "Jean Leurechon's Selectæ Propositiones holds the first written reference to the principle."
+    },
+    {
+     "when": "1834",
+     "title": "Dirichlet's drawer principle",
+     "desc": "Dirichlet gives the principle its first formal treatment as the Schubfachprinzip, using it to prove results in Diophantine approximation."
+    },
+    {
+     "when": "Modern era",
+     "title": "A workhorse of combinatorics",
+     "desc": "The principle becomes a standard first tool of combinatorics and computer science: more objects than slots forces a collision, from hashing tables to Ramsey theory."
+    }
+   ],
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 19: admitted with the Pigeonhole Principle (MN-THM-000011) — counting proof, the main proof.",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-PRF-000020",
+   "theorem_id": "MN-THM-000012",
+   "title": "Pascal's induction proof — the main proof",
+   "route_class": "main",
+   "proof": [
+    "<strong>Start small.</strong> For n = 0 the claim says (x + y)⁰ = 1, and the sum has a single term, (0 choose 0)x⁰y⁰ = 1. True. For n = 1: (x + y)¹ = x + y, and the formula gives (1 choose 0)y + (1 choose 1)x = y + x. True again.",
+    "<strong>Now the step.</strong> Suppose the formula holds for n. Multiply both sides by (x + y): each term (n choose k)xᵏyⁿ⁻ᵏ produces two terms in the expansion of (x + y)ⁿ⁺¹ — one multiplied by x, one by y. The coefficient of xᵏyⁿ⁺¹⁻ᵏ in the new expansion collects (n choose k − 1) from the x-multiplication and (n choose k) from the y-multiplication.",
+    "<strong>Pascal's rule finishes it:</strong> (n choose k − 1) + (n choose k) = (n + 1 choose k) — each entry of Pascal's triangle is the sum of the two above it. So the coefficient is exactly (n + 1 choose k), the formula holds for n + 1, and by induction it holds for every n. ∎"
+   ],
+   "mistakes": "The classic slip is dropping the middle terms — (x + y)² is not x² + y²; the 2xy term is the whole point. Another is using the finite formula for a fractional or negative exponent: that is Newton's generalised binomial theorem, an infinite series with convergence conditions — a different theorem, not this one.",
+   "technique": "mathematical induction (Pascal's rule)",
+   "author": [
+    "MN-CON-000012"
+   ],
+   "author_note": "Pascal's Traité du triangle arithmétique (1654) gave the first rigorous proof by complete induction. The theorem itself is far older: al-Karajī (c. 1000) is credited with its first appearance and a table of binomial coefficients, and al-Samawʾal's al-Bāhir (12th century) states it explicitly with the inductive expansion from square to cube to fourth power.",
+   "date": "1654",
+   "publication_reference": [
+    "MN-SRC-000034"
+   ],
+   "source_url": [
+    "https://en.wikipedia.org/wiki/Binomial_theorem"
+   ],
+   "formalisation": "MN-FML-000013",
+   "verification_status": "verified",
+   "human_review_status": "unreviewed",
+   "status": "PROVED",
+   "evidence": {
+    "established_proof_in_literature": {
+     "value": "present",
+     "evidence_ref": "MN-SRC-000033",
+     "note": "OpenStax College Algebra 2e §9.6 — 'The Binomial Theorem is a formula that can be used to expand any binomial. (x+y)^n = Σ (n choose k) x^(n−k) y^k', developed through Pascal's triangle."
+    },
+    "peer_reviewed_publication": {
+     "value": "absent",
+     "evidence_ref": null,
+     "note": "Pascal's Traité du triangle arithmétique (1654) gave the first rigorous proof, but it predates the modern peer-review system and is not among this record's verified sources; the record cites a textbook and an encyclopedia article, so no peer-reviewed journal publication is claimed. Its authority is the literature record itself."
+    },
+    "formal_lean_verification": {
+     "value": "present",
+     "evidence_ref": "MN-VRF-000014",
+     "note": "Formalised in Mathlib as add_pow (Mathlib/Data/Nat/Choose/Sum.lean:76: (x + y) ^ n = ∑ m ∈ range (n + 1), x ^ m * y ^ (n - m) * n.choose m for a commutative semiring). Local MATHNET replay: VerifyClassics.lean type-checked it against the Mathlib v4.36.0 pre-built cache, exit 0, standard axioms only; upstream proofs not recompiled from source. Separate from the core-Lean demonstration run shown in the Lean Centre."
+    },
+    "independent_reproduction": {
+     "value": "present",
+     "evidence_ref": "MN-PRF-000022",
+     "note": "The counting proof (MN-PRF-000022) reaches the same expansion by a genuinely different route — counting the ways to choose which factors contribute x — with no induction and no Pascal's rule. Wikipedia's 'Binomial theorem' documents both routes. (No independent re-run of MATHNET's own Lean check exists yet — backlog MN-BL-11.)"
+    },
+    "ai_contribution": {
+     "value": "absent",
+     "evidence_ref": null,
+     "note": "None in the discovery — the theorem is over a thousand years old. AI formalisation of a classic like this would be translation work, not a new discovery, and none is claimed here."
+    }
+   },
+   "ai_contribution": {
+    "ai_discovery": {
+     "value": "none",
+     "agent_id": null,
+     "evidence_ref": null,
+     "note": "Absent — human discovery, c. 1000/1654."
+    },
+    "ai_formalisation": {
+     "value": "none",
+     "agent_id": null,
+     "evidence_ref": null,
+     "note": "Formalised versions exist in Lean/Mathlib — translation of an existing result, not a new discovery."
+    },
+    "ai_verification": {
+     "value": "evidenced",
+     "agent_id": "MN-AGT-000001",
+     "evidence_ref": "MN-VRF-000014",
+     "note": "The local MATHNET Lean replay (VerifyClassics.lean, 6 Dec 2026) was executed by a Muse AI subagent (Banzai) — an AI-run check of existing Mathlib formalisations, not an AI discovery and not an independent human review."
+    }
+   },
+   "ancestry_logical": [
+    {
+     "title": "Definition — induction",
+     "kind": "concept",
+     "concept_id": "c-induct",
+     "desc": "Prove the first case, then show each case forces the next — here, the expansion for n forces the expansion for n + 1."
+    },
+    {
+     "title": "Multiply by (x + y)",
+     "kind": "text",
+     "desc": "Each term of the n-expansion produces two terms of the (n + 1)-expansion, one through x and one through y."
+    },
+    {
+     "title": "Pascal's rule recombines the coefficients",
+     "kind": "text",
+     "desc": "(n choose k − 1) + (n choose k) = (n + 1 choose k) — exactly the coefficient the formula needs."
+    },
+    {
+     "title": "Theorem — binomial theorem",
+     "kind": "theorem",
+     "theorem_id": "MN-THM-000012",
+     "desc": "The conclusion: (x + y)ⁿ = Σₖ (n choose k) xⁿ⁻ᵏ yᵏ for every n."
+    }
+   ],
+   "ancestry_historical": [
+    {
+     "when": "c. 1000",
+     "title": "al-Karajī's first appearance",
+     "desc": "Al-Karajī's now-lost book contained the binomial theorem and a table of binomial coefficients — often credited as their first appearance; al-Samawʾal's al-Bāhir (12th century) states the theorem explicitly."
+    },
+    {
+     "when": "1654",
+     "title": "Pascal's rigorous proof",
+     "desc": "Pascal's Traité du triangle arithmétique proves the theorem rigorously by complete induction — each coefficient the sum of the two above it."
+    },
+    {
+     "when": "1664–65",
+     "title": "Newton's generalisation — a different theorem",
+     "desc": "Newton extended the expansion to fractional and negative exponents as an infinite series. That is the generalised binomial theorem, a separate result with convergence conditions — not the finite theorem recorded here."
+    }
+   ],
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 19: admitted with the Binomial Theorem (MN-THM-000012) — Pascal's induction proof, the main proof.",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-PRF-000021",
+   "theorem_id": "MN-THM-000013",
+   "title": "The diagonal proof — the main proof",
+   "route_class": "main",
+   "proof": [
+    "<strong>Suppose someone hands you a function f that claims to list every subset of a set A</strong> — for each element a of A, f(a) is a subset, and every subset of A is supposed to appear. Cantor's idea: build the subset that the list must miss.",
+    "<strong>Form the diagonal set D = {x ∈ A : x ∉ f(x)}</strong> — collect exactly those elements that are not in their own assigned subset. D is a subset of A, so if f really listed everything, some element b would have f(b) = D.",
+    "<strong>Ask whether b is in D.</strong> If b ∈ D, then by D's definition b ∉ f(b) = D — contradiction. If b ∉ D, then by D's definition b ∈ f(b) = D — contradiction again. Either way the supposition collapses: no such b exists, D is not in f's range, and f is not surjective. Since f was arbitrary, no function from A to its power set is surjective — the power set is strictly bigger than the set itself. ∎"
+   ],
+   "mistakes": "The common misunderstanding is thinking the argument needs infinite sets or decimal expansions — it works for every set, finite or infinite, and never mentions numbers. Another is mixing up 'not surjective' with 'not injective': the claim is that f cannot reach every subset, not that it repeats values. And the diagonal set is defined from f itself — change f and D changes with it.",
+   "technique": "diagonalisation (proof by contradiction)",
+   "author": [
+    "MN-CON-000013"
+   ],
+   "author_note": "Cantor's 1891 paper gives the diagonal construction for binary sequences and then the general form: for the set M of 0/1-valued functions on L, the function g(x) differing from φ(x,x) at every x cannot be any φ(x,z) — so M has larger cardinality than L. The diagonal-set form above is the same argument in modern notation.",
+   "date": "1891",
+   "publication_reference": [
+    "MN-SRC-000036"
+   ],
+   "source_url": [
+    "https://math.stonybrook.edu/~tony/archive/336s20/documents/cantor.html"
+   ],
+   "formalisation": "MN-FML-000014",
+   "verification_status": "verified",
+   "human_review_status": "unreviewed",
+   "status": "PROVED",
+   "evidence": {
+    "established_proof_in_literature": {
+     "value": "present",
+     "evidence_ref": "MN-SRC-000037",
+     "note": "Dorr, 'Functions and Cardinality Comparisons' (NYU Logic, Lecture 3, 14 Sept 2022) — 'Cantor's Theorem: For any set A, A ≺ PA: the power set of any set is strictly bigger than it', proved via the diagonal set Df := {x ∈ A : x ∉ fx} and the contradiction y ∈ fy iff y ∉ fy."
+    },
+    "peer_reviewed_publication": {
+     "value": "present",
+     "evidence_ref": "MN-SRC-000036",
+     "note": "Cantor's diagonal argument was published in the Jahresbericht der Deutschen Mathematiker-Vereinigung 1 (1891), pp. 75–78. The paper gives the diagonal construction and the general proposition — 'for any given set L we can find another set M of larger cardinality than L' — proved for the set of 0/1-valued functions by the function g(x) differing from φ(x,x). Read in English translation (Stony Brook MAT 336) and cross-checked against the journal citation."
+    },
+    "formal_lean_verification": {
+     "value": "present",
+     "evidence_ref": "MN-VRF-000015",
+     "note": "Formalised in Mathlib as Function.cantor_surjective (Mathlib/Logic/Function/Basic.lean:374: ¬Surjective f for f : α → Set α). Local MATHNET replay: VerifyClassics.lean type-checked it against the Mathlib v4.36.0 pre-built cache, exit 0; the declaration depends on no axioms at all — the diagonal argument is constructive. Upstream proofs not recompiled from source. Separate from the core-Lean demonstration run shown in the Lean Centre."
+    },
+    "independent_reproduction": {
+     "value": "present",
+     "evidence_ref": "MN-SRC-000035",
+     "note": "Wikipedia's 'Cantor's theorem' states the same result ('f : A → P(A) is not surjective') with the diagonal-set proof — an independent modern exposition, and the argument is re-proved in every set-theory course. (No independent re-run of MATHNET's own Lean check exists yet — backlog MN-BL-11.)"
+    },
+    "ai_contribution": {
+     "value": "absent",
+     "evidence_ref": null,
+     "note": "None in the discovery — Cantor's 1891 result. AI formalisation of a classic like this would be translation work, not a new discovery, and none is claimed here."
+    }
+   },
+   "ai_contribution": {
+    "ai_discovery": {
+     "value": "none",
+     "agent_id": null,
+     "evidence_ref": null,
+     "note": "Absent — human discovery, 1891."
+    },
+    "ai_formalisation": {
+     "value": "none",
+     "agent_id": null,
+     "evidence_ref": null,
+     "note": "Formalised versions exist in Lean/Mathlib — translation of an existing result, not a new discovery."
+    },
+    "ai_verification": {
+     "value": "evidenced",
+     "agent_id": "MN-AGT-000001",
+     "evidence_ref": "MN-VRF-000015",
+     "note": "The local MATHNET Lean replay (VerifyClassics.lean, 6 Dec 2026) was executed by a Muse AI subagent (Banzai) — an AI-run check of existing Mathlib formalisations, not an AI discovery and not an independent human review."
+    }
+   },
+   "ancestry_logical": [
+    {
+     "title": "Definition — proof by contradiction",
+     "kind": "concept",
+     "concept_id": "c-contra",
+     "desc": "Assume f lists every subset of A, and show the assumption destroys itself."
+    },
+    {
+     "title": "The diagonal set",
+     "kind": "text",
+     "desc": "D = {x ∈ A : x ∉ f(x)} — the elements not in their own assigned subset."
+    },
+    {
+     "title": "The fatal question",
+     "kind": "text",
+     "desc": "If f(b) = D, then b ∈ D exactly when b ∉ D — both answers contradict themselves."
+    },
+    {
+     "title": "Theorem — Cantor's theorem",
+     "kind": "theorem",
+     "theorem_id": "MN-THM-000013",
+     "desc": "The conclusion: D is missed by f, so no f : A → P(A) is surjective — P(A) is strictly bigger than A."
+    }
+   ],
+   "ancestry_historical": [
+    {
+     "when": "1874",
+     "title": "Cantor's first uncountability proof",
+     "desc": "Cantor first proved the reals uncountable in 1874 by a nested-interval argument (Journal für die reine und angewandte Mathematik 77) — a different route to a special case."
+    },
+    {
+     "when": "1891",
+     "title": "The diagonal argument",
+     "desc": "In 'Ueber eine elementare Frage der Mannigfaltigkeitslehre' (Jahresbericht der Deutschen Mathematiker-Vereinigung 1, 75–78) Cantor published the diagonal argument and its general form: for any given set L there is a set M of larger cardinality."
+    },
+    {
+     "when": "Modern era",
+     "title": "A hierarchy of infinities",
+     "desc": "Applied again and again, the theorem builds ever-larger infinities — A, P(A), P(P(A)), … — and the diagonal idea reappears in Gödel's incompleteness theorems and Turing's halting problem."
+    }
+   ],
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 19: admitted with Cantor's Theorem (MN-THM-000013) — the diagonal proof, the main proof.",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-PRF-000022",
+   "theorem_id": "MN-THM-000012",
+   "title": "The counting proof",
+   "route_class": "independent_route",
+   "proof": [
+    "<strong>Write (x + y)ⁿ out as a product:</strong> (x + y)(x + y)…(x + y), n factors in a row. Expanding the product means choosing, from each factor, either the x or the y — 2ⁿ choices in all.",
+    "<strong>Group the choices by how many x's they pick.</strong> A choice that picks x from exactly k factors and y from the other n − k contributes the term xᵏyⁿ⁻ᵏ. How many choices pick x exactly k times? Exactly the number of ways to choose which k of the n factors contribute the x: (n choose k).",
+    "<strong>So the coefficient of xᵏyⁿ⁻ᵏ is (n choose k)</strong> — for every k from 0 to n. Adding the groups together: (x + y)ⁿ = Σₖ (n choose k)xᵏyⁿ⁻ᵏ. No induction, no Pascal's rule — just counting. ∎"
+   ],
+   "mistakes": "The slip to avoid is double-counting: choices that pick x from the same set of factors are the same term, however the factors are ordered — the product's factors are distinguishable only by position, and (n choose k) already counts each selection once.",
+   "technique": "combinatorial counting",
+   "author": "unknown",
+   "author_note": "Standard combinatorics argument; the combinatorial reading of the coefficients — (n choose k) as the number of k-element subsets — is documented in Wikipedia's 'Binomial theorem' (Combinatorial proof section). No single traceable author is claimed.",
+   "date": "unknown",
+   "publication_reference": [
+    "MN-SRC-000034"
+   ],
+   "source_url": [
+    "https://en.wikipedia.org/wiki/Binomial_theorem"
+   ],
+   "formalisation": null,
+   "verification_status": "not_attempted",
+   "human_review_status": "unreviewed",
+   "status": "PROVED",
+   "evidence": {
+    "established_proof_in_literature": {
+     "value": "present",
+     "evidence_ref": "MN-SRC-000034",
+     "note": "Wikipedia's 'Binomial theorem', Combinatorial proof section — expanding (x + y)ⁿ gives 2ⁿ products; the terms equal to xⁿ⁻ᵏyᵏ number the k-element subsets of {1, …, n}, which is (n choose k). 'This proves the binomial theorem.'"
+    },
+    "peer_reviewed_publication": {
+     "value": "absent",
+     "evidence_ref": null,
+     "note": "Textbook literature, not a journal publication."
+    },
+    "formal_lean_verification": {
+     "value": "absent",
+     "evidence_ref": null,
+     "note": "No separate formalisation of this route is recorded; the theorem's formal verification is recorded on the main proof (MN-PRF-000020) via MN-VRF-000014."
+    },
+    "independent_reproduction": {
+     "value": "present",
+     "evidence_ref": "MN-PRF-000020",
+     "note": "Independent of the induction route: counting choices among the n factors instead of climbing from n to n + 1. Two routes with different logical foundations — one combinatorial, one inductive."
+    },
+    "ai_contribution": {
+     "value": "absent",
+     "evidence_ref": null,
+     "note": "None."
+    }
+   },
+   "ai_contribution": {
+    "ai_discovery": {
+     "value": "none",
+     "agent_id": null,
+     "evidence_ref": null,
+     "note": "Absent."
+    },
+    "ai_formalisation": {
+     "value": "none",
+     "agent_id": null,
+     "evidence_ref": null,
+     "note": "None recorded."
+    },
+    "ai_verification": {
+     "value": "none",
+     "agent_id": null,
+     "evidence_ref": null,
+     "note": "None recorded."
+    }
+   },
+   "ancestry_logical": [
+    {
+     "title": "Definition — binomial coefficient",
+     "kind": "text",
+     "desc": "(n choose k) counts the ways to choose k of n objects — here, which k of the n factors contribute an x."
+    },
+    {
+     "title": "Expand the product",
+     "kind": "text",
+     "desc": "(x + y)ⁿ is a product of n factors; expanding it means choosing x or y from each factor — 2ⁿ choices."
+    },
+    {
+     "title": "Group by the number of x's",
+     "kind": "text",
+     "desc": "Choices with exactly k x's give the term xᵏyⁿ⁻ᵏ, and there are (n choose k) of them."
+    },
+    {
+     "title": "Theorem — binomial theorem",
+     "kind": "theorem",
+     "theorem_id": "MN-THM-000012",
+     "desc": "The conclusion: the coefficient of xᵏyⁿ⁻ᵏ is (n choose k), for every k."
+    }
+   ],
+   "ancestry_historical": [
+    {
+     "when": "unknown",
+     "title": "The counting proof",
+     "desc": "Standard combinatorics argument; the coefficients read as counts of k-element subsets. Date of first use unknown."
+    }
+   ],
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 19: admitted with the Binomial Theorem (MN-THM-000012) — the counting proof, an independent route.",
+     "changes": "Created."
+    }
+   ]
   }
  ],
  "formal_proofs": [
@@ -4674,6 +5719,116 @@
      "changes": "Created."
     }
    ]
+  },
+  {
+   "id": "MN-FML-000012",
+   "proof_id": "MN-PRF-000019",
+   "lean_source": "example {α β : Type*} [Fintype α] [Fintype β] (f : α → β) (h : Fintype.card β < Fintype.card α) : ∃ x y, x ≠ y ∧ f x = f y := Fintype.exists_ne_map_eq_of_card_lt f h",
+   "mathlib_declaration": "Fintype.exists_ne_map_eq_of_card_lt",
+   "mathlib_file": "Mathlib/Data/Fintype/Pigeonhole.lean",
+   "mathlib_line": 47,
+   "mathlib_line_note": "Statement: theorem exists_ne_map_eq_of_card_lt (f : α → β) (h : Fintype.card β < Fintype.card α) : ∃ x y, x ≠ y ∧ f x = f y, in namespace Fintype with variables [Fintype α] [Fintype β] (doc comment: 'The pigeonhole principle for finitely many pigeons and pigeonholes.'). The card comparison is Fintype.card β < Fintype.card α — holes fewer than pigeons.",
+   "lean_version": "4.36.0",
+   "mathlib_version": "v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)",
+   "dependencies": [
+    "Mathlib v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)"
+   ],
+   "verification_logs": [
+    "MN-VRF-000013"
+   ],
+   "verification_status": "verified",
+   "axioms_used": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "author": [
+    "MN-AGT-000001"
+   ],
+   "author_note": "Formalisation written by a Muse AI subagent (Banzai) as an exact application of the named Mathlib declaration — translation of an existing result, not a discovery. axioms_used is set from the direct type-check of VerifyClassics.lean (6 Dec 2026, exit 0) and corrected to the pipeline run's actual values by the mint step if they differ.",
+   "date": "2026-12-06",
+   "status": "FORMALLY VERIFIED",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 19: admitted with the Pigeonhole Principle (MN-THM-000011) — exact application of Fintype.exists_ne_map_eq_of_card_lt.",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-FML-000013",
+   "proof_id": "MN-PRF-000020",
+   "lean_source": "example {R : Type*} [CommSemiring R] (x y : R) (n : ℕ) : (x + y) ^ n = ∑ m ∈ Finset.range (n + 1), x ^ m * y ^ (n - m) * n.choose m := add_pow x y n",
+   "mathlib_declaration": "add_pow",
+   "mathlib_file": "Mathlib/Data/Nat/Choose/Sum.lean",
+   "mathlib_line": 76,
+   "mathlib_line_note": "Statement: theorem add_pow [CommSemiring R] (x y : R) (n : ℕ) : (x + y) ^ n = ∑ m ∈ range (n + 1), x ^ m * y ^ (n - m) * n.choose m (doc comment: 'The **binomial theorem**'). NOT Commute.add_pow (same file, line 34 — the form for commuting elements of a noncommutative ring) and NOT add_pow' (line 68).",
+   "lean_version": "4.36.0",
+   "mathlib_version": "v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)",
+   "dependencies": [
+    "Mathlib v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)"
+   ],
+   "verification_logs": [
+    "MN-VRF-000014"
+   ],
+   "verification_status": "verified",
+   "axioms_used": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "author": [
+    "MN-AGT-000001"
+   ],
+   "author_note": "Formalisation written by a Muse AI subagent (Banzai) as an exact application of the named Mathlib declaration — translation of an existing result, not a discovery. axioms_used is set from the direct type-check of VerifyClassics.lean (6 Dec 2026, exit 0) and corrected to the pipeline run's actual values by the mint step if they differ.",
+   "date": "2026-12-06",
+   "status": "FORMALLY VERIFIED",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 19: admitted with the Binomial Theorem (MN-THM-000012) — exact application of add_pow.",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-FML-000014",
+   "proof_id": "MN-PRF-000021",
+   "lean_source": "example {α : Type*} (f : α → Set α) : ¬ Function.Surjective f := Function.cantor_surjective f",
+   "mathlib_declaration": "Function.cantor_surjective",
+   "mathlib_file": "Mathlib/Logic/Function/Basic.lean",
+   "mathlib_line": 374,
+   "mathlib_line_note": "Statement: theorem cantor_surjective {α} (f : α → Set α) : ¬Surjective f, inside namespace Function (doc comment: '**Cantor's diagonal argument** implies that there are no surjective functions from α to Set α.'). The declaration depends on no axioms at all — the diagonal argument is constructive.",
+   "lean_version": "4.36.0",
+   "mathlib_version": "v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)",
+   "dependencies": [
+    "Mathlib v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)"
+   ],
+   "verification_logs": [
+    "MN-VRF-000015"
+   ],
+   "verification_status": "verified",
+   "axioms_used": [],
+   "author": [
+    "MN-AGT-000001"
+   ],
+   "author_note": "Formalisation written by a Muse AI subagent (Banzai) as an exact application of the named Mathlib declaration — translation of an existing result, not a discovery. axioms_used is set from the direct type-check of VerifyClassics.lean (6 Dec 2026, exit 0) and corrected to the pipeline run's actual values by the mint step if they differ.",
+   "date": "2026-12-06",
+   "status": "FORMALLY VERIFIED",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 19: admitted with Cantor's Theorem (MN-THM-000013) — exact application of Function.cantor_surjective.",
+     "changes": "Created."
+    }
+   ]
   }
  ],
  "verification_runs": [
@@ -5079,6 +6234,101 @@
      "date": "2026-12-06",
      "by": "MN-AGT-000001",
      "reason": "Cycle 17: minted from the pipeline PASS run run-20261206T033733310315Z.json — the material event that admitted the Sum of a Geometric Series (MN-THM-000010). Manual operator mint: the pipeline never mints and never edits the model (Cycle 6 structural gap, recorded honestly).",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-VRF-000013",
+   "formal_proof_id": "MN-FML-000012",
+   "formal_proof_version": 1,
+   "environment": {
+    "lean_toolchain": "4.36.0",
+    "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "manifest": "VerifyClassics.lean, SHA-256 c01fccbb99331170e4efb1c4dab1b6516d3176e3bc13296d4b14794e9c9c1083",
+    "worker": "local MATHNET replay, Muse AI subagent (Banzai)"
+   },
+   "build_result": "success",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "assumptions": [],
+   "log": "Cycle 19 pipeline run run-20261206T134208480376Z.json (SHA-256 33ac5cafc33c8029…): PASS, 31 checks, 0 failures. VerifyClassics.lean exit 0 in 533.9s; all 14 declarations type-checked against the Mathlib v4.36.0 pre-built cache, including the new Fintype.exists_ne_map_eq_of_card_lt (Pigeonhole Principle) with axioms [propext, Classical.choice, Quot.sound] only. Upstream proofs not recompiled from source. Run record in lean-test/runs/run-20261206T134208480376Z.json (+ latest.json, byte-identical).",
+   "log_hash": "not recorded as a separate hash — see lean-test/runs/run-20261206T134208480376Z.json",
+   "timestamp": "2026-12-06T13:42:08.480219+00:00",
+   "worker_id": "muse-subagent-banzai",
+   "duration_seconds": 533.9,
+   "status": "FORMALLY VERIFIED",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 19: minted from the pipeline PASS run run-20261206T134208480376Z.json — the material event that admitted Pigeonhole Principle (MN-THM-000011). Manual operator mint: the pipeline never mints and never edits the model (Cycle 6 structural gap, recorded honestly).",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-VRF-000014",
+   "formal_proof_id": "MN-FML-000013",
+   "formal_proof_version": 1,
+   "environment": {
+    "lean_toolchain": "4.36.0",
+    "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "manifest": "VerifyClassics.lean, SHA-256 c01fccbb99331170e4efb1c4dab1b6516d3176e3bc13296d4b14794e9c9c1083",
+    "worker": "local MATHNET replay, Muse AI subagent (Banzai)"
+   },
+   "build_result": "success",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "assumptions": [],
+   "log": "Cycle 19 pipeline run run-20261206T134208480376Z.json (SHA-256 33ac5cafc33c8029…): PASS, 31 checks, 0 failures. VerifyClassics.lean exit 0 in 533.9s; all 14 declarations type-checked against the Mathlib v4.36.0 pre-built cache, including the new add_pow (Binomial Theorem) with axioms [propext, Classical.choice, Quot.sound] only. Upstream proofs not recompiled from source. Run record in lean-test/runs/run-20261206T134208480376Z.json (+ latest.json, byte-identical).",
+   "log_hash": "not recorded as a separate hash — see lean-test/runs/run-20261206T134208480376Z.json",
+   "timestamp": "2026-12-06T13:42:08.480219+00:00",
+   "worker_id": "muse-subagent-banzai",
+   "duration_seconds": 533.9,
+   "status": "FORMALLY VERIFIED",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 19: minted from the pipeline PASS run run-20261206T134208480376Z.json — the material event that admitted Binomial Theorem (MN-THM-000012). Manual operator mint: the pipeline never mints and never edits the model (Cycle 6 structural gap, recorded honestly).",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-VRF-000015",
+   "formal_proof_id": "MN-FML-000014",
+   "formal_proof_version": 1,
+   "environment": {
+    "lean_toolchain": "4.36.0",
+    "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "manifest": "VerifyClassics.lean, SHA-256 c01fccbb99331170e4efb1c4dab1b6516d3176e3bc13296d4b14794e9c9c1083",
+    "worker": "local MATHNET replay, Muse AI subagent (Banzai)"
+   },
+   "build_result": "success",
+   "axioms": [],
+   "assumptions": [],
+   "log": "Cycle 19 pipeline run run-20261206T134208480376Z.json (SHA-256 33ac5cafc33c8029…): PASS, 31 checks, 0 failures. VerifyClassics.lean exit 0 in 533.9s; all 14 declarations type-checked against the Mathlib v4.36.0 pre-built cache, including the new Function.cantor_surjective (Cantor's Theorem) which depends on no axioms at all — the diagonal argument is constructive. Upstream proofs not recompiled from source. Run record in lean-test/runs/run-20261206T134208480376Z.json (+ latest.json, byte-identical).",
+   "log_hash": "not recorded as a separate hash — see lean-test/runs/run-20261206T134208480376Z.json",
+   "timestamp": "2026-12-06T13:42:08.480219+00:00",
+   "worker_id": "muse-subagent-banzai",
+   "duration_seconds": 533.9,
+   "status": "FORMALLY VERIFIED",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 19: minted from the pipeline PASS run run-20261206T134208480376Z.json — the material event that admitted Cantor's Theorem (MN-THM-000013). Manual operator mint: the pipeline never mints and never edits the model (Cycle 6 structural gap, recorded honestly).",
      "changes": "Created."
     }
    ]
@@ -5525,6 +6775,78 @@
      "changes": "Created."
     }
    ]
+  },
+  {
+   "id": "MN-DEP-000020",
+   "from_id": "MN-THM-000011",
+   "from_kind": "theorem",
+   "to_id": "c-contra",
+   "to_kind": "concept",
+   "relationship": "proves_using",
+   "date_established": "1834",
+   "author": [
+    "MN-CON-000010"
+   ],
+   "source": "MN-SRC-000032",
+   "confidence": "traced",
+   "notes": "The pigeonhole proof is a counting argument by contradiction: assume every hole holds at most one pigeon and the total falls short of the number of pigeons. Ilioaea §6.3 gives the proof in exactly this form.",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 19: admitted with the Pigeonhole Principle (MN-THM-000011).",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-DEP-000021",
+   "from_id": "MN-THM-000012",
+   "from_kind": "theorem",
+   "to_id": "c-induct",
+   "to_kind": "concept",
+   "relationship": "proves_using",
+   "date_established": "1654",
+   "author": [
+    "MN-CON-000012"
+   ],
+   "source": "MN-SRC-000034",
+   "confidence": "traced",
+   "notes": "Pascal's 1654 proof is by complete induction: the formula for n, multiplied by (x + y), gives the formula for n + 1 because Pascal's rule (n+1 choose k) = (n choose k−1) + (n choose k) recombines the coefficients. The counting route is recorded separately as MN-PRF-000022.",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 19: admitted with the Binomial Theorem (MN-THM-000012).",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-DEP-000022",
+   "from_id": "MN-THM-000013",
+   "from_kind": "theorem",
+   "to_id": "c-contra",
+   "to_kind": "concept",
+   "relationship": "proves_using",
+   "date_established": "1891",
+   "author": [
+    "MN-CON-000013"
+   ],
+   "source": "MN-SRC-000036",
+   "confidence": "traced",
+   "notes": "Cantor's diagonal proof is a proof by contradiction: assume f lists every subset, form the diagonal set, and the element that would have to map to it both must and must not belong to it. Cantor's 1891 paper puts it as a contradiction — the constructed element 'would be both an element of M and not an element of M'.",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 19: admitted with Cantor's Theorem (MN-THM-000013).",
+     "changes": "Created."
+    }
+   ]
   }
  ],
  "pathways": [
@@ -5535,7 +6857,8 @@
    "level": 1,
    "steps": [
     "MN-THM-000004",
-    "MN-THM-000009"
+    "MN-THM-000009",
+    "MN-THM-000011"
    ],
    "prerequisites": [],
    "author": [
@@ -5555,6 +6878,13 @@
      "date": "2026-12-06",
      "by": "MN-AGT-000001",
      "reason": "Cycle 18: re-chain from the Cycle 16 base carrying the Cycle 17 Wave 1 admissions, with the geometric-series field value corrected to match the area filter exactly (Gemini Cycle 18 verdict); the filter-option parity guard and the graph usability fixes are generator and test changes that add no model records",
+     "changes": "Changed field(s): steps"
+    },
+    {
+     "version": 3,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 19: Wave 2 Batch 1 admissions (Pigeonhole Principle, Binomial Theorem, Cantor's Theorem) with Lean verification, plus pathway steps and the VerifyClassics pin update",
      "changes": "Changed field(s): steps"
     }
    ]
@@ -5597,7 +6927,9 @@
     "MN-THM-000008",
     "MN-THM-000005",
     "MN-THM-000003",
-    "MN-THM-000010"
+    "MN-THM-000010",
+    "MN-THM-000012",
+    "MN-THM-000013"
    ],
    "prerequisites": [
     "MN-PTH-000002"
@@ -5648,15 +6980,22 @@
      "by": "MN-AGT-000001",
      "reason": "Cycle 18: re-chain from the Cycle 16 base carrying the Cycle 17 Wave 1 admissions, with the geometric-series field value corrected to match the area filter exactly (Gemini Cycle 18 verdict); the filter-option parity guard and the graph usability fixes are generator and test changes that add no model records",
      "changes": "Changed field(s): steps"
+    },
+    {
+     "version": 7,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 19: Wave 2 Batch 1 admissions (Pigeonhole Principle, Binomial Theorem, Cantor's Theorem) with Lean verification, plus pathway steps and the VerifyClassics pin update",
+     "changes": "Changed field(s): steps"
     }
    ]
   }
  ],
  "record_manifest": {
   "theorems": {
-   "count": 10,
+   "count": 13,
    "first_id": "MN-THM-000001",
-   "last_id": "MN-THM-000010",
+   "last_id": "MN-THM-000013",
    "ids": [
     "MN-THM-000001",
     "MN-THM-000002",
@@ -5667,14 +7006,17 @@
     "MN-THM-000007",
     "MN-THM-000008",
     "MN-THM-000009",
-    "MN-THM-000010"
+    "MN-THM-000010",
+    "MN-THM-000011",
+    "MN-THM-000012",
+    "MN-THM-000013"
    ],
    "contiguous_from_1": true
   },
   "proofs": {
-   "count": 18,
+   "count": 22,
    "first_id": "MN-PRF-000001",
-   "last_id": "MN-PRF-000018",
+   "last_id": "MN-PRF-000022",
    "ids": [
     "MN-PRF-000001",
     "MN-PRF-000002",
@@ -5693,14 +7035,18 @@
     "MN-PRF-000015",
     "MN-PRF-000016",
     "MN-PRF-000017",
-    "MN-PRF-000018"
+    "MN-PRF-000018",
+    "MN-PRF-000019",
+    "MN-PRF-000020",
+    "MN-PRF-000021",
+    "MN-PRF-000022"
    ],
    "contiguous_from_1": true
   },
   "formal_proofs": {
-   "count": 11,
+   "count": 14,
    "first_id": "MN-FML-000001",
-   "last_id": "MN-FML-000011",
+   "last_id": "MN-FML-000014",
    "ids": [
     "MN-FML-000001",
     "MN-FML-000002",
@@ -5712,14 +7058,17 @@
     "MN-FML-000008",
     "MN-FML-000009",
     "MN-FML-000010",
-    "MN-FML-000011"
+    "MN-FML-000011",
+    "MN-FML-000012",
+    "MN-FML-000013",
+    "MN-FML-000014"
    ],
    "contiguous_from_1": true
   },
   "verification_runs": {
-   "count": 12,
+   "count": 15,
    "first_id": "MN-VRF-000001",
-   "last_id": "MN-VRF-000012",
+   "last_id": "MN-VRF-000015",
    "ids": [
     "MN-VRF-000001",
     "MN-VRF-000002",
@@ -5732,14 +7081,17 @@
     "MN-VRF-000009",
     "MN-VRF-000010",
     "MN-VRF-000011",
-    "MN-VRF-000012"
+    "MN-VRF-000012",
+    "MN-VRF-000013",
+    "MN-VRF-000014",
+    "MN-VRF-000015"
    ],
    "contiguous_from_1": true
   },
   "sources": {
-   "count": 30,
+   "count": 37,
    "first_id": "MN-SRC-000001",
-   "last_id": "MN-SRC-000030",
+   "last_id": "MN-SRC-000037",
    "ids": [
     "MN-SRC-000001",
     "MN-SRC-000002",
@@ -5770,14 +7122,21 @@
     "MN-SRC-000027",
     "MN-SRC-000028",
     "MN-SRC-000029",
-    "MN-SRC-000030"
+    "MN-SRC-000030",
+    "MN-SRC-000031",
+    "MN-SRC-000032",
+    "MN-SRC-000033",
+    "MN-SRC-000034",
+    "MN-SRC-000035",
+    "MN-SRC-000036",
+    "MN-SRC-000037"
    ],
    "contiguous_from_1": true
   },
   "dependencies": {
-   "count": 19,
+   "count": 22,
    "first_id": "MN-DEP-000001",
-   "last_id": "MN-DEP-000019",
+   "last_id": "MN-DEP-000022",
    "ids": [
     "MN-DEP-000001",
     "MN-DEP-000002",
@@ -5797,14 +7156,17 @@
     "MN-DEP-000016",
     "MN-DEP-000017",
     "MN-DEP-000018",
-    "MN-DEP-000019"
+    "MN-DEP-000019",
+    "MN-DEP-000020",
+    "MN-DEP-000021",
+    "MN-DEP-000022"
    ],
    "contiguous_from_1": true
   },
   "contributors": {
-   "count": 8,
+   "count": 13,
    "first_id": "MN-CON-000001",
-   "last_id": "MN-CON-000008",
+   "last_id": "MN-CON-000013",
    "ids": [
     "MN-CON-000001",
     "MN-CON-000002",
@@ -5813,7 +7175,12 @@
     "MN-CON-000005",
     "MN-CON-000006",
     "MN-CON-000007",
-    "MN-CON-000008"
+    "MN-CON-000008",
+    "MN-CON-000009",
+    "MN-CON-000010",
+    "MN-CON-000011",
+    "MN-CON-000012",
+    "MN-CON-000013"
    ],
    "contiguous_from_1": true
   },
@@ -5923,9 +7290,27 @@
    "record_sha256": "ac5db49e9b8d0d1084732df701eee7b12c13a243a86221f36fec0adf0debde46"
   },
   {
-   "record_id": "MN-PRF-000001",
+   "record_id": "MN-THM-000011",
    "version": 1,
    "prev_revision_sha256": "ac5db49e9b8d0d1084732df701eee7b12c13a243a86221f36fec0adf0debde46",
+   "record_sha256": "1d0e45aa507bc5f8150d12b1ef803f32020f2dd650c5a1925d1290372967b798"
+  },
+  {
+   "record_id": "MN-THM-000012",
+   "version": 1,
+   "prev_revision_sha256": "1d0e45aa507bc5f8150d12b1ef803f32020f2dd650c5a1925d1290372967b798",
+   "record_sha256": "b67722a111690b7b730c1602d7d8d8142947f1d216406bffc1d8aec84e581d38"
+  },
+  {
+   "record_id": "MN-THM-000013",
+   "version": 1,
+   "prev_revision_sha256": "b67722a111690b7b730c1602d7d8d8142947f1d216406bffc1d8aec84e581d38",
+   "record_sha256": "bb9e95d8b538dcec0772506f4c956daff7f1fdb9d2698b1d52efc32f61ef3aaf"
+  },
+  {
+   "record_id": "MN-PRF-000001",
+   "version": 1,
+   "prev_revision_sha256": "bb9e95d8b538dcec0772506f4c956daff7f1fdb9d2698b1d52efc32f61ef3aaf",
    "record_sha256": "8e61b22ee23239a3d2644dd065d378429f4523ec3c90068fbd9b9b1d1ddd962f"
   },
   {
@@ -6031,9 +7416,33 @@
    "record_sha256": "4cc2e4c48beb6c1cfb369e7ff3f5dd283003a7d86757dfa8fbc35c67fa531bc8"
   },
   {
-   "record_id": "MN-FML-000001",
+   "record_id": "MN-PRF-000019",
    "version": 1,
    "prev_revision_sha256": "4cc2e4c48beb6c1cfb369e7ff3f5dd283003a7d86757dfa8fbc35c67fa531bc8",
+   "record_sha256": "633b03e6670b7eac4e18a953736f259107c528192cb8311e28d8d89c298061fc"
+  },
+  {
+   "record_id": "MN-PRF-000020",
+   "version": 1,
+   "prev_revision_sha256": "633b03e6670b7eac4e18a953736f259107c528192cb8311e28d8d89c298061fc",
+   "record_sha256": "3b56124fac022f15c5a64f7edfd49c6c08ab6439673d1e34dc3bbbbc4f9de4b7"
+  },
+  {
+   "record_id": "MN-PRF-000021",
+   "version": 1,
+   "prev_revision_sha256": "3b56124fac022f15c5a64f7edfd49c6c08ab6439673d1e34dc3bbbbc4f9de4b7",
+   "record_sha256": "fc91beedf795ad21c6225e3729f49e0f2ff0f678a068b18a4eff73f07fbd24dd"
+  },
+  {
+   "record_id": "MN-PRF-000022",
+   "version": 1,
+   "prev_revision_sha256": "fc91beedf795ad21c6225e3729f49e0f2ff0f678a068b18a4eff73f07fbd24dd",
+   "record_sha256": "29fac66647a9105dd7e8f51b6c2feb02bd75cadf3f3a9ad58f7da9a20f055fd9"
+  },
+  {
+   "record_id": "MN-FML-000001",
+   "version": 1,
+   "prev_revision_sha256": "29fac66647a9105dd7e8f51b6c2feb02bd75cadf3f3a9ad58f7da9a20f055fd9",
    "record_sha256": "e057ac3e583860de1c42f21367c005fbc2031f183bf73efc4ce1ef4f43d0dc7b"
   },
   {
@@ -6097,9 +7506,27 @@
    "record_sha256": "c6f81ef92b0074c286a6654f67ce28abc041fd70cd388e9072e3172101d31ef2"
   },
   {
-   "record_id": "MN-VRF-000001",
+   "record_id": "MN-FML-000012",
    "version": 1,
    "prev_revision_sha256": "c6f81ef92b0074c286a6654f67ce28abc041fd70cd388e9072e3172101d31ef2",
+   "record_sha256": "b40d04412380322dd0c2053d0eef7fb2819c144c1d3d8e78e1ca4c43df7c618d"
+  },
+  {
+   "record_id": "MN-FML-000013",
+   "version": 1,
+   "prev_revision_sha256": "b40d04412380322dd0c2053d0eef7fb2819c144c1d3d8e78e1ca4c43df7c618d",
+   "record_sha256": "de9bff3a365ada3283acf43464a74b3ae9afbd07b2e775f1c0a85e9b83cd1d46"
+  },
+  {
+   "record_id": "MN-FML-000014",
+   "version": 1,
+   "prev_revision_sha256": "de9bff3a365ada3283acf43464a74b3ae9afbd07b2e775f1c0a85e9b83cd1d46",
+   "record_sha256": "6078f463ae43e6fe1b69ca8b3e98ef9bbb4ff4aaf8f1decdff716a684e3098cc"
+  },
+  {
+   "record_id": "MN-VRF-000001",
+   "version": 1,
+   "prev_revision_sha256": "6078f463ae43e6fe1b69ca8b3e98ef9bbb4ff4aaf8f1decdff716a684e3098cc",
    "record_sha256": "95e9881e981e7ba36414fac7813290e574853fe2c2d1a64c1c2572d47cd77fd7"
   },
   {
@@ -6169,9 +7596,27 @@
    "record_sha256": "55241717ca49b04ead4345c6733b31ac8a15291be156593a686a47614d941a34"
   },
   {
-   "record_id": "MN-SRC-000001",
+   "record_id": "MN-VRF-000013",
    "version": 1,
    "prev_revision_sha256": "55241717ca49b04ead4345c6733b31ac8a15291be156593a686a47614d941a34",
+   "record_sha256": "836520eae4d7d647cda6b9fda0421f68b0278ddea69666f951f746b9f2ad65c1"
+  },
+  {
+   "record_id": "MN-VRF-000014",
+   "version": 1,
+   "prev_revision_sha256": "836520eae4d7d647cda6b9fda0421f68b0278ddea69666f951f746b9f2ad65c1",
+   "record_sha256": "d76badbbaa32bf3e2915ac6435b3190ffb2e7f7bb27f2a938a7b761f24198472"
+  },
+  {
+   "record_id": "MN-VRF-000015",
+   "version": 1,
+   "prev_revision_sha256": "d76badbbaa32bf3e2915ac6435b3190ffb2e7f7bb27f2a938a7b761f24198472",
+   "record_sha256": "063af48eb10d81cd1294fb1cc832f07fe19bfb98caf82f5108878b419db2c406"
+  },
+  {
+   "record_id": "MN-SRC-000001",
+   "version": 1,
+   "prev_revision_sha256": "063af48eb10d81cd1294fb1cc832f07fe19bfb98caf82f5108878b419db2c406",
    "record_sha256": "1573097c592c4a1d080aa71d4086293ddc1e8e0f38258e1e9c9696bbfa5feac1"
   },
   {
@@ -6212,14 +7657,14 @@
   },
   {
    "record_id": "MN-SRC-000008",
-   "version": 6,
+   "version": 7,
    "prev_revision_sha256": "13231b6c1c9d8b6f4a547cb9b4b2ae3bad025adb586a38b891f12f2b9f6ddb77",
-   "record_sha256": "3ef2f3c519afcf3114892bb835cb984e52b07529c420d12aa82d2d87770204f9"
+   "record_sha256": "2e57edc42240214f181d11ffbb0a13e022ffee123eaaeb8bb31d2c440f515ad4"
   },
   {
    "record_id": "MN-SRC-000009",
    "version": 1,
-   "prev_revision_sha256": "3ef2f3c519afcf3114892bb835cb984e52b07529c420d12aa82d2d87770204f9",
+   "prev_revision_sha256": "2e57edc42240214f181d11ffbb0a13e022ffee123eaaeb8bb31d2c440f515ad4",
    "record_sha256": "3581bf76dbf3b3e9aec031ad84c925e725e31078914bc3c6345eb277022cb4bd"
   },
   {
@@ -6349,9 +7794,51 @@
    "record_sha256": "e338ac0991285987984e0bb9ec6d195f98016f9527c1026a132561bb410bc51e"
   },
   {
-   "record_id": "MN-DEP-000001",
+   "record_id": "MN-SRC-000031",
    "version": 1,
    "prev_revision_sha256": "e338ac0991285987984e0bb9ec6d195f98016f9527c1026a132561bb410bc51e",
+   "record_sha256": "c2b69ceb720aac094e933e8a617dfbbbce23865765aff0e6a1008d04d1077a8c"
+  },
+  {
+   "record_id": "MN-SRC-000032",
+   "version": 1,
+   "prev_revision_sha256": "c2b69ceb720aac094e933e8a617dfbbbce23865765aff0e6a1008d04d1077a8c",
+   "record_sha256": "8e982c7531701da25405be8fee293869b9e14fb860b3414b1a5c804b2cf9bd1c"
+  },
+  {
+   "record_id": "MN-SRC-000033",
+   "version": 1,
+   "prev_revision_sha256": "8e982c7531701da25405be8fee293869b9e14fb860b3414b1a5c804b2cf9bd1c",
+   "record_sha256": "2f0ff107530d8c3fadd4c051dd24c0d7f367206b3b7aeaa0ec64958cf51a50ab"
+  },
+  {
+   "record_id": "MN-SRC-000034",
+   "version": 1,
+   "prev_revision_sha256": "2f0ff107530d8c3fadd4c051dd24c0d7f367206b3b7aeaa0ec64958cf51a50ab",
+   "record_sha256": "0ee0bcf7d3248270dbf94d93bbcc3850d74974b867b9ab64ff8e477b78f8320e"
+  },
+  {
+   "record_id": "MN-SRC-000035",
+   "version": 1,
+   "prev_revision_sha256": "0ee0bcf7d3248270dbf94d93bbcc3850d74974b867b9ab64ff8e477b78f8320e",
+   "record_sha256": "6c213cbe5588094fcc01409d7841493ff9bea0e2301b2472a14bdd216197c0a0"
+  },
+  {
+   "record_id": "MN-SRC-000036",
+   "version": 1,
+   "prev_revision_sha256": "6c213cbe5588094fcc01409d7841493ff9bea0e2301b2472a14bdd216197c0a0",
+   "record_sha256": "2e1119dabf8f8c6d49747eba8c584c9e259beffe1e86e0a4c0621c00bb1c9543"
+  },
+  {
+   "record_id": "MN-SRC-000037",
+   "version": 1,
+   "prev_revision_sha256": "2e1119dabf8f8c6d49747eba8c584c9e259beffe1e86e0a4c0621c00bb1c9543",
+   "record_sha256": "0fbc6717b450a114137bbe47c73c15d3de1164a73a9efa67395391a8ebfcd372"
+  },
+  {
+   "record_id": "MN-DEP-000001",
+   "version": 1,
+   "prev_revision_sha256": "0fbc6717b450a114137bbe47c73c15d3de1164a73a9efa67395391a8ebfcd372",
    "record_sha256": "f4a77e158d3508d1ed1d3d8a9c2541d83df7185c34a5054a815ab335ce7ebf7f"
   },
   {
@@ -6463,9 +7950,27 @@
    "record_sha256": "573ffd88360fe079abae275259849406ee038711f7defa43db5a619bf11dbf26"
   },
   {
-   "record_id": "MN-CON-000001",
+   "record_id": "MN-DEP-000020",
    "version": 1,
    "prev_revision_sha256": "573ffd88360fe079abae275259849406ee038711f7defa43db5a619bf11dbf26",
+   "record_sha256": "8f2f7354761eb34df27307a74109247b4a56ce64d74b276698e712f377ccd452"
+  },
+  {
+   "record_id": "MN-DEP-000021",
+   "version": 1,
+   "prev_revision_sha256": "8f2f7354761eb34df27307a74109247b4a56ce64d74b276698e712f377ccd452",
+   "record_sha256": "ae5f8aeeea98aafec6c48fdd922a5b7aa45d09357f2c481dd6ecdff2b6eaaa82"
+  },
+  {
+   "record_id": "MN-DEP-000022",
+   "version": 1,
+   "prev_revision_sha256": "ae5f8aeeea98aafec6c48fdd922a5b7aa45d09357f2c481dd6ecdff2b6eaaa82",
+   "record_sha256": "a7f37e3ab1e50bfd97d85ba53f5fba2e70cd1849cc9a9497900ba46f79c0ed89"
+  },
+  {
+   "record_id": "MN-CON-000001",
+   "version": 1,
+   "prev_revision_sha256": "a7f37e3ab1e50bfd97d85ba53f5fba2e70cd1849cc9a9497900ba46f79c0ed89",
    "record_sha256": "81afe4aa9891bfe42ba83df16c48b5ee3611ff1cb50c7c8a7b7e8a97e415c79b"
   },
   {
@@ -6511,57 +8016,87 @@
    "record_sha256": "c4cafabfbba598f3ff2f2d0b0e02f97bc6085c83d52dfc4f6ba97414229544f6"
   },
   {
-   "record_id": "MN-PTH-000001",
-   "version": 2,
+   "record_id": "MN-CON-000009",
+   "version": 1,
    "prev_revision_sha256": "c4cafabfbba598f3ff2f2d0b0e02f97bc6085c83d52dfc4f6ba97414229544f6",
-   "record_sha256": "67587e110d074fb9171cdf14fdd7980c789bdb380b1c50be6c5002227850e585"
+   "record_sha256": "f0976e0e94068b893a92814418ae50856a711ea2ecf4fe5cc0d67b744199b74e"
+  },
+  {
+   "record_id": "MN-CON-000010",
+   "version": 1,
+   "prev_revision_sha256": "f0976e0e94068b893a92814418ae50856a711ea2ecf4fe5cc0d67b744199b74e",
+   "record_sha256": "b075d79fe9a042dd5a3354bc086781163a532503a7f8c87e3d4f89a3dac76c3f"
+  },
+  {
+   "record_id": "MN-CON-000011",
+   "version": 1,
+   "prev_revision_sha256": "b075d79fe9a042dd5a3354bc086781163a532503a7f8c87e3d4f89a3dac76c3f",
+   "record_sha256": "297369c7af6cf75376a1c2f15da4c995324093601946b586e92841825095b34e"
+  },
+  {
+   "record_id": "MN-CON-000012",
+   "version": 1,
+   "prev_revision_sha256": "297369c7af6cf75376a1c2f15da4c995324093601946b586e92841825095b34e",
+   "record_sha256": "8ca44ceb9406921a44da4a4f8314dbe6163e867ff2715dc581a9bb35cb518085"
+  },
+  {
+   "record_id": "MN-CON-000013",
+   "version": 1,
+   "prev_revision_sha256": "8ca44ceb9406921a44da4a4f8314dbe6163e867ff2715dc581a9bb35cb518085",
+   "record_sha256": "d06f5a4eb17b261bda582f12c4150a9ed3cbda265f4eafdf8b154affb6c7ccf8"
+  },
+  {
+   "record_id": "MN-PTH-000001",
+   "version": 3,
+   "prev_revision_sha256": "d06f5a4eb17b261bda582f12c4150a9ed3cbda265f4eafdf8b154affb6c7ccf8",
+   "record_sha256": "3e679a587ccef83e0f50df712eb813b25406f729c1c3887450716d6e2a5e071e"
   },
   {
    "record_id": "MN-PTH-000002",
    "version": 1,
-   "prev_revision_sha256": "67587e110d074fb9171cdf14fdd7980c789bdb380b1c50be6c5002227850e585",
+   "prev_revision_sha256": "3e679a587ccef83e0f50df712eb813b25406f729c1c3887450716d6e2a5e071e",
    "record_sha256": "1c43d7a65d31d75c097ff8b347ed0be93574bd87ff7d61078bd88b34b7c958e0"
   },
   {
    "record_id": "MN-PTH-000003",
-   "version": 6,
+   "version": 7,
    "prev_revision_sha256": "1c43d7a65d31d75c097ff8b347ed0be93574bd87ff7d61078bd88b34b7c958e0",
-   "record_sha256": "b3a35766af1b48a52c16a50cbde5410fbd90967e62cce8d862e848f201a8c013"
+   "record_sha256": "ace6c77c6070b39f93ff69d5e608d41a6885a0f7f988e664fdcfe11e2effe9c1"
   },
   {
    "record_id": "c-prime",
-   "version": 1,
-   "prev_revision_sha256": "b3a35766af1b48a52c16a50cbde5410fbd90967e62cce8d862e848f201a8c013",
-   "record_sha256": "360ee331a2f6ae048c26addc23403c1d97c2804153df00e9376d24a4a78bca00"
+   "version": 2,
+   "prev_revision_sha256": "ace6c77c6070b39f93ff69d5e608d41a6885a0f7f988e664fdcfe11e2effe9c1",
+   "record_sha256": "032dab8a0d8bd2bca31691fcadb38bf06ded3c84a07e3c5e8043bec650011458"
   },
   {
    "record_id": "c-div",
-   "version": 2,
-   "prev_revision_sha256": "360ee331a2f6ae048c26addc23403c1d97c2804153df00e9376d24a4a78bca00",
-   "record_sha256": "65f584f923c97e5ba1f619b1f71ee4b7ce971a4698d405d0ac338f1c1755e935"
+   "version": 3,
+   "prev_revision_sha256": "032dab8a0d8bd2bca31691fcadb38bf06ded3c84a07e3c5e8043bec650011458",
+   "record_sha256": "e8dd8f8befc31f710bfc600daa129d46547ba60cca41fa95aa865d64accd1d34"
   },
   {
    "record_id": "c-contra",
-   "version": 2,
-   "prev_revision_sha256": "65f584f923c97e5ba1f619b1f71ee4b7ce971a4698d405d0ac338f1c1755e935",
-   "record_sha256": "a65c5df3e0fb7390c5d9d8af4cb58c23ab1f6514d4407913ee219d0bee75548e"
+   "version": 3,
+   "prev_revision_sha256": "e8dd8f8befc31f710bfc600daa129d46547ba60cca41fa95aa865d64accd1d34",
+   "record_sha256": "62ebdd7b7fe3eba7b4c32465166fc4e91b0ccac78f14a9943fd883f0d704c4ab"
   },
   {
    "record_id": "c-induct",
-   "version": 1,
-   "prev_revision_sha256": "a65c5df3e0fb7390c5d9d8af4cb58c23ab1f6514d4407913ee219d0bee75548e",
-   "record_sha256": "016a2e84abc7bf7192c67214ba6e28f907100e9f66a6f0fc26e3d2868289c2c4"
+   "version": 2,
+   "prev_revision_sha256": "62ebdd7b7fe3eba7b4c32465166fc4e91b0ccac78f14a9943fd883f0d704c4ab",
+   "record_sha256": "47f59da6ffd7b46ff071b6d5fde3b8f7c70f565c32c76f224a3f5595c20559a6"
   },
   {
    "record_id": "c-right",
-   "version": 1,
-   "prev_revision_sha256": "016a2e84abc7bf7192c67214ba6e28f907100e9f66a6f0fc26e3d2868289c2c4",
-   "record_sha256": "1fbe6f615805eab5f2c4b685b8dbe0c284c221911ffd757b051ab7e72b631631"
+   "version": 2,
+   "prev_revision_sha256": "47f59da6ffd7b46ff071b6d5fde3b8f7c70f565c32c76f224a3f5595c20559a6",
+   "record_sha256": "4b474436b9784a3a2bf23e37fb74c7ec2f6634ae162a1578622679070c98f7a9"
   },
   {
    "record_id": "MN-AGT-000001",
    "version": 1,
-   "prev_revision_sha256": "1fbe6f615805eab5f2c4b685b8dbe0c284c221911ffd757b051ab7e72b631631",
+   "prev_revision_sha256": "4b474436b9784a3a2bf23e37fb74c7ec2f6634ae162a1578622679070c98f7a9",
    "record_sha256": "5dda97330319b8711de0d80b378ef7975b80f09ee52f820607c41a799f9a6aab"
   }
  ]

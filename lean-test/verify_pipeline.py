@@ -200,6 +200,12 @@ EXPECTED_DECLS = [
     # pipeline re-run; the declarations are grepped at fc4f59e).
     "EuclideanGeometry.angle_add_angle_add_angle_eq_pi",
     "geom_sum_eq",
+    # Cycle 19: Wave 2 Batch 1 admissions (Pigeonhole Principle,
+    # Binomial Theorem, Cantor's Theorem — declarations grepped at
+    # fc4f59e, examples + #print axioms in VerifyClassics.lean).
+    "Fintype.exists_ne_map_eq_of_card_lt",
+    "add_pow",
+    "Function.cantor_surjective",
 ]
 TEST_DECLS = [
     "two_plus_two",

@@ -18,8 +18,12 @@ malformed input fails with a named check, never a traceback.
 
 Checks (backlog MN-BL-02):
   R1  Theorem count matches the model, with MN- IDs matching the model.
-  R2  0 "NQE" / "Theorem 8.7" / "Jensen" strings in the page
-      (case-insensitive).
+  R2  0 quarantine matches in the page (case-insensitive):
+      /\bNQE\b/, /Theorem\s+8\.7\b/, /Jensen\s+stability/,
+      /Theorem\s+8\b/. Cycle 19 integration: regex-scoped, not
+      bare substrings — the Research Lab lawfully contains
+      classical "Jensen's inequality" and measured values like
+      "78.7%", which the old substring scan would false-fail.
   R3  Dependency edges: count derived from the model, every endpoint
       resolving to a theorem (legacy id) or concept id; the
       theorem->theorem edge sqrt2 -> pythagoras is present.
@@ -76,6 +80,12 @@ Checks (backlog MN-BL-02):
       from the latest run, the run-date ver-box) — the v15 page said
       "Four records" / "four classical theorems" / "the five checks"
       beside a footer claiming 7 theorems and 8 formal proofs.
+      Cycle 19 integration: the permanent status bar (established
+      count, 0 conjectures, 0 open problems, Average Evidence
+      Depth over the five mapped layers, last formal verification
+      timestamp), the title/subtitle, Jake's manifesto verbatim,
+      and the Banzai avatar (embedded exactly once) are all
+      asserted derived/verbatim here.
   R13 Graph geometry at default zoom, with a conservative char-width
       estimate (no PIL in the suite): every label box inside the
       900x520 viewBox, no label-box overlap, no label on another
@@ -97,7 +107,9 @@ Checks (backlog MN-BL-02):
       1:1 pan, scroll pass-through class, panel scroll-into-view),
       the node tap-target hit circles and the label halo CSS.
       Code/data presence only — the interaction logic is exercised
-      by the node tests in the cycle break scripts.
+      by the node tests in the cycle break scripts. Cycle 19
+      integration fragments: the lab/ai hash patterns, the Lab
+      filter function and the data-copy wiring.
   R15 Field-filter parity (Cycle 18, Gemini Cycle 18 (d)1): every
       PROOFS entry's field equals the model theorem's field AND is
       one of the field-filter <option> values emitted in the page,
@@ -115,6 +127,27 @@ Checks (backlog MN-BL-02):
       sizes >=11px titles / >=10px subs+edge at 390px. The Cycle
       18 centred zoom cropped 11 of 15 nodes off a phone screen;
       R16 is the guard that cannot recur silently.
+  R17 Research Lab segregation + honesty (Cycle 19 integration):
+      RL ids disjoint from MN ids (neither dataset references the
+      other's ids); the Lab strip counts derive from
+      research-preprints.json alone; the banner is verbatim; every
+      card carries its paper_ref, the mapped Lean chip, the
+      derived empirical chip, "Human peer review: None yet", the
+      full statement, and its Lean code block where a bundle
+      exists; RL-036 states its compile failure; the quarantine
+      regexes match nowhere in Lab data or region; the Lab
+      filters' options equal the derived sets.
+  R18 AI/SI Breakthroughs guards (Cycle 19 integration): schema
+      complete; primary + corroborating source URLs present,
+      http(s) and distinct; status in the enum; every key number
+      resolves its source_ref; ids/years well-formed and
+      chronological; no AI ids in the canonical model or outside
+      the Breakthroughs view and no MN ids inside it; no
+      "verified proof" / "Lean-verified" / "MATHNET-verified"
+      language; the intro disclaimer present; every Banzai line
+      is <= 25 words with no unsourced digits and renders
+      verbatim in its speech bubble; status chips, caveats and
+      source links render on every card.
   R10 checkTag matches the model (Cycle 10): a PROOFS entry's
       checkTag is "lean" iff its main proof's dimension 3
       ("Formal Lean verification") is "present", else "none" —
@@ -140,7 +173,7 @@ _HERE = Path(__file__).resolve().parent
 # root and died with "cannot read html/model". The defaults are now
 # resolved from this file's own location, so the suite works from
 # ANY working directory.
-HTML = sys.argv[1] if len(sys.argv) > 1 else str(_HERE / "generated-prototype-v17.html")
+HTML = sys.argv[1] if len(sys.argv) > 1 else str(_HERE / "generated-prototype-v19.html")
 MODEL = sys.argv[2] if len(sys.argv) > 2 else str(_HERE / "mathnet-model-v1.json")
 
 DIM_LABELS = [
@@ -229,11 +262,17 @@ try:
           and sorted(mn_ids) == sorted(model_thm_ids),
           f"{len(proofs)} proofs, mnIds={mn_ids}, model={model_thm_ids}")
 
-    # --- R2: forbidden strings absent (case-insensitive) ---
-    low = html.lower()
-    bad = {s: low.count(s.lower()) for s in ("NQE", "Theorem 8.7", "Jensen")}
-    check("R2 0 forbidden strings (NQE / Theorem 8.7 / Jensen, case-insensitive)",
-          all(v == 0 for v in bad.values()), f"counts={bad}")
+    # --- R2: quarantine regexes absent (case-insensitive) ---
+    # Cycle 19 integration: regex-scoped (see docstring). The Lab
+    # lawfully contains classical "Jensen's inequality" and
+    # measured values like "78.7%"; the banned things are the NQE
+    # label, Theorem 8.7 / Theorem 8, and Jensen *stability*.
+    _banned = {p: len(re.findall(p, html, re.I)) for p in
+               (r"\bNQE\b", r"Theorem\s+8\.7\b", r"Jensen\s+stability",
+                r"Theorem\s+8\b")}
+    check("R2 0 quarantine matches (NQE / Theorem 8.7 / Jensen "
+          "stability / Theorem 8, regex-scoped)",
+          all(v == 0 for v in _banned.values()), f"counts={_banned}")
 
     # --- R3: edges resolve, count derived from the model ---
     tt_model = [d for d in model["dependencies"]
@@ -662,9 +701,76 @@ try:
     if f"{_nw(_n_thm).capitalize()} records here are established results" not in html:
         r12_ok = False
         r12_detail.append("hero tagline does not carry the model theorem count")
-    if f"<b>{_n_thm}</b>&nbsp; established proven results" not in html:
+    # Cycle 19 integration: the hero scope-strip is replaced by
+    # the permanent status bar inside the sticky nav; title,
+    # subtitle, manifesto and avatar are asserted here too.
+    import html as _htmlmod12
+    _norm12 = lambda _s: " ".join(_htmlmod12.unescape(_s).split())
+    _html_norm = _norm12(re.sub(r"<[^>]+>", " ", html))
+    if "<title>MATHNET — Mathematical Intelligence Network</title>" not in html:
         r12_ok = False
-        r12_detail.append("hero pill does not carry the model theorem count")
+        r12_detail.append("page title is not MATHNET — Mathematical Intelligence Network")
+    if '<h1 class="title">MATHNET</h1>' not in html:
+        r12_ok = False
+        r12_detail.append("hero H1 is not MATHNET")
+    if "The Mathematical Intelligence Network" not in html:
+        r12_ok = False
+        r12_detail.append("hero subtitle line missing")
+    if "A living map of only what has been proven." not in html:
+        r12_ok = False
+        r12_detail.append("subtitle 'A living map of only what has been proven.' missing")
+    if 'class="scope-strip"' in html:
+        r12_ok = False
+        r12_detail.append("old hero scope-strip still present beside the status bar")
+    # Status-bar derivations, recomputed from the model exactly as
+    # the generator computes them (layer mapping documented in
+    # build_prototype.py step 19 + the cycle log).
+    def _layers12(t):
+        _main = next(p for p in model["proofs"]
+                     if p["theorem_id"] == t["id"]
+                     and p["route_class"] == "main")
+        _ev = _main["evidence"]
+        return [_ev["established_proof_in_literature"]["value"] == "present",
+                len(_main.get("proof") or []) >= 2,
+                _ev["formal_lean_verification"]["value"] == "present",
+                _ev["independent_reproduction"]["value"] == "present",
+                _ev["peer_reviewed_publication"]["value"] == "present"]
+    _depth12 = sum(sum(_layers12(t)) for t in model["theorems"]) / len(model["theorems"])
+    _last12 = max(_dt.datetime.fromisoformat(
+        v["timestamp"].replace("Z", "+00:00"))
+        for v in model["verification_runs"])
+    _last12_s = (f"{_last12:%-d %b %Y}, {_last12:%-I}:{_last12:%M}"
+                 f"{'am' if _last12.hour < 12 else 'pm'} UTC")
+    for _need in (f"<b>{_n_thm}</b> Established Proven Results",
+                  "<b>0</b> Conjectures", "<b>0</b> Open Problems",
+                  f"Average Evidence Depth: <b>{_depth12:.1f} of 5 layers</b>",
+                  f"Last formal verification: <b>{_last12_s}</b>"):
+        if _need not in html:
+            r12_ok = False
+            r12_detail.append(f"status bar missing derived item {_need!r}")
+    _nav_a = html.find("<nav")
+    _nav_b = html.find("</nav>", _nav_a)
+    _sb = html.find('class="status-bar"')
+    if not (_nav_a != -1 and _nav_a < _sb < _nav_b):
+        r12_ok = False
+        r12_detail.append("status bar is not inside the sticky nav")
+    _manifesto = ("We do not host conjectures. We do not host open "
+                  "problems. We do not host results that are "
+                  "‘almost proven’ or ‘accepted by experts’. Every "
+                  "node here has a complete, inspectable evidence "
+                  "trail. Proposed frameworks stay proposed until "
+                  "they earn the right to glow.")
+    if _manifesto not in _html_norm:
+        r12_ok = False
+        r12_detail.append("manifesto text missing or altered")
+    if html.count("data:image/webp;base64,") != 1:
+        r12_ok = False
+        r12_detail.append(f"avatar data URI embedded {html.count('data:image/webp;base64,')} times, expected exactly 1")
+    _head_region = html[:html.find("<nav")] if "<nav" in html else ""
+    if 'class="banzai-avatar"' not in _head_region \
+            or 'aria-label="Banzai, the MATHNET mascot"' not in _head_region:
+        r12_ok = False
+        r12_detail.append("Banzai avatar missing from the header")
     if f"the {_nw(_n_form)} classical theorems" not in html:
         r12_ok = False
         r12_detail.append("Lean section-sub does not carry the formalised-theorem count")
@@ -720,8 +826,10 @@ try:
     except (OSError, ValueError) as _e:
         r12_ok = False
         r12_detail.append(f"latest.json unreadable for run date: {_e}")
-    check("R12 hero + Lean Centre copy derived from the model "
-          "(counts, VerifyClassics examples, axiom audit, run date)",
+    check("R12 hero + Lean Centre + status-bar copy derived from "
+          "the model (counts, evidence depth, last verification, "
+          "manifesto verbatim, avatar once, VerifyClassics "
+          "examples, axiom audit, run date)",
           r12_ok,
           "; ".join(r12_detail) if r12_detail else
           f"{_n_thm} theorems, {_n_form} formalised, {_n_fml} formal proofs")
@@ -753,11 +861,18 @@ try:
     # by design and is excluded). Line-vs-circle crossings are still
     # NOT asserted: the one remaining crossing (sqrt2->fta through
     # bezout) is a known accepted residual — the line is drawn before
-    # the nodes, so the bezout circle covers it. Node label/sub
-    # boxes crossed by lines are likewise not asserted: lines
-    # incident to a node necessarily pass its label zone; the
-    # Cycle 18 paint-order halo on .node text masks them visually
-    # (the live defect was glyphs struck through, now haloed).
+    # the nodes, so the bezout circle covers it.
+    # Cycle 19 strengthening (the v17 live test found edge labels
+    # struck through by lines and stacked on node titles that the
+    # old metric called clean — a metric-vs-render gap): label
+    # boxes move to glyph extents (baseline -0.8em .. +0.3em)
+    # instead of the old centred approximations; every overlap /
+    # crossing test inflates boxes by a 2-unit clearance margin;
+    # and a NON-INCIDENT edge line crossing a node label/sub box
+    # is now a hard violation (lines incident to the box's own
+    # node are excluded — they necessarily pass its label zone,
+    # where the paint-order halo masks them by design). The
+    # edge-label halo CSS is asserted present.
     _pos = extract_js_array(html, "POS")
     _short = extract_js_array(html, "SHORT_LABEL") or {}
     _r13_detail = []
@@ -767,6 +882,25 @@ try:
         _r13_detail.append("POS block missing or not a dict")
     else:
         _W_LBL, _W_SUB, _W_EDGE = 7.0, 6.1, 6.7
+        # Cycle 19: glyph-extent boxes (renderer baselines: thm
+        # title y+48 @12.5px, thm sub y+63 @10px, cpt title y+30
+        # @12.5px, cpt sub y+44 @10px; extents baseline -0.8em ..
+        # +0.3em, rounded outward) + a 2-unit clearance margin
+        # on every overlap/crossing test.
+        _M = 2.0
+
+        def _ib(_b):
+            return (_b[2] - _M, _b[3] - _M, _b[4] + _M, _b[5] + _M)
+
+        def _ov(_a, _b):
+            return (_a[0] < _b[2] and _b[0] < _a[2]
+                    and _a[1] < _b[3] and _b[1] < _a[3])
+
+        if "paint-order:stroke;stroke:#020304;stroke-width:4px" not in html:
+            _r13_ok = False
+            _r13_detail.append("edge-label halo CSS missing "
+                               "(paint-order:stroke;stroke:#020304;"
+                               "stroke-width:4px)")
         _boxes = []  # (kind, id, x0, y0, x1, y1, text)
         _circs = []  # (id, x, y, r)
         for _p in proofs:
@@ -780,21 +914,21 @@ try:
                 continue
             _lab = _short.get(_pid) or _p["title"].split(" — ")[0]
             _lw = len(_lab) * _W_LBL
-            _boxes.append(("thm-label", _pid, _pt["x"] - _lw / 2, _pt["y"] + 41,
-                           _pt["x"] + _lw / 2, _pt["y"] + 55, _lab))
+            _boxes.append(("thm-label", _pid, _pt["x"] - _lw / 2, _pt["y"] + 38,
+                           _pt["x"] + _lw / 2, _pt["y"] + 52, _lab))
             _sw = len(_p.get("field", "")) * _W_SUB
-            _boxes.append(("thm-sub", _pid, _pt["x"] - _sw / 2, _pt["y"] + 57,
-                           _pt["x"] + _sw / 2, _pt["y"] + 69, _p.get("field", "")))
+            _boxes.append(("thm-sub", _pid, _pt["x"] - _sw / 2, _pt["y"] + 55,
+                           _pt["x"] + _sw / 2, _pt["y"] + 66, _p.get("field", "")))
             _circs.append((_pid, _pt["x"], _pt["y"], 30))
         for _c in concepts:
             if not isinstance(_c, dict):
                 continue
             _lw = len(_c.get("label", "")) * _W_LBL
-            _boxes.append(("cpt-label", _c["id"], _c["x"] - _lw / 2, _c["y"] + 23,
-                           _c["x"] + _lw / 2, _c["y"] + 37, _c.get("label", "")))
+            _boxes.append(("cpt-label", _c["id"], _c["x"] - _lw / 2, _c["y"] + 20,
+                           _c["x"] + _lw / 2, _c["y"] + 34, _c.get("label", "")))
             _sw = len(_c.get("sub", "")) * _W_SUB
-            _boxes.append(("cpt-sub", _c["id"], _c["x"] - _sw / 2, _c["y"] + 38,
-                           _c["x"] + _sw / 2, _c["y"] + 50, _c.get("sub", "")))
+            _boxes.append(("cpt-sub", _c["id"], _c["x"] - _sw / 2, _c["y"] + 36,
+                           _c["x"] + _sw / 2, _c["y"] + 47, _c.get("sub", "")))
             _circs.append((_c["id"], _c["x"], _c["y"], 11))
         for _b in _boxes:
             if _b[2] < 0 or _b[4] > 900 or _b[3] < 0 or _b[5] > 520:
@@ -806,19 +940,19 @@ try:
                 _a, _b = _boxes[_i], _boxes[_j]
                 if _a[1] == _b[1]:
                     continue
-                if _a[2] < _b[4] and _b[2] < _a[4] and _a[3] < _b[5] and _b[3] < _a[5]:
+                if _ov(_ib(_a), (_b[2], _b[3], _b[4], _b[5])):
                     _r13_ok = False
                     _r13_detail.append(f"label overlap: {_a[0]} {_a[1]} {_a[6]!r} vs "
                                        f"{_b[0]} {_b[1]} {_b[6]!r}")
         def _box_circle(_b, _c):
-            _cx = max(_b[2], min(_c[1], _b[4]))
-            _cy = max(_b[3], min(_c[2], _b[5]))
+            _cx = max(_b[0], min(_c[1], _b[2]))
+            _cy = max(_b[1], min(_c[2], _b[3]))
             return (_cx - _c[1]) ** 2 + (_cy - _c[2]) ** 2 < _c[3] ** 2
         for _b in _boxes:
             for _c in _circs:
                 if _c[0] == _b[1]:
                     continue
-                if _box_circle(_b, _c):
+                if _box_circle(_ib(_b), _c):
                     _r13_ok = False
                     _r13_detail.append(f"label on node: {_b[0]} {_b[1]} {_b[6]!r} "
                                        f"overlaps node {_c[0]} r={_c[3]}")
@@ -844,19 +978,22 @@ try:
             _lx = _a_xy[0] + (_b_xy[0] - _a_xy[0]) * _frac + _ox
             _ly = _a_xy[1] + (_b_xy[1] - _a_xy[1]) * _frac + _oy
             _lw = len(str(_e[2])) * _W_EDGE
-            _eb = (_lx - _lw / 2, _ly - 6, _lx + _lw / 2, _ly + 6)
+            # Glyph extents for the 10.5px edge font: baseline
+            # -0.8em .. +0.3em (Cycle 19; was +/-6 centred).
+            _eb = (_lx - _lw / 2, _ly - 9, _lx + _lw / 2, _ly + 4)
             _edge_boxes.append((_e, _eb))
             if _eb[0] < 0 or _eb[2] > 900 or _eb[1] < 0 or _eb[3] > 520:
                 _r13_ok = False
                 _r13_detail.append(f"edge label out of viewBox: {_e[2]!r} at ({_lx:.0f},{_ly:.0f})")
+            _ieb = (_eb[0] - _M, _eb[1] - _M, _eb[2] + _M, _eb[3] + _M)
             for _b in _boxes:
-                if _eb[0] < _b[4] and _b[2] < _eb[2] and _eb[1] < _b[5] and _b[3] < _eb[3]:
+                if _ov(_ieb, (_b[2], _b[3], _b[4], _b[5])):
                     _r13_ok = False
                     _r13_detail.append(f"edge label {_e[2]!r} overlaps {_b[0]} {_b[1]} {_b[6]!r}")
             for _c in _circs:
                 if _c[0] in (_e[0], _e[1]):
                     continue
-                if _box_circle((None, None, _eb[0], _eb[1], _eb[2], _eb[3], None), _c):
+                if _box_circle(_ieb, _c):
                     _r13_ok = False
                     _r13_detail.append(f"edge label {_e[2]!r} on node {_c[0]} r={_c[3]}")
         # Cycle 18 (i): no two edge-label boxes overlap (the v16 live
@@ -866,8 +1003,7 @@ try:
             for _j in range(_i + 1, len(_edge_boxes)):
                 _ei, _bi = _edge_boxes[_i]
                 _ej, _bj = _edge_boxes[_j]
-                if (_bi[0] < _bj[2] and _bj[0] < _bi[2]
-                        and _bi[1] < _bj[3] and _bj[1] < _bi[3]):
+                if _ov((_bi[0] - _M, _bi[1] - _M, _bi[2] + _M, _bi[3] + _M), _bj):
                     _r13_ok = False
                     _r13_detail.append(
                         f"edge labels overlap: {_ei[2]!r} ({_ei[0]}->{_ei[1]}) "
@@ -902,14 +1038,41 @@ try:
                 if _oa is None or _ob is None:
                     continue
                 if _seg_hits_box(_oa[0], _oa[1], _ob[0], _ob[1],
-                                 _eb[0], _eb[1], _eb[2], _eb[3]):
+                                 _eb[0] - _M, _eb[1] - _M,
+                                 _eb[2] + _M, _eb[3] + _M):
                     _r13_ok = False
                     _r13_detail.append(
                         f"edge label {_e[2]!r} ({_e[0]}->{_e[1]}) crossed "
                         f"by line {_o[0]}->{_o[1]}")
-    check("R13 graph geometry at default zoom (labels in viewBox, no "
-          "label overlap, no label on node, edge labels clear of "
-          "nodes, each other and other lines)",
+        # Cycle 19 (iii): no NON-INCIDENT edge line may cross a
+        # node label/sub box. Lines incident to the box's own
+        # node are excluded (they necessarily pass its label
+        # zone; the halo masks them by design). This is the
+        # check whose absence let the v17 live test find lines
+        # striking through node titles the old metric called
+        # clean.
+        for _b in _boxes:
+            _ibx = _ib(_b)
+            for _o in edges:
+                if not isinstance(_o, list) or len(_o) < 2:
+                    continue
+                if _b[1] in (_o[0], _o[1]):
+                    continue
+                _oa = _node_xy(_o[0])
+                _ob = _node_xy(_o[1])
+                if _oa is None or _ob is None:
+                    continue
+                if _seg_hits_box(_oa[0], _oa[1], _ob[0], _ob[1],
+                                 _ibx[0], _ibx[1], _ibx[2], _ibx[3]):
+                    _r13_ok = False
+                    _r13_detail.append(
+                        f"line {_o[0]}->{_o[1]} crosses {_b[0]} "
+                        f"{_b[1]} {_b[6]!r}")
+    check("R13 graph geometry at default zoom (glyph-extent boxes + "
+          "2-unit margin: labels in viewBox, no label overlap, no "
+          "label on node, edge labels clear of nodes, each other "
+          "and other lines, no non-incident line through a node "
+          "label, edge-label halo present)",
           _r13_ok,
           "; ".join(_r13_detail) if _r13_detail else
           f"{len(_boxes) if isinstance(_pos, dict) and _pos else 0} label boxes, "
@@ -973,7 +1136,68 @@ try:
                   "var NARROW_EDGE_POS",
                   "var NARROW_EDGE_LABEL",
                   'setAttribute("viewBox"',
-                  ".graph-stage{height:auto;aspect-ratio:"):
+                  ".graph-stage{height:auto;aspect-ratio:",
+                  # Cycle 19: the three graph bugs + UX bundle.
+                  # Bug 1: zoom buttons route through zoomBy
+                  # (pinchView about the layout centre). Bug 2:
+                  # pinch divide-by-zero guards. Bug 3: narrow
+                  # default-zoom scroll no longer pans the graph.
+                  "function zoomBy",
+                  "zoomBy(1.2)",
+                  "zoomBy(1/1.2)",
+                  "pinch.d0>1",
+                  "narrowGraph() && view.k <= defaultView().k + 0.01",
+                  # Chain banner + stronger chain edges + panel
+                  # reset + wider edge hit lines.
+                  'id="chain-banner"',
+                  'id="chain-clear"',
+                  "function updateChainBanner",
+                  "Highlighting ",
+                  ".edge.chain",
+                  "stroke-width:26",
+                  "function resetPanel",
+                  # Cursor-centred wheel zoom.
+                  "addEventListener('wheel'",
+                  # Explore counter.
+                  'id="explore-count"',
+                  "'Showing '",
+                  # MN-BL-08 keyboard navigation.
+                  'setAttribute("tabindex","0")',
+                  'setAttribute("role","button")',
+                  'setAttribute("aria-label"',
+                  "'Escape'",
+                  "_focusedNodeId",
+                  # URL hash deep-linking.
+                  "function parseHash",
+                  "function applyHash",
+                  "history.replaceState",
+                  "hashchange",
+                  "#proof=",
+                  "#view=",
+                  # Copy buttons + formal statement block.
+                  "function copyText",
+                  "navigator.clipboard",
+                  "copy-btn",
+                  'id="copy-formal"',
+                  "Copy Lean statement",
+                  "formal-lean",
+                  # Builds-on / Used-by chips + ancestry links.
+                  "Builds on",
+                  "Used by",
+                  "data-goto",
+                  '"buildsOn"',
+                  '"usedBy"',
+                  "keepReturnScroll",
+                  # Cycle 19 integration: lab/ai hash patterns,
+                  # Lab filters, data-copy wiring.
+                  "#view=(universe|explore|journey|lean|lab|ai)",
+                  "#lab=(RL-",
+                  "#ai=(AI-",
+                  "function labFilter(",
+                  "lab-filter-part",
+                  "lab-filter-lean",
+                  "data-copy",
+                  "aria-current"):
         if _frag not in html:
             r14_ok = False
             r14_detail.append(f"missing: {_frag}")
@@ -1007,6 +1231,55 @@ try:
         if _e[7] not in _TT_RELS:
             r14_ok = False
             r14_detail.append(f"edge {_e[0]}->{_e[1]}: relationship {_e[7]!r} not in §3.2.6 set")
+    # Cycle 19: Builds-on / Used-by chip data and the formal
+    # statement block are derived from the model — assert them
+    # against the model for every theorem (a chip pointing at the
+    # wrong theorem, or a stale Lean declaration, must fail here,
+    # not in front of a reader).
+    _legacy_of = {t["id"]: t["legacy_id"] for t in model["theorems"]}
+    _main_of = {t["id"]: next(p for p in model["proofs"]
+                              if p["theorem_id"] == t["id"]
+                              and p["route_class"] == "main")
+                for t in model["theorems"]}
+    _fml_of = {f["id"]: f for f in model["formal_proofs"]}
+    for _p in proofs:
+        if not isinstance(_p, dict):
+            continue
+        _tid = _p.get("mnId")
+        _exp_builds = sorted(
+            _legacy_of[d["to_id"]] for d in model["dependencies"]
+            if d["from_id"] == _tid and d["to_kind"] == "theorem")
+        _got_builds = sorted(c.get("id") for c in _p.get("buildsOn", [])
+                             if not c.get("concept"))
+        if _got_builds != _exp_builds:
+            r14_ok = False
+            r14_detail.append(f"{_p.get('id')}: buildsOn theorems "
+                              f"{_got_builds} != model {_exp_builds}")
+        _exp_used = sorted(
+            _legacy_of[d["from_id"]] for d in model["dependencies"]
+            if d["to_id"] == _tid and d["from_kind"] == "theorem")
+        _got_used = sorted(c.get("id") for c in _p.get("usedBy", []))
+        if _got_used != _exp_used:
+            r14_ok = False
+            r14_detail.append(f"{_p.get('id')}: usedBy {_got_used} "
+                              f"!= model {_exp_used}")
+        _fml = _fml_of.get(_main_of[_tid].get("formalisation")) \
+            if _tid in _main_of else None
+        _formal = _p.get("formal")
+        if _fml is None:
+            if _formal is not None:
+                r14_ok = False
+                r14_detail.append(f"{_p.get('id')}: formal block "
+                                  "present but the model has no "
+                                  "formal proof for the main proof")
+        elif not isinstance(_formal, dict) \
+                or _formal.get("declaration") != _fml["mathlib_declaration"] \
+                or _formal.get("leanSource") != _fml["lean_source"] \
+                or _formal.get("file") != _fml["mathlib_file"] \
+                or _formal.get("line") != _fml["mathlib_line"]:
+            r14_ok = False
+            r14_detail.append(f"{_p.get('id')}: formal block does "
+                              "not match the model formal proof")
     check("R14 graph interactivity present (hover preview data + div, "
           "edge source + relationship, drag/highlight handlers)",
           r14_ok,
@@ -1024,10 +1297,14 @@ try:
     # (#search-field) and Graph (#filter-field) selects carry the
     # SAME option set (drift between them would hide a theorem in
     # one view only). Option values are HTML-unescaped (&amp; -> &)
-    # before comparison. An option no theorem uses yet is reported
-    # in the detail, not failed: a field option may lawfully be
-    # added ahead of its first theorem (Wave 2 prep) — what must
-    # never happen is a theorem field with no matching option.
+    # before comparison.
+    # Cycle 19: the options are now DERIVED from the model's
+    # fields by the generator, so the parity tightens to set
+    # equality — set(options) == set(model fields) — and an
+    # option no theorem uses FAILS (it can only be a stale or
+    # hand-edited option now; the "added ahead of its first
+    # theorem" allowance died with derivation). "All areas"
+    # (value "all") must come first.
     def _select_options(_sel_id):
         _m = re.search(r'<select id="' + re.escape(_sel_id) +
                        r'"[^>]*>(.*?)</select>', html, re.S)
@@ -1068,12 +1345,24 @@ try:
                               "the area filter would hide this theorem")
     _used = {_p.get("field") for _p in proofs if isinstance(_p, dict)}
     _unused = [o for o in _opts if o not in _used]
-    check("R15 field-filter parity (every theorem field is a filter "
-          "<option>, model == page, both selects agree)",
+    # Cycle 19: set equality (options are derived from the model).
+    _model_field_set = {t.get("field") for t in model["theorems"]}
+    if set(_opts) != _model_field_set:
+        r15_ok = False
+        r15_detail.append(f"option set {sorted(_opts)} != model "
+                          f"field set {sorted(_model_field_set)} — "
+                          "options must be derived from the model")
+    if _graph_opts and _graph_opts[0] != "all":
+        r15_ok = False
+        r15_detail.append(f"first filter option is "
+                          f"{_graph_opts[0]!r}, expected 'all' "
+                          "(\"All areas\" first)")
+    check("R15 field-filter parity (options derived from the model: "
+          "set equality, \"All areas\" first, model == page, both "
+          "selects agree)",
           r15_ok,
           "; ".join(r15_detail) if r15_detail else
-          f"{len(proofs)} fields all in options {_opts}"
-          + (f"; unused options: {_unused}" if _unused else ""))
+          f"{len(proofs)} fields, options == model fields {_opts}")
 
     # --- R16: narrow portrait layout geometry (Cycle 18b) ---
     # The Cycle 18 narrow view (k=1.95 centred on the desktop
@@ -1102,6 +1391,20 @@ try:
     # crossings are NOT asserted (the accepted residual class —
     # lines draw before nodes, circles cover them; the Cycle 18b
     # search reports them for the record).
+    # Cycle 19 strengthening (same metric-vs-render repair as
+    # R13): glyph-extent boxes + 2-unit margin on every overlap /
+    # crossing test; the narrow stage must NOT carry
+    # max-height:92vh (dropped so the page scrolls naturally —
+    # with the cap gone, 348/_NW is the honest rendered scale);
+    # the edge-label halo and the widened narrow node-text halo
+    # (5px) are asserted; and non-incident line-vs-node-label
+    # crossings are BOUNDED (<= 88, the verified count at 13
+    # theorems) rather than zero — in the two-column portrait
+    # layout straight edges from lower rows to the concept band
+    # must pass upper label zones, so zero is geometrically
+    # impossible; the bound is a no-regression guard and the 5px
+    # halo masks the glyphs (Cycle 20's elbow routing is the
+    # structural cure).
     _npos = extract_js_array(html, "NARROW_POS")
     _nvb = extract_js_array(html, "NARROW_VIEWBOX")
     _nep = extract_js_array(html, "NARROW_EDGE_POS") or {}
@@ -1120,6 +1423,32 @@ try:
             _r16_ok = False
             _r16_detail.append(f"narrow viewBox {_NW}x{_NH} is not portrait")
         _W_LBL_N, _W_SUB_N, _W_EDGE_N = 10.1, 10.1, 10.6
+        # Cycle 19: glyph-extent boxes (baselines: thm title
+        # y+48 @18px, thm sub y+63 @16.5px, cpt title y+30
+        # @18px, cpt sub y+44 @16.5px; extents -0.8em..+0.3em)
+        # + 2-unit margin, mirroring narrow_layout.py.
+        _NM = 2.0
+        _N_CROSSING_BOUND = 88
+
+        def _nib(_b):
+            return (_b[2] - _NM, _b[3] - _NM, _b[4] + _NM, _b[5] + _NM)
+
+        def _nov(_a, _b):
+            return (_a[0] < _b[2] and _b[0] < _a[2]
+                    and _a[1] < _b[3] and _b[1] < _a[3])
+
+        if "max-height:92vh" in html:
+            _r16_ok = False
+            _r16_detail.append("narrow stage still carries "
+                               "max-height:92vh (Cycle 19 drops "
+                               "the cap; the rendered-size maths "
+                               "assumes it absent)")
+        if "paint-order:stroke;stroke:#020304;stroke-width:4px" not in html:
+            _r16_ok = False
+            _r16_detail.append("edge-label halo CSS missing")
+        if "font-size:18px;stroke-width:5px" not in html:
+            _r16_ok = False
+            _r16_detail.append("narrow node-text halo (5px) missing")
         _nboxes = []  # (kind, id, x0, y0, x1, y1, text)
         _ncircs = []  # (id, x, y, hit_r, core_r)
         for _p in proofs:
@@ -1134,12 +1463,12 @@ try:
             _lab = _short.get(_pid) or _p["title"].split(" — ")[0]
             _lw = len(_lab) * _W_LBL_N
             _nboxes.append(("thm-label", _pid, _pt["x"] - _lw / 2,
-                            _pt["y"] + 38, _pt["x"] + _lw / 2,
-                            _pt["y"] + 58, _lab))
+                            _pt["y"] + 33, _pt["x"] + _lw / 2,
+                            _pt["y"] + 54, _lab))
             _sw = len(_p.get("field", "")) * _W_SUB_N
             _nboxes.append(("thm-sub", _pid, _pt["x"] - _sw / 2,
-                            _pt["y"] + 53, _pt["x"] + _sw / 2,
-                            _pt["y"] + 73, _p.get("field", "")))
+                            _pt["y"] + 49, _pt["x"] + _sw / 2,
+                            _pt["y"] + 68, _p.get("field", "")))
             _ncircs.append((_pid, _pt["x"], _pt["y"], 34, 19))
         for _c in concepts:
             if not isinstance(_c, dict):
@@ -1151,12 +1480,12 @@ try:
                 continue
             _lw = len(_c.get("label", "")) * _W_LBL_N
             _nboxes.append(("cpt-label", _c["id"], _pt["x"] - _lw / 2,
-                            _pt["y"] + 20, _pt["x"] + _lw / 2,
-                            _pt["y"] + 40, _c.get("label", "")))
+                            _pt["y"] + 15, _pt["x"] + _lw / 2,
+                            _pt["y"] + 36, _c.get("label", "")))
             _sw = len(_c.get("sub", "")) * _W_SUB_N
             _nboxes.append(("cpt-sub", _c["id"], _pt["x"] - _sw / 2,
-                            _pt["y"] + 34, _pt["x"] + _sw / 2,
-                            _pt["y"] + 54, _c.get("sub", "")))
+                            _pt["y"] + 30, _pt["x"] + _sw / 2,
+                            _pt["y"] + 49, _c.get("sub", "")))
             _ncircs.append((_c["id"], _pt["x"], _pt["y"], 26, 11))
         for (_cid, _cx, _cy, _hr, _cr) in _ncircs:
             if _cx - _hr < 0 or _cx + _hr > _NW \
@@ -1175,21 +1504,20 @@ try:
                 _a, _b = _nboxes[_i], _nboxes[_j]
                 if _a[1] == _b[1]:
                     continue
-                if _a[2] < _b[4] and _b[2] < _a[4] \
-                        and _a[3] < _b[5] and _b[3] < _a[5]:
+                if _nov(_nib(_a), (_b[2], _b[3], _b[4], _b[5])):
                     _r16_ok = False
                     _r16_detail.append(f"narrow label overlap: {_a[0]} "
                                        f"{_a[1]} {_a[6]!r} vs {_b[0]} "
                                        f"{_b[1]} {_b[6]!r}")
         def _nbox_circle(_b, _cx, _cy, _r):
-            _nx = max(_b[2], min(_cx, _b[4]))
-            _ny = max(_b[3], min(_cy, _b[5]))
+            _nx = max(_b[0], min(_cx, _b[2]))
+            _ny = max(_b[1], min(_cy, _b[3]))
             return (_nx - _cx) ** 2 + (_ny - _cy) ** 2 < _r ** 2
         for _b in _nboxes:
             for (_cid, _cx, _cy, _hr, _cr) in _ncircs:
                 if _cid == _b[1]:
                     continue
-                if _nbox_circle(_b, _cx, _cy, _hr):
+                if _nbox_circle(_nib(_b), _cx, _cy, _hr):
                     _r16_ok = False
                     _r16_detail.append(f"narrow label on node: {_b[0]} "
                                        f"{_b[1]} {_b[6]!r} overlaps node "
@@ -1231,24 +1559,25 @@ try:
             # placement), else the desktop e[2] text.
             _ltxt = _nlab.get(f"{_e[0]}->{_e[1]}") or str(_e[2])
             _lw = len(_ltxt) * _W_EDGE_N
-            _eb = (_lx - _lw / 2, _ly - 10, _lx + _lw / 2, _ly + 10)
+            # Glyph extents for the 16.5px narrow edge font:
+            # baseline -0.8em .. +0.3em (Cycle 19; was +/-10).
+            _eb = (_lx - _lw / 2, _ly - 13, _lx + _lw / 2, _ly + 5)
             _nedge_boxes.append((_e, _eb))
             if _eb[0] < 0 or _eb[2] > _NW or _eb[1] < 0 or _eb[3] > _NH:
                 _r16_ok = False
                 _r16_detail.append(f"narrow edge label out of viewBox: "
                                    f"{_e[2]!r} ({_e[0]}->{_e[1]}) at "
                                    f"({_lx:.0f},{_ly:.0f})")
+            _nieb = (_eb[0] - _NM, _eb[1] - _NM, _eb[2] + _NM, _eb[3] + _NM)
             for _b in _nboxes:
-                if _eb[0] < _b[4] and _b[2] < _eb[2] \
-                        and _eb[1] < _b[5] and _b[3] < _eb[3]:
+                if _nov(_nieb, (_b[2], _b[3], _b[4], _b[5])):
                     _r16_ok = False
                     _r16_detail.append(f"narrow edge label {_e[2]!r} "
                                        f"({_e[0]}->{_e[1]}) overlaps "
                                        f"{_b[0]} {_b[1]} {_b[6]!r}")
             for (_cid, _cx, _cy, _hr, _cr) in _ncircs:
                 _r = _cr if _cid in (_e[0], _e[1]) else _hr
-                if _nbox_circle((None, None, _eb[0], _eb[1], _eb[2],
-                                 _eb[3], None), _cx, _cy, _r):
+                if _nbox_circle(_nieb, _cx, _cy, _r):
                     _r16_ok = False
                     _r16_detail.append(f"narrow edge label {_e[2]!r} "
                                        f"({_e[0]}->{_e[1]}) on node "
@@ -1257,8 +1586,8 @@ try:
             for _j in range(_i + 1, len(_nedge_boxes)):
                 _ei, _bi = _nedge_boxes[_i]
                 _ej, _bj = _nedge_boxes[_j]
-                if (_bi[0] < _bj[2] and _bj[0] < _bi[2]
-                        and _bi[1] < _bj[3] and _bj[1] < _bi[3]):
+                if _nov((_bi[0] - _NM, _bi[1] - _NM,
+                         _bi[2] + _NM, _bi[3] + _NM), _bj):
                     _r16_ok = False
                     _r16_detail.append(f"narrow edge labels overlap: "
                                        f"{_ei[2]!r} ({_ei[0]}->{_ei[1]}) "
@@ -1273,15 +1602,40 @@ try:
                 if _oa is None or _ob is None:
                     continue
                 if _nseg_hits_box(_oa["x"], _oa["y"], _ob["x"], _ob["y"],
-                                  _eb[0], _eb[1], _eb[2], _eb[3]):
+                                  _eb[0] - _NM, _eb[1] - _NM,
+                                  _eb[2] + _NM, _eb[3] + _NM):
                     _r16_ok = False
                     _r16_detail.append(f"narrow edge label {_e[2]!r} "
                                        f"({_e[0]}->{_e[1]}) crossed by "
                                        f"line {_o[0]}->{_o[1]}")
+        # Cycle 19: non-incident line-vs-node-label crossings,
+        # bounded (see the header note — zero is geometrically
+        # impossible with straight portrait edges; the bound is
+        # the no-regression guard, the 5px halo masks glyphs).
+        _ncross = 0
+        for _b in _nboxes:
+            _ibx = _nib(_b)
+            for _o in edges:
+                if not isinstance(_o, list) or len(_o) < 2:
+                    continue
+                if _b[1] in (_o[0], _o[1]):
+                    continue
+                _oa = _npos.get(_o[0])
+                _ob = _npos.get(_o[1])
+                if _oa is None or _ob is None:
+                    continue
+                if _nseg_hits_box(_oa["x"], _oa["y"], _ob["x"], _ob["y"],
+                                  _ibx[0], _ibx[1], _ibx[2], _ibx[3]):
+                    _ncross += 1
+        if _ncross > _N_CROSSING_BOUND:
+            _r16_ok = False
+            _r16_detail.append(f"narrow line-vs-node-label crossings "
+                               f"{_ncross} exceed the Cycle 19 bound "
+                               f"{_N_CROSSING_BOUND}")
         # Shipped-CSS contract: stage aspect-ratio == viewBox
         # ratio (no letterbox) and rendered sizes at 390px.
         _ar = re.search(r"\.graph-stage\{height:auto;aspect-ratio:"
-                        r"(\d+)/(\d+);", html)
+                        r"(\d+)/(\d+)[;}]", html)
         if not _ar:
             _r16_ok = False
             _r16_detail.append("narrow .graph-stage aspect-ratio rule missing")
@@ -1291,7 +1645,7 @@ try:
                                f"{_ar.group(2)} != narrow viewBox "
                                f"{_NW}/{_NH} — the stage would letterbox")
         _css = re.search(r"@media \(max-width:860px\)\{\s*"
-                         r"\.node text\{font-size:([\d.]+)px\}\s*"
+                         r"\.node text\{font-size:([\d.]+)px[^}]*\}\s*"
                          r"\.node \.sub\{font-size:([\d.]+)px\}\s*"
                          r"\.edge-label\{font-size:([\d.]+)px\}", html)
         if not _css:
@@ -1308,15 +1662,332 @@ try:
                                    f"target: titles {_rt:.2f}px "
                                    f"(>=11), subs {_rs:.2f}px (>=10), "
                                    f"edge labels {_re:.2f}px (>=10)")
-    check("R16 narrow portrait layout (all nodes + labels in the "
-          "narrow viewBox, no overlaps, edge labels clear, stage "
+    check("R16 narrow portrait layout (glyph-extent boxes + 2-unit "
+          "margin: all nodes + labels in the narrow viewBox, no "
+          "overlaps, edge labels clear, line-vs-label crossings "
+          "within bound, no max-height cap, halos present, stage "
           "aspect-ratio matches, rendered sizes at 390px)",
           _r16_ok,
           "; ".join(_r16_detail) if _r16_detail else
           f"{len(_npos) if isinstance(_npos, dict) else 0} narrow "
           f"positions, viewBox "
           f"{_nvb.get('w') if isinstance(_nvb, dict) else '?'}x"
-          f"{_nvb.get('h') if isinstance(_nvb, dict) else '?'}")
+          f"{_nvb.get('h') if isinstance(_nvb, dict) else '?'}, "
+          f"line-vs-label crossings {_ncross if isinstance(_npos, dict) and _npos else '?'}"
+          f" (bound 88)")
+    # --- R17: Research Lab segregation + honesty (Cycle 19
+    #       integration) ---
+    # The Lab publishes Jake's own unrefereed preprints beside the
+    # established collection; the segregation is the truth bar.
+    # Assert: RL ids and MN ids never reference each other; the
+    # Lab strip counts derive from research-preprints.json alone;
+    # the banner is verbatim; every card carries its paper_ref,
+    # mapped Lean chip, derived empirical chip, "Human peer
+    # review: None yet", the full statement, and its Lean code
+    # block where a bundle exists; RL-036 states its compile
+    # failure; the quarantine regexes match nowhere in Lab data
+    # or region; Lab filter options equal the derived sets.
+    import html as _htmlmod
+    _norm = lambda _s: " ".join(_htmlmod.unescape(_s).split())
+
+    def _region(_start, _end):
+        _a = html.find(_start)
+        if _a == -1:
+            return ""
+        _b = html.find(_end, _a)
+        return html[_a:_b if _b != -1 else len(html)]
+
+    _lab_region = _region('id="view-lab"', 'id="view-ai"')
+    _ai_region = _region('id="view-ai"', "<footer>")
+    _model_text = Path(MODEL).read_text(encoding="utf-8")
+    _lab_path = Path(MODEL).resolve().parent / "research-preprints.json"
+    _ai_path = Path(MODEL).resolve().parent / "ai-breakthroughs.json"
+    r17_detail = []
+    r17_ok = True
+    try:
+        _lab_data = json.loads(_lab_path.read_text(encoding="utf-8"))
+        _lab_items = _lab_data["items"]
+        _lab_text = _lab_path.read_text(encoding="utf-8")
+    except (OSError, ValueError, KeyError) as _e:
+        _lab_items, _lab_text = [], ""
+        r17_ok = False
+        r17_detail.append(f"research-preprints.json unreadable: {_e}")
+    if not _lab_region:
+        r17_ok = False
+        r17_detail.append("Research Lab view missing from the page")
+    if re.search(r"RL-\d{3}", _model_text):
+        r17_ok = False
+        r17_detail.append("canonical model references an RL id")
+    if re.search(r"MN-(THM|PRF|FML|VRF|SRC|DEP|CON)-\d{6}", _lab_text):
+        r17_ok = False
+        r17_detail.append("lab data references an MN id")
+    _lab_ids = [i.get("id") for i in _lab_items]
+    if len(_lab_ids) != len(set(_lab_ids)) or any(
+            not re.fullmatch(r"RL-\d{3}", x or "") for x in _lab_ids):
+        r17_ok = False
+        r17_detail.append(f"lab ids malformed/duplicate: {_lab_ids}")
+    _n_lab_lean = sum(1 for i in _lab_items
+                      if i["verification"]["lean_bundle"] != "none")
+    _lab_norm = _norm(re.sub(r"<[^>]+>", " ", _lab_region))
+    for _need in (f"{len(_lab_items)} preprints",
+                  f"{_n_lab_lean} with Lean bundles",
+                  "0 human-refereed"):
+        if _need not in _lab_norm:
+            r17_ok = False
+            r17_detail.append(f"lab strip missing {_need!r}")
+    _banner = ("AUTHOR'S RESEARCH PREPRINTS — NOT HUMAN-REFEREED. "
+               "These results are from Jake Riley's working manuscript "
+               "'From Grokking to Geometry'. They are strictly "
+               "separated from MATHNET's established classical "
+               "collection and have NOT undergone independent human "
+               "peer review. They are published here so anyone can "
+               "check them.")
+    if _banner not in _lab_norm:
+        r17_ok = False
+        r17_detail.append("lab banner text missing/altered")
+    if "Research Lab (Unrefereed)" not in html:
+        r17_ok = False
+        r17_detail.append("nav label 'Research Lab (Unrefereed)' missing")
+    for _pat in (r"\bNQE\b", r"Theorem\s+8\.7\b",
+                 r"Jensen\s+stability", r"Theorem\s+8\b"):
+        if re.search(_pat, _lab_region, re.I) \
+                or re.search(_pat, _lab_text, re.I):
+            r17_ok = False
+            r17_detail.append(f"quarantine regex {_pat} matched in "
+                              "lab data/region")
+
+    def _lean_chip(i):
+        _b = i["verification"]["lean_bundle"]
+        if _b == "compiled":
+            return "Compiled" if i["id"] == "RL-039" \
+                else "Compiled — algebraic core"
+        if _b == "present_not_compiled":
+            return "Present — does not compile as published"
+        return "None"
+
+    def _emp_chip(t):
+        t = str(t or "")
+        _head = t[:80]
+        if t.startswith("No dedicated check"):
+            return "No dedicated check"
+        if "FALSIFIED" in t:
+            return "Falsified in part"
+        if "falsifier TRIGGERED" in t:
+            return "Refined — falsifier triggered"
+        if "(OPEN)" in t:
+            return "Open in part"
+        if "REFINED" in _head:
+            return "Refined"
+        if "CONFIRMED" in _head:
+            return "Confirmed"
+        if "MEASURED" in _head or t.startswith("Measured"):
+            return "Measured"
+        if "verified" in t[:160]:
+            return "Confirmed"
+        return "See detail"
+
+    _card_by_id = {}
+    for _c in re.split(r'(?=<article class="lab-card" id="lab-)',
+                       _lab_region):
+        _m = re.search(r'id="lab-(RL-\d{3})"', _c)
+        if _m:
+            _card_by_id[_m.group(1)] = _c
+    if len(_card_by_id) != len(_lab_items):
+        r17_ok = False
+        r17_detail.append(f"{len(_card_by_id)} lab cards rendered, "
+                          f"{len(_lab_items)} items in data")
+    for _i in _lab_items:
+        _c = _card_by_id.get(_i["id"], "")
+        _cn = _norm(re.sub(r"<[^>]+>", " ", _c))
+        if _i["verification"]["human_refereed"] is not False:
+            r17_ok = False
+            r17_detail.append(f"{_i['id']}: human_refereed is not false")
+        for _need in (_i["paper_ref"], "Human peer review: None yet",
+                      f"Lean bundle: {_lean_chip(_i)}",
+                      "Empirical checks: "
+                      + _emp_chip(_i["verification"]["empirical_checks"]),
+                      _norm(_i["statement_plain"]),
+                      _norm(_i["statement"])):
+            if _need not in _cn:
+                r17_ok = False
+                r17_detail.append(f"{_i['id']}: card missing "
+                                  f"{_need[:60]!r}")
+        if _i["id"] == "RL-036" \
+                and "does not compile as published" not in _cn:
+            r17_ok = False
+            r17_detail.append("RL-036 card does not state the "
+                              "compile failure")
+        if _i["verification"]["lean_bundle"] != "none" \
+                and ("data-copy=" not in _c or "<pre" not in _c):
+            r17_ok = False
+            r17_detail.append(f"{_i['id']}: Lean code block/copy "
+                              "missing")
+    _lab_parts = sorted({re.search(r"(\d+)\.", i["paper_ref"]).group(1)
+                         for i in _lab_items})
+    _part_opts = _select_options("lab-filter-part")
+    if _part_opts is None \
+            or [o for o in _part_opts if o != "all"] != _lab_parts:
+        r17_ok = False
+        r17_detail.append(f"lab part filter options {_part_opts} "
+                          f"!= derived {_lab_parts}")
+    _lean_opts = _select_options("lab-filter-lean")
+    _lean_vals = sorted({i["verification"]["lean_bundle"]
+                         for i in _lab_items})
+    if _lean_opts is None \
+            or sorted(o for o in _lean_opts if o != "all") != _lean_vals:
+        r17_ok = False
+        r17_detail.append(f"lab lean filter options {_lean_opts} "
+                          f"!= derived {_lean_vals}")
+    check("R17 Research Lab segregation + honesty (disjoint ids, "
+          "counts exclude preprints, banner verbatim, per-item "
+          "chips + statements, quarantine regexes, RL-036 "
+          "failure stated)",
+          r17_ok,
+          "; ".join(r17_detail) if r17_detail else
+          f"{len(_lab_items)} preprints, {_n_lab_lean} with Lean "
+          "bundles, 0 human-refereed")
+
+    # --- R18: AI/SI Breakthroughs guards (Cycle 19 integration) ---
+    # Breakthroughs are documented milestones, not proofs: schema
+    # complete, two distinct sources, honest status, sourced
+    # numbers only, Banzai bubbles verbatim and claim-free,
+    # segregation from the proof surfaces, no proof language.
+    r18_detail = []
+    r18_ok = True
+    try:
+        _ai_data = json.loads(_ai_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as _e:
+        _ai_data = []
+        r18_ok = False
+        r18_detail.append(f"ai-breakthroughs.json unreadable: {_e}")
+    if not _ai_region:
+        r18_ok = False
+        r18_detail.append("AI/SI Breakthroughs view missing")
+    _STATUSES = {"peer-reviewed", "preprint", "industry report",
+                 "competition result"}
+    _STATUS_LABEL = {"peer-reviewed": "Peer-reviewed",
+                     "preprint": "Preprint",
+                     "industry report": "Industry report",
+                     "competition result": "Competition result"}
+    _REQ = ("id", "year", "title", "people", "organisation",
+            "what_happened", "why_it_matters", "banzai_line",
+            "key_numbers", "status", "primary_source",
+            "corroborating_source", "caveats")
+    _ai_ids = []
+    _years = []
+    for _e in _ai_data:
+        _eid = _e.get("id", "?")
+        _ai_ids.append(_eid)
+        _years.append(_e.get("year"))
+        for _f in _REQ:
+            if _f not in _e or (_f != "caveats" and not _e[_f]):
+                r18_ok = False
+                r18_detail.append(f"{_eid}: field {_f} missing/empty")
+        _pu = (_e.get("primary_source") or {}).get("url", "")
+        _cu = (_e.get("corroborating_source") or {}).get("url", "")
+        if not (_pu.startswith("http") and _cu.startswith("http")) \
+                or _pu == _cu:
+            r18_ok = False
+            r18_detail.append(f"{_eid}: source URLs missing/not "
+                              "distinct")
+        if _e.get("status") not in _STATUSES:
+            r18_ok = False
+            r18_detail.append(f"{_eid}: status {_e.get('status')!r} "
+                              "not in enum")
+        for _k in _e.get("key_numbers") or []:
+            _ref = _k.get("source_ref", "")
+            _am = re.fullmatch(r"additional_sources\[(\d+)\]", _ref or "")
+            _ok_ref = _ref in ("primary_source", "corroborating_source") \
+                or (_am and int(_am.group(1))
+                    < len(_e.get("additional_sources") or []))
+            if not _k.get("label") or not _k.get("value") or not _ok_ref:
+                r18_ok = False
+                r18_detail.append(f"{_eid}: key number {_k} unresolved")
+        _line = _e.get("banzai_line") or ""
+        if not _line or len(_line.split()) > 25:
+            r18_ok = False
+            r18_detail.append(f"{_eid}: banzai_line empty or >25 words")
+        _kn_text = " ".join(str(_k.get("label", "")) + " "
+                            + str(_k.get("value", ""))
+                            for _k in _e.get("key_numbers") or [])
+        for _num in re.findall(r"\d[\d,.]*", _line):
+            if _num not in _kn_text:
+                r18_ok = False
+                r18_detail.append(f"{_eid}: banzai_line digit {_num} "
+                                  "not in key_numbers")
+    if len(_ai_ids) != len(set(_ai_ids)) or any(
+            not re.fullmatch(r"AI-\d{3}", x or "") for x in _ai_ids):
+        r18_ok = False
+        r18_detail.append(f"ai ids malformed/duplicate: {_ai_ids}")
+    if _years != sorted(_years) or any(
+            not isinstance(y, int) or not (1900 <= y <= 2100)
+            for y in _years):
+        r18_ok = False
+        r18_detail.append(f"ai years not chronological/in-range: "
+                          f"{_years}")
+    if re.search(r"AI-\d{3}", _model_text):
+        r18_ok = False
+        r18_detail.append("canonical model references an AI id")
+    _outside_ai = html.replace(_ai_region, "", 1) if _ai_region else html
+    if re.search(r"AI-\d{3}", _outside_ai):
+        r18_ok = False
+        r18_detail.append("an AI id appears outside the "
+                          "Breakthroughs view")
+    if re.search(r"MN-(THM|PRF|FML|VRF|SRC|DEP|CON)-\d{6}", _ai_region):
+        r18_ok = False
+        r18_detail.append("an MN id appears in the Breakthroughs view")
+    _ai_low = _ai_region.lower()
+    for _bad in ("verified proof", "lean-verified", "mathnet-verified"):
+        if _bad in _ai_low:
+            r18_ok = False
+            r18_detail.append(f"breakthrough section contains "
+                              f"{_bad!r}")
+    if "documented milestones, not proofs" not in _ai_low:
+        r18_ok = False
+        r18_detail.append("breakthrough intro disclaimer missing")
+    _ai_by_id = {}
+    for _c in re.split(r'(?=<article class="ai-card" id="ai-)',
+                       _ai_region):
+        _m = re.search(r'id="ai-(AI-\d{3})"', _c)
+        if _m:
+            _ai_by_id[_m.group(1)] = _c
+    if len(_ai_by_id) != len(_ai_data):
+        r18_ok = False
+        r18_detail.append(f"{len(_ai_by_id)} breakthrough cards "
+                          f"rendered, {len(_ai_data)} entries in data")
+    for _e in _ai_data:
+        _c = _ai_by_id.get(_e["id"], "")
+        _cn = _norm(re.sub(r"<[^>]+>", " ", _c))
+        _bm = re.search(r'<div class="speech-bubble"><p>(.*?)</p></div>',
+                        _c, re.S)
+        if not _bm or _norm(_bm.group(1)) != _norm(_e["banzai_line"]):
+            r18_ok = False
+            r18_detail.append(f"{_e['id']}: rendered bubble != "
+                              "banzai_line")
+        if 'class="banzai-avatar"' not in _c:
+            r18_ok = False
+            r18_detail.append(f"{_e['id']}: Banzai avatar missing "
+                              "on card")
+        if _STATUS_LABEL.get(_e["status"], "") not in _cn:
+            r18_ok = False
+            r18_detail.append(f"{_e['id']}: status chip missing")
+        if _e.get("caveats") and _norm(_e["caveats"]) not in _cn:
+            r18_ok = False
+            r18_detail.append(f"{_e['id']}: caveats not rendered")
+        for _u in (_e["primary_source"]["url"],
+                   _e["corroborating_source"]["url"]):
+            if f'href="{_u}"' not in _c:
+                r18_ok = False
+                r18_detail.append(f"{_e['id']}: source link {_u} "
+                                  "missing")
+    check("R18 AI/SI Breakthroughs guards (schema, two distinct "
+          "sources, status enum, sourced numbers, Banzai bubbles "
+          "verbatim, segregation, no proof language)",
+          r18_ok,
+          "; ".join(r18_detail) if r18_detail else
+          f"{len(_ai_data)} breakthroughs, bubbles verbatim, "
+          "sources linked")
+
 except Exception as exc:  # the suite fails with a named check, never crashes
     check("suite_error", False, f"{type(exc).__name__}: {exc}")
 

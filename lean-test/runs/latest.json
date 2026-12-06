@@ -1,7 +1,7 @@
 {
   "pipeline": "MATHNET Cycle 17 \u2014 automated Lean verification (Step 2, v6)",
-  "run_started_utc": "2026-12-06T03:37:22.292078+00:00",
-  "run_finished_utc": "2026-12-06T03:37:33.310136+00:00",
+  "run_started_utc": "2026-12-06T13:33:11.654673+00:00",
+  "run_finished_utc": "2026-12-06T13:42:08.480219+00:00",
   "result": "PASS",
   "result_kind": "pass",
   "consecutive_errors": 0,
@@ -18,15 +18,15 @@
     "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
     "pinned_mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
     "verify_file": "lean-test/leantest/Leantest/VerifyClassics.lean",
-    "verify_file_sha256": "bbbe2121a95618753437bce75b910ec7fde17a36aec27ea71b9a14326d81f9e4",
-    "pinned_sha256": "bbbe2121a95618753437bce75b910ec7fde17a36aec27ea71b9a14326d81f9e4",
+    "verify_file_sha256": "c01fccbb99331170e4efb1c4dab1b6516d3176e3bc13296d4b14794e9c9c1083",
+    "pinned_sha256": "c01fccbb99331170e4efb1c4dab1b6516d3176e3bc13296d4b14794e9c9c1083",
     "test_file": "lean-test/Test.lean",
     "test_file_sha256": "6aba60dad63505614c2eb0abfdb2f24d1fb4f2edda94a11206a6536cb3c71e9a",
     "pinned_test_file_sha256": "6aba60dad63505614c2eb0abfdb2f24d1fb4f2edda94a11206a6536cb3c71e9a"
   },
   "verifyclassics": {
     "exit_code": 0,
-    "duration_seconds": 8.9,
+    "duration_seconds": 533.9,
     "axioms": {
       "Nat.infinite_setOfPred_prime": [
         "propext",
@@ -81,14 +81,25 @@
         "propext",
         "Classical.choice",
         "Quot.sound"
-      ]
+      ],
+      "Fintype.exists_ne_map_eq_of_card_lt": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "add_pow": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Function.cantor_surjective": []
     },
-    "stdout": "'Nat.infinite_setOfPred_prime' depends on axioms: [propext, Classical.choice, Quot.sound]\n'irrational_sqrt_two' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Finset.sum_range_id' depends on axioms: [propext, Classical.choice, Quot.sound]\n'EuclideanGeometry.dist_sq_eq_dist_sq_add_dist_sq_iff_angle_eq_pi_div_two' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Nat.primeFactorsList_unique' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Nat.Prime.dvd_mul' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Int.gcd_eq_gcd_ab' depends on axioms: [propext, Quot.sound]\n'ZMod.pow_card_sub_one_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n'EuclideanGeometry.angle_add_angle_add_angle_eq_pi' depends on axioms: [propext, Classical.choice, Quot.sound]\n'geom_sum_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "stdout": "'Nat.infinite_setOfPred_prime' depends on axioms: [propext, Classical.choice, Quot.sound]\n'irrational_sqrt_two' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Finset.sum_range_id' depends on axioms: [propext, Classical.choice, Quot.sound]\n'EuclideanGeometry.dist_sq_eq_dist_sq_add_dist_sq_iff_angle_eq_pi_div_two' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Nat.primeFactorsList_unique' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Nat.Prime.dvd_mul' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Int.gcd_eq_gcd_ab' depends on axioms: [propext, Quot.sound]\n'ZMod.pow_card_sub_one_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n'EuclideanGeometry.angle_add_angle_add_angle_eq_pi' depends on axioms: [propext, Classical.choice, Quot.sound]\n'geom_sum_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Fintype.exists_ne_map_eq_of_card_lt' depends on axioms: [propext, Classical.choice, Quot.sound]\n'add_pow' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Function.cantor_surjective' does not depend on any axioms\n",
     "stderr": ""
   },
   "test_lean": {
     "exit_code": 0,
-    "duration_seconds": 1.2,
+    "duration_seconds": 1.8,
     "stdout": "two_plus_two : 2 + 2 = 4\nthree_dvd_twelve : 3 \u2223 12\n",
     "stderr": "",
     "axioms_probe_exit_code": 0,
@@ -132,12 +143,12 @@
     {
       "name": "formal_proofs_carry_lean_declarations",
       "ok": true,
-      "detail": "mathlib_declaration values: ['Nat.infinite_setOfPred_prime', 'irrational_sqrt_two', 'Finset.sum_range_id', 'EuclideanGeometry.dist_sq_eq_dist_sq_add_dist_sq_iff_angle_eq_pi_div_two', 'norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero', 'Nat.primeFactorsList_unique', 'Nat.Prime.dvd_mul', 'Int.gcd_eq_gcd_ab', 'ZMod.pow_card_sub_one_eq_one', 'EuclideanGeometry.angle_add_angle_add_angle_eq_pi', 'geom_sum_eq']"
+      "detail": "mathlib_declaration values: ['Nat.infinite_setOfPred_prime', 'irrational_sqrt_two', 'Finset.sum_range_id', 'EuclideanGeometry.dist_sq_eq_dist_sq_add_dist_sq_iff_angle_eq_pi_div_two', 'norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero', 'Nat.primeFactorsList_unique', 'Nat.Prime.dvd_mul', 'Int.gcd_eq_gcd_ab', 'ZMod.pow_card_sub_one_eq_one', 'EuclideanGeometry.angle_add_angle_add_angle_eq_pi', 'geom_sum_eq', 'Fintype.exists_ne_map_eq_of_card_lt', 'add_pow', 'Function.cantor_surjective']"
     },
     {
       "name": "verify_file_sha256_matches_model",
       "ok": true,
-      "detail": "bbbe2121a956\u2026 vs pinned bbbe2121a956\u2026"
+      "detail": "c01fccbb9933\u2026 vs pinned c01fccbb9933\u2026"
     },
     {
       "name": "lean_toolchain_matches_model",
@@ -172,17 +183,17 @@
     {
       "name": "verifyclassics_exit_0",
       "ok": true,
-      "detail": "exit=0 duration=8.9s"
+      "detail": "exit=0 duration=533.9s"
     },
     {
       "name": "axioms_parse",
       "ok": true,
-      "detail": "parsed 11 declarations"
+      "detail": "parsed 14 declarations"
     },
     {
       "name": "axioms_every_declaration_has_explicit_max_bound",
       "ok": true,
-      "detail": "11 declarations, all with explicit max bounds"
+      "detail": "14 declarations, all with explicit max bounds"
     },
     {
       "name": "axioms_Nat.infinite_setOfPred_prime_within_max",
@@ -240,14 +251,29 @@
       "detail": "got=['propext', 'Classical.choice', 'Quot.sound'] max=['Classical.choice', 'Quot.sound', 'propext']"
     },
     {
+      "name": "axioms_Fintype.exists_ne_map_eq_of_card_lt_within_max",
+      "ok": true,
+      "detail": "got=['propext', 'Classical.choice', 'Quot.sound'] max=['Classical.choice', 'Quot.sound', 'propext']"
+    },
+    {
+      "name": "axioms_add_pow_within_max",
+      "ok": true,
+      "detail": "got=['propext', 'Classical.choice', 'Quot.sound'] max=['Classical.choice', 'Quot.sound', 'propext']"
+    },
+    {
+      "name": "axioms_Function.cantor_surjective_within_max",
+      "ok": true,
+      "detail": "got=[] max=['Classical.choice', 'Quot.sound', 'propext']"
+    },
+    {
       "name": "axioms_all_expected_present",
       "ok": true,
-      "detail": "found=11 expected=11"
+      "detail": "found=14 expected=14"
     },
     {
       "name": "test_lean_exit_0",
       "ok": true,
-      "detail": "exit=0 duration=1.2s"
+      "detail": "exit=0 duration=1.8s"
     },
     {
       "name": "test_axioms_parse",
@@ -262,5 +288,5 @@
   ],
   "failures": [],
   "infra_failures": [],
-  "run_file": "run-20261206T033733310315Z.json"
+  "run_file": "run-20261206T134208480376Z.json"
 }

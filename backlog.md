@@ -382,7 +382,16 @@ logs use the v2.0 labels; nothing in this backlog certifies itself.)
   the dependency or the explicit gap note — never neither.
 
 ## MN-BL-08 — Accessibility audit (Gemini Brief 002, Step 3b)
-- **Status:** todo
+- **Status:** in progress — Cycle 19 implements graph keyboard
+  navigation (theorem nodes: `tabindex="0"`, `role="button"`,
+  `aria-label`; Enter/Space select + highlight; Escape clears
+  highlight + previews; `:focus-visible` styling; focus restored
+  after the renderGraph rebuild a selection triggers), verified
+  on disk by R14 fragment checks + Node tests (break-proven).
+  NOT marked done: the full audit (contrast ratios recorded,
+  screen-reader pass, keyboard-only walk of every view with no
+  trapped focus) still needs the live browser — no DOM test
+  exists on the build VM. See cycle-19-log.md §6.
 - **Problem:** No accessibility check has been run. Generated v7 has 21
   `aria-` attributes and 0 `alt=` attributes (no images, so alt is
   N/A — but keyboard navigation, focus order, contrast and screen-reader
@@ -458,6 +467,24 @@ logs use the v2.0 labels; nothing in this backlog certifies itself.)
   MN-BL-10. Live-browser verification of v16/v17 interactivity +
   390px layout (MN-BL-03) is the next gap before deploying v17
   live.
+- **Cycle 19 update (6 Dec 2026):** Wave 2 Batch 1 COMPLETE —
+  Pigeonhole Principle (#11, MN-THM-000011), Binomial Theorem
+  (#12, MN-THM-000012) and Cantor's Theorem (#13,
+  MN-THM-000013) admitted via the same Checklist: sources
+  live-verified (Ilioaea §6.3 + Wikipedia; OpenStax §9.6 +
+  Wikipedia; Dorr NYU notes + Cantor's own 1891 Jahresbericht
+  paper + Wikipedia), Mathlib declarations grepped at fc4f59e
+  (Fintype.exists_ne_map_eq_of_card_lt, Pigeonhole.lean:47;
+  add_pow, Nat/Choose/Sum.lean:76; Function.cantor_surjective,
+  Logic/Function/Basic.lean:374 — the last depends on NO axioms,
+  the diagonal argument is constructive), Lean pipeline PASS
+  (31 checks, run-20261206T134208480376Z.json), MN-VRF-000013/
+  14/15 minted, ONE regeneration (chain 117 → 145, cumulative
+  7d0e180b30c7). Counts: 13 theorems / 22 proofs /
+  14 formal / 15 runs / 22 deps / 37 sources / 13 contributors.
+  Same honest limit: human_review_status "unreviewed".
+  **13 theorems.** Wave 2 continues toward the 100+ roadmap
+  (MN-BL-18); IVT stays gated behind MN-BL-10 (Level 4+ copy).
 - **(Previous status, kept for the record:** deferred — Gemini Brief
   002 challenge: pipeline/tests first (MN-BL-01/02), then growth)
 - **Problem:** 4 theorems is small next to ProofWiki's thousands; but
@@ -739,11 +766,12 @@ logs use the v2.0 labels; nothing in this backlog certifies itself.)
   edge). **Effort:** low. **Risk:** low — tests only.
 
 ## MN-BL-17 — Mobile graph usability (from the 390px check, 6 Dec 2026)
-- **Status:** portrait re-layout implemented, live re-verify
-  pending (Cycle 18b, 6 Dec 2026 — generator step 17 +
-  model/narrow_layout.py; NOT done until the parent's
-  post-re-upload scrolled 390px capture + real touch test
-  passes). The Cycle 18 narrow view (k=1.95 centred) was found
+- **Status:** done (6 Dec 2026 — 390px inspection PASS + live touch
+  test PASS: portrait layout holds all 15 nodes, titles ~11.2px,
+  tap updates the panel and scrolls it into view; pinch verified
+  by code/Node tests only — no live pinch possible in the test
+  browser, recorded honestly. Cycle 19 polish: narrow edge-label
+  stacking seen on the live render). The Cycle 18 narrow view (k=1.95 centred) was found
   by the post-upload 390px inspection to crop 11 of 15 nodes
   off-screen (incl. angle-sum x=105, geom-sum x=740) inside a
   ~201px letterboxed band. Cycle 18b replaces it: portrait
@@ -794,3 +822,56 @@ logs use the v2.0 labels; nothing in this backlog certifies itself.)
 - **Expected benefit:** the graph becomes readable at a glance on a
   phone, not just usable-with-zoom. **Effort:** medium (generator
   only). **Risk:** low — scoped to narrow widths, desktop preserved.
+
+## MN-BL-18 — 100+ proofs expansion roadmap (Jake, 6 Dec 2026)
+- **Status:** todo — Cycle 20 scope (Jake's directive 6 Dec
+  ~12:55pm: grow MATHNET to 100+ proofs at the same bar).
+- **Problem:** 13 theorems is a strong start, not a library.
+  Growth must not lower the bar: every admission keeps ≥2
+  independent literature parties live-verified, the Mathlib
+  declaration grepped at the pinned rev, a Lean pipeline PASS,
+  honest evidence dimensions, and credit by name or "unknown".
+- **Proposed improvement:** Wave 2 continues in batches of ~3
+  (Batch 1 done in Cycle 19: Pigeonhole, Binomial, Cantor);
+  Waves 3–5 planned by field so the graph's field columns stay
+  balanced (Number theory / Algebra & series / Geometry /
+  Combinatorics / Set theory & logic, then Analysis once
+  MN-BL-10 unlocks Level 4+ copy — IVT first). Each batch:
+  sources verified live BEFORE staging, ONE regeneration per
+  cycle, layout re-searched under the strengthened R13/R16
+  metric (the desktop packing gets harder with every theorem —
+  see MN-BL-19). Candidate lists come from Gemini's verdicts +
+  the parent; no candidate is admitted on a summary alone.
+- **Expected benefit:** the collection Jake asked for, without
+  diluting the proof bar that makes it worth having. **Effort:**
+  large, ongoing. **Risk:** medium — layout congestion and
+  source-verification time per batch. **Dependencies:**
+  MN-BL-09 (growth process), MN-BL-10 (Level 4+ copy for
+  analysis admissions), MN-BL-19 (graph scalability).
+
+## MN-BL-19 — Graph scalability for 100+ theorems (Cycle 20 scope)
+- **Status:** todo — Cycle 20 scope.
+- **Problem:** the desktop graph is a hand-searched 900×520
+  packing; at 13 theorems the strengthened R13 metric (glyph
+  boxes + margin + non-incident line crossings) already needs
+  annealing + descent to reach zero hard violations, and the
+  narrow portrait layout carries 88 bounded line-vs-label
+  crossings (R16 no-regression bound — straight edges from
+  lower rows to the concept band must pass upper label zones).
+  Neither scales to 100+ nodes.
+- **Proposed improvement:** (a) field clustering — group nodes
+  by field with cluster-aware placement (force-directed seed +
+  metric descent); (b) search-to-focus — typing a theorem name
+  centres + highlights it (builds on the Cycle 19 hash
+  deep-linking); (c) curved/elbow edge routing in the narrow
+  layout to cut the 88 crossings toward zero (the structural
+  cure the R16 bound is holding the line for); (d) revisit the
+  dependencyChain semantics (Cycle 16 direction-separated
+  closure misses e.g. Pythagoras in Bézout's chain — full
+  undirected closure or explicit prerequisite/dependent walks;
+  observed in Cycle 19, deliberately not redefined mid-cycle).
+- **Expected benefit:** the graph stays readable and honest at
+  100+ theorems. **Effort:** large. **Risk:** medium — renderer
+  changes need the full R13/R16 guard treatment. **Dependencies:**
+  MN-BL-18 (growth), MN-BL-08 (keyboard nav must survive any
+  re-layout).
