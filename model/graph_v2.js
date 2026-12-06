@@ -679,7 +679,15 @@ var cb = {
   selectNode: function(id){ if (window.onSelectNode) window.onSelectNode(id); },
   selectEdge: function(e){ if (window.onSelectEdge) window.onSelectEdge(e); },
   clear: function(){ if (window.onClear) window.onClear(); },
-  hover: function(id, pl){ if (window.onHover) window.onHover(id, pl); }
+  hover: function(id, pl){ if (window.onHover) window.onHover(id, pl); },
+  /* Cycle 22 live-fix: every state change that alters the drawn
+     counts (layout load, visibility change, cluster toggle or
+     auto-expand) notifies the wiring, which refreshes the
+     "Showing X of N" counter immediately — one refresh path,
+     no stale counter waiting for the next filter event. */
+  clusterChange: function(){
+    if (window.onClusterChange) window.onClusterChange();
+  }
 };
 var stage, canvas, ctx, mirrorEl, pinEl, previewEl;
 var narrow = false, layout = null, view = { x: 0, y: 0, k: 1 }, fitK = 1;
@@ -756,6 +764,11 @@ function loadLayout(){
   buildMirror();
   buildClusterChips();
   draw();
+  /* Cycle 22 live-fix: the layout just became real (pos is
+     populated), so the drawn counts changed — refresh the
+     counter now instead of leaving the pre-init value on
+     screen until the next filter/search interaction. */
+  cb.clusterChange();
 }
 
 function theme(){
@@ -789,6 +802,13 @@ function clusterHiddenCountNow(){
   return clusterHiddenCount(pos, NODES, visibleSet, collapsedFields);
 }
 function clusterSummaryNow(){
+  /* Cycle 22 live-fix: before the first layout load, pos is
+     empty and a summary over it would read "0 drawn" — a lie
+     the wiring must never print. Return null until a layout
+     exists; the wiring falls back to its filter-visible
+     count, and loadLayout's clusterChange notification
+     refines the counter the moment real positions exist. */
+  if (!layout) return null;
   return clusterSummary(pos, NODES, visibleSet, collapsedFields);
 }
 function roundRectPath(c, x, y, w, h, r){
@@ -1170,6 +1190,7 @@ function applyVisibility(ids){
   if (layout && drawDecision(stageRect().w, stageRect().h) === 'draw')
     refitToVisible();
   else draw();
+  cb.clusterChange(); /* drawn counts changed: refresh counter */
 }
 function setVisible(ids){ applyVisibility(ids); }
 
@@ -1198,6 +1219,11 @@ function setFieldCollapsed(field, on){
   buildMirror();
   buildClusterChips();
   if (mustClear) clearSelection(); else draw();
+  /* Cycle 22 live-fix (Gemini Cycle 23 catch): a chip/pill
+     toggle changes the drawn counts, so the "(Y in collapsed
+     clusters)" counter refreshes immediately, not on the
+     next filter/search event. */
+  cb.clusterChange();
   return !!collapsedFields[field];
 }
 function toggleField(field){
@@ -1226,6 +1252,7 @@ function expandFieldsFor(ids){
   buildMirror();
   buildClusterChips();
   draw();
+  cb.clusterChange(); /* auto-expand changed the drawn counts */
   return fields;
 }
 
@@ -1236,18 +1263,25 @@ function expandFieldsFor(ids){
    nodes and intercept drags). Styling: cycle20.css
    .graph-clusters / .cluster-chip. */
 function ensureClustersEl(){
-  if (clustersEl) return clustersEl;
-  clustersEl = document.getElementById('graph-clusters');
   if (!clustersEl){
-    clustersEl = document.createElement('div');
-    clustersEl.id = 'graph-clusters';
-    clustersEl.className = 'graph-clusters';
-    clustersEl.setAttribute('role', 'group');
-    clustersEl.setAttribute('aria-label', 'Field clusters');
-    if (stage && stage.parentNode)
-      stage.parentNode.insertBefore(clustersEl, stage.nextSibling);
-    else if (stage) stage.appendChild(clustersEl);
+    clustersEl = document.getElementById('graph-clusters');
+    if (!clustersEl){
+      clustersEl = document.createElement('div');
+      clustersEl.id = 'graph-clusters';
+      clustersEl.className = 'graph-clusters';
+      clustersEl.setAttribute('role', 'group');
+      clustersEl.setAttribute('aria-label', 'Field clusters');
+    }
   }
+  /* Cycle 22 live-fix: the wiring's first applyFilters() runs
+     before init (script-eval order), when `stage` is still
+     undefined — the container created then is detached, and
+     caching it without re-attaching left the chips built
+     into an element that was never on the page. Re-attach
+     whenever the container is not in the document and the
+     stage exists. */
+  if (stage && stage.parentNode && !clustersEl.isConnected)
+    stage.parentNode.insertBefore(clustersEl, stage.nextSibling);
   return clustersEl;
 }
 function buildClusterChips(){

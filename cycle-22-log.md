@@ -336,3 +336,174 @@ guard, with byte-identical restore SHA-verified.
 - R26's in-suite synthetic-30 adds ~2 minutes to
   test_prototype (layout descent); accepted for an
   in-guard benchmark.
+
+## 10. Cycle 22 live-fix (6 Dec 2026, evening — disk only)
+
+The v22 live interaction test (deployed 6 Dec ~8:55pm)
+returned 6 PASS / 4 FAIL. Three FAILs were real defects;
+one was a test-brief error. This section records the
+fixes, all disk-only (no push, no deploy) pending Gemini
+re-verification. Model JSON untouched (no record changes,
+no regeneration): model SHA 31509749…, anchor 6119d780…,
+chain 296 cumulative c0b1afa15c81 — unchanged.
+
+### 10.1 Findings and root causes
+
+1. **Counter "Showing 0 of 26 theorems" on fresh load —
+   REAL BUG, parent diagnosis CONFIRMED and reproduced.**
+   graph_wiring.js calls applyFilters() at script-eval
+   time; graph_v2.js defers init to DOMContentLoaded
+   (readyState "loading" during parsing). The pre-init
+   applyFilters() called clusterSummary() over an empty
+   `pos`, derived drawnTheorems = 0, printed it, and
+   nothing re-ran the counter after init. Reproduced
+   exactly in the Node init-order harness against the
+   pre-fix HTML ("Showing 0 of 26 theorems" pre- and
+   post-DOMContentLoaded; corrects only on search/filter
+   interaction — matching the live observation).
+2. **Cluster chips not found live — REAL DEFECT (not a
+   tester miss), root cause found.** The same pre-init
+   applyFilters() → applyVisibility() → buildClusterChips()
+   → ensureClustersEl() created #graph-clusters while
+   `stage` was still undefined, cached the DETACHED div in
+   `clustersEl`, and every later buildClusterChips() built
+   chips into that never-inserted element. Chips were
+   therefore absent from the document at every viewport.
+   The harness reproduces it: pre-fix, getElementById
+   ('graph-clusters') is absent and chip count is 0 after
+   init. Secondary: even with attachment fixed, chips
+   built before a deferred layout load would have needed
+   the post-layout rebuild — loadLayout already rebuilds
+   them, and the fix makes that rebuild land in the
+   document.
+3. **Lean core docs link 404 — REAL BUG, wider than
+   reported.** _docs_url built dot-form paths
+   (Init.Data.Nat.Div.Basic.html) for ALL declarations.
+   Verified live 6 Dec 2026: dot-form URLs 404 for Init
+   AND Mathlib modules alike; doc-gen4 serves slash paths
+   (Init/Data/Nat/Div/Basic.html#Nat.div_add_mod,
+   Init/Prelude.html#Nat.mod_lt,
+   Mathlib/Data/Nat/Factors.html#Nat.primeFactorsList_unique
+   all serve). lean-lang.org/doc/api/… 404s for these
+   paths. So every docs link in v22 was broken; the live
+   test clicked the core one. The pinned GitHub source
+   links were and are correct.
+4. **Guided Path B "6 steps" — NOT A BUG.** Path B is
+   designed as Induction concept → Well-Ordering →
+   Division Algorithm → Bézout → Euclid's Lemma → FTA
+   (6 steps, Step 1 = c-induct), exactly as Gemini's
+   verdict describes. No change; the re-test brief should
+   expect 6 steps with Step 1 the Induction concept.
+
+### 10.2 Fixes (one consistent refresh path)
+
+- graph_v2.js: `cb.clusterChange()` notification fired at
+  the end of every state change that alters drawn counts
+  — successful loadLayout(), applyVisibility(),
+  setFieldCollapsed(), expandFieldsFor() (when fields
+  changed). `clusterSummaryNow()` returns null before the
+  first layout exists (no honest drawn count pre-init).
+  `ensureClustersEl()` re-attaches the container whenever
+  it is disconnected and the stage exists.
+- graph_wiring.js: counter derivation extracted to
+  `refreshGraphCount()` (falls back to the filter-visible
+  count while clusterSummary is null, so the counter is
+  never wrong at any instant); `window.onClusterChange`
+  refreshes it; applyFilters() ends with the same refresh.
+  Net effect: counter + chips + mirror are consistent
+  immediately after init with no user interaction, and
+  chip/pill toggles + search auto-expand refresh the
+  "(Y in collapsed clusters)" text at once (Gemini Cycle
+  23 catch (a), folded in).
+- build_prototype.py: `_docs_url` emits slash paths for
+  both homes (Mathlib/…, Init/…); queue copy states the
+  docs site is unpinned and "View in Lean" is the
+  version-exact link; detail_v20.js labels the docs link
+  "documentation (online)".
+- Gemini catch (b): T18b no longer resets `_prev_thm`
+  across concept steps — ThmA → concept → ThmB is
+  adjacency-checked (tt edge or motivates), AND each
+  intervening concept step must be a real prerequisite
+  concept of the following theorem (theorem→concept
+  edge), unless that theorem step is motivates-marked;
+  trailing concept steps fail. All three shipped paths
+  pass unchanged ((√2, Pythagoras) is a real tt edge;
+  √2→c-div/c-contra, Pythagoras→c-right,
+  Well-Ordering→c-induct concept edges all exist).
+- Gemini catch (c): R2 bare-8 lookahead tightened
+  `(?![.\d])` → `(?!\.\d|\d)` in R2 and R17: sentence-
+  final "Theorem 8." is now banned; Dumas "Theorem 8.3"
+  and "Theorem 81" still pass; 8.7 stays banned by its
+  own pattern. Self-test extended to all five cases.
+
+### 10.3 Guards + break-proofs
+
+- **R27 (new)**: source-shape pins for the refresh
+  contract (callback definition, refreshGraphCount,
+  pre-init null, isConnected re-attach, exactly 4
+  cb.clusterChange() call sites, graph sources embedded
+  verbatim) + runs the Node init-order harness
+  (cycle22-work/livefix/test_init_order.js), which
+  evaluates the shipped graph block verbatim in browser
+  eval order against a DOM stub: 32 assertions over
+  pre-init counter, post-init counter/chips/mirror,
+  callback firing, chip toggle, search auto-expand,
+  filter chip counts, pill expand, deferred-layout
+  (zero-size stage → ResizeObserver completion), narrow
+  layout. Against the pre-fix HTML the harness fails 24
+  assertions naming the live defects (counter 0, chips
+  absent) while search/filter counter assertions pass —
+  exactly the live signature.
+- **R22 (extended)**: exact slash-form docs URL asserted
+  per formal proof with per-home root check (Mathlib/ vs
+  Init/); every mathlib4_docs URL in the page swept
+  against the strict slash pattern; dot-form banned
+  outright.
+- **R2/R17**: tightened pattern + 5-case self-test.
+- **T18b**: strengthened as above.
+- Break-proofs (cycle22-work/livefix/
+  breakproofs_livefix.py; mutations on scratch copies,
+  canonical SHAs verified unchanged): harness mutations
+  (toggle-refresh, re-attach, readiness, loadLayout
+  notification, callback removal) each fail naming the
+  defect; R22 catches core + Mathlib dot-form regressions
+  naming the FML; R2 bans "Theorem 8."/"Theorem 8.7" and
+  passes "Theorem 8.3"/"Theorem 81" controls; T18b: the
+  OLD rule passes the Well-Ordering → c-div → Bézout
+  bypass (proving Gemini's catch), the new rule fails it,
+  plus unbacked concept bridge (c-cont before √2),
+  trailing concept, and direct swap all fail naming the
+  defect; R27 catches renamed callback + removed call
+  site. All controls pass.
+- PRE-FLIGHT OK 7/7 vs the Cycle 21 base; all 8 Node
+  suites pass (query 28, widgets 23, graph_v2 20,
+  Part A query 47, Part A graph 29, polish22 60,
+  clusters 74, init-order 32).
+- Rebuilt v22: 1,058,385 bytes, SHA-256
+  1fe43e937b91c46cad46265328421800a0db3d21393e557044be1af14c62282c
+  (was 1,055,660 / c2ba876f…).
+
+### 10.4 Honest limits + re-test owed
+
+- The init-order harness proves DOM-state consistency
+  (counter text, chip presence/connection/counts, mirror
+  membership, callback firing) in browser eval order. It
+  cannot prove pixel rendering, real canvas painting,
+  real layout sizes, or canvas pointer hit-testing (the
+  mirror pill button exercises the same toggleField path;
+  canvas pill hit maths is pure-tested in the cluster
+  suite). The parent live re-test remains the rendering
+  authority and must check: counter on fresh load (expect
+  "Showing 26 of 26 theorems" with no interaction), chips
+  below the stage (6 fields) + collapse/expand + counter
+  "(9 in collapsed clusters)" for Number theory, search
+  auto-expand from a collapsed cluster, Lean core docs
+  link landing on Nat.div_add_mod (and one Mathlib docs
+  link), cluster-toggle counter refresh with no filter
+  interaction, Guided Path B showing 6 steps (Step 1 =
+  Induction concept).
+- Docs links are unpinned (mathlib4_docs tracks the
+  latest toolchain); the pinned GitHub permalinks remain
+  the version-exact references and are labelled as such.
+- L4 0/26 (MN-BL-11) unchanged; nothing in this fix
+  touches evidence claims.

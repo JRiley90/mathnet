@@ -120,7 +120,7 @@ function formalHTML(p) {
     '<p class="formal-src">Axioms used: ' + axioms + '</p>' +
     '<p class="formal-links">' +
     '<a href="' + f.githubUrl + '" target="_blank" rel="noopener">View in Lean (pinned source)</a> · ' +
-    '<a href="' + f.docsUrl + '" target="_blank" rel="noopener">' + homeLabel + ' documentation</a> · ' +
+    '<a href="' + f.docsUrl + '" target="_blank" rel="noopener">' + homeLabel + ' documentation (online)</a> · ' +
     '<button class="tl-link" data-goto-view="lean">Lean Centre entry</button></p>' +
     '<p class="formal-boundary">' + boundary + '</p></div>' + formalAltHTML(p);
 }
@@ -147,7 +147,8 @@ function formalAltHTML(p) {
       '<a href="' + a.githubUrl + '" target="_blank" ' +
       'rel="noopener">View in Lean (pinned source)</a> · ' +
       '<a href="' + a.docsUrl + '" target="_blank" ' +
-      'rel="noopener">' + homeLabel + ' documentation</a></p></div>';
+      'rel="noopener">' + homeLabel +
+      ' documentation (online)</a></p></div>';
   }).join("");
 }
 

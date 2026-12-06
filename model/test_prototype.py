@@ -20,7 +20,7 @@ Checks (backlog MN-BL-02):
   R1  Theorem count matches the model, with MN- IDs matching the model.
   R2  0 quarantine matches in the page (case-insensitive):
       /\bNQE\b/, /Theorem\s+8\.7\b/, /Jensen\s+stability/,
-      /Theorem\s+8\b/, /Nonlinear\s+Quantum\s+Extensions/,
+      /Theorem\s+8(?!\.\d|\d)/, /Nonlinear\s+Quantum\s+Extensions/,
       /\bThm\.?\s*8\.7\b/. Cycle 19 integration: regex-scoped, not
       bare substrings — the Research Lab lawfully contains
       classical "Jensen's inequality" and measured values like
@@ -152,6 +152,20 @@ Checks (backlog MN-BL-02):
       is <= 25 words with no unsourced digits and renders
       verbatim in its speech bubble; status chips, caveats and
       source links render on every card.
+  R22 View-in-Lean links (Cycle 20; docs pattern per
+      declaration_home, Cycle 22 live-fix): GitHub permalinks
+      pinned per home (Mathlib fc4f59e…, Lean core 611c117b…);
+      docs links are doc-gen4 SLASH paths for both homes
+      (Mathlib/… and Init/… on mathlib4_docs, live-verified) —
+      the dot form 404s and is banned outright.
+  R27 Init-order refresh contract (Cycle 22 live-fix): the
+      counter/chips/mirror are consistent before and after
+      graph init and refresh on every cluster toggle, search
+      auto-expand and filter change — pinned by source-shape
+      fragments plus the Node init-order harness evaluating
+      the shipped graph block in browser eval order. The v22
+      live test's "Showing 0 of 26" + missing-chips defects
+      are the regressions this guard exists to catch.
   R10 checkTag matches the model (Cycle 10): a PROOFS entry's
       checkTag is "lean" iff its main proof's dimension 3
       ("Formal Lean verification") is "present", else "none" —
@@ -301,14 +315,24 @@ try:
     # the completeness source) are not false positives; 8.7
     # stays banned by its own pattern and bare "Theorem 8" by
     # this one (self-tested below).
+    # Cycle 22 live-fix (Gemini Cycle 23 catch): (?![.\d])
+    # missed sentence-final "Theorem 8." because "." itself is
+    # in the class. Tightened to (?!\.\d|\d): "Theorem 8."
+    # and bare "Theorem 8" are banned, "Theorem 8.3" (Dumas)
+    # and "Theorem 81" still pass, "Theorem 8.7" stays banned
+    # by its own pattern (all self-tested below).
     _banned = {p: len(re.findall(p, html, re.I)) for p in
                (r"\bNQE\b", r"Theorem\s+8\.7\b", r"Jensen\s+stability",
-                r"Theorem\s+8(?![.\d])", r"Nonlinear\s+Quantum\s+Extensions",
+                r"Theorem\s+8(?!\.\d|\d)", r"Nonlinear\s+Quantum\s+Extensions",
                 r"\bThm\.?\s*8\.7\b")}
     _r2_self = (
-        bool(re.search(r"Theorem\s+8(?![.\d])", "Theorem 8", re.I))
+        bool(re.search(r"Theorem\s+8(?!\.\d|\d)", "Theorem 8", re.I))
+        and bool(re.search(r"Theorem\s+8(?!\.\d|\d)",
+                           "Theorem 8.", re.I))
         and bool(re.search(r"Theorem\s+8\.7\b", "Theorem 8.7", re.I))
-        and not re.search(r"Theorem\s+8(?![.\d])", "Theorem 8.3",
+        and not re.search(r"Theorem\s+8(?!\.\d|\d)", "Theorem 8.3",
+                          re.I)
+        and not re.search(r"Theorem\s+8(?!\.\d|\d)", "Theorem 81",
                           re.I))
     check("R2 0 quarantine matches (NQE / Theorem 8.7 / Jensen "
           "stability / Theorem 8 / Nonlinear Quantum Extensions / "
@@ -1407,7 +1431,8 @@ try:
         r17_ok = False
         r17_detail.append("nav label 'Research Lab (Unrefereed)' missing")
     for _pat in (r"\bNQE\b", r"Theorem\s+8\.7\b",
-                 r"Jensen\s+stability", r"Theorem\s+8(?![.\d])",
+                 r"Jensen\s+stability",
+                 r"Theorem\s+8(?!\.\d|\d)",
                  r"Nonlinear\s+Quantum\s+Extensions",
                  r"\bThm\.?\s*8\.7\b"):
         if re.search(_pat, _lab_region, re.I) \
@@ -2056,6 +2081,15 @@ try:
           if r21_detail else "cones + pin rows match BFS")
 
     # --- R22: View-in-Lean URLs (Cycle 20, MN-BL-06) ---
+    # Cycle 22 live-fix: the docs-URL pattern is asserted per
+    # declaration_home. doc-gen4 serves module pages at SLASH
+    # paths for both homes (Mathlib/... and Init/... on
+    # mathlib4_docs — verified live 6 Dec 2026); the old
+    # dot-form paths 404 for every declaration, core and
+    # Mathlib alike. R22 now requires the exact slash-form
+    # URL per formal proof, sweeps every mathlib4_docs URL in
+    # the page against the strict slash pattern, and bans the
+    # dot form outright so the regression cannot return.
     r22_ok, r22_detail = True, []
     _REV22 = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
     _CORE22 = "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9"
@@ -2064,18 +2098,25 @@ try:
             _gh = ("https://github.com/leanprover/lean4/blob/"
                    f"{_CORE22}/src/{_f['mathlib_file']}"
                    f"#L{_f['mathlib_line']}")
+            _home_root22 = "Init/"
         elif _f.get("declaration_home") in (None, "mathlib"):
             _gh = (f"https://github.com/leanprover-community/mathlib4/"
                    f"blob/{_REV22}/{_f['mathlib_file']}"
                    f"#L{_f['mathlib_line']}")
+            _home_root22 = "Mathlib/"
         else:
             r22_ok = False
             r22_detail.append(
                 f"{_f['id']}: declaration_home "
                 f"{_f.get('declaration_home')!r} not allowed")
             continue
-        _docs_path = _f["mathlib_file"][:-5].replace("/", ".") \
+        _docs_path = _f["mathlib_file"][:-5] \
             if _f["mathlib_file"].endswith(".lean") else ""
+        if not _docs_path.startswith(_home_root22):
+            r22_ok = False
+            r22_detail.append(
+                f"{_f['id']}: docs path {_docs_path!r} does not "
+                f"start with its home root {_home_root22!r}")
         _docs = (f"https://leanprover-community.github.io/"
                  f"mathlib4_docs/{_docs_path}.html"
                  f"#{_f['mathlib_declaration']}")
@@ -2084,10 +2125,31 @@ try:
             r22_detail.append(f"{_f['id']}: GitHub permalink absent")
         if _docs not in html:
             r22_ok = False
-            r22_detail.append(f"{_f['id']}: docs link absent")
+            r22_detail.append(
+                f"{_f['id']}: slash-form docs link absent "
+                f"({_docs})")
         if _f["id"] not in html:
             r22_ok = False
             r22_detail.append(f"{_f['id']}: formal id absent")
+    _docs_urls22 = re.findall(
+        r"https://leanprover-community\.github\.io/mathlib4_docs/"
+        r"[^\s\"'<>]+", html)
+    _strict22 = re.compile(
+        r"^https://leanprover-community\.github\.io/mathlib4_docs/"
+        r"(Mathlib|Init)/[A-Za-z0-9_/]+\.html#[^\s\"'<>]+$")
+    for _u in _docs_urls22:
+        if not _strict22.match(_u):
+            r22_ok = False
+            r22_detail.append(
+                f"docs URL violates slash pattern: {_u}")
+    if re.search(r"mathlib4_docs/[A-Za-z0-9_]*\.[A-Za-z0-9_.]*"
+                 r"\.html", html):
+        r22_ok = False
+        r22_detail.append("dot-form mathlib4_docs URL present "
+                          "(404 regression)")
+    if not _docs_urls22:
+        r22_ok = False
+        r22_detail.append("no mathlib4_docs URLs found at all")
     _queue_rows22 = html.count('class="queue-row"')
     if _queue_rows22 != len(model["formal_proofs"]):
         r22_ok = False
@@ -2690,6 +2752,76 @@ try:
           if r26_detail else
           f"stepper+clusters+companion pass; synthetic30 f="
           f"{_synth_f26}")
+
+    # --- R27: Cycle 22 live-fix init-order refresh contract ---
+    # The v22 live test found the counter stuck at "Showing 0
+    # of 26" and the cluster chips missing: the wiring's
+    # script-eval applyFilters() ran before graph init, read a
+    # cluster summary over an empty pos, and poisoned the
+    # chips container with a detached element. R27 pins the
+    # fix contract in the shipped bytes and runs the Node
+    # init-order harness (cycle22-work/livefix/
+    # test_init_order.js), which evaluates the shipped graph
+    # block verbatim against a DOM stub in browser eval order
+    # and asserts counter/chips/mirror consistency pre-init,
+    # post-init, on cluster toggle, on search auto-expand,
+    # on filter change, and through the deferred-layout path.
+    # Honest limit: no pixel rendering on this VM — the live
+    # re-test remains the rendering authority.
+    r27_ok, r27_detail = True, []
+    def _need27(frag, label):
+        if frag not in html:
+            r27_detail.append(f"{label}: {frag!r} absent")
+    _need27("window.onClusterChange = function",
+            "wiring cluster-change callback")
+    _need27("function refreshGraphCount()",
+            "single counter refresh path")
+    _need27("if (!layout) return null;",
+            "clusterSummary pre-init readiness")
+    _need27("clustersEl.isConnected",
+            "chips container re-attach")
+    _need27("clusterChange: function()",
+            "graph cluster-change notifier")
+    if html.count("cb.clusterChange();") != 4:
+        r27_detail.append(
+            "cb.clusterChange() call sites "
+            f"{html.count('cb.clusterChange();')} != 4 "
+            "(loadLayout/applyVisibility/setFieldCollapsed/"
+            "expandFieldsFor)")
+    for _src27 in ("graph_v2.js", "graph_wiring.js"):
+        _src_text27 = (_HERE / _src27).read_text(encoding="utf-8")
+        if _src_text27 not in html:
+            r27_detail.append(
+                f"{_src27} not embedded verbatim in shipped "
+                "HTML (harness would test stale bytes)")
+    import shutil as _sh27
+    import subprocess as _sp27
+    _node27 = _sh27.which("node")
+    _harness27 = (_HERE.parent / "cycle22-work" / "livefix"
+                  / "test_init_order.js")
+    if not _node27:
+        r27_detail.append("node not on PATH for R27")
+    elif not _harness27.exists():
+        r27_detail.append("init-order harness missing")
+    else:
+        _r27 = _sp27.run(
+            [_node27, str(_harness27), str(HTML)],
+            capture_output=True, text=True)
+        if _r27.returncode != 0:
+            _fails27 = [ln for ln in _r27.stdout.splitlines()
+                        if ln.startswith("FAIL")]
+            r27_detail.append(
+                "init-order harness failed: "
+                + ("; ".join(_fails27[:4]) or
+                   (_r27.stdout + _r27.stderr)[-300:]))
+    if r27_detail:
+        r27_ok = False
+    check("R27 Cycle 22 live-fix init-order counter/cluster "
+          "refresh contract",
+          r27_ok, "; ".join(r27_detail[:6])
+          if r27_detail else
+          "counter/chips/mirror consistent pre+post init, "
+          "toggles/search/filter refresh, deferred layout ok")
 
 
 except Exception as exc:  # the suite fails with a named check, never crashes

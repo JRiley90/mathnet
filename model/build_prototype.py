@@ -195,7 +195,17 @@ def _github_url(f):
             f"blob/{_MATHLIB_REV}/{f['mathlib_file']}"
             f"#L{f['mathlib_line']}")
 def _docs_url(f):
-    _p = f["mathlib_file"][:-5].replace("/", ".")
+    # doc-gen4 serves module pages at SLASH paths for both
+    # Mathlib and Init (Lean core) modules — verified live
+    # 6 Dec 2026 (Cycle 22 live-fix): the dot form
+    # (Init.Data.Nat.Div.Basic.html) 404s, the slash form
+    # (Init/Data/Nat/Div/Basic.html#Nat.div_add_mod) serves.
+    # The docs site tracks the latest toolchain, so this link
+    # is a convenience; _github_url is the pinned,
+    # version-exact reference.
+    _p = f["mathlib_file"][:-5] \
+        if f["mathlib_file"].endswith(".lean") \
+        else f["mathlib_file"]
     return ("https://leanprover-community.github.io/mathlib4_docs/"
             f"{_p}.html#{f['mathlib_declaration']}")
 
@@ -3311,8 +3321,10 @@ _queue_html = (
     'theorem in the collection. “View in Lean” opens the exact '
     'declaration at the pinned revision MATHNET verified '
     'against (Mathlib fc4f59e…; Lean core declarations at '
-    'toolchain commit 611c117b…); “Docs” opens its '
-    'documentation page.</p></div>'
+    'toolchain commit 611c117b…); “Docs” opens the current '
+    'online documentation page for the declaration (the docs '
+    'site is unpinned — “View in Lean” is the version-exact '
+    'link).</p></div>'
     '<table class="queue-table"><thead><tr><th>Theorem</th>'
     '<th>Declaration</th><th>Axioms</th>'
     '<th>Latest run</th><th>State</th></tr></thead><tbody>'

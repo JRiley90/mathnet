@@ -919,6 +919,16 @@ check("T18 guided_paths resolve to model records",
 # later step is explicitly marked link="motivates" with an
 # explanatory note. Narrative motivation must never masquerade as
 # a dependency edge.
+# Cycle 22 live-fix (Gemini Cycle 23 catch): an intervening
+# concept step no longer resets the adjacency check — ThmA ->
+# concept -> ThmB is checked exactly like ThmA -> ThmB (tt edge
+# or motivates marker), AND each intervening concept step must
+# be a real prerequisite concept of the following theorem
+# (theorem->concept dependency edge), so a concept bridge is
+# made of the following theorem's actual tools, not set
+# dressing. A motivates-marked theorem step relaxes both (the
+# whole joint is declared motivational). Trailing concept steps
+# with no following theorem fail: they claim tools nobody uses.
 _t18b_bad = []
 if isinstance(_gp, list):
     _thm_id_by_node = {}
@@ -929,8 +939,13 @@ if isinstance(_gp, list):
                  for d in m["dependencies"]
                  if d.get("from_kind") == "theorem"
                  and d.get("to_kind") == "theorem"}
+    _tc_edges = {(d["from_id"], d["to_id"])
+                 for d in m["dependencies"]
+                 if d.get("from_kind") == "theorem"
+                 and d.get("to_kind") == "concept"}
     def _check_path_steps(_gid, _label, _steps):
         _prev_thm = None
+        _pending_concepts = []
         for _s in _steps or []:
             _node = _s.get("node") or _s.get("node_id") or ""
             _link = _s.get("link")
@@ -944,7 +959,9 @@ if isinstance(_gp, list):
                     "has no explanatory note")
             _thm = _thm_id_by_node.get(_node)
             if _thm is None:
-                _prev_thm = None
+                # Concept step: remember it for the concept-link
+                # check; the theorem adjacency is NOT reset.
+                _pending_concepts.append(_node)
                 continue
             if _prev_thm is not None:
                 if (_thm, _prev_thm) not in _tt_edges \
@@ -953,7 +970,21 @@ if isinstance(_gp, list):
                         f"{_gid} {_label}: adjacent theorems "
                         f"{_prev_thm} -> {_thm} have no "
                         "dependency edge and no motivates marker")
+            if _link != "motivates":
+                for _c in _pending_concepts:
+                    if (_thm, _c) not in _tc_edges:
+                        _t18b_bad.append(
+                            f"{_gid} {_label}: concept step "
+                            f"{_c!r} is not a prerequisite "
+                            f"concept of {_thm} (no "
+                            "theorem->concept edge)")
+            _pending_concepts = []
             _prev_thm = _thm
+        if _pending_concepts:
+            _t18b_bad.append(
+                f"{_gid} {_label}: trailing concept step(s) "
+                f"{_pending_concepts} not followed by a "
+                "theorem that uses them")
     for _g in _gp:
         _check_path_steps(_g.get("id"), "steps", _g.get("steps"))
         for _b in _g.get("branches") or []:

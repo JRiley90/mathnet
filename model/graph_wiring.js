@@ -211,6 +211,41 @@ function currentVisibleIds() {
   return visibleIdSetFor(searchedTheorems(visibleTheorems()));
 }
 
+/* The "Showing X of N theorems" counter, derived from the
+ * current filter/search state and — once the graph has a
+ * layout — its cluster summary (drawn vs hidden-in-cluster
+ * counts). Cycle 22 live-fix: before the graph initialises,
+ * clusterSummary() returns null (no layout yet, so no honest
+ * drawn count exists) and the counter falls back to the
+ * filter-visible count instead of printing the pre-init
+ * "Showing 0 of N" the live test caught. The graph calls
+ * window.onClusterChange after every layout load, visibility
+ * change and cluster toggle, so this counter is refreshed
+ * through one path and is never stale. */
+function refreshGraphCount() {
+  var count = document.getElementById('graph-count');
+  if (!count) return;
+  var vis = searchedTheorems(visibleTheorems());
+  var drawn = vis.length, hidden = 0;
+  if (window.MathnetGraph &&
+      typeof MathnetGraph.clusterSummary === 'function') {
+    var s = MathnetGraph.clusterSummary();
+    if (s) {
+      drawn = s.drawnTheorems;
+      hidden = s.hiddenInClusters;
+    }
+  }
+  count.textContent = 'Showing ' + drawn + ' of ' +
+    PROOFS.length + ' theorems' +
+    (hidden ? ' (' + hidden + ' in collapsed clusters)' : '') +
+    (_searchHits
+      ? ' matching “' + _searchQuery + '”' : '');
+}
+
+window.onClusterChange = function () {
+  refreshGraphCount();
+};
+
 function applyFilters() {
   var vis = searchedTheorems(visibleTheorems());
   var set = visibleIdSetFor(vis);
@@ -224,21 +259,7 @@ function applyFilters() {
     }));
   if (window.MathnetGraph)
     MathnetGraph.applyVisibility(Object.keys(set));
-  var count = document.getElementById('graph-count');
-  if (count) {
-    var drawn = vis.length, hidden = 0;
-    if (window.MathnetGraph &&
-        typeof MathnetGraph.clusterSummary === 'function') {
-      var s = MathnetGraph.clusterSummary();
-      drawn = s.drawnTheorems;
-      hidden = s.hiddenInClusters;
-    }
-    count.textContent = 'Showing ' + drawn + ' of ' +
-      PROOFS.length + ' theorems' +
-      (hidden ? ' (' + hidden + ' in collapsed clusters)' : '') +
-      (_searchHits
-        ? ' matching “' + _searchQuery + '”' : '');
-  }
+  refreshGraphCount();
 }
 
 ['filter-field', 'filter-technique', 'filter-strength',

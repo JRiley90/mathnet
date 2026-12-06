@@ -933,7 +933,17 @@ logs use the v2.0 labels; nothing in this backlog certifies itself.)
   desktop 0, narrow 2 — first non-zero narrow crossings at
   30; clusters are the mitigation path, routed inter-cluster
   bundles + the synthetic-100 (f)=405 residue keep this item
-  in progress. See cycle-22-log.md.
+  in progress. See cycle-22-log.md. Cycle 22 live-fix
+  (6 Dec 2026 evening): the v22 live test found the shipped
+  clusters unusable live — counter stuck at "Showing 0 of
+  26" (pre-init summary over empty pos, never refreshed)
+  and chips absent from the document (pre-init detached
+  container cached). Fixed disk-only with one refresh path
+  (onClusterChange after layout/visibility/toggle/expand,
+  pre-init counter fallback, container re-attach), guarded
+  by R27 + a Node init-order harness that reproduces both
+  defects on the pre-fix HTML; live re-test owed after
+  re-verification + upload. See cycle-22-log.md §10.
 - **Problem:** the desktop graph is a hand-searched 900×520
   packing; at 13 theorems the strengthened R13 metric (glyph
   boxes + margin + non-incident line crossings) already needs
