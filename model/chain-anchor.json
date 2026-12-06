@@ -19,14 +19,17 @@
   "ai_agents": 1
  },
  "prev_chain_tip_sha256": "5dda97330319b8711de0d80b378ef7975b80f09ee52f820607c41a799f9a6aab",
- "prev_chain_cumulative_sha256": "2289645297f0a225204c5719a9ffe8a449587b8ecbe0717cf9e26992db74099b",
+ "prev_chain_cumulative_sha256": "32d8ce8d6c1cb809af91ee7b66d6e4a856f82f29ad03280606ac040808d1967d",
  "prev_chain_length": 63,
  "tombstones_sha256": "3f7472b17ed6b2a126b620f2a385c752c673dcd3884312423954c8d50187b478",
  "environment_sha256": "844977ea1d7acd7ea3e3b8d439aa0994c450ffd05f42d5b6aa2231dff6a005a8",
  "tombstone_count": 1,
- "prev_tombstones_sha256": null,
- "prev_environment_sha256": null,
- "anchored_utc": "2026-12-05T23:23:47.877682+00:00",
+ "tombstone_hashes": [
+  "64ef62fe1cc5779b67b9c23605ceb4110d6adcd94ca72f96b8fbb1aaf3366424"
+ ],
+ "prev_tombstones_sha256": "3f7472b17ed6b2a126b620f2a385c752c673dcd3884312423954c8d50187b478",
+ "prev_environment_sha256": "844977ea1d7acd7ea3e3b8d439aa0994c450ffd05f42d5b6aa2231dff6a005a8",
+ "anchored_utc": "2026-12-05T23:55:32.335800+00:00",
  "anchored_by": "MN-AGT-000001",
- "anchor_reason": "Cycle 10, Gemini Cycle 9 pack discrepancy 1: MN-THM-000002 status_sources_note said four sources; v3 added MN-SRC-000015, so five"
+ "anchor_reason": "Cycle 12, Gemini Cycle 11 (b): anchor gains per-tombstone hashes (tombstone_hashes) so a tombstone swap with a kept count is caught by the prefix rule in check_anchor_history.py"
 }

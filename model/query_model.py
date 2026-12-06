@@ -3,13 +3,23 @@
 
 Usage: python3 query_model.py [model.json]
 Prints: every theorem with its MN- ID, and every dependency edge with its source.
-Exit 0 only if the list is complete: all 4 theorems and all 8 edges, each edge
-carrying a source reference that exists in the model.
+Exit 0 only if the list is complete: every theorem and every edge in the
+model is printed, each edge carrying a source reference that exists in
+the model. (Cycle 12: the old "exactly 4 theorems / exactly 8 edges"
+guards were hardcoded counts — they would fail the day theorem #5 is
+admitted. The counts are now derived from the model; the check is that
+the collection is non-empty and every edge resolves.)
 """
 import json
 import sys
+from pathlib import Path
 
-path = sys.argv[1] if len(sys.argv) > 1 else "mathnet-model-v1.json"
+_HERE = Path(__file__).resolve().parent
+# Cycle 12 (CI observation, runs #1–#4): the default used to be the
+# bare relative 'mathnet-model-v1.json', so the query only worked
+# from model/. It is now resolved from this file's own location, so
+# it works from ANY working directory.
+path = sys.argv[1] if len(sys.argv) > 1 else str(_HERE / "mathnet-model-v1.json")
 m = json.load(open(path))
 
 srcs = {s["id"]: s for s in m["sources"]}
@@ -41,10 +51,10 @@ for d in m["dependencies"]:
 print()
 print(f"Totals: {len(m['theorems'])} theorems, {len(m['dependencies'])} edges, "
       f"{sum(1 for d in m['dependencies'] if d['from_kind']=='theorem' and d['to_kind']=='theorem')} theorem→theorem edge(s)")
-if len(m["theorems"]) != 4:
-    print("FAIL: expected exactly 4 theorems"); sys.exit(1)
-if len(m["dependencies"]) != 8:
-    print("FAIL: expected exactly 8 edges"); sys.exit(1)
+if len(m["theorems"]) < 1:
+    print("FAIL: expected at least 1 theorem"); sys.exit(1)
+if len(m["dependencies"]) < 1:
+    print("FAIL: expected at least 1 edge"); sys.exit(1)
 if bad:
     print(f"FAIL: edges without a resolvable source: {bad}"); sys.exit(1)
-print("QUERY OK: complete correct list for all 4 theorems and all 8 edges.")
+print(f"QUERY OK: complete correct list for all {len(m['theorems'])} theorems and all {len(m['dependencies'])} edges.")

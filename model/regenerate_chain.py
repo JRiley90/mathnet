@@ -48,11 +48,17 @@ The anchor now carries tombstones_sha256, environment_sha256 and
 tombstone_count (a high-water mark in check_anchor_history.py
 rule 4: the count may never decrease — tombstones are
 append-only). test_model.py T10g recomputes those pins from the
-model. Residual limit (stated, not hidden): a tombstone SWAP
-(delete the real one, add a fake one, keep the count, re-anchor)
-still passes the automated checks — only the git diff (the
-tombstone content change) catches it, as with the fully
-self-consistent liar.
+model. Cycle 12 (Gemini Cycle 11 (b)): the anchor ALSO carries
+tombstone_hashes — one canonical SHA-256 per tombstone, in order
+— and check_anchor_history.py rule 4 asserts the HEAD list starts
+with the BASE list (prefix preservation). The old residual limit
+(a tombstone SWAP — delete the real one, add a fake one, keep the
+count, re-anchor — passing every automated check) is CLOSED by
+this: the whole-list hash moved with the re-anchor and the count
+never decreased, but the per-record hashes cannot be swapped
+silently. The remaining outer limit is unchanged: a liar who
+rewrites git history itself is caught only by review of that
+history, as with any fully self-consistent forgery.
 
 Usage:
   python3 regenerate_chain.py --reason "why the chain is changing"
@@ -268,7 +274,8 @@ def section_sha(model, key):
 def write_anchor(model_sha, chain, manifest, prev_tip, prev_length,
                  reason, prev_cumulative=None, prev_tombstones=None,
                  prev_environment=None, tombstones_sha=None,
-                 environment_sha=None, tombstone_count=None):
+                 environment_sha=None, tombstone_count=None,
+                 tombstone_hashes=None):
     anchor = {
         "anchor_version": 1,
         "model_file": "model/mathnet-model-v1.json",
@@ -284,6 +291,11 @@ def write_anchor(model_sha, chain, manifest, prev_tip, prev_length,
         "tombstones_sha256": tombstones_sha,
         "environment_sha256": environment_sha,
         "tombstone_count": tombstone_count,
+        # Cycle 12, Gemini Cycle 11 (b): one canonical SHA-256 per
+        # tombstone, in order. check_anchor_history.py rule 4
+        # asserts prefix preservation across commits, so a swap
+        # (delete real, add fake, keep count, re-anchor) is caught.
+        "tombstone_hashes": tombstone_hashes,
         "prev_tombstones_sha256": prev_tombstones,
         "prev_environment_sha256": prev_environment,
         "anchored_utc": datetime.now(timezone.utc).isoformat(),
@@ -329,8 +341,15 @@ def main():
                 MODEL_PATH.read_bytes()).hexdigest()
             tip = (model.get("revision_chain", []) or [{}])[-1].get(
                 "record_sha256")
+            # Cycle 12, Gemini Cycle 11 (b) Miss 2: the cumulative
+            # tip is checked here too — the old code checked the
+            # last-record tip, the model SHA, the tombstone/env pins
+            # and the count, but a wrong cumulative tip passed
+            # --verify-only alone (only T10f caught it).
+            _cum = cumulative_tip(model.get("revision_chain", []))
             anchor_ok = (anchor.get("model_sha256") == model_sha
                          and anchor.get("chain_tip_sha256") == tip
+                         and anchor.get("chain_cumulative_sha256") == _cum
                          and anchor.get("chain_length")
                          == len(model.get("revision_chain", []))
                          and anchor.get("tombstones_sha256")
@@ -338,10 +357,15 @@ def main():
                          and anchor.get("environment_sha256")
                          == section_sha(model, "environment")
                          and anchor.get("tombstone_count")
-                         == len(model.get("tombstones", [])))
+                         == len(model.get("tombstones", []))
+                         and anchor.get("tombstone_hashes")
+                         == [record_sha(t)
+                             for t in model.get("tombstones", [])])
             print(f"anchor: {'OK' if anchor_ok else 'FAIL'} — "
                   f"tip={str(anchor.get('chain_tip_sha256'))[:12]} "
                   f"model tip={str(tip)[:12]} "
+                  f"cumulative={str(anchor.get('chain_cumulative_sha256'))[:12]} "
+                  f"model cumulative={_cum[:12]} "
                   f"tombstones={str(anchor.get('tombstones_sha256'))[:12]} "
                   f"env={str(anchor.get('environment_sha256'))[:12]} "
                   f"tombstone_count={anchor.get('tombstone_count')}")
@@ -439,7 +463,9 @@ def main():
                           prev_environment=prev_environment,
                           tombstones_sha=section_sha(model, "tombstones"),
                           environment_sha=section_sha(model, "environment"),
-                          tombstone_count=len(model.get("tombstones", [])))
+                          tombstone_count=len(model.get("tombstones", [])),
+                          tombstone_hashes=[record_sha(t) for t in
+                                            model.get("tombstones", [])])
     ok, detail = verify_chain(model)
     print(f"revision_history v1 added to {len(touched)} record(s): "
           f"{touched}")

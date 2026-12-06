@@ -38,10 +38,13 @@ Tests (build fails — exit 1 — if any fails):
       and version == revision_history length; the chain tip, length,
       model SHA and manifest counts are pinned in the external
       chain-anchor file (T10f); the anchor ALSO pins the tombstones
-      list and environment block hashes and the tombstone count
-      (T10g, Cycle 10 — neither is a chain record, so the chain
+      list and environment block hashes, the tombstone count and the
+      per-tombstone hashes (T10g, Cycle 10; per-record hashes
+      Cycle 12 — neither section is a chain record, so the chain
       alone cannot catch a tombstone deletion bundled with a
-      chained-record edit and a re-anchor).
+      chained-record edit and a re-anchor; a tombstone SWAP with a
+      kept count is now caught by the prefix rule in
+      check_anchor_history.py).
   T11 Publication-reference integrity: every publication_reference
       entry is a resolvable MN-SRC key whose source has a canonical
       URL; a "present" peer-reviewed-publication claim must be
@@ -51,11 +54,12 @@ Tests (build fails — exit 1 — if any fails):
   T12 Latest-run freshness: lean-test/runs/latest.json exists, parses,
       and its result/SHAs cross-check against the model AND the
       Lean files on disk — a format-only 64-hex dummy SHA in the
-      model environment must FAIL; latest.json must match the run
-      record file it points at (T12f) and its OBSERVED toolchain /
-      Mathlib values (not only the pinned copies) must match the
-      model (T12g, Cycle 10); a missing Lean file fails by name,
-      never crashes the suite.
+      model environment must FAIL; latest.json must be byte-identical
+      to the run record file it points at (T12f, hardened Cycle 12 —
+      the old field comparison never checked lean_toolchain /
+      mathlib_rev) and its OBSERVED toolchain / Mathlib values (not
+      only the pinned copies) must match the model (T12g, Cycle 10);
+      a missing Lean file fails by name, never crashes the suite.
   T13 Statement/author/date integrity + dependency endpoints: every
       theorem's statement is non-empty and distinct, its author
       resolves to a contributor or 'unknown', its date is present;
@@ -73,7 +77,15 @@ import re
 import sys
 from pathlib import Path
 
-path = sys.argv[1] if len(sys.argv) > 1 else "mathnet-model-v1.json"
+_HERE = Path(__file__).resolve().parent
+# Cycle 12, Gemini Cycle 11 + CI observation (5 Dec 2026, runs
+# #1–#4 all failed the same way): the default model path used to be
+# the bare relative 'mathnet-model-v1.json', so the suite only worked
+# when run from model/ — CI runs `python3 model/test_model.py` from
+# the repo root and died with FileNotFoundError at this line. The
+# default is now resolved from this file's own location, so the suite
+# works from ANY working directory.
+path = sys.argv[1] if len(sys.argv) > 1 else str(_HERE / "mathnet-model-v1.json")
 m = json.load(open(path))
 fails = []
 
@@ -169,28 +181,36 @@ for p in m["proofs"]:
         ok = bool(v) and v["build_result"] == "success" and set(v["axioms"]) <= STD
         check(f"T6a {p['id']} dim3 present has a successful run, standard axioms", ok,
               f"run {d3['evidence_ref']}")
-    if p.get("formalisation"):
-        f = fmls.get(p["formalisation"])
-        # Cycle 10, Gemini Cycle 9 (c) Gap 1: T6b used to require
-        # verification_status == "verified" unconditionally, so
-        # flipping a formal proof to "failed" on a genuine Lean FAIL
-        # (which build_prototype.py step 12b REQUIRES before a FAIL
-        # build can ship) made T6b fail — a model-suite deadlock.
-        # A "failed" status is now lawful exactly when the latest
-        # run is FAIL and the owning proof's dimension 3 has been
-        # flipped to "absent" with it (spec §4.5 lifecycle). Any
-        # other combination — failed with a PASS/ERROR latest run,
-        # or failed while dimension 3 still reads "present" — fails.
-        _failed_ok = (bool(f) and f["verification_status"] == "failed"
-                      and _latest_result == "FAIL"
-                      and d3["value"] == "absent")
-        ok = (bool(f) and set(f["axioms_used"]) <= STD
-              and (f["verification_status"] == "verified" or _failed_ok))
-        check(f"T6b {p['id']} formalisation {p['formalisation']} verified, standard axioms"
-              + (" (failed on a FAIL latest run, dim3 absent)" if _failed_ok else ""),
-              ok,
-              f"status={f['verification_status'] if f else None} "
-              f"latest={_latest_result} dim3={d3['value']}")
+
+# T6b (Cycle 10, Gemini Cycle 9 (c) Gap 1; rewritten Cycle 12, Gemini
+# Cycle 11 (c) Defect 1): a formal proof flipped to "failed" is lawful
+# exactly when the latest run is FAIL and the owning proof's dimension
+# 3 has been flipped to "absent" with it (spec §4.5 lifecycle) — the
+# old unconditional "verified" requirement deadlocked the suite
+# against the flip step 12b requires. Any other combination — failed
+# with a PASS/ERROR latest run, or failed while dimension 3 still
+# reads "present" — fails.
+# Cycle 12: the loop iterates over formal_proofs and looks each one
+# up via its OWNING proof (prfs.get(f["proof_id"])). The old loop
+# iterated over proofs-with-formalisation, and MN-PRF-000010's
+# formalisation field points only at MN-FML-000004 — so MN-FML-000005
+# (same proof_id, the norm-form Pythagoras declaration) was NEVER
+# checked: flipping it to "failed" passed the suite silently. A
+# formal proof whose proof_id does not resolve fails by name.
+for f in m["formal_proofs"]:
+    _owner = prfs.get(f.get("proof_id", ""))
+    _od3 = (_owner or {}).get("evidence", {}).get(
+        "formal_lean_verification", {}).get("value")
+    _failed_ok = (bool(_owner) and f.get("verification_status") == "failed"
+                  and _latest_result == "FAIL" and _od3 == "absent")
+    _ok = (bool(_owner) and set(f.get("axioms_used", [])) <= STD
+           and (f.get("verification_status") == "verified" or _failed_ok))
+    check(f"T6b {f['id']} (proof {_owner['id'] if _owner else 'MISSING'}) "
+          f"verified, standard axioms"
+          + (" (failed on a FAIL latest run, dim3 absent)" if _failed_ok else ""),
+          _ok,
+          f"status={f.get('verification_status')} "
+          f"latest={_latest_result} dim3={_od3}")
 
 # T7 no NQE as content. The model's scope_note names "NQE Theorem 8.7" once,
 # explicitly to say it is EXCLUDED — that mention is allowed. What must be
@@ -367,34 +387,45 @@ nqe_tomb = [t for t in tombs if "8.7" in t.get("record", "")
             and t.get("removed_date") and t.get("reason")]
 check("T10e dated tombstone for the intentional NQE 8.7 removal",
       bool(nqe_tomb), f"{len(tombs)} tombstone(s)")
-# T10g (Cycle 10, Gemini Cycle 9 (b)4): tombstones + environment are
-# pinned in the anchor. They are NOT chain records, so T10d cannot
-# see them: a tombstone deletion bundled with a chained-record edit
-# and a proper re-anchor used to pass every check (the cumulative
-# tip moves on the chained edit, so the anchor-history rules saw a
-# normal extension). The anchor now pins the canonical hashes of
-# both sections plus the tombstone count; the count is a high-water
-# mark in check_anchor_history.py (rule 4) — tombstones are
-# append-only, so a decrease is a deletion. A tombstone SWAP
-# (delete the real one, add a fake one, keep the count) still
-# passes the automated checks — only the git diff catches it;
-# that residual limit is recorded in cycle-10-log.md, not hidden.
+# T10g (Cycle 10, Gemini Cycle 9 (b)4; hardened Cycle 12, Gemini
+# Cycle 11 (b)): tombstones + environment are pinned in the anchor.
+# They are NOT chain records, so T10d cannot see them: a tombstone
+# deletion bundled with a chained-record edit and a proper re-anchor
+# used to pass every check (the cumulative tip moves on the chained
+# edit, so the anchor-history rules saw a normal extension). The
+# anchor now pins the canonical hashes of both sections plus the
+# tombstone count; the count is a high-water mark in
+# check_anchor_history.py (rule 4) — tombstones are append-only, so
+# a decrease is a deletion. Cycle 12: the anchor ALSO pins the
+# per-tombstone hashes (tombstone_hashes), and rule 4 asserts prefix
+# preservation — a tombstone SWAP (delete the real one, add a fake
+# one, keep the count, re-anchor) used to pass because the whole-list
+# hash moved with the re-anchor and the count never decreased; the
+# per-record hashes cannot be swapped silently. The old residual
+# limit is closed by this check (cycle-12-log.md).
 try:
     _anchor_g = json.loads(_anchor_path.read_text(encoding="utf-8"))
     _tomb_sha = hashlib.sha256(
         _canon(m.get("tombstones", []))).hexdigest()
     _env_sha = hashlib.sha256(_canon(m.get("environment", {}))).hexdigest()
-    check("T10g anchor pins tombstones + environment hashes and tombstone count",
+    _tomb_hashes = [hashlib.sha256(_canon(t)).hexdigest() for t in tombs]
+    check("T10g anchor pins tombstones + environment hashes, tombstone "
+          "count and per-tombstone hashes",
           _anchor_g.get("tombstones_sha256") == _tomb_sha
           and _anchor_g.get("environment_sha256") == _env_sha
-          and _anchor_g.get("tombstone_count") == len(tombs),
+          and _anchor_g.get("tombstone_count") == len(tombs)
+          and _anchor_g.get("tombstone_hashes") == _tomb_hashes,
           f"anchor tombstones={str(_anchor_g.get('tombstones_sha256'))[:12]} "
           f"current={_tomb_sha[:12]} anchor env="
           f"{str(_anchor_g.get('environment_sha256'))[:12]} current="
           f"{_env_sha[:12]} anchor count="
-          f"{_anchor_g.get('tombstone_count')} actual={len(tombs)}")
+          f"{_anchor_g.get('tombstone_count')} actual={len(tombs)} "
+          f"anchor tombstone_hashes="
+          f"{[str(h)[:8] for h in (_anchor_g.get('tombstone_hashes') or [])]} "
+          f"current={[h[:8] for h in _tomb_hashes]}")
 except (OSError, ValueError) as _e:
-    check("T10g anchor pins tombstones + environment hashes and tombstone count",
+    check("T10g anchor pins tombstones + environment hashes, tombstone "
+          "count and per-tombstone hashes",
           False, f"anchor unreadable: {_e}")
 
 # T11 publication-reference integrity
@@ -468,27 +499,32 @@ if _latest is not None:
               and bool(_disk_sha),
               f"latest={str(_lat_env.get(_field))[:12]} "
               f"model={str(_env.get(_field))[:12]} disk={_disk_sha[:12]}")
-    # T12f (Cycle 8, Gemini Cycle 7 (a)): latest.json must match the
-    # run record file it points at — a latest.json edited to claim a
-    # PASS the run record does not show must fail.
-    try:
-        _run_rec = json.loads(
-            (_repo_root / "lean-test" / "runs" / _run_file).read_text(
-                encoding="utf-8"))
-        _run_env = _run_rec.get("environment", {})
-        check("T12f latest.json matches runs/<run_file> on disk",
-              _run_rec.get("result") == _latest.get("result")
-              and _run_rec.get("run_finished_utc")
-              == _latest.get("run_finished_utc")
-              and _run_env.get("verify_file_sha256")
-              == _lat_env.get("verify_file_sha256")
-              and _run_env.get("test_file_sha256")
-              == _lat_env.get("test_file_sha256"),
-              f"run file result={_run_rec.get('result')} "
-              f"latest result={_latest.get('result')}")
-    except (OSError, ValueError) as _e:
-        check("T12f latest.json matches runs/<run_file> on disk",
-              False, f"run record unreadable ({_run_file}): {_e}")
+    # T12f (Cycle 8, Gemini Cycle 7 (a); hardened Cycle 12, Gemini
+    # Cycle 11 (b) Miss 1): latest.json must be BYTE-IDENTICAL to
+    # the run record file it points at. The old field comparison
+    # (result, run_finished_utc, verify_file_sha256,
+    # test_file_sha256) let a forged latest.json with mismatched
+    # lean_toolchain / mathlib_rev pass, because those fields were
+    # never compared. write_record() writes the same serialised
+    # text to both files, so byte equality is the correct
+    # invariant — any field difference is a byte difference. A
+    # missing run_file fails by name, never crashes the suite.
+    if not _run_file:
+        check("T12f latest.json is byte-identical to runs/<run_file> on disk",
+              False, "latest.json has no run_file")
+    else:
+        try:
+            _run_bytes = (_repo_root / "lean-test" / "runs"
+                          / _run_file).read_bytes()
+            _latest_bytes = _latest_path.read_bytes()
+            _run_sha = hashlib.sha256(_run_bytes).hexdigest()
+            _latest_sha = hashlib.sha256(_latest_bytes).hexdigest()
+            check("T12f latest.json is byte-identical to runs/<run_file> on disk",
+                  _run_sha == _latest_sha,
+                  f"run file sha={_run_sha[:12]} latest sha={_latest_sha[:12]}")
+        except OSError as _e:
+            check("T12f latest.json is byte-identical to runs/<run_file> on disk",
+                  False, f"run record unreadable ({_run_file}): {_e}")
     # T12g (Cycle 8, Gemini Cycle 7 (a); hardened Cycle 10, Gemini
     # Cycle 9 (a)/(b)2): latest.json toolchain and Mathlib values
     # must match the model pins — the OBSERVED values, not only the
@@ -542,9 +578,9 @@ for d in m["dependencies"]:
           f"{d['from_kind']}:{d['from_id']} -> {d['to_kind']}:{d['to_id']}")
 
 # T14 model<->Lean declaration binding (Cycle 8, Gemini Cycle 7 (e)):
-# the five formal_proofs records' mathlib_declaration values must be
-# exactly the five declarations VerifyClassics.lean prints axioms
-# for. Otherwise the pipeline could verify one set of theorems while
+# the formal_proofs records' mathlib_declaration values must be
+# exactly the declarations VerifyClassics.lean prints axioms for.
+# Otherwise the pipeline could verify one set of theorems while
 # the model claims another. The pipeline (verify_pipeline.py v6)
 # derives its EXPECTED_DECLS from the model the same way, so the
 # binding is enforced on both sides.
@@ -554,6 +590,11 @@ for d in m["dependencies"]:
 # block comment (/- ... -/) or line comment must not count as a
 # declaration. The stripper honours nesting and string literals,
 # mirroring verify_pipeline.strip_comments.
+# Cycle 12: the expected count is derived from the model
+# (len(formal_proofs) >= 1) instead of the hardcoded 5 — the
+# equality with the Lean declarations already enforces the count,
+# and a hardcoded 5 would break the suite the day theorem #5 is
+# admitted.
 def _strip_lean_comments(text):
     out = []
     i, n = 0, len(text)
@@ -614,7 +655,7 @@ _fml_decls = sorted(f.get("mathlib_declaration")
                     for f in m["formal_proofs"])
 check("T14 formal_proofs mathlib_declaration == VerifyClassics.lean "
       "#print axioms declarations",
-      _lean_decls == _fml_decls and len(_fml_decls) == 5
+      _lean_decls == _fml_decls and len(_fml_decls) >= 1
       and all(_fml_decls),
       f"lean={_lean_decls} model={_fml_decls}" if not _vc_err else _vc_err)
 

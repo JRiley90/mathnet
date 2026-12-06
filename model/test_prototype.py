@@ -7,7 +7,7 @@ restoration behaviour, or how the page renders (that is MN-BL-03,
 blocked — it needs a browser task). R5/R6/R6b are code-presence
 checks, honestly labelled as such. Run against a generated prototype:
 
-  python3 test_prototype.py [generated-prototype-v11.html] [mathnet-model-v1.json]
+  python3 test_prototype.py [generated-prototype-v12.html] [mathnet-model-v1.json]
 
 Exit 0 only if every check passes; exit 1 otherwise, with the failing
 check named. No model file, prototype HTML or GitHub state is changed
@@ -15,7 +15,7 @@ by this script — it only reads them. The suite never crashes: a
 malformed input fails with a named check, never a traceback.
 
 Checks (backlog MN-BL-02):
-  R1  Exactly 4 theorems, with MN- IDs matching the model.
+  R1  Theorem count matches the model, with MN- IDs matching the model.
   R2  0 "NQE" / "Theorem 8.7" / "Jensen" strings in the page
       (case-insensitive).
   R3  Dependency edges: count derived from the model, every endpoint
@@ -38,7 +38,7 @@ Checks (backlog MN-BL-02):
       dependency edges + theorem->theorem count, formal proofs,
       verification runs).
   R8  LEVELS visit arrays and POS (actually parsed, not substring
-      search) contain all 4 theorem legacy ids; no duplicate MN- IDs
+      search) contain all theorem legacy ids; no duplicate MN- IDs
       or proof ids in PROOFS.
   R9  Footer surfaces the latest Lean verification re-run from
       lean-test/runs/latest.json — result, run file, run_finished_utc
@@ -58,8 +58,13 @@ Checks (backlog MN-BL-02):
       run_finished_utc (Cycle 10 — the Cycle 8 tightening claimed
       this but only ever checked the wording group). The footer
       qualification note must be present iff the latest run is not
-      PASS. If latest.json is missing, malformed or SHA-mismatched,
-      R9 FAILS (the generator refuses to ship in that case — see
+      PASS. In the FAIL state the banner and the footer note must
+      say the per-proof "Formal Lean verification" rows read
+      "absent" and must NOT claim "present" rows exist (Cycle 12 —
+      there are none: the generator refuses a FAIL build until every
+      formalised proof's dimension 3 is "absent"). If latest.json
+      is missing, malformed or SHA-mismatched, R9 FAILS (the
+      generator refuses to ship in that case — see
       build_prototype.py step 12b).
   R10 checkTag matches the model (Cycle 10): a PROOFS entry's
       checkTag is "lean" iff its main proof's dimension 3
@@ -71,8 +76,15 @@ import re
 import sys
 from pathlib import Path
 
-HTML = sys.argv[1] if len(sys.argv) > 1 else "generated-prototype-v11.html"
-MODEL = sys.argv[2] if len(sys.argv) > 2 else "mathnet-model-v1.json"
+_HERE = Path(__file__).resolve().parent
+# Cycle 12 (CI observation, runs #1–#4): the defaults used to be
+# bare relative paths, so the suite only worked when run from
+# model/ — CI runs `python3 model/test_prototype.py` from the repo
+# root and died with "cannot read html/model". The defaults are now
+# resolved from this file's own location, so the suite works from
+# ANY working directory.
+HTML = sys.argv[1] if len(sys.argv) > 1 else str(_HERE / "generated-prototype-v12.html")
+MODEL = sys.argv[2] if len(sys.argv) > 2 else str(_HERE / "mathnet-model-v1.json")
 
 DIM_LABELS = [
     "Established literature proof",
@@ -150,10 +162,14 @@ try:
     legacy_ids = set(legacy.values())
     concept_ids = {c["id"] for c in concepts if isinstance(c, dict)}
 
-    # --- R1: exactly 4 theorems, MN- IDs match the model ---
+    # --- R1: theorem count matches the model, MN- IDs match the model ---
+    # Cycle 12: the count is derived from the model, never hardcoded
+    # (the old `len(proofs) == 4` would break the suite the day
+    # theorem #5 is admitted).
     mn_ids = [p.get("mnId") if isinstance(p, dict) else None for p in proofs]
-    check("R1 exactly 4 theorems with MN- IDs matching the model",
-          len(proofs) == 4 and sorted(mn_ids) == sorted(model_thm_ids),
+    check("R1 theorem count matches the model, MN- IDs match the model",
+          len(proofs) == len(model["theorems"])
+          and sorted(mn_ids) == sorted(model_thm_ids),
           f"{len(proofs)} proofs, mnIds={mn_ids}, model={model_thm_ids}")
 
     # --- R2: forbidden strings absent (case-insensitive) ---
@@ -234,8 +250,9 @@ try:
             r4_ok = False
             r4_detail.append(f"{p.get('mnId')}: page values {values} != model {expected}")
     check("R4 evidence 5 rows per proof, labels + values match model",
-          r4_ok and len(proofs) == 4,
-          "; ".join(r4_detail) if r4_detail else "4 proofs x 5 rows, values match model")
+          r4_ok and len(proofs) == len(model["theorems"]),
+          "; ".join(r4_detail) if r4_detail else
+          f"{len(proofs)} proofs x 5 rows, values match model")
 
     # --- R5: back-nav + scroll-restoration CODE present (code-presence only) ---
     needles = [
@@ -294,7 +311,7 @@ try:
         for visit in re.findall(r"visit:\[([^\]]*)\]", levels_m.group(1)):
             visit_ids |= set(re.findall(r'"([^"]+)"', visit))
         levels_ok = legacy_ids <= visit_ids
-    check("R8 LEVELS visit arrays + POS (parsed) contain all 4 theorem legacy ids",
+    check("R8 LEVELS visit arrays + POS (parsed) contain all theorem legacy ids",
           levels_ok and pos_ok,
           f"POS ids={sorted(pos_ids)} visit ids={sorted(visit_ids)} "
           f"legacy={sorted(legacy_ids)}")
@@ -397,11 +414,36 @@ try:
                  and note_m.group(1) == "did not pass")
                 or (run_result == "FAIL"
                     and note_m.group(1) == "FAILED"))
+        # Cycle 12, Gemini Cycle 11 (c) Defect 2: in the FAIL state
+        # the banner and the footer note must say the per-proof
+        # "Formal Lean verification" rows read "absent" and must NOT
+        # claim "present" rows exist — there are none (the generator
+        # refuses a FAIL build until every formalised proof's
+        # dimension 3 is "absent"). The ERROR wording keeps its
+        # "present" rows claim: in the ERROR state the proofs still
+        # claim verified and the rows really are on the page.
+        fail_text_ok = True
+        fail_text_detail = ""
+        if run_result == "FAIL":
+            banner_full_m = re.search(
+                r'<div id="lean-check-banner"[^>]*>(.*?)</div>',
+                html, re.S)
+            banner_full = banner_full_m.group(1) if banner_full_m else ""
+            note_full_m = re.search(
+                r"Note: the latest re-run FAILED —(.*?)</em>",
+                html, re.S)
+            note_full = note_full_m.group(0) if note_full_m else ""
+            fail_text_ok = ("absent" in banner_full
+                            and "present" not in banner_full
+                            and "absent" in note_full
+                            and "present" not in note_full)
+            fail_text_detail = (f"FAIL banner text={'OK' if ('absent' in banner_full and 'present' not in banner_full) else 'WRONG'}; "
+                                f"FAIL footer note text={'OK' if ('absent' in note_full and 'present' not in note_full) else 'WRONG'}")
         if (fm9 and fm9.group(1) == run_result
                 and fm9.group(2) == run_file
                 and fm9.group(3) == run_when
                 and lat_sha.startswith(fm9.group(4))
-                and banner_ok and note_ok):
+                and banner_ok and note_ok and fail_text_ok):
             r9_ok = True
             r9_detail = (f"footer shows {run_result} — {run_file} "
                          f"({run_when}, sha {fm9.group(4)}…); "
@@ -420,7 +462,8 @@ try:
                          f"footer note={'present' if note_m else 'absent'} "
                          f"(required iff not PASS); still-verified proofs="
                          f"{still_verified}; dim3 still present="
-                         f"{dim3_present}")
+                         f"{dim3_present}"
+                         + (f"; {fail_text_detail}" if fail_text_detail else ""))
     except (OSError, ValueError) as e:
         r9_detail = f"latest.json unreadable or mismatched ({latest_path}): {e}"
     check("R9 footer latest Lean re-run matches latest.json exactly "
@@ -454,9 +497,9 @@ try:
                 f"{main['evidence']['formal_lean_verification']['value']})")
     check("R10 checkTag matches the model (lean iff formal Lean "
           "verification present, else none)",
-          r10_ok and len(proofs) == 4,
+          r10_ok and len(proofs) == len(model["theorems"]),
           "; ".join(r10_detail) if r10_detail else
-          "4 proofs, checkTag derived from dim3")
+          f"{len(proofs)} proofs, checkTag derived from dim3")
 except Exception as exc:  # the suite fails with a named check, never crashes
     check("suite_error", False, f"{type(exc).__name__}: {exc}")
 

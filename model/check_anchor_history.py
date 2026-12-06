@@ -36,7 +36,15 @@ Rules (exit 1 with a named failure otherwise):
      must go through a dated tombstone record, which keeps the
      record in the collection — so a decrease is a silent deletion,
      and it fails. Tombstones themselves are append-only, so a
-     tombstone_count decrease is a tombstone deletion.
+     tombstone_count decrease is a tombstone deletion. Cycle 12:
+     the per-tombstone hashes (anchor tombstone_hashes) must also
+     be prefix-preserved — the HEAD list must start with the BASE
+     list. A SWAP (delete the real tombstone, add a fake one, keep
+     the count, re-anchor) used to pass every check, because the
+     whole-list hash moved with the re-anchor and the count never
+     decreased; the per-record hashes cannot be swapped silently.
+     A base anchor that predates the Cycle 12 pins has no such
+     field, so that sub-check is skipped for that transition only.
   5. If the anchor changed, its model_sha256 must equal the HEAD
      model SHA-256 (rule 1 covers this too, stated twice on purpose).
 
@@ -74,9 +82,14 @@ def sha256_file(path):
 
 
 def git_show(ref, rel):
-    """File contents at a git ref, or None if the ref/file is absent."""
+    """File contents at a git ref, or None if the ref/file is absent.
+
+    Cycle 12: git runs with cwd at the repo root (this file's
+    parent's parent), so the tool works from ANY working directory
+    — CI runs it from the repo root, local runs from model/."""
     p = subprocess.run(["git", "show", f"{ref}:{rel}"],
-                       capture_output=True, text=True)
+                       capture_output=True, text=True,
+                       cwd=str(HERE.parent))
     if p.returncode != 0:
         return None
     return p.stdout
@@ -91,7 +104,8 @@ def git_ref_exists(ref):
     skipped every history rule.
     """
     p = subprocess.run(["git", "cat-file", "-e", f"{ref}^{{commit}}"],
-                       capture_output=True, text=True)
+                       capture_output=True, text=True,
+                       cwd=str(HERE.parent))
     return p.returncode == 0
 
 
@@ -256,6 +270,23 @@ def main(argv):
         fails.append(f"tombstone_count decreased: {base_tc} -> {head_tc} "
                      f"— a tombstone was deleted; tombstones are "
                      f"append-only")
+    # Cycle 12, Gemini Cycle 11 (b): tombstone_hashes are
+    # append-only — the HEAD list must start with the BASE list.
+    # A swap (delete the real tombstone, add a fake one, keep the
+    # count, re-anchor) used to pass every check: the whole-list
+    # hash moved with the re-anchor and the count never decreased.
+    # The per-record hashes cannot be swapped silently — the base
+    # hashes must survive as a prefix of the head hashes. A base
+    # anchor that predates the Cycle 12 pins has no such field, so
+    # the check is skipped for that transition only.
+    base_hashes = base_anchor.get("tombstone_hashes")
+    head_hashes = head_anchor.get("tombstone_hashes")
+    if isinstance(base_hashes, list) and isinstance(head_hashes, list):
+        if head_hashes[:len(base_hashes)] != base_hashes:
+            fails.append("tombstone_hashes prefix broken: HEAD hashes do "
+                         "not start with the BASE hashes — a tombstone "
+                         "was swapped or removed; tombstones are "
+                         "append-only")
 
     print(f"base={base_ref} model_changed={model_changed} "
           f"anchor_changed={anchor_changed} "

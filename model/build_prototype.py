@@ -8,7 +8,7 @@ as the template.
 
   python3 build_prototype.py
 
-Writes: generated-prototype-v11.html (next to this file)
+Writes: generated-prototype-v12.html (next to this file)
 Rules:
   * The model is the source of truth for PROOFS / CONCEPTS / EDGES / POS /
     SHORT_LABEL / LEVELS. The template HTML is never hand-edited.
@@ -44,6 +44,16 @@ Rules:
     iff present, else "none") instead of hardcoding "lean", so a
     flipped proof no longer appears under the page's Lean filter
     or with a Lean badge.
+  * Cycle 12: all data paths resolve from this file's own location
+    (CWD-independent — CI runs the generator from the repo root,
+    and the bare relative paths used to die there); the footer
+    model counts are derived from the model, never hardcoded, so
+    admitting theorem #5 does not break the build; and the FAIL
+    banner / footer note no longer claim "Formal Lean
+    verification: present" rows exist — in the FAIL state there
+    are none (step 12b refuses to build until every formalised
+    proof's dimension 3 reads "absent"), so the wording now says
+    the rows read "absent".
 """
 import datetime
 import hashlib
@@ -51,10 +61,16 @@ import json
 import os
 import re
 import sys
+from pathlib import Path
 
-MODEL = "mathnet-model-v1.json"
-TEMPLATE = "../../../your_files/mathnet-mathematical-intelligence-network/mathnet-mathematical-intelligence-network.html"
-OUT = "generated-prototype-v11.html"
+_HERE = Path(__file__).resolve().parent
+# Cycle 12 (CI observation, runs #1–#4): MODEL / TEMPLATE / OUT used
+# to be bare relative paths, so the generator only worked when run
+# from model/. They are now resolved from this file's own location,
+# so the generator works from ANY working directory.
+MODEL = str(_HERE / "mathnet-model-v1.json")
+TEMPLATE = str((_HERE / "../../../your_files/mathnet-mathematical-intelligence-network/mathnet-mathematical-intelligence-network.html").resolve())
+OUT = "generated-prototype-v12.html"
 
 m = json.load(open(MODEL))
 html = open(TEMPLATE).read()
@@ -136,6 +152,24 @@ def proof_js(t):
         "aiDetail": ai_detail,
     }
     return "  " + json.dumps(obj, ensure_ascii=False) + ","
+
+
+def _counts_paragraph():
+    """The footer Data model paragraph, with counts derived from the
+    model — never hardcoded (Cycle 12, Gemini Cycle 11 (e)2). The
+    old text said "4 theorems, 12 proof records, 8 dependency edges
+    (1 theorem→theorem), 5 formal proofs, 6 verification runs" in
+    three places; admitting theorem #5 would have broken the build
+    (step 12b asserts the paragraph is present) and the suite (R7
+    already derives its expected counts from the model)."""
+    _tt = len([d for d in m["dependencies"]
+               if d["from_kind"] == "theorem" and d["to_kind"] == "theorem"])
+    return (f"<p>Data model: <strong>mathnet-model-v1.json</strong> — "
+            f"{len(m['theorems'])} theorems, {len(m['proofs'])} proof records, "
+            f"{len(m['dependencies'])} dependency edges ({_tt} theorem→theorem), "
+            f"{len(m['formal_proofs'])} formal proofs, "
+            f"{len(m['verification_runs'])} verification runs. The model is the source "
+            f"of truth; this page is generated from it.</p>")
 
 
 def patch_once(old, new, label):
@@ -270,7 +304,7 @@ patch_once_idempotent(
 # Idempotent: already applied in the v5 export.
 patch_once_idempotent(
     "<p>Access to browse the proven collection is free — <strong>£0</strong>. No paid tier is on sale in this prototype, and no price is quoted anywhere until pricing is properly researched.</p>",
-    "<p>Access to browse the proven collection is free — <strong>£0</strong>. No paid tier is on sale in this prototype, and no price is quoted anywhere until pricing is properly researched.</p>\n    <p>Data model: <strong>mathnet-model-v1.json</strong> — 4 theorems, 12 proof records, 8 dependency edges (1 theorem→theorem), 5 formal proofs, 6 verification runs. The model is the source of truth; this page is generated from it.</p>",
+    "<p>Access to browse the proven collection is free — <strong>£0</strong>. No paid tier is on sale in this prototype, and no price is quoted anywhere until pricing is properly researched.</p>\n    " + _counts_paragraph(),
     "footer model note")
 
 # ---- 10. Scroll restoration on Back (§19.3 fix, build v6) ----
@@ -446,55 +480,62 @@ if _res == "FAIL":
         sys.exit(1)
 html = re.sub(r"\n    <p>Latest Lean verification re-run:.*?</p>", "", html,
               flags=re.S)
-_data_model_p = ("<p>Data model: <strong>mathnet-model-v1.json</strong> — 4 theorems, "
-                 "12 proof records, 8 dependency edges (1 theorem→theorem), "
-                 "5 formal proofs, 6 verification runs. The model is the source "
-                 "of truth; this page is generated from it.</p>")
+_data_model_p = _counts_paragraph()
 assert _data_model_p in html, "footer Data model paragraph missing — cannot add latest-run line"
 if _res != "PASS":
     # Per-result wording (Cycle 8): ERROR is "unconfirmed" (the check
     # did not complete); FAIL is "FAILED" (the proof is refuted) and is
     # only reachable here once every affected formal proof has already
     # been flipped to failed (see the refusal above).
+    # Cycle 12, Gemini Cycle 11 (c) Defect 2: the FAIL banner and
+    # footer note used to say the per-proof "Formal Lean
+    # verification: present" rows record the MN-VRF history — false
+    # in the FAIL state, because step 12b refuses to build until
+    # every formalised proof's dimension 3 reads "absent", so there
+    # ARE no "present" rows on the page. The FAIL wording now says
+    # the rows read "absent". The ERROR wording is unchanged — in
+    # the ERROR state the proofs still claim verified and the
+    # "present" rows really are on the page.
+    _n_vrf = len(m['verification_runs'])
     if _res == "FAIL":
         _banner_status = "verification FAILED"
-        _footer_note = (" <em>Note: the latest re-run FAILED — the 6 "
+        _banner_tail = (" The per-proof “Formal Lean verification” rows "
+                        "below now read “absent” — every affected formal "
+                        "proof has already been flipped to failed.")
+        _footer_note = (f" <em>Note: the latest re-run FAILED — the {_n_vrf} "
                         "verification runs above are the recorded MN-VRF "
                         "records, not the latest re-run outcome; every "
                         "affected formal proof has already been flipped "
                         "to failed, and the per-proof “Formal Lean "
-                        "verification: present” rows record that same "
-                        "MN-VRF history.</em></p>")
+                        "verification” rows below now read “absent”.</em></p>")
     else:  # ERROR
         _banner_status = "verification status unconfirmed"
-        _footer_note = (" <em>Note: the latest re-run did not pass — the 6 "
+        _banner_tail = (" The per-proof “Formal Lean verification: present” "
+                        "rows below record the MN-VRF history, not this "
+                        "latest re-run.")
+        _footer_note = (f" <em>Note: the latest re-run did not pass — the {_n_vrf} "
                         "verification runs above are the recorded MN-VRF "
                         "records, not the latest re-run outcome; per-proof "
                         "“Formal Lean verification: present” rows record "
                         "that same MN-VRF history.</em></p>")
-    # Qualify the footer count: the 6 verification runs are the
+    # Qualify the footer count: the verification runs are the
     # recorded MN-VRF records, not the latest re-run's outcome.
     _data_model_p = _data_model_p.replace("</p>", _footer_note, 1)
     _banner = (f'<div id="lean-check-banner" style="background:#8a1f1f;color:#fff;'
                f'padding:14px 18px;font-weight:bold;font-size:1.05rem;">'
                f"Latest automated Lean check: <strong>{_res}</strong> ({_when}) "
-               f"— {_banner_status}. The per-proof “Formal Lean "
-               f"verification: present” rows below record the MN-VRF history, "
-               f"not this latest re-run.</div>")
+               f"— {_banner_status}.{_banner_tail}</div>")
     assert html.count("<body>") == 1, "expected exactly one <body> tag"
     html = html.replace("<body>", "<body>\n    " + _banner, 1)
 # Insert the (possibly qualified) Data model paragraph + latest-run line.
-_plain_p = ("<p>Data model: <strong>mathnet-model-v1.json</strong> — 4 theorems, "
-            "12 proof records, 8 dependency edges (1 theorem→theorem), "
-            "5 formal proofs, 6 verification runs. The model is the source "
-            "of truth; this page is generated from it.</p>")
+_plain_p = _counts_paragraph()
 assert _plain_p in html, "footer Data model paragraph missing — cannot add latest-run line"
 html = html.replace(_plain_p, _data_model_p + "\n    " + _latest_line, 1)
 
-open(OUT + ".tmp", "w").write(html)
+open(_HERE / (OUT + ".tmp"), "w").write(html)
 print(f"WROTE {OUT}.tmp ({len(html.encode('utf-8'))} bytes; {len(html)} chars)")
 print("Checks:")
-print("  MN ids present:", sum(1 for t in m['theorems'] if t['id'] in html), "/ 4")
+print("  MN ids present:", sum(1 for t in m['theorems'] if t['id'] in html), f"/ {len(m['theorems'])}")
 print("  theorem->theorem edge present:", '["sqrt2","pythagoras","depends on"' in html)
 print("  'NQE' mentions:", html.count("NQE"), "| 'Theorem 8.7' mentions:", html.count("Theorem 8.7"))
 print("  back-nav fix present:", "detailOrigin" in html and "Back to Graph" in html)
@@ -509,17 +550,20 @@ print("  detailOrigin occurrences:", html.count("detailOrigin"))
 # as if shipped. (CI / pre-commit wiring is a future item, MN-BL-13,
 # not claimed done.)
 import subprocess as _subprocess
+# Cycle 12: run the suite from this file's directory, so the
+# generator works from ANY working directory (CI runs it from the
+# repo root, where a bare "test_prototype.py" would not resolve).
 _suite = _subprocess.run([sys.executable, "test_prototype.py", OUT + ".tmp"],
-                         capture_output=True, text=True)
+                         capture_output=True, text=True, cwd=str(_HERE))
 print(_suite.stdout, end="")
 if _suite.returncode != 0:
     print(_suite.stderr, end="", file=sys.stderr)
     try:
-        os.remove(OUT + ".tmp")
+        os.remove(_HERE / (OUT + ".tmp"))
     except OSError:
         pass
     print("GENERATOR FAIL: generated-HTML test suite (MN-BL-02) failed — broken output NOT shipped; previous output untouched.")
     sys.exit(1)
-os.replace(OUT + ".tmp", OUT)
+os.replace(_HERE / (OUT + ".tmp"), _HERE / OUT)
 print(f"SHIPPED {OUT}")
 print("Generated-HTML test suite (MN-BL-02) PASS on generated output.")
