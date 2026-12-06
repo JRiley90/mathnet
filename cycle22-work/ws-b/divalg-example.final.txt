@@ -1,0 +1,14 @@
+example (m n : ℕ) (hn : 0 < n) :
+    ∃ q r : ℕ, m = n * q + r ∧ r < n ∧
+      ∀ q' r' : ℕ, m = n * q' + r' → r' < n → q' = q ∧ r' = r := by
+  refine ⟨m / n, m % n, (Nat.div_add_mod m n).symm, Nat.mod_lt m hn, ?_⟩
+  intro q' r' h hr'
+  have hq : m / n = q' := by
+    apply Nat.div_eq_of_lt_le
+    · rw [h, Nat.mul_comm q' n]; exact Nat.le_add_right _ _
+    · rw [h, Nat.add_mul, Nat.one_mul, Nat.mul_comm q' n]
+      exact Nat.add_lt_add_left hr' _
+  have hr : m % n = r' := by
+    conv_lhs => rw [h]
+    rw [Nat.mul_add_mod, Nat.mod_eq_of_lt hr']
+  exact ⟨hq.symm, hr.symm⟩

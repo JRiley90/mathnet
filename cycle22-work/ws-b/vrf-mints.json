@@ -1,0 +1,219 @@
+[
+ {
+  "id": "MN-VRF-000025",
+  "formal_proof_id": "MN-FML-000024",
+  "formal_proof_version": 1,
+  "environment": {
+   "lean_toolchain": "4.36.0",
+   "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+   "manifest": "VerifyClassics.lean, SHA-256 21ad3aba6c9e05643069bd54ab367e7a8642165bb8d4baf0d9d1bbb1260f8190",
+   "worker": "local MATHNET replay, Muse AI subagent (Banzai)"
+  },
+  "build_result": "success",
+  "axioms": [],
+  "assumptions": [],
+  "log": "Cycle 22 pipeline run run-20261206T200617200749Z.json (SHA-256 f5d79319b8f24ac3…): PASS, 47 checks, 0 failures. VerifyClassics.lean exit 0 in 52.3s; all 30 declarations type-checked against the Mathlib v4.36.0 pre-built cache, including the new Nat.find_spec (Well-Ordering Principle) (membership half; the conjunction example also proves the minimality half, MN-FML-000025) which depends on no axioms at all. Type-checked locally against Mathlib v4.36.0 pre-built .olean cache, upstream proofs not recompiled from source. Run record in lean-test/runs/run-20261206T200617200749Z.json (+ latest.json, byte-identical). The run was executed by WS-B against a staged model copy carrying the new pin and formal proofs (canonical model integration is the coordinator's step); the run file itself pins the VerifyClassics SHA and the 30 declarations it verified.",
+  "log_hash": "not recorded as a separate hash — see lean-test/runs/run-20261206T200617200749Z.json",
+  "timestamp": "2026-12-06T20:06:17.200512+00:00",
+  "worker_id": "muse-subagent-banzai",
+  "duration_seconds": 52.3,
+  "status": "FORMALLY VERIFIED",
+  "revision_history": [
+   {
+    "version": 1,
+    "date": "2026-12-06",
+    "by": "MN-AGT-000001",
+    "reason": "Cycle 22: minted from the pipeline PASS run run-20261206T200617200749Z.json — the material event that admitted Well-Ordering Principle (MN-THM-000022) (membership half; the conjunction example also proves the minimality half, MN-FML-000025). Manual operator mint: the pipeline never mints and never edits the model (Cycle 6 structural gap, recorded honestly).",
+    "changes": "Created."
+   }
+  ]
+ },
+ {
+  "id": "MN-VRF-000026",
+  "formal_proof_id": "MN-FML-000025",
+  "formal_proof_version": 1,
+  "environment": {
+   "lean_toolchain": "4.36.0",
+   "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+   "manifest": "VerifyClassics.lean, SHA-256 21ad3aba6c9e05643069bd54ab367e7a8642165bb8d4baf0d9d1bbb1260f8190",
+   "worker": "local MATHNET replay, Muse AI subagent (Banzai)"
+  },
+  "build_result": "success",
+  "axioms": [],
+  "assumptions": [],
+  "log": "Cycle 22 pipeline run run-20261206T200617200749Z.json (SHA-256 f5d79319b8f24ac3…): PASS, 47 checks, 0 failures. VerifyClassics.lean exit 0 in 52.3s; all 30 declarations type-checked against the Mathlib v4.36.0 pre-built cache, including the new Nat.find_min' (Well-Ordering Principle) (minimality half; the conjunction example also proves the membership half, MN-FML-000024) which depends on no axioms at all. Type-checked locally against Mathlib v4.36.0 pre-built .olean cache, upstream proofs not recompiled from source. Run record in lean-test/runs/run-20261206T200617200749Z.json (+ latest.json, byte-identical). The run was executed by WS-B against a staged model copy carrying the new pin and formal proofs (canonical model integration is the coordinator's step); the run file itself pins the VerifyClassics SHA and the 30 declarations it verified.",
+  "log_hash": "not recorded as a separate hash — see lean-test/runs/run-20261206T200617200749Z.json",
+  "timestamp": "2026-12-06T20:06:17.200512+00:00",
+  "worker_id": "muse-subagent-banzai",
+  "duration_seconds": 52.3,
+  "status": "FORMALLY VERIFIED",
+  "revision_history": [
+   {
+    "version": 1,
+    "date": "2026-12-06",
+    "by": "MN-AGT-000001",
+    "reason": "Cycle 22: minted from the pipeline PASS run run-20261206T200617200749Z.json — the material event that admitted Well-Ordering Principle (MN-THM-000022) (minimality half; the conjunction example also proves the membership half, MN-FML-000024). Manual operator mint: the pipeline never mints and never edits the model (Cycle 6 structural gap, recorded honestly).",
+    "changes": "Created."
+   }
+  ]
+ },
+ {
+  "id": "MN-VRF-000027",
+  "formal_proof_id": "MN-FML-000026",
+  "formal_proof_version": 1,
+  "environment": {
+   "lean_toolchain": "4.36.0",
+   "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+   "manifest": "VerifyClassics.lean, SHA-256 21ad3aba6c9e05643069bd54ab367e7a8642165bb8d4baf0d9d1bbb1260f8190",
+   "worker": "local MATHNET replay, Muse AI subagent (Banzai)"
+  },
+  "build_result": "success",
+  "axioms": [
+   "propext"
+  ],
+  "assumptions": [],
+  "log": "Cycle 22 pipeline run run-20261206T200617200749Z.json (SHA-256 f5d79319b8f24ac3…): PASS, 47 checks, 0 failures. VerifyClassics.lean exit 0 in 52.3s; all 30 declarations type-checked against the Mathlib v4.36.0 pre-built cache, including the new Nat.div_add_mod (Division Algorithm) (existence half; the same example also proves the remainder bound, MN-FML-000027) with axioms [propext] only. Type-checked locally against Mathlib v4.36.0 pre-built .olean cache, upstream proofs not recompiled from source. Lean core declarations type-checked against the Lean 4.36.0 toolchain (commit 611c117b). Run record in lean-test/runs/run-20261206T200617200749Z.json (+ latest.json, byte-identical). The run was executed by WS-B against a staged model copy carrying the new pin and formal proofs (canonical model integration is the coordinator's step); the run file itself pins the VerifyClassics SHA and the 30 declarations it verified.",
+  "log_hash": "not recorded as a separate hash — see lean-test/runs/run-20261206T200617200749Z.json",
+  "timestamp": "2026-12-06T20:06:17.200512+00:00",
+  "worker_id": "muse-subagent-banzai",
+  "duration_seconds": 52.3,
+  "status": "FORMALLY VERIFIED",
+  "revision_history": [
+   {
+    "version": 1,
+    "date": "2026-12-06",
+    "by": "MN-AGT-000001",
+    "reason": "Cycle 22: minted from the pipeline PASS run run-20261206T200617200749Z.json — the material event that admitted Division Algorithm (MN-THM-000023) (existence half; the same example also proves the remainder bound, MN-FML-000027). Manual operator mint: the pipeline never mints and never edits the model (Cycle 6 structural gap, recorded honestly).",
+    "changes": "Created."
+   }
+  ]
+ },
+ {
+  "id": "MN-VRF-000028",
+  "formal_proof_id": "MN-FML-000027",
+  "formal_proof_version": 1,
+  "environment": {
+   "lean_toolchain": "4.36.0",
+   "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+   "manifest": "VerifyClassics.lean, SHA-256 21ad3aba6c9e05643069bd54ab367e7a8642165bb8d4baf0d9d1bbb1260f8190",
+   "worker": "local MATHNET replay, Muse AI subagent (Banzai)"
+  },
+  "build_result": "success",
+  "axioms": [],
+  "assumptions": [],
+  "log": "Cycle 22 pipeline run run-20261206T200617200749Z.json (SHA-256 f5d79319b8f24ac3…): PASS, 47 checks, 0 failures. VerifyClassics.lean exit 0 in 52.3s; all 30 declarations type-checked against the Mathlib v4.36.0 pre-built cache, including the new Nat.mod_lt (Division Algorithm) (remainder-bound half; the same example also proves existence, MN-FML-000026) which depends on no axioms at all. Type-checked locally against Mathlib v4.36.0 pre-built .olean cache, upstream proofs not recompiled from source. Lean core declarations type-checked against the Lean 4.36.0 toolchain (commit 611c117b). Run record in lean-test/runs/run-20261206T200617200749Z.json (+ latest.json, byte-identical). The run was executed by WS-B against a staged model copy carrying the new pin and formal proofs (canonical model integration is the coordinator's step); the run file itself pins the VerifyClassics SHA and the 30 declarations it verified.",
+  "log_hash": "not recorded as a separate hash — see lean-test/runs/run-20261206T200617200749Z.json",
+  "timestamp": "2026-12-06T20:06:17.200512+00:00",
+  "worker_id": "muse-subagent-banzai",
+  "duration_seconds": 52.3,
+  "status": "FORMALLY VERIFIED",
+  "revision_history": [
+   {
+    "version": 1,
+    "date": "2026-12-06",
+    "by": "MN-AGT-000001",
+    "reason": "Cycle 22: minted from the pipeline PASS run run-20261206T200617200749Z.json — the material event that admitted Division Algorithm (MN-THM-000023) (remainder-bound half; the same example also proves existence, MN-FML-000026). Manual operator mint: the pipeline never mints and never edits the model (Cycle 6 structural gap, recorded honestly).",
+    "changes": "Created."
+   }
+  ]
+ },
+ {
+  "id": "MN-VRF-000029",
+  "formal_proof_id": "MN-FML-000028",
+  "formal_proof_version": 1,
+  "environment": {
+   "lean_toolchain": "4.36.0",
+   "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+   "manifest": "VerifyClassics.lean, SHA-256 21ad3aba6c9e05643069bd54ab367e7a8642165bb8d4baf0d9d1bbb1260f8190",
+   "worker": "local MATHNET replay, Muse AI subagent (Banzai)"
+  },
+  "build_result": "success",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "assumptions": [],
+  "log": "Cycle 22 pipeline run run-20261206T200617200749Z.json (SHA-256 f5d79319b8f24ac3…): PASS, 47 checks, 0 failures. VerifyClassics.lean exit 0 in 52.3s; all 30 declarations type-checked against the Mathlib v4.36.0 pre-built cache, including the new Real.exists_isLUB (Completeness of the Real Numbers) with axioms [propext, Classical.choice, Quot.sound] only. Type-checked locally against Mathlib v4.36.0 pre-built .olean cache, upstream proofs not recompiled from source. Run record in lean-test/runs/run-20261206T200617200749Z.json (+ latest.json, byte-identical). The run was executed by WS-B against a staged model copy carrying the new pin and formal proofs (canonical model integration is the coordinator's step); the run file itself pins the VerifyClassics SHA and the 30 declarations it verified.",
+  "log_hash": "not recorded as a separate hash — see lean-test/runs/run-20261206T200617200749Z.json",
+  "timestamp": "2026-12-06T20:06:17.200512+00:00",
+  "worker_id": "muse-subagent-banzai",
+  "duration_seconds": 52.3,
+  "status": "FORMALLY VERIFIED",
+  "revision_history": [
+   {
+    "version": 1,
+    "date": "2026-12-06",
+    "by": "MN-AGT-000001",
+    "reason": "Cycle 22: minted from the pipeline PASS run run-20261206T200617200749Z.json — the material event that admitted Completeness of the Real Numbers (MN-THM-000024). Manual operator mint: the pipeline never mints and never edits the model (Cycle 6 structural gap, recorded honestly).",
+    "changes": "Created."
+   }
+  ]
+ },
+ {
+  "id": "MN-VRF-000030",
+  "formal_proof_id": "MN-FML-000029",
+  "formal_proof_version": 1,
+  "environment": {
+   "lean_toolchain": "4.36.0",
+   "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+   "manifest": "VerifyClassics.lean, SHA-256 21ad3aba6c9e05643069bd54ab367e7a8642165bb8d4baf0d9d1bbb1260f8190",
+   "worker": "local MATHNET replay, Muse AI subagent (Banzai)"
+  },
+  "build_result": "success",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "assumptions": [],
+  "log": "Cycle 22 pipeline run run-20261206T200617200749Z.json (SHA-256 f5d79319b8f24ac3…): PASS, 47 checks, 0 failures. VerifyClassics.lean exit 0 in 52.3s; all 30 declarations type-checked against the Mathlib v4.36.0 pre-built cache, including the new exists_nat_gt (Archimedean Property) with axioms [propext, Classical.choice, Quot.sound] only. Type-checked locally against Mathlib v4.36.0 pre-built .olean cache, upstream proofs not recompiled from source. Run record in lean-test/runs/run-20261206T200617200749Z.json (+ latest.json, byte-identical). The run was executed by WS-B against a staged model copy carrying the new pin and formal proofs (canonical model integration is the coordinator's step); the run file itself pins the VerifyClassics SHA and the 30 declarations it verified.",
+  "log_hash": "not recorded as a separate hash — see lean-test/runs/run-20261206T200617200749Z.json",
+  "timestamp": "2026-12-06T20:06:17.200512+00:00",
+  "worker_id": "muse-subagent-banzai",
+  "duration_seconds": 52.3,
+  "status": "FORMALLY VERIFIED",
+  "revision_history": [
+   {
+    "version": 1,
+    "date": "2026-12-06",
+    "by": "MN-AGT-000001",
+    "reason": "Cycle 22: minted from the pipeline PASS run run-20261206T200617200749Z.json — the material event that admitted Archimedean Property (MN-THM-000025). Manual operator mint: the pipeline never mints and never edits the model (Cycle 6 structural gap, recorded honestly).",
+    "changes": "Created."
+   }
+  ]
+ },
+ {
+  "id": "MN-VRF-000031",
+  "formal_proof_id": "MN-FML-000030",
+  "formal_proof_version": 1,
+  "environment": {
+   "lean_toolchain": "4.36.0",
+   "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+   "manifest": "VerifyClassics.lean, SHA-256 21ad3aba6c9e05643069bd54ab367e7a8642165bb8d4baf0d9d1bbb1260f8190",
+   "worker": "local MATHNET replay, Muse AI subagent (Banzai)"
+  },
+  "build_result": "success",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "assumptions": [],
+  "log": "Cycle 22 pipeline run run-20261206T200617200749Z.json (SHA-256 f5d79319b8f24ac3…): PASS, 47 checks, 0 failures. VerifyClassics.lean exit 0 in 52.3s; all 30 declarations type-checked against the Mathlib v4.36.0 pre-built cache, including the new tendsto_subseq_of_bounded (Bolzano–Weierstrass Theorem) with axioms [propext, Classical.choice, Quot.sound] only. Type-checked locally against Mathlib v4.36.0 pre-built .olean cache, upstream proofs not recompiled from source. Run record in lean-test/runs/run-20261206T200617200749Z.json (+ latest.json, byte-identical). The run was executed by WS-B against a staged model copy carrying the new pin and formal proofs (canonical model integration is the coordinator's step); the run file itself pins the VerifyClassics SHA and the 30 declarations it verified.",
+  "log_hash": "not recorded as a separate hash — see lean-test/runs/run-20261206T200617200749Z.json",
+  "timestamp": "2026-12-06T20:06:17.200512+00:00",
+  "worker_id": "muse-subagent-banzai",
+  "duration_seconds": 52.3,
+  "status": "FORMALLY VERIFIED",
+  "revision_history": [
+   {
+    "version": 1,
+    "date": "2026-12-06",
+    "by": "MN-AGT-000001",
+    "reason": "Cycle 22: minted from the pipeline PASS run run-20261206T200617200749Z.json — the material event that admitted Bolzano–Weierstrass Theorem (MN-THM-000026). Manual operator mint: the pipeline never mints and never edits the model (Cycle 6 structural gap, recorded honestly).",
+    "changes": "Created."
+   }
+  ]
+ }
+]

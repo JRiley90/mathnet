@@ -1,0 +1,42 @@
+Self-test: deliberately wrong variants must be caught (FAIL),
+correct variants must pass. No JSON is written in this mode.
+  [OK] sum formula n(n+1)/2 (correct): harness reports PASS (expected PASS)
+  [OK] Fermat exponent p-1, primes < 50 (correct): harness reports PASS (expected PASS)
+  [OK] pigeonhole 4 items -> 3 boxes (correct): harness reports PASS (expected PASS)
+  [OK] Wilson (n-1)! biconditional (correct): harness reports PASS (expected PASS)
+  [OK] Euler exponent phi(n) (correct): harness reports PASS (expected PASS)
+  [OK] Cauchy-Schwarz squared form (correct): harness reports PASS (expected PASS)
+  [OK] well-ordering least witness (correct): harness reports PASS (expected PASS)
+  [OK] division algorithm r<n uniqueness (correct): harness reports PASS (expected PASS)
+  [OK] completeness strict bisection invariant (correct): harness reports PASS (expected PASS)
+  [OK] Archimedean floor(x)+1 (correct): harness reports PASS (expected PASS)
+  [OK] Bolzano-Weierstrass peak extraction (correct): harness reports PASS (expected PASS)
+  [OK] sum formula n(n-1)/2 (WRONG): harness reports FAIL (expected FAIL)
+      counterexample: Check failed: n=1: direct sum 1+...+1 = 1, formula gives 0
+  [OK] Fermat exponent p instead of p-1 (WRONG): harness reports FAIL (expected FAIL)
+      counterexample: Check failed: p=3, a=2: a^3 mod p = 2, expected 1
+  [OK] pigeonhole 4 items -> 4 boxes claims collision (WRONG): harness reports FAIL (expected FAIL)
+      counterexample: Check failed: assignment (0, 1, 2, 3) puts 4 items into 4 boxes with no box holding 2+ items
+  [OK] Wilson with n! instead of (n-1)! (WRONG): harness reports FAIL (expected FAIL)
+      counterexample: Check failed: n=2 prime: (2)! mod 2 = 0, expected 1
+  [OK] CRT uniqueness modulo m+n instead of m*n (WRONG): harness reports FAIL (expected FAIL)
+      counterexample: Check failed: m=2, n=3, a=1, b=2: solutions in [0,5) are [], expected [5]
+  [OK] Euler exponent phi(n)-1 (WRONG): harness reports FAIL (expected FAIL)
+      counterexample: Check failed: n=3, a=2: a^1 mod n = 2, expected 1
+  [OK] rational root with p|an, q|a0 swapped (WRONG): harness reports FAIL (expected FAIL)
+      counterexample: Check failed: coeffs=(-3, -2): root -3/2 has numerator -3 not dividing -2
+  [OK] Cauchy-Schwarz reversed (WRONG): harness reports FAIL (expected FAIL)
+      counterexample: Check failed: u=(-3, -3), v=(-3, -2): (u.v)^2=225 < |u|^2|v|^2=234
+  [OK] well-ordering greatest witness claimed least (WRONG): harness reports FAIL (expected FAIL)
+      counterexample: Check failed: n*n > 0: claimed least witness 500 is not least — smaller n=1 also satisfies the predicate
+  [OK] well-ordering off-by-one witness+1 (WRONG): harness reports FAIL (expected FAIL)
+      counterexample: Check failed: n*n > 0: claimed least witness 2 is not least — smaller n=1 also satisfies the predicate
+  [OK] division uniqueness under r<=n (WRONG): harness reports FAIL (expected FAIL)
+      counterexample: Check failed: m=1, n=1: uniqueness fails — (q',r')=(0,1) also satisfies m=n*q'+r' with r<=n, besides (q,r)=(1,0)
+  [OK] completeness lo*lo<=2 bisection invariant (WRONG): harness reports FAIL (expected FAIL)
+      counterexample: Check failed: target=4, step 1: lo=2 has lo*lo=4 not < 4 — lo is not in the set (the <= invariant permits exactly this boundary failure)
+  [OK] Archimedean n=floor(x) without +1 (WRONG): harness reports FAIL (expected FAIL)
+      counterexample: Check failed: x=-7000001/7: claimed Archimedean n=-1000001 does not satisfy x < n
+  [OK] Bolzano-Weierstrass non-monotone extraction (WRONG): harness reports FAIL (expected FAIL)
+      counterexample: Check failed: (a) broken control: extracted subsequence values are not monotone: [Fraction(2, 1), Fraction(-1, 2), Fraction(4, 3), Fraction(-3, 4), Fraction(6, 5), Fraction(-5, 6), Fraction(8, 7), Fraction(-7, 8)]...
+Self-test PASSED: every wrong variant was caught.
