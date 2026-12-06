@@ -1,0 +1,162 @@
+PASS fixture: FTA has recorded prerequisites
+PASS deps form: What does the Fundamental Theorem of Arithmetic depend on?
+PASS deps form: What does the Fundamental Theorem of Arithmetic depend on
+PASS deps form: what does fta depend on
+PASS deps form: what does FTA rely on?
+PASS deps form: on what does fta depend
+PASS deps form: what fta depends on
+PASS deps form: prerequisites of fta
+PASS deps form: prerequisites for the Fundamental Theorem of Arithmetic
+PASS deps form: what are the prerequisites of fta?
+PASS deps form: dependencies of fta
+PASS deps form: what is fta built on
+PASS deps form: what is the Fundamental Theorem of Arithmetic based on?
+PASS deps form: what does MN-THM-000005 depend on
+PASS deps form: what does unique factorisation depend on
+PASS placeholder example is dependencies, not search/refusal
+PASS placeholder answer links the proof page
+PASS dependents form: what uses fta
+PASS dependents form: what depends on fta
+PASS dependents form: what depends on the Fundamental Theorem of Arithmetic?
+PASS dependents form: which theorems use fta
+PASS dependents form: what is built on fta
+PASS dependents form: what rests on fta
+PASS dependents form: dependents of fta
+PASS dependents form: what uses MN-THM-000005
+PASS dependents of a concept
+PASS no-dependents stated honestly
+PASS unknown deps target -> verbatim refusal
+PASS refusal text unchanged
+PASS refusal lists new catalogue forms
+PASS explain with ? still explains
+PASS foundational with ? still works
+PASS deps answer deterministic
+PASS search: empty query -> []
+PASS search: whitespace -> []
+PASS search: stopwords only -> []
+PASS search 'prime': primes theorem first
+PASS search 'prime': concept c-prime matched by label
+PASS search 'euclid' (person): euclid-lemma best match
+PASS search matches people via author field
+PASS search 'geometry' (field): geometry theorems hit
+PASS search by MN id: cantor first
+PASS search synonym: fta first
+PASS search statement/plain text: pythagoras hit
+PASS search nonsense -> []
+PASS search deterministic
+PASS search scores sorted desc
+
+47 PASS, 0 FAIL
+PASS focusHighlight: visible node highlights itself
+PASS focusHighlight: filtered-out node gets no ring
+PASS focusHighlight: unknown id -> null
+PASS focusHighlight: no focus -> null
+PASS focusRingSpec theorem: double ring outside core
+PASS focusRingSpec concept: ring outside concept core
+PASS focusRingSpec: missing coreR falls back
+PASS ensureVisible: centred node -> null
+PASS ensureVisible: edge node -> camera move
+PASS ensureVisible: moved view centres the node
+PASS ensureVisible: zoom preserved on move
+PASS visibleBox all: spans every node + pad
+PASS visibleBox single: node + pad
+PASS visibleBox none visible -> null
+PASS fitViewToBox single node: centred
+PASS fitViewToBox: zoom clamped to kMax
+PASS fitViewToBox: zoom clamped to kMin
+PASS fitViewToBox exact: k=2 centred at origin corner
+PASS refit to subset zooms in vs fit-all
+PASS drawDecision: real size draws
+PASS drawDecision: zero width defers
+PASS drawDecision: zero height defers
+PASS drawDecision: 0x0 defers
+PASS scheduler: first schedule accepted
+PASS scheduler: pending while frame outstanding
+PASS scheduler: second schedule coalesced
+PASS scheduler: exactly one draw after frame
+PASS scheduler: schedule again after frame
+PASS scheduler: second frame draws again
+
+29 PASS, 0 FAIL
+PASS match by legacy id
+PASS match by synonym
+PASS match by title
+PASS match unknown -> null
+PASS explain fta L0 kind
+PASS explain cites record
+PASS explain unauthored level falls back honestly
+PASS path sqrt2->bezout directed exists
+PASS path cites dep records
+PASS path directed-absent but undirected found (via c-contra)
+PASS path truly disconnected stated honestly
+PASS foundational leader is bezout or euclid-lemma
+PASS foundational counts transitive
+PASS weakest first is Cantor (72)
+PASS weakest lists L4 missing
+PASS weakest notes Cantor L5 N/A
+PASS missing lists queue + honesty note
+PASS zero-axiom returns Cantor only
+PASS search diagonal -> cantor first
+PASS search synonym -> primes
+PASS unknown -> refusal
+PASS deterministic output
+PASS citations for: Explain fta at level 0
+PASS citations for: Most foundational results
+PASS citations for: Weakest evidence trails
+PASS citations for: Zero-axiom proofs
+PASS citations for: diagonal
+PASS citations for: path from sqrt2 to bezout
+
+28 PASS, 0 FAIL
+PASS frac reduces
+PASS frac negative den
+PASS fracAdd
+PASS fracPow
+PASS decimal 1/3
+PASS decimal 2/3 rounds
+PASS decimal 1/2 exact
+PASS decimal 22/7
+PASS decimal carry
+PASS decimal negative
+PASS geom partial == closed form (5 ratios x n=1..20)
+PASS geom S_5 r=1/2 = 31/16
+PASS geom limit r=1/2 = 2
+PASS geom limit r=2/3 = 3
+PASS geom limit r=-1/2 = 2/3
+PASS S_20 < 2 exactly
+PASS cantor anti-diagonal differs (exhaustive 3x3)
+PASS cantor example
+PASS pi(10)=4
+PASS pi(100)=25
+PASS pi(200)=46
+PASS sieve marks 29 prime, 27 not
+PASS sieve 0,1 not prime
+
+23 PASS, 0 FAIL
+ok   bezierPoint endpoints and midpoint
+ok   bezierDistance: on-curve ~0, far point large
+ok   easeOutCubic endpoints + monotonic
+ok   pinchView keeps anchored world point under midpoint
+ok   pinchView clamps k to [kMin,kMax]
+ok   clampView pulls an off-stage view back
+ok   previewPlacement: right side when room
+ok   previewPlacement: flips left at right edge, clamps inside
+ok   previewPlacement: bottom clamp + oversized card clamp
+ok   cones(fta): ancestors include euclid-lemma + bezout, not sqrt2
+ok   cones(sqrt2): prereq cone includes fta + pythagoras chain
+ok   cones(bezout): descendants include euclid-lemma, fta, sqrt2, fermat
+ok   pinPathLayout(sqrt2): concepts top, target bottom, chain ordered
+ok   hitTestNode: core hit, touch radius, miss
+ok   hitTestEdge: point on curve hits, far point misses
+ok   computeControl bows away from nearest non-incident node
+     desktop stage 900x1242 fonts {"edge":13,"sub":12.5,"title":16} titlePx@804 14.29 counts {"a_outside":0,"b_overlap":0,"c_core":0,"d_edge_label":0,"e_edge_overlap":0,"f_curve_crossings":0} soft {"curve_vs_core":0,"curve_vs_edge_label":12,"f_segments":0}
+ok   geometry 13 (real Cycle 19 model): desktop hard == 0, titles >= 11px at 804px stage
+     narrow stage 560x1038 counts {"a_outside":0,"b_overlap":0,"c_core":0,"d_edge_label":0,"e_edge_overlap":0,"f_curve_crossings":0} soft {"curve_vs_core":4,"curve_vs_edge_label":13,"f_segments":0}
+ok   geometry 13 narrow: node/edge-label checks clean, crossings reported
+ok   determinism: layout twice -> byte-identical JSON
+     desktop stage 933.5x1322 titlePx@804 13.78 counts {"a_outside":0,"b_overlap":0,"c_core":0,"d_edge_label":0,"e_edge_overlap":0,"f_curve_crossings":0}
+     narrow counts {"a_outside":0,"b_overlap":0,"c_core":0,"d_edge_label":0,"e_edge_overlap":0,"f_curve_crossings":0}
+ok   geometry 16 (synthetic Cycle 20 shape): desktop hard == 0, titles >= 11px at 804px stage
+skip geometry 100 (set MATHNET_GRAPH_TEST=full)
+
+20 passed, 0 failed

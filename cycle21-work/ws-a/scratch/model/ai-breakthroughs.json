@@ -1,0 +1,806 @@
+[
+  {
+    "id": "AI-001",
+    "year": 1958,
+    "title": "The Perceptron: a machine that learns from examples",
+    "people": [
+      "Frank Rosenblatt"
+    ],
+    "organisation": "Cornell Aeronautical Laboratory, Buffalo (funded by the US Office of Naval Research and Rome Air Development Center)",
+    "what_happened": "In 1958 Frank Rosenblatt published the perceptron, a neural-network model in which sensory inputs feed association units whose connections to response units change after errors, so the machine learns from examples rather than following fixed rules. The model was simulated on an IBM 704 computer in 1958, and the Mark I Perceptron hardware — 400 photocells feeding 512 association units — was publicly demonstrated in June 1960.",
+    "why_it_matters": "The perceptron was the first widely publicised machine that learned to recognise patterns from examples, and its trainable-connection design is the ancestor of every neural network since.",
+    "banzai_line": "The one that started it all — a machine that learned from examples instead of just following orders.",
+    "key_numbers": [
+      {
+        "label": "Mark I Perceptron input photocells (20×20 grid)",
+        "value": "400",
+        "source_ref": "additional_sources[0]"
+      },
+      {
+        "label": "Mark I Perceptron association (A) units",
+        "value": "512",
+        "source_ref": "additional_sources[0]"
+      }
+    ],
+    "status": "peer-reviewed",
+    "primary_source": {
+      "title": "The perceptron: A probabilistic model for information storage and organization in the brain",
+      "authors": "Frank Rosenblatt",
+      "venue": "Psychological Review 65(6), 386–408",
+      "year": 1958,
+      "url": "https://doi.org/10.1037/h0042519"
+    },
+    "corroborating_source": {
+      "title": "Electronic Neural Network, Mark I Perceptron (object record)",
+      "publisher": "Smithsonian Institution, National Museum of American History",
+      "url": "https://www.si.edu/object/electronic-neural-network-mark-i-perceptron:nmah_334414"
+    },
+    "additional_sources": [
+      {
+        "title": "Perceptron",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Perceptron"
+      },
+      {
+        "title": "Perceptron (exhibit)",
+        "publisher": "AI Museum (mouseiotn.eu)",
+        "url": "https://www.mouseiotn.eu/en/exhibits/perceptron/"
+      }
+    ],
+    "caveats": "A single-layer perceptron can only learn linearly separable problems, as Minsky and Papert showed in Perceptrons (1969); this limit contributed to the first 'AI winter'. Contemporary US Navy press claims that perceptron-like machines would soon walk, talk and become conscious were speculation, not results. The Smithsonian dates its Mark I object to 1958, while other records date the hardware's assembly and testing to 1959 with the first public demonstration on 23 June 1960; the 1958 milestone here is the paper and the IBM 704 simulation."
+  },
+  {
+    "id": "AI-002",
+    "year": 1986,
+    "title": "Backpropagation popularised: learning internal representations",
+    "people": [
+      "David E. Rumelhart",
+      "Geoffrey E. Hinton",
+      "Ronald J. Williams"
+    ],
+    "organisation": "University of California, San Diego (Institute for Cognitive Science) and Carnegie-Mellon University",
+    "what_happened": "Rumelhart, Hinton and Williams showed how a multilayer neural network can learn internal representations: the error at the output is propagated backwards through the network by the chain rule, so every connection — including those feeding hidden units — is adjusted in proportion to its contribution to the error. Their Nature letter demonstrated the method on tasks including learning mirror symmetry and family-tree relationships, generalising to cases it had not been trained on.",
+    "why_it_matters": "Backpropagation made multilayer networks trainable in practice, and it remains the standard method by which neural networks are trained today.",
+    "banzai_line": "This is how machines learn from their mistakes — send the blame backwards and fix every connection.",
+    "key_numbers": [
+      {
+        "label": "Mirror-symmetry task: training sweeps to learn (2 hidden units, 64 possible inputs)",
+        "value": "1,425 sweeps",
+        "source_ref": "primary_source"
+      },
+      {
+        "label": "Family-tree task: training triples (of 104 possible)",
+        "value": "100 of 104, generalising to the 4 held-out triples",
+        "source_ref": "primary_source"
+      },
+      {
+        "label": "Family-tree task: training sweeps",
+        "value": "1,500 sweeps",
+        "source_ref": "primary_source"
+      }
+    ],
+    "status": "peer-reviewed",
+    "primary_source": {
+      "title": "Learning representations by back-propagating errors",
+      "authors": "David E. Rumelhart, Geoffrey E. Hinton, Ronald J. Williams",
+      "venue": "Nature 323, 533–536 (9 October 1986)",
+      "year": 1986,
+      "url": "https://gwern.net/doc/ai/nn/1986-rumelhart-2.pdf"
+    },
+    "corroborating_source": {
+      "title": "ACM A.M. Turing Award (2018 award to Bengio, Hinton and LeCun)",
+      "publisher": "Association for Computing Machinery",
+      "url": "https://awards.acm.org/xpages/turing/index"
+    },
+    "caveats": "The paper itself notes that variants of the learning procedure were discovered independently by David Parker and by Yann Le Cun, so 1986 marks the method's popularisation rather than its sole invention. The authors also state that the procedure 'is not a plausible model of learning in brains', and that the error surface can contain local minima where learning stalls."
+  },
+  {
+    "id": "AI-003",
+    "year": 1997,
+    "title": "Deep Blue defeats Garry Kasparov",
+    "people": [
+      "Feng-hsiung Hsu",
+      "Murray Campbell",
+      "A. Joseph Hoane Jr.",
+      "Jerry Brody",
+      "C.J. Tan",
+      "Joel Benjamin"
+    ],
+    "organisation": "IBM Research (Joel Benjamin: grandmaster consultant for the opening book)",
+    "what_happened": "IBM's Deep Blue won a six-game rematch against reigning world chess champion Garry Kasparov in New York, 3–11 May 1997, by 3.5 games to 2.5 — the first time a computer system defeated a reigning world champion in a match under standard tournament time controls. Kasparov had won the first match in 1996 by 4–2; the upgraded 1997 machine examined about 200 million chess positions per second, and Kasparov resigned the decisive sixth game after 19 moves.",
+    "why_it_matters": "Deep Blue showed that special-purpose search hardware plus a hand-tuned evaluation function could outplay the best human at chess, a game long treated as a benchmark of machine intelligence.",
+    "banzai_line": "The machine that beat the world chess champion. Brute force and engineering — it never learned a thing.",
+    "key_numbers": [
+      {
+        "label": "1997 rematch score (Deep Blue–Kasparov)",
+        "value": "3.5–2.5",
+        "source_ref": "primary_source"
+      },
+      {
+        "label": "1996 first match score (Kasparov–Deep Blue)",
+        "value": "4–2",
+        "source_ref": "corroborating_source"
+      },
+      {
+        "label": "Positions examined per second (1997 version)",
+        "value": "200 million",
+        "source_ref": "corroborating_source"
+      },
+      {
+        "label": "Game 6, 11 May 1997: Kasparov resigned after",
+        "value": "19 moves",
+        "source_ref": "additional_sources[0]"
+      }
+    ],
+    "status": "competition result",
+    "primary_source": {
+      "title": "Deep Blue vs. Garry Kasparov rematch, New York, May 1997 (match archive)",
+      "authors": "Computer History Museum",
+      "venue": "Computer History Museum — Mastering the Game exhibit archive",
+      "year": 1997,
+      "url": "https://www.computerhistory.org/chess/stl-430b9bbcaadb4/"
+    },
+    "corroborating_source": {
+      "title": "Chess champion Garry Kasparov defeats IBM's Deep Blue",
+      "publisher": "HISTORY (A&E Television Networks)",
+      "url": "https://www.history.com/this-day-in-history/february-17/kasparov-defeats-chess-playing-computer"
+    },
+    "additional_sources": [
+      {
+        "title": "IBM Comments on Deep Blue's Victory (23 May 1997)",
+        "publisher": "HPCwire",
+        "url": "https://www.hpcwire.com/1997/05/23/ibm-comments-on-deep-blues-victory/"
+      },
+      {
+        "title": "Deep Blue (chess computer)",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Deep_Blue_%28chess_computer%29"
+      }
+    ],
+    "caveats": "Kasparov suggested Deep Blue had been aided by human assistance during the games; IBM denied this, refused his demand for a rematch, and retired the machine. Deep Blue did not learn from experience: it combined brute-force search on special-purpose chess chips with a hand-tuned evaluation function, so the result demonstrated the power of search and engineering rather than machine learning."
+  },
+  {
+    "id": "AI-004",
+    "year": 2012,
+    "title": "AlexNet wins ImageNet: deep learning takes computer vision",
+    "people": [
+      "Alex Krizhevsky",
+      "Ilya Sutskever",
+      "Geoffrey E. Hinton"
+    ],
+    "organisation": "University of Toronto (team SuperVision)",
+    "what_happened": "Krizhevsky, Sutskever and Hinton trained a large convolutional neural network on the 1.2 million training images of the ImageNet challenge and won ILSVRC-2012 with a top-5 test error of 15.3%, against 26.2% for the second-best entry. The network had 60 million parameters and 650,000 neurons and was trained for five to six days on two GTX 580 GPUs; the work was presented at NeurIPS in December 2012.",
+    "why_it_matters": "The margin was decisive: within a few years, deep convolutional networks trained on GPUs had displaced hand-engineered features across computer vision.",
+    "banzai_line": "This is the one that taught machines to see. After this, computer vision was never the same.",
+    "key_numbers": [
+      {
+        "label": "ILSVRC-2012 top-5 test error (winning entry)",
+        "value": "15.3%",
+        "source_ref": "primary_source"
+      },
+      {
+        "label": "Second-best entry top-5 test error (ILSVRC-2012)",
+        "value": "26.2%",
+        "source_ref": "primary_source"
+      },
+      {
+        "label": "Network parameters",
+        "value": "60 million",
+        "source_ref": "primary_source"
+      },
+      {
+        "label": "ILSVRC-2012 training images",
+        "value": "1.2 million",
+        "source_ref": "primary_source"
+      },
+      {
+        "label": "Training time and hardware",
+        "value": "5–6 days on two GTX 580 3GB GPUs",
+        "source_ref": "primary_source"
+      }
+    ],
+    "status": "competition result",
+    "primary_source": {
+      "title": "ImageNet Classification with Deep Convolutional Neural Networks",
+      "authors": "Alex Krizhevsky, Ilya Sutskever, Geoffrey E. Hinton",
+      "venue": "Advances in Neural Information Processing Systems 25 (NeurIPS 2012)",
+      "year": 2012,
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf"
+    },
+    "corroborating_source": {
+      "title": "AlexNet paper explained",
+      "publisher": "Computer Vision Online",
+      "url": "https://computervisiononline.com/explains/alexnet-paper/"
+    },
+    "caveats": "Status note: the ILSVRC-2012 win is a competition result documented in a peer-reviewed NeurIPS paper. The winning 15.3% came from an ensemble — an average of five convolutional networks plus two further pretrained and fine-tuned networks; a single network's top-5 error was 18.2%. The NeurIPS proceedings web page carries an earlier abstract with different figures (1.3 million images, 18.9% top-5 on ILSVRC-2010, 500,000 neurons); the figures here follow the published paper PDF. The paper later received the NeurIPS 2022 Test of Time Award."
+  },
+  {
+    "id": "AI-005",
+    "year": 2013,
+    "title": "Word2Vec: word embeddings at billion-word scale",
+    "people": [
+      "Tomas Mikolov",
+      "Kai Chen",
+      "Greg Corrado",
+      "Jeffrey Dean"
+    ],
+    "organisation": "Google",
+    "what_happened": "Mikolov and colleagues introduced two shallow architectures — continuous bag-of-words and skip-gram — that learn dense vector representations of words efficiently enough to train on billions of words. Their implementation, released as word2vec, learned high-quality vectors from 1.6 billion words in less than a day, and a 1000-dimensional skip-gram model trained on 6 billion words scored 65.6% total accuracy on a semantic–syntactic analogy test.",
+    "why_it_matters": "Word2Vec made large-scale learned word embeddings practical, and representing words as learned vectors became a foundation of modern natural-language processing.",
+    "banzai_line": "Words became numbers with meaning — close words ended up close together. Language models still build on this.",
+    "key_numbers": [
+      {
+        "label": "Training corpus learned in under a day",
+        "value": "1.6 billion words",
+        "source_ref": "primary_source"
+      },
+      {
+        "label": "Semantic–syntactic analogy test accuracy (skip-gram, 1000-dimensional, 6B words)",
+        "value": "65.6%",
+        "source_ref": "primary_source"
+      }
+    ],
+    "status": "peer-reviewed",
+    "primary_source": {
+      "title": "Efficient Estimation of Word Representations in Vector Space",
+      "authors": "Tomas Mikolov, Kai Chen, Greg Corrado, Jeffrey Dean",
+      "venue": "ICLR 2013 Workshop; arXiv:1301.3781",
+      "year": 2013,
+      "url": "https://arxiv.org/pdf/1301.3781v3?authuser=12"
+    },
+    "corroborating_source": {
+      "title": "Word2Vec",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Word2Vec"
+    },
+    "caveats": "The famous king − man + woman ≈ queen analogy is cited in this paper from the authors' companion NAACL 2013 work, not first shown here. Analogy accuracy is test-set dependent, and word2vec assigns one fixed vector per word regardless of context; later contextual-embedding models superseded it for many tasks."
+  },
+  {
+    "id": "AI-006",
+    "year": 2014,
+    "title": "Generative Adversarial Nets: learning by competition",
+    "people": [
+      "Ian J. Goodfellow",
+      "Jean Pouget-Abadie",
+      "Mehdi Mirza",
+      "Bing Xu",
+      "David Warde-Farley",
+      "Sherjil Ozair",
+      "Aaron Courville",
+      "Yoshua Bengio"
+    ],
+    "organisation": "Université de Montréal",
+    "what_happened": "Goodfellow and colleagues proposed training two networks against each other: a generator that produces samples and a discriminator that tries to tell them from real data, framed as a minimax game. They proved that, with enough capacity, the game's optimum is reached when the generator's distribution equals the data distribution and the discriminator can do no better than chance, and they demonstrated the method on MNIST, the Toronto Face Database and CIFAR-10.",
+    "why_it_matters": "GANs founded a major approach to generative modelling — learning to produce realistic data without an explicit likelihood — and drove much of the progress in image synthesis that followed.",
+    "banzai_line": "Two networks, one trying to fake it, one trying to catch the fake. Both got better. Genius.",
+    "key_numbers": [
+      {
+        "label": "MNIST Parzen-window log-likelihood estimate",
+        "value": "225 ± 2",
+        "source_ref": "primary_source"
+      },
+      {
+        "label": "Toronto Face Database Parzen-window log-likelihood estimate",
+        "value": "2057 ± 26",
+        "source_ref": "primary_source"
+      },
+      {
+        "label": "Citations by November 2024",
+        "value": "more than 85,000",
+        "source_ref": "corroborating_source"
+      }
+    ],
+    "status": "peer-reviewed",
+    "primary_source": {
+      "title": "Generative Adversarial Nets",
+      "authors": "Ian J. Goodfellow, Jean Pouget-Abadie, Mehdi Mirza, Bing Xu, David Warde-Farley, Sherjil Ozair, Aaron Courville, Yoshua Bengio",
+      "venue": "Advances in Neural Information Processing Systems 27 (NeurIPS 2014)",
+      "year": 2014,
+      "url": "https://proceedings.neurips.cc/paper/5423-generative-adversarial-nets.pdf"
+    },
+    "corroborating_source": {
+      "title": "Announcing the NeurIPS 2024 Test of Time Paper Awards",
+      "publisher": "NeurIPS Blog",
+      "url": "https://blog.neurips.cc/2024/11/27/announcing-the-neurips-2024-test-of-time-paper-awards/"
+    },
+    "caveats": "The equilibrium proof assumes sufficient capacity and a discriminator optimised to completion at each step; in practice GAN training is unstable (vanishing gradients, mode collapse), and the paper itself recommends a modified generator objective because the original saturates early in training. The Parzen-window likelihood estimates used for evaluation are high-variance and unreliable in high dimensions."
+  },
+  {
+    "id": "AI-007",
+    "year": 2016,
+    "title": "AlphaGo defeats Lee Sedol",
+    "people": [
+      "David Silver",
+      "Aja Huang",
+      "Chris J. Maddison",
+      "Arthur Guez",
+      "Laurent Sifre",
+      "George van den Driessche",
+      "Julian Schrittwieser",
+      "Ioannis Antonoglou",
+      "Veda Panneershelvam",
+      "Marc Lanctot",
+      "Sander Dieleman",
+      "Dominik Grewe",
+      "John Nham",
+      "Nal Kalchbrenner",
+      "Ilya Sutskever",
+      "Timothy Lillicrap",
+      "Madeleine Leach",
+      "Koray Kavukcuoglu",
+      "Thore Graepel",
+      "Demis Hassabis"
+    ],
+    "organisation": "Google DeepMind",
+    "what_happened": "DeepMind's AlphaGo combined deep neural networks — a policy network that proposes moves and a value network that evaluates positions — with Monte Carlo tree search. The Nature paper of January 2016 reported a 99.8% win rate against other Go programs and a 5–0 win over European champion Fan Hui; in Seoul on 9–15 March 2016, AlphaGo beat Lee Sedol, a 9-dan winner of 18 international titles, by 4 games to 1.",
+    "why_it_matters": "Go's enormous search space and hard-to-evaluate positions were thought to require human-like intuition; AlphaGo showed that learned intuition combined with search could master the game.",
+    "banzai_line": "Go was supposed to need human intuition. This machine learned its own — and beat Lee Sedol.",
+    "key_numbers": [
+      {
+        "label": "Win rate against other Go programs",
+        "value": "99.8%",
+        "source_ref": "primary_source"
+      },
+      {
+        "label": "Match vs Fan Hui (European champion, October 2015)",
+        "value": "5–0",
+        "source_ref": "primary_source"
+      },
+      {
+        "label": "Match vs Lee Sedol (Seoul, 9–15 March 2016)",
+        "value": "4–1",
+        "source_ref": "corroborating_source"
+      },
+      {
+        "label": "Human game positions used to train the supervised policy network (KGS Go Server)",
+        "value": "30 million",
+        "source_ref": "primary_source"
+      },
+      {
+        "label": "Game 2, Move 37: DeepMind's estimated probability a human player would choose it",
+        "value": "1 in 10,000",
+        "source_ref": "additional_sources[0]"
+      }
+    ],
+    "status": "peer-reviewed",
+    "primary_source": {
+      "title": "Mastering the game of Go with deep neural networks and tree search",
+      "authors": "David Silver, Aja Huang, Chris J. Maddison, Arthur Guez, Laurent Sifre, George van den Driessche, Julian Schrittwieser, Ioannis Antonoglou, Veda Panneershelvam, Marc Lanctot, Sander Dieleman, Dominik Grewe, John Nham, Nal Kalchbrenner, Ilya Sutskever, Timothy Lillicrap, Madeleine Leach, Koray Kavukcuoglu, Thore Graepel, Demis Hassabis",
+      "venue": "Nature 529, 484–489 (28 January 2016)",
+      "year": 2016,
+      "url": "https://research.google/pubs/mastering-the-game-of-go-with-deep-neural-networks-and-tree-search/"
+    },
+    "corroborating_source": {
+      "title": "Watch the best human player take on the mighty AlphaGo AI at Go",
+      "publisher": "New Scientist",
+      "url": "https://www.newscientist.com/article/2080163-watch-the-best-human-player-take-on-the-mighty-alphago-ai-at-go/"
+    },
+    "additional_sources": [
+      {
+        "title": "AlphaGo versus Lee Sedol",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/AlphaGo_versus_Lee_Sedol"
+      }
+    ],
+    "caveats": "Status note: the method and the Fan Hui result are documented in the peer-reviewed Nature paper; the Lee Sedol match followed in March 2016 and its 4–1 score rests on the match record and contemporary coverage. Lee Sedol won Game 4 and remains the only human to beat AlphaGo in its 74 official games. Go has no single world championship, so Lee is described here by his record rather than as a reigning world champion. The 1-in-10,000 figure for Move 37 is DeepMind's own estimate, not an independent measurement."
+  },
+  {
+    "id": "AI-008",
+    "year": 2017,
+    "title": "The Transformer: 'Attention Is All You Need'",
+    "people": [
+      "Ashish Vaswani",
+      "Noam Shazeer",
+      "Niki Parmar",
+      "Jakob Uszkoreit",
+      "Llion Jones",
+      "Aidan N. Gomez",
+      "Łukasz Kaiser",
+      "Illia Polosukhin"
+    ],
+    "organisation": "Google Brain, Google Research and University of Toronto",
+    "what_happened": "Vaswani and colleagues introduced the Transformer, an architecture that computes representations using attention mechanisms alone, dispensing with recurrence and convolutions. On machine translation it set new state-of-the-art results — 28.4 BLEU on WMT 2014 English–German, more than 2 BLEU above the best previous models including ensembles — at a fraction of the training cost, with state-of-the-art quality reachable after as little as 12 hours on eight P100 GPUs.",
+    "why_it_matters": "The Transformer became the foundation architecture for modern large language models and, later, for much of AI across text, vision and other modalities.",
+    "banzai_line": "One clever idea — pay attention to what matters. Nearly every big AI model today is built on it.",
+    "key_numbers": [
+      {
+        "label": "WMT 2014 English–German BLEU (big model)",
+        "value": "28.4",
+        "source_ref": "primary_source"
+      },
+      {
+        "label": "WMT 2014 English–French BLEU (big model, proceedings version)",
+        "value": "41.0",
+        "source_ref": "primary_source"
+      },
+      {
+        "label": "Training time, English–French big model",
+        "value": "3.5 days on 8 GPUs",
+        "source_ref": "primary_source"
+      }
+    ],
+    "status": "peer-reviewed",
+    "primary_source": {
+      "title": "Attention Is All You Need",
+      "authors": "Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Łukasz Kaiser, Illia Polosukhin",
+      "venue": "Advances in Neural Information Processing Systems 30 (NeurIPS 2017)",
+      "year": 2017,
+      "url": "https://papers.neurips.cc/paper/7181-attention-is-all-you-need.pdf"
+    },
+    "corroborating_source": {
+      "title": "'Attention Is All You Need' paper explained",
+      "publisher": "Computer Vision Online",
+      "url": "https://computervisiononline.com/explains/attention-is-all-you-need-paper/"
+    },
+    "caveats": "The English–French figure differs between versions: the proceedings text gives 41.0 BLEU while the arXiv v5 abstract and Table 2 give 41.8; 41.0 is used here. The 2017 paper demonstrated text translation only — the architecture's later dominance across modalities came from subsequent work. Attention mechanisms built on earlier research; the paper's novelty claim, made 'to their knowledge', was the first transduction model computing representations entirely with self-attention."
+  },
+  {
+    "id": "AI-009",
+    "year": 2018,
+    "title": "BERT: pre-training reshapes natural-language processing",
+    "people": [
+      "Jacob Devlin",
+      "Ming-Wei Chang",
+      "Kenton Lee",
+      "Kristina Toutanova"
+    ],
+    "organisation": "Google AI Language",
+    "what_happened": "Devlin and colleagues pre-trained a deep bidirectional Transformer encoder on unlabelled text using masked language modelling and next-sentence prediction, then fine-tuned it for downstream tasks by adding a single output layer. BERT set new state-of-the-art results across eleven NLP tasks, including a GLUE score of 80.5, and was deployed in Google Search in 2019, where it helped the search engine better understand 1 in 10 US English searches at launch.",
+    "why_it_matters": "BERT established the pre-train-then-fine-tune paradigm that reshaped natural-language processing, and showed a research model could improve a product serving billions of searches.",
+    "banzai_line": "Read the whole sentence both ways before answering. That one trick changed how machines handle language.",
+    "key_numbers": [
+      {
+        "label": "GLUE score (absolute improvement over previous best)",
+        "value": "80.5 (+7.7 points)",
+        "source_ref": "primary_source"
+      },
+      {
+        "label": "MultiNLI accuracy",
+        "value": "86.7%",
+        "source_ref": "primary_source"
+      },
+      {
+        "label": "SQuAD v1.1 Test F1",
+        "value": "93.2",
+        "source_ref": "primary_source"
+      },
+      {
+        "label": "SQuAD v2.0 Test F1",
+        "value": "83.1",
+        "source_ref": "primary_source"
+      },
+      {
+        "label": "US English searches BERT helped Google Search better understand at 2019 launch",
+        "value": "1 in 10",
+        "source_ref": "corroborating_source"
+      }
+    ],
+    "status": "peer-reviewed",
+    "primary_source": {
+      "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+      "authors": "Jacob Devlin, Ming-Wei Chang, Kenton Lee, Kristina Toutanova",
+      "venue": "NAACL-HLT 2019 (Best Long Paper), pp. 4171–4186; arXiv:1810.04805 (2018)",
+      "year": 2019,
+      "url": "https://aclanthology.org/N19-1423.pdf"
+    },
+    "corroborating_source": {
+      "title": "Google brings in BERT to improve its search results",
+      "publisher": "TechCrunch",
+      "url": "https://techcrunch.com/2019/10/25/google-brings-in-bert-to-improve-its-search-results/"
+    },
+    "additional_sources": [
+      {
+        "title": "Understanding searches better than ever before",
+        "publisher": "Google (The Keyword)",
+        "url": "https://blog.google/products-and-platforms/products/search/search-language-understanding-bert/"
+      }
+    ],
+    "caveats": "The headline SQuAD v1.1 F1 of 93.2 came from a seven-model ensemble additionally fine-tuned on TriviaQA; a single BERT_LARGE scored 91.8 on the test set with TriviaQA fine-tuning and 90.9 on the development set without it. The early claim of 'outperforming human performance' rested on a SQuAD human baseline of 91.2 F1 measuring annotator agreement, not a ceiling on reading comprehension."
+  },
+  {
+    "id": "AI-010",
+    "year": 2020,
+    "title": "GPT-3: scale produces in-context learning",
+    "people": [
+      "Tom B. Brown",
+      "Benjamin Mann",
+      "Nick Ryder",
+      "Melanie Subbiah",
+      "Jared Kaplan",
+      "Prafulla Dhariwal",
+      "Arvind Neelakantan",
+      "Pranav Shyam",
+      "Girish Sastry",
+      "Amanda Askell",
+      "Sandhini Agarwal",
+      "Ariel Herbert-Voss",
+      "Gretchen Krueger",
+      "Tom Henighan",
+      "Rewon Child",
+      "Aditya Ramesh",
+      "Daniel M. Ziegler",
+      "Jeffrey Wu",
+      "Clemens Winter",
+      "Christopher Hesse",
+      "Mark Chen",
+      "Eric Sigler",
+      "Mateusz Litwin",
+      "Scott Gray",
+      "Benjamin Chess",
+      "Jack Clark",
+      "Christopher Berner",
+      "Sam McCandlish",
+      "Alec Radford",
+      "Ilya Sutskever",
+      "Dario Amodei"
+    ],
+    "organisation": "OpenAI (Jared Kaplan also Johns Hopkins University)",
+    "what_happened": "OpenAI trained GPT-3, an autoregressive language model with 175 billion parameters — ten times more than any previous non-sparse language model — and showed it could perform tasks specified only by text prompts, with no gradient updates or fine-tuning. On TriviaQA it answered 71.2% of questions correctly in the few-shot setting, in some cases approaching the performance of fine-tuned systems.",
+    "why_it_matters": "GPT-3 showed that scaling a language model produces in-context learning — the ability to pick up a task from examples in the prompt — and shifted the field toward large foundation models accessed through APIs.",
+    "banzai_line": "Make the model huge and it starts picking up tasks just from examples in the prompt. Wild.",
+    "key_numbers": [
+      {
+        "label": "Parameters (largest model)",
+        "value": "175 billion",
+        "source_ref": "primary_source"
+      },
+      {
+        "label": "TriviaQA few-shot accuracy (closed-book)",
+        "value": "71.2%",
+        "source_ref": "primary_source"
+      },
+      {
+        "label": "CoQA F1 (zero-shot / one-shot / few-shot)",
+        "value": "81.5 / 84.0 / 85.0",
+        "source_ref": "primary_source"
+      }
+    ],
+    "status": "peer-reviewed",
+    "primary_source": {
+      "title": "Language Models are Few-Shot Learners",
+      "authors": "Tom B. Brown, Benjamin Mann, Nick Ryder, Melanie Subbiah, Jared Kaplan, Prafulla Dhariwal, Arvind Neelakantan, Pranav Shyam, Girish Sastry, Amanda Askell, Sandhini Agarwal, Ariel Herbert-Voss, Gretchen Krueger, Tom Henighan, Rewon Child, Aditya Ramesh, Daniel M. Ziegler, Jeffrey Wu, Clemens Winter, Christopher Hesse, Mark Chen, Eric Sigler, Mateusz Litwin, Scott Gray, Benjamin Chess, Jack Clark, Christopher Berner, Sam McCandlish, Alec Radford, Ilya Sutskever, Dario Amodei",
+      "venue": "Advances in Neural Information Processing Systems 33 (NeurIPS 2020)",
+      "year": 2020,
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2020/file/1457c0d6bfcb4967418bfb8ac142f64a-Paper.pdf"
+    },
+    "corroborating_source": {
+      "title": "OpenAI's GPT-3 Language Model",
+      "publisher": "InfoQ",
+      "url": "https://www.infoq.com/news/2020/06/openai-gpt3-language-model/?ref=jiho-ml.com"
+    },
+    "caveats": "The paper itself identifies tasks where few-shot GPT-3 still struggles and raises methodological concerns about training on large web corpora, including possible contamination of benchmarks. Reported figures are development-set results in places and are not directly comparable with every reference system. The model's weights were not released; access was API-only, limiting independent reproduction."
+  },
+  {
+    "id": "AI-011",
+    "year": 2020,
+    "title": "Denoising Diffusion Probabilistic Models: generation by reversing noise",
+    "people": [
+      "Jonathan Ho",
+      "Ajay Jain",
+      "Pieter Abbeel"
+    ],
+    "organisation": "University of California, Berkeley",
+    "what_happened": "Ho, Jain and Abbeel reparameterised diffusion probabilistic models so the network predicts the noise added at each step of a gradual noising process, training with a simplified objective. The resulting model generated images with an unconditional CIFAR-10 FID of 3.17 — competitive with the best GANs of the time — and 256×256 LSUN samples of similar quality to ProgressiveGAN.",
+    "why_it_matters": "DDPMs turned diffusion models into the canonical foundation for modern image and video generation.",
+    "banzai_line": "Start with pure noise, remove a little at a time, and a picture appears. That's how image generators work.",
+    "key_numbers": [
+      {
+        "label": "CIFAR-10 unconditional FID (against training set)",
+        "value": "3.17",
+        "source_ref": "primary_source"
+      },
+      {
+        "label": "CIFAR-10 Inception score",
+        "value": "9.46 ± 0.11",
+        "source_ref": "primary_source"
+      },
+      {
+        "label": "Diffusion steps (T)",
+        "value": "1000",
+        "source_ref": "primary_source"
+      }
+    ],
+    "status": "peer-reviewed",
+    "primary_source": {
+      "title": "Denoising Diffusion Probabilistic Models",
+      "authors": "Jonathan Ho, Ajay Jain, Pieter Abbeel",
+      "venue": "Advances in Neural Information Processing Systems 33 (NeurIPS 2020)",
+      "year": 2020,
+      "url": "https://proceedings.neurips.cc/paper/2020/file/4c5bcfec8584af0d967f1ab10179ca4b-Paper.pdf"
+    },
+    "corroborating_source": {
+      "title": "DDPM paper explained",
+      "publisher": "Computer Vision Online",
+      "url": "https://computervisiononline.com/explains/ddpm-paper/"
+    },
+    "caveats": "Diffusion probabilistic models originated with Sohl-Dickstein and colleagues in 2015; DDPM's contribution was the reparameterisation and simplified objective that made them competitive. The headline FID of 3.17 is computed against the training set (standard practice at the time); against the test set it is 5.24. Sampling requires 1000 sequential network evaluations, far slower than a GAN's single forward pass."
+  },
+  {
+    "id": "AI-012",
+    "year": 2020,
+    "title": "AlphaFold 2: protein structure prediction at experimental accuracy",
+    "people": [
+      "John Jumper",
+      "Richard Evans",
+      "Alexander Pritzel",
+      "Tim Green",
+      "Michael Figurnov",
+      "Olaf Ronneberger",
+      "Kathryn Tunyasuvunakool",
+      "Russ Bates",
+      "Augustin Žídek",
+      "Anna Potapenko",
+      "Alex Bridgland",
+      "Clemens Meyer",
+      "Simon A. A. Kohl",
+      "Andrew J. Ballard",
+      "Andrew Cowie",
+      "Bernardino Romera-Paredes",
+      "Stanislav Nikolov",
+      "Rishub Jain",
+      "Jonas Adler",
+      "Demis Hassabis"
+    ],
+    "organisation": "DeepMind (19 equal-contribution authors named above, within a wider DeepMind team)",
+    "what_happened": "DeepMind's AlphaFold 2, an end-to-end neural network that reasons over multiple sequence alignments (the Evoformer) and iteratively refines atomic coordinates, won the CASP14 protein-structure prediction assessment by a large margin: a median GDT_TS of 92.4 out of 100 across domains, with an assessors' summed z-score of 244.0 against 90.8 for the next-best group. The Nature paper and open release followed on 15 July 2021.",
+    "why_it_matters": "AlphaFold 2 transformed structural biology: structure predictions became available for roughly 200 million known proteins, and in 2024 Demis Hassabis and John Jumper shared half of the Nobel Prize in Chemistry for protein structure prediction.",
+    "banzai_line": "It predicts the shapes of proteins — the building blocks of life. A genuine game-changer for biology.",
+    "key_numbers": [
+      {
+        "label": "CASP14 median domain GDT_TS (out of 100)",
+        "value": "92.4",
+        "source_ref": "corroborating_source"
+      },
+      {
+        "label": "CASP14 assessors' summed z-score (next best group: 90.8)",
+        "value": "244.0",
+        "source_ref": "additional_sources[0]"
+      },
+      {
+        "label": "Median backbone accuracy, r.m.s.d.95 (next best method: 2.8 Å)",
+        "value": "0.96 Å",
+        "source_ref": "primary_source"
+      },
+      {
+        "label": "Median all-atom accuracy (next best method: 3.5 Å)",
+        "value": "1.5 Å",
+        "source_ref": "primary_source"
+      },
+      {
+        "label": "Domains with GDT_TS above 90 (of 92)",
+        "value": "58",
+        "source_ref": "primary_source"
+      },
+      {
+        "label": "AlphaFold2 users by October 2024 (in 190 countries)",
+        "value": "more than 2 million",
+        "source_ref": "additional_sources[1]"
+      }
+    ],
+    "status": "competition result",
+    "primary_source": {
+      "title": "Highly accurate protein structure prediction with AlphaFold",
+      "authors": "John Jumper, Richard Evans, Alexander Pritzel, Tim Green, Michael Figurnov, Olaf Ronneberger, Kathryn Tunyasuvunakool, Russ Bates, Augustin Žídek, Anna Potapenko, Alex Bridgland, Clemens Meyer, Simon A. A. Kohl, Andrew J. Ballard, Andrew Cowie, Bernardino Romera-Paredes, Stanislav Nikolov, Rishub Jain, Jonas Adler, Demis Hassabis, et al.",
+      "venue": "Nature 596, 583–589",
+      "year": 2021,
+      "url": "https://doi.org/10.1038/s41586-021-03819-2"
+    },
+    "corroborating_source": {
+      "title": "The AlphaFold2 method at CASP14 (assessors' review)",
+      "publisher": "Proteins: Structure, Function, and Bioinformatics (via PubMed Central)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8166336/"
+    },
+    "additional_sources": [
+      {
+        "title": "Applying and improving AlphaFold at CASP14",
+        "publisher": "Proteins: Structure, Function, and Bioinformatics (Wiley)",
+        "url": "http://onlinelibrary.wiley.com/doi/10.1002/prot.26257"
+      },
+      {
+        "title": "The Nobel Prize in Chemistry 2024 (press release)",
+        "publisher": "Nobel Prize Outreach",
+        "url": "https://www.nobelprize.org/prizes/chemistry/2024/press-release/"
+      }
+    ],
+    "caveats": "Status note: the breakthrough event is the CASP14 blind assessment (a competition result), documented in the peer-reviewed Nature paper of 2021. 'Solved' here means single-chain structure prediction, strongest for proteins with informative sequence alignments; accuracy is lower for shallow-alignment and orphan proteins, disordered regions are reported as low-confidence rather than as structures, and AlphaFold 2 does not itself predict protein complexes or conformational dynamics. The CASP14 entry was run as a human team with some intervention during the assessment, later automated to equivalent performance. The 2024 Nobel Prize in Chemistry was split: one half to David Baker for computational protein design, one half jointly to Hassabis and Jumper for structure prediction."
+  },
+  {
+    "id": "AI-013",
+    "year": 2022,
+    "title": "Grokking: generalisation long after memorisation",
+    "people": [
+      "Alethea Power",
+      "Yuri Burda",
+      "Harri Edwards",
+      "Igor Babuschkin",
+      "Vedant Misra"
+    ],
+    "organisation": "OpenAI (Vedant Misra was at OpenAI at the time of the work)",
+    "what_happened": "Power and colleagues showed that small neural networks trained on algorithmic tasks such as division modulo 97 first memorise the training data — reaching near-perfect training accuracy within a thousand optimisation steps while validation accuracy stays near chance — and then, after up to a million steps, suddenly generalise to near-perfect validation accuracy. They named this delayed generalisation 'grokking', after a word from Heinlein's Stranger in a Strange Land.",
+    "why_it_matters": "Grokking challenged the standard early-stopping picture of overfitting and became a model system for studying how networks form generalising circuits; MATHNET's companion paper, From Grokking to Geometry, is named for it.",
+    "banzai_line": "It memorised everything first, understood nothing — then suddenly it clicked. Nobody fully knows why yet.",
+    "key_numbers": [
+      {
+        "label": "Steps to near-perfect training accuracy (division mod 97, 50% training data)",
+        "value": "fewer than 1,000",
+        "source_ref": "primary_source"
+      },
+      {
+        "label": "Steps to near-perfect validation accuracy (same run)",
+        "value": "close to 1,000,000 (little generalisation before ~100,000)",
+        "source_ref": "primary_source"
+      }
+    ],
+    "status": "preprint",
+    "primary_source": {
+      "title": "Grokking: Generalization Beyond Overfitting on Small Algorithmic Datasets",
+      "authors": "Alethea Power, Yuri Burda, Harri Edwards, Igor Babuschkin, Vedant Misra",
+      "venue": "arXiv:2201.02177 (preprint, January 2022)",
+      "year": 2022,
+      "url": "https://arxiv.org/pdf/2201.02177"
+    },
+    "corroborating_source": {
+      "title": "How Do Machines 'Grok' Data?",
+      "publisher": "Quanta Magazine",
+      "url": "https://www.quantamagazine.org/how-do-machines-grok-data-20240412/"
+    },
+    "caveats": "Grokking was demonstrated on small algorithmic datasets with small networks. Mechanistic explanations — Fourier-feature circuits, weight-decay-driven phase transitions — came from later follow-up work (for example Nanda and colleagues, 2023) and explain the models studied there, not every instance. Whether the same phenomenon explains capability jumps in large models trained on natural data remains contested. The original paper is an arXiv preprint and was not published in a peer-reviewed venue."
+  },
+  {
+    "id": "AI-014",
+    "year": 2022,
+    "title": "InstructGPT: aligning language models with human feedback",
+    "people": [
+      "Long Ouyang",
+      "Jeff Wu",
+      "Xu Jiang",
+      "Diogo Almeida",
+      "Carroll L. Wainwright",
+      "Pamela Mishkin",
+      "Chong Zhang",
+      "Sandhini Agarwal",
+      "Katarina Slama",
+      "Alex Ray",
+      "John Schulman",
+      "Jacob Hilton",
+      "Fraser Kelton",
+      "Luke Miller",
+      "Maddie Simens",
+      "Amanda Askell",
+      "Peter Welinder",
+      "Paul Christiano",
+      "Jan Leike",
+      "Ryan Lowe"
+    ],
+    "organisation": "OpenAI",
+    "what_happened": "OpenAI fine-tuned GPT-3 to follow instructions in three steps: supervised fine-tuning on human-written demonstrations, a reward model trained on human rankings of model outputs, and reinforcement learning (PPO) against that reward model — reinforcement learning from human feedback (RLHF). In human evaluations, outputs from a 1.3-billion-parameter InstructGPT model were preferred to those of the 175-billion-parameter GPT-3, despite having 100 times fewer parameters.",
+    "why_it_matters": "InstructGPT turned a raw language model into a usable assistant and is the direct methodological precursor of ChatGPT, launched by OpenAI on 30 November 2022 using the same RLHF methods.",
+    "banzai_line": "Raw models ramble. This taught them to follow instructions and be helpful — the trick behind chat assistants.",
+    "key_numbers": [
+      {
+        "label": "Human preference: 1.3B InstructGPT vs 175B GPT-3",
+        "value": "1.3B model preferred despite 100× fewer parameters",
+        "source_ref": "primary_source"
+      },
+      {
+        "label": "Contractor labelers hired to produce training data",
+        "value": "40",
+        "source_ref": "primary_source"
+      }
+    ],
+    "status": "peer-reviewed",
+    "primary_source": {
+      "title": "Training language models to follow instructions with human feedback",
+      "authors": "Long Ouyang, Jeff Wu, Xu Jiang, Diogo Almeida, Carroll L. Wainwright, Pamela Mishkin, Chong Zhang, Sandhini Agarwal, Katarina Slama, Alex Ray, John Schulman, Jacob Hilton, Fraser Kelton, Luke Miller, Maddie Simens, Amanda Askell, Peter Welinder, Paul Christiano, Jan Leike, Ryan Lowe",
+      "venue": "Advances in Neural Information Processing Systems 35 (NeurIPS 2022)",
+      "year": 2022,
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2022/hash/b1efde53be364a73914f58805a001731-Abstract-Conference.html"
+    },
+    "corroborating_source": {
+      "title": "Introducing ChatGPT",
+      "publisher": "OpenAI",
+      "url": "https://openai.com/index/chatgpt/"
+    },
+    "caveats": "The procedure aligns the model to the stated preferences of a specific group of labelers and researchers, not to universal human values — a framing the paper itself makes explicit. Evaluation was conducted on OpenAI's own API prompt distribution, and the authors note the models still make simple mistakes. RLHF itself predates InstructGPT (Christiano and colleagues, 2017; Stiennon and colleagues, 2020, both cited in the paper); InstructGPT's contribution was applying it to instruction-following at scale. The corroborating source is a second primary document from OpenAI, not independent coverage."
+  }
+]

@@ -1,0 +1,9 @@
+PASS B1 pristine: 23 #print-axioms decls == 23 formal proofs
+PASS B1 break: dropped den_dvd #print-axioms line -> 22 != 23, generator assertion fires
+PASS B2 pristine: TECHNIQUE_BUCKET covers all 21 legacy ids
+PASS B2 break: unmapped wilson -> KeyError at generator lookup (build refuses)
+PASS B3 break: Wilson re-queued -> test_model T19 FAIL ('already admitted')
+PASS B4 pristine: status bar carries 21 Established
+PASS B4 break: status-bar 21->20 -> R12/R19 FAIL
+
+7 PASS, 0 FAIL

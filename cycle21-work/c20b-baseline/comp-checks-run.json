@@ -1,0 +1,104 @@
+{
+  "script": "model/run_comp_checks.py",
+  "script_sha256": "3a79ee5bbe90089134bbda7b3fc18bf8a824df08e5299c07ee953b0a0f0870fe",
+  "run_utc": "2026-12-06T16:47:01Z",
+  "python_version": "3.12.3",
+  "results": {
+    "MN-THM-000001": {
+      "status": "pass",
+      "summary": "Counted exactly 168 primes up to 1,000, and checked Euclid's trick six times: multiply the first few primes together and add 1, and the result always has a brand-new prime factor.",
+      "detail": "Sieve of Eratosthenes to 1,000, cross-checked against independent trial division for every n in 2..1000: pi(1000)=168. Euclid construction for k=1..6 (N = product of first k primes, +1; each N leaves remainder 1 modulo each of the first k primes, and its smallest prime factor — found by trial division and re-verified prime — is not among them): k=1: 2+1=3, new prime factor 3; k=2: 6+1=7, new prime factor 7; k=3: 30+1=31, new prime factor 31; k=4: 210+1=211, new prime factor 211; k=5: 2310+1=2311, new prime factor 2311; k=6: 30030+1=30031, new prime factor 59.",
+      "note": "Exact arithmetic (integers, no rounding). Infinitude itself is not finitely testable; L5 verifies pi(1000)=168 and Euclid's construction on the first six primes. Instance test — not a proof."
+    },
+    "MN-THM-000002": {
+      "status": "pass",
+      "summary": "Checked every fraction with denominator up to 5,000: none of them squares to exactly 2.",
+      "detail": "Exhaustive exact-integer search: for every q in 1..5000 and every p in 1..(floor(sqrt(2)*q)+1), verified p^2 != 2*q^2 (17,683,705 (p,q) pairs tested). No fraction p/q with q <= 5000 squares to 2.",
+      "note": "Exact arithmetic (integers, no rounding). Irrationality itself is not finitely testable; L5 verifies exhaustively that no fraction with denominator <= 5,000 squares to 2. Instance test — not a proof."
+    },
+    "MN-THM-000003": {
+      "status": "pass",
+      "summary": "Added up 1+2+...+n the slow way for every n up to 10,000 and matched it against the shortcut formula n(n+1)/2 every time.",
+      "detail": "For every n in 0..10000: running total computed by direct addition equals n(n+1)/2 exactly (10,001 values, exact integer arithmetic; n(n+1) is always even, so the division is exact).",
+      "note": "Exact arithmetic (integers/fractions, no rounding). Finite-range instance test — it tests examples, it does not prove the theorem."
+    },
+    "MN-THM-000004": {
+      "status": "pass",
+      "summary": "Checked 2,713 right-angled triangles exactly (integer side-length triples and fraction-coordinate triangles): the squares of the two shorter sides always add up to the square of the longest side, exactly.",
+      "detail": "Three exact families: (1) 1,225 Euclid-formula integer triples (a=m^2-n^2, b=2mn, c=m^2+n^2) for 2<=m<=50, 1<=n<m; (2) 1,200 rational-coordinate triangles with the right angle at the origin (directions (u,v) in [-3,3]^2 minus (0,0), leg scales in {1/2, 1, 3/2, 2, 5/3}); (3) 288 translated copies (right angle at (1/3,2/5), (-2/7,1/4) or (5/2,-3/2)). In families (2)-(3) the right angle was certified by an exact Fraction dot product equal to 0, recomputed from the coordinates, and AB^2+AC^2=BC^2 verified exactly from coordinates. Discrimination control: the non-right triangle (0,0),(3,0),(1,2) correctly does NOT satisfy the equality.",
+      "note": "Exact arithmetic (fractions/integers, no rounding); right angles certified by exact dot products recomputed from coordinates. Finite instance test — not a proof."
+    },
+    "MN-THM-000005": {
+      "status": "pass",
+      "summary": "Checked every number up to 10,000: each one breaks into primes in exactly one way (two different factoring methods always agreed).",
+      "detail": "Every n in 2..10,000 factorised twice by independent methods — (a) trial division by successive integers, (b) recursion on a sieve-built smallest-prime-factor table — and the two factorisations required to be identical (9,999 numbers). For each n also verified: factors multiply back to n, every factor is prime (independent trial-division primality test), and factors are in nondecreasing order.",
+      "note": "Exact arithmetic (integers/fractions, no rounding). Finite-range instance test — it tests examples, it does not prove the theorem."
+    },
+    "MN-THM-000006": {
+      "status": "pass",
+      "summary": "Checked a million combinations: whenever a prime divides a product, it always divides one of the two numbers being multiplied.",
+      "detail": "All 25 primes p<100, all a,b in 0..199: 1,000,000 (p,a,b) combinations tested exactly; in the 130,187 combinations where p|ab, p divided a or b every time. Discrimination control: for composite modulus 6 the implication correctly fails (6|2*3 but 6 divides neither 2 nor 3).",
+      "note": "Exact arithmetic (integers/fractions, no rounding). Finite-range instance test — it tests examples, it does not prove the theorem."
+    },
+    "MN-THM-000007": {
+      "status": "pass",
+      "summary": "For every pair of numbers up to 300, found integers x and y (positive, negative or zero) making ax+by exactly equal to the pair's greatest common divisor.",
+      "detail": "Extended Euclidean algorithm run on all 90,601 pairs (a,b) with 0<=a,b<=300 (zeros included; gcd(0,0)=0 by the standard convention). For each pair: a*x+b*y=g verified exactly, g cross-checked against math.gcd, and g verified to divide both a and b.",
+      "note": "Exact arithmetic (integers/fractions, no rounding). Finite-range instance test — it tests examples, it does not prove the theorem."
+    },
+    "MN-THM-000008": {
+      "status": "pass",
+      "summary": "For every prime under 500 and every a from 1 to p-1, a^(p-1) leaves remainder 1 when divided by p — checked every case.",
+      "detail": "All 95 primes p<500 (sieve, each re-verified prime by trial division), all a in 1..p-1: pow(a, p-1, p)==1 verified for 21,441 (p,a) pairs. Discrimination control: composite modulus 15 correctly fails (2^14 mod 15 = 4, not 1).",
+      "note": "Exact arithmetic (integers/fractions, no rounding). Finite-range instance test — it tests examples, it does not prove the theorem."
+    },
+    "MN-THM-000009": {
+      "status": "pass",
+      "summary": "Measured the three angles of 780 triangles (floating-point measurement): they always add up to 180 degrees (π radians), to within a billionth of a radian.",
+      "detail": "780 deterministic triangles (integer coordinates A=(0,0), B=(a,b), C=(c,d) with a in 1..5, b in 0..3, c in 0..3, d in 1..5; plus a half/third-fraction coordinate family). Non-degeneracy (non-collinearity) certified exactly by integer/Fraction cross products before float conversion. Angles via atan2(|cross|, dot); largest observed |angle sum - pi| = 4.441e-16 radians, required < 1e-9.",
+      "note": "Floating-point instance check (tolerance 1e-9 radians; angles via atan2). Triangle non-degeneracy certified exactly before float conversion. Finite instance test — not a proof."
+    },
+    "MN-THM-000010": {
+      "status": "pass",
+      "summary": "Added up geometric series term by term with exact fractions for five different ratios: the totals always matched the shortcut formula exactly.",
+      "detail": "Ratios r in {1/2, 2/3, -1/3, 5/4, -3/2}, n (number of terms) in 0..60: term-by-term Fraction sum of r^0+...+r^(n-1) required to equal (1-r^n)/(1-r) exactly — 305 (r,n) cases, all exact, including negative and greater-than-1 ratios.",
+      "note": "Exact arithmetic (integers/fractions, no rounding). Finite-range instance test — it tests examples, it does not prove the theorem."
+    },
+    "MN-THM-000011": {
+      "status": "pass",
+      "summary": "Checked every possible way of putting 4 items into 3 boxes, 5 into 4, and 6 into 5: some box always ended up with at least two items.",
+      "detail": "Exhaustive enumeration of all assignments: 4 items->3 boxes (81 assignments), 5->4 (1,024), 6->5 (15,625) — every assignment has a box with >=2 items. Larger counting check: 101 items into 100 boxes — greedy one-per-box assignment exhausts all 100 boxes after 100 items, leaving no unused box for item 101. Sharpness control: 100 items into 100 boxes can avoid collision (identity assignment), so the threshold is exactly items > boxes.",
+      "note": "Exact (integer counting). Exhaustive over all assignments for 4->3, 5->4 and 6->5, plus a counting check at 100 boxes and a sharpness control. Instance test — not a proof."
+    },
+    "MN-THM-000012": {
+      "status": "pass",
+      "summary": "Multiplied out (x+y)^n step by step up to n=20: the coefficients always matched the binomial coefficients exactly.",
+      "detail": "Polynomial multiplication with exact integer coefficients for n=0..20: coefficients of (x+y)^n required to equal C(n,k) (math.comb) at every n; Pascal's recurrence C(n+1,k)=C(n,k-1)+C(n,k) verified on the multiplied-out coefficients themselves (210 recurrence checks); numeric evaluation (x+y)^n = sum C(n,k) x^k y^(n-k) verified exactly for (x,y) in [(2, 3), (-3, 5), (7, -2), (1, 1), (0, 4)] at every n (105 evaluations).",
+      "note": "Exact arithmetic (integers/fractions, no rounding). Finite-range instance test — it tests examples, it does not prove the theorem."
+    },
+    "MN-THM-000013": {
+      "status": "not_applicable",
+      "summary": "Not applicable — this theorem is about infinite sets, so testing finite examples cannot check it. It is machine-checked in the Lean layer (L3) instead.",
+      "detail": "No finite instance check was run, deliberately: any finite test would test a different (finite) statement and could mislead. Coverage for this theorem comes from L1 (literature), L2 (structured proof) and L3 (Lean, zero axioms).",
+      "note": "Transfinite set-theoretic statement — finite instance testing is not applicable; machine-checked constructively in L3 with zero axioms."
+    },
+    "MN-THM-000014": {
+      "status": "pass",
+      "summary": "Added up 1 + 1/2 + 1/3 + ... with exact fractions: the total passed 6 by the 1,024th term, and every doubling block added at least a half — so the total keeps growing without bound.",
+      "detail": "Exact Fraction partial sums H_n to n=1,024. For each k=1..10: block sum over n in (2^(k-1), 2^k] verified >= 1/2 exactly (the block has 2^(k-1) terms, each >= 1/2^k), and H_{2^k} >= 1 + k/2 verified exactly. Decimal renderings of the exact fractions: k=1: block=0.5000 (>=1/2), H_2=1.5000 (>= 1.5); k=2: block=0.5833 (>=1/2), H_4=2.0833 (>= 2.0); k=3: block=0.6345 (>=1/2), H_8=2.7179 (>= 2.5); k=4: block=0.6629 (>=1/2), H_16=3.3807 (>= 3.0); k=5: block=0.6778 (>=1/2), H_32=4.0585 (>= 3.5); k=6: block=0.6854 (>=1/2), H_64=4.7439 (>= 4.0); k=7: block=0.6893 (>=1/2), H_128=5.4331 (>= 4.5); k=8: block=0.6912 (>=1/2), H_256=6.1243 (>= 5.0); k=9: block=0.6922 (>=1/2), H_512=6.8165 (>= 5.5); k=10: block=0.6927 (>=1/2), H_1024=7.5092 (>= 6.0).",
+      "note": "Exact arithmetic (fractions, no rounding). Divergence is a statement about all partial sums; L5 verifies the block-growth pattern (>= 1/2 per doubling) exactly for the first ten doublings. Instance test — not a proof."
+    },
+    "MN-THM-000015": {
+      "status": "pass",
+      "summary": "Checked 65,536 pairs of fractions: the average of two numbers is never less than the square root of their product, with equality only when the two numbers are equal.",
+      "detail": "Exact rational grid: a,b ranging over all 256 distinct fractions p/q with 0<=p<=20, 1<=q<=20 (65,536 ordered pairs, including 0). Verified (a+b)^2 >= 4ab exactly for every pair; equality holds exactly on the 256 diagonal pairs a=b and is strict otherwise. A floating-point cross-check sqrt(ab) <= (a+b)/2 (tolerance 1e-12) agreed on the same grid.",
+      "note": "Exact arithmetic (fractions). Tested the squared form (a+b)^2 >= 4ab, which for a,b >= 0 is equivalent to sqrt(ab) <= (a+b)/2 because both sides are non-negative and squaring preserves order; a floating-point square-root cross-check (tolerance 1e-12) agreed on the same grid. Finite instance test — not a proof."
+    },
+    "MN-THM-000016": {
+      "status": "pass",
+      "summary": "Used bisection (repeatedly halving the interval) on three example functions: each time it narrowed in on a point where the function crosses the target value, with the sign change holding at every step.",
+      "detail": "Exact rational bisection (80 iterations, exact sign tests, sign change asserted at every step, final width exactly (b-a)/2^80): x^2-2 on [0,2] brackets sqrt(2) with lo^2<2<hi^2; x^3-x-1 on [1,2] brackets its root. Floating-point bisection: cos(x)-x on [0,1], 51 iterations to final float bracket [0.7390851332151607, 0.7390851332151607] (width 0.000e+00, <=1e-15; the bracket collapses to the float fixed point where cos(x)==x exactly in double precision), |f(mid)|=0.000e+00 (<1e-12). Discrimination control: the discontinuous jump function (-1 below 1/2, +1 at/above 1/2) keeps its sign change under bisection yet never equals 0 — continuity is essential, which is why these instances test IVT but cannot prove it.",
+      "note": "Exact rational bisection for x^2-2 and x^3-x-1; floating-point bisection for cos(x)-x. Instance testing only: the theorem's proof rests on completeness of the real numbers (L1-L3); L5 tests instances and does not prove the theorem."
+    }
+  }
+}

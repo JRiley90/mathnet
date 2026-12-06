@@ -1,0 +1,20 @@
+PASS pristine R23 PASS
+PASS pristine R24 PASS
+PASS pristine R25 PASS
+PASS R25 break: focus-visible CSS removed — guard fired
+PASS R25 break: live search listener removed — guard fired
+PASS R25 break: auto-refit call removed — guard fired
+PASS R25 break: MN-id resolution case-sensitive — guard fired
+PASS R25 break: inspector evidence stacking removed — guard fired
+PASS R25 break: ResizeObserver redraw removed — guard fired
+PASS R25 break: stale Levels 1-4 nav copy — guard fired
+PASS R25 break: maturity ladder level drift — guard fired
+PASS R25 break: selection->hash wiring removed — guard fired
+PASS R24 break: HUMAN-DISCOVERED light contrast reverted — guard fired
+PASS R23 break: dependency catalogue entry drift — guard fired
+PASS Node break: deps dispatcher pattern broken — 41 PASS, 6 FAIL
+PASS Node break: search matcher gutted — 39 PASS, 8 FAIL
+PASS Node break: refit zoom clamp removed — 28 PASS, 1 FAIL
+PASS Node break: zero-size draw guard removed — 26 PASS, 3 FAIL
+
+18 PASS, 0 FAIL
