@@ -1,0 +1,785 @@
+PASS theorems MN-THM-000017 key set == base theorems key set
+PASS theorems MN-THM-000018 key set == base theorems key set
+PASS theorems MN-THM-000019 key set == base theorems key set
+PASS theorems MN-THM-000020 key set == base theorems key set
+PASS theorems MN-THM-000021 key set == base theorems key set
+PASS proofs MN-PRF-000029 key set == base proofs key set
+PASS proofs MN-PRF-000030 key set == base proofs key set
+PASS proofs MN-PRF-000031 key set == base proofs key set
+PASS proofs MN-PRF-000032 key set == base proofs key set
+PASS proofs MN-PRF-000033 key set == base proofs key set
+PASS proofs MN-PRF-000034 key set == base proofs key set
+PASS proofs MN-PRF-000035 key set == base proofs key set
+PASS proofs MN-PRF-000036 key set == base proofs key set
+PASS proofs MN-PRF-000037 key set == base proofs key set
+PASS proofs MN-PRF-000038 key set == base proofs key set
+PASS formal_proofs MN-FML-000018 key set == base formal_proofs key set
+PASS formal_proofs MN-FML-000019 key set == base formal_proofs key set
+PASS formal_proofs MN-FML-000020 key set == base formal_proofs key set
+PASS formal_proofs MN-FML-000021 key set == base formal_proofs key set
+PASS formal_proofs MN-FML-000022 key set == base formal_proofs key set
+PASS formal_proofs MN-FML-000023 key set == base formal_proofs key set
+PASS sources MN-SRC-000047 key set == base sources key set
+PASS sources MN-SRC-000048 key set == base sources key set
+PASS sources MN-SRC-000049 key set == base sources key set
+PASS sources MN-SRC-000050 key set == base sources key set
+PASS sources MN-SRC-000051 key set == base sources key set
+PASS sources MN-SRC-000052 key set == base sources key set
+PASS sources MN-SRC-000053 key set == base sources key set
+PASS sources MN-SRC-000054 key set == base sources key set
+PASS sources MN-SRC-000055 key set == base sources key set
+PASS sources MN-SRC-000056 key set == base sources key set
+PASS sources MN-SRC-000057 key set == base sources key set
+PASS sources MN-SRC-000058 key set == base sources key set
+PASS contributors MN-CON-000017 key set == base contributors key set
+PASS contributors MN-CON-000018 key set == base contributors key set
+PASS contributors MN-CON-000019 key set == base contributors key set
+PASS contributors MN-CON-000020 key set == base contributors key set
+PASS contributors MN-CON-000021 key set == base contributors key set
+PASS contributors MN-CON-000022 key set == base contributors key set
+PASS dependencies MN-DEP-000026 key set == base dependencies key set
+PASS dependencies MN-DEP-000027 key set == base dependencies key set
+PASS dependencies MN-DEP-000028 key set == base dependencies key set
+PASS dependencies MN-DEP-000029 key set == base dependencies key set
+PASS dependencies MN-DEP-000030 key set == base dependencies key set
+PASS dependencies MN-DEP-000031 key set == base dependencies key set
+PASS dependencies MN-DEP-000032 key set == base dependencies key set
+PASS dependencies MN-DEP-000033 key set == base dependencies key set
+PASS dependencies MN-DEP-000034 key set == base dependencies key set
+PASS dependencies MN-DEP-000035 key set == base dependencies key set
+PASS dependencies MN-DEP-000036 key set == base dependencies key set
+PASS dependencies MN-DEP-000037 key set == base dependencies key set
+PASS dependencies MN-DEP-000038 key set == base dependencies key set
+PASS concepts c-inner key set == base concepts key set
+PASS pathways_updated MN-PTH-000003 key set == base pathways key set
+PASS pathways_updated MN-PTH-000004 key set == base pathways key set
+PASS vrf_mints MN-VRF-000019 key set == base verification_runs key set
+PASS vrf_mints MN-VRF-000020 key set == base verification_runs key set
+PASS vrf_mints MN-VRF-000021 key set == base verification_runs key set
+PASS vrf_mints MN-VRF-000022 key set == base verification_runs key set
+PASS vrf_mints MN-VRF-000023 key set == base verification_runs key set
+PASS vrf_mints MN-VRF-000024 key set == base verification_runs key set
+PASS MN-THM-000017 does not collide with base model
+PASS MN-THM-000018 does not collide with base model
+PASS MN-THM-000019 does not collide with base model
+PASS MN-THM-000020 does not collide with base model
+PASS MN-THM-000021 does not collide with base model
+PASS MN-PRF-000029 does not collide with base model
+PASS MN-PRF-000030 does not collide with base model
+PASS MN-PRF-000031 does not collide with base model
+PASS MN-PRF-000032 does not collide with base model
+PASS MN-PRF-000033 does not collide with base model
+PASS MN-PRF-000034 does not collide with base model
+PASS MN-PRF-000035 does not collide with base model
+PASS MN-PRF-000036 does not collide with base model
+PASS MN-PRF-000037 does not collide with base model
+PASS MN-PRF-000038 does not collide with base model
+PASS MN-FML-000018 does not collide with base model
+PASS MN-FML-000019 does not collide with base model
+PASS MN-FML-000020 does not collide with base model
+PASS MN-FML-000021 does not collide with base model
+PASS MN-FML-000022 does not collide with base model
+PASS MN-FML-000023 does not collide with base model
+PASS MN-SRC-000047 does not collide with base model
+PASS MN-SRC-000048 does not collide with base model
+PASS MN-SRC-000049 does not collide with base model
+PASS MN-SRC-000050 does not collide with base model
+PASS MN-SRC-000051 does not collide with base model
+PASS MN-SRC-000052 does not collide with base model
+PASS MN-SRC-000053 does not collide with base model
+PASS MN-SRC-000054 does not collide with base model
+PASS MN-SRC-000055 does not collide with base model
+PASS MN-SRC-000056 does not collide with base model
+PASS MN-SRC-000057 does not collide with base model
+PASS MN-SRC-000058 does not collide with base model
+PASS MN-CON-000017 does not collide with base model
+PASS MN-CON-000018 does not collide with base model
+PASS MN-CON-000019 does not collide with base model
+PASS MN-CON-000020 does not collide with base model
+PASS MN-CON-000021 does not collide with base model
+PASS MN-CON-000022 does not collide with base model
+PASS MN-DEP-000026 does not collide with base model
+PASS MN-DEP-000027 does not collide with base model
+PASS MN-DEP-000028 does not collide with base model
+PASS MN-DEP-000029 does not collide with base model
+PASS MN-DEP-000030 does not collide with base model
+PASS MN-DEP-000031 does not collide with base model
+PASS MN-DEP-000032 does not collide with base model
+PASS MN-DEP-000033 does not collide with base model
+PASS MN-DEP-000034 does not collide with base model
+PASS MN-DEP-000035 does not collide with base model
+PASS MN-DEP-000036 does not collide with base model
+PASS MN-DEP-000037 does not collide with base model
+PASS MN-DEP-000038 does not collide with base model
+PASS c-inner does not collide with base model
+PASS MN-VRF-000019 does not collide with base model
+PASS MN-VRF-000020 does not collide with base model
+PASS MN-VRF-000021 does not collide with base model
+PASS MN-VRF-000022 does not collide with base model
+PASS MN-VRF-000023 does not collide with base model
+PASS MN-VRF-000024 does not collide with base model
+PASS theorem IDs are MN-THM-000017..21 in order
+PASS formal IDs MN-FML-000018..23 (6 — Rational Root two-part)
+PASS VRF IDs MN-VRF-000019..24 (6)
+PASS DEP IDs MN-DEP-000026..38 (13)
+PASS SRC IDs MN-SRC-000047..58 (12)
+PASS CON IDs MN-CON-000017..22 (6; Euler/Cauchy reused)
+PASS staged theorems count == 21
+PASS staged proofs count == 38
+PASS staged formal_proofs count == 23
+PASS staged verification_runs count == 24
+PASS staged dependencies count == 38
+PASS staged sources count == 58
+PASS staged contributors count == 22
+PASS staged concepts count == 7
+PASS staged pathways count == 4
+PASS staged guided_paths count == 1
+PASS MN-THM-000017 status fields (PROVED, unreviewed)
+PASS MN-THM-000017 status_sources span 3 parties ['LibreTexts / Poritz', 'Mathlib community', 'Wikipedia community']
+PASS MN-THM-000017 source ref MN-SRC-000047 resolves
+PASS MN-THM-000017 source ref MN-SRC-000048 resolves
+PASS MN-THM-000017 source ref MN-SRC-000008 resolves
+PASS MN-THM-000017 source ref MN-SRC-000047 resolves
+PASS MN-THM-000017 source ref MN-SRC-000048 resolves
+PASS MN-THM-000017 definition source MN-SRC-000047 resolves
+PASS MN-THM-000017 definition source MN-SRC-000048 resolves
+PASS MN-THM-000017 dependents empty at admission
+PASS MN-THM-000017 levels exactly 0-2 (3-4 generator-derived)
+PASS MN-THM-000017 L0 level key set
+PASS MN-THM-000017 L0 objectives/steps/misconceptions present
+PASS MN-THM-000017 L0 step 'Try small cases' complete
+PASS MN-THM-000017 L0 step 'Partners that cancel' complete
+PASS MN-THM-000017 L0 step 'The two loners' complete
+PASS MN-THM-000017 L1 level key set
+PASS MN-THM-000017 L1 objectives/steps/misconceptions present
+PASS MN-THM-000017 L1 step 'Set up' complete
+PASS MN-THM-000017 L1 step 'Pair them off' complete
+PASS MN-THM-000017 L1 step 'Multiply everything' complete
+PASS MN-THM-000017 L1 step 'Composites fail' complete
+PASS MN-THM-000017 L2 level key set
+PASS MN-THM-000017 L2 objectives/steps/misconceptions present
+PASS MN-THM-000017 L2 step 'Where this proof sits' complete
+PASS MN-THM-000017 L2 step 'Step 1' complete
+PASS MN-THM-000017 L2 step 'Step 2' complete
+PASS MN-THM-000017 L2 step 'Step 3' complete
+PASS MN-THM-000017 L2 step 'Step 4' complete
+PASS MN-THM-000017 has 1 main + 1 independent_route proof
+PASS MN-PRF-000029 main proof steps = 4
+PASS MN-PRF-000029 ancestry_logical = 6 (>=4)
+PASS MN-PRF-000029 mistakes documented
+PASS MN-PRF-000029 formalisation -> MN-FML-000018 (back-ref ok)
+PASS MN-PRF-000029 L1 present
+PASS MN-PRF-000029 L3 present with minted VRF
+PASS MN-PRF-000029 peer review absent (honest: no peer-reviewed source used)
+PASS MN-PRF-000029 AI contribution absent
+PASS MN-PRF-000030 independent route not formalised (honest)
+PASS MN-THM-000017 formal_statement matches FML example
+PASS MN-THM-000018 status fields (PROVED, unreviewed)
+PASS MN-THM-000018 status_sources span 3 parties ['Brilliant', 'Mathlib community', 'Wikipedia community']
+PASS MN-THM-000018 source ref MN-SRC-000049 resolves
+PASS MN-THM-000018 source ref MN-SRC-000050 resolves
+PASS MN-THM-000018 source ref MN-SRC-000008 resolves
+PASS MN-THM-000018 source ref MN-SRC-000049 resolves
+PASS MN-THM-000018 source ref MN-SRC-000050 resolves
+PASS MN-THM-000018 definition source MN-SRC-000049 resolves
+PASS MN-THM-000018 definition source MN-SRC-000050 resolves
+PASS MN-THM-000018 dependents empty at admission
+PASS MN-THM-000018 levels exactly 0-2 (3-4 generator-derived)
+PASS MN-THM-000018 L0 level key set
+PASS MN-THM-000018 L0 objectives/steps/misconceptions present
+PASS MN-THM-000018 L0 step 'Sunzi's puzzle' complete
+PASS MN-THM-000018 L0 step 'The recipe in miniature' complete
+PASS MN-THM-000018 L0 step 'Unique, up to the product' complete
+PASS MN-THM-000018 L1 level key set
+PASS MN-THM-000018 L1 objectives/steps/misconceptions present
+PASS MN-THM-000018 L1 step 'Set up' complete
+PASS MN-THM-000018 L1 step 'Build x' complete
+PASS MN-THM-000018 L1 step 'Uniqueness' complete
+PASS MN-THM-000018 L1 step 'More moduli' complete
+PASS MN-THM-000018 L2 level key set
+PASS MN-THM-000018 L2 objectives/steps/misconceptions present
+PASS MN-THM-000018 L2 step 'Where this proof sits' complete
+PASS MN-THM-000018 L2 step 'Step 1' complete
+PASS MN-THM-000018 L2 step 'Step 2' complete
+PASS MN-THM-000018 L2 step 'Step 3' complete
+PASS MN-THM-000018 L2 step 'Step 4' complete
+PASS MN-THM-000018 has 1 main + 1 independent_route proof
+PASS MN-PRF-000031 main proof steps = 4
+PASS MN-PRF-000031 ancestry_logical = 5 (>=4)
+PASS MN-PRF-000031 mistakes documented
+PASS MN-PRF-000031 formalisation -> MN-FML-000019 (back-ref ok)
+PASS MN-PRF-000031 L1 present
+PASS MN-PRF-000031 L3 present with minted VRF
+PASS MN-PRF-000031 peer review absent (honest: no peer-reviewed source used)
+PASS MN-PRF-000031 AI contribution absent
+PASS MN-PRF-000032 independent route not formalised (honest)
+PASS MN-THM-000018 formal_statement matches FML example
+PASS MN-THM-000019 status fields (PROVED, unreviewed)
+PASS MN-THM-000019 status_sources span 3 parties ['Keith Conrad, University of Connecticut (course material)', 'Mathlib community', 'Wikipedia community']
+PASS MN-THM-000019 source ref MN-SRC-000051 resolves
+PASS MN-THM-000019 source ref MN-SRC-000052 resolves
+PASS MN-THM-000019 source ref MN-SRC-000008 resolves
+PASS MN-THM-000019 source ref MN-SRC-000051 resolves
+PASS MN-THM-000019 source ref MN-SRC-000052 resolves
+PASS MN-THM-000019 definition source MN-SRC-000052 resolves
+PASS MN-THM-000019 definition source MN-SRC-000051 resolves
+PASS MN-THM-000019 dependents empty at admission
+PASS MN-THM-000019 levels exactly 0-2 (3-4 generator-derived)
+PASS MN-THM-000019 L0 level key set
+PASS MN-THM-000019 L0 objectives/steps/misconceptions present
+PASS MN-THM-000019 L0 step 'Count the good residues' complete
+PASS MN-THM-000019 L0 step 'Multiply and shuffle' complete
+PASS MN-THM-000019 L0 step 'Primes are the special case' complete
+PASS MN-THM-000019 L1 level key set
+PASS MN-THM-000019 L1 objectives/steps/misconceptions present
+PASS MN-THM-000019 L1 step 'Set up' complete
+PASS MN-THM-000019 L1 step 'aR is the same team' complete
+PASS MN-THM-000019 L1 step 'Compare products' complete
+PASS MN-THM-000019 L2 level key set
+PASS MN-THM-000019 L2 objectives/steps/misconceptions present
+PASS MN-THM-000019 L2 step 'Where this proof sits' complete
+PASS MN-THM-000019 L2 step 'Step 1' complete
+PASS MN-THM-000019 L2 step 'Step 2' complete
+PASS MN-THM-000019 L2 step 'Step 3' complete
+PASS MN-THM-000019 L2 step 'Fermat recovered' complete
+PASS MN-THM-000019 has 1 main + 1 independent_route proof
+PASS MN-PRF-000033 main proof steps = 4
+PASS MN-PRF-000033 ancestry_logical = 5 (>=4)
+PASS MN-PRF-000033 mistakes documented
+PASS MN-PRF-000033 formalisation -> MN-FML-000020 (back-ref ok)
+PASS MN-PRF-000033 L1 present
+PASS MN-PRF-000033 L3 present with minted VRF
+PASS MN-PRF-000033 peer review absent (honest: no peer-reviewed source used)
+PASS MN-PRF-000033 AI contribution absent
+PASS MN-PRF-000034 independent route not formalised (honest)
+PASS MN-THM-000019 formal_statement matches FML example
+PASS MN-THM-000020 status fields (PROVED, unreviewed)
+PASS MN-THM-000020 status_sources span 4 parties ['Encyclopaedia Britannica', 'Mathlib community', 'OpenStax', 'Wikipedia community']
+PASS MN-THM-000020 source ref MN-SRC-000053 resolves
+PASS MN-THM-000020 source ref MN-SRC-000054 resolves
+PASS MN-THM-000020 source ref MN-SRC-000055 resolves
+PASS MN-THM-000020 source ref MN-SRC-000008 resolves
+PASS MN-THM-000020 source ref MN-SRC-000053 resolves
+PASS MN-THM-000020 source ref MN-SRC-000054 resolves
+PASS MN-THM-000020 source ref MN-SRC-000055 resolves
+PASS MN-THM-000020 definition source MN-SRC-000054 resolves
+PASS MN-THM-000020 definition source MN-SRC-000053 resolves
+PASS MN-THM-000020 dependents empty at admission
+PASS MN-THM-000020 levels exactly 0-2 (3-4 generator-derived)
+PASS MN-THM-000020 L0 level key set
+PASS MN-THM-000020 L0 objectives/steps/misconceptions present
+PASS MN-THM-000020 L0 step 'Trim the search' complete
+PASS MN-THM-000020 L0 step 'Why p must divide 2' complete
+PASS MN-THM-000020 L0 step 'A filter, not a promise' complete
+PASS MN-THM-000020 L1 level key set
+PASS MN-THM-000020 L1 objectives/steps/misconceptions present
+PASS MN-THM-000020 L1 step 'Set up' complete
+PASS MN-THM-000020 L1 step 'Isolate the constant term' complete
+PASS MN-THM-000020 L1 step 'Isolate the leading term' complete
+PASS MN-THM-000020 L2 level key set
+PASS MN-THM-000020 L2 objectives/steps/misconceptions present
+PASS MN-THM-000020 L2 step 'Where this proof sits' complete
+PASS MN-THM-000020 L2 step 'Step 1' complete
+PASS MN-THM-000020 L2 step 'Step 2' complete
+PASS MN-THM-000020 L2 step 'Step 3' complete
+PASS MN-THM-000020 L2 step 'The formal bridge' complete
+PASS MN-THM-000020 has 1 main + 1 independent_route proof
+PASS MN-PRF-000035 main proof steps = 4
+PASS MN-PRF-000035 ancestry_logical = 4 (>=4)
+PASS MN-PRF-000035 mistakes documented
+PASS MN-PRF-000035 formalisation -> MN-FML-000021 (back-ref ok)
+PASS MN-PRF-000035 L1 present
+PASS MN-PRF-000035 L3 present with minted VRF
+PASS MN-PRF-000035 peer review absent (honest: no peer-reviewed source used)
+PASS MN-PRF-000035 AI contribution absent
+PASS MN-PRF-000036 independent route not formalised (honest)
+PASS MN-THM-000020 formal_statement matches FML example
+PASS MN-THM-000021 status fields (PROVED, unreviewed)
+PASS MN-THM-000021 status_sources span 4 parties ['LibreTexts / Baraniuk (Rice University)', 'MIT OpenCourseWare', 'Mathlib community', 'Wikipedia community']
+PASS MN-THM-000021 source ref MN-SRC-000056 resolves
+PASS MN-THM-000021 source ref MN-SRC-000057 resolves
+PASS MN-THM-000021 source ref MN-SRC-000058 resolves
+PASS MN-THM-000021 source ref MN-SRC-000008 resolves
+PASS MN-THM-000021 source ref MN-SRC-000056 resolves
+PASS MN-THM-000021 source ref MN-SRC-000057 resolves
+PASS MN-THM-000021 source ref MN-SRC-000058 resolves
+PASS MN-THM-000021 definition source MN-SRC-000057 resolves
+PASS MN-THM-000021 definition source MN-SRC-000056 resolves
+PASS MN-THM-000021 dependents empty at admission
+PASS MN-THM-000021 levels exactly 0-2 (3-4 generator-derived)
+PASS MN-THM-000021 L0 level key set
+PASS MN-THM-000021 L0 objectives/steps/misconceptions present
+PASS MN-THM-000021 L0 step 'Arrows and overlap' complete
+PASS MN-THM-000021 L0 step 'Full overlap means parallel' complete
+PASS MN-THM-000021 L0 step 'Why it must hold' complete
+PASS MN-THM-000021 L1 level key set
+PASS MN-THM-000021 L1 objectives/steps/misconceptions present
+PASS MN-THM-000021 L1 step 'Set up' complete
+PASS MN-THM-000021 L1 step 'Expand the quadratic' complete
+PASS MN-THM-000021 L1 step 'Read off the inequality' complete
+PASS MN-THM-000021 L1 step 'Equality case' complete
+PASS MN-THM-000021 L2 level key set
+PASS MN-THM-000021 L2 objectives/steps/misconceptions present
+PASS MN-THM-000021 L2 step 'Where this proof sits' complete
+PASS MN-THM-000021 L2 step 'Step 1' complete
+PASS MN-THM-000021 L2 step 'Step 2' complete
+PASS MN-THM-000021 L2 step 'Step 3' complete
+PASS MN-THM-000021 L2 step 'Step 4 — equality' complete
+PASS MN-THM-000021 has 1 main + 1 independent_route proof
+PASS MN-PRF-000037 main proof steps = 4
+PASS MN-PRF-000037 ancestry_logical = 4 (>=4)
+PASS MN-PRF-000037 mistakes documented
+PASS MN-PRF-000037 formalisation -> MN-FML-000023 (back-ref ok)
+PASS MN-PRF-000037 L1 present
+PASS MN-PRF-000037 L3 present with minted VRF
+PASS MN-PRF-000037 peer review absent (honest: no peer-reviewed source used)
+PASS MN-PRF-000037 AI contribution absent
+PASS MN-PRF-000038 independent route not formalised (honest)
+PASS MN-THM-000021 formal_statement matches FML example
+PASS MN-SRC-000047 peer_reviewed=no (consistent with absent dimension)
+PASS MN-SRC-000048 peer_reviewed=no (consistent with absent dimension)
+PASS MN-SRC-000049 peer_reviewed=no (consistent with absent dimension)
+PASS MN-SRC-000050 peer_reviewed=no (consistent with absent dimension)
+PASS MN-SRC-000051 peer_reviewed=no (consistent with absent dimension)
+PASS MN-SRC-000052 peer_reviewed=no (consistent with absent dimension)
+PASS MN-SRC-000053 peer_reviewed=no (consistent with absent dimension)
+PASS MN-SRC-000054 peer_reviewed=no (consistent with absent dimension)
+PASS MN-SRC-000055 peer_reviewed=no (consistent with absent dimension)
+PASS MN-SRC-000056 peer_reviewed=no (consistent with absent dimension)
+PASS MN-SRC-000057 peer_reviewed=no (consistent with absent dimension)
+PASS MN-SRC-000058 peer_reviewed=no (consistent with absent dimension)
+PASS MN-DEP-000001 relationship 'depends_on' valid
+PASS MN-DEP-000001 from_id resolves
+PASS MN-DEP-000001 concept to_id resolves
+PASS MN-DEP-000001 source resolves
+PASS MN-DEP-000002 relationship 'uses_definition' valid
+PASS MN-DEP-000002 from_id resolves
+PASS MN-DEP-000002 concept to_id resolves
+PASS MN-DEP-000002 source resolves
+PASS MN-DEP-000003 relationship 'uses_definition' valid
+PASS MN-DEP-000003 from_id resolves
+PASS MN-DEP-000003 concept to_id resolves
+PASS MN-DEP-000003 source resolves
+PASS MN-DEP-000004 relationship 'proves_using' valid
+PASS MN-DEP-000004 from_id resolves
+PASS MN-DEP-000004 concept to_id resolves
+PASS MN-DEP-000004 source resolves
+PASS MN-DEP-000005 relationship 'proves_using' valid
+PASS MN-DEP-000005 from_id resolves
+PASS MN-DEP-000005 concept to_id resolves
+PASS MN-DEP-000005 source resolves
+PASS MN-DEP-000006 relationship 'proves_using' valid
+PASS MN-DEP-000006 from_id resolves
+PASS MN-DEP-000006 concept to_id resolves
+PASS MN-DEP-000006 source resolves
+PASS MN-DEP-000007 relationship 'depends_on' valid
+PASS MN-DEP-000007 from_id resolves
+PASS MN-DEP-000007 concept to_id resolves
+PASS MN-DEP-000007 source resolves
+PASS MN-DEP-000008 relationship 'depends_on' valid
+PASS MN-DEP-000008 from_id resolves
+PASS MN-DEP-000008 to_id resolves
+PASS MN-DEP-000008 no duplicate theorem pair
+PASS MN-DEP-000008 source resolves
+PASS MN-DEP-000009 relationship 'depends_on' valid
+PASS MN-DEP-000009 from_id resolves
+PASS MN-DEP-000009 concept to_id resolves
+PASS MN-DEP-000009 source resolves
+PASS MN-DEP-000010 relationship 'uses_definition' valid
+PASS MN-DEP-000010 from_id resolves
+PASS MN-DEP-000010 concept to_id resolves
+PASS MN-DEP-000010 source resolves
+PASS MN-DEP-000011 relationship 'depends_on' valid
+PASS MN-DEP-000011 from_id resolves
+PASS MN-DEP-000011 to_id resolves
+PASS MN-DEP-000011 no duplicate theorem pair
+PASS MN-DEP-000011 source resolves
+PASS MN-DEP-000012 relationship 'depends_on' valid
+PASS MN-DEP-000012 from_id resolves
+PASS MN-DEP-000012 to_id resolves
+PASS MN-DEP-000012 no duplicate theorem pair
+PASS MN-DEP-000012 source resolves
+PASS MN-DEP-000013 relationship 'proves_using' valid
+PASS MN-DEP-000013 from_id resolves
+PASS MN-DEP-000013 to_id resolves
+PASS MN-DEP-000013 no duplicate theorem pair
+PASS MN-DEP-000013 source resolves
+PASS MN-DEP-000014 relationship 'uses_definition' valid
+PASS MN-DEP-000014 from_id resolves
+PASS MN-DEP-000014 concept to_id resolves
+PASS MN-DEP-000014 source resolves
+PASS MN-DEP-000015 relationship 'proves_using' valid
+PASS MN-DEP-000015 from_id resolves
+PASS MN-DEP-000015 to_id resolves
+PASS MN-DEP-000015 no duplicate theorem pair
+PASS MN-DEP-000015 source resolves
+PASS MN-DEP-000016 relationship 'depends_on' valid
+PASS MN-DEP-000016 from_id resolves
+PASS MN-DEP-000016 concept to_id resolves
+PASS MN-DEP-000016 source resolves
+PASS MN-DEP-000017 relationship 'uses_definition' valid
+PASS MN-DEP-000017 from_id resolves
+PASS MN-DEP-000017 concept to_id resolves
+PASS MN-DEP-000017 source resolves
+PASS MN-DEP-000018 relationship 'uses_definition' valid
+PASS MN-DEP-000018 from_id resolves
+PASS MN-DEP-000018 concept to_id resolves
+PASS MN-DEP-000018 source resolves
+PASS MN-DEP-000019 relationship 'proves_using' valid
+PASS MN-DEP-000019 from_id resolves
+PASS MN-DEP-000019 concept to_id resolves
+PASS MN-DEP-000019 source resolves
+PASS MN-DEP-000020 relationship 'proves_using' valid
+PASS MN-DEP-000020 from_id resolves
+PASS MN-DEP-000020 concept to_id resolves
+PASS MN-DEP-000020 source resolves
+PASS MN-DEP-000021 relationship 'proves_using' valid
+PASS MN-DEP-000021 from_id resolves
+PASS MN-DEP-000021 concept to_id resolves
+PASS MN-DEP-000021 source resolves
+PASS MN-DEP-000022 relationship 'proves_using' valid
+PASS MN-DEP-000022 from_id resolves
+PASS MN-DEP-000022 concept to_id resolves
+PASS MN-DEP-000022 source resolves
+PASS MN-DEP-000023 relationship 'proves_using' valid
+PASS MN-DEP-000023 from_id resolves
+PASS MN-DEP-000023 concept to_id resolves
+PASS MN-DEP-000023 source resolves
+PASS MN-DEP-000024 relationship 'depends_on' valid
+PASS MN-DEP-000024 from_id resolves
+PASS MN-DEP-000024 concept to_id resolves
+PASS MN-DEP-000024 source resolves
+PASS MN-DEP-000025 relationship 'proves_using' valid
+PASS MN-DEP-000025 from_id resolves
+PASS MN-DEP-000025 concept to_id resolves
+PASS MN-DEP-000025 source resolves
+PASS MN-DEP-000026 relationship 'depends_on' valid
+PASS MN-DEP-000026 from_id resolves
+PASS MN-DEP-000026 concept to_id resolves
+PASS MN-DEP-000026 source resolves
+PASS MN-DEP-000027 relationship 'uses_definition' valid
+PASS MN-DEP-000027 from_id resolves
+PASS MN-DEP-000027 concept to_id resolves
+PASS MN-DEP-000027 source resolves
+PASS MN-DEP-000028 relationship 'proves_using' valid
+PASS MN-DEP-000028 from_id resolves
+PASS MN-DEP-000028 to_id resolves
+PASS MN-DEP-000028 no duplicate theorem pair
+PASS MN-DEP-000028 source resolves
+PASS MN-DEP-000029 relationship 'proves_using' valid
+PASS MN-DEP-000029 from_id resolves
+PASS MN-DEP-000029 to_id resolves
+PASS MN-DEP-000029 no duplicate theorem pair
+PASS MN-DEP-000029 source resolves
+PASS MN-DEP-000030 relationship 'proves_using' valid
+PASS MN-DEP-000030 from_id resolves
+PASS MN-DEP-000030 to_id resolves
+PASS MN-DEP-000030 no duplicate theorem pair
+PASS MN-DEP-000030 source resolves
+PASS MN-DEP-000031 relationship 'proves_using' valid
+PASS MN-DEP-000031 from_id resolves
+PASS MN-DEP-000031 to_id resolves
+PASS MN-DEP-000031 no duplicate theorem pair
+PASS MN-DEP-000031 source resolves
+PASS MN-DEP-000032 relationship 'uses_definition' valid
+PASS MN-DEP-000032 from_id resolves
+PASS MN-DEP-000032 concept to_id resolves
+PASS MN-DEP-000032 source resolves
+PASS MN-DEP-000033 relationship 'generalises' valid
+PASS MN-DEP-000033 from_id resolves
+PASS MN-DEP-000033 to_id resolves
+PASS MN-DEP-000033 no duplicate theorem pair
+PASS MN-DEP-000033 source resolves
+PASS MN-DEP-000034 relationship 'proves_using' valid
+PASS MN-DEP-000034 from_id resolves
+PASS MN-DEP-000034 to_id resolves
+PASS MN-DEP-000034 no duplicate theorem pair
+PASS MN-DEP-000034 source resolves
+PASS MN-DEP-000035 relationship 'uses_definition' valid
+PASS MN-DEP-000035 from_id resolves
+PASS MN-DEP-000035 concept to_id resolves
+PASS MN-DEP-000035 source resolves
+PASS MN-DEP-000036 relationship 'proves_using' valid
+PASS MN-DEP-000036 from_id resolves
+PASS MN-DEP-000036 to_id resolves
+PASS MN-DEP-000036 no duplicate theorem pair
+PASS MN-DEP-000036 source resolves
+PASS MN-DEP-000037 relationship 'uses_definition' valid
+PASS MN-DEP-000037 from_id resolves
+PASS MN-DEP-000037 concept to_id resolves
+PASS MN-DEP-000037 source resolves
+PASS MN-DEP-000038 relationship 'depends_on' valid
+PASS MN-DEP-000038 from_id resolves
+PASS MN-DEP-000038 concept to_id resolves
+PASS MN-DEP-000038 source resolves
+PASS T13f MN-THM-000001 prerequisites == theorem edges out []
+PASS T13f MN-THM-000001 dependents == theorem edges in []
+PASS T13f MN-THM-000002 prerequisites == theorem edges out ['MN-THM-000004', 'MN-THM-000005']
+PASS T13f MN-THM-000002 dependents == theorem edges in []
+PASS T13f MN-THM-000003 prerequisites == theorem edges out []
+PASS T13f MN-THM-000003 dependents == theorem edges in []
+PASS T13f MN-THM-000004 prerequisites == theorem edges out []
+PASS T13f MN-THM-000004 dependents == theorem edges in ['MN-THM-000002']
+PASS T13f MN-THM-000005 prerequisites == theorem edges out ['MN-THM-000006']
+PASS T13f MN-THM-000005 dependents == theorem edges in ['MN-THM-000002']
+PASS T13f MN-THM-000006 prerequisites == theorem edges out ['MN-THM-000007']
+PASS T13f MN-THM-000006 dependents == theorem edges in ['MN-THM-000005', 'MN-THM-000008', 'MN-THM-000017', 'MN-THM-000018', 'MN-THM-000020']
+PASS T13f MN-THM-000007 prerequisites == theorem edges out []
+PASS T13f MN-THM-000007 dependents == theorem edges in ['MN-THM-000006', 'MN-THM-000017', 'MN-THM-000018', 'MN-THM-000019']
+PASS T13f MN-THM-000008 prerequisites == theorem edges out ['MN-THM-000006']
+PASS T13f MN-THM-000008 dependents == theorem edges in ['MN-THM-000019']
+PASS T13f MN-THM-000009 prerequisites == theorem edges out []
+PASS T13f MN-THM-000009 dependents == theorem edges in []
+PASS T13f MN-THM-000010 prerequisites == theorem edges out []
+PASS T13f MN-THM-000010 dependents == theorem edges in []
+PASS T13f MN-THM-000011 prerequisites == theorem edges out []
+PASS T13f MN-THM-000011 dependents == theorem edges in []
+PASS T13f MN-THM-000012 prerequisites == theorem edges out []
+PASS T13f MN-THM-000012 dependents == theorem edges in []
+PASS T13f MN-THM-000013 prerequisites == theorem edges out []
+PASS T13f MN-THM-000013 dependents == theorem edges in []
+PASS T13f MN-THM-000014 prerequisites == theorem edges out []
+PASS T13f MN-THM-000014 dependents == theorem edges in []
+PASS T13f MN-THM-000015 prerequisites == theorem edges out []
+PASS T13f MN-THM-000015 dependents == theorem edges in []
+PASS T13f MN-THM-000016 prerequisites == theorem edges out []
+PASS T13f MN-THM-000016 dependents == theorem edges in []
+PASS T13f MN-THM-000017 prerequisites == theorem edges out ['MN-THM-000006', 'MN-THM-000007']
+PASS T13f MN-THM-000017 dependents == theorem edges in []
+PASS T13f MN-THM-000018 prerequisites == theorem edges out ['MN-THM-000006', 'MN-THM-000007']
+PASS T13f MN-THM-000018 dependents == theorem edges in []
+PASS T13f MN-THM-000019 prerequisites == theorem edges out ['MN-THM-000007', 'MN-THM-000008']
+PASS T13f MN-THM-000019 dependents == theorem edges in []
+PASS T13f MN-THM-000020 prerequisites == theorem edges out ['MN-THM-000006']
+PASS T13f MN-THM-000020 dependents == theorem edges in []
+PASS T13f MN-THM-000021 prerequisites == theorem edges out []
+PASS T13f MN-THM-000021 dependents == theorem edges in []
+PASS theorem dependency graph acyclic []
+PASS edge Wilson c-prime: MN-THM-000017 -depends_on-> c-prime
+PASS edge Wilson c-div: MN-THM-000017 -uses_definition-> c-div
+PASS edge Wilson bezout (brief-conditional, satisfied): MN-THM-000017 -proves_using-> MN-THM-000007
+PASS edge Wilson euclid (brief-plus): MN-THM-000017 -proves_using-> MN-THM-000006
+PASS edge CRT bezout: MN-THM-000018 -proves_using-> MN-THM-000007
+PASS edge CRT euclid (brief-plus): MN-THM-000018 -proves_using-> MN-THM-000006
+PASS edge CRT c-div: MN-THM-000018 -uses_definition-> c-div
+PASS edge Euler generalises Fermat: MN-THM-000019 -generalises-> MN-THM-000008
+PASS edge Euler bezout (brief-plus): MN-THM-000019 -proves_using-> MN-THM-000007
+PASS edge Euler c-div: MN-THM-000019 -uses_definition-> c-div
+PASS edge Rational euclid: MN-THM-000020 -proves_using-> MN-THM-000006
+PASS edge Rational c-div: MN-THM-000020 -uses_definition-> c-div
+PASS edge CS c-inner: MN-THM-000021 -depends_on-> c-inner
+PASS MN-PTH-000001 step MN-THM-000004 resolves
+PASS MN-PTH-000001 step MN-THM-000009 resolves
+PASS MN-PTH-000001 step MN-THM-000011 resolves
+PASS MN-PTH-000002 step MN-THM-000001 resolves
+PASS MN-PTH-000002 step MN-THM-000002 resolves
+NOTE MN-PTH-000002: pre-existing step MN-THM-000002 (level 3) in level 2 pathway — base state, unchanged by WS-B
+PASS MN-PTH-000002 step MN-THM-000015 resolves
+PASS MN-PTH-000003 step MN-THM-000002 resolves
+PASS MN-PTH-000003 step MN-THM-000007 resolves
+PASS MN-PTH-000003 step MN-THM-000006 resolves
+PASS MN-PTH-000003 step MN-THM-000008 resolves
+PASS MN-PTH-000003 step MN-THM-000005 resolves
+PASS MN-PTH-000003 step MN-THM-000003 resolves
+PASS MN-PTH-000003 step MN-THM-000010 resolves
+PASS MN-PTH-000003 step MN-THM-000012 resolves
+PASS MN-PTH-000003 step MN-THM-000013 resolves
+PASS MN-PTH-000003 step MN-THM-000014 resolves
+PASS MN-PTH-000003 step MN-THM-000017 resolves
+PASS MN-PTH-000003 step MN-THM-000017 level matches pathway level
+PASS MN-PTH-000003 step MN-THM-000018 resolves
+PASS MN-PTH-000003 step MN-THM-000018 level matches pathway level
+PASS MN-PTH-000003 step MN-THM-000019 resolves
+PASS MN-PTH-000003 step MN-THM-000019 level matches pathway level
+PASS MN-PTH-000003 step MN-THM-000020 resolves
+PASS MN-PTH-000003 step MN-THM-000020 level matches pathway level
+PASS MN-PTH-000003: prerequisite MN-THM-000007 earlier than MN-THM-000017
+PASS MN-PTH-000003: prerequisite MN-THM-000006 earlier than MN-THM-000017
+PASS MN-PTH-000003: prerequisite MN-THM-000007 earlier than MN-THM-000018
+PASS MN-PTH-000003: prerequisite MN-THM-000006 earlier than MN-THM-000018
+PASS MN-PTH-000003: prerequisite MN-THM-000008 earlier than MN-THM-000019
+PASS MN-PTH-000003: prerequisite MN-THM-000007 earlier than MN-THM-000019
+PASS MN-PTH-000003: prerequisite MN-THM-000006 earlier than MN-THM-000020
+PASS MN-PTH-000004 step MN-THM-000016 resolves
+PASS MN-PTH-000004 step MN-THM-000021 resolves
+PASS MN-PTH-000004 step MN-THM-000021 level matches pathway level
+PASS MN-THM-000017 in exactly one pathway ['MN-PTH-000003']
+PASS MN-THM-000018 in exactly one pathway ['MN-PTH-000003']
+PASS MN-THM-000019 in exactly one pathway ['MN-PTH-000003']
+PASS MN-THM-000020 in exactly one pathway ['MN-PTH-000003']
+PASS MN-THM-000021 in exactly one pathway ['MN-PTH-000004']
+PASS PTH-000003 appends Wilson, CRT, Euler, Rational Root
+PASS PTH-000004 = [ivt, cauchy-schwarz]
+PASS MN-THM-000001 L3 still present after staging
+PASS MN-THM-000002 L3 still present after staging
+PASS MN-THM-000003 L3 still present after staging
+PASS MN-THM-000004 L3 still present after staging
+PASS MN-THM-000005 L3 still present after staging
+PASS MN-THM-000006 L3 still present after staging
+PASS MN-THM-000007 L3 still present after staging
+PASS MN-THM-000008 L3 still present after staging
+PASS MN-THM-000009 L3 still present after staging
+PASS MN-THM-000010 L3 still present after staging
+PASS MN-THM-000011 L3 still present after staging
+PASS MN-THM-000012 L3 still present after staging
+PASS MN-THM-000013 L3 still present after staging
+PASS MN-THM-000014 L3 still present after staging
+PASS MN-THM-000015 L3 still present after staging
+PASS MN-THM-000016 L3 still present after staging
+PASS MN-THM-000017 L1 derives present (got present)
+PASS MN-THM-000017 L2 derives present (got present)
+PASS MN-THM-000017 L3 derives present (got present)
+PASS MN-THM-000017 L4 derives absent (got absent)
+PASS MN-THM-000017 L5 derives present (got present)
+PASS MN-THM-000017 L6 derives present (got present)
+PASS MN-THM-000017 Established gate passes
+PASS MN-THM-000018 L1 derives present (got present)
+PASS MN-THM-000018 L2 derives present (got present)
+PASS MN-THM-000018 L3 derives present (got present)
+PASS MN-THM-000018 L4 derives absent (got absent)
+PASS MN-THM-000018 L5 derives present (got present)
+PASS MN-THM-000018 L6 derives present (got present)
+PASS MN-THM-000018 Established gate passes
+PASS MN-THM-000019 L1 derives present (got present)
+PASS MN-THM-000019 L2 derives present (got present)
+PASS MN-THM-000019 L3 derives present (got present)
+PASS MN-THM-000019 L4 derives absent (got absent)
+PASS MN-THM-000019 L5 derives present (got present)
+PASS MN-THM-000019 L6 derives present (got present)
+PASS MN-THM-000019 Established gate passes
+PASS MN-THM-000020 L1 derives present (got present)
+PASS MN-THM-000020 L2 derives present (got present)
+PASS MN-THM-000020 L3 derives present (got present)
+PASS MN-THM-000020 L4 derives absent (got absent)
+PASS MN-THM-000020 L5 derives present (got present)
+PASS MN-THM-000020 L6 derives present (got present)
+PASS MN-THM-000020 Established gate passes
+PASS MN-THM-000021 L1 derives present (got present)
+PASS MN-THM-000021 L2 derives present (got present)
+PASS MN-THM-000021 L3 derives present (got present)
+PASS MN-THM-000021 L4 derives absent (got absent)
+PASS MN-THM-000021 L5 derives present (got present)
+PASS MN-THM-000021 L6 derives present (got present)
+PASS MN-THM-000021 Established gate passes
+PASS EXPECTED_DECLS == staged formal declarations (23)
+PASS 23 expected declarations
+PASS MN-FML-000018 #print axioms line present
+PASS MN-FML-000018 axioms_used == explicit bound
+PASS MN-FML-000019 #print axioms line present
+PASS MN-FML-000019 axioms_used == explicit bound
+PASS MN-FML-000020 #print axioms line present
+PASS MN-FML-000020 axioms_used == explicit bound
+PASS MN-FML-000021 #print axioms line present
+PASS MN-FML-000021 axioms_used == explicit bound
+PASS MN-FML-000022 #print axioms line present
+PASS MN-FML-000022 axioms_used == explicit bound
+PASS MN-FML-000023 #print axioms line present
+PASS MN-FML-000023 axioms_used == explicit bound
+PASS latest pipeline run PASS
+PASS bundle pipeline_run names the latest run file
+PASS bound[Nat.infinite_setOfPred_prime] == observed ['propext', 'Classical.choice', 'Quot.sound']
+PASS bound[irrational_sqrt_two] == observed ['propext', 'Classical.choice', 'Quot.sound']
+PASS bound[Finset.sum_range_id] == observed ['propext', 'Classical.choice', 'Quot.sound']
+PASS bound[EuclideanGeometry.dist_sq_eq_dist_sq_add_dist_sq_iff_angle_eq_pi_div_two] == observed ['propext', 'Classical.choice', 'Quot.sound']
+PASS bound[norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero] == observed ['propext', 'Classical.choice', 'Quot.sound']
+PASS bound[Nat.primeFactorsList_unique] == observed ['propext', 'Classical.choice', 'Quot.sound']
+PASS bound[Nat.Prime.dvd_mul] == observed ['propext', 'Classical.choice', 'Quot.sound']
+PASS bound[Int.gcd_eq_gcd_ab] == observed ['propext', 'Quot.sound']
+PASS bound[ZMod.pow_card_sub_one_eq_one] == observed ['propext', 'Classical.choice', 'Quot.sound']
+PASS bound[EuclideanGeometry.angle_add_angle_add_angle_eq_pi] == observed ['propext', 'Classical.choice', 'Quot.sound']
+PASS bound[geom_sum_eq] == observed ['propext', 'Classical.choice', 'Quot.sound']
+PASS bound[Fintype.exists_ne_map_eq_of_card_lt] == observed ['propext', 'Classical.choice', 'Quot.sound']
+PASS bound[add_pow] == observed ['propext', 'Classical.choice', 'Quot.sound']
+PASS bound[Real.not_summable_one_div_natCast] == observed ['propext', 'Classical.choice', 'Quot.sound']
+PASS bound[Real.geom_mean_le_arith_mean2_weighted] == observed ['propext', 'Classical.choice', 'Quot.sound']
+PASS bound[intermediate_value_Icc] == observed ['propext', 'Classical.choice', 'Quot.sound']
+PASS bound[Nat.prime_iff_fac_equiv_neg_one] == observed ['propext', 'Classical.choice', 'Quot.sound']
+PASS bound[ZMod.chineseRemainder] == observed ['propext', 'Classical.choice', 'Quot.sound']
+PASS bound[Nat.ModEq.pow_totient] == observed ['propext', 'Classical.choice', 'Quot.sound']
+PASS bound[num_dvd_of_is_root] == observed ['propext', 'Classical.choice', 'Quot.sound']
+PASS bound[den_dvd_of_is_root] == observed ['propext', 'Classical.choice', 'Quot.sound']
+PASS bound[abs_real_inner_le_norm] == observed ['propext', 'Classical.choice', 'Quot.sound']
+PASS bound[Function.cantor_surjective] == observed []
+PASS MN-VRF-000019 duration from run file
+PASS MN-VRF-000019 timestamp from run file
+PASS MN-VRF-000019 axioms from run file
+PASS MN-FML-000018 verification_logs -> MN-VRF-000019
+PASS MN-VRF-000020 duration from run file
+PASS MN-VRF-000020 timestamp from run file
+PASS MN-VRF-000020 axioms from run file
+PASS MN-FML-000019 verification_logs -> MN-VRF-000020
+PASS MN-VRF-000021 duration from run file
+PASS MN-VRF-000021 timestamp from run file
+PASS MN-VRF-000021 axioms from run file
+PASS MN-FML-000020 verification_logs -> MN-VRF-000021
+PASS MN-VRF-000022 duration from run file
+PASS MN-VRF-000022 timestamp from run file
+PASS MN-VRF-000022 axioms from run file
+PASS MN-FML-000021 verification_logs -> MN-VRF-000022
+PASS MN-VRF-000023 duration from run file
+PASS MN-VRF-000023 timestamp from run file
+PASS MN-VRF-000023 axioms from run file
+PASS MN-FML-000022 verification_logs -> MN-VRF-000023
+PASS MN-VRF-000024 duration from run file
+PASS MN-VRF-000024 timestamp from run file
+PASS MN-VRF-000024 axioms from run file
+PASS MN-FML-000023 verification_logs -> MN-VRF-000024
+PASS staged pin == run pin
+PASS VerifyClassics on disk == staged pin
+PASS MN-THM-000017 comp check pass
+PASS MN-THM-000018 comp check pass
+PASS MN-THM-000019 comp check pass
+PASS MN-THM-000020 comp check pass
+PASS MN-THM-000021 comp check pass
+PASS comp run script_sha256 == run_comp_checks.py
+PASS test_model.py T16 pin == new script SHA
+PASS MN-THM-000001 computational_checks SHA-pinned to new run
+PASS MN-THM-000001 computational_checks status matches run
+PASS MN-THM-000002 computational_checks SHA-pinned to new run
+PASS MN-THM-000002 computational_checks status matches run
+PASS MN-THM-000003 computational_checks SHA-pinned to new run
+PASS MN-THM-000003 computational_checks status matches run
+PASS MN-THM-000004 computational_checks SHA-pinned to new run
+PASS MN-THM-000004 computational_checks status matches run
+PASS MN-THM-000005 computational_checks SHA-pinned to new run
+PASS MN-THM-000005 computational_checks status matches run
+PASS MN-THM-000006 computational_checks SHA-pinned to new run
+PASS MN-THM-000006 computational_checks status matches run
+PASS MN-THM-000007 computational_checks SHA-pinned to new run
+PASS MN-THM-000007 computational_checks status matches run
+PASS MN-THM-000008 computational_checks SHA-pinned to new run
+PASS MN-THM-000008 computational_checks status matches run
+PASS MN-THM-000009 computational_checks SHA-pinned to new run
+PASS MN-THM-000009 computational_checks status matches run
+PASS MN-THM-000010 computational_checks SHA-pinned to new run
+PASS MN-THM-000010 computational_checks status matches run
+PASS MN-THM-000011 computational_checks SHA-pinned to new run
+PASS MN-THM-000011 computational_checks status matches run
+PASS MN-THM-000012 computational_checks SHA-pinned to new run
+PASS MN-THM-000012 computational_checks status matches run
+PASS MN-THM-000013 computational_checks SHA-pinned to new run
+PASS MN-THM-000013 computational_checks status matches run
+PASS MN-THM-000014 computational_checks SHA-pinned to new run
+PASS MN-THM-000014 computational_checks status matches run
+PASS MN-THM-000015 computational_checks SHA-pinned to new run
+PASS MN-THM-000015 computational_checks status matches run
+PASS MN-THM-000016 computational_checks SHA-pinned to new run
+PASS MN-THM-000016 computational_checks status matches run
+PASS MN-THM-000017 computational_checks SHA-pinned to new run
+PASS MN-THM-000017 computational_checks status matches run
+PASS MN-THM-000018 computational_checks SHA-pinned to new run
+PASS MN-THM-000018 computational_checks status matches run
+PASS MN-THM-000019 computational_checks SHA-pinned to new run
+PASS MN-THM-000019 computational_checks status matches run
+PASS MN-THM-000020 computational_checks SHA-pinned to new run
+PASS MN-THM-000020 computational_checks status matches run
+PASS MN-THM-000021 computational_checks SHA-pinned to new run
+PASS MN-THM-000021 computational_checks status matches run
+PASS scope_note count Twenty-one
+PASS scope_note NQE sentence verbatim
+PASS MN-SRC-000008 supports_theorems gains the 5 new theorems
+PASS bundle counts
+PASS canonical model/mathnet-model-v1.json untouched (byte-identical to Cycle 20b base)
+PASS canonical model/chain-anchor.json untouched
+
+FAILURES: none
