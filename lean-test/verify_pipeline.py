@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MATHNET Cycle 16 — Automated Lean verification pipeline (Step 2, v6).
+"""MATHNET Cycle 17 — Automated Lean verification pipeline (Step 2, v6).
 
 Re-runs the Lean verification that underpins MATHNET Dimension 3 and
 records the run as a machine-readable log, so "Formally Verified" is
@@ -195,6 +195,11 @@ EXPECTED_DECLS = [
     "Nat.Prime.dvd_mul",
     "Int.gcd_eq_gcd_ab",
     "ZMod.pow_card_sub_one_eq_one",
+    # Cycle 17: Wave 1 completion (staged — the Lean examples +
+    # #print axioms lines land in VerifyClassics.lean with the
+    # pipeline re-run; the declarations are grepped at fc4f59e).
+    "EuclideanGeometry.angle_add_angle_add_angle_eq_pi",
+    "geom_sum_eq",
 ]
 TEST_DECLS = [
     "two_plus_two",
@@ -699,7 +704,7 @@ def main():
         infra_failures.append(name)
         print(f"  ERROR {name} {detail}")
 
-    print("MATHNET Lean verification pipeline — Cycle 16 (Step 2, v6)")
+    print("MATHNET Lean verification pipeline — Cycle 17 (Step 2, v6)")
     started = datetime.now(timezone.utc).isoformat()
 
     # Defaults so a startup failure still produces a complete record.
@@ -1145,7 +1150,7 @@ def main():
         print(f"\n{escalation}")
     _mint = mint_decision(result, result_kind, formal_statuses)
     record = {
-        "pipeline": "MATHNET Cycle 16 — automated Lean verification (Step 2, v6)",
+        "pipeline": "MATHNET Cycle 17 — automated Lean verification (Step 2, v6)",
         "run_started_utc": started,
         "run_finished_utc": datetime.now(timezone.utc).isoformat(),
         "result": result,
@@ -1204,7 +1209,7 @@ if __name__ == "__main__":
         try:
             RUNS_DIR.mkdir(exist_ok=True)
             record = {
-                "pipeline": "MATHNET Cycle 16 — automated Lean verification (Step 2, v6)",
+                "pipeline": "MATHNET Cycle 17 — automated Lean verification (Step 2, v6)",
                 "run_started_utc": datetime.now(timezone.utc).isoformat(),
                 "run_finished_utc": datetime.now(timezone.utc).isoformat(),
                 "result": "ERROR",

@@ -148,6 +148,16 @@ for x in walk(m):
         missing.add(x)
 check("T4b every MN- reference resolves", not missing, f"missing: {sorted(missing)}")
 
+# T4c (Cycle 17, Gemini Cycle 17 (d)/(e)3): no duplicate contributor
+# NAMES. T4a catches duplicate IDs, but the Cycle 16 fix proved a
+# second "Leonhard Euler" record (MN-CON-000009 alongside MN-CON-000003)
+# passes every check — the duplicate is a name, not an ID. Normalised
+# strip().lower() so "Euler" vs " euler " still collides.
+_con_names = [c.get("name", "").strip().lower() for c in m.get("contributors", [])]
+_dup_con = sorted({n for n in _con_names if n and _con_names.count(n) > 1})
+check("T4c no duplicate contributor names", not _dup_con,
+      f"duplicates={_dup_con}" if _dup_con else f"{len(_con_names)} contributors, names unique")
+
 # T1 every edge has a source
 no_source = [d["id"] for d in m["dependencies"]
              if not d.get("source") or d["source"] not in srcs]
@@ -596,17 +606,32 @@ for d in m["dependencies"]:
 # (the from/to KIND is what separates theorem prerequisites from
 # concept edges, not the relationship); and the graph must be
 # acyclic with no duplicate (from_id, to_id) pair.
-_TT_RELATIONSHIPS = {"depends_on", "generalises", "specialises",
-                     "uses_definition", "proves_using", "enables"}
+# Cycle 17, MN-BL-16 (Gemini Cycle 17 (d)): the set is renamed
+# _VALID_RELATIONSHIPS because T13g below applies it to EVERY
+# dependency, not just theorem→theorem edges.
+_VALID_RELATIONSHIPS = {"depends_on", "generalises", "specialises",
+                        "uses_definition", "proves_using", "enables"}
 _tt = [d for d in m["dependencies"]
        if d["from_kind"] == "theorem" and d["to_kind"] == "theorem"]
 _bad_rel = [d["id"] for d in _tt
-            if d.get("relationship") not in _TT_RELATIONSHIPS]
+            if d.get("relationship") not in _VALID_RELATIONSHIPS]
 check("T13f theorem→theorem MN-DEP relationships are valid spec "
       "§3.2.6 values",
       not _bad_rel,
       f"invalid={[d['id'] + ':' + str(d.get('relationship')) for d in _tt if d['id'] in _bad_rel]}" if _bad_rel else
       f"{len(_tt)} theorem→theorem edges, relationships valid")
+# T13g (Cycle 17, MN-BL-16): T13f validated relationships ONLY on
+# theorem→theorem edges, so the theorem→concept edges carried
+# relationships nothing checked — a typo ("depend_on", missing the
+# 's') or a nonsense value on a concept edge passed silently. Every
+# dependency, whatever its endpoint kinds, must carry a valid
+# spec §3.2.6 relationship, and the failure names id:relationship.
+_bad_all_rel = [f"{d['id']}:{d.get('relationship')}" for d in m["dependencies"]
+                if d.get("relationship") not in _VALID_RELATIONSHIPS]
+check("T13g every MN-DEP relationship is a valid spec §3.2.6 value",
+      not _bad_all_rel,
+      f"invalid={_bad_all_rel}" if _bad_all_rel else
+      f"{len(m['dependencies'])} dependencies, relationships valid")
 _tt_pairs = [(d["from_id"], d["to_id"]) for d in _tt]
 _dup_pairs = sorted({p for p in _tt_pairs if _tt_pairs.count(p) > 1})
 check("T13f no duplicate theorem→theorem (from_id, to_id) edges",

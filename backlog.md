@@ -211,9 +211,17 @@ logs use the v2.0 labels; nothing in this backlog certifies itself.)
   assertion (e.g. delete an MN id) and confirm it exits non-zero.
 
 ## MN-BL-03 — Exact 390px live verification of build v7
-- **Status:** blocked — needs parent browser task (subagent cannot run a
-  live browser; browser could not resize to 390px before, only 886px
-  screenshots)
+- **Status:** done (6 Dec 2026 ~09:01am — artifact inspection
+  798b2f6b on live v16, superseding the v7 scope)
+- **Outcome:** at exactly 390px: NO horizontal scrolling, NO cut-off
+  content (measured scroll_width 390 = viewport 390, 0px overflow,
+  no clipped elements, no unreachable controls; header/pills/tabs
+  wrap cleanly; no console errors at either viewport). Graph at
+  390px is usable-with-zoom, not readable at a glance (900×520
+  viewBox renders ~0.39×: node titles ~5px, edge labels ~4px;
+  zoom/pan/tap-select work). Evidence limits: no scrolled 390px
+  graph capture, no live touch test, no iOS Safari. The mobile
+  graph usability improvements are carried by MN-BL-17.
 - **Problem:** The v7 fix (Lean `<pre>` wrapping) and the v6 fixes
   (scroll restoration Q3/Q2, evidence-cell wrap Q5) are verified in code
   and generated output only. No live 390px detail-page screenshot
@@ -428,6 +436,28 @@ logs use the v2.0 labels; nothing in this backlog certifies itself.)
   "unreviewed". Next Wave 1 candidate per the Cycle 9 list: see the
   shared Doc (Cycle 9 verdict's candidate list) — read it back
   before Cycle 17.
+- **Cycle 17 update (6 Dec 2026):** Wave 1 COMPLETE — Sum of
+  Angles of a Triangle admitted as theorem #9 (MN-THM-000009,
+  Euclid I.32) and Sum of a Geometric Series admitted as theorem
+  #10 (MN-THM-000010, Euclid IX.35), batched in one cycle via the
+  same Checklist: sources verified live (Joyce I.32 + Wikipedia;
+  Joyce IX.35 + OpenStax §5.2), Mathlib declarations grepped at
+  fc4f59e (angle_add_angle_add_angle_eq_pi, Triangle.lean:315 —
+  hypothesis p₂ ≠ p₁, correcting Gemini's p₂ ≠ p₃ candidate;
+  geom_sum_eq, Field/GeomSum.lean:43), direct type-check exit 0
+  (11 declarations, standard axioms only), Lean pipeline PASS (28
+  checks, run-20261206T033733310315Z.json), MN-VRF-000011 +
+  MN-VRF-000012 minted, ONE regeneration (chain 103 → 117). The
+  admissions ran on Jake's explicit go-ahead (6 Dec ~03:22am,
+  recorded verbatim in cycle-17-log.md §9) after the execution-
+  risk block. Same honest limit: human_review_status
+  "unreviewed". **Wave 1 is complete: 10 theorems.** Wave 2
+  candidates for the next cycle (NOT started): #7 Pigeonhole
+  Principle, #8 Binomial Theorem, #9 Cantor's Theorem (all Level
+  1–3, no Level 4+ template edit needed); IVT stays gated behind
+  MN-BL-10. Live-browser verification of v16/v17 interactivity +
+  390px layout (MN-BL-03) is the next gap before deploying v17
+  live.
 - **(Previous status, kept for the record:** deferred — Gemini Brief
   002 challenge: pipeline/tests first (MN-BL-01/02), then growth)
 - **Problem:** 4 theorems is small next to ProofWiki's thousands; but
@@ -681,8 +711,14 @@ logs use the v2.0 labels; nothing in this backlog certifies itself.)
   required).
 
 ## MN-BL-16 — Extend T13f relationship validation to theorem→concept edges
-- **Status:** todo (recorded Cycle 16, 6 Dec 2026 — Gemini Cycle 16
-  verdict non-blocking note 1, verified on disk in Cycle 16 Step 1)
+- **Status:** done (Cycle 17, 6 Dec 2026 — T13g added per Gemini
+  Cycle 17 (d): `_TT_RELATIONSHIPS` renamed `_VALID_RELATIONSHIPS`,
+  T13g iterates ALL dependencies and fails naming id:relationship.
+  Break test `cycle17-break-scripts/break_t13g.py` PROVEN: mutating
+  MN-DEP-000001 (theorem→concept) to "depend_on" FAILs T13g naming
+  MN-DEP-000001:depend_on; the real model PASSes. test_model 315
+  PASS pre-admission; on the completed 10-theorem model test_model
+  is 363 PASS with T13g green over all 19 edges (6 Dec ~03:38am).
 - **Problem:** T13f validates the `relationship` value on
   theorem→theorem edges only (model/test_model.py: the `_tt` list is
   kind-filtered to theorem→theorem, `_TT_RELATIONSHIPS` =
@@ -701,3 +737,51 @@ logs use the v2.0 labels; nothing in this backlog certifies itself.)
   `relationship` is in `_TT_RELATIONSHIPS`, and prove it with a
   deliberate-break test (a typo'd relationship must FAIL naming the
   edge). **Effort:** low. **Risk:** low — tests only.
+
+## MN-BL-17 — Mobile graph usability (from the 390px check, 6 Dec 2026)
+- **Status:** implemented, live re-verify pending (Cycle 18,
+  6 Dec 2026 — generator step 16; NOT done until the parent's
+  post-upload scrolled 390px capture + real touch test passes).
+  Implemented: narrow default view k=1.95 centred (titles render
+  11.31px at 390px with the 15px narrow CSS), two-finger pinch
+  zoom, invisible hit circles (r=34/26; 51.3px/39.2px tap
+  diameters at the initial view), 1:1 pan via the CTM scale,
+  `touch-action:pan-y` scroll pass-through at default zoom
+  (`graph-zoomed` class captures when zoomed), detail-panel
+  scrollIntoView on node tap, breakpoint-resize view reset.
+  Verified on disk: Node pure-function tests (pinch anchor
+  invariance, letterbox maths, defaultView), R13/R14/R15 green,
+  PRE-FLIGHT OK. Honest limit: no DOM test on this VM — the live
+  touch check decides. See cycle-18-log.md §7–§8.
+  Also fixed in Cycle 18 (v16 live-check defects, same scope):
+  hover-preview clip (measured placement) and edge-label crowding
+  (EDGE_POS retune + node-text halo + R13 (i)/(ii)).
+- **Parity guard (Cycle 18, Gemini (d)1):** R15 in
+  test_prototype.py asserts every theorem's field is one of the
+  emitted field-filter `<option>` values (both selects agree;
+  model == page). Break-proven. Wave 2 note: "Combinatorics"
+  (Pigeonhole) is not yet an option — add it with the admission
+  (unused options are lawful in advance).
+- **Test-hardening notes (Gemini (d)2/(d)3, non-blocking, todo):**
+  T4c duplicate-name check misses accent/name variants ("L. Euler"
+  vs "Leonhard Euler"); R12 checks substring presence rather than
+  the verbatim axiom list vs latest.json. Harden when the
+  contributor/axiom sets next change.
+- **Problem (original):** at 390px the graph renders at ~0.39× (900×520 viewBox
+  in a ~348px column): node titles ~5px, edge labels ~4px,
+  letterboxed in the 520px stage; node cores ~15px (fiddly taps);
+  no pinch zoom; pan at ~0.39× finger speed; `touch-action:none`
+  traps page scroll starting on the graph; tap feedback panel below
+  the fold. Layout itself passes (MN-BL-03 done) — this is
+  usability, not overflow.
+- **Proposed improvement (all scoped under the existing 860px
+  breakpoint so desktop is untouched):** portrait-friendlier initial
+  scale / label sizes ≥11px without zoom; two-finger pinch zoom;
+  invisible larger tap targets; 1:1 pan tracking (divide client
+  delta by the viewBox scale); page-scroll pass-through at default
+  zoom; scroll the stacked detail panel into view on node tap.
+  (v17 already adds touch node-drag.) Re-verify with a scrolled
+  390px graph capture + a real touch test before calling it done.
+- **Expected benefit:** the graph becomes readable at a glance on a
+  phone, not just usable-with-zoom. **Effort:** medium (generator
+  only). **Risk:** low — scoped to narrow widths, desktop preserved.

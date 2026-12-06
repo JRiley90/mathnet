@@ -3,11 +3,13 @@
 
 Checks the GENERATED HTML FILE's data and code presence — it is NOT a
 browser/rendered-page check: it cannot see 390px layout, scroll
-restoration behaviour, or how the page renders (that is MN-BL-03,
-blocked — it needs a browser task). R5/R6/R6b are code-presence
+restoration behaviour, or how the page renders (the 390px layout was
+verified live under MN-BL-03, done 6 Dec 2026; the mobile graph
+usability fixes of MN-BL-17 are verified live by the parent after
+upload). R5/R6/R6b are code-presence
 checks, honestly labelled as such. Run against a generated prototype:
 
-  python3 test_prototype.py [generated-prototype-v16.html] [mathnet-model-v1.json]
+  python3 test_prototype.py [generated-prototype-v17.html] [mathnet-model-v1.json]
 
 Exit 0 only if every check passes; exit 1 otherwise, with the failing
 check named. No model file, prototype HTML or GitHub state is changed
@@ -78,13 +80,31 @@ Checks (backlog MN-BL-02):
       estimate (no PIL in the suite): every label box inside the
       900x520 viewBox, no label-box overlap, no label on another
       node's circle, every edge label inside the viewBox and clear of
-      node labels/circles. (Edge-line crossings are not asserted:
-      the one remaining crossing is a known accepted residual.)
+      node labels/circles. Cycle 18 (v16 live check): edge labels
+      must also not overlap EACH OTHER and must not be crossed by a
+      different edge's line — the two classes the live check found
+      ("uses/uses" stacked, labels struck through in the crowded
+      centre). (Line-vs-circle crossings are still not asserted:
+      the one remaining crossing, sqrt2->fta through the bezout
+      circle, is a known accepted residual — the line is drawn
+      before the nodes, so the circle covers it; node-label
+      line crossings are masked visually by the paint-order halo,
+      Cycle 18.)
   R14 Graph interactivity present: hover-preview data (proofCount)
       + div, edge source + relationship on every EDGES entry,
-      drag/highlight handlers. Code/data presence only — the
-      interaction logic is exercised by the node test in
-      cycle16-break-scripts/break_interactivity.py.
+      drag/highlight handlers. Cycle 18: the hover-preview
+      placement clamp, the mobile graph handlers (pinch zoom,
+      1:1 pan, scroll pass-through class, panel scroll-into-view),
+      the node tap-target hit circles and the label halo CSS.
+      Code/data presence only — the interaction logic is exercised
+      by the node tests in the cycle break scripts.
+  R15 Field-filter parity (Cycle 18, Gemini Cycle 18 (d)1): every
+      PROOFS entry's field equals the model theorem's field AND is
+      one of the field-filter <option> values emitted in the page,
+      and the Explore and Graph filter selects carry the same
+      option set. The geometric-series theorem shipped with field
+      "Algebra" beside an "Algebra & series" option, so the filter
+      hid it — no check compared fields to options.
   R10 checkTag matches the model (Cycle 10): a PROOFS entry's
       checkTag is "lean" iff its main proof's dimension 3
       ("Formal Lean verification") is "present", else "none" —
@@ -110,7 +130,7 @@ _HERE = Path(__file__).resolve().parent
 # root and died with "cannot read html/model". The defaults are now
 # resolved from this file's own location, so the suite works from
 # ANY working directory.
-HTML = sys.argv[1] if len(sys.argv) > 1 else str(_HERE / "generated-prototype-v16.html")
+HTML = sys.argv[1] if len(sys.argv) > 1 else str(_HERE / "generated-prototype-v17.html")
 MODEL = sys.argv[2] if len(sys.argv) > 2 else str(_HERE / "mathnet-model-v1.json")
 
 DIM_LABELS = [
@@ -670,7 +690,13 @@ try:
         r12_detail.append("axiom audit block not found")
     else:
         for _d in _decls:
-            if f"'{_d}' depends on axioms:" not in _ax_m.group(1):
+            # Cycle 17 (Gemini Cycle 17 (e)1): a declaration with no
+            # axioms is emitted as "'D' does not depend on any axioms"
+            # (build_prototype.py step 14) — either phrasing proves the
+            # declaration is audited; the old exact "depends on axioms:"
+            # assertion falsely failed an axiom-free theorem.
+            if (f"'{_d}' depends on axioms:" not in _ax_m.group(1)
+                    and f"'{_d}' does not depend on any axioms" not in _ax_m.group(1)):
                 r12_ok = False
                 r12_detail.append(f"axiom audit missing declaration {_d}")
     # Run-date ver-box carries the latest run's date (same source as R9).
@@ -691,7 +717,7 @@ try:
           f"{_n_thm} theorems, {_n_form} formalised, {_n_fml} formal proofs")
 
     # --- R13: graph geometry at default zoom (Cycle 16, live-page
-    #       fix #3) ---
+    #       fix #3; Cycle 18 extension) ---
     # The v15 layout had the sqrt2 label + sub sitting on the bezout
     # node circle. The suite cannot use PIL (CI runs on ubuntu-latest
     # with no font files guaranteed), so widths are estimated with
@@ -708,10 +734,20 @@ try:
     # metrics and found 0 problems. Assert: every label box inside
     # the 900x520 viewBox, no two label boxes from different nodes
     # overlap, no label box on another node's circle, every edge label
-    # inside the viewBox and clear of node labels/circles. Edge-line
-    # crossings are NOT asserted here: the one remaining crossing
-    # (sqrt2->fta through bezout) is a known accepted residual — the
-    # line is drawn before the nodes, so the bezout circle covers it.
+    # inside the viewBox and clear of node labels/circles. Cycle 18
+    # (v16 live check found edge labels overlapping each other and
+    # crossed by other lines in the crowded centre): edge-label
+    # boxes must also not overlap each other, and no edge-label box
+    # may be crossed by a DIFFERENT edge's line segment (slab-method
+    # segment/AABB test; a label's own line passes behind its halo
+    # by design and is excluded). Line-vs-circle crossings are still
+    # NOT asserted: the one remaining crossing (sqrt2->fta through
+    # bezout) is a known accepted residual — the line is drawn before
+    # the nodes, so the bezout circle covers it. Node label/sub
+    # boxes crossed by lines are likewise not asserted: lines
+    # incident to a node necessarily pass its label zone; the
+    # Cycle 18 paint-order halo on .node text masks them visually
+    # (the live defect was glyphs struck through, now haloed).
     _pos = extract_js_array(html, "POS")
     _short = extract_js_array(html, "SHORT_LABEL") or {}
     _r13_detail = []
@@ -784,6 +820,7 @@ try:
                     return _c["x"], _c["y"]
             _pt = _pos.get(_eid)
             return (_pt["x"], _pt["y"]) if _pt else None
+        _edge_boxes = []  # (edge, x0, y0, x1, y1) — Cycle 18 (i)/(ii)
         for _e in edges:
             if not isinstance(_e, list) or len(_e) < 6:
                 continue
@@ -798,6 +835,7 @@ try:
             _ly = _a_xy[1] + (_b_xy[1] - _a_xy[1]) * _frac + _oy
             _lw = len(str(_e[2])) * _W_EDGE
             _eb = (_lx - _lw / 2, _ly - 6, _lx + _lw / 2, _ly + 6)
+            _edge_boxes.append((_e, _eb))
             if _eb[0] < 0 or _eb[2] > 900 or _eb[1] < 0 or _eb[3] > 520:
                 _r13_ok = False
                 _r13_detail.append(f"edge label out of viewBox: {_e[2]!r} at ({_lx:.0f},{_ly:.0f})")
@@ -811,8 +849,57 @@ try:
                 if _box_circle((None, None, _eb[0], _eb[1], _eb[2], _eb[3], None), _c):
                     _r13_ok = False
                     _r13_detail.append(f"edge label {_e[2]!r} on node {_c[0]} r={_c[3]}")
+        # Cycle 18 (i): no two edge-label boxes overlap (the v16 live
+        # check's "uses/uses" stack — R13 never compared edge labels
+        # to each other).
+        for _i in range(len(_edge_boxes)):
+            for _j in range(_i + 1, len(_edge_boxes)):
+                _ei, _bi = _edge_boxes[_i]
+                _ej, _bj = _edge_boxes[_j]
+                if (_bi[0] < _bj[2] and _bj[0] < _bi[2]
+                        and _bi[1] < _bj[3] and _bj[1] < _bi[3]):
+                    _r13_ok = False
+                    _r13_detail.append(
+                        f"edge labels overlap: {_ei[2]!r} ({_ei[0]}->{_ei[1]}) "
+                        f"vs {_ej[2]!r} ({_ej[0]}->{_ej[1]})")
+        # Cycle 18 (ii): no edge-label box is crossed by a DIFFERENT
+        # edge's line segment (slab-method segment/AABB test). The
+        # label's own line is excluded — it passes behind the label's
+        # halo by design.
+        def _seg_hits_box(_x1, _y1, _x2, _y2, _bx0, _by0, _bx1, _by1):
+            _dx, _dy = _x2 - _x1, _y2 - _y1
+            _t0, _t1 = 0.0, 1.0
+            for _p, _q in ((-_dx, _x1 - _bx0), (_dx, _bx1 - _x1),
+                           (-_dy, _y1 - _by0), (_dy, _by1 - _y1)):
+                if _p == 0:
+                    if _q < 0:
+                        return False
+                else:
+                    _t = _q / _p
+                    if _p < 0:
+                        _t0 = max(_t0, _t)
+                    else:
+                        _t1 = min(_t1, _t)
+                    if _t0 > _t1:
+                        return False
+            return True
+        for _e, _eb in _edge_boxes:
+            for _o in edges:
+                if not isinstance(_o, list) or len(_o) < 2 or _o is _e:
+                    continue
+                _oa = _node_xy(_o[0])
+                _ob = _node_xy(_o[1])
+                if _oa is None or _ob is None:
+                    continue
+                if _seg_hits_box(_oa[0], _oa[1], _ob[0], _ob[1],
+                                 _eb[0], _eb[1], _eb[2], _eb[3]):
+                    _r13_ok = False
+                    _r13_detail.append(
+                        f"edge label {_e[2]!r} ({_e[0]}->{_e[1]}) crossed "
+                        f"by line {_o[0]}->{_o[1]}")
     check("R13 graph geometry at default zoom (labels in viewBox, no "
-          "label overlap, no label on node, edge labels clear)",
+          "label overlap, no label on node, edge labels clear of "
+          "nodes, each other and other lines)",
           _r13_ok,
           "; ".join(_r13_detail) if _r13_detail else
           f"{len(_boxes) if isinstance(_pos, dict) and _pos else 0} label boxes, "
@@ -839,10 +926,44 @@ try:
                   "function onNodeClick", "function clearHighlight",
                   "function hideNodePreview", "function hideEdgeInfo",
                   "edge-hit", "getScreenCTM", "suppressClick",
-                  "mouseenter", "highlightChain"):
+                  "mouseenter", "highlightChain",
+                  # Cycle 17: touch node drag (mouse-only drag was the
+                  # Cycle 17 verdict's honest limit) — the node
+                  # touchstart hands a Touch to startNodeDrag and the
+                  # window touchmove drives the same moveNodeDrag as
+                  # the mouse path.
+                  "startNodeDrag(ev.touches[0]",
+                  "moveNodeDrag(ev.touches[0].clientX",
+                  # Cycle 18: hover-preview placement clamp (the v16
+                  # live check found the card clipped at the graph's
+                  # left edge), mobile graph usability (MN-BL-17:
+                  # narrow default view, pinch zoom, 1:1 pan,
+                  # scroll pass-through class, panel scroll-into-
+                  # view), node tap-target hit circles, and the
+                  # node-label paint-order halo (STEP 4).
+                  "function previewPlacement",
+                  "function defaultView",
+                  "function narrowGraph",
+                  "function pinchView",
+                  "function svgPointFromRect",
+                  "graph-zoomed",
+                  "scrollIntoView",
+                  'setAttribute("class","hit")',
+                  "paint-order:stroke;stroke:#020304;stroke-width:3.5px",
+                  ".graph-stage{touch-action:pan-y}",
+                  ".graph-stage.graph-zoomed{touch-action:none}",
+                  ".node{touch-action:none}"):
         if _frag not in html:
             r14_ok = False
             r14_detail.append(f"missing: {_frag}")
+    # Cycle 17 (Gemini Cycle 17 (e)2): proofCount is derived from the
+    # model for EVERY theorem — expected_count = the number of proof
+    # records whose theorem_id is this theorem. The old hardcoded
+    # pythagoras == 3 check drifted silently the day a theorem gained
+    # or lost an alternative proof.
+    _expected_counts = {t["legacy_id"]: sum(1 for p in model["proofs"]
+                                            if p["theorem_id"] == t["id"])
+                        for t in model["theorems"]}
     for _p in proofs:
         if not isinstance(_p, dict):
             continue
@@ -850,10 +971,10 @@ try:
         if not isinstance(_pc, int) or _pc < 1:
             r14_ok = False
             r14_detail.append(f"{_p.get('id')}: proofCount missing or < 1")
-    _pyth = [p for p in proofs if isinstance(p, dict) and p.get("id") == "pythagoras"]
-    if _pyth and _pyth[0].get("proofCount") != 3:
-        r14_ok = False
-        r14_detail.append(f"pythagoras proofCount={_pyth[0].get('proofCount')!r}, expected 3")
+        elif _pc != _expected_counts.get(_p.get("id")):
+            r14_ok = False
+            r14_detail.append(f"{_p.get('id')}: proofCount={_pc}, expected "
+                              f"{_expected_counts.get(_p.get('id'))} from the model")
     for _e in edges:
         if not isinstance(_e, list) or len(_e) != 8:
             r14_ok = False
@@ -870,6 +991,68 @@ try:
           r14_ok,
           "; ".join(r14_detail) if r14_detail else
           f"{len(proofs)} PROOFS with proofCount, {len(edges)} EDGES with source + relationship")
+
+    # --- R15: field-filter parity (Cycle 18, Gemini Cycle 18 (d)1) ---
+    # The geometric-series theorem shipped with field "Algebra"
+    # beside an "Algebra & series" filter <option>: the filter uses
+    # exact string equality, so selecting "Algebra & series" hid it,
+    # and no check compared fields to options (363 model checks and
+    # 15 prototype checks all passed). Assert the full chain:
+    # model field == emitted PROOFS field, emitted field is one of
+    # the page's filter <option> values, and the Explore
+    # (#search-field) and Graph (#filter-field) selects carry the
+    # SAME option set (drift between them would hide a theorem in
+    # one view only). Option values are HTML-unescaped (&amp; -> &)
+    # before comparison. An option no theorem uses yet is reported
+    # in the detail, not failed: a field option may lawfully be
+    # added ahead of its first theorem (Wave 2 prep) — what must
+    # never happen is a theorem field with no matching option.
+    def _select_options(_sel_id):
+        _m = re.search(r'<select id="' + re.escape(_sel_id) +
+                       r'"[^>]*>(.*?)</select>', html, re.S)
+        if not _m:
+            return None
+        return [v.replace("&amp;", "&") for v in
+                re.findall(r'<option value="([^"]*)"', _m.group(1))]
+    _graph_opts = _select_options("filter-field")
+    _explore_opts = _select_options("search-field")
+    r15_detail = []
+    r15_ok = True
+    if _graph_opts is None or _explore_opts is None:
+        r15_ok = False
+        r15_detail.append(f"filter select missing: graph={_graph_opts} "
+                          f"explore={_explore_opts}")
+        _opts = []
+    else:
+        _opts = [o for o in _graph_opts if o != "all"]
+        if sorted(_graph_opts) != sorted(_explore_opts):
+            r15_ok = False
+            r15_detail.append(f"filter option sets differ: graph="
+                              f"{_graph_opts} explore={_explore_opts}")
+    _model_fields = {t["legacy_id"]: t.get("field")
+                     for t in model["theorems"]}
+    for _p in proofs:
+        if not isinstance(_p, dict):
+            continue
+        _f = _p.get("field")
+        if _f != _model_fields.get(_p.get("id")):
+            r15_ok = False
+            r15_detail.append(f"{_p.get('id')}: page field {_f!r} != "
+                              f"model field "
+                              f"{_model_fields.get(_p.get('id'))!r}")
+        if _f not in _opts:
+            r15_ok = False
+            r15_detail.append(f"{_p.get('id')} ({_p.get('mnId')}): field "
+                              f"{_f!r} is not a filter option {_opts} — "
+                              "the area filter would hide this theorem")
+    _used = {_p.get("field") for _p in proofs if isinstance(_p, dict)}
+    _unused = [o for o in _opts if o not in _used]
+    check("R15 field-filter parity (every theorem field is a filter "
+          "<option>, model == page, both selects agree)",
+          r15_ok,
+          "; ".join(r15_detail) if r15_detail else
+          f"{len(proofs)} fields all in options {_opts}"
+          + (f"; unused options: {_unused}" if _unused else ""))
 except Exception as exc:  # the suite fails with a named check, never crashes
     check("suite_error", False, f"{type(exc).__name__}: {exc}")
 

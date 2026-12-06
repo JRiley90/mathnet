@@ -75,6 +75,13 @@ class TestParseAxioms(unittest.TestCase):
             "Quot.sound]\n"
             "'Int.gcd_eq_gcd_ab' depends on axioms: [propext, Quot.sound]\n"
             "'ZMod.pow_card_sub_one_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+            # Cycle 17: fixture values for the two Wave 1 completion
+            # declarations (full standard set — parser-fixture values
+            # only; the ACTUAL axioms are whatever the live type-check
+            # reports, and the production gate is the <= rule, so any
+            # subset passes).
+            "'EuclideanGeometry.angle_add_angle_add_angle_eq_pi' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+            "'geom_sum_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
         )
         result = parse_axioms(out)
         self.assertEqual(set(result), set(EXPECTED_DECLS))

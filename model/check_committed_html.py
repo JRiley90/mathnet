@@ -5,6 +5,8 @@ per-result — R9 in test_prototype.py. Cycle 10: default output is
 v11; R9 now also asserts the banner result/timestamp groups and
 the dim3 lawfulness of a FAIL banner. Cycle 12: default output is
 v12. Cycle 14: default output is v14 (Euclid's lemma admitted).
+Cycle 17: default output is v17 (Wave 1 completion code + test work;
+the two theorem admissions land once the Lean pipeline re-runs).
 
 Checks that the COMMITTED generated prototype HTML on disk is fresh:
 its footer latest-Lean-run line matches lean-test/runs/latest.json
@@ -12,7 +14,7 @@ exactly (result + run file + run_finished_utc + SHA prefix, banner
 iff FAIL/ERROR with the result wording — R9 in test_prototype.py)
 and the whole generated suite passes on it.
 
-  python3 check_committed_html.py [generated-prototype-v16.html]
+  python3 check_committed_html.py [generated-prototype-v17.html]
 
 Exit 0 only if fresh; exit 1 otherwise, with the failing check
 named. Pre-commit / CI-ready: a hook or workflow can run this
@@ -29,7 +31,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-HTML = sys.argv[1] if len(sys.argv) > 1 else "generated-prototype-v16.html"
+HTML = sys.argv[1] if len(sys.argv) > 1 else "generated-prototype-v17.html"
 
 # A path given on the command line is taken as given (relative to the
 # caller's working directory, exactly as typed — the workflow passes

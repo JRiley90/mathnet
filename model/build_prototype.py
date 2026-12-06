@@ -8,7 +8,7 @@ as the template.
 
   python3 build_prototype.py
 
-Writes: generated-prototype-v16.html (next to this file)
+Writes: generated-prototype-v17.html (next to this file)
 Rules:
   * The model is the source of truth for PROOFS / CONCEPTS / EDGES / POS /
     SHORT_LABEL / LEVELS. The template HTML is never hand-edited.
@@ -62,6 +62,25 @@ Rules:
     the old unquoted emission shipped `euclid-lemma:{...}`, invalid
     JavaScript that broke the whole app UI in a browser; and the
     output is v16 (Fermat's Little Theorem admitted — eight theorems).
+  * Cycle 17: touch node drag (touchstart/touchmove/touchend drive the
+    same drag as the mouse path); R12 accepts the zero-axiom phrasing;
+    R14 proofCount is derived from the model; new EDGE_POS entries for
+    the two Wave 1 completion edges; output is v17 (code + test work
+    for Wave 1 completion — the two theorem admissions land once the
+    Lean pipeline re-runs).
+  * Cycle 18: the geometric-series field value is corrected in the
+    MODEL ("Algebra" -> "Algebra & series", Gemini Cycle 18 verdict)
+    and R15 asserts field/filter-option parity so it cannot recur;
+    the hover preview card is clamped inside the graph stage (the
+    v16 live check found it clipped at the left edge); EDGE_POS is
+    retuned so edge labels neither overlap each other nor are
+    crossed by other lines, and node labels gain a paint-order halo
+    so lines no longer strike through them; mobile graph usability
+    (MN-BL-17, all scoped under the 860px breakpoint): larger label
+    fonts + a centred initial zoom (titles >=11px at 390px), pinch
+    zoom, invisible node tap targets, 1:1 pan tracking, page-scroll
+    pass-through at default zoom, and the detail panel scrolls into
+    view on node tap. Output stays v17 (rebuilt, new SHA).
 """
 import datetime
 import hashlib
@@ -78,7 +97,7 @@ _HERE = Path(__file__).resolve().parent
 # so the generator works from ANY working directory.
 MODEL = str(_HERE / "mathnet-model-v1.json")
 TEMPLATE = str((_HERE / "../../../your_files/mathnet-mathematical-intelligence-network/mathnet-mathematical-intelligence-network.html").resolve())
-OUT = "generated-prototype-v16.html"
+OUT = "generated-prototype-v17.html"
 
 m = json.load(open(MODEL))
 html = open(TEMPLATE).read()
@@ -233,24 +252,45 @@ EDGE_LABEL = {"depends_on": "depends on", "uses_definition": "uses", "proves_usi
 # Label positions carried over from the v3 export (tuned by hand there);
 # keyed by (from, to) in emitted direction.
 EDGE_POS = {
-    ("c-prime", "primes"): (0.5, -4, -10),
-    ("c-div", "primes"): (0.45, -32, -6),
-    ("c-div", "sqrt2"): (0.62, 34, -8),
-    ("c-contra", "sqrt2"): (0.7, 46, -4),  # Cycle 16: retuned — was
-    # (0.5, 46, -4); label sat on the primes node in the new layout
-    ("c-contra", "primes"): (0.65, 0, -14),  # Cycle 16: retuned —
-    # was (0.40, 0, -14); label sat on the primes node
-    ("c-induct", "sum"): (0.5, 40, -6),
-    ("c-right", "pythagoras"): (0.5, 20, -10),
+    ("c-prime", "primes"): (0.55, 0, -10),
+    ("c-div", "primes"): (0.45, -30, 0),
+    ("c-div", "sqrt2"): (0.6, 15, -10),
+    ("c-contra", "sqrt2"): (0.7, 25, -5),
+    ("c-contra", "primes"): (0.3, 5, -20),
+    ("c-induct", "sum"): (0.6, 20, 0),
+    ("c-right", "pythagoras"): (0.55, 20, -10),
     ("sqrt2", "pythagoras"): (0.5, 0, -12),
-    # Cycle 16: four new tuned entries — each was on the (0.5, 0, -10)
-    # default and its label sat on the bezout node/label in the new
-    # layout. Verified 0 problems by the edge-label checker.
-    ("c-div", "fta"): (0.35, 0, -10),
-    ("sqrt2", "fta"): (0.85, 0, -10),
-    ("euclid-lemma", "bezout"): (0.35, 0, -10),
-    ("fermat", "euclid-lemma"): (0.75, 0, -10),
+    ("c-prime", "fta"): (0.55, 10, -10),
+    ("c-div", "fta"): (0.4, -5, -10),
+    ("sqrt2", "fta"): (0.15, 15, -5),
+    ("fta", "euclid-lemma"): (0.5, 0, -10),
+    ("euclid-lemma", "bezout"): (0.3, 0, -10),
+    ("c-div", "bezout"): (0.5, 0, -10),
+    ("fermat", "euclid-lemma"): (0.7, 0, -10),
+    ("c-prime", "fermat"): (0.5, -15, -5),
+    ("c-div", "fermat"): (0.5, 0, -10),
+    ("c-right", "angle-sum"): (0.5, 0, 25),
+    ("c-induct", "geom-sum"): (0.5, -25, 15),
 }
+# Cycle 18 retune (v16 live check: edge labels overlapped each other
+# and were crossed by other lines in the crowded centre — the
+# "uses/uses" stack at c-div->fta / c-div->bezout, "modern telling
+# uses" crossed by four c-div fan lines, the sqrt2->fta label
+# crossed by two lines). Positions found by coordinate descent
+# (cycle18-work/search_edge_pos.py) minimising hard violations to
+# zero under BOTH metric sets — desktop R13 char widths and mobile
+# PIL DejaVu sizes rounded up from the Cycle 18 CSS (15/12/13px):
+# no edge-label overlaps, no edge-label crossed by another line, no
+# edge label on a node box/circle, all inside the viewBox (desktop).
+# Verified independently by cycle18-work/analyze_labels.py (0/0
+# under PIL and R13 metrics) and asserted by R13 (Cycle 18 (i)/(ii)).
+# Notable moves: "modern telling uses" frac 0.65 -> 0.3 (up toward
+# c-contra, out of the c-div fan); sqrt2->fta frac 0.85 -> 0.15
+# (label near the sqrt2 end, clear of the fermat->euclid-lemma
+# line); the two c-div "uses" labels separated along their lines.
+# The sqrt2->fta LINE still passes through the bezout circle (the
+# Cycle 16 accepted residual — drawn before the nodes, covered by
+# the circle); its label now sits clear at the sqrt2 end.
 # Cycle 16 (interactivity): each emitted edge also carries its source
 # title (element 6) and its spec §3.2.6 relationship value (element 7),
 # so an edge click can show what the link is and where it comes from.
@@ -743,7 +783,13 @@ for _d in _decl_names:
 _axioms = _latest.get("verifyclassics", {}).get("axioms", {})
 assert set(_axioms) == set(_decl_names), (
     "latest run axiom declarations do not match the model formal proofs")
-_axiom_lines = [f"'{d}' depends on axioms: [{', '.join(_axioms[d])}]"
+# Cycle 17 (Gemini Cycle 17 (e)1): a declaration with no axioms is
+# emitted as "'D' does not depend on any axioms" — the old form
+# "'D' depends on axioms: []" was both ugly and a false-fail for
+# R12's exact-phrase assertion on an axiom-free theorem.
+_axiom_lines = [(f"'{d}' does not depend on any axioms"
+                 if not _axioms[d] else
+                 f"'{d}' depends on axioms: [{', '.join(_axioms[d])}]")
                 for d in _decl_names]
 # Headings (each appears twice: section heading + terminal head).
 assert html.count("VerifyClassics.lean — the five checks") == 2, (
@@ -819,6 +865,11 @@ patch_once('    grp.addEventListener("click",function(ev){ ev.stopPropagation();
            '      grp.addEventListener("mouseenter",function(){ showNodePreview(id, grp); });\n'
            '      grp.addEventListener("mouseleave",function(){ hideNodePreview(); });\n'
            '      grp.addEventListener("mousedown",function(ev){ ev.stopPropagation(); startNodeDrag(ev, id); });\n'
+           # Cycle 17: touch node drag — a Touch has clientX/clientY
+           # but no preventDefault, so startNodeDrag guards that call
+           # (see below); the touchstart is non-passive and stops
+           # propagation so the stage pan never starts on a node drag.
+           '      grp.addEventListener("touchstart",function(ev){ if(ev.touches && ev.touches[0]){ ev.stopPropagation(); startNodeDrag(ev.touches[0], id); } },{passive:false});\n'
            '    }',
            "INTERACT-NODE-LISTENERS")
 # Stage pan: record the press point so a click after a pan does not
@@ -837,7 +888,7 @@ patch_once("  window.addEventListener('touchend',function(){ drag=null; });",
            "INTERACT-PAN-TOUCHEND")
 # The interactivity functions themselves, before the first renderGraph() call.
 _INTERACT_JS = '''
-/* ================= GRAPH INTERACTIVITY (Cycle 16) ================= */
+/* ================= GRAPH INTERACTIVITY (Cycle 16; touch drag Cycle 17) ================= */
 /* Hover preview, dependency-path highlight, edge click, drag nodes.
    All data-driven from the emitted PROOFS / CONCEPTS / EDGES / POS.
    No sound, no autoplay, nothing moves on its own. */
@@ -922,11 +973,16 @@ function startNodeDrag(ev, id){
   dragState = {id: id, startX: ev.clientX, startY: ev.clientY,
                origX: pt0.x, origY: pt0.y, moved: false};
   hideNodePreview();
-  ev.preventDefault();
+  /* Cycle 17: a Touch has clientX/clientY but no preventDefault —
+     guard it so a touchstart can hand a Touch straight in. Mouse
+     behaviour is identical (MouseEvent always has preventDefault). */
+  if (ev.preventDefault) ev.preventDefault();
 }
-window.addEventListener('mousemove', function(ev){
+/* Shared by the mouse and touch paths (Cycle 17): the drag math runs
+   on client coordinates, whatever produced them. */
+function moveNodeDrag(clientX, clientY){
   if (!dragState) return;
-  var dx = ev.clientX - dragState.startX, dy = ev.clientY - dragState.startY;
+  var dx = clientX - dragState.startX, dy = clientY - dragState.startY;
   if (Math.abs(dx) + Math.abs(dy) > 4) dragState.moved = true;
   if (!dragState.moved) return;
   /* client px -> graph units: the svg scales 900 viewBox units across
@@ -942,10 +998,28 @@ window.addEventListener('mousemove', function(ev){
   var ny = Math.max(20, Math.min(500, dragState.origY + dy / scale));
   POS[dragState.id] = {x: Math.round(nx), y: Math.round(ny)};
   renderGraph();
-});
-window.addEventListener('mouseup', function(){
+}
+function endNodeDrag(){
   if (dragState && dragState.moved) suppressClick = true;
   dragState = null;
+}
+window.addEventListener('mousemove', function(ev){
+  moveNodeDrag(ev.clientX, ev.clientY);
+});
+window.addEventListener('mouseup', function(){
+  endNodeDrag();
+});
+/* Touch drag (Cycle 17): the same node drag on mobile. The touchmove
+   listener is non-passive so it can preventDefault (stop the page
+   scrolling while a node is dragged); the node touchstart stops
+   propagation so the stage pan never starts on a node drag. */
+window.addEventListener('touchmove', function(ev){
+  if (!dragState || !ev.touches || !ev.touches[0]) return;
+  ev.preventDefault();
+  moveNodeDrag(ev.touches[0].clientX, ev.touches[0].clientY);
+}, {passive:false});
+window.addEventListener('touchend', function(){
+  endNodeDrag();
 });
 svg.addEventListener('click', function(ev){
   if (svg._panned){ svg._panned = false; return; }
@@ -956,6 +1030,229 @@ svg.addEventListener('click', function(ev){
 patch_once("renderGraph();\n\n/* ================= EXPLORE CARDS ================= */",
            _INTERACT_JS + "\nrenderGraph();\n\n/* ================= EXPLORE CARDS ================= */",
            "INTERACT-JS")
+
+# ---- 16. Cycle 18: preview clamp + label halo + mobile graph (MN-BL-17) ----
+# (a) The v16 live check found the hover preview card clipped at the
+#     graph's left edge: the old placement flipped the card left when
+#     it would overflow the right edge but never clamped the flipped
+#     position, so at narrow widths it ran off-stage. The card width
+#     now shrinks to fit a narrow stage, its real rendered size is
+#     measured, and the pure previewPlacement() clamps it fully
+#     inside the stage on both axes.
+# (b) Node labels gain the same paint-order halo the edge labels
+#     already had, so edge lines no longer strike through node
+#     titles/subs (the live check's third defect); EDGE_POS (step 3)
+#     is retuned so edge labels neither overlap each other nor are
+#     crossed by other lines (R13 now asserts both).
+# (c) MN-BL-17 mobile graph usability, scoped under the existing
+#     860px breakpoint so desktop presentation/behaviour is
+#     unchanged: larger label fonts + a centred initial zoom
+#     (titles >=11px at 390px without zooming), two-finger pinch
+#     zoom about the pinch midpoint, invisible node tap targets
+#     (theorem cores render ~15px at 390px default zoom), 1:1 pan
+#     tracking (client delta divided by the CTM scale — the same
+#     convention moveNodeDrag already used), page-scroll
+#     pass-through at default zoom (touch-action:pan-y, lifted to
+#     none while zoomed via the .graph-zoomed class; node groups
+#     keep touch-action:none so touch node-drag still works), and
+#     the stacked detail panel scrolls into view on node tap.
+#     Honest limit: no DOM interaction test exists on this VM —
+#     previewPlacement/pinchView/svgPointFromRect are pure and
+#     node-tested in cycle18-break-scripts/; the live touch check
+#     is the parent's post-upload step (MN-BL-17 stays "implemented,
+#     live re-verify pending" until then).
+patch_once("  #edge-info .ei-rel,#edge-info .ei-src{color:var(--ink-dim);font-size:.85rem;margin-top:4px}",
+           "  #edge-info .ei-rel,#edge-info .ei-src{color:var(--ink-dim);font-size:.85rem;margin-top:4px}\n"
+           "  .node text{paint-order:stroke;stroke:#020304;stroke-width:3.5px;stroke-linejoin:round}\n"
+           "  .node .hit{fill:rgba(0,0,0,0);pointer-events:all}\n"
+           "  @media (max-width:860px){\n"
+           "    .node text{font-size:15px}\n"
+           "    .node .sub{font-size:12px}\n"
+           "    .edge-label{font-size:13px}\n"
+           "    .graph-stage{touch-action:pan-y}\n"
+           "    .graph-stage.graph-zoomed{touch-action:none}\n"
+           "    .node{touch-action:none}\n"
+           "  }",
+           "C18-CSS")
+# Narrow-width view defaults + pure pinch/point helpers, replacing
+# the fixed initial view. Desktop defaultView() is the exact old
+# {0,0,1}; narrow starts centred at k=1.95 so 15px titles render
+# at ~11px on a 390px phone (15 x 348/900 x 1.95).
+patch_once("var view = {x:0,y:0,k:1};",
+           "/* Cycle 18 (MN-BL-17): narrow-width graph defaults. At 390px the\n"
+           "   900-unit viewBox renders at ~0.39x, so 12.5px node titles land\n"
+           "   at ~5px — present but unreadable. Under the 860px breakpoint\n"
+           "   the CSS raises label sizes (15/12/13px) and the initial view\n"
+           "   starts zoomed to k=1.95 about the graph centre, so titles\n"
+           "   render at ~11px without zooming. Desktop keeps {0,0,1}. */\n"
+           "function narrowGraph(){\n"
+           "  return !!(window.matchMedia && window.matchMedia('(max-width:860px)').matches);\n"
+           "}\n"
+           "function defaultView(){\n"
+           "  if (!narrowGraph()) return {x:0, y:0, k:1};\n"
+           "  var k = 1.95;\n"
+           "  return {x: 450*(1-k), y: 260*(1-k), k: k};\n"
+           "}\n"
+           "function maxZoom(){ return narrowGraph() ? 3.0 : 2.2; }\n"
+           "function ctmScale(){\n"
+           "  var c = svg.getScreenCTM();\n"
+           "  return (c && c.a) ? c.a : 1;\n"
+           "}\n"
+           "/* Client point -> viewBox point from the svg rect and the\n"
+           "   viewBox meet-letterbox maths (pure; svgPoint prefers the\n"
+           "   CTM inverse where available). */\n"
+           "function svgPointFromRect(rect, cx, cy){\n"
+           "  var s = Math.min(rect.width/900, rect.height/520);\n"
+           "  var ox = (rect.width - 900*s)/2, oy = (rect.height - 520*s)/2;\n"
+           "  return {x: (cx - rect.left - ox)/s, y: (cy - rect.top - oy)/s};\n"
+           "}\n"
+           "function svgPoint(cx, cy){\n"
+           "  var c = svg.getScreenCTM();\n"
+           "  if (c && window.DOMPoint){\n"
+           "    var p = new DOMPoint(cx, cy).matrixTransform(c.inverse());\n"
+           "    return {x: p.x, y: p.y};\n"
+           "  }\n"
+           "  return svgPointFromRect(svg.getBoundingClientRect(), cx, cy);\n"
+           "}\n"
+           "/* Pinch zoom (pure): given the view at pinch start (v0,k0), the\n"
+           "   viewBox point under the initial midpoint (u0), the viewBox\n"
+           "   point under the current midpoint (u) and the finger-distance\n"
+           "   ratio, return the new view keeping the anchored content\n"
+           "   point under the moving midpoint. */\n"
+           "function pinchView(v0, k0, u0, u, ratio, kMin, kMax){\n"
+           "  var k = Math.max(kMin, Math.min(kMax, k0*ratio));\n"
+           "  var ax = (u0.x - v0.x)/k0, ay = (u0.y - v0.y)/k0;\n"
+           "  return {x: u.x - k*ax, y: u.y - k*ay, k: k};\n"
+           "}\n"
+           "var view = defaultView();\n"
+           "var _wasNarrow = narrowGraph();\n"
+           "window.addEventListener('resize', function(){\n"
+           "  var n = narrowGraph();\n"
+           "  if (n !== _wasNarrow){ _wasNarrow = n; view = defaultView(); renderGraph(); }\n"
+           "});",
+           "C18-VIEW")
+# Zoom buttons: narrow cap 3.0 (desktop 2.2 unchanged); reset
+# returns to the width's default view (desktop {0,0,1} unchanged).
+patch_once("view.k=Math.min(2.2,view.k*1.2)",
+           "view.k=Math.min(maxZoom(),view.k*1.2)", "C18-ZOOM-CAP")
+patch_once("view={x:0,y:0,k:1}",
+           "view=defaultView()", "C18-ZOOM-RESET")
+# Scroll pass-through state: while zoomed beyond the default the
+# stage locks touch scrolling (CSS .graph-zoomed); at default zoom
+# vertical page scroll passes through (touch-action:pan-y).
+patch_once('  g.setAttribute("transform","translate("+view.x+","+view.y+") scale("+view.k+")");',
+           '  g.setAttribute("transform","translate("+view.x+","+view.y+") scale("+view.k+")");\n'
+           "  document.getElementById('graph-stage').classList.toggle('graph-zoomed', view.k > defaultView().k + 0.01);",
+           "C18-ZOOMED-CLASS")
+# Invisible tap targets: theorem cores render ~15px across at 390px
+# default zoom (concept cores ~9px) — well under the ~44px touch
+# guideline. A transparent r=34 (theorem) / r=26 (concept) circle
+# makes the whole node area tappable; it paints nothing.
+patch_once('    var c=document.createElementNS(NS,"circle");\n'
+           '    c.setAttribute("r",isTheorem?19:11); c.setAttribute("class","core"); grp.appendChild(c);',
+           '    var hit=document.createElementNS(NS,"circle");\n'
+           '    hit.setAttribute("r",isTheorem?34:26); hit.setAttribute("class","hit"); grp.appendChild(hit);\n'
+           '    var c=document.createElementNS(NS,"circle");\n'
+           '    c.setAttribute("r",isTheorem?19:11); c.setAttribute("class","core"); grp.appendChild(c);',
+           "C18-HIT-CIRCLE")
+# Pan: 1:1 tracking (divide the client delta by the CTM scale —
+# the old code added client px straight into viewBox units, so at
+# 390px the graph moved at ~0.39x finger speed; moveNodeDrag
+# already divided, the pan now matches). Touch: two-finger pinch
+# about the midpoint; one-finger pan locks page scroll only while
+# zoomed (at default zoom the CSS pan-y lets the page scroll).
+patch_once("  var stage=document.getElementById('graph-stage'), drag=null;",
+           "  var stage=document.getElementById('graph-stage'), drag=null, pinch=null;\n"
+           "  function midPt(e){ return {x:(e.touches[0].clientX+e.touches[1].clientX)/2, y:(e.touches[0].clientY+e.touches[1].clientY)/2}; }\n"
+           "  function pinchDist(e){ var dx=e.touches[0].clientX-e.touches[1].clientX, dy=e.touches[0].clientY-e.touches[1].clientY; return Math.sqrt(dx*dx+dy*dy); }\n"
+           "  function startPinch(e){ var mp=midPt(e); pinch={d0:pinchDist(e), k0:view.k, v0:{x:view.x,y:view.y}, u0:svgPoint(mp.x,mp.y)}; drag=null; }",
+           "C18-PINCH-STATE")
+patch_once("  stage.addEventListener('touchstart',function(e){ drag={s:pt(e),v:{x:view.x,y:view.y}}; stage._downPt=pt(e); },{passive:true});",
+           "  stage.addEventListener('touchstart',function(e){ if(e.touches && e.touches.length===2){ startPinch(e); return; } drag={s:pt(e),v:{x:view.x,y:view.y}}; stage._downPt=pt(e); },{passive:true});",
+           "C18-PINCH-START")
+patch_once("  window.addEventListener('mousemove',function(e){ if(!drag) return; var p=pt(e); view.x=drag.v.x+(p.x-drag.s.x); view.y=drag.v.y+(p.y-drag.s.y); renderGraph(); });",
+           "  window.addEventListener('mousemove',function(e){ if(!drag) return; var p=pt(e), s=ctmScale(); view.x=drag.v.x+(p.x-drag.s.x)/s; view.y=drag.v.y+(p.y-drag.s.y)/s; renderGraph(); });",
+           "C18-PAN-1TO1-MOUSE")
+patch_once("  window.addEventListener('touchmove',function(e){ if(!drag) return; var p=pt(e); view.x=drag.v.x+(p.x-drag.s.x); view.y=drag.v.y+(p.y-drag.s.y); renderGraph(); },{passive:true});",
+           "  window.addEventListener('touchmove',function(e){\n"
+           "    if (pinch && e.touches && e.touches.length===2){\n"
+           "      e.preventDefault();\n"
+           "      var mp=midPt(e), u=svgPoint(mp.x,mp.y);\n"
+           "      view = pinchView(pinch.v0, pinch.k0, pinch.u0, u, pinchDist(e)/pinch.d0, 0.5, maxZoom());\n"
+           "      renderGraph(); return;\n"
+           "    }\n"
+           "    if(!drag) return;\n"
+           "    if (view.k > defaultView().k + 0.01) e.preventDefault();\n"
+           "    var p=pt(e), s=ctmScale(); view.x=drag.v.x+(p.x-drag.s.x)/s; view.y=drag.v.y+(p.y-drag.s.y)/s; renderGraph();\n"
+           "  },{passive:false});",
+           "C18-PINCH-MOVE")
+patch_once("  window.addEventListener('touchend',function(e){ if(drag && stage._downPt && e.changedTouches && e.changedTouches[0]){ var dx=e.changedTouches[0].clientX-stage._downPt.x, dy=e.changedTouches[0].clientY-stage._downPt.y; if(dx*dx+dy*dy>25) svg._panned=true; } drag=null; });",
+           "  window.addEventListener('touchend',function(e){\n"
+           "    if (pinch){\n"
+           "      if (e.touches && e.touches.length===1){ pinch=null; drag={s:pt(e),v:{x:view.x,y:view.y}}; stage._downPt=pt(e); return; }\n"
+           "      pinch=null; drag=null; return;\n"
+           "    }\n"
+           "    if(drag && stage._downPt && e.changedTouches && e.changedTouches[0]){ var dx=e.changedTouches[0].clientX-stage._downPt.x, dy=e.changedTouches[0].clientY-stage._downPt.y; if(dx*dx+dy*dy>25) svg._panned=true; } drag=null;\n"
+           "  });\n"
+           "  window.addEventListener('touchcancel',function(){ pinch=null; drag=null; });",
+           "C18-PINCH-END")
+# Hover preview: pure clamped placement (see (a) above).
+patch_once("function showNodePreview(id, grp){",
+           "/* Hover-preview placement (pure, Cycle 18): prefer right of\n"
+           "   the node, flip to its left when the card would overflow the\n"
+           "   stage's right edge, then clamp fully inside the stage on\n"
+           "   both axes. r/st are {left, top, width, height} rects (node\n"
+           "   group / stage); cw/ch the card's measured size. Returns\n"
+           "   {left, top} in stage coordinates. */\n"
+           "function previewPlacement(r, st, cw, ch){\n"
+           "  var margin = 8, gap = 14;\n"
+           "  var left = r.left - st.left + r.width + gap;\n"
+           "  if (left + cw > st.width - margin) left = r.left - st.left - cw - gap;\n"
+           "  if (left < margin) left = margin;\n"
+           "  if (left + cw > st.width - margin) left = Math.max(margin, st.width - margin - cw);\n"
+           "  var top = r.top - st.top - 8;\n"
+           "  if (top + ch > st.height - margin) top = st.height - margin - ch;\n"
+           "  if (top < margin) top = margin;\n"
+           "  return {left: left, top: top};\n"
+           "}\n"
+           "function showNodePreview(id, grp){",
+           "C18-PREVIEW-PLACEMENT")
+patch_once("  var r = grp.getBoundingClientRect();\n"
+           "  var st = document.getElementById('graph-stage').getBoundingClientRect();\n"
+           "  var left = r.left - st.left + 24, top = r.top - st.top - 8;\n"
+           "  if (left + 280 > st.width) left = r.left - st.left - 280 - 24;\n"
+           "  if (top + 130 > st.height) top = st.height - 130;\n"
+           "  if (top < 0) top = 0;\n"
+           "  el.style.left = left + 'px'; el.style.top = top + 'px';\n"
+           "  el.classList.remove('hidden');",
+           "  var r = grp.getBoundingClientRect();\n"
+           "  var st = document.getElementById('graph-stage').getBoundingClientRect();\n"
+           "  /* Cycle 18: shrink the card to fit a narrow stage, measure\n"
+           "     its real rendered size, then clamp it fully inside the\n"
+           "     stage (the old flip-without-clamp ran off the left edge\n"
+           "     at narrow widths — v16 live check). */\n"
+           "  el.style.width = Math.min(280, Math.max(160, st.width - 16)) + 'px';\n"
+           "  el.classList.remove('hidden');\n"
+           "  var pl = previewPlacement(r, st, el.offsetWidth, el.offsetHeight);\n"
+           "  el.style.left = pl.left + 'px'; el.style.top = pl.top + 'px';",
+           "C18-PREVIEW-CLAMP")
+# Node tap at narrow widths: scroll the stacked detail panel into
+# view so the tap's result is visible without hunting.
+patch_once("  highlightId = (highlightId === id) ? null : id;\n"
+           "  hideEdgeInfo();\n"
+           "  selectProof(id);",
+           "  highlightId = (highlightId === id) ? null : id;\n"
+           "  hideEdgeInfo();\n"
+           "  selectProof(id);\n"
+           "  /* Cycle 18 (MN-BL-17): at narrow widths the detail panel\n"
+           "     stacks below the graph, so a tap's result can sit\n"
+           "     off-screen — scroll it into view. Desktop (panel beside\n"
+           "     the graph) is untouched. */\n"
+           "  if (narrowGraph()){\n"
+           "    var panel = document.getElementById('node-panel');\n"
+           "    if (panel && panel.scrollIntoView) panel.scrollIntoView({behavior:'smooth', block:'nearest'});\n"
+           "  }",
+           "C18-PANEL-SCROLL")
 
 open(_HERE / (OUT + ".tmp"), "w").write(html)
 print(f"WROTE {OUT}.tmp ({len(html.encode('utf-8'))} bytes; {len(html)} chars)")

@@ -1,4 +1,4 @@
--- MATHNET Dimension 3 (strong path): Lean verification of eight classical theorems
+-- MATHNET Dimension 3 (strong path): Lean verification of ten classical theorems
 -- Project: leantest, Mathlib v4.36.0 (rev fc4f59e577feb1a4956671bc04ac18aaaf8cd842)
 -- Each `example` below is proved by `exact` applied to the exact Mathlib
 -- declaration named in the comment, so the Lean kernel must resolve and
@@ -24,6 +24,8 @@ import Mathlib.NumberTheory.Real.Irrational
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Geometry.Euclidean.Angle.Unoriented.RightAngle
+import Mathlib.Geometry.Euclidean.Triangle
+import Mathlib.Algebra.Field.GeomSum
 
 open Finset
 
@@ -140,6 +142,39 @@ example (x y : ℤ) : (Int.gcd x y : ℤ) = x * Int.gcdA x y + y * Int.gcdB x y 
 example (p : ℕ) [Fact p.Prime] (a : ZMod p) (ha : a ≠ 0) : a ^ (p - 1) = 1 :=
   ZMod.pow_card_sub_one_eq_one ha
 
+/- Sum of Angles of a Triangle (MN-THM-000009, Euclid I.32): the three
+    interior angles of a triangle sum to a straight angle (π). The
+    statement below is the Mathlib form with the non-degeneracy
+    hypothesis p₂ ≠ p₁ (NOT p₂ ≠ p₃ — verified 6 Dec 2026 against
+    rev fc4f59e; the binders are {p₁ p₂ : P} (p₃ : P) (h : p₂ ≠ p₁)).
+    Mathlib declaration: `EuclideanGeometry.angle_add_angle_add_angle_eq_pi`
+    Source: Mathlib/Geometry/Euclidean/Triangle.lean, line 315 (verified
+    6 Dec 2026 against rev fc4f59e; doc comment: "The **sum of the angles
+    of a triangle** (possibly degenerate, where two given vertices are
+    distinct), angle-at-point."). No `Fact (finrank = 2)` is needed —
+    that is only in the Orientation section of the file. -/
+example {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    [MetricSpace P] [NormedAddTorsor V P]
+    (p₁ p₂ p₃ : P) (h : p₂ ≠ p₁) :
+    EuclideanGeometry.angle p₁ p₂ p₃ + EuclideanGeometry.angle p₂ p₃ p₁
+      + EuclideanGeometry.angle p₃ p₁ p₂ = Real.pi :=
+  EuclideanGeometry.angle_add_angle_add_angle_eq_pi p₃ h
+
+/- Sum of a Geometric Series (MN-THM-000010, Euclid IX.35): the finite
+    partial sum 1 + x + x² + … + xⁿ⁻¹ equals (xⁿ − 1) / (x − 1) for
+    x ≠ 1. The companion `geom_sum_mul` (Mathlib/Algebra/Ring/GeomSum.lean,
+    line 233) is the multiplied-out form and a `lemma`, not a theorem —
+    `geom_sum_eq` is the primary declaration because it states the
+    classical closed form directly.
+    Mathlib declaration: `geom_sum_eq`
+    Source: Mathlib/Algebra/Field/GeomSum.lean, line 43 (verified
+    6 Dec 2026 against rev fc4f59e; variables {K : Type*} [DivisionRing K]
+    {x y : K}, statement `∑ i ∈ range n, x ^ i = (x ^ n - 1) / (x - 1)`
+    with h : x ≠ 1). -/
+example {K : Type*} [DivisionRing K] (x : K) (hx : x ≠ 1) (n : ℕ) :
+    ∑ i ∈ Finset.range n, x ^ i = (x ^ n - 1) / (x - 1) :=
+  geom_sum_eq hx n
+
 -- Axiom cleanliness audit (each must report only standard axioms, no sorryAx).
 #print axioms Nat.infinite_setOfPred_prime
 #print axioms irrational_sqrt_two
@@ -150,3 +185,5 @@ example (p : ℕ) [Fact p.Prime] (a : ZMod p) (ha : a ≠ 0) : a ^ (p - 1) = 1 :
 #print axioms Nat.Prime.dvd_mul
 #print axioms Int.gcd_eq_gcd_ab
 #print axioms ZMod.pow_card_sub_one_eq_one
+#print axioms EuclideanGeometry.angle_add_angle_add_angle_eq_pi
+#print axioms geom_sum_eq
