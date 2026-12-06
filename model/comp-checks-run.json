@@ -1,7 +1,7 @@
 {
   "script": "model/run_comp_checks.py",
-  "script_sha256": "3a79ee5bbe90089134bbda7b3fc18bf8a824df08e5299c07ee953b0a0f0870fe",
-  "run_utc": "2026-12-06T16:47:01Z",
+  "script_sha256": "39c7a760965e6ee0616eaef4cbd72ae96fb1f6ccf65f8431680687e445198581",
+  "run_utc": "2026-12-06T19:11:49Z",
   "python_version": "3.12.3",
   "results": {
     "MN-THM-000001": {
@@ -99,6 +99,36 @@
       "summary": "Used bisection (repeatedly halving the interval) on three example functions: each time it narrowed in on a point where the function crosses the target value, with the sign change holding at every step.",
       "detail": "Exact rational bisection (80 iterations, exact sign tests, sign change asserted at every step, final width exactly (b-a)/2^80): x^2-2 on [0,2] brackets sqrt(2) with lo^2<2<hi^2; x^3-x-1 on [1,2] brackets its root. Floating-point bisection: cos(x)-x on [0,1], 51 iterations to final float bracket [0.7390851332151607, 0.7390851332151607] (width 0.000e+00, <=1e-15; the bracket collapses to the float fixed point where cos(x)==x exactly in double precision), |f(mid)|=0.000e+00 (<1e-12). Discrimination control: the discontinuous jump function (-1 below 1/2, +1 at/above 1/2) keeps its sign change under bisection yet never equals 0 — continuity is essential, which is why these instances test IVT but cannot prove it.",
       "note": "Exact rational bisection for x^2-2 and x^3-x-1; floating-point bisection for cos(x)-x. Instance testing only: the theorem's proof rests on completeness of the real numbers (L1-L3); L5 tests instances and does not prove the theorem."
+    },
+    "MN-THM-000017": {
+      "status": "pass",
+      "summary": "For every n from 2 to 80, (n-1)! leaves remainder n-1 on division by n exactly when n is prime — the biconditional held in every case.",
+      "detail": "Exact integer arithmetic: (n-1)! mod n computed for all n in 2..80 (22 primes, 57 composites, primality by independent trial division). Primes all give n-1; composites never do. Stronger composite pattern also verified: composite n != 4 gives (n-1)! mod n == 0, while n=4 gives 3! mod 4 == 2 (the unique exception).",
+      "note": "Exact arithmetic (integers/fractions, no rounding). Finite-range instance test — it tests examples, it does not prove the theorem."
+    },
+    "MN-THM-000018": {
+      "status": "pass",
+      "summary": "For every pair of coprime moduli up to 20 and every choice of remainders, built a number meeting both congruences and confirmed by exhaustive search that it is the only one below the product of the moduli.",
+      "detail": "Bezout construction x = a*v*n + b*u*m (u*m+v*n=1 from extended Euclid) verified on 26,348 systems over 216 coprime pairs (m,n in 2..20); uniqueness verified by exhaustive scan of [0, m*n) for every system. Sunzi's system x=2 (mod 3), x=3 (mod 5), x=2 (mod 7) solved by iterating the pair construction gives 23 (mod 105). Discrimination control: the non-coprime system x=1 (mod 4), x=2 (mod 6) has no solution at all (parity conflict), confirmed by exhaustive scan — coprimality is essential.",
+      "note": "Exact arithmetic (integers/fractions, no rounding). Finite-range instance test — it tests examples, it does not prove the theorem."
+    },
+    "MN-THM-000019": {
+      "status": "pass",
+      "summary": "For every modulus up to 80 and every a sharing no factor with it, a raised to the totient power leaves remainder 1 — checked every case.",
+      "detail": "phi(n) computed by direct gcd counting; pow(a, phi(n), n) == 1 verified for 1,965 coprime (a,n) pairs with 2<=n<=80. Fermat special case included: for prime p, phi(p)=p-1 by the same count. Negative control: the non-coprime pair a=2, n=4 gives 2^phi(4)=2^2 mod 4 = 0, not 1 — the coprimality hypothesis cannot be dropped.",
+      "note": "Exact arithmetic (integers/fractions, no rounding). Finite-range instance test — it tests examples, it does not prove the theorem."
+    },
+    "MN-THM-000020": {
+      "status": "pass",
+      "summary": "Across thousands of small integer polynomials, every rational root found by exhaustive search had its numerator dividing the constant term and its denominator dividing the leading coefficient — no exceptions.",
+      "detail": "All 2,052 polynomials of degree 1-3 with coefficients in -3..3 and non-zero end coefficients. Rational roots searched exhaustively over p/q with |p|<=12, 1<=q<=12 by exact Fraction evaluation (5,648 root occurrences); each root in lowest terms verified p | a0 and q | an and membership in the theorem's candidate list (10,488 candidates evaluated). Discrimination: 9,908 candidates were not roots — the theorem filters candidates, it does not promise roots (e.g. x^2-2 has candidates +-1, +-2 and no rational root).",
+      "note": "Exact arithmetic (integers/fractions, no rounding). Finite-range instance test — it tests examples, it does not prove the theorem."
+    },
+    "MN-THM-000021": {
+      "status": "pass",
+      "summary": "For thousands of pairs of small integer vectors, the squared dot product never exceeded the product of the squared lengths, with equality exactly when one vector is a multiple of the other.",
+      "detail": "Exact integer arithmetic on 5,884,851 ordered pairs of vectors of lengths 2-4 with entries in -3..3: (sum u_i v_i)^2 <= (sum u_i^2)(sum v_i^2) verified for every pair; the gap verified to equal Lagrange's identity (1/2) sum_{i,j} (u_i v_j - u_j v_i)^2 exactly; equality held on exactly the 12,531 linearly dependent pairs (including zero-vector and negative-multiple cases) and was strict on the other 5,872,320. Rational instances: u=(1/2,-3/4,2), v=(2,1/3,-1) gives (u.v)^2 < |u|^2|v|^2 strictly; v=-3u gives equality — both checked exactly with Fractions.",
+      "note": "Exact arithmetic (integers/fractions, no rounding). Tested the squared finite-sum form (sum u_i v_i)^2 <= (sum u_i^2)(sum v_i^2), equivalent to |<u,v>| <= ||u|| ||v|| for the dot product since both sides are non-negative; the general inner-product statement rests on L1-L3. Finite instance test — not a proof."
     }
   }
 }

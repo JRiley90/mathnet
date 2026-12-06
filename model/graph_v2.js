@@ -171,6 +171,90 @@ function mirrorIds(posObj, visSet){
   });
 }
 
+/* Keyboard-focus ring geometry (Cycle 21): a double ring —
+   outer solid ink ring + inner accent ring — drawn around the
+   focused node's core so keyboard focus is unmistakable on the
+   canvas in both themes. Radii are world units. */
+function focusRingSpec(kind, coreR){
+  var r = (coreR && coreR[kind]) || 19;
+  return { innerR: r + 6, outerR: r + 11 };
+}
+
+/* The node a mirror-button focus must highlight: the focused id
+   when it exists and is currently visible, else null (a hidden
+   node never gets a ring). Pure focus->highlight mapping. */
+function focusHighlight(id, posObj, visSet){
+  if (!id || !posObj || !posObj[id]) return null;
+  if (visSet && !visSet[id]) return null;
+  return id;
+}
+
+/* If `node` (world coords) falls outside the stage under
+   `view`, return a view centred on it at the same zoom
+   (clamped); otherwise null (no camera move needed). Used when
+   keyboard focus lands on an off-screen node. */
+function ensureVisibleView(view, stageW, stageH, node, layout){
+  var sx = node.x * view.k + view.x, sy = node.y * view.k + view.y;
+  var margin = 24;
+  if (sx >= margin && sx <= stageW - margin &&
+      sy >= margin && sy <= stageH - margin) return null;
+  return clampView({ x: stageW/2 - node.x * view.k,
+                     y: stageH/2 - node.y * view.k, k: view.k },
+                   layout, stageW, stageH);
+}
+
+/* Bounding box of the visible nodes (world coords), expanded by
+   `pad` world units on every side for labels/halos. Null when
+   nothing is visible. */
+function visibleBox(posObj, visSet, pad){
+  var ids = mirrorIds(posObj, visSet);
+  if (!ids.length) return null;
+  var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  ids.forEach(function(id){
+    var n = posObj[id];
+    if (n.x < minX) minX = n.x;
+    if (n.y < minY) minY = n.y;
+    if (n.x > maxX) maxX = n.x;
+    if (n.y > maxY) maxY = n.y;
+  });
+  return { minX: minX - pad, minY: minY - pad,
+           maxX: maxX + pad, maxY: maxY + pad };
+}
+
+/* View fitting `box` into the stage (centred, zoom clamped to
+   [kMinV, kMaxV]). Degenerate boxes (single node) fit at kMaxV
+   centred on the node. */
+function fitViewToBox(box, stageW, stageH, kMinV, kMaxV){
+  var bw = Math.max(1, box.maxX - box.minX);
+  var bh = Math.max(1, box.maxY - box.minY);
+  var k = clampNum(Math.min(stageW / bw, stageH / bh), kMinV, kMaxV);
+  var cx = (box.minX + box.maxX) / 2, cy = (box.minY + box.maxY) / 2;
+  return { x: stageW/2 - cx * k, y: stageH/2 - cy * k, k: k };
+}
+
+/* Zero-size guard (Cycle 21): a stage with no layout size (its
+   view is display:none, or layout has not run yet) must defer
+   drawing instead of painting a 50px-clamped blank canvas. */
+function drawDecision(w, h){
+  return (w > 0 && h > 0) ? 'draw' : 'defer';
+}
+
+/* Coalescing redraw scheduler: any number of schedule() calls
+   before the frame fires produce exactly one draw. The frame
+   callback is injected so Node can test the coalescing. */
+function makeRedrawScheduler(requestFrame){
+  var pending = false;
+  return {
+    schedule: function(fn){
+      if (pending) return false;
+      pending = true;
+      requestFrame(function(){ pending = false; fn(); });
+      return true;
+    },
+    pending: function(){ return pending; }
+  };
+}
+
 /* Hit tests. nodes: id -> {x, y, kind}; core radii per layout. */
 function hitTestNode(nodes, pt, k, coreR){
   var best = null, bestD = Infinity;
@@ -223,7 +307,11 @@ var PURE = { bezierPoint: bezierPoint, bezierDistance: bezierDistance,
   cones: cones, pinPathLayout: pinPathLayout, mirrorIds: mirrorIds,
   hitTestNode: hitTestNode, hitTestEdge: hitTestEdge,
   easeOutCubic: easeOutCubic, clampView: clampView,
-  computeControl: computeControl };
+  computeControl: computeControl, focusRingSpec: focusRingSpec,
+  focusHighlight: focusHighlight,
+  ensureVisibleView: ensureVisibleView, visibleBox: visibleBox,
+  fitViewToBox: fitViewToBox, drawDecision: drawDecision,
+  makeRedrawScheduler: makeRedrawScheduler };
 if (typeof module !== 'undefined' && module.exports){
   module.exports = PURE;
   return; /* Node: pure functions only, no DOM wiring */
@@ -244,13 +332,28 @@ var edgeGeom = {};       /* "from->to" -> {cx, cy, label_x, label_y, label} */
 var selectedId = null, hoverId = null, hoverEdge = null, focusId = null;
 var visibleSet = null;   /* null = all visible */
 var anim = null;
+var needsRedraw = false; /* a draw was deferred (zero-size stage) */
+var pendingLayout = false; /* loadLayout deferred until stage sized */
+var redrawScheduler = makeRedrawScheduler(function(cb){
+  return window.requestAnimationFrame(cb);
+});
+function scheduleDraw(){
+  redrawScheduler.schedule(function(){ draw(); });
+}
 var reducedMotion = window.matchMedia &&
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function isNarrow(){ return window.matchMedia('(max-width: 860px)').matches; }
-function stageSize(){
+/* Raw stage rect: zero while the Universe view is hidden. All
+   drawing/layout decisions go through drawDecision() on this —
+   never through a clamped size (Cycle 21 blank-canvas fix). */
+function stageRect(){
   var r = stage.getBoundingClientRect();
-  return { w: Math.max(50, r.width), h: Math.max(50, r.height) };
+  return { w: r.width, h: r.height };
+}
+function stageSize(){
+  var r = stageRect();
+  return { w: Math.max(50, r.w), h: Math.max(50, r.h) };
 }
 function fitView(){
   var s = stageSize();
@@ -264,6 +367,15 @@ function toWorld(px, py){ return { x: (px - view.x) / view.k, y: (py - view.y) /
 function toScreen(wx, wy){ return { x: wx * view.k + view.x, y: wy * view.k + view.y }; }
 
 function loadLayout(){
+  var r0 = stageRect();
+  if (drawDecision(r0.w, r0.h) === 'defer'){
+    /* Stage has no size yet (hidden view): defer the whole
+       layout until the ResizeObserver reports a real size, so
+       fitK is never computed from a clamped 50px stage. */
+    pendingLayout = true;
+    return;
+  }
+  pendingLayout = false;
   narrow = isNarrow();
   layout = narrow ? LAYOUT.narrow : LAYOUT.desktop;
   stage.style.aspectRatio = layout.w + ' / ' + layout.h;
@@ -317,8 +429,20 @@ function labelsVisible(){
 }
 
 function draw(){
-  if (!ctx || !layout) return;
-  var s = stageSize();
+  if (!ctx) return;
+  if (pendingLayout){ loadLayout(); if (pendingLayout) return; }
+  if (!layout) return;
+  var rect = stageRect();
+  if (drawDecision(rect.w, rect.h) === 'defer'){
+    /* Zero-size stage: painting now would leave a blank or
+       stretched canvas. Defer; the ResizeObserver / rAF
+       scheduler redraws as soon as the stage has size. */
+    needsRedraw = true;
+    scheduleDraw();
+    return;
+  }
+  needsRedraw = false;
+  var s = { w: rect.w, h: rect.h };
   var dpr = window.devicePixelRatio || 1;
   if (canvas.width !== Math.round(s.w * dpr) ||
       canvas.height !== Math.round(s.h * dpr)){
@@ -409,11 +533,12 @@ function draw(){
     ctx.globalAlpha = dim ? 0.3 : 1;
     var titleY = n.y + (isThm ? 48 : 30);
     var subY = n.y + (isThm ? 63 : 44);
-    ctx.font = fonts.title + 'px sans-serif';
+    var isFocus = id === focusHighlight(focusId, pos, visibleSet);
+    ctx.font = (isFocus ? 'bold ' : '') + fonts.title + 'px sans-serif';
     ctx.lineWidth = 4 / view.k * fitK;
     ctx.strokeStyle = th.bg;
     ctx.strokeText(meta.title || id, n.x, titleY);
-    ctx.fillStyle = th.ink;
+    ctx.fillStyle = isFocus ? th.cyan : th.ink;
     ctx.fillText(meta.title || id, n.x, titleY);
     ctx.font = fonts.sub + 'px monospace';
     ctx.strokeText(meta.sub || '', n.x, subY);
@@ -442,16 +567,28 @@ function draw(){
     });
   }
 
-  /* 5. keyboard focus ring */
-  if (focusId && pos[focusId] && nodeVisible(focusId)){
-    var fn = pos[focusId];
-    var fr = (coreR[fn.kind] || 19) + 7;
-    ctx.beginPath(); ctx.arc(fn.x, fn.y, fr, 0, Math.PI * 2);
-    ctx.strokeStyle = th.ink;
-    ctx.lineWidth = 2 / view.k * fitK;
-    ctx.setLineDash([5 / view.k * fitK, 4 / view.k * fitK]);
+  /* 5. keyboard focus ring (Cycle 21): double ring — outer
+     solid ink, inner accent — plus a focus halo, so the
+     focused node is unmistakable in both themes. */
+  var focusNodeId = focusHighlight(focusId, pos, visibleSet);
+  if (focusNodeId){
+    var fn = pos[focusNodeId];
+    var spec = focusRingSpec(fn.kind, coreR);
+    var lw = 2.4 / view.k * fitK;
+    ctx.beginPath(); ctx.arc(fn.x, fn.y, spec.outerR + 5, 0, Math.PI * 2);
+    ctx.strokeStyle = th.cyan;
+    ctx.globalAlpha = 0.35;
+    ctx.lineWidth = 7 / view.k * fitK;
     ctx.stroke();
-    ctx.setLineDash([]);
+    ctx.globalAlpha = 1;
+    ctx.beginPath(); ctx.arc(fn.x, fn.y, spec.outerR, 0, Math.PI * 2);
+    ctx.strokeStyle = th.ink;
+    ctx.lineWidth = lw;
+    ctx.stroke();
+    ctx.beginPath(); ctx.arc(fn.x, fn.y, spec.innerR, 0, Math.PI * 2);
+    ctx.strokeStyle = th.cyan;
+    ctx.lineWidth = lw;
+    ctx.stroke();
   }
   stage.classList.toggle('graph-zoomed', view.k > fitK * 1.01);
 }
@@ -503,11 +640,29 @@ function clearSelection(){
 }
 
 /* ---------------- visibility / filters ---------------- */
+/* View fitting exactly the visible nodes (Cycle 21 auto-refit):
+   fit-all when everything is visible, otherwise the visible
+   bounding box with label padding. */
+function fitToVisibleView(){
+  var s = stageSize();
+  var total = Object.keys(pos).length;
+  var visCount = mirrorIds(pos, visibleSet).length;
+  if (!visibleSet || visCount === total) return fitView();
+  var box = visibleBox(pos, visibleSet, 70);
+  if (!box) return fitView();
+  return clampView(fitViewToBox(box, s.w, s.h, kMin(), kMax()),
+                   layout, s.w, s.h);
+}
+function refitToVisible(){ animateTo(fitToVisibleView()); }
 function applyVisibility(ids){
   if (!ids){ visibleSet = null; }
   else { visibleSet = {}; ids.forEach(function(id){ visibleSet[id] = true; }); }
   buildMirror();
-  draw();
+  /* Every filter/search change refits the camera to what is
+     now visible; Reset view returns to fit-all. */
+  if (layout && drawDecision(stageRect().w, stageRect().h) === 'draw')
+    refitToVisible();
+  else draw();
 }
 function setVisible(ids){ applyVisibility(ids); }
 
@@ -526,7 +681,15 @@ function buildMirror(){
       kindWord + ': ' + (meta.title || id) + '. ' +
       (meta.field || meta.sub || '') + '. Press Enter to inspect.');
     btn.textContent = meta.title || id;
-    btn.addEventListener('focus', function(){ focusId = id; draw(); });
+    btn.addEventListener('focus', function(){
+      focusId = id;
+      /* Keyboard users must SEE the focused node: ring it, and
+         bring it on-stage first if the camera left it outside. */
+      var s = stageSize();
+      var target = (layout && pos[id])
+        ? ensureVisibleView(view, s.w, s.h, pos[id], layout) : null;
+      if (target) animateTo(target); else draw();
+    });
     btn.addEventListener('blur', function(){ if (focusId === id){ focusId = null; draw(); } });
     btn.addEventListener('click', function(){ selectNode(id); });
     mirrorEl.appendChild(btn);
@@ -768,11 +931,42 @@ function init(){
   var wasNarrow = narrow;
   window.addEventListener('resize', function(){
     if (isNarrow() !== wasNarrow){ wasNarrow = isNarrow(); loadLayout(); }
-    else { view = clampView(view, layout, stageSize().w, stageSize().h); draw(); }
+    else if (layout) {
+      view = clampView(view, layout, stageSize().w, stageSize().h);
+      scheduleDraw();
+    } else scheduleDraw();
   });
+  /* Cycle 21 blank-after-scroll fix: the canvas repaints on
+     scroll, on becoming visible again, on theme change, and
+     whenever the stage gains/changes size — all coalesced
+     through the rAF scheduler, all guarded by drawDecision. */
+  window.addEventListener('scroll', scheduleDraw, { passive: true });
+  document.addEventListener('visibilitychange', function(){
+    if (!document.hidden) scheduleDraw();
+  });
+  if (window.MutationObserver){
+    new MutationObserver(scheduleDraw).observe(
+      document.documentElement,
+      { attributes: true, attributeFilter: ['data-theme'] });
+  }
+  if (window.ResizeObserver){
+    new ResizeObserver(function(){
+      if (pendingLayout) loadLayout();
+      else if (needsRedraw) scheduleDraw();
+      else if (layout) scheduleDraw();
+    }).observe(stage);
+  }
+  if (window.IntersectionObserver){
+    new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) scheduleDraw();
+      });
+    }).observe(stage);
+  }
 }
 window.MathnetGraph = { init: init, redraw: draw, zoomBy: zoomBy,
   resetView: resetView, focusNode: focusNode,
+  refitToVisible: refitToVisible, scheduleDraw: scheduleDraw,
   applyVisibility: applyVisibility, setVisible: setVisible,
   pinPath: pinPath, closePinPath: closePinPath, cones: cones,
   selectNode: selectNode, clearSelection: clearSelection,

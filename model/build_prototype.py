@@ -8,7 +8,11 @@ as the template.
 
   python3 build_prototype.py
 
-Writes: generated-prototype-v19.html (next to this file)
+Writes: generated-prototype-v21.html (next to this file; Cycle 21
+Part A live-test fix bundle — keyboard focus visibility, Ask
+dependency queries, live graph search, filter auto-refit, MN-id
+deep links, evidence-table stacking, chip contrast, canvas
+redraw resilience, Levels 0–4 copy)
 Rules:
   * The model is the source of truth for PROOFS / CONCEPTS / EDGES / POS /
     SHORT_LABEL / LEVELS. The template HTML is never hand-edited.
@@ -144,7 +148,7 @@ _HERE = Path(__file__).resolve().parent
 # so the generator works from ANY working directory.
 MODEL = str(_HERE / "mathnet-model-v1.json")
 TEMPLATE = str((_HERE / "../../../your_files/mathnet-mathematical-intelligence-network/mathnet-mathematical-intelligence-network.html").resolve())
-OUT = "generated-prototype-v20.html"
+OUT = "generated-prototype-v21.html"
 
 m = json.load(open(MODEL))
 html = open(TEMPLATE).read()
@@ -1248,10 +1252,15 @@ for _ln in _verify_lines:
         _cur.append(_ln)
 if _cur is not None:
     _examples.append(" ".join(" ".join(_cur).split()))
-_n_checks = len(_examples)
+_axiom_decls = [_ln.split("axioms", 1)[1].strip()
+                for _ln in _verify_lines
+                if _ln.startswith("#print axioms ")]
+_n_checks = len(_axiom_decls)
 assert _n_checks == _n_formal, (
-    f"VerifyClassics.lean has {_n_checks} examples but the model has "
-    f"{_n_formal} formal proofs — file and model disagree")
+    f"VerifyClassics.lean has {_n_checks} #print-axioms declarations "
+    f"but the model has {_n_formal} formal proofs — file and model "
+    "disagree (one example may carry two declarations, e.g. the "
+    "Rational Root conjunction)")
 _decl_names = [f["mathlib_declaration"] for f in m["formal_proofs"]]
 for _d in _decl_names:
     assert any(_d in _ex for _ex in _examples), (
@@ -3106,6 +3115,9 @@ _labels20 = (
     '        <button data-ask-example="Shortest path from '
     'Pythagoras to the Fundamental Theorem of Arithmetic">'
     'Shortest path: Pythagoras → FTA</button>\n'
+    '        <button data-ask-example="What does the '
+    'Fundamental Theorem of Arithmetic depend on?">What does '
+    'FTA depend on?</button>\n'
     '        <button data-ask-example="Which theorems are '
     'most foundational?">Most foundational?</button>\n'
     '        <button data-ask-example="Which theorems have '
@@ -3149,7 +3161,7 @@ patch_once("'<p class=\"meta\">'+p.mnId+' · '+p.source+'<br>Author: '+p.author+
 # (The n=4 LEVELS entry was inserted at step 5b,
 # before the step-6 visit derivation.)
 patch_once("Proof Journey — Levels 1 to 3",
-           "Proof Journey — Levels 1 to 4", "C20-JOURNEY-H")
+           "Proof Journey — Levels 0 to 4", "C20-JOURNEY-H")
 def _path_step_html(_s, _i):
     _node = _s.get("node", "")
     _thm = next((t for t in m["theorems"]
@@ -3289,7 +3301,7 @@ patch_once('<button class="tab" role="tab" aria-selected="false" '
            'Contribute</button>',
            "C20-NAV-CONTRIBUTE")
 patch_once("Proof Journey · Levels 1–3",
-           "Proof Journey · Levels 1–4", "C20-NAV-JOURNEY")
+           "Proof Journey · Levels 0–4", "C20-NAV-JOURNEY")
 # Section HTML (built from WS-C contribution-copy.md content;
 # standards paragraph verbatim; 4 templates with data-copy;
 # pipeline states; honest channel note). Anchored before the
@@ -3439,6 +3451,92 @@ patch_once('<p class="subtitle">The Mathematical Intelligence '
            'id="theme-toggle" aria-label="Toggle light/dark '
            'theme">Light mode</button></div>',
            "C20-THEME-BUTTON")
+
+# ---- 22. Cycle 21 Part A: deep links + journey copy ----
+# 22.1 Hash scheme: #proof= accepts the legacy slug AND the
+# MN-THM id (any case); #lab=/#ai= ids normalise case. The pure
+# parser/resolver/serializers sit between C21-HASH-PURE markers
+# so R25 can extract and Node-test the shipped code itself.
+# Navigation still updates the hash via history.replaceState
+# (setHash); graph selection does so in graph_wiring.js.
+patch_once(
+    "/* Pure hash parser: #proof=<legacyId> -> a proof page;\n"
+    "   #view=<tab> -> a tab; anything else -> null (home). */\n"
+    "function parseHash(h){\n"
+    "  if (!h || h === '#') return null;\n"
+    "  var m = /^#proof=([a-z0-9-]+)$/.exec(h);\n"
+    "  if (m) return {view:'detail', proof:m[1]};\n"
+    "  m = /^#view=(universe|explore|journey|lean|lab|ai|contribute)$/.exec(h);\n"
+    "  if (m) return {view:m[1], proof:null};\n"
+    "  m = /^#lab=(RL-\\d{3})$/.exec(h);\n"
+    "  if (m) return {view:'lab', proof:null, item:'lab-' + m[1], hash:'#lab=' + m[1]};\n"
+    "  m = /^#ai=(AI-\\d{3})$/.exec(h);\n"
+    "  if (m) return {view:'ai', proof:null, item:'ai-' + m[1], hash:'#ai=' + m[1]};\n"
+    "  return null;\n"
+    "}",
+    "/* C21-HASH-PURE-START */\n"
+    "/* Pure hash parser (Cycle 21): #proof=<slug> or an\n"
+    "   MN-THM id -> a proof page; #view=<tab> -> a tab;\n"
+    "   #lab=<item> / #ai=<item> -> a view + item; anything\n"
+    "   else -> null (home). Ids are case-insensitive and\n"
+    "   normalised. (Item ids stay out of this comment: R17/\n"
+    "   R18 segregation scans the whole page.) */\n"
+    "function parseHash(h){\n"
+    "  if (!h || h === '#') return null;\n"
+    "  var m = /^#proof=([a-z0-9-]+)$/i.exec(h);\n"
+    "  if (m) return {view:'detail', proofRef:m[1]};\n"
+    "  m = /^#view=(universe|explore|journey|lean|lab|ai|contribute)$/i.exec(h);\n"
+    "  if (m) return {view:m[1].toLowerCase(), proof:null};\n"
+    "  m = /^#lab=(RL-\\d{3})$/i.exec(h);\n"
+    "  if (m){ var rl = m[1].toUpperCase();\n"
+    "    return {view:'lab', proof:null, item:'lab-' + rl, hash:'#lab=' + rl}; }\n"
+    "  m = /^#ai=(AI-\\d{3})$/i.exec(h);\n"
+    "  if (m){ var ai = m[1].toUpperCase();\n"
+    "    return {view:'ai', proof:null, item:'ai-' + ai, hash:'#ai=' + ai}; }\n"
+    "  return null;\n"
+    "}\n"
+    "/* Resolve a #proof= reference (legacy slug or MN-THM id,\n"
+    "   any case) to the legacy proof id, or null. */\n"
+    "function resolveProofRef(ref, proofs){\n"
+    "  if (!ref) return null;\n"
+    "  var r = String(ref).toLowerCase();\n"
+    "  for (var i = 0; i < proofs.length; i++){\n"
+    "    if (proofs[i].id.toLowerCase() === r) return proofs[i].id;\n"
+    "    if (proofs[i].mnId && proofs[i].mnId.toLowerCase() === r)\n"
+    "      return proofs[i].id;\n"
+    "  }\n"
+    "  return null;\n"
+    "}\n"
+    "function hashForProof(id){ return '#proof=' + id; }\n"
+    "function hashForView(name){ return '#view=' + name; }\n"
+    "function hashForItem(kind, id){ return '#' + kind + '=' + id; }\n"
+    "/* C21-HASH-PURE-END */",
+    "C21-HASH-PARSE")
+patch_once(
+    "  if (r.view === 'detail'){\n"
+    "    var known = false;\n"
+    "    PROOFS.forEach(function(p){ if (p.id === r.proof) known = true; });\n"
+    "    if (known){ openDetail(r.proof, 'explore'); return; }\n"
+    "    showView('universe'); return;\n"
+    "  }",
+    "  if (r.view === 'detail'){\n"
+    "    var pid = resolveProofRef(r.proofRef, PROOFS);\n"
+    "    if (pid){ openDetail(pid, 'explore'); return; }\n"
+    "    showView('universe'); return;\n"
+    "  }",
+    "C21-HASH-APPLY")
+# 22.2 Journey copy: the five-level per-proof journey is
+# Levels 0-4; the maturity ladder keeps its accurate 1-4 label.
+patch_once("Maths maturity isn't one score.",
+           "Every proof page climbs five levels, 0 to 4 — "
+           "from intuition to Lean code. The maturity ladder "
+           "on this page has four stages, 1 to 4. Maths "
+           "maturity isn't one score.",
+           "C21-LADDER-COPY")
+patch_once('<div id="levels"></div>',
+           '<h3 class="block">Maturity ladder — Levels 1 to 4</h3>\n'
+           '    <div id="levels"></div>',
+           "C21-LADDER-HEADING")
 
 open(_HERE / (OUT + ".tmp"), "w").write(html)
 print(f"WROTE {OUT}.tmp ({len(html.encode('utf-8'))} bytes; {len(html)} chars)")

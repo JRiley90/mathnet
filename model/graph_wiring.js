@@ -53,6 +53,10 @@ window.onSelectNode = function (id) {
   if (p) renderInspector(p);
   else renderConceptInspector(conceptById(id));
   updateChainBanner();
+  /* Cycle 21: selection updates the deep link (replaceState —
+   * no history entry, no scroll jump). Theorem selections link
+   * to their proof page; concept selections keep the view link. */
+  if (p && typeof setHash === 'function') setHash('#proof=' + id);
 };
 
 window.onSelectEdge = function (edge) {
@@ -75,6 +79,7 @@ window.onClear = function () {
   document.getElementById('edge-info').classList.add('hidden');
   renderInspector(null);
   updateChainBanner();
+  if (typeof setHash === 'function') setHash('#view=universe');
 };
 
 window.onHover = function (id) {
@@ -153,20 +158,56 @@ function visibleTheorems() {
   });
 }
 
+/* Cycle 21 live search: the current ranked hits (searchTheorems
+ * in query_engine.js). Empty query = no search restriction. */
+var _searchHits = null;   /* null = no active search */
+var _searchQuery = '';
+
+function searchData() {
+  return { proofs: PROOFS, edges: EDGES, concepts: CONCEPTS,
+    targetQueue: TARGET_QUEUE };
+}
+
+/* Theorems visible under filters AND (when a search is active)
+ * the search hits. A concept hit keeps the theorems that use
+ * that concept visible, so searching an idea shows its users. */
+function searchedTheorems(filterVis) {
+  if (!_searchHits) return filterVis;
+  var hitThm = {}, hitConcept = {};
+  _searchHits.forEach(function (h) {
+    if (h.kind === 'theorem') hitThm[h.id] = true;
+    else hitConcept[h.id] = true;
+  });
+  var viaConcept = {};
+  EDGES.forEach(function (e) {
+    if (hitConcept[e.to]) viaConcept[e.from] = true;
+  });
+  return filterVis.filter(function (p) {
+    return hitThm[p.id] || viaConcept[p.id];
+  });
+}
+
 function applyFilters() {
-  var vis = visibleTheorems();
+  var vis = searchedTheorems(visibleTheorems());
   var ids = vis.map(function (p) { return p.id; });
   var set = {};
   ids.forEach(function (id) { set[id] = true; });
   EDGES.forEach(function (e) {
     if (set[e.from] && conceptById(e.to)) set[e.to] = true;
   });
+  /* Direct concept hits stay visible even if no visible
+   * theorem uses them. */
+  if (_searchHits) _searchHits.forEach(function (h) {
+    if (h.kind === 'concept') set[h.id] = true;
+  });
   if (window.MathnetGraph)
     MathnetGraph.applyVisibility(Object.keys(set));
   var count = document.getElementById('graph-count');
   if (count)
     count.textContent = 'Showing ' + vis.length + ' of ' +
-      PROOFS.length + ' theorems';
+      PROOFS.length + ' theorems' +
+      (_searchHits
+        ? ' matching “' + _searchQuery + '”' : '');
 }
 
 ['filter-field', 'filter-technique', 'filter-strength',
@@ -177,11 +218,18 @@ function applyFilters() {
 
 var _searchEl = document.getElementById('graph-search');
 if (_searchEl) {
+  /* Typing filters live: non-matches hide (mirror + counter
+   * stay in sync) and the camera refits via applyVisibility.
+   * Clearing the box restores the filter-only view. */
+  _searchEl.addEventListener('input', function () {
+    _searchQuery = _searchEl.value.trim();
+    _searchHits = _searchQuery
+      ? searchTheorems(searchData(), _searchQuery) : null;
+    applyFilters();
+  });
   _searchEl.addEventListener('keydown', function (e) {
     if (e.key !== 'Enter') return;
-    var hits = searchTheorems(
-      { proofs: PROOFS, edges: EDGES, concepts: CONCEPTS,
-        targetQueue: TARGET_QUEUE }, _searchEl.value);
+    var hits = searchTheorems(searchData(), _searchEl.value);
     if (hits.length && window.MathnetGraph)
       MathnetGraph.focusNode(hits[0].id);
   });

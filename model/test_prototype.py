@@ -177,7 +177,7 @@ _HERE = Path(__file__).resolve().parent
 # root and died with "cannot read html/model". The defaults are now
 # resolved from this file's own location, so the suite works from
 # ANY working directory.
-HTML = sys.argv[1] if len(sys.argv) > 1 else str(_HERE / "generated-prototype-v20.html")
+HTML = sys.argv[1] if len(sys.argv) > 1 else str(_HERE / "generated-prototype-v21.html")
 MODEL = sys.argv[2] if len(sys.argv) > 2 else str(_HERE / "mathnet-model-v1.json")
 
 DIM_LABELS = [
@@ -1801,7 +1801,7 @@ try:
     check("R19 six-layer evidence derivations recomputed "
           "(layers, strength, depth, gate, status bar)",
           r19_ok, "; ".join(r19_detail[:6])
-          if r19_detail else "16 theorems recomputed, bar matches")
+          if r19_detail else f"{len(_exp19)} theorems recomputed, bar matches")
 
     # --- R20: Established gate integrity (Cycle 20) ---
     r20_ok, r20_detail = True, []
@@ -2082,7 +2082,13 @@ try:
         r23_detail.append("refusal string absent")
     for _frag in ("Shortest path", "Most foundational",
                   "Weakest evidence", "Highest-value missing",
-                  "Zero-axiom", "citations"):
+                  "Zero-axiom", "citations",
+                  # Cycle 21: dependency catalogue + placeholder.
+                  "What does <theorem> depend on?",
+                  "What uses <theorem>?",
+                  "What does the Fundamental Theorem of "
+                  "Arithmetic depend on?",
+                  "qDeps", "qDependents", "searchTheorems"):
         if _frag not in html:
             r23_ok = False
             r23_detail.append(f"query catalogue fragment {_frag!r} "
@@ -2111,7 +2117,10 @@ try:
     else:
         for _test in ("cycle20-work/test_query_engine.js",
                       "cycle20-work/test_widgets.js",
-                      "cycle20-work/ws-d/test_graph_v2.js"):
+                      "cycle20-work/ws-d/test_graph_v2.js",
+                      # Cycle 21 Part A suites.
+                      "cycle21-work/ws-a/test_partA_query.js",
+                      "cycle21-work/ws-a/test_partA_graph.js"):
             _tp = _HERE.parent / _test
             if not _tp.exists():
                 r23_ok = False
@@ -2125,7 +2134,7 @@ try:
                                   f"{(_r.stdout + _r.stderr)[-300:]}")
     check("R23 query engine catalogue + Node suites + queue embed",
           r23_ok, "; ".join(r23_detail[:6])
-          if r23_detail else "catalogue + 3 Node suites pass")
+          if r23_detail else "catalogue + 5 Node suites pass")
 
     # --- R24: light-mode contrast + toggle (Cycle 20) ---
     r24_ok, r24_detail = True, []
@@ -2179,9 +2188,293 @@ try:
         if _frag not in html:
             r24_ok = False
             r24_detail.append(f"theme fragment {_frag!r} absent")
+    # --- R24 extension (Cycle 21): badge + chip contrast in
+    # BOTH themes. The HUMAN-DISCOVERED badge shipped a
+    # dark-theme literal (#cfe0e4) with no light override —
+    # 1.23:1 in light mode. Every badge variant, the .chip
+    # family and the evidence status chips are now computed
+    # from the shipped CSS values. ---
+    def _comp24(fg, alpha, bg):
+        f = [int(fg.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)]
+        b = [int(bg.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)]
+        return "#%02X%02X%02X" % tuple(
+            round(alpha * x + (1 - alpha) * y)
+            for x, y in zip(f, b))
+    _dm24 = re.search(r":root\{(.*?)\}", html, re.S)
+    _dvars24 = dict(re.findall(r"(--[\w-]+):\s*(#[0-9A-Fa-f]{6})",
+                               _dm24.group(1))) if _dm24 else {}
+    _lvars24 = {}
+    if _lm24:
+        _lvars24 = dict(re.findall(r"(--[\w-]+):\s*(#[0-9A-Fa-f]{6})",
+                                   _lm24.group(1)))
+    def _rule_color24(pattern):
+        # (?<![-\w]) keeps border-color: from posing as color:.
+        mm = re.search(pattern +
+                       r"\{[^}]*?(?<![-\w])color:\s*([^;}]+)",
+                       html)
+        return mm.group(1).strip() if mm else None
+    def _resolve24(val, varmap):
+        if val is None:
+            return None
+        vm = re.match(r"var\((--[\w-]+)\)", val)
+        if vm:
+            return varmap.get(vm.group(1))
+        return val if re.match(r"#[0-9A-Fa-f]{6}$", val) else None
+    def _pair24(label, fg, bgs):
+        nonlocal_ok = fg is not None
+        if not nonlocal_ok:
+            r24_detail.append(f"{label}: colour unresolvable")
+            return False
+        ok = True
+        for _bg in bgs:
+            if _ratio24(fg, _bg) < 4.5:
+                ok = False
+                r24_detail.append(
+                    f"{label}: {_ratio24(fg, _bg):.2f} < 4.5 "
+                    f"on {_bg}")
+        return ok
+    if not _dvars24 or not _lvars24:
+        r24_ok = False
+        r24_detail.append("theme var blocks unparseable for "
+                          "badge/chip contrast")
+    else:
+        _dpanel = _dvars24.get("--panel", "#0c1214")
+        _dbg = _dvars24.get("--bg", "#050708")
+        _lpanel = _lvars24.get("--panel", "#FFFFFF")
+        _lbg = _lvars24.get("--bg", "#F7F6F2")
+        # Light badge/chip backgrounds are translucent cyan
+        # over the surface beneath; check the composite over
+        # both panel and page background (worst case wins).
+        _lbadge_bgs = [_comp24("#0E7490", 0.07, _lpanel),
+                       _comp24("#0E7490", 0.07, _lbg)]
+        _lchip_bgs = [_comp24("#0E7490", 0.05, _lpanel),
+                      _comp24("#0E7490", 0.05, _lbg)]
+        _badges24 = [
+            ("badge base", r"\.badge"),
+            ("badge human (HUMAN-DISCOVERED)", r"\.badge\.human"),
+            ("badge machine", r"\.badge\.machine"),
+            ("badge ai", r"\.badge\.ai"),
+            ("badge pending", r"\.badge\.pending"),
+            ("badge repro", r"\.badge\.repro"),
+            ("badge challenge", r"\.badge\.challenge"),
+        ]
+        for _label, _sel in _badges24:
+            _draw = _rule_color24(_sel)
+            _dfg = _resolve24(_draw, _dvars24)
+            if not _pair24(_label + " dark", _dfg,
+                           [_dpanel, _dbg]):
+                r24_ok = False
+            _lraw = _rule_color24(
+                r'\[data-theme="light"\] ' + _sel)
+            _lfg = _resolve24(
+                _lraw if _lraw is not None else _draw, _lvars24)
+            if not _pair24(_label + " light", _lfg, _lbadge_bgs):
+                r24_ok = False
+        for _label, _sel, _dbgs, _lbgs in [
+                ("chip text", r"\.chip", [_dpanel], _lchip_bgs),
+                ("chip-rel", r"\.chip \.chip-rel", [_dpanel],
+                 _lchip_bgs),
+                ("chip concept", r"\.chip\.concept", [_dpanel],
+                 _lchip_bgs)]:
+            _draw = _rule_color24(_sel)
+            if not _pair24(_label + " dark",
+                           _resolve24(_draw, _dvars24), _dbgs):
+                r24_ok = False
+            if not _pair24(_label + " light",
+                           _resolve24(_draw, _lvars24), _lbgs):
+                r24_ok = False
+        # Evidence status chips: dark = coloured text on panel;
+        # light = coloured text on its fixed tint.
+        for _label, _var, _lbgc in [
+                ("status ok", "--green", "#DCFCE7"),
+                ("status no", "--red", "#FEE2E2"),
+                ("status na", "--amber", "#FEF3C7")]:
+            if not _pair24(_label + " dark",
+                           _dvars24.get(_var), [_dpanel, _dbg]):
+                r24_ok = False
+            if not _pair24(_label + " light",
+                           _lvars24.get(_var), [_lbgc]):
+                r24_ok = False
+        if not _pair24("sub-badge dark", _dvars24.get("--green"),
+                       [_dpanel]):
+            r24_ok = False
+        if not _pair24("sub-badge light", _lvars24.get("--green"),
+                       [_lvars24.get("--panel2", "#F0EEE8")]):
+            r24_ok = False
     check("R24 light-mode WCAG AA contrast + toggle persistence",
           r24_ok, "; ".join(r24_detail[:6])
           if r24_detail else "all light pairs >= 4.5")
+
+    # --- R25: Cycle 21 Part A live-test fix bundle ---
+    # Focus visibility, live search wiring, filter auto-refit,
+    # MN-id deep links (extracted + Node-tested), evidence-table
+    # stacking, canvas redraw resilience, Levels 0-4 copy.
+    # Code/CSS-presence + pure-function checks; rendered
+    # behaviour is live-checked by the parent (no DOM on VM).
+    r25_ok, r25_detail = True, []
+    def _need25(frag, label):
+        if frag not in html:
+            r25_detail.append(f"{label}: {frag!r} absent")
+    # 1. Keyboard focus visibility.
+    _need25(".graph-mirror-btn:focus-visible", "focus CSS")
+    _need25("focusHighlight", "focus mapping")
+    _need25("focusRingSpec", "focus ring")
+    _need25("ensureVisibleView", "focus camera")
+    _fv = re.search(r"\.graph-mirror-btn:focus-visible\{([^}]*)\}",
+                    html)
+    if not _fv or "outline:3px" not in _fv.group(1) \
+            or "clip:auto" not in _fv.group(1):
+        r25_ok = False
+        r25_detail.append("mirror :focus-visible rule lacks "
+                          "visible outline/unclip")
+    # 3. Live graph search wiring.
+    _need25("_searchEl.addEventListener('input'", "search input")
+    _need25("searchedTheorems", "search filter")
+    _need25("function searchTheorems", "search matcher")
+    # 4. Filter/search auto-refit; Reset = fit-all.
+    _need25("function fitViewToBox", "refit maths")
+    _need25("function refitToVisible", "refit")
+    _need25("refitToVisible();", "refit called")
+    _need25("animateTo(fitView())", "reset fit-all")
+    # 5. Deep links: selection writes hash via replaceState.
+    _need25("history.replaceState", "replaceState")
+    if html.count("setHash('#proof=' + id)") < 2:
+        r25_ok = False
+        r25_detail.append("selection->hash wiring: expected "
+                          "openDetail + graph selection setHash")
+    _need25("resolveProofRef", "MN-id resolver")
+    _need25("C21-HASH-PURE-START", "hash pure block")
+    # 6. Evidence table responsive structure.
+    _need25("table.evidence{table-layout:fixed", "evidence fixed")
+    _need25(".insp-body table.evidence tr{", "inspector stack")
+    _need25("td.ev-status", "status cell class")
+    _need25("table.evidence td.ev-status .status"
+            "{white-space:normal}", "status chip wrap")
+    _need25("'<td class=\"ev-status\">'", "status cell emitted")
+    # 8. Canvas redraw resilience.
+    _need25("ResizeObserver", "resize observer")
+    _need25("visibilitychange", "visibility redraw")
+    _need25("MutationObserver", "theme observer")
+    _need25("addEventListener('scroll'", "scroll redraw")
+    _need25("function drawDecision", "zero-size guard")
+    _need25("makeRedrawScheduler", "redraw scheduler")
+    _need25("pendingLayout", "deferred layout")
+    # 9. Levels 0-4 copy; maturity ladder stays 1-4.
+    _need25("Proof Journey · Levels 0–4", "nav 0-4")
+    _need25("Proof Journey — Levels 0 to 4", "heading 0-4")
+    _need25("Levels 0–4 (five levels)", "detail 0-4")
+    _need25("Maturity ladder — Levels 1 to 4", "ladder label")
+    for _stale in ("Proof Journey · Levels 1–4",
+                   "Proof Journey — Levels 1 to 4",
+                   "Proof Journey — Levels 1–4"):
+        if _stale in html:
+            r25_ok = False
+            r25_detail.append(f"stale journey copy {_stale!r}")
+    _lv25 = re.search(r"var LEVELS = \[(.*?)\];\s*var ", html, re.S)
+    _ns25 = sorted({int(x) for x in
+                    re.findall(r"\{ n:(\d+),", _lv25.group(1))}) \
+        if _lv25 else []
+    if _ns25 != [1, 2, 3, 4]:
+        r25_ok = False
+        r25_detail.append(f"maturity ladder levels {_ns25} != "
+                          "[1, 2, 3, 4]")
+    for _k in range(5):
+        _need25(f'"Level {_k} —', f"journey level {_k} name")
+    # Ask placeholder example is also a clickable chip.
+    _need25('data-ask-example="What does the Fundamental '
+            'Theorem of Arithmetic depend on?"', "ask deps chip")
+    # 5 (behavioural): extract the shipped hash pure block and
+    # Node-test parser/resolver/serializers.
+    import shutil as _sh25
+    import subprocess as _sp25
+    import tempfile as _tf25
+    _hm = re.search(r"/\* C21-HASH-PURE-START \*/(.*?)/\* "
+                    r"C21-HASH-PURE-END \*/", html, re.S)
+    _node25 = _sh25.which("node")
+    if not _hm:
+        r25_ok = False
+        r25_detail.append("hash pure block not extractable")
+    elif not _node25:
+        r25_ok = False
+        r25_detail.append("node not on PATH for hash tests")
+    else:
+        _js25 = (_hm.group(1) + "\n"
+                 "const P=[{id:'cantor',mnId:'MN-THM-000013'},"
+                 "{id:'fta',mnId:'MN-THM-000005'}];\n"
+                 "const out={};\n"
+                 "out.slug=parseHash('#proof=cantor');\n"
+                 "out.mn=parseHash('#proof=MN-THM-000013');\n"
+                 "out.mnLow=parseHash('#proof=mn-thm-000013');\n"
+                 "out.lab=parseHash('#lab=RL-001');\n"
+                 "out.labLow=parseHash('#lab=rl-007');\n"
+                 "out.ai=parseHash('#ai=AI-001');\n"
+                 "out.view=parseHash('#view=journey');\n"
+                 "out.viewContrib=parseHash('#view=contribute');\n"
+                 "out.junk=parseHash('#nonsense');\n"
+                 "out.empty=parseHash('');\n"
+                 "out.bare=parseHash('#');\n"
+                 "out.resSlug=resolveProofRef('cantor',P);\n"
+                 "out.resMn=resolveProofRef('MN-THM-000013',P);\n"
+                 "out.resMnLow=resolveProofRef('mn-thm-000005',P);\n"
+                 "out.resUnknown=resolveProofRef('MN-THM-999999',P);\n"
+                 "out.rt=resolveProofRef("
+                 "parseHash(hashForProof('fta')).proofRef,P);\n"
+                 "out.rtView=parseHash(hashForView('lean')).view;\n"
+                 "out.rtLab=parseHash(hashForItem('lab','RL-003'))"
+                 ".item;\n"
+                 "console.log(JSON.stringify(out));\n")
+        try:
+            with _tf25.TemporaryDirectory() as _td:
+                _jp = Path(_td) / "hash.js"
+                _jp.write_text(_js25, encoding="utf-8")
+                _r25 = _sp25.run([_node25, str(_jp)],
+                                 capture_output=True, text=True)
+            if _r25.returncode != 0:
+                r25_ok = False
+                r25_detail.append("hash node run failed: "
+                                  + _r25.stderr[-200:])
+            else:
+                _got = json.loads(_r25.stdout)
+                _exp = {
+                    "slug": {"view": "detail",
+                             "proofRef": "cantor"},
+                    "mn": {"view": "detail",
+                           "proofRef": "MN-THM-000013"},
+                    "mnLow": {"view": "detail",
+                              "proofRef": "mn-thm-000013"},
+                    "lab": {"view": "lab", "proof": None,
+                            "item": "lab-RL-001",
+                            "hash": "#lab=RL-001"},
+                    "labLow": {"view": "lab", "proof": None,
+                               "item": "lab-RL-007",
+                               "hash": "#lab=RL-007"},
+                    "ai": {"view": "ai", "proof": None,
+                           "item": "ai-AI-001",
+                           "hash": "#ai=AI-001"},
+                    "view": {"view": "journey", "proof": None},
+                    "viewContrib": {"view": "contribute",
+                                    "proof": None},
+                    "junk": None, "empty": None, "bare": None,
+                    "resSlug": "cantor", "resMn": "cantor",
+                    "resMnLow": "fta", "resUnknown": None,
+                    "rt": "fta", "rtView": "lean",
+                    "rtLab": "lab-RL-003",
+                }
+                for _k, _v in _exp.items():
+                    if _got.get(_k) != _v:
+                        r25_ok = False
+                        r25_detail.append(
+                            f"hash {_k}: got {_got.get(_k)!r} "
+                            f"want {_v!r}")
+        except (OSError, ValueError) as _e25:
+            r25_ok = False
+            r25_detail.append(f"hash check error: {_e25}")
+    if r25_detail:
+        r25_ok = False
+    check("R25 Cycle 21 Part A live-test fix bundle",
+          r25_ok, "; ".join(r25_detail[:6])
+          if r25_detail else "focus/search/refit/hash/"
+          "evidence/redraw/copy guards pass")
 
 
 except Exception as exc:  # the suite fails with a named check, never crashes

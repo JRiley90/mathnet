@@ -414,7 +414,14 @@ logs use the v2.0 labels; nothing in this backlog certifies itself.)
   full audit (screen-reader pass, keyboard-only walk of every
   view with no trapped focus, live contrast spot-checks) still
   needs the live browser — parent live check after upload.
-  See cycle-19-log.md §6 and cycle-20-log.md.
+  Cycle 21 (Part A fix 1): mirror-button focus now draws a
+  canvas double ring + bold label on the focused node, centres
+  off-stage nodes, and the focused mirror button pops out as a
+  labelled chip with a 3px outline (the old 1px sr-only box
+  clipped focus entirely); Node-tested (29 PASS) + R25-guarded
+  + break-proven. Still NOT done: parent must live-verify the
+  focus chip/ring, keyboard-only walk and screen-reader pass.
+  See cycle-19-log.md §6, cycle-20-log.md, cycle-21-log.md.
 - **Problem:** No accessibility check has been run. Generated v7 has 21
   `aria-` attributes and 0 `alt=` attributes (no images, so alt is
   N/A — but keyboard navigation, focus order, contrast and screen-reader
@@ -852,8 +859,15 @@ logs use the v2.0 labels; nothing in this backlog certifies itself.)
   only). **Risk:** low — scoped to narrow widths, desktop preserved.
 
 ## MN-BL-18 — 100+ proofs expansion roadmap (Jake, 6 Dec 2026)
-- **Status:** todo — Cycle 20 scope (Jake's directive 6 Dec
-  ~12:55pm: grow MATHNET to 100+ proofs at the same bar).
+- **Status:** in progress — 21 theorems after Cycle 21
+  (Wave 2 complete at 16 in Cycle 20; Wave 3 complete at 21:
+  Wilson, CRT, Euler totient, Rational Root, Cauchy–Schwarz,
+  each via the full Admission Checklist + Lean PASS 40 checks).
+  Jake's directive 6 Dec ~12:55pm: grow MATHNET to 100+ proofs
+  at the same bar. Next candidates (target-queue.json ranks
+  1–7): Well-Ordering + Division Algorithm (Guided Path B),
+  Completeness + Archimedean + Bolzano–Weierstrass (Path C),
+  Irrationality of √p, Euclid VI.31 (candidate unverified).
 - **Problem:** 13 theorems is a strong start, not a library.
   Growth must not lower the bar: every admission keeps ≥2
   independent literature parties live-verified, the Mathlib
@@ -890,8 +904,14 @@ logs use the v2.0 labels; nothing in this backlog certifies itself.)
   12.42px at 804px, label geometry (a)–(e) all zero; curve
   crossings (f) = 405 at 100 nodes under the large-graph
   route budget — that residue keeps this item in progress.
-  At 16 theorems crossings are 0 on both layouts. See
-  cycle-20-log.md §11.
+  At 16 theorems crossings are 0 on both layouts. Cycle 21:
+  hard geometry violations still 0 at 21 theorems on both
+  layouts (R13/R16, incl. new c-inner concept + 13 new edges);
+  live search filtering + filter auto-refit shipped (Part A
+  fixes 3–4). Synthetic-100 crossings residue (405) unchanged;
+  next architectural step past ~25–30 nodes: field-cluster
+  collapse/expand + routed inter-cluster bundles. See
+  cycle-20-log.md §11 and cycle-21-log.md.
 - **Problem:** the desktop graph is a hand-searched 900×520
   packing; at 13 theorems the strengthened R13 metric (glyph
   boxes + margin + non-incident line crossings) already needs

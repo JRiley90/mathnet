@@ -105,6 +105,11 @@ TECHNIQUE_BUCKET = {
     "harmonic": "Direct / Constructive",    # Oresme block bound
     "am-gm": "Direct / Constructive",       # square >= 0
     "ivt": "Direct / Constructive",         # completeness gives the point
+    "wilson": "Modular / Algebraic",        # self-inverse residues
+    "crt": "Direct / Constructive",         # Bézout mixture builds x
+    "euler": "Modular / Algebraic",         # unit-group permutation
+    "rational-root": "Modular / Algebraic", # divisibility of coefficients
+    "cauchy-schwarz": "Direct / Constructive",  # discriminant argument
 }
 
 

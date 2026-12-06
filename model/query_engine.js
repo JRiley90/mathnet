@@ -16,6 +16,12 @@
  *   5. Highest-value missing theorems
  *   6. Zero-axiom / constructive proofs
  *   7. Natural-language search (tokenised + synonym table)
+ *   8. Dependencies: "What does <theorem> depend on?" /
+ *      "prerequisites of <theorem>" / "what is <theorem>
+ *      built on" (Cycle 21: the Ask-box placeholder example
+ *      previously fell through to search)
+ *   9. Dependents: "What uses <theorem>?" / "what depends
+ *      on <theorem>" / "dependents of <theorem>"
  *
  * Pure functions only — the generator wires the DOM. Node tests:
  * cycle20-work/test_query_engine.js.
@@ -28,6 +34,8 @@ var REFUSAL = "Not in the current MATHNET graph — MATHNET speaks " +
 var CATALOGUE = [
   "Explain <theorem> at level <0–4>",
   "Shortest path from <theorem A> to <theorem B>",
+  "What does <theorem> depend on?",
+  "What uses <theorem>?",
   "Most foundational results",
   "Weakest evidence trails",
   "Highest-value missing theorems",
@@ -291,6 +299,117 @@ function qPath(data, fragA, fragB) {
     citations: citations };
 }
 
+/* Match a fragment to any graph node: theorem first (legacy id,
+ * MN id, synonym, title), then concept (id or label
+ * containment). Returns {kind, id, title} or null. */
+function matchNode(data, frag) {
+  var p = matchTheorem(data, frag);
+  if (p) return { kind: "theorem", id: p.id,
+    title: p.title.split(" — ")[0], proof: p };
+  var f = norm(frag);
+  if (!f) return null;
+  var best = null, bestLen = -1;
+  (data.concepts || []).forEach(function (c) {
+    var lab = norm(c.label || "");
+    if (f === c.id) { best = c; bestLen = 1e9; return; }
+    if (lab && f.indexOf(lab) !== -1 && lab.length > bestLen) {
+      best = c; bestLen = lab.length;
+    }
+  });
+  if (!best) return null;
+  return { kind: "concept", id: best.id,
+    title: best.label || best.id, proof: null };
+}
+
+function edgeWord(e) {
+  return (e && (e.label || e.relationship || e.rel)) || "depends on";
+}
+
+/* --- Query 8: What does <node> depend on? (prerequisites) --- */
+function qDeps(data, frag) {
+  var node = matchNode(data, frag);
+  if (!node) return null;
+  var adj = adjacency(data);
+  var direct = (adj.prereqs[node.id] || []).slice().sort();
+  var citations = [nodeCitation(data, node.id)];
+  var lines = [], links = [];
+  if (node.proof)
+    links.push({ id: node.id, label: "Open proof page" });
+  if (!direct.length) {
+    lines.push(node.title + " has no recorded prerequisites in " +
+      "the current model — it rests on nothing else in the graph.");
+  } else {
+    lines.push(node.title + " depends directly on " +
+      direct.length + " recorded prerequisite" +
+      (direct.length === 1 ? "" : "s") + ":");
+    direct.forEach(function (id) {
+      var e = adj.edgeByPair[node.id + ">" + id];
+      if (e && e.depId) citations.push(e.depId);
+      citations.push(nodeCitation(data, id));
+      lines.push("• " + nodeTitle(data, id) + " (" +
+        nodeCitation(data, id) + ") — " + edgeWord(e) + ".");
+      if (byId(data, id))
+        links.push({ id: id, label: nodeTitle(data, id) });
+    });
+    var cone = closure(adj, node.id, adj.prereqs)
+      .filter(function (id) { return direct.indexOf(id) === -1; });
+    if (cone.length) {
+      lines.push("Further down the chain it also rests on: " +
+        cone.map(function (id) { return nodeTitle(data, id); })
+          .join(", ") + ".");
+      cone.forEach(function (id) {
+        citations.push(nodeCitation(data, id));
+      });
+    }
+  }
+  return { kind: "dependencies",
+    title: "What " + node.title + " depends on",
+    lines: lines, links: links, citations: citations };
+}
+
+/* --- Query 9: What uses <node>? (dependents) --- */
+function qDependents(data, frag) {
+  var node = matchNode(data, frag);
+  if (!node) return null;
+  var adj = adjacency(data);
+  var direct = (adj.dependents[node.id] || []).slice().sort();
+  var citations = [nodeCitation(data, node.id)];
+  var lines = [], links = [];
+  if (node.proof)
+    links.push({ id: node.id, label: "Open proof page" });
+  if (!direct.length) {
+    lines.push("Nothing in the current model is recorded as " +
+      "depending on " + node.title + " yet.");
+  } else {
+    lines.push(direct.length + " result" +
+      (direct.length === 1 ? "" : "s") + " depend" +
+      (direct.length === 1 ? "s" : "") + " directly on " +
+      node.title + ":");
+    direct.forEach(function (id) {
+      var e = adj.edgeByPair[id + ">" + node.id];
+      if (e && e.depId) citations.push(e.depId);
+      citations.push(nodeCitation(data, id));
+      lines.push("• " + nodeTitle(data, id) + " (" +
+        nodeCitation(data, id) + ") — " + edgeWord(e) + ".");
+      if (byId(data, id))
+        links.push({ id: id, label: nodeTitle(data, id) });
+    });
+    var cone = closure(adj, node.id, adj.dependents)
+      .filter(function (id) { return direct.indexOf(id) === -1; });
+    if (cone.length) {
+      lines.push("Through those, it also supports: " +
+        cone.map(function (id) { return nodeTitle(data, id); })
+          .join(", ") + ".");
+      cone.forEach(function (id) {
+        citations.push(nodeCitation(data, id));
+      });
+    }
+  }
+  return { kind: "dependents",
+    title: "What uses " + node.title,
+    lines: lines, links: links, citations: citations };
+}
+
 /* --- Query 3: Most foundational results --- */
 function qFoundational(data) {
   var adj = adjacency(data);
@@ -479,9 +598,84 @@ function qSearch(data, frag) {
     citations: scored.map(function (r) { return r.p.mnId; }) };
 }
 
+/* --- Graph search matcher (Cycle 21) ---
+ * Ranked live-search over every graph node: theorems match on
+ * title / statement / plain text / technique / author (people)
+ * / field / MN id / legacy id / synonym phrases; concepts match
+ * on label / sub / definition. Returns [{id, kind, score,
+ * matched}] sorted by score desc, theorems before concepts on
+ * ties, then id asc — fully deterministic. An empty or
+ * stopword-only query returns []. The graph wiring filters to
+ * these ids live and selects [0] on Enter. */
+function searchTheorems(data, raw) {
+  var f = norm(raw);
+  if (!f) return [];
+  var ftoks = tokens(raw).filter(function (t) {
+    return !STOPWORDS[t];
+  });
+  if (!ftoks.length) return [];
+  var direct = matchTheorem(data, raw);
+  function scoreFields(fields, weights) {
+    var score = 0, matched = [];
+    fields.forEach(function (pair) {
+      var words = tokens(pair[1]);
+      var wordSet = {};
+      words.forEach(function (w) { wordSet[w] = 1; });
+      ftoks.forEach(function (t) {
+        var hit = !!wordSet[t] || (t.length >= 4 && words.some(
+          function (w) { return w.indexOf(t) === 0; }));
+        if (hit) {
+          score += weights[pair[0]] || 1;
+          if (matched.indexOf(pair[0]) === -1)
+            matched.push(pair[0]);
+        }
+      });
+    });
+    return { score: score, matched: matched };
+  }
+  var out = [];
+  data.proofs.forEach(function (p) {
+    var r = scoreFields(searchFields(p),
+      { title: 5, technique: 4, field: 3, declaration: 3,
+        author: 3, statement: 1, plain: 1 });
+    var score = r.score, matched = r.matched;
+    if (direct && direct.id === p.id) score += 100;
+    if (f === p.id || f === norm(p.mnId)) score += 100;
+    Object.keys(SYNONYMS).forEach(function (phrase) {
+      if (SYNONYMS[phrase] === p.id && f.indexOf(phrase) !== -1) {
+        score += 50;
+        if (matched.indexOf("synonym") === -1)
+          matched.push("synonym");
+      }
+    });
+    if (score >= 3)
+      out.push({ id: p.id, kind: "theorem", score: score,
+        matched: matched });
+  });
+  (data.concepts || []).forEach(function (c) {
+    var r = scoreFields(
+      [["label", c.label], ["sub", c.sub],
+       ["definition", c.definition]],
+      { label: 5, sub: 3, definition: 1 });
+    var score = r.score;
+    if (f === c.id) score += 100;
+    if (score >= 3)
+      out.push({ id: c.id, kind: "concept", score: score,
+        matched: r.matched });
+  });
+  out.sort(function (x, y) {
+    return y.score - x.score ||
+      (x.kind === y.kind ? 0 : x.kind === "theorem" ? -1 : 1) ||
+      (x.id < y.id ? -1 : x.id > y.id ? 1 : 0);
+  });
+  return out;
+}
+
 /* --- Dispatcher --- */
 function answerQuery(data, raw) {
-  var q = norm(raw);
+  /* Trailing sentence punctuation is not part of any catalogue
+   * form: "…depend on?" must dispatch like "…depend on". */
+  var q = norm(raw).replace(/[?.!]+$/, "");
   var m;
   if (!q) return refusal();
   if ((m = /^explain (.+?) at level ([0-4])$/.exec(q)) ||
@@ -492,6 +686,28 @@ function answerQuery(data, raw) {
       (m = /^how (?:is|are) (.+?) (?:connected|related) to (.+)$/
         .exec(q))) {
     return qPath(data, m[1], m[2]) || refusal();
+  }
+  /* Dependencies (Cycle 21): prerequisites of X. Checked before
+   * the dependents forms and before search, so the Ask-box
+   * placeholder example returns a dependency answer. */
+  if ((m = /^what does (.+?) (?:depend|rely) on$/.exec(q)) ||
+      (m = /^on what does (.+?) depend$/.exec(q)) ||
+      (m = /^what (.+?) depends on$/.exec(q)) ||
+      (m = /^what is (.+?) (?:built|based|founded) on$/.exec(q)) ||
+      (m = /^(?:what are )?(?:the )?prerequisites (?:of|for) (.+)$/
+        .exec(q)) ||
+      (m = /^(?:the )?dependencies of (.+)$/.exec(q)) ||
+      (m = /^what does (.+?) need$/.exec(q))) {
+    return qDeps(data, m[1]) || refusal();
+  }
+  /* Dependents: what uses / rests on X. */
+  if ((m = /^what (?:theorems |results )?depends on (.+)$/
+        .exec(q)) ||
+      (m = /^what (?:theorems |results )?uses (.+)$/.exec(q)) ||
+      (m = /^which (?:theorems|results) use (.+)$/.exec(q)) ||
+      (m = /^what (?:is built|rests) on (.+)$/.exec(q)) ||
+      (m = /^(?:the )?dependents of (.+)$/.exec(q))) {
+    return qDependents(data, m[1]) || refusal();
   }
   if (/most foundational|foundational results|most depended/.test(q))
     return qFoundational(data);
@@ -525,6 +741,8 @@ if (typeof module !== "undefined" && module.exports) {
     qExplain: qExplain, qPath: qPath, qFoundational: qFoundational,
     qWeakest: qWeakest, qMissing: qMissing,
     qZeroAxiom: qZeroAxiom, qSearch: qSearch,
+    qDeps: qDeps, qDependents: qDependents,
+    matchNode: matchNode, searchTheorems: searchTheorems,
     REFUSAL: REFUSAL, CATALOGUE: CATALOGUE, SYNONYMS: SYNONYMS
   };
 }

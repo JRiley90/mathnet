@@ -81,7 +81,7 @@ function evidenceTrailHTML(p) {
     }
     return '<tr><td class="dim-name">' + lm[1] +
       '<span class="layer-weight">' + lm[2] + ' pts</span></td>' +
-      '<td>' + layerStatusChip(L.status) + '</td>' +
+      '<td class="ev-status">' + layerStatusChip(L.status) + '</td>' +
       '<td class="note">' + escHTML(L.note || "") + extra +
       '</td></tr>';
   }).join("");
@@ -338,7 +338,7 @@ function detailHTML(p, state) {
     '<h2>' + escHTML(p.title) + '</h2>' +
     '<div class="badges">' + badgeHTML(p) + '</div></div>' +
     '<h3 class="block">In plain English</h3>' + plainHTML(p) +
-    '<h3 class="block">Proof Journey — five levels</h3>' +
+    '<h3 class="block">Proof Journey — Levels 0–4 (five levels)</h3>' +
     journeyHTML(p, state) +
     '<h3 class="block">Common mistake</h3><div class="callout">' +
     p.mistakes + '</div>' + widget +

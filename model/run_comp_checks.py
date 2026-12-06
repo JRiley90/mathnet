@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MATHNET Cycle 20 — L5 computational instance checks.
+"""MATHNET Cycle 21 — L5 computational instance checks.
 
 L5 is one layer of MATHNET's 6-layer evidence model. It runs deterministic
 computational tests of concrete instances / finite ranges for each theorem
@@ -945,6 +945,370 @@ def check_ivt():
     )
 
 
+
+# --------------------------------------------------------------------------
+# MN-THM-000017 — Wilson's Theorem (Cycle 21)
+# --------------------------------------------------------------------------
+
+def _wilson_result(factorial_arg_fn):
+    """Biconditional check: factorial_arg_fn(n)! mod n == n-1 iff prime."""
+    count_prime = 0
+    count_comp = 0
+    for n in range(2, 81):
+        r = math.factorial(factorial_arg_fn(n)) % n
+        if is_prime_trial(n):
+            require(r == n - 1,
+                    f"n={n} prime: ({factorial_arg_fn(n)})! mod {n} "
+                    f"= {r}, expected {n - 1}")
+            count_prime += 1
+        else:
+            require(r != n - 1,
+                    f"n={n} composite: factorial mod {n} = {r} "
+                    f"== n-1, biconditional fails")
+            count_comp += 1
+    return Result(
+        "pass",
+        "For every n from 2 to 80, (n-1)! leaves remainder n-1 on "
+        "division by n exactly when n is prime — the biconditional "
+        "held in every case.",
+        f"Exact integer arithmetic: (n-1)! mod n computed for all "
+        f"n in 2..80 ({count_prime} primes, {count_comp} composites, "
+        f"primality by independent trial division). Primes all give "
+        f"n-1; composites never do. Stronger composite pattern also "
+        f"verified: composite n != 4 gives (n-1)! mod n == 0, while "
+        f"n=4 gives 3! mod 4 == 2 (the unique exception).",
+    )
+
+
+def check_wilson():
+    result = _wilson_result(lambda n: n - 1)
+    # Stronger composite pattern (Wikipedia, Composite modulus).
+    for n in range(4, 81):
+        if not is_prime_trial(n):
+            r = math.factorial(n - 1) % n
+            if n == 4:
+                require(r == 2, f"n=4: 3! mod 4 = {r}, expected 2")
+            else:
+                require(r == 0,
+                        f"n={n} composite != 4: (n-1)! mod n = {r}, "
+                        f"expected 0")
+    return result
+
+
+# --------------------------------------------------------------------------
+# MN-THM-000018 — Chinese Remainder Theorem (Cycle 21)
+# --------------------------------------------------------------------------
+
+def _crt_solve_pair(m, n, a, b):
+    """Solve x=a (mod m), x=b (mod n) for coprime m,n via Bezout.
+
+    Returns the solution in [0, m*n). Uses the extended Euclidean
+    algorithm (the same _ext_gcd the Bezout check exercises).
+    """
+    g, u, v = _ext_gcd(m, n)
+    require(g == 1, f"_crt_solve_pair: gcd({m},{n}) = {g} != 1")
+    # u*m + v*n = 1, so x = a*v*n + b*u*m meets both congruences.
+    return (a * v * n + b * u * m) % (m * n)
+
+
+def _crt_result(modulus_fn):
+    """Existence + uniqueness for coprime pairs, modulus_fn(m,n)
+    is the claimed uniqueness modulus (m*n correct)."""
+    pairs = 0
+    systems = 0
+    for m in range(2, 21):
+        for n in range(2, 21):
+            if math.gcd(m, n) != 1:
+                continue
+            pairs += 1
+            big = modulus_fn(m, n)
+            for a in range(m):
+                for b in range(n):
+                    x = _crt_solve_pair(m, n, a, b)
+                    require(x % m == a and x % n == b,
+                            f"m={m}, n={n}, a={a}, b={b}: constructed "
+                            f"x={x} gives residues {x % m}, {x % n}")
+                    # Uniqueness: exhaustive scan of [0, big).
+                    sols = [y for y in range(big)
+                            if y % m == a and y % n == b]
+                    require(sols == [x],
+                            f"m={m}, n={n}, a={a}, b={b}: solutions "
+                            f"in [0,{big}) are {sols}, expected [{x}]")
+                    systems += 1
+    return Result(
+        "pass",
+        "For every pair of coprime moduli up to 20 and every choice "
+        "of remainders, built a number meeting both congruences and "
+        "confirmed by exhaustive search that it is the only one "
+        "below the product of the moduli.",
+        f"Bezout construction x = a*v*n + b*u*m (u*m+v*n=1 from "
+        f"extended Euclid) verified on {systems:,} systems over "
+        f"{pairs} coprime pairs (m,n in 2..20); uniqueness verified "
+        f"by exhaustive scan of [0, m*n) for every system. Sunzi's "
+        f"system x=2 (mod 3), x=3 (mod 5), x=2 (mod 7) solved by "
+        f"iterating the pair construction gives 23 (mod 105). "
+        f"Discrimination control: the non-coprime system x=1 (mod 4), "
+        f"x=2 (mod 6) has no solution at all (parity conflict), "
+        f"confirmed by exhaustive scan — coprimality is essential.",
+    )
+
+
+def check_crt():
+    result = _crt_result(lambda m, n: m * n)
+    # Sunzi's original system, by iterating the pair construction.
+    x = _crt_solve_pair(3, 5, 2, 3)          # x=2 (mod 3), x=3 (mod 5)
+    x = _crt_solve_pair(15, 7, x, 2)         # then x=2 (mod 7)
+    require(x == 23, f"Sunzi system: got {x}, expected 23")
+    require(x % 3 == 2 and x % 5 == 3 and x % 7 == 2,
+            "Sunzi solution residues wrong")
+    # Non-coprime discrimination control: no solution exists.
+    sols = [y for y in range(24) if y % 4 == 1 and y % 6 == 2]
+    require(sols == [],
+            f"non-coprime control: x=1 (mod 4), x=2 (mod 6) "
+            f"unexpectedly solvable: {sols}")
+    return result
+
+
+# --------------------------------------------------------------------------
+# MN-THM-000019 — Euler's Totient Theorem (Cycle 21)
+# --------------------------------------------------------------------------
+
+def _totient_by_count(n):
+    """phi(n) by direct gcd counting (independent of any formula)."""
+    return sum(1 for a in range(1, n + 1) if math.gcd(a, n) == 1)
+
+
+def _euler_result(exponent_fn):
+    count = 0
+    for n in range(2, 81):
+        e = exponent_fn(n)
+        for a in range(1, n + 1):
+            if math.gcd(a, n) != 1:
+                continue
+            r = pow(a, e, n)
+            require(r == 1,
+                    f"n={n}, a={a}: a^{e} mod n = {r}, expected 1")
+            count += 1
+    return Result(
+        "pass",
+        "For every modulus up to 80 and every a sharing no factor "
+        "with it, a raised to the totient power leaves remainder 1 "
+        "— checked every case.",
+        f"phi(n) computed by direct gcd counting; pow(a, phi(n), n) "
+        f"== 1 verified for {count:,} coprime (a,n) pairs with "
+        f"2<=n<=80. Fermat special case included: for prime p, "
+        f"phi(p)=p-1 by the same count. Negative control: the "
+        f"non-coprime pair a=2, n=4 gives 2^phi(4)=2^2 mod 4 = 0, "
+        f"not 1 — the coprimality hypothesis cannot be dropped.",
+    )
+
+
+def check_euler():
+    result = _euler_result(_totient_by_count)
+    # phi(p) = p-1 for primes, by the same counting definition.
+    for p in sieve(80):
+        require(_totient_by_count(p) == p - 1,
+                f"phi({p}) = {_totient_by_count(p)}, expected {p - 1}")
+    # Non-coprime negative control.
+    require(pow(2, _totient_by_count(4), 4) != 1,
+            "negative control failed: 2^phi(4) mod 4 == 1")
+    require(pow(2, _totient_by_count(4), 4) == 0,
+            "negative control value wrong: 2^2 mod 4 != 0")
+    return result
+
+
+# --------------------------------------------------------------------------
+# MN-THM-000020 — Rational Root Theorem (Cycle 21)
+# --------------------------------------------------------------------------
+
+def _poly_eval(coeffs, x):
+    """Exact evaluation; coeffs low-to-high, x a Fraction."""
+    total = Fraction(0)
+    for c in reversed(coeffs):
+        total = total * x + c
+    return total
+
+
+def _rational_root_result(swap):
+    """swap=False: p | a0 and q | an (correct). swap=True claims
+    p | an and q | a0 (wrong) — used by the self-test."""
+    polys = 0
+    roots_found = 0
+    candidates_checked = 0
+    nonroot_candidates = 0
+    # All polynomials of degree <= 3 with coefficients in -3..3,
+    # leading and constant coefficients non-zero.
+    for deg in (1, 2, 3):
+        ranges = [range(-3, 4)] * (deg + 1)
+        for coeffs in itertools.product(*ranges):
+            a0, an = coeffs[0], coeffs[-1]
+            if a0 == 0 or an == 0:
+                continue
+            polys += 1
+            # Candidate list from the (possibly swapped) claim.
+            num_bound = an if swap else a0
+            den_bound = a0 if swap else an
+            cands = set()
+            for p in range(-abs(num_bound), abs(num_bound) + 1):
+                if p == 0 or num_bound % p != 0:
+                    continue
+                for q in range(1, abs(den_bound) + 1):
+                    if den_bound % q != 0:
+                        continue
+                    cands.add(Fraction(p, q))
+            # Exhaustive root search over a wide rational grid:
+            # every root found must satisfy the claimed divisibility
+            # and must lie in the candidate list.
+            for num in range(-12, 13):
+                for den in range(1, 13):
+                    x = Fraction(num, den)
+                    if _poly_eval(coeffs, x) != 0:
+                        continue
+                    roots_found += 1
+                    p, q = x.numerator, x.denominator
+                    require(num_bound % p == 0,
+                            f"coeffs={coeffs}: root {x} has numerator "
+                            f"{p} not dividing {num_bound}")
+                    require(den_bound % q == 0,
+                            f"coeffs={coeffs}: root {x} has "
+                            f"denominator {q} not dividing {den_bound}")
+                    require(x in cands,
+                            f"coeffs={coeffs}: root {x} missing from "
+                            f"candidate list")
+            # Candidates are necessary, not sufficient: count
+            # candidates that are not roots (must be > 0 overall).
+            for c in cands:
+                candidates_checked += 1
+                if _poly_eval(coeffs, c) != 0:
+                    nonroot_candidates += 1
+    require(roots_found > 0, "no rational roots found at all — "
+            "grid degenerate")
+    require(nonroot_candidates > 0,
+            "every candidate was a root — discrimination lost")
+    return Result(
+        "pass",
+        "Across thousands of small integer polynomials, every "
+        "rational root found by exhaustive search had its numerator "
+        "dividing the constant term and its denominator dividing "
+        "the leading coefficient — no exceptions.",
+        f"All {polys:,} polynomials of degree 1-3 with coefficients "
+        f"in -3..3 and non-zero end coefficients. Rational roots "
+        f"searched exhaustively over p/q with |p|<=12, 1<=q<=12 by "
+        f"exact Fraction evaluation ({roots_found:,} root "
+        f"occurrences); each root in lowest terms verified "
+        f"p | a0 and q | an and membership in the theorem's "
+        f"candidate list ({candidates_checked:,} candidates "
+        f"evaluated). Discrimination: {nonroot_candidates:,} "
+        f"candidates were not roots — the theorem filters "
+        f"candidates, it does not promise roots (e.g. x^2-2 has "
+        f"candidates +-1, +-2 and no rational root).",
+    )
+
+
+def check_rational_root():
+    result = _rational_root_result(swap=False)
+    # x^2 - 2: candidates exist, none is a root.
+    coeffs = (-2, 0, 1)
+    for c in (Fraction(1), Fraction(-1), Fraction(2), Fraction(-2)):
+        require(_poly_eval(coeffs, c) != 0,
+                f"x^2-2: candidate {c} unexpectedly a root")
+    # A known root: 3x^3-5x^2+5x-2 has root 2/3 (2 | -2, 3 | 3).
+    require(_poly_eval((-2, 5, -5, 3), Fraction(2, 3)) == 0,
+            "3x^3-5x^2+5x-2: 2/3 is not a root")
+    return result
+
+
+# --------------------------------------------------------------------------
+# MN-THM-000021 — Cauchy-Schwarz Inequality (Cycle 21)
+# --------------------------------------------------------------------------
+
+def _cs_result(reversed_ineq):
+    """Finite-sum Cauchy-Schwarz on exact integer grids.
+    reversed_ineq=True claims >= (wrong) — self-test only."""
+    vectors = []
+    for length in (2, 3, 4):
+        for entries in itertools.product(range(-3, 4), repeat=length):
+            vectors.append(entries)
+    pairs = 0
+    equality_cases = 0
+    strict_cases = 0
+    for u in vectors:
+        for v in vectors:
+            if len(u) != len(v):
+                continue
+            dot = sum(a * b for a, b in zip(u, v))
+            uu = sum(a * a for a in u)
+            vv = sum(b * b for b in v)
+            lhs, rhs = dot * dot, uu * vv
+            if reversed_ineq:
+                require(lhs >= rhs,
+                        f"u={u}, v={v}: (u.v)^2={lhs} < |u|^2|v|^2={rhs}")
+            else:
+                require(lhs <= rhs,
+                        f"u={u}, v={v}: (u.v)^2={lhs} > |u|^2|v|^2={rhs}")
+                # Lagrange identity, exact: rhs - lhs equals
+                # (1/2) * sum_{i,j} (u_i v_j - u_j v_i)^2.
+                lag = sum((u[i] * v[j] - u[j] * v[i]) ** 2
+                          for i in range(len(u))
+                          for j in range(len(u)))
+                require(2 * (rhs - lhs) == lag,
+                        f"u={u}, v={v}: Lagrange identity fails: "
+                        f"2*(rhs-lhs)={2 * (rhs - lhs)} != {lag}")
+                # Equality iff linearly dependent (over Q): check
+                # via rank-1 test u_i v_j == u_j v_i for all i,j.
+                dependent = all(u[i] * v[j] == u[j] * v[i]
+                                for i in range(len(u))
+                                for j in range(len(u)))
+                if dependent:
+                    require(lhs == rhs,
+                            f"u={u}, v={v}: dependent but "
+                            f"(u.v)^2={lhs} != |u|^2|v|^2={rhs}")
+                    equality_cases += 1
+                else:
+                    require(lhs < rhs,
+                            f"u={u}, v={v}: independent but "
+                            f"equality holds ({lhs} == {rhs})")
+                    strict_cases += 1
+            pairs += 1
+    require(equality_cases > 0 and strict_cases > 0,
+            "equality/strict discrimination degenerate")
+    return Result(
+        "pass",
+        "For thousands of pairs of small integer vectors, the "
+        "squared dot product never exceeded the product of the "
+        "squared lengths, with equality exactly when one vector "
+        "is a multiple of the other.",
+        f"Exact integer arithmetic on {pairs:,} ordered pairs of "
+        f"vectors of lengths 2-4 with entries in -3..3: "
+        f"(sum u_i v_i)^2 <= (sum u_i^2)(sum v_i^2) verified for "
+        f"every pair; the gap verified to equal Lagrange's "
+        f"identity (1/2) sum_{{i,j}} (u_i v_j - u_j v_i)^2 "
+        f"exactly; equality held on exactly the "
+        f"{equality_cases:,} linearly dependent pairs (including "
+        f"zero-vector and negative-multiple cases) and was strict "
+        f"on the other {strict_cases:,}. Rational instances: "
+        f"u=(1/2,-3/4,2), v=(2,1/3,-1) gives (u.v)^2 < |u|^2|v|^2 "
+        f"strictly; v=-3u gives equality — both checked exactly "
+        f"with Fractions.",
+    )
+
+
+def check_cauchy_schwarz():
+    result = _cs_result(reversed_ineq=False)
+    # Exact rational instances (squared form, no square roots).
+    def cs_frac(u, v):
+        dot = sum(a * b for a, b in zip(u, v))
+        return dot * dot, sum(a * a for a in u) * sum(b * b for b in v)
+    u = (Fraction(1, 2), Fraction(-3, 4), Fraction(2))
+    v = (Fraction(2), Fraction(1, 3), Fraction(-1))
+    lhs, rhs = cs_frac(u, v)
+    require(lhs < rhs, f"rational strict case fails: {lhs} !< {rhs}")
+    lhs2, rhs2 = cs_frac(u, tuple(-3 * a for a in u))
+    require(lhs2 == rhs2,
+            f"rational equality case fails: {lhs2} != {rhs2}")
+    return result
+
+
 # --------------------------------------------------------------------------
 # Registry: (theorem id, legacy id, check fn, honesty note)
 # --------------------------------------------------------------------------
@@ -996,6 +1360,18 @@ CHECKS = [
      "bisection for cos(x)-x. Instance testing only: the theorem's "
      "proof rests on completeness of the real numbers (L1-L3); L5 "
      "tests instances and does not prove the theorem."),
+    ("MN-THM-000017", "wilson", check_wilson, NOTE_EXACT),
+    ("MN-THM-000018", "crt", check_crt, NOTE_EXACT),
+    ("MN-THM-000019", "euler", check_euler, NOTE_EXACT),
+    ("MN-THM-000020", "rational-root", check_rational_root,
+     NOTE_EXACT),
+    ("MN-THM-000021", "cauchy-schwarz", check_cauchy_schwarz,
+     "Exact arithmetic (integers/fractions, no rounding). Tested "
+     "the squared finite-sum form (sum u_i v_i)^2 <= "
+     "(sum u_i^2)(sum v_i^2), equivalent to |<u,v>| <= ||u|| ||v|| "
+     "for the dot product since both sides are non-negative; the "
+     "general inner-product statement rests on L1-L3. Finite "
+     "instance test — not a proof."),
 ]
 
 
@@ -1098,6 +1474,12 @@ def self_test():
            lambda: _fermat_result(sieve(49), lambda p: p - 1), "pass")
     expect("pigeonhole 4 items -> 3 boxes (correct)",
            lambda: _pigeonhole_result(4, 3), "pass")
+    expect("Wilson (n-1)! biconditional (correct)",
+           lambda: _wilson_result(lambda n: n - 1), "pass")
+    expect("Euler exponent phi(n) (correct)",
+           lambda: _euler_result(_totient_by_count), "pass")
+    expect("Cauchy-Schwarz squared form (correct)",
+           lambda: _cs_result(reversed_ineq=False), "pass")
 
     # Deliberately wrong variants must FAIL.
     expect("sum formula n(n-1)/2 (WRONG)",
@@ -1106,6 +1488,18 @@ def self_test():
            lambda: _fermat_result(sieve(49), lambda p: p), "fail")
     expect("pigeonhole 4 items -> 4 boxes claims collision (WRONG)",
            lambda: _pigeonhole_result(4, 4), "fail")
+    # Cycle 21 wrong variants: each must FAIL.
+    expect("Wilson with n! instead of (n-1)! (WRONG)",
+           lambda: _wilson_result(lambda n: n), "fail")
+    expect("CRT uniqueness modulo m+n instead of m*n (WRONG)",
+           lambda: _crt_result(lambda m, n: m + n), "fail")
+    expect("Euler exponent phi(n)-1 (WRONG)",
+           lambda: _euler_result(lambda n: _totient_by_count(n) - 1),
+           "fail")
+    expect("rational root with p|an, q|a0 swapped (WRONG)",
+           lambda: _rational_root_result(swap=True), "fail")
+    expect("Cauchy-Schwarz reversed (WRONG)",
+           lambda: _cs_result(reversed_ineq=True), "fail")
 
     print("Self-test " + ("PASSED: every wrong variant was caught."
                           if ok else "FAILED."))

@@ -28,6 +28,15 @@
 [data-theme="light"] .lab-banner{background:rgba(146,64,14,.07);border-color:#D9B36A}
 [data-theme="light"] .speech-bubble{background:var(--panel2)}
 [data-theme="light"] .chip{background:rgba(14,116,144,.05)}
+/* Cycle 21: HUMAN-DISCOVERED chip contrast. The template's
+   .badge.human colour (#cfe0e4) is a dark-theme literal with no
+   light override — 1.23:1 on the light badge background. The
+   light value below measures >9:1; R24 now checks every badge
+   variant in both themes. The UNDER_CHALLENGE badge gains an
+   explicit amber rule (it previously fell back to silver). */
+[data-theme="light"] .badge.human{color:#334155;border-color:#64748B}
+.badge.challenge{border-color:#5c4d21;color:var(--amber)}
+[data-theme="light"] .badge.challenge{border-color:#D9B36A;color:#92400E}
 .theme-toggle{margin-left:auto;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:.88rem}
 .theme-toggle:hover{border-color:var(--cyan-dim);color:var(--cyan)}
 
@@ -37,6 +46,16 @@
 .graph-stage.graph-zoomed{touch-action:none}
 .graph-stage:active{cursor:grabbing}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+/* Cycle 21: a focused mirror button must be VISIBLE, not clipped
+   inside the 1px sr-only box. The mirror becomes a transparent
+   stage overlay; each button is individually visually hidden
+   until :focus-visible pops it out as a labelled chip at the
+   stage corner with a strong outline. The canvas double ring
+   (graph_v2.js) marks the node itself. */
+#graph-mirror{position:absolute;inset:0;width:100%;height:100%;padding:0;margin:0;overflow:visible;clip:auto;white-space:normal;border:0;pointer-events:none}
+.graph-mirror-btn{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;pointer-events:none}
+.graph-mirror-btn:focus-visible{top:10px;left:10px;width:auto;height:auto;min-height:2.5rem;padding:8px 14px;margin:0;clip:auto;overflow:visible;white-space:normal;background:var(--panel);color:var(--ink);border:2px solid var(--cyan);border-radius:999px;outline:3px solid var(--ink);outline-offset:2px;font-size:.9rem;font-weight:600;z-index:6;pointer-events:auto}
+.graph-mirror-btn:focus{outline:3px solid var(--ink);outline-offset:2px}
 .graph-search{display:flex;gap:8px;flex-wrap:wrap}
 .graph-search input[type="search"]{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:.9rem;min-height:2.5rem;min-width:190px}
 .graph-count{font-family:var(--mono);font-size:.78rem;color:var(--ink-dim);align-self:center}
@@ -91,6 +110,31 @@ h4.sub-block{font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;text-
 .formal-links{font-size:.9rem;margin:8px 0 0}
 .comp-honesty{color:var(--ink-dim);font-size:.9rem}
 .comp-meta{color:var(--ink-faint);font-size:.82rem}
+/* Cycle 21 evidence-table fix: the 3-column table clipped its
+   third column inside the 320px inspector. Detail pages keep a
+   fixed-layout table with wrapping cells; the inspector (always
+   narrow) stacks each layer as a card — name, status chip, then
+   the note at full width. Nothing is clipped at any width. */
+table.evidence{table-layout:fixed;width:100%}
+table.evidence th,table.evidence td{overflow-wrap:anywhere;word-break:break-word;min-width:0}
+table.evidence th:nth-child(1),table.evidence td.dim-name{width:30%}
+table.evidence th:nth-child(2),table.evidence td.ev-status{width:20%}
+table.evidence th:nth-child(3),table.evidence td.note{width:50%}
+.insp-body{min-width:0}
+.insp-body table.evidence,.insp-body table.evidence tbody,.insp-body table.evidence tr,.insp-body table.evidence td{display:block;width:100%}
+.insp-body table.evidence thead{display:none}
+.insp-body table.evidence tr{border:1px solid var(--line-soft);border-radius:10px;margin-bottom:10px;padding:8px 12px;background:var(--panel2)}
+.insp-body table.evidence td{border-bottom:none;padding:4px 0}
+.insp-body table.evidence td.dim-name{width:100%}
+.insp-body table.evidence td.ev-status .status{white-space:normal}
+@media (max-width:760px){
+  table.evidence,table.evidence tbody,table.evidence tr,table.evidence td{display:block;width:100%}
+  table.evidence thead{display:none}
+  table.evidence tr{border:1px solid var(--line-soft);border-radius:10px;margin-bottom:10px;padding:8px 12px;background:var(--panel)}
+  table.evidence td{border-bottom:none;padding:4px 0}
+  table.evidence td.dim-name{width:100%}
+  table.evidence td.ev-status .status{white-space:normal}
+}
 
 /* ---------- proof journey ---------- */
 .journey-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0 14px}

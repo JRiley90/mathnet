@@ -1,4 +1,6 @@
--- MATHNET Dimension 3 (strong path): Lean verification of sixteen classical theorems
+-- MATHNET Dimension 3 (strong path): Lean verification of twenty-one classical theorems
+-- (Cycle 21, Wave 3: Wilson, Chinese Remainder, Euler totient, Rational Root,
+-- Cauchy–Schwarz added 6 Dec 2026.)
 -- Project: leantest, Mathlib v4.36.0 (rev fc4f59e577feb1a4956671bc04ac18aaaf8cd842)
 -- Each `example` below is proved by `exact` applied to the exact Mathlib
 -- declaration named in the comment, so the Lean kernel must resolve and
@@ -33,6 +35,9 @@ import Mathlib.Analysis.PSeries
 import Mathlib.Analysis.MeanInequalities
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Topology.Order.IntermediateValue
+import Mathlib.NumberTheory.Wilson
+import Mathlib.Data.ZMod.Basic
+import Mathlib.RingTheory.Polynomial.RationalRoot
 
 open Finset
 
@@ -284,6 +289,104 @@ example {a b : ℝ} (hab : a ≤ b) {f : ℝ → ℝ}
     Set.Icc (f a) (f b) ⊆ f '' Set.Icc a b :=
   intermediate_value_Icc hab hf
 
+/- Wilson's Theorem (MN-THM-000017): for n ≠ 1, n is prime if and
+    only if (n − 1)! ≡ −1 (mod n) — here the congruence is written
+    as equality in ZMod n, ((n − 1)! : ZMod n) = −1.
+    Mathlib declaration: `Nat.prime_iff_fac_equiv_neg_one`
+    Source: Mathlib/NumberTheory/Wilson.lean, line 127 (verified
+    6 Dec 2026 against rev fc4f59e; doc comment: "**Wilson's
+    Theorem**: For `n ≠ 1`, `(n-1)!` is congruent to `-1` modulo
+    `n` iff n is prime."). The full biconditional is used, NOT
+    `ZMod.wilsons_lemma` (same file, line 62 — the forward
+    direction only, for a prime p with [Fact p.Prime]).
+    Two notation notes: the factorial is written `Nat.factorial`
+    here (the same term as Mathlib's `(n - 1)!`), and Mathlib's
+    statement `Prime n` sits inside `namespace Nat`, so it is
+    `Nat.Prime n` — the classical primality predicate, written
+    out here. (A first version of this example wrote the
+    root-namespace `Prime n` and failed to type-check, exit 1,
+    6 Dec 2026; the declaration's actual type is
+    `Nat.Prime n ↔ ↑(n - 1).factorial = -1`.) -/
+example {n : ℕ} (h : n ≠ 1) :
+    Nat.Prime n ↔ ((Nat.factorial (n - 1) : ZMod n) = -1) :=
+  Nat.prime_iff_fac_equiv_neg_one h
+
+/- Chinese Remainder Theorem (MN-THM-000018), coprime-pair ring
+    form: for coprime m n, the rings ZMod (m * n) and
+    ZMod m × ZMod n are isomorphic — so a system x ≡ a (mod m),
+    x ≡ b (mod n) has a solution, unique modulo m * n.
+    Mathlib declaration: `ZMod.chineseRemainder`
+    Source: Mathlib/Data/ZMod/Basic.lean, line 888 (verified
+    6 Dec 2026 against rev fc4f59e; doc comment: "The **Chinese
+    remainder theorem**. For a pair of coprime natural numbers,
+    `m` and `n`, the rings `ZMod (m * n)` and `ZMod m × ZMod n`
+    are isomorphic."). The declaration is a `def` constructing
+    the ring isomorphism (≃+*); the example type-checks against
+    its stated type. NOT `Nat.chineseRemainderOfList`
+    (Mathlib/Data/Nat/ChineseRemainder.lean — the list form) and
+    NOT `Nat.chineseRemainder` (Mathlib/Data/Nat/ModEq.lean —
+    the pair-existence subtype form). -/
+example {m n : ℕ} (h : m.Coprime n) :
+    ZMod (m * n) ≃+* ZMod m × ZMod n :=
+  ZMod.chineseRemainder h
+
+/- Euler's Totient Theorem (MN-THM-000019): if x is coprime to n
+    then x ^ φ(n) ≡ 1 (mod n), where φ is Euler's totient.
+    Mathlib declaration: `Nat.ModEq.pow_totient`
+    Source: Mathlib/FieldTheory/Finite/Basic.lean, line 531
+    (verified 6 Dec 2026 against rev fc4f59e; doc comment: "The
+    **Fermat-Euler totient theorem**. `ZMod.pow_totient` is an
+    alternative statement of the same theorem."). The totient is
+    written `Nat.totient` here (the same term as Mathlib's
+    `φ n` notation). Fermat's little theorem (MN-THM-000008) is
+    the prime case φ(p) = p − 1. -/
+example {x n : ℕ} (h : Nat.Coprime x n) :
+    x ^ Nat.totient n ≡ 1 [MOD n] :=
+  Nat.ModEq.pow_totient h
+
+/- Rational Root Theorem (MN-THM-000020): if a rational number r
+    is a root of a polynomial with integer coefficients, then in
+    lowest terms r = p / q, the numerator p divides the constant
+    coefficient and the denominator q divides the leading
+    coefficient. Mathlib proves this in two parts over a UFD A
+    with fraction field K; the example below is the classical
+    instantiation A = ℤ, K = ℚ, stated as one conjunction.
+    Mathlib declarations: `num_dvd_of_is_root` (part 1) and
+    `den_dvd_of_is_root` (part 2)
+    Source: Mathlib/RingTheory/Polynomial/RationalRoot.lean,
+    lines 68 and 88 (verified 6 Dec 2026 against rev fc4f59e;
+    doc comments: "**Rational root theorem** part 1: … the
+    numerator of `r` divides the constant coefficient" and
+    "Rational root theorem part 2: … the denominator of `r`
+    divides the leading coefficient"). `IsFractionRing.num ℤ r`
+    and `IsFractionRing.den ℤ r` are Mathlib's numerator and
+    denominator of r in lowest terms (den is a non-zero-divisor
+    subtype, coerced to ℤ in the statement). -/
+example {p : Polynomial ℤ} {r : ℚ} (hr : Polynomial.aeval r p = 0) :
+    IsFractionRing.num ℤ r ∣ p.coeff 0 ∧
+      (IsFractionRing.den ℤ r : ℤ) ∣ p.leadingCoeff :=
+  ⟨num_dvd_of_is_root hr, den_dvd_of_is_root hr⟩
+
+/- Cauchy–Schwarz Inequality (MN-THM-000021), real inner-product
+    form: for vectors x y in a real inner product space,
+    |⟪x, y⟫| ≤ ‖x‖ * ‖y‖ — the inner product never exceeds the
+    product of the lengths.
+    Mathlib declaration: `abs_real_inner_le_norm`
+    Source: Mathlib/Analysis/InnerProductSpace/Basic.lean,
+    line 474 (verified 6 Dec 2026 against rev fc4f59e; doc
+    comment: "Cauchy–Schwarz inequality with norm"; variables
+    [SeminormedAddCommGroup F] [InnerProductSpace ℝ F]). The
+    general inner-product form is the primary declaration; the
+    finite-sum form `Finset.sum_mul_sq_le_sq_mul_sq`
+    (Mathlib/Algebra/Order/BigOperators/Ring/Finset.lean) is the
+    dot-product special case and is NOT the declaration used.
+    (Mathlib writes the inner product ⟪x, y⟫_ℝ; the same term is
+    written `inner ℝ x y` here, as in example 4b above.) -/
+example {F : Type*} [SeminormedAddCommGroup F] [InnerProductSpace ℝ F]
+    (x y : F) :
+    |inner ℝ x y| ≤ ‖x‖ * ‖y‖ :=
+  abs_real_inner_le_norm x y
+
 -- Axiom cleanliness audit (each must report only standard axioms, no sorryAx).
 #print axioms Nat.infinite_setOfPred_prime
 #print axioms irrational_sqrt_two
@@ -302,3 +405,9 @@ example {a b : ℝ} (hab : a ≤ b) {f : ℝ → ℝ}
 #print axioms Real.not_summable_one_div_natCast
 #print axioms Real.geom_mean_le_arith_mean2_weighted
 #print axioms intermediate_value_Icc
+#print axioms Nat.prime_iff_fac_equiv_neg_one
+#print axioms ZMod.chineseRemainder
+#print axioms Nat.ModEq.pow_totient
+#print axioms num_dvd_of_is_root
+#print axioms den_dvd_of_is_root
+#print axioms abs_real_inner_le_norm

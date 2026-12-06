@@ -1,9 +1,27 @@
 #!/usr/bin/env python3
-"""MATHNET Cycle 20 — Automated Lean verification pipeline (Step 2, v6).
+"""MATHNET Cycle 21 — Automated Lean verification pipeline (Step 2, v6).
 
 Re-runs the Lean verification that underpins MATHNET Dimension 3 and
 records the run as a machine-readable log, so "Formally Verified" is
 never a hand-typed claim again.
+
+Cycle 21 changes (Wave 3 admissions, implemented 6 Dec 2026):
+  - EXPECTED_DECLS gains the six Wave 3 declarations
+    Nat.prime_iff_fac_equiv_neg_one (Wilson),
+    ZMod.chineseRemainder (Chinese Remainder),
+    Nat.ModEq.pow_totient (Euler totient), num_dvd_of_is_root
+    and den_dvd_of_is_root (Rational Root, two declarations —
+    Mathlib proves the theorem in two parts, so the model
+    carries two formal-proof records), and
+    abs_real_inner_le_norm (Cauchy–Schwarz): 23 declarations.
+  - VERIFY_MAX_AXIOMS gains explicit per-declaration bounds for
+    the six new declarations, each the axiom set actually
+    observed in the Cycle 21 direct type-check of
+    VerifyClassics.lean (6 Dec 2026, exit 0; output in
+    cycle21-work/ws-b/direct-lean-run.txt): all six use the
+    full standard set [propext, Classical.choice, Quot.sound].
+    The bounds are explicit entries, never defaults — removing
+    one fails the run by name (explicit_max_bounds()).
 
 Cycle 20 changes (Gemini Cycle 19 verdict hardening item (iv),
 implemented 6 Dec 2026):
@@ -227,6 +245,19 @@ EXPECTED_DECLS = [
     "Real.not_summable_one_div_natCast",
     "Real.geom_mean_le_arith_mean2_weighted",
     "intermediate_value_Icc",
+    # Cycle 21: Wave 3 admissions (Wilson's Theorem, Chinese
+    # Remainder Theorem, Euler's Totient Theorem, Rational
+    # Root Theorem, Cauchy–Schwarz Inequality — declarations
+    # grepped at fc4f59e, examples + #print axioms in
+    # VerifyClassics.lean). The Rational Root Theorem carries
+    # two declarations: Mathlib proves it in two parts
+    # (num_dvd_of_is_root, den_dvd_of_is_root).
+    "Nat.prime_iff_fac_equiv_neg_one",
+    "ZMod.chineseRemainder",
+    "Nat.ModEq.pow_totient",
+    "num_dvd_of_is_root",
+    "den_dvd_of_is_root",
+    "abs_real_inner_le_norm",
 ]
 TEST_DECLS = [
     "two_plus_two",
@@ -325,6 +356,22 @@ VERIFY_MAX_AXIOMS = {
     "Real.geom_mean_le_arith_mean2_weighted":
         ["propext", "Classical.choice", "Quot.sound"],
     "intermediate_value_Icc":
+        ["propext", "Classical.choice", "Quot.sound"],
+    # Cycle 21 (Wave 3): bounds are the axiom sets observed in
+    # the Cycle 21 direct type-check (6 Dec 2026, exit 0;
+    # cycle21-work/ws-b/direct-lean-run.txt). All six Wave 3
+    # declarations use the full standard set.
+    "Nat.prime_iff_fac_equiv_neg_one":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "ZMod.chineseRemainder":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "Nat.ModEq.pow_totient":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "num_dvd_of_is_root":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "den_dvd_of_is_root":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "abs_real_inner_le_norm":
         ["propext", "Classical.choice", "Quot.sound"],
 }
 
@@ -776,7 +823,7 @@ def main():
         infra_failures.append(name)
         print(f"  ERROR {name} {detail}")
 
-    print("MATHNET Lean verification pipeline — Cycle 20 (Step 2, v6)")
+    print("MATHNET Lean verification pipeline — Cycle 21 (Step 2, v6)")
     started = datetime.now(timezone.utc).isoformat()
 
     # Defaults so a startup failure still produces a complete record.

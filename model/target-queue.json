@@ -79,61 +79,6 @@
  },
  {
   "rank": 7,
-  "title": "Chinese Remainder Theorem",
-  "statement": "For pairwise coprime moduli, a system of congruences x ≡ aᵢ (mod mᵢ) has a solution, unique modulo the product of the moduli.",
-  "candidate_declaration": "Nat.chineseRemainderOfList (Mathlib/Data/Nat/ChineseRemainder.lean:67, def) with chineseRemainderOfList_modEq_unique (:102) — verified at fc4f59e",
-  "unlocks": {
-   "paths": [],
-   "edges": "Direct descendant of Bézout (MN-THM-000007): coprime moduli combine via Bézout mixtures; strengthens the number-theory cluster around Euclid's Lemma"
-  },
-  "wave": "4"
- },
- {
-  "rank": 8,
-  "title": "Euler's Totient Theorem",
-  "statement": "If gcd(a, n) = 1 then a^φ(n) ≡ 1 (mod n), where φ counts the integers ≤ n coprime to n.",
-  "candidate_declaration": "Nat.ModEq.pow_totient (Mathlib/FieldTheory/Finite/Basic.lean:531) — verified at fc4f59e",
-  "unlocks": {
-   "paths": [],
-   "edges": "Generalises Fermat's Little Theorem (MN-THM-000008, the prime case φ(p) = p−1); edge fermat → euler-totient"
-  },
-  "wave": "4"
- },
- {
-  "rank": 9,
-  "title": "Wilson's Theorem",
-  "statement": "For prime p, (p−1)! ≡ −1 (mod p); conversely if (n−1)! ≡ −1 (mod n) and n ≠ 1 then n is prime.",
-  "candidate_declaration": "ZMod.wilsons_lemma (Mathlib/NumberTheory/Wilson.lean:62) and prime_of_fac_equiv_neg_one (:116) — verified at fc4f59e",
-  "unlocks": {
-   "paths": [],
-   "edges": "Companion to Fermat (MN-THM-000008) in the modular-arithmetic cluster; converse gives a primality criterion"
-  },
-  "wave": "4"
- },
- {
-  "rank": 10,
-  "title": "Cauchy–Schwarz Inequality",
-  "statement": "For vectors x, y in an inner-product space, |⟪x, y⟫| ≤ ‖x‖·‖y‖, with equality iff x and y are linearly dependent.",
-  "candidate_declaration": "real_inner_le_norm / abs_real_inner_le_norm (Mathlib/Analysis/InnerProductSpace/Basic.lean:478,474) — verified at fc4f59e",
-  "unlocks": {
-   "paths": [],
-   "edges": "Descendant of AM–GM-style square arguments (MN-THM-000015) and the inner-product form of Pythagoras (MN-FML-000005); opens the geometry/analysis bridge"
-  },
-  "wave": "5"
- },
- {
-  "rank": 11,
-  "title": "Rational Root Theorem",
-  "statement": "Any rational root p/q (lowest terms) of an integer polynomial divides the constant term (p) and the leading coefficient (q).",
-  "candidate_declaration": "num_dvd_of_is_root / den_dvd_of_is_root (Mathlib/RingTheory/Polynomial/RationalRoot.lean:68,88) — verified at fc4f59e",
-  "unlocks": {
-   "paths": [],
-   "edges": "Uses Euclid's Lemma (MN-THM-000006) on polynomial coefficients; gives an alternative route to √2-style irrationality results"
-  },
-  "wave": "5"
- },
- {
-  "rank": 12,
   "title": "Euclid VI.31 (similarity proof of Pythagoras)",
   "statement": "In a right-angled triangle, the figure on the hypotenuse equals the sum of the similar figures on the other two sides (the Book VI similarity generalisation of I.47).",
   "candidate_declaration": "candidate unverified — no similar-triangles Pythagoras declaration found by grep at fc4f59e; closest formal relatives are the angle/right-angle forms already admitted (MN-FML-000004/000005)",

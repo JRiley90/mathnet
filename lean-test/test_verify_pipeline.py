@@ -103,6 +103,23 @@ class TestParseAxioms(unittest.TestCase):
             "[propext, Classical.choice, Quot.sound]\n"
             "'intermediate_value_Icc' depends on axioms: [propext, "
             "Classical.choice, Quot.sound]\n"
+            # Cycle 21: fixture values for the six Wave 3
+            # declarations — the axiom sets actually observed in
+            # the Cycle 21 direct type-check of
+            # VerifyClassics.lean (6 Dec 2026, exit 0), matching
+            # the explicit VERIFY_MAX_AXIOMS bounds.
+            "'Nat.prime_iff_fac_equiv_neg_one' depends on axioms: "
+            "[propext,\nClassical.choice, Quot.sound]\n"
+            "'ZMod.chineseRemainder' depends on axioms: [propext, "
+            "Classical.choice, Quot.sound]\n"
+            "'Nat.ModEq.pow_totient' depends on axioms: [propext,\n"
+            "Classical.choice, Quot.sound]\n"
+            "'num_dvd_of_is_root' depends on axioms: [propext, "
+            "Classical.choice, Quot.sound]\n"
+            "'den_dvd_of_is_root' depends on axioms: [propext, "
+            "Classical.choice, Quot.sound]\n"
+            "'abs_real_inner_le_norm' depends on axioms: [propext, "
+            "Classical.choice, Quot.sound]\n"
         )
         result = parse_axioms(out)
         self.assertEqual(set(result), set(EXPECTED_DECLS))
@@ -436,7 +453,7 @@ class TestPerDeclMaxAxiomGate(unittest.TestCase):
         # in the Cycle 20 direct type-check (6 Dec 2026, exit 0).
         # The two declarations below the full standard set are
         # the load-bearing cases.
-        self.assertEqual(len(EXPECTED_DECLS), 17)
+        self.assertEqual(len(EXPECTED_DECLS), 23)
         self.assertEqual(
             VERIFY_MAX_AXIOMS["Function.cantor_surjective"], [])
         self.assertEqual(
@@ -482,6 +499,53 @@ class TestPerDeclMaxAxiomGate(unittest.TestCase):
         self.assertEqual(
             violations,
             {"Int.gcd_eq_gcd_ab": ["Classical.choice"]})
+
+    def test_cycle21_wave3_bounds_match_observed_axioms(self):
+        # Cycle 21 (Wave 3): the six new declarations carry
+        # explicit bounds equal to the axiom sets observed in
+        # the Cycle 21 direct type-check (6 Dec 2026, exit 0;
+        # cycle21-work/ws-b/direct-lean-run.txt) — the full
+        # standard set for all six.
+        wave3 = ("Nat.prime_iff_fac_equiv_neg_one",
+                 "ZMod.chineseRemainder",
+                 "Nat.ModEq.pow_totient",
+                 "num_dvd_of_is_root",
+                 "den_dvd_of_is_root",
+                 "abs_real_inner_le_norm")
+        for decl in wave3:
+            self.assertIn(decl, EXPECTED_DECLS)
+            self.assertEqual(set(VERIFY_MAX_AXIOMS[decl]),
+                             set(ALLOWED_AXIOMS),
+                             f"{decl}: bound != observed full set")
+        # The observed map (bounds themselves) passes the gate.
+        observed = {decl: list(VERIFY_MAX_AXIOMS[decl])
+                    for decl in EXPECTED_DECLS}
+        ok, violations = test_axioms_within_max(
+            observed, VERIFY_MAX_AXIOMS)
+        self.assertTrue(ok, f"observed axioms violate bounds: {violations}")
+
+    def test_wave3_axiom_creep_fails_tightened_gate(self):
+        # Creep control for a Wave 3 bound: because the bound is
+        # the full standard set, creep means an axiom OUTSIDE
+        # the allowed set — parse_axioms rejects it before the
+        # gate (sorryAx / custom axioms), and the gate itself
+        # rejects any set not within the bound. Both layers are
+        # exercised: (1) a Wave 3 declaration reporting sorryAx
+        # must fail parsing; (2) a Wave 3 declaration whose
+        # bound entry is removed must be reported missing by
+        # explicit_max_bounds (no silent full-set default).
+        ax_map = {decl: ["propext", "Classical.choice", "Quot.sound"]
+                  for decl in EXPECTED_DECLS}
+        ax_map["abs_real_inner_le_norm"] = ["propext", "sorryAx"]
+        with self.assertRaises(ValueError):
+            parse_axioms(full_output(ax_map))
+        saved = VERIFY_MAX_AXIOMS.pop("ZMod.chineseRemainder")
+        try:
+            max_map, missing = explicit_max_bounds(EXPECTED_DECLS)
+            self.assertEqual(missing, ["ZMod.chineseRemainder"])
+            self.assertNotIn("ZMod.chineseRemainder", max_map)
+        finally:
+            VERIFY_MAX_AXIOMS["ZMod.chineseRemainder"] = saved
 
     def test_dropping_an_axiom_still_passes_tightened_gate(self):
         # The gate is <=, not equality: a future constructive

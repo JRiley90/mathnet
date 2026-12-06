@@ -801,7 +801,7 @@ check("T15 challenge_log schema on every theorem (L6)",
 # merely cross-checked between two editable files.
 _L5_NA_ALLOWLIST = {"MN-THM-000013"}
 _COMP_SCRIPT_SHA256_PIN = (
-    "3a79ee5bbe90089134bbda7b3fc18bf8a824df08e5299c07ee953b0a0f0870fe")
+    "39c7a760965e6ee0616eaef4cbd72ae96fb1f6ccf65f8431680687e445198581")
 _t16_bad = []
 try:
     _comp_path = _repo_root / "model" / "comp-checks-run.json"
