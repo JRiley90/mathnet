@@ -82,6 +82,15 @@ class TestParseAxioms(unittest.TestCase):
             # subset passes).
             "'EuclideanGeometry.angle_add_angle_add_angle_eq_pi' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
             "'geom_sum_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+            # Cycle 19: fixture values for the three Wave 2 Batch 1
+            # declarations (same parser-fixture convention as the
+            # Cycle 17 lines above; Function.cantor_surjective
+            # genuinely depends on no axioms — the zero-axiom form
+            # is exercised here too).
+            "'Fintype.exists_ne_map_eq_of_card_lt' depends on axioms: [propext,\n"
+            "Classical.choice, Quot.sound]\n"
+            "'add_pow' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+            "'Function.cantor_surjective' does not depend on any axioms\n"
         )
         result = parse_axioms(out)
         self.assertEqual(set(result), set(EXPECTED_DECLS))
