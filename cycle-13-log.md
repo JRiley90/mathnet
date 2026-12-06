@@ -377,7 +377,9 @@ ONLY — never `.github/workflows/*` in the connector push):
 - `lean-test/runs/latest.json` (8,534 bytes)
 - `backlog.md` (36,901 bytes)
 - `cycle-13-log.md` (this file)
-- `cycle-13-evidence-pack.md` (see pack for size)
+- `cycle-13-evidence-pack.md` (483,356 bytes, 10,111 lines, SHA-256
+  `28eadc5b3001d4039727fc1efcf4273533333c21fcb23658c37f9e36cbbe392c`,
+  tail verified `--- END OF PACK ---`)
 
 **NOT pushed via the connector** (workflow file — parent pushes via the
 GitHub web UI, as in Cycles 8, 10 and 12):
@@ -401,8 +403,20 @@ GitHub web UI, as in Cycles 8, 10 and 12):
 (3 changed hunks: header comment lines 1–3, step line 71, step line 74.
 No step logic changed.)
 
-**Commit SHAs (verified live):** _to be filled after the push — the parent
-re-checks Actions and fills this in, as in previous cycles._
+**Commit SHAs (verified live):**
+Content commit: `ec70f4fd7768acc599e5a915dd1357835faabad9` (16 paths,
+head at push time, 6 Dec 2026 00:45:27Z — message "MATHNET Cycle 13:
+Gemini Cycle 13 verdict fixes + FTA admitted as theorem #5 — R3b/
+EDGE_POS/LEVELS expansion blockers, Rule 4 tombstone guard, pipeline
+PASS (23 checks), prototype v13, evidence pack (Directive v2.0)").
+Verified live: head is the new SHA, and the pushed model SHA-256
+(`b8866aefa384…`) matches the local file byte-for-byte.
+Confirmation commit: _this log update, pushed after the content commit
+— SHA to be filled by the parent on verification, as in previous
+cycles._
+Workflow commit (web UI, parent): _not yet pushed — see the diff in §10
+above; the parent pushes `.github/workflows/mathnet-ci.yml` via the GitHub
+web UI._
 
 **Note:** `model/generated-prototype-v12.html` is unchanged and stays in
 the repo, consistent with earlier cycles keeping v5–v11 alongside the
