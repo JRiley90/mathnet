@@ -8,7 +8,7 @@ as the template.
 
   python3 build_prototype.py
 
-Writes: generated-prototype-v14.html (next to this file)
+Writes: generated-prototype-v15.html (next to this file)
 Rules:
   * The model is the source of truth for PROOFS / CONCEPTS / EDGES / POS /
     SHORT_LABEL / LEVELS. The template HTML is never hand-edited.
@@ -58,6 +58,10 @@ Rules:
     pathways (no more hand-edited template for a new theorem), new
     dependency edges fall back to a centred label position, and the
     output is v14 (Euclid's lemma admitted — six theorems).
+  * Cycle 15: POS keys are emitted with json.dumps (quoted strings) —
+    the old unquoted emission shipped `euclid-lemma:{...}`, invalid
+    JavaScript that broke the whole app UI in a browser; and the
+    output is v15 (Bézout's Identity admitted — seven theorems).
 """
 import datetime
 import hashlib
@@ -74,7 +78,7 @@ _HERE = Path(__file__).resolve().parent
 # so the generator works from ANY working directory.
 MODEL = str(_HERE / "mathnet-model-v1.json")
 TEMPLATE = str((_HERE / "../../../your_files/mathnet-mathematical-intelligence-network/mathnet-mathematical-intelligence-network.html").resolve())
-OUT = "generated-prototype-v14.html"
+OUT = "generated-prototype-v15.html"
 
 m = json.load(open(MODEL))
 html = open(TEMPLATE).read()
@@ -239,7 +243,12 @@ for d in m["dependencies"]:
     to = LEGACY.get(d["to_id"], d["to_id"])
     if d["from_kind"] == "theorem" and d["to_kind"] == "concept":
         frm, to = to, frm  # flip so the concept is the edge source
-    label = EDGE_LABEL[d["relationship"]]
+    # Cycle 15 (own finding, same class as Cycle 13 EDGE_POS): a
+    # future edge with a valid spec §3.2.6 relationship outside this
+    # map (generalises / specialises / enables) would raise KeyError
+    # and break the build on admission. Fall back to the relationship
+    # name itself, which is a readable label.
+    label = EDGE_LABEL.get(d["relationship"], d["relationship"])
     if d["id"] == "MN-DEP-000005":
         label = "modern telling uses"  # modern re-dressing, not Euclid's wording
     # Cycle 13, Gemini Cycle 13 (d)2: a new dependency edge has no
@@ -252,9 +261,20 @@ edges_js = "var EDGES = [\n" + "\n".join(edge_lines)[:-1] + "\n];"
 patch_block(r"var EDGES = \[", "var POS =", edges_js + "\n", "EDGES")
 
 # ---- 4. POS (object form {x,y} — the renderer reads POS[id].x / .y) ----
-pos_js = "var POS = { " + ", ".join(
-    f'{LEGACY[t["id"]]}:{{x:{m["graph_positions"][t["id"]]["x"]},y:{m["graph_positions"][t["id"]]["y"]}}}'
-    for t in m["theorems"]) + " };"
+# Cycle 15, Gemini Cycle 15 (c) — CRITICAL FIX: the old code emitted
+# unquoted JS object keys (f'{LEGACY[t["id"]]}:{{x:...,y:...}}'), so
+# "euclid-lemma" shipped as euclid-lemma:{x:775,y:430} — invalid
+# JavaScript (a hyphen is subtraction in an unquoted key) and the
+# whole <script> block failed to parse in a browser, breaking the
+# entire app UI. Keys are now emitted with json.dumps, i.e. quoted
+# strings, valid JSON/JS for ANY identifier shape (hyphens included).
+# test_prototype.py R8 now parses POS with extract_js_array (real
+# json.loads) and R11 runs a real JS syntax check, so an unparseable
+# emission can never ship again.
+pos_obj = {LEGACY[t["id"]]: {"x": m["graph_positions"][t["id"]]["x"],
+                             "y": m["graph_positions"][t["id"]]["y"]}
+           for t in m["theorems"]}
+pos_js = "var POS = " + json.dumps(pos_obj, ensure_ascii=False) + ";"
 patch_block(r"var POS = \{", "var SHORT_LABEL", pos_js + "\n", "POS")
 
 # ---- 5. SHORT_LABEL ----
@@ -560,6 +580,45 @@ if _res != "PASS":
 _plain_p = _counts_paragraph()
 assert _plain_p in html, "footer Data model paragraph missing — cannot add latest-run line"
 html = html.replace(_plain_p, _data_model_p + "\n    " + _latest_line, 1)
+
+# Cycle 15 (own finding): the template's footer carries TWO stale
+# hardcoded counts the generator never touched. Step 9 above inserts
+# the derived Data model paragraph after "Access to browse", but the
+# template's ORIGINAL Data model paragraph (still saying "4 theorems,
+# 12 proof records…") stayed in the footer below it — so every shipped
+# build from v8 to v14 showed two contradictory Data model lines.
+# The template also hardcodes the collection size in two more places:
+# the section-sub "Four records: four established proven results"
+# and the footer "Credibility first" sentence ("four established
+# proven results"). Remove the template-original Data model paragraph
+# and derive all three sentences from the model; the shipped page
+# must carry exactly one "Data model:" paragraph (asserted in
+# test_prototype.py R7).
+_STALE_DM = ("<p>Data model: <strong>mathnet-model-v1.json</strong> — "
+             "4 theorems, 12 proof records, 8 dependency edges "
+             "(1 theorem→theorem), 5 formal proofs, 6 verification "
+             "runs. The model is the source of truth; this page is "
+             "generated from it.</p>")
+assert html.count(_STALE_DM) == 1, (
+    "template-original Data model paragraph not found exactly once — "
+    "the template changed; update this removal")
+html = html.replace(_STALE_DM, "", 1)
+_CRED = "Four records: four established proven results"
+assert html.count(_CRED) == 1, (
+    "section-sub collection-size sentence not found exactly once — "
+    "the template changed; update this patch")
+html = html.replace(_CRED,
+                    f"{len(m['theorems'])} records: "
+                    f"{len(m['theorems'])} established proven results", 1)
+_CRED2 = "deliberately small: four established proven results"
+assert html.count(_CRED2) == 1, (
+    "Credibility-first sentence not found exactly once — the template "
+    "changed; update this patch")
+html = html.replace(_CRED2,
+                    f"deliberately small: {len(m['theorems'])} "
+                    f"established proven results", 1)
+assert html.count("Data model:") == 1, (
+    "more than one Data model paragraph remains")
 
 open(_HERE / (OUT + ".tmp"), "w").write(html)
 print(f"WROTE {OUT}.tmp ({len(html.encode('utf-8'))} bytes; {len(html)} chars)")

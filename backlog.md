@@ -339,6 +339,16 @@ logs use the v2.0 labels; nothing in this backlog certifies itself.)
   (MN-PRF-000012, Pythagoras) is STILL unmodelled — that half of
   this item remains open. Concept nodes are still not spec §3.1
   entities (frozen spec has no concept type).
+  **Cycle 15 (6 Dec 2026): Bézout's Identity CLOSED** (admitted as
+  MN-THM-000007; the Bézout route behind Euclid's lemma is now the
+  traced theorem→theorem edge MN-DEP-000013, euclid-lemma ->
+  bezout, relationship "proves_using" — the first non-depends_on
+  theorem→theorem edge in the graph, and the reason T13f was
+  strengthened in Cycle 15 to cover ALL valid §3.2.6 relationships
+  instead of depends_on only). MN-PRF-000014's ancestry entry
+  "Modern era — Bézout's identity proof" is now backed by a theorem
+  record instead of a text note. Book VI similarity theory is still
+  the only open half of this item.
 - **Problem:** Two dependencies are flagged in the model but are NOT
   records: unique factorisation (used by MN-PRF-000006, √2) and Book VI
   similarity theory (used by MN-PRF-000012, Pythagoras). The ancestry
@@ -392,6 +402,15 @@ logs use the v2.0 labels; nothing in this backlog certifies itself.)
   Mathlib Nat.Prime.dvd_mul, Defs.lean:424, pinned rev fc4f59e),
   Lean pipeline PASS (24 checks), MN-VRF-000008 minted. Same honest
   limit: human_review_status "unreviewed".
+- **Cycle 15 update (6 Dec 2026):** Wave 1 continues — Bézout's
+  Identity admitted as theorem #7 (MN-THM-000007) via the same
+  Checklist: 4 independent source parties verified live (ProofWiki
+  Bézout's Identity, Southampton MATH1001 Theorem 3.16, Wikipedia
+  Bézout's identity, Mathlib Int.gcd_eq_gcd_ab, GCD.lean:172,
+  pinned rev fc4f59e), Lean pipeline PASS (25 checks),
+  MN-VRF-000009 minted. Same honest limit: human_review_status
+  "unreviewed". Next Wave 1 candidate per the Cycle 9 list:
+  Fermat's Little Theorem (#4).
 - **(Previous status, kept for the record:** deferred — Gemini Brief
   002 challenge: pipeline/tests first (MN-BL-01/02), then growth)
 - **Problem:** 4 theorems is small next to ProofWiki's thousands; but

@@ -5,14 +5,14 @@
  "created": "2026-12-05",
  "created_by": "Muse (Banzai) — MATHNET Step 1, Gemini Brief 002 top-ranked next step",
  "spec": "workspace/commercial/mathnet/02-technical-specification.md (FROZEN 5 Dec 2026, §3.1–§3.2). This file is the single source of truth for the prototype's collection data. The prototype HTML is generated from this model by build_prototype.py; do not hand-edit the prototype data after this.",
- "scope_note": "Proven, checkable world proofs only. Six classical theorems. NQE Theorem 8.7 is NOT in this model (pulled out by Jake, 5 Dec 2026, awaiting human review). No conjecture, open problem or unproven claim is content here.",
+ "scope_note": "Proven, checkable world proofs only. Seven classical theorems. NQE Theorem 8.7 is NOT in this model (pulled out by Jake, 5 Dec 2026, awaiting human review). No conjecture, open problem or unproven claim is content here.",
  "environment": {
   "lean_toolchain": "4.36.0",
   "lake": "5.0.0",
   "mathlib_version": "v4.36.0",
   "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
   "verify_file": "lean-test/leantest/Leantest/VerifyClassics.lean",
-  "verify_file_sha256": "5206aed6ffbc8cf47df78440c712d747c03746336f8f2dd3971ea00ba96d7bbe",
+  "verify_file_sha256": "976d2c9c27959f5206672653b511c920b36f74e50cae7f34fb6bb90822f6b2b9",
   "test_file_sha256": "6aba60dad63505614c2eb0abfdb2f24d1fb4f2edda94a11206a6536cb3c71e9a",
   "verification_boundary": "Type-checked locally against Mathlib v4.36.0 (fc4f59e) pre-built .olean cache with exit 0 and standard axiom closure (propext, Classical.choice, Quot.sound); upstream proofs not recompiled from source.",
   "test_file": "lean-test/Test.lean"
@@ -231,7 +231,8 @@
     "MN-THM-000003",
     "MN-THM-000004",
     "MN-THM-000005",
-    "MN-THM-000006"
+    "MN-THM-000006",
+    "MN-THM-000007"
    ],
    "source_type": "repo",
    "revision_history": [
@@ -254,6 +255,13 @@
      "date": "2026-12-06",
      "by": "MN-AGT-000001",
      "reason": "Cycle 14: admit Euclid's Lemma (MN-THM-000006) as theorem #6 + FTA data fixes per Gemini Cycle 14 verdict (a)1-(a)2 (VRF-000007 duration 13.3->18.1; THM-000005 dependents []->[MN-THM-000002]) + T13f prerequisites/dependents symmetry check",
+     "changes": "Changed field(s): supports_theorems"
+    },
+    {
+     "version": 4,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 15: Gemini Cycle 15 verdict fixes (VRF-000008 log 23->24 checks) + Bézout's Identity admitted as theorem #7 (MN-THM-000007) with MN-VRF-000009 minted from pipeline PASS run run-20261206T013649514264Z.json",
      "changes": "Changed field(s): supports_theorems"
     }
    ]
@@ -591,6 +599,89 @@
      "changes": "Created."
     }
    ]
+  },
+  {
+   "id": "MN-SRC-000021",
+   "type": "other",
+   "title": "ProofWiki — Bézout's Identity",
+   "authors": [
+    "unknown"
+   ],
+   "publication_reference": "ProofWiki, 'Bézout's Identity', citing Oxford Dictionary of Mathematics (6th ed., 2021) and Dictionary of Mathematics (1989). Six proofs of the same identity: Euclidean-algorithm-backwards, smallest element, induction, ideal, coprime, Euclidean domain.",
+   "source_url": "https://proofwiki.org/wiki/B%C3%A9zout%27s_Identity",
+   "date": "unknown",
+   "peer_reviewed": "no",
+   "source_party": "ProofWiki community",
+   "verified_live": "2026-12-06 (ProofWiki page fetched live: Bézout's Identity, theorem verbatim, six proofs listed, historical note that Bachet first noticed it and Bézout generalised it to polynomials)",
+   "supports_theorems": [
+    "MN-THM-000007"
+   ],
+   "source_type": "wiki",
+   "note": "Secondary exposition, not the primary text — used as the independent-reproduction evidence for Bézout's identity, never as the primary source for its PROVED status.",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 15: admitted with Bézout's Identity (MN-THM-000007) — independent modern exposition with six distinct proofs of the same identity.",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-SRC-000022",
+   "type": "other",
+   "title": "University of Southampton MATH1001 Introduction to Number Theory — Theorem 3.16 Bézout's Identity",
+   "authors": [
+    "unknown"
+   ],
+   "publication_reference": "University of Southampton, MATH1001 Introduction to Number Theory, Theorem 3.16 (Bézout's Identity), with the ideal proof via Lemmas 3.18/3.19, the extended Euclidean algorithm computation, and worked examples (e.g. 1815 and 1415 give u=46, v=-59).",
+   "source_url": "https://www.southampton.ac.uk/~wright/1001/bezouts-identity.html",
+   "date": "unknown",
+   "peer_reviewed": "no",
+   "source_party": "University of Southampton (course material)",
+   "verified_live": "2026-12-06 (Southampton MATH1001 page fetched live: Theorem 3.16 Bézout's Identity, statement verbatim, ideal proof, extended Euclidean algorithm, worked examples)",
+   "supports_theorems": [
+    "MN-THM-000007"
+   ],
+   "source_type": "course_notes",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 15: admitted with Bézout's Identity (MN-THM-000007) — university course text with the statement and a complete proof.",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-SRC-000023",
+   "type": "other",
+   "title": "Wikipedia — Bézout's identity",
+   "authors": [
+    "unknown"
+   ],
+   "publication_reference": "Wikipedia, 'Bézout's identity' — statement, worked example 15×(−9) + 69×2 = 3, existence proof, and history: Bézout 1779 for polynomials, Bachet earlier for integers, Granville/Bourbaki misattribution note.",
+   "source_url": "https://en.wikipedia.org/wiki/B%C3%A9zout%27s_identity",
+   "date": "unknown",
+   "peer_reviewed": "no",
+   "source_party": "Wikipedia community",
+   "verified_live": "2026-12-06 (Wikipedia page fetched live: Bézout's identity, statement verbatim, worked example, history; and the note that Euclid's lemma and the Chinese remainder theorem can be formally deduced from Bézout's identity)",
+   "supports_theorems": [
+    "MN-THM-000007"
+   ],
+   "source_type": "wiki",
+   "note": "Secondary exposition, not the primary text — used only as a third independent source for the statement and history, never as the primary source for its PROVED status.",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 15: admitted with Bézout's Identity (MN-THM-000007) — third independent source for the statement, worked example and history.",
+     "changes": "Created."
+    }
+   ]
   }
  ],
  "contributors": [
@@ -680,6 +771,42 @@
      "date": "2026-12-06",
      "by": "MN-AGT-000001",
      "reason": "Cycle 13: admitted with FTA (MN-THM-000005) — author of the first full proof of uniqueness, Disquisitiones Arithmeticae §16 (1801).",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-CON-000006",
+   "name": "Claude Gaspard Bachet de Méziriac",
+   "role": [
+    "author"
+   ],
+   "affiliation": "France, 1581–1638",
+   "source_url": "https://en.wikipedia.org/wiki/B%C3%A9zout%27s_identity",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 15: admitted with Bézout's Identity (MN-THM-000007) — first noticed the identity for integers (Problèmes plaisants et délectables, 1624).",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-CON-000007",
+   "name": "Étienne Bézout",
+   "role": [
+    "author"
+   ],
+   "affiliation": "France, 1730–1783",
+   "source_url": "https://en.wikipedia.org/wiki/B%C3%A9zout%27s_identity",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 15: admitted with Bézout's Identity (MN-THM-000007) — generalised the identity to polynomials (Théorie générale des équations algébriques, 1779), hence the name.",
      "changes": "Created."
     }
    ]
@@ -825,6 +952,10 @@
   "MN-THM-000006": {
    "x": 775,
    "y": 430
+  },
+  "MN-THM-000007": {
+   "x": 545,
+   "y": 265
   }
  },
  "theorems": [
@@ -1283,7 +1414,9 @@
     "MN-SRC-000008"
    ],
    "status_sources_note": "PROVED rests on the Elements text in two independent editions (Joyce, Perseus) plus an independent modern reproduction (ProofWiki, Bézout route) and the Mathlib formalisation — four sources from four distinct parties. The Two-Person, Two-Source Rule needs two; this record has four.",
-   "prerequisites": [],
+   "prerequisites": [
+    "MN-THM-000007"
+   ],
    "dependents": [
     "MN-THM-000005"
    ],
@@ -1304,6 +1437,88 @@
      "date": "2026-12-06",
      "by": "MN-AGT-000001",
      "reason": "Cycle 14: admitted (Wave 1, Euclid's Lemma second, per Jake's Growth Directive) — the lemma behind FTA's uniqueness proof (MN-THM-000005 depends on it, MN-DEP-000012).",
+     "changes": "Created."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 15: Gemini Cycle 15 verdict fixes (VRF-000008 log 23->24 checks) + Bézout's Identity admitted as theorem #7 (MN-THM-000007) with MN-VRF-000009 minted from pipeline PASS run run-20261206T013649514264Z.json",
+     "changes": "Changed field(s): prerequisites"
+    }
+   ]
+  },
+  {
+   "id": "MN-THM-000007",
+   "legacy_id": "bezout",
+   "discipline": "number theory",
+   "title": "Bézout's Identity",
+   "informal_statement": "For any two integers a and b, their greatest common divisor is an integer combination of them: there are integers x and y with a·x + b·y = gcd(a, b).",
+   "plain": "Take 15 and 69. Their greatest common divisor is 3 — and 3 can be written as a mix of the two numbers: 15 × (−9) + 69 × 2 = 3. However big the numbers are, you can always cook up their greatest common divisor by adding multiples of the two numbers together. And it works the other way too: any such mix is a multiple of the gcd.",
+   "formal_statement": "∀ x y : ℤ, (Int.gcd x y : ℤ) = x * Int.gcdA x y + y * Int.gcdB x y",
+   "definitions": [
+    {
+     "term": "greatest common divisor",
+     "definition": "The largest whole number that divides both numbers exactly — the biggest number they have in common as a divisor.",
+     "source_id": "MN-SRC-000022"
+    },
+    {
+     "term": "integer combination",
+     "definition": "A number made by adding multiples of two given numbers together, e.g. 15×(−9) + 69×2.",
+     "source_id": "MN-SRC-000021"
+    }
+   ],
+   "assumptions": [],
+   "difficulty": "introductory",
+   "level": 3,
+   "author": [
+    "MN-CON-000006",
+    "MN-CON-000007"
+   ],
+   "author_note": "Claude Gaspard Bachet de Méziriac first noticed it for integers (Problèmes plaisants et délectables, 1624); Étienne Bézout generalised it to polynomials (Théorie générale des équations algébriques, 1779) — hence the name. The identity is the key step in the Bézout proof of Euclid's lemma (MN-THM-000006).",
+   "date": "1624 / 1779",
+   "publication_reference": [
+    "MN-SRC-000021",
+    "MN-SRC-000022",
+    "MN-SRC-000023"
+   ],
+   "source_url": [
+    "https://proofwiki.org/wiki/B%C3%A9zout%27s_Identity",
+    "https://www.southampton.ac.uk/~wright/1001/bezouts-identity.html",
+    "https://en.wikipedia.org/wiki/B%C3%A9zout%27s_identity"
+   ],
+   "formalisation_status": "formalised_and_verified",
+   "verification_status": "verified",
+   "human_review_status": "unreviewed",
+   "status": "PROVED",
+   "status_sources": [
+    "MN-SRC-000021",
+    "MN-SRC-000022",
+    "MN-SRC-000023",
+    "MN-SRC-000008"
+   ],
+   "status_sources_note": "PROVED rests on a university course text with a complete proof (Southampton MATH1001, Theorem 3.16) plus two independent modern expositions (ProofWiki, six proofs; Wikipedia) and the Mathlib formalisation — four sources from four distinct parties. The Two-Person, Two-Source Rule needs two; this record has four.",
+   "prerequisites": [],
+   "dependents": [
+    "MN-THM-000006"
+   ],
+   "field": "Number theory",
+   "technique_main": "Extended Euclidean algorithm (running Euclid's algorithm backwards)",
+   "badges": [
+    "human",
+    "repro"
+   ],
+   "badgeLabels": [
+    "Human-discovered",
+    "Independently reproduced"
+   ],
+   "checkTag": "lean",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 15: admitted (Wave 1, Bézout's Identity third, per Jake's Growth Directive) — the identity behind the Bézout proof of Euclid's lemma (MN-THM-000006 depends on it, MN-DEP-000013).",
      "changes": "Created."
     }
    ]
@@ -3049,6 +3264,138 @@
      "changes": "Created."
     }
    ]
+  },
+  {
+   "id": "MN-PRF-000015",
+   "theorem_id": "MN-THM-000007",
+   "title": "The extended Euclidean algorithm — the main proof",
+   "route_class": "main",
+   "proof": [
+    "<strong>Run Euclid's algorithm on the two numbers.</strong> Take 69 and 15. Divide: 69 = 4 × 15 + 9. Then divide 15 by the remainder 9: 15 = 1 × 9 + 6. Then 9 = 1 × 6 + 3. Then 6 = 2 × 3 + 0. The last non-zero remainder, 3, is the greatest common divisor — Euclid's algorithm guarantees it.",
+    "<strong>Now work backwards, turning each remainder into a mix of the two original numbers.</strong> From the third line: 3 = 9 − 1 × 6. From the second line, 6 = 15 − 1 × 9, so 3 = 9 − (15 − 9) = 2 × 9 − 15. From the first line, 9 = 69 − 4 × 15, so 3 = 2 × (69 − 4 × 15) − 15 = 2 × 69 − 9 × 15.",
+    "<strong>Every remainder is a mix of 69 and 15, because each step only adds or subtracts multiples of earlier remainders</strong> — and the earlier remainders are themselves mixes of 69 and 15. So the last non-zero remainder, the gcd, is a mix too: 3 = 69 × 2 + 15 × (−9).",
+    "<strong>The same argument works for any two integers.</strong> Euclid's algorithm always stops (the remainders keep shrinking), and working backwards always expresses the last remainder — the gcd — as a combination of the two starting numbers. ∎"
+   ],
+   "mistakes": "The classic slip is thinking the two numbers x and y are unique — they aren't. If 3 = 69 × 2 + 15 × (−9), then also 3 = 69 × (2 + 5k) + 15 × (−9 − 23k) for any whole number k, because 69 × 5 = 15 × 23. Another slip is thinking the identity only works when the two numbers have nothing in common — it works for any two integers; the coprime case (gcd = 1) is just the special case where the mix equals 1.",
+   "technique": "constructive algorithm",
+   "author": [
+    "MN-CON-000006",
+    "MN-CON-000007"
+   ],
+   "author_note": "Bachet de Méziriac first noticed the identity for integers (1624); Bézout generalised it to polynomials (1779). The extended Euclidean algorithm proof is the standard textbook route (Southampton MATH1001, Theorem 3.16, and ProofWiki's Euclidean-algorithm-backwards proof).",
+   "date": "1624 / 1779",
+   "publication_reference": [
+    "MN-SRC-000022"
+   ],
+   "source_url": [
+    "https://www.southampton.ac.uk/~wright/1001/bezouts-identity.html"
+   ],
+   "formalisation": "MN-FML-000008",
+   "verification_status": "verified",
+   "human_review_status": "unreviewed",
+   "status": "PROVED",
+   "evidence": {
+    "established_proof_in_literature": {
+     "value": "present",
+     "evidence_ref": "MN-SRC-000022",
+     "note": "University of Southampton MATH1001, Theorem 3.16 — Bézout's Identity stated verbatim and proved (ideal proof via Lemmas 3.18/3.19), with the extended Euclidean algorithm computation and worked examples."
+    },
+    "peer_reviewed_publication": {
+     "value": "absent",
+     "evidence_ref": null,
+     "note": "A textbook result taught in university courses and reference works, not a journal article — there is no single peer-reviewed journal publication to cite. Its authority is the literature record itself."
+    },
+    "formal_lean_verification": {
+     "value": "present",
+     "evidence_ref": "MN-VRF-000009",
+     "note": "Formalised in Mathlib as Int.gcd_eq_gcd_ab (Mathlib/Data/Int/GCD.lean:172, doc comment '**Bézout's lemma**'). Local MATHNET replay: VerifyClassics.lean type-checked it against the Mathlib v4.36.0 pre-built cache, exit 0, standard axioms only (propext, Quot.sound); upstream proofs not recompiled from source. Separate from the core-Lean demonstration run shown in the Lean Centre."
+    },
+    "independent_reproduction": {
+     "value": "present",
+     "evidence_ref": "MN-SRC-000021",
+     "note": "ProofWiki's Bézout's Identity gives six different proofs of the same identity — Euclidean-algorithm-backwards, smallest element, induction, ideal, coprime, Euclidean domain — several of them different routes from Southampton's ideal proof."
+    },
+    "ai_contribution": {
+     "value": "absent",
+     "evidence_ref": null,
+     "note": "None in the discovery — this is a 17th/18th century result. AI formalisation of a classic like this would be translation work, not a new discovery, and none is claimed here."
+    }
+   },
+   "ai_contribution": {
+    "ai_discovery": {
+     "value": "none",
+     "agent_id": null,
+     "evidence_ref": null,
+     "note": "Absent — human discovery, 1624 / 1779."
+    },
+    "ai_formalisation": {
+     "value": "none",
+     "agent_id": null,
+     "evidence_ref": null,
+     "note": "Formalised versions exist in Lean/Mathlib — translation of an existing result, not a new discovery."
+    },
+    "ai_verification": {
+     "value": "evidenced",
+     "agent_id": "MN-AGT-000001",
+     "evidence_ref": "MN-VRF-000009",
+     "note": "The local MATHNET Lean replay (VerifyClassics.lean, 6 Dec 2026) was executed by a Muse AI subagent (Banzai) — an AI-run check of existing Mathlib formalisations, not an AI discovery and not an independent human review."
+    }
+   },
+   "ancestry_logical": [
+    {
+     "title": "Definition — divisibility",
+     "kind": "concept",
+     "concept_id": "c-div",
+     "desc": "What it means for one number to divide another exactly, with nothing left over."
+    },
+    {
+     "title": "Definition — greatest common divisor",
+     "kind": "text",
+     "desc": "The largest whole number that divides both numbers exactly. Euclid's algorithm finds it by repeated division with remainder."
+    },
+    {
+     "title": "Euclid's algorithm",
+     "kind": "text",
+     "desc": "Repeated division with remainder: the remainders keep shrinking, so the algorithm always stops, and the last non-zero remainder is the gcd."
+    },
+    {
+     "title": "Working backwards",
+     "kind": "text",
+     "desc": "Each remainder is a mix of the two starting numbers, because each step only adds or subtracts multiples of earlier remainders — so the gcd is a mix too."
+    },
+    {
+     "title": "Theorem — Bézout's identity",
+     "kind": "theorem",
+     "theorem_id": "MN-THM-000007",
+     "desc": "The conclusion: the gcd of any two integers is an integer combination of them."
+    }
+   ],
+   "ancestry_historical": [
+    {
+     "when": "1624",
+     "title": "Bachet de Méziriac",
+     "desc": "First noticed the identity for integers, in Problèmes plaisants et délectables."
+    },
+    {
+     "when": "1779",
+     "title": "Bézout generalises it",
+     "desc": "Étienne Bézout extends the identity to polynomials, in Théorie générale des équations algébriques — hence the name."
+    },
+    {
+     "when": "Modern era",
+     "title": "The standard textbook lemma",
+     "desc": "Bézout's identity becomes the opening lemma of every number theory course — the key step in proving Euclid's lemma and solving linear Diophantine equations."
+    }
+   ],
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 15: admitted with Bézout's Identity (MN-THM-000007) — extended Euclidean algorithm, the main proof.",
+     "changes": "Created."
+    }
+   ]
   }
  ],
  "formal_proofs": [
@@ -3311,6 +3658,43 @@
      "changes": "Created."
     }
    ]
+  },
+  {
+   "id": "MN-FML-000008",
+   "proof_id": "MN-PRF-000015",
+   "lean_source": "example (x y : ℤ) : (Int.gcd x y : ℤ) = x * Int.gcdA x y + y * Int.gcdB x y := Int.gcd_eq_gcd_ab x y",
+   "mathlib_declaration": "Int.gcd_eq_gcd_ab",
+   "mathlib_file": "Mathlib/Data/Int/GCD.lean",
+   "mathlib_line": 172,
+   "mathlib_line_note": "The doc comment directly above it reads '**Bézout's lemma**'. The Nat form, Nat.gcd_eq_gcd_ab, is the same file line 124 — NOT the declaration used here; the ℤ form at line 172 is Int.gcd_eq_gcd_ab.",
+   "lean_version": "4.36.0",
+   "mathlib_version": "v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)",
+   "dependencies": [
+    "Mathlib v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)"
+   ],
+   "verification_logs": [
+    "MN-VRF-000009"
+   ],
+   "verification_status": "verified",
+   "axioms_used": [
+    "propext",
+    "Quot.sound"
+   ],
+   "author": [
+    "MN-AGT-000001"
+   ],
+   "author_note": "Formalisation written by a Muse AI subagent (Banzai) as an exact application of the named Mathlib declaration — translation of an existing result, not a discovery.",
+   "date": "2026-12-06",
+   "status": "FORMALLY VERIFIED",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 15: admitted with Bézout's Identity (MN-THM-000007) — exact application of Int.gcd_eq_gcd_ab.",
+     "changes": "Created."
+    }
+   ]
   }
  ],
  "verification_runs": [
@@ -3566,7 +3950,7 @@
     "Quot.sound"
    ],
    "assumptions": [],
-   "log": "Cycle 14 pipeline run run-20261206T010428165672Z.json (SHA-256 a826954c331e…): PASS, 23 checks, 0 failures. VerifyClassics.lean exit 0 in 26.6s; all seven declarations type-checked against the Mathlib v4.36.0 pre-built cache, including the new Nat.Prime.dvd_mul (Euclid's lemma) with axioms [propext, Classical.choice, Quot.sound] only. Upstream proofs not recompiled from source. Run record in lean-test/runs/run-20261206T010428165672Z.json (+ latest.json, byte-identical).",
+   "log": "Cycle 14 pipeline run run-20261206T010428165672Z.json (SHA-256 a826954c331e…): PASS, 24 checks, 0 failures. VerifyClassics.lean exit 0 in 26.6s; all seven declarations type-checked against the Mathlib v4.36.0 pre-built cache, including the new Nat.Prime.dvd_mul (Euclid's lemma) with axioms [propext, Classical.choice, Quot.sound] only. Upstream proofs not recompiled from source. Run record in lean-test/runs/run-20261206T010428165672Z.json (+ latest.json, byte-identical).",
    "log_hash": "not recorded as a separate hash — see lean-test/runs/run-20261206T010428165672Z.json",
    "timestamp": "2026-12-06T01:04:28.165522+00:00",
    "worker_id": "muse-subagent-banzai",
@@ -3578,6 +3962,45 @@
      "date": "2026-12-06",
      "by": "MN-AGT-000001",
      "reason": "Cycle 14: minted from the pipeline PASS run run-20261206T010428165672Z.json — the material event that admitted Euclid's Lemma (MN-THM-000006). Manual operator mint: the pipeline never mints and never edits the model (Cycle 6 structural gap, recorded honestly).",
+     "changes": "Created."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 15: Gemini Cycle 15 verdict fixes (VRF-000008 log 23->24 checks) + Bézout's Identity admitted as theorem #7 (MN-THM-000007) with MN-VRF-000009 minted from pipeline PASS run run-20261206T013649514264Z.json",
+     "changes": "Changed field(s): log"
+    }
+   ]
+  },
+  {
+   "id": "MN-VRF-000009",
+   "formal_proof_id": "MN-FML-000008",
+   "formal_proof_version": 1,
+   "environment": {
+    "lean_toolchain": "4.36.0",
+    "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "manifest": "VerifyClassics.lean, SHA-256 976d2c9c27959f5206672653b511c920b36f74e50cae7f34fb6bb90822f6b2b9",
+    "worker": "local MATHNET replay, Muse AI subagent (Banzai)"
+   },
+   "build_result": "success",
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "assumptions": [],
+   "log": "Cycle 15 pipeline run run-20261206T013649514264Z.json (SHA-256 644a0392492b…): PASS, 25 checks, 0 failures. VerifyClassics.lean exit 0 in 9.5s; all eight declarations type-checked against the Mathlib v4.36.0 pre-built cache, including the new Int.gcd_eq_gcd_ab (Bézout's identity) with axioms [propext, Quot.sound] only. Upstream proofs not recompiled from source. Run record in lean-test/runs/run-20261206T013649514264Z.json (+ latest.json, byte-identical).",
+   "log_hash": "not recorded as a separate hash — see lean-test/runs/run-20261206T013649514264Z.json",
+   "timestamp": "2026-12-06T01:36:49.514136+00:00",
+   "worker_id": "muse-subagent-banzai",
+   "duration_seconds": 9.5,
+   "status": "FORMALLY VERIFIED",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 15: minted from the pipeline PASS run run-20261206T013649514264Z.json — the material event that admitted Bézout's Identity (MN-THM-000007). Manual operator mint: the pipeline never mints and never edits the model (Cycle 6 structural gap, recorded honestly).",
      "changes": "Created."
     }
    ]
@@ -3857,6 +4280,53 @@
      "changes": "Created."
     }
    ]
+  },
+  {
+   "id": "MN-DEP-000013",
+   "from_id": "MN-THM-000006",
+   "from_kind": "theorem",
+   "to_id": "MN-THM-000007",
+   "to_kind": "theorem",
+   "relationship": "proves_using",
+   "date_established": "unknown",
+   "author": "unknown",
+   "source": "MN-SRC-000021",
+   "confidence": "traced",
+   "notes": "THEOREM-TO-THEOREM EDGE (fourth in the graph; first with a non-depends_on relationship). The Bézout route proves Euclid's lemma: if a prime p does not divide a, then gcd(p,a) = 1, so Bézout's identity gives xp + ya = 1, and multiplying by b shows p divides b (ProofWiki, Euclid's Lemma Proof 2; Wikipedia: 'Many other theorems in elementary number theory, such as Euclid's lemma or the Chinese remainder theorem, can be formally deduced from Bézout's identity'). Euclid's lemma therefore depends on Bézout's identity — from_id is the dependent, to_id the prerequisite, same convention as MN-DEP-000012.",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 15: admitted with Bézout's Identity (MN-THM-000007) — Euclid's lemma is proved via Bézout.",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-DEP-000014",
+   "from_id": "MN-THM-000007",
+   "from_kind": "theorem",
+   "to_id": "c-div",
+   "to_kind": "concept",
+   "relationship": "uses_definition",
+   "date_established": "1624",
+   "author": [
+    "MN-CON-000006",
+    "MN-CON-000007"
+   ],
+   "source": "MN-SRC-000022",
+   "confidence": "traced",
+   "notes": "Bézout's identity is stated in terms of divisibility: the greatest common divisor is the largest number that divides both integers. Same pattern as MN-DEP-000002 / MN-DEP-000003 / MN-DEP-000010 (theorem -> c-div).",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 15: admitted with Bézout's Identity (MN-THM-000007).",
+     "changes": "Created."
+    }
+   ]
   }
  ],
  "pathways": [
@@ -3916,6 +4386,7 @@
    "level": 3,
    "steps": [
     "MN-THM-000002",
+    "MN-THM-000007",
     "MN-THM-000006",
     "MN-THM-000005",
     "MN-THM-000003"
@@ -3948,29 +4419,37 @@
      "by": "MN-AGT-000001",
      "reason": "Cycle 14: admit Euclid's Lemma (MN-THM-000006) as theorem #6 + FTA data fixes per Gemini Cycle 14 verdict (a)1-(a)2 (VRF-000007 duration 13.3->18.1; THM-000005 dependents []->[MN-THM-000002]) + T13f prerequisites/dependents symmetry check",
      "changes": "Changed field(s): steps"
+    },
+    {
+     "version": 4,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 15: Gemini Cycle 15 verdict fixes (VRF-000008 log 23->24 checks) + Bézout's Identity admitted as theorem #7 (MN-THM-000007) with MN-VRF-000009 minted from pipeline PASS run run-20261206T013649514264Z.json",
+     "changes": "Changed field(s): steps"
     }
    ]
   }
  ],
  "record_manifest": {
   "theorems": {
-   "count": 6,
+   "count": 7,
    "first_id": "MN-THM-000001",
-   "last_id": "MN-THM-000006",
+   "last_id": "MN-THM-000007",
    "ids": [
     "MN-THM-000001",
     "MN-THM-000002",
     "MN-THM-000003",
     "MN-THM-000004",
     "MN-THM-000005",
-    "MN-THM-000006"
+    "MN-THM-000006",
+    "MN-THM-000007"
    ],
    "contiguous_from_1": true
   },
   "proofs": {
-   "count": 14,
+   "count": 15,
    "first_id": "MN-PRF-000001",
-   "last_id": "MN-PRF-000014",
+   "last_id": "MN-PRF-000015",
    "ids": [
     "MN-PRF-000001",
     "MN-PRF-000002",
@@ -3985,14 +4464,15 @@
     "MN-PRF-000011",
     "MN-PRF-000012",
     "MN-PRF-000013",
-    "MN-PRF-000014"
+    "MN-PRF-000014",
+    "MN-PRF-000015"
    ],
    "contiguous_from_1": true
   },
   "formal_proofs": {
-   "count": 7,
+   "count": 8,
    "first_id": "MN-FML-000001",
-   "last_id": "MN-FML-000007",
+   "last_id": "MN-FML-000008",
    "ids": [
     "MN-FML-000001",
     "MN-FML-000002",
@@ -4000,14 +4480,15 @@
     "MN-FML-000004",
     "MN-FML-000005",
     "MN-FML-000006",
-    "MN-FML-000007"
+    "MN-FML-000007",
+    "MN-FML-000008"
    ],
    "contiguous_from_1": true
   },
   "verification_runs": {
-   "count": 8,
+   "count": 9,
    "first_id": "MN-VRF-000001",
-   "last_id": "MN-VRF-000008",
+   "last_id": "MN-VRF-000009",
    "ids": [
     "MN-VRF-000001",
     "MN-VRF-000002",
@@ -4016,14 +4497,15 @@
     "MN-VRF-000005",
     "MN-VRF-000006",
     "MN-VRF-000007",
-    "MN-VRF-000008"
+    "MN-VRF-000008",
+    "MN-VRF-000009"
    ],
    "contiguous_from_1": true
   },
   "sources": {
-   "count": 20,
+   "count": 23,
    "first_id": "MN-SRC-000001",
-   "last_id": "MN-SRC-000020",
+   "last_id": "MN-SRC-000023",
    "ids": [
     "MN-SRC-000001",
     "MN-SRC-000002",
@@ -4044,14 +4526,17 @@
     "MN-SRC-000017",
     "MN-SRC-000018",
     "MN-SRC-000019",
-    "MN-SRC-000020"
+    "MN-SRC-000020",
+    "MN-SRC-000021",
+    "MN-SRC-000022",
+    "MN-SRC-000023"
    ],
    "contiguous_from_1": true
   },
   "dependencies": {
-   "count": 12,
+   "count": 14,
    "first_id": "MN-DEP-000001",
-   "last_id": "MN-DEP-000012",
+   "last_id": "MN-DEP-000014",
    "ids": [
     "MN-DEP-000001",
     "MN-DEP-000002",
@@ -4064,20 +4549,24 @@
     "MN-DEP-000009",
     "MN-DEP-000010",
     "MN-DEP-000011",
-    "MN-DEP-000012"
+    "MN-DEP-000012",
+    "MN-DEP-000013",
+    "MN-DEP-000014"
    ],
    "contiguous_from_1": true
   },
   "contributors": {
-   "count": 5,
+   "count": 7,
    "first_id": "MN-CON-000001",
-   "last_id": "MN-CON-000005",
+   "last_id": "MN-CON-000007",
    "ids": [
     "MN-CON-000001",
     "MN-CON-000002",
     "MN-CON-000003",
     "MN-CON-000004",
-    "MN-CON-000005"
+    "MN-CON-000005",
+    "MN-CON-000006",
+    "MN-CON-000007"
    ],
    "contiguous_from_1": true
   },
@@ -4158,14 +4647,20 @@
   },
   {
    "record_id": "MN-THM-000006",
-   "version": 1,
+   "version": 2,
    "prev_revision_sha256": "c9b03e241cc170bd1a0a6c968ca3c197198e8fffa41a63d1d106099c483054f8",
-   "record_sha256": "269e228bf9205bf7e83b7dc5f22d4bb880c72a4ac5f000025662806bd3354d1c"
+   "record_sha256": "9396fa1aa88d4263be87e56e539dcd2820f61f1e497e1ca1a2daa24222321238"
+  },
+  {
+   "record_id": "MN-THM-000007",
+   "version": 1,
+   "prev_revision_sha256": "9396fa1aa88d4263be87e56e539dcd2820f61f1e497e1ca1a2daa24222321238",
+   "record_sha256": "7e70cd41a877fd31e58e259fbabd58f3d5aae7600cb8d64a7a9425aecd951ca2"
   },
   {
    "record_id": "MN-PRF-000001",
    "version": 1,
-   "prev_revision_sha256": "269e228bf9205bf7e83b7dc5f22d4bb880c72a4ac5f000025662806bd3354d1c",
+   "prev_revision_sha256": "7e70cd41a877fd31e58e259fbabd58f3d5aae7600cb8d64a7a9425aecd951ca2",
    "record_sha256": "8e61b22ee23239a3d2644dd065d378429f4523ec3c90068fbd9b9b1d1ddd962f"
   },
   {
@@ -4247,9 +4742,15 @@
    "record_sha256": "51b54b156bf28f4156bc1c76eea88921492384aab3cb51c4609fc73005afa8ac"
   },
   {
-   "record_id": "MN-FML-000001",
+   "record_id": "MN-PRF-000015",
    "version": 1,
    "prev_revision_sha256": "51b54b156bf28f4156bc1c76eea88921492384aab3cb51c4609fc73005afa8ac",
+   "record_sha256": "a5b56b259c61173957dca10a7fd7c375c3d02eafc5d2ef5c946df070d2370cea"
+  },
+  {
+   "record_id": "MN-FML-000001",
+   "version": 1,
+   "prev_revision_sha256": "a5b56b259c61173957dca10a7fd7c375c3d02eafc5d2ef5c946df070d2370cea",
    "record_sha256": "e057ac3e583860de1c42f21367c005fbc2031f183bf73efc4ce1ef4f43d0dc7b"
   },
   {
@@ -4289,9 +4790,15 @@
    "record_sha256": "bca6cdc68d72108442e464449eba8d820d9c51cd1c79b9628e161735ec55faba"
   },
   {
-   "record_id": "MN-VRF-000001",
+   "record_id": "MN-FML-000008",
    "version": 1,
    "prev_revision_sha256": "bca6cdc68d72108442e464449eba8d820d9c51cd1c79b9628e161735ec55faba",
+   "record_sha256": "188accfc54bfc3e224b3b0f8974abab6ab49ab1a1099cb37586a1007b5f22ba3"
+  },
+  {
+   "record_id": "MN-VRF-000001",
+   "version": 1,
+   "prev_revision_sha256": "188accfc54bfc3e224b3b0f8974abab6ab49ab1a1099cb37586a1007b5f22ba3",
    "record_sha256": "95e9881e981e7ba36414fac7813290e574853fe2c2d1a64c1c2572d47cd77fd7"
   },
   {
@@ -4332,14 +4839,20 @@
   },
   {
    "record_id": "MN-VRF-000008",
-   "version": 1,
+   "version": 2,
    "prev_revision_sha256": "9942d0d1f4db8562975d11841ff97a9b38c155e97bffde80487708314f1e170d",
-   "record_sha256": "160408fbd42a92693f5073600e91bab2c65ffd5140abbc3d329777b5f8529304"
+   "record_sha256": "c8694d952bbc0ce1e06aa0506ab93be6cbaded0ed28452087a11b8ce5bc26148"
+  },
+  {
+   "record_id": "MN-VRF-000009",
+   "version": 1,
+   "prev_revision_sha256": "c8694d952bbc0ce1e06aa0506ab93be6cbaded0ed28452087a11b8ce5bc26148",
+   "record_sha256": "f83262abbb50dacc741fe6f643204e8fb38acb29c77f67d9c85e295fd091400a"
   },
   {
    "record_id": "MN-SRC-000001",
    "version": 1,
-   "prev_revision_sha256": "160408fbd42a92693f5073600e91bab2c65ffd5140abbc3d329777b5f8529304",
+   "prev_revision_sha256": "f83262abbb50dacc741fe6f643204e8fb38acb29c77f67d9c85e295fd091400a",
    "record_sha256": "1573097c592c4a1d080aa71d4086293ddc1e8e0f38258e1e9c9696bbfa5feac1"
   },
   {
@@ -4380,14 +4893,14 @@
   },
   {
    "record_id": "MN-SRC-000008",
-   "version": 3,
+   "version": 4,
    "prev_revision_sha256": "13231b6c1c9d8b6f4a547cb9b4b2ae3bad025adb586a38b891f12f2b9f6ddb77",
-   "record_sha256": "c324f0658c1183a4c2f05c3c770d0d671d73c046f866ae3495b1ae3020bff9dd"
+   "record_sha256": "3fdad560a8f57271b6fe5fa698ded2b160893b443760dfb657c47570525aef9f"
   },
   {
    "record_id": "MN-SRC-000009",
    "version": 1,
-   "prev_revision_sha256": "c324f0658c1183a4c2f05c3c770d0d671d73c046f866ae3495b1ae3020bff9dd",
+   "prev_revision_sha256": "3fdad560a8f57271b6fe5fa698ded2b160893b443760dfb657c47570525aef9f",
    "record_sha256": "3581bf76dbf3b3e9aec031ad84c925e725e31078914bc3c6345eb277022cb4bd"
   },
   {
@@ -4457,9 +4970,27 @@
    "record_sha256": "2d6cb77eb79581551420a7f99d19e214c80c5a70db49406701d68e0ab253fe39"
   },
   {
-   "record_id": "MN-DEP-000001",
+   "record_id": "MN-SRC-000021",
    "version": 1,
    "prev_revision_sha256": "2d6cb77eb79581551420a7f99d19e214c80c5a70db49406701d68e0ab253fe39",
+   "record_sha256": "b1e04379c3ecbdfba841631c5324ded7df4d6b76fccc0a8635acc36708dfdca0"
+  },
+  {
+   "record_id": "MN-SRC-000022",
+   "version": 1,
+   "prev_revision_sha256": "b1e04379c3ecbdfba841631c5324ded7df4d6b76fccc0a8635acc36708dfdca0",
+   "record_sha256": "ab187bbed0eb92901bc4ecd4a765c8a140883ff18e6c949d4307dac56819de7a"
+  },
+  {
+   "record_id": "MN-SRC-000023",
+   "version": 1,
+   "prev_revision_sha256": "ab187bbed0eb92901bc4ecd4a765c8a140883ff18e6c949d4307dac56819de7a",
+   "record_sha256": "f63f5abd2dfa6e19c12fc46c629b4c752ac001dc0d216077154c39a6c6f285d4"
+  },
+  {
+   "record_id": "MN-DEP-000001",
+   "version": 1,
+   "prev_revision_sha256": "f63f5abd2dfa6e19c12fc46c629b4c752ac001dc0d216077154c39a6c6f285d4",
    "record_sha256": "f4a77e158d3508d1ed1d3d8a9c2541d83df7185c34a5054a815ab335ce7ebf7f"
   },
   {
@@ -4529,9 +5060,21 @@
    "record_sha256": "cffb1143a9ad25c7d08c2bff2e65c4fcd647133f6d7400aee9f8dfbf4de89ab0"
   },
   {
-   "record_id": "MN-CON-000001",
+   "record_id": "MN-DEP-000013",
    "version": 1,
    "prev_revision_sha256": "cffb1143a9ad25c7d08c2bff2e65c4fcd647133f6d7400aee9f8dfbf4de89ab0",
+   "record_sha256": "0ac5619228fa385178da2aa7b5605c27503a62236fe74596b59ede85400d72c8"
+  },
+  {
+   "record_id": "MN-DEP-000014",
+   "version": 1,
+   "prev_revision_sha256": "0ac5619228fa385178da2aa7b5605c27503a62236fe74596b59ede85400d72c8",
+   "record_sha256": "e160484369f92a5b504b64bf20801ef14c626e65eaa12da31100620e76ee53c3"
+  },
+  {
+   "record_id": "MN-CON-000001",
+   "version": 1,
+   "prev_revision_sha256": "e160484369f92a5b504b64bf20801ef14c626e65eaa12da31100620e76ee53c3",
    "record_sha256": "81afe4aa9891bfe42ba83df16c48b5ee3611ff1cb50c7c8a7b7e8a97e415c79b"
   },
   {
@@ -4559,9 +5102,21 @@
    "record_sha256": "0a1965424c98d16af3ea60aa16da09376531e80a2a8f1bd2a4f07dd78cc143f7"
   },
   {
-   "record_id": "MN-PTH-000001",
+   "record_id": "MN-CON-000006",
    "version": 1,
    "prev_revision_sha256": "0a1965424c98d16af3ea60aa16da09376531e80a2a8f1bd2a4f07dd78cc143f7",
+   "record_sha256": "85169f7811ead6a6bc25b98d57f78294796afa5e7b5dd3f69eaccd3e1366311c"
+  },
+  {
+   "record_id": "MN-CON-000007",
+   "version": 1,
+   "prev_revision_sha256": "85169f7811ead6a6bc25b98d57f78294796afa5e7b5dd3f69eaccd3e1366311c",
+   "record_sha256": "6e4a0dfef7b60725ef4efcacac3a091f6b16fcbd6bcd4fa19e7d209cce967050"
+  },
+  {
+   "record_id": "MN-PTH-000001",
+   "version": 1,
+   "prev_revision_sha256": "6e4a0dfef7b60725ef4efcacac3a091f6b16fcbd6bcd4fa19e7d209cce967050",
    "record_sha256": "2f6c86cf469f0608b2a5bb37f42c22e97506d0abb0e471e3735454eb1413c99a"
   },
   {
@@ -4572,14 +5127,14 @@
   },
   {
    "record_id": "MN-PTH-000003",
-   "version": 3,
+   "version": 4,
    "prev_revision_sha256": "1c43d7a65d31d75c097ff8b347ed0be93574bd87ff7d61078bd88b34b7c958e0",
-   "record_sha256": "9de42c8edc2b49f2d2df0d098140c93b6f5df192b1e5e1aee7d49e54a8c1e62c"
+   "record_sha256": "6469b195aa0cfe7670608f55f36840e595337283c8d12127fc42819906bed148"
   },
   {
    "record_id": "c-prime",
    "version": 1,
-   "prev_revision_sha256": "9de42c8edc2b49f2d2df0d098140c93b6f5df192b1e5e1aee7d49e54a8c1e62c",
+   "prev_revision_sha256": "6469b195aa0cfe7670608f55f36840e595337283c8d12127fc42819906bed148",
    "record_sha256": "360ee331a2f6ae048c26addc23403c1d97c2804153df00e9376d24a4a78bca00"
   },
   {

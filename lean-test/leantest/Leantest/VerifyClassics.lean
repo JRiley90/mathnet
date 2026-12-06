@@ -1,4 +1,4 @@
--- MATHNET Dimension 3 (strong path): Lean verification of six classical theorems
+-- MATHNET Dimension 3 (strong path): Lean verification of seven classical theorems
 -- Project: leantest, Mathlib v4.36.0 (rev fc4f59e577feb1a4956671bc04ac18aaaf8cd842)
 -- Each `example` below is proved by `exact` applied to the exact Mathlib
 -- declaration named in the comment, so the Lean kernel must resolve and
@@ -18,6 +18,7 @@
 import Mathlib.Data.Nat.PrimeFin
 import Mathlib.Data.Nat.Prime.Defs
 import Mathlib.Data.Nat.Factors
+import Mathlib.Data.Int.GCD
 import Mathlib.NumberTheory.Real.Irrational
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Analysis.InnerProductSpace.Basic
@@ -105,6 +106,22 @@ example {p m n : ℕ} (pp : Nat.Prime p) (h : p ∣ m * n) :
     p ∣ m ∨ p ∣ n :=
   (Nat.Prime.dvd_mul pp).1 h
 
+/-- 7. Bézout's identity: for any two integers, their greatest common
+    divisor is an integer combination of them — there are integers x
+    and y with a*x + b*y = gcd(a, b). The key step in the Bézout
+    proof of Euclid's lemma (if p does not divide a, then gcd(p,a)=1,
+    so Bézout gives xp + ya = 1, and multiplying by b shows p divides
+    b); also the classical route to solving linear Diophantine
+    equations.
+    Mathlib declaration: `Int.gcd_eq_gcd_ab`
+    Source: Mathlib/Data/Int/GCD.lean, line 172 (verified
+    6 Dec 2026 against rev fc4f59e; the doc comment above it reads
+    "**Bézout's lemma**"). The declaration is stated for all integers
+    (∀ x y : ℤ); the Nat form is `Nat.gcd_eq_gcd_ab`, same file
+    line 124. -/
+example (x y : ℤ) : (Int.gcd x y : ℤ) = x * Int.gcdA x y + y * Int.gcdB x y :=
+  Int.gcd_eq_gcd_ab x y
+
 -- Axiom cleanliness audit (each must report only standard axioms, no sorryAx).
 #print axioms Nat.infinite_setOfPred_prime
 #print axioms irrational_sqrt_two
@@ -113,3 +130,4 @@ example {p m n : ℕ} (pp : Nat.Prime p) (h : p ∣ m * n) :
 #print axioms norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero
 #print axioms Nat.primeFactorsList_unique
 #print axioms Nat.Prime.dvd_mul
+#print axioms Int.gcd_eq_gcd_ab

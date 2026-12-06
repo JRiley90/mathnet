@@ -12,7 +12,7 @@ exactly (result + run file + run_finished_utc + SHA prefix, banner
 iff FAIL/ERROR with the result wording — R9 in test_prototype.py)
 and the whole generated suite passes on it.
 
-  python3 check_committed_html.py [generated-prototype-v14.html]
+  python3 check_committed_html.py [generated-prototype-v15.html]
 
 Exit 0 only if fresh; exit 1 otherwise, with the failing check
 named. Pre-commit / CI-ready: a hook or workflow can run this
@@ -29,7 +29,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-HTML = sys.argv[1] if len(sys.argv) > 1 else "generated-prototype-v14.html"
+HTML = sys.argv[1] if len(sys.argv) > 1 else "generated-prototype-v15.html"
 
 # A path given on the command line is taken as given (relative to the
 # caller's working directory, exactly as typed — the workflow passes

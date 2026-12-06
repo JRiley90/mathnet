@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MATHNET Cycle 14 — Automated Lean verification pipeline (Step 2, v6).
+"""MATHNET Cycle 15 — Automated Lean verification pipeline (Step 2, v6).
 
 Re-runs the Lean verification that underpins MATHNET Dimension 3 and
 records the run as a machine-readable log, so "Formally Verified" is
@@ -193,6 +193,7 @@ EXPECTED_DECLS = [
     "norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero",
     "Nat.primeFactorsList_unique",
     "Nat.Prime.dvd_mul",
+    "Int.gcd_eq_gcd_ab",
 ]
 TEST_DECLS = [
     "two_plus_two",
@@ -697,7 +698,7 @@ def main():
         infra_failures.append(name)
         print(f"  ERROR {name} {detail}")
 
-    print("MATHNET Lean verification pipeline — Cycle 14 (Step 2, v6)")
+    print("MATHNET Lean verification pipeline — Cycle 15 (Step 2, v6)")
     started = datetime.now(timezone.utc).isoformat()
 
     # Defaults so a startup failure still produces a complete record.
@@ -1143,7 +1144,7 @@ def main():
         print(f"\n{escalation}")
     _mint = mint_decision(result, result_kind, formal_statuses)
     record = {
-        "pipeline": "MATHNET Cycle 14 — automated Lean verification (Step 2, v6)",
+        "pipeline": "MATHNET Cycle 15 — automated Lean verification (Step 2, v6)",
         "run_started_utc": started,
         "run_finished_utc": datetime.now(timezone.utc).isoformat(),
         "result": result,
@@ -1202,7 +1203,7 @@ if __name__ == "__main__":
         try:
             RUNS_DIR.mkdir(exist_ok=True)
             record = {
-                "pipeline": "MATHNET Cycle 14 — automated Lean verification (Step 2, v6)",
+                "pipeline": "MATHNET Cycle 15 — automated Lean verification (Step 2, v6)",
                 "run_started_utc": datetime.now(timezone.utc).isoformat(),
                 "run_finished_utc": datetime.now(timezone.utc).isoformat(),
                 "result": "ERROR",

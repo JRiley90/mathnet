@@ -73,11 +73,20 @@ class TestParseAxioms(unittest.TestCase):
             "Classical.choice, Quot.sound]\n"
             "'Nat.Prime.dvd_mul' depends on axioms: [propext, Classical.choice,\n"
             "Quot.sound]\n"
+            "'Int.gcd_eq_gcd_ab' depends on axioms: [propext, Quot.sound]\n"
         )
         result = parse_axioms(out)
         self.assertEqual(set(result), set(EXPECTED_DECLS))
         for decl in EXPECTED_DECLS:
-            self.assertEqual(set(result[decl]), set(ALLOWED_AXIOMS))
+            # Cycle 15: subset, not equality — a declaration may use
+            # FEWER axioms than the allowed set (Int.gcd_eq_gcd_ab
+            # genuinely depends only on [propext, Quot.sound], verified
+            # by the live type-check). The production gate is the same
+            # <= rule (test_axioms_within_max); an exact-equality
+            # assertion would fail every honest declaration that does
+            # not use all three axioms.
+            self.assertTrue(set(result[decl]) <= set(ALLOWED_AXIOMS),
+                            f"{decl}: {result[decl]} not within allowed")
 
     def test_reordered_axiom_lists(self):
         out = full_output({

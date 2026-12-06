@@ -7,7 +7,7 @@ restoration behaviour, or how the page renders (that is MN-BL-03,
 blocked — it needs a browser task). R5/R6/R6b are code-presence
 checks, honestly labelled as such. Run against a generated prototype:
 
-  python3 test_prototype.py [generated-prototype-v14.html] [mathnet-model-v1.json]
+  python3 test_prototype.py [generated-prototype-v15.html] [mathnet-model-v1.json]
 
 Exit 0 only if every check passes; exit 1 otherwise, with the failing
 check named. No model file, prototype HTML or GitHub state is changed
@@ -39,7 +39,10 @@ Checks (backlog MN-BL-02):
       verification runs).
   R8  LEVELS visit arrays and POS (actually parsed, not substring
       search) contain all theorem legacy ids; no duplicate MN- IDs
-      or proof ids in PROOFS.
+      or proof ids in PROOFS. POS is parsed with extract_js_array
+      (real json.loads) — Cycle 15: the Cycle 14 regex only masked
+      the unquoted-key generator bug; a regex can "see" a key that
+      JavaScript cannot parse.
   R9  Footer surfaces the latest Lean verification re-run from
       lean-test/runs/latest.json — result, run file, run_finished_utc
       and verify_file_sha256 prefix must match latest.json EXACTLY.
@@ -70,6 +73,14 @@ Checks (backlog MN-BL-02):
       checkTag is "lean" iff its main proof's dimension 3
       ("Formal Lean verification") is "present", else "none" —
       the generator derives it, never hardcodes it.
+  R11 emitted JavaScript parses (Cycle 15): node --check on the
+      page's <script> block when node is on PATH, and always a
+      real JSON parse of every emitted data block (PROOFS,
+      CONCEPTS, EDGES, POS, SHORT_LABEL). Either mechanism failing
+      fails R11, and the generator refuses to ship (step 13).
+      v14 shipped an unquoted `euclid-lemma` key — a JS
+      SyntaxError that broke the whole app UI — because no check
+      ever parsed the emitted JavaScript.
 """
 import json
 import re
@@ -83,7 +94,7 @@ _HERE = Path(__file__).resolve().parent
 # root and died with "cannot read html/model". The defaults are now
 # resolved from this file's own location, so the suite works from
 # ANY working directory.
-HTML = sys.argv[1] if len(sys.argv) > 1 else str(_HERE / "generated-prototype-v14.html")
+HTML = sys.argv[1] if len(sys.argv) > 1 else str(_HERE / "generated-prototype-v15.html")
 MODEL = sys.argv[2] if len(sys.argv) > 2 else str(_HERE / "mathnet-model-v1.json")
 
 DIM_LABELS = [
@@ -300,20 +311,28 @@ try:
     expected = (len(model["theorems"]), len(model["proofs"]),
                 len(model["dependencies"]), len(tt_model),
                 len(model["formal_proofs"]), len(model["verification_runs"]))
+    # Cycle 15 (own finding): the template's original Data model
+    # paragraph (stale "4 theorems…") used to survive alongside the
+    # derived one, so the page showed two contradictory counts. The
+    # generator now removes it — exactly one "Data model:" paragraph
+    # may remain.
+    _dm_count = html.count("Data model:")
     check("R7 footer model counts match the model",
-          bool(fm) and tuple(int(x) for x in fm.groups()) == expected,
-          f"footer={fm.groups() if fm else 'NOT FOUND'} expected={expected}")
+          bool(fm) and tuple(int(x) for x in fm.groups()) == expected
+          and _dm_count == 1,
+          f"footer={fm.groups() if fm else 'NOT FOUND'} expected={expected}; "
+          f"'Data model:' paragraphs={_dm_count} (must be 1)")
 
     # --- R8: LEVELS visit arrays + POS actually parsed (no substring search) ---
-    pos_m = re.search(r"var POS = \{(.*?)\};", html, re.S)
-    pos_ids = set()
-    pos_ok = False
-    if pos_m:
-        # Cycle 14: \w+ does not match hyphens, so the legacy id
-        # "euclid-lemma" parsed as "lemma" and R8 failed on a correct
-        # build. Legacy ids are hyphenated slugs — match them fully.
-        pos_ids = set(re.findall(r"([\w-]+):\{x:", pos_m.group(1)))
-        pos_ok = pos_ids == legacy_ids
+    # Cycle 15, Gemini Cycle 15 (c): the Cycle 14 regex
+    # ([\w-]+):\{x: only masked the generator bug — it could "see"
+    # the hyphenated key but never checked the JavaScript was valid.
+    # POS is now parsed with extract_js_array (real json.loads):
+    # unquoted keys (euclid-lemma:{...}) fail to parse, so R8 fails
+    # on the exact bug that shipped in v14.
+    pos_obj = extract_js_array(html, "POS")
+    pos_ids = set(pos_obj.keys()) if isinstance(pos_obj, dict) else set()
+    pos_ok = isinstance(pos_obj, dict) and pos_ids == legacy_ids
     levels_m = re.search(r"var LEVELS = \[(.*?)\n\];", html, re.S)
     visit_ids = set()
     levels_ok = False
@@ -510,6 +529,67 @@ try:
           r10_ok and len(proofs) == len(model["theorems"]),
           "; ".join(r10_detail) if r10_detail else
           f"{len(proofs)} proofs, checkTag derived from dim3")
+
+    # --- R11: emitted JavaScript parses (Cycle 15, Gemini Cycle 15 (c)) ---
+    # v14 shipped `euclid-lemma:{x:775,y:430}` — a JS SyntaxError
+    # that broke the entire app UI in a browser — because no check
+    # ever parsed the emitted JavaScript; the R8 regex only masked
+    # it. Two mechanisms, both recorded in the detail:
+    #   (1) if `node` is on PATH, node --check on the page's whole
+    #       <script> block — a real JS parse of everything the
+    #       browser will execute;
+    #   (2) ALWAYS: json.loads of every emitted JSON data block
+    #       (PROOFS, CONCEPTS, EDGES, POS, SHORT_LABEL) via
+    #       extract_js_array — the data blocks are JSON by
+    #       construction, so an unquoted key or a truncated block
+    #       fails here even where node is unavailable (e.g. a minimal
+    #       CI image). Either mechanism failing fails R11, and the
+    #       generator refuses to ship (step 13 runs this suite).
+    import shutil as _shutil
+    import subprocess as _subprocess
+    import tempfile as _tempfile
+    r11_detail = []
+    r11_ok = True
+    _script_ms = re.findall(r"<script>(.*?)</script>", html, re.S)
+    _node = _shutil.which("node")
+    _tf_path = None
+    if _node:
+        try:
+            with _tempfile.NamedTemporaryFile("w", suffix=".js",
+                                              delete=False,
+                                              encoding="utf-8") as _tf:
+                _tf.write("\n".join(_script_ms))
+                _tf_path = _tf.name
+            _node_run = _subprocess.run([_node, "--check", _tf_path],
+                                        capture_output=True, text=True)
+            if _node_run.returncode != 0:
+                r11_ok = False
+                _err_lines = _node_run.stderr.strip().splitlines()
+                r11_detail.append("node --check FAILED: "
+                                  + (_err_lines[0] if _err_lines else ""))
+            else:
+                r11_detail.append(f"node --check OK "
+                                  f"({len(_script_ms)} script block(s))")
+        except OSError as _e:
+            r11_ok = False
+            r11_detail.append(f"node --check could not run: {_e}")
+        finally:
+            if _tf_path:
+                try:
+                    Path(_tf_path).unlink()
+                except OSError:
+                    pass
+    else:
+        r11_detail.append("node not on PATH — JS syntax check falls "
+                          "back to JSON data-block parse only")
+    for _var in ("PROOFS", "CONCEPTS", "EDGES", "POS", "SHORT_LABEL"):
+        if extract_js_array(html, _var) is None:
+            r11_ok = False
+            r11_detail.append(f"{_var} block does not parse as JSON")
+    check("R11 emitted JavaScript parses (node --check on <script> "
+          "+ JSON parse of data blocks)",
+          r11_ok and len(_script_ms) >= 1,
+          "; ".join(r11_detail) if r11_detail else "no script block found")
 except Exception as exc:  # the suite fails with a named check, never crashes
     check("suite_error", False, f"{type(exc).__name__}: {exc}")
 

@@ -582,16 +582,68 @@ for d in m["dependencies"]:
           f"{d['from_kind']}:{d['from_id']} -> {d['to_kind']}:{d['to_id']}")
 
 # T13f prerequisites/dependents <-> MN-DEP symmetry (Cycle 14, Gemini
-# Cycle 14 (b)): a theorem's prerequisites must be exactly the
-# theorem→theorem depends_on edges leaving it, and its dependents
-# exactly the ones entering it. The Cycle 13 model passed all 215
-# checks with MN-THM-000005.dependents == [] while MN-DEP-000011
-# (sqrt2 -> fta) said otherwise — the drift was invisible until now.
-# Only depends_on edges count: concept edges (uses_definition,
-# proves_using) are not prerequisites/dependents.
+# Cycle 14 (b); strengthened Cycle 15, Gemini Cycle 15 (b)): a
+# theorem's prerequisites must be exactly the theorem→theorem
+# MN-DEP edges leaving it, and its dependents exactly the ones
+# entering it. The Cycle 13 model passed all 215 checks with
+# MN-THM-000005.dependents == [] while MN-DEP-000011 (sqrt2 -> fta)
+# said otherwise — the drift was invisible until now.
+# Cycle 15: the Cycle 14 filter counted ONLY depends_on edges, so a
+# theorem→theorem edge with another valid spec §3.2.6 relationship
+# (proves_using, generalises, specialises, uses_definition, enables)
+# was ignored — and a cycle or a duplicate edge passed silently.
+# ALL theorem→theorem edges count, whatever their valid relationship
+# (the from/to KIND is what separates theorem prerequisites from
+# concept edges, not the relationship); and the graph must be
+# acyclic with no duplicate (from_id, to_id) pair.
+_TT_RELATIONSHIPS = {"depends_on", "generalises", "specialises",
+                     "uses_definition", "proves_using", "enables"}
 _tt = [d for d in m["dependencies"]
-       if d["from_kind"] == "theorem" and d["to_kind"] == "theorem"
-       and d.get("relationship") == "depends_on"]
+       if d["from_kind"] == "theorem" and d["to_kind"] == "theorem"]
+_bad_rel = [d["id"] for d in _tt
+            if d.get("relationship") not in _TT_RELATIONSHIPS]
+check("T13f theorem→theorem MN-DEP relationships are valid spec "
+      "§3.2.6 values",
+      not _bad_rel,
+      f"invalid={[d['id'] + ':' + str(d.get('relationship')) for d in _tt if d['id'] in _bad_rel]}" if _bad_rel else
+      f"{len(_tt)} theorem→theorem edges, relationships valid")
+_tt_pairs = [(d["from_id"], d["to_id"]) for d in _tt]
+_dup_pairs = sorted({p for p in _tt_pairs if _tt_pairs.count(p) > 1})
+check("T13f no duplicate theorem→theorem (from_id, to_id) edges",
+      not _dup_pairs,
+      f"duplicates={_dup_pairs}" if _dup_pairs else
+      f"{len(_tt_pairs)} edges, all distinct")
+# Cycle rejection: depth-first search over the theorem→theorem graph;
+# a self-loop (A -> A) is a cycle of length 1.
+_tt_adj = {}
+for _d in _tt:
+    _tt_adj.setdefault(_d["from_id"], []).append(_d["to_id"])
+_cycle_found = []
+_white = set(t["id"] for t in m["theorems"])
+_grey = set()
+_black = set()
+def _tt_dfs(_node, _path):
+    _white.discard(_node)
+    _grey.add(_node)
+    _path.append(_node)
+    for _nxt in sorted(_tt_adj.get(_node, [])):
+        if _nxt in _grey:
+            _cycle_found.extend(_path[_path.index(_nxt):] + [_nxt])
+            return True
+        if _nxt in _white and _tt_dfs(_nxt, _path):
+            return True
+    _path.pop()
+    _grey.discard(_node)
+    _black.add(_node)
+    return False
+for _t in sorted(_white.copy()):
+    if _tt_dfs(_t, []):
+        break
+check("T13f theorem→theorem dependency graph is acyclic (no A -> B "
+      "-> A, no self-loop A -> A)",
+      not _cycle_found,
+      f"cycle={' -> '.join(_cycle_found)}" if _cycle_found else
+      f"{len(_tt)} edges, acyclic")
 for t in m["theorems"]:
     _pre = sorted(d["to_id"] for d in _tt if d["from_id"] == t["id"])
     _dep = sorted(d["from_id"] for d in _tt if d["to_id"] == t["id"])

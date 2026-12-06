@@ -145,3 +145,37 @@ Then rebuild the artifact with `artifact.edit` on slug
 `mathnet-mathematical-intelligence-network`, pointing the builder at
 `generated-prototype-v8.html`. Do NOT push to GitHub without explicit
 plain-words confirmation from Jake (recorded as pending in audit §20).
+
+## Cycle 15 (6 Dec 2026) — Bézout's Identity admitted (theorem #7)
+
+- **var POS fix (Gemini Cycle 15 (c), CRITICAL):** the generator used
+  to emit unquoted JS object keys, so `euclid-lemma` shipped as
+  `euclid-lemma:{x:775,y:430}` — invalid JavaScript that broke the
+  whole app UI in a browser. Keys are now emitted with `json.dumps`
+  (quoted strings); `test_prototype.py` R8 parses POS with
+  `extract_js_array` (real `json.loads`), and new R11 runs a real JS
+  syntax check (`node --check` on the page's `<script>` block when
+  node is on PATH, plus a JSON parse of every emitted data block) —
+  the generator refuses to ship (exit 1) when the emitted JS does not
+  parse.
+- **T13f strengthened (Gemini Cycle 15 (b)):** covers ALL valid
+  spec §3.2.6 theorem→theorem relationships (not just `depends_on`),
+  and rejects cycles (incl. self-loops) and duplicate
+  `(from_id, to_id)` edges. The new Bézout edge MN-DEP-000013 is the
+  first `proves_using` theorem→theorem edge.
+- **Stale footer counts (own finding):** the template's original
+  "Data model" paragraph (still "4 theorems, 12 proof records…")
+  survived alongside the derived one, so every build from v8 to v14
+  showed two contradictory Data model lines; the template also
+  hardcoded "four established proven results" in two sentences. The
+  generator now removes the template original and derives all three
+  from the model; R7 asserts exactly one "Data model:" paragraph.
+- **Bézout's Identity (MN-THM-000007):** `Int.gcd_eq_gcd_ab`
+  (Mathlib/Data/Int/GCD.lean:172), pipeline PASS (25 checks),
+  MN-VRF-000009 minted. Counts now: 7 theorems, 15 proofs,
+  8 formal proofs, 9 verification runs, 14 dependencies, 23 sources.
+- **No-upload rule (Jake, 6 Dec 2026 ~01:25am):** NOTHING is pushed
+  until Gemini has verified the evidence pack. Cycle 15 is on disk
+  only; the workflow file update (v14→v15 refs) is a pending upload,
+  recorded in cycle-15-log.md — it is NOT yet pushed, and no CI run
+  exists for this cycle yet.
