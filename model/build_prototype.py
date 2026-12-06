@@ -81,6 +81,18 @@ Rules:
     zoom, invisible node tap targets, 1:1 pan tracking, page-scroll
     pass-through at default zoom, and the detail panel scrolls into
     view on node tap. Output stays v17 (rebuilt, new SHA).
+  * Cycle 18b: the Cycle 18 centred initial zoom made narrow labels
+    readable but silently cropped the graph (11 of 15 nodes
+    off-screen at 390px) and letterboxed inside the 520px stage.
+    Step 17 replaces it with a portrait re-layout under the 860px
+    breakpoint: a narrow viewBox + rule-derived node positions
+    (model/narrow_layout.py — columns by field, rows by level,
+    concepts packed into a top band), tuned narrow edge-label
+    positions, and a stage aspect-ratio matching the narrow
+    viewBox, so at 390px every node is visible at load with
+    titles >=11px and no letterbox. Desktop layout, positions and
+    label sizes are unchanged. R16 verifies the narrow geometry
+    the way R13 verifies desktop. Output stays v17 (rebuilt).
 """
 import datetime
 import hashlib
@@ -1253,6 +1265,236 @@ patch_once("  highlightId = (highlightId === id) ? null : id;\n"
            "    if (panel && panel.scrollIntoView) panel.scrollIntoView({behavior:'smooth', block:'nearest'});\n"
            "  }",
            "C18-PANEL-SCROLL")
+
+# ---- 17. Cycle 18b: narrow portrait re-layout (MN-BL-17 follow-up) ----
+# The 390px inspection of the Cycle 18 build found the centred
+# initial zoom (k=1.95) crops the graph: 11 of 15 nodes start
+# off-screen at 390px (including both Cycle 17 theorems) and the
+# ~201px graph band letterboxes inside the fixed 520px stage.
+# Step 17 gives the narrow breakpoint its own portrait layout:
+#   * positions + viewBox computed by model/narrow_layout.py from
+#     the model (columns by field, rows by (level, model order),
+#     concepts packed first-fit into a top band; a field outside
+#     the column map falls to the shorter column, so Wave 2
+#     theorems land by rule, not by a hand-maintained copy);
+#   * NARROW_EDGE_POS tuned by cycle18b-work/
+#     search_narrow_edge_pos.py to zero hard violations under R16
+#     char widths AND PIL DejaVu at rounded-up narrow sizes;
+#   * the stage aspect-ratio is emitted from the same viewBox
+#     numbers, so the stage matches the viewBox at every narrow
+#     width (no letterbox, no crop);
+#   * layoutFor()/graphLayout() select the layout; nodePos,
+#     renderGraph (viewBox + edge labels), svgPointFromRect and
+#     the node drag all read the active layout. Desktop keeps
+#     {0,0,1}, POS/CONCEPTS and the emitted edge positions —
+#     byte-identical behaviour above 860px.
+# The build fails loudly if the narrow node geometry has any hard
+# violation (a future title too wide for its column stops the
+# build instead of shipping a clipped phone graph).
+sys.path.insert(0, str(_HERE))
+import narrow_layout as _NL
+_narrow = _NL.compute_narrow_layout(m, short)
+_narrow_bad = _NL.verify_node_geometry(m, _narrow, short)
+assert not _narrow_bad, "NARROW LAYOUT FAIL: " + "; ".join(_narrow_bad)
+# Tuned by cycle18b-work/search_narrow_edge_pos.py (coordinate
+# descent; zero hard violations under R16 + PIL metrics; see
+# cycle-18-log.md §14). Keyed by (from, to) in emitted direction,
+# like EDGE_POS; an untuned future edge falls back to (0.5,0,-10)
+# in the renderer and R16 catches a bad fallback on admission.
+NARROW_EDGE_POS = {
+    ('c-prime', 'primes'): (0.02, 0, -25),  # MN-DEP-000001 'depends on'
+    ('c-div', 'primes'): (0.5, 0, -10),  # MN-DEP-000002 'uses'
+    ('c-div', 'sqrt2'): (0.555, -3, -10),  # MN-DEP-000003 'uses'
+    ('c-contra', 'sqrt2'): (0.98, -80, 21),  # MN-DEP-000004 'proved by'
+    ('c-contra', 'primes'): (0.77, -100, 51),  # MN-DEP-000005 'modern uses'
+    ('c-induct', 'sum'): (0.02, 0, -31),  # MN-DEP-000006 'proved by'
+    ('c-right', 'pythagoras'): (0.03, -5, -26),  # MN-DEP-000007 'depends on'
+    ('sqrt2', 'pythagoras'): (0.64, 0, -10),  # MN-DEP-000008 'depends on'
+    ('c-prime', 'fta'): (0.2, -60, -20),  # MN-DEP-000009 'depends on'
+    ('c-div', 'fta'): (0.95, 16, -10),  # MN-DEP-000010 'uses'
+    ('sqrt2', 'fta'): (0.85, -80, -10),  # MN-DEP-000011 'depends on'
+    ('fta', 'euclid-lemma'): (0.945, -68, 34),  # MN-DEP-000012 'depends on'
+    ('euclid-lemma', 'bezout'): (0.885, -55, 41),  # MN-DEP-000013 'proved by'
+    ('c-div', 'bezout'): (0.13, 27, -12),  # MN-DEP-000014 'uses'
+    ('fermat', 'euclid-lemma'): (0.1, -51, -9),  # MN-DEP-000015 'proved by'
+    ('c-prime', 'fermat'): (0.235, -45, -7),  # MN-DEP-000016 'depends on'
+    ('c-div', 'fermat'): (0.445, 16, -11),  # MN-DEP-000017 'uses'
+    ('c-right', 'angle-sum'): (0.9, -3, -4),  # MN-DEP-000018 'uses'
+    ('c-induct', 'geom-sum'): (0.965, 0, -10),  # MN-DEP-000019 'proved by'
+}
+# Narrow label abbreviations (narrow_layout.NARROW_LABEL_OVERRIDES),
+# keyed by emitted edge direction like NARROW_EDGE_POS.
+_narrow_labels = {}
+for _d in m["dependencies"]:
+    if _d["id"] in _NL.NARROW_LABEL_OVERRIDES:
+        _f = LEGACY.get(_d["from_id"], _d["from_id"])
+        _t = LEGACY.get(_d["to_id"], _d["to_id"])
+        if _d["from_kind"] == "theorem" and _d["to_kind"] == "concept":
+            _f, _t = _t, _f
+        _narrow_labels[f"{_f}->{_t}"] = _NL.NARROW_LABEL_OVERRIDES[_d["id"]]
+_narrow_js = (
+    "/* Cycle 18b (MN-BL-17): narrow portrait layout data, computed\n"
+    "   by model/narrow_layout.py from the model (columns by field,\n"
+    "   rows by level + model order, concepts packed into a top\n"
+    "   band). Under the 860px breakpoint the graph uses this\n"
+    "   viewBox + positions so every node is visible at load on a\n"
+    "   phone; desktop keeps POS/CONCEPTS and the 900x520 viewBox.\n"
+    "   NARROW_EDGE_LABEL carries narrow-only label abbreviations\n"
+    "   (full labels stay on desktop). */\n"
+    "var NARROW_VIEWBOX = " + json.dumps(
+        {"w": _narrow["vb_w"], "h": _narrow["vb_h"]}) + ";\n"
+    "var NARROW_POS = " + json.dumps(_narrow["pos"],
+                                     ensure_ascii=False) + ";\n"
+    "var NARROW_EDGE_POS = " + json.dumps(
+        {f"{k[0]}->{k[1]}": list(v)
+         for k, v in NARROW_EDGE_POS.items()},
+        ensure_ascii=False) + ";\n"
+    "var NARROW_EDGE_LABEL = " + json.dumps(_narrow_labels,
+                                            ensure_ascii=False) + ";\n"
+)
+patch_once("var svg = document.getElementById('graph-svg');",
+           _narrow_js + "var svg = document.getElementById('graph-svg');",
+           "C18B-DATA")
+# Layout selection + nodePos consults the active layout. Desktop
+# (L.pos null) falls through to the exact old CONCEPTS/POS logic.
+patch_once("function nodePos(id){\n"
+           "  for (var i=0;i<CONCEPTS.length;i++) if (CONCEPTS[i].id===id) return CONCEPTS[i];\n"
+           "  return POS[id];\n"
+           "}",
+           "/* Cycle 18b: layout selection (pure). Desktop keeps the\n"
+           "   900x520 viewBox, POS/CONCEPTS positions and the emitted\n"
+           "   edge-label positions (e[3..5]); narrow switches to the\n"
+           "   portrait viewBox, NARROW_POS and NARROW_EDGE_POS so\n"
+           "   every node is visible at load on a phone. */\n"
+           "function layoutFor(narrow){\n"
+           "  if (narrow) return {vbW: NARROW_VIEWBOX.w, vbH: NARROW_VIEWBOX.h, pos: NARROW_POS, edgePos: NARROW_EDGE_POS};\n"
+           "  return {vbW: 900, vbH: 520, pos: null, edgePos: null};\n"
+           "}\n"
+           "function graphLayout(){ return layoutFor(narrowGraph()); }\n"
+           "function nodePos(id){\n"
+           "  var L = graphLayout();\n"
+           "  if (L.pos && L.pos[id]) return L.pos[id];\n"
+           "  for (var i=0;i<CONCEPTS.length;i++) if (CONCEPTS[i].id===id) return CONCEPTS[i];\n"
+           "  return POS[id];\n"
+           "}",
+           "C18B-LAYOUT")
+# Default view: fit-all on both layouts (the Cycle 18 centred
+# k=1.95 crop is gone; the narrow viewBox fits the stage exactly).
+patch_once("/* Cycle 18 (MN-BL-17): narrow-width graph defaults. At 390px the\n"
+           "   900-unit viewBox renders at ~0.39x, so 12.5px node titles land\n"
+           "   at ~5px — present but unreadable. Under the 860px breakpoint\n"
+           "   the CSS raises label sizes (15/12/13px) and the initial view\n"
+           "   starts zoomed to k=1.95 about the graph centre, so titles\n"
+           "   render at ~11px without zooming. Desktop keeps {0,0,1}. */",
+           "/* Cycle 18b (MN-BL-17): narrow-width graph defaults. The\n"
+           "   portrait layout (NARROW_POS above) fits its whole\n"
+           "   viewBox at k=1 with titles rendering >=11px at 390px,\n"
+           "   so both layouts start fit-all at {0,0,1}; zoom, pinch\n"
+           "   and pan work from there. */",
+           "C18B-VIEW-COMMENT")
+patch_once("function defaultView(){\n"
+           "  if (!narrowGraph()) return {x:0, y:0, k:1};\n"
+           "  var k = 1.95;\n"
+           "  return {x: 450*(1-k), y: 260*(1-k), k: k};\n"
+           "}",
+           "function defaultView(){\n"
+           "  /* Fit-all on both layouts: desktop 900x520, narrow the\n"
+           "     portrait viewBox (the stage aspect-ratio matches it,\n"
+           "     so nothing is cropped or letterboxed). */\n"
+           "  return {x:0, y:0, k:1};\n"
+           "}",
+           "C18B-DEFAULTVIEW")
+# Client->viewBox mapping reads the active viewBox dimensions
+# (the pure helper keeps its 900x520 default for the desktop
+# contract; svgPoint passes the active layout's dimensions).
+patch_once("function svgPointFromRect(rect, cx, cy){\n"
+           "  var s = Math.min(rect.width/900, rect.height/520);\n"
+           "  var ox = (rect.width - 900*s)/2, oy = (rect.height - 520*s)/2;\n"
+           "  return {x: (cx - rect.left - ox)/s, y: (cy - rect.top - oy)/s};\n"
+           "}",
+           "function svgPointFromRect(rect, cx, cy, vb){\n"
+           "  var W = vb ? vb.w : 900, H = vb ? vb.h : 520;\n"
+           "  var s = Math.min(rect.width/W, rect.height/H);\n"
+           "  var ox = (rect.width - W*s)/2, oy = (rect.height - H*s)/2;\n"
+           "  return {x: (cx - rect.left - ox)/s, y: (cy - rect.top - oy)/s};\n"
+           "}",
+           "C18B-SVGPOINT-RECT")
+patch_once("  return svgPointFromRect(svg.getBoundingClientRect(), cx, cy);",
+           "  var L = graphLayout();\n"
+           "  return svgPointFromRect(svg.getBoundingClientRect(), cx, cy, {w: L.vbW, h: L.vbH});",
+           "C18B-SVGPOINT")
+# renderGraph: set the viewBox from the active layout and place
+# edge labels from the layout's edge positions.
+patch_once("function renderGraph(){\n"
+           "  svg.innerHTML = \"\";",
+           "function renderGraph(){\n"
+           "  var L = graphLayout();\n"
+           "  svg.setAttribute(\"viewBox\", \"0 0 \" + L.vbW + \" \" + L.vbH);\n"
+           "  svg.innerHTML = \"\";",
+           "C18B-RENDER-VIEWBOX")
+patch_once("    var t=document.createElementNS(NS,\"text\");\n"
+           "    var frac=(typeof e[3]===\"number\")?e[3]:0.5, ox=e[4]||0, oy=(typeof e[5]===\"number\")?e[5]:-6;",
+           "    var t=document.createElementNS(NS,\"text\");\n"
+           "    var ep = L.edgePos ? (L.edgePos[e[0]+\"->\"+e[1]] || [0.5,0,-10]) : [e[3],e[4],e[5]];\n"
+           "    var frac=(typeof ep[0]===\"number\")?ep[0]:0.5, ox=ep[1]||0, oy=(typeof ep[2]===\"number\")?ep[2]:-6;",
+           "C18B-RENDER-EDGEPOS")
+# Narrow label abbreviations: the portrait layout cannot place the
+# 201-unit "modern telling uses" label anywhere near its line
+# (search-proven), so narrow draws the shorthand from
+# NARROW_EDGE_LABEL; desktop keeps the full e[2] text.
+patch_once("    t.textContent=e[2]; g.appendChild(t);",
+           "    t.textContent = (L.edgePos && NARROW_EDGE_LABEL[e[0]+\"->\"+e[1]]) || e[2]; g.appendChild(t);",
+           "C18B-RENDER-LABEL")
+# Node drag: read/write the active layout's positions, clamp to
+# the active viewBox (desktop: POS, [20,880]x[20,500] — identical
+# to the old hardcoded bounds).
+patch_once("  var pt0 = POS[id]; if (!pt0) return;",
+           "  var pt0 = nodePos(id); if (!pt0) return;",
+           "C18B-DRAG-READ")
+patch_once("  /* client px -> graph units: the svg scales 900 viewBox units across\n"
+           "     its displayed width, and the inner <g> adds the zoom factor. */\n"
+           "  var ctm = svg.getScreenCTM(), scale = 0;\n"
+           "  if (ctm && ctm.a) scale = ctm.a * view.k;\n"
+           "  if (!scale){\n"
+           "    var r = svg.getBoundingClientRect();\n"
+           "    if (r.width) scale = (r.width / 900) * view.k;\n"
+           "  }\n"
+           "  if (!scale) return;\n"
+           "  var nx = Math.max(20, Math.min(880, dragState.origX + dx / scale));\n"
+           "  var ny = Math.max(20, Math.min(500, dragState.origY + dy / scale));\n"
+           "  POS[dragState.id] = {x: Math.round(nx), y: Math.round(ny)};",
+           "  /* client px -> graph units: the svg scales the active\n"
+           "     viewBox units across its displayed width, and the\n"
+           "     inner <g> adds the zoom factor. */\n"
+           "  var ctm = svg.getScreenCTM(), scale = 0;\n"
+           "  if (ctm && ctm.a) scale = ctm.a * view.k;\n"
+           "  if (!scale){\n"
+           "    var r = svg.getBoundingClientRect();\n"
+           "    if (r.width) scale = (r.width / graphLayout().vbW) * view.k;\n"
+           "  }\n"
+           "  if (!scale) return;\n"
+           "  var L = graphLayout();\n"
+           "  var nx = Math.max(20, Math.min(L.vbW - 20, dragState.origX + dx / scale));\n"
+           "  var ny = Math.max(20, Math.min(L.vbH - 20, dragState.origY + dy / scale));\n"
+           "  (L.pos || POS)[dragState.id] = {x: Math.round(nx), y: Math.round(ny)};",
+           "C18B-DRAG-WRITE")
+# CSS: narrow label sizes for the portrait scale (titles render
+# 18 x 348/560 = 11.19px at 390px; subs/edge 16.5 -> 10.25px)
+# and a stage aspect-ratio matching the narrow viewBox (emitted
+# from the same numbers, so the stage can never letterbox the
+# portrait graph inside the old fixed 520px height).
+patch_once("  @media (max-width:860px){\n"
+           "    .node text{font-size:15px}\n"
+           "    .node .sub{font-size:12px}\n"
+           "    .edge-label{font-size:13px}\n"
+           "    .graph-stage{touch-action:pan-y}",
+           "  @media (max-width:860px){\n"
+           "    .node text{font-size:18px}\n"
+           "    .node .sub{font-size:16.5px}\n"
+           "    .edge-label{font-size:16.5px}\n"
+           f"    .graph-stage{{height:auto;aspect-ratio:{_narrow['vb_w']}/{_narrow['vb_h']};max-height:92vh}}\n"
+           "    .graph-stage{touch-action:pan-y}",
+           "C18B-CSS")
 
 open(_HERE / (OUT + ".tmp"), "w").write(html)
 print(f"WROTE {OUT}.tmp ({len(html.encode('utf-8'))} bytes; {len(html)} chars)")

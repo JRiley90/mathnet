@@ -105,6 +105,16 @@ Checks (backlog MN-BL-02):
       option set. The geometric-series theorem shipped with field
       "Algebra" beside an "Algebra & series" option, so the filter
       hid it — no check compared fields to options.
+  R16 Narrow portrait layout (Cycle 18b): the <=860px graph layout
+      (NARROW_VIEWBOX / NARROW_POS / NARROW_EDGE_POS) verified the
+      way R13 verifies desktop, with narrow metrics — every node
+      and label inside the narrow viewBox (the all-nodes-visible
+      proof at the fit-all default), no label overlaps, edge
+      labels clear of labels/circles/lines, the stage
+      aspect-ratio equal to the viewBox ratio, and rendered label
+      sizes >=11px titles / >=10px subs+edge at 390px. The Cycle
+      18 centred zoom cropped 11 of 15 nodes off a phone screen;
+      R16 is the guard that cannot recur silently.
   R10 checkTag matches the model (Cycle 10): a PROOFS entry's
       checkTag is "lean" iff its main proof's dimension 3
       ("Formal Lean verification") is "present", else "none" —
@@ -952,7 +962,18 @@ try:
                   "paint-order:stroke;stroke:#020304;stroke-width:3.5px",
                   ".graph-stage{touch-action:pan-y}",
                   ".graph-stage.graph-zoomed{touch-action:none}",
-                  ".node{touch-action:none}"):
+                  ".node{touch-action:none}",
+                  # Cycle 18b: narrow portrait re-layout — layout
+                  # selection, narrow data blocks, viewBox switch,
+                  # stage aspect-ratio (geometry itself is R16).
+                  "function layoutFor",
+                  "function graphLayout",
+                  "var NARROW_VIEWBOX",
+                  "var NARROW_POS",
+                  "var NARROW_EDGE_POS",
+                  "var NARROW_EDGE_LABEL",
+                  'setAttribute("viewBox"',
+                  ".graph-stage{height:auto;aspect-ratio:"):
         if _frag not in html:
             r14_ok = False
             r14_detail.append(f"missing: {_frag}")
@@ -1053,6 +1074,249 @@ try:
           "; ".join(r15_detail) if r15_detail else
           f"{len(proofs)} fields all in options {_opts}"
           + (f"; unused options: {_unused}" if _unused else ""))
+
+    # --- R16: narrow portrait layout geometry (Cycle 18b) ---
+    # The Cycle 18 narrow view (k=1.95 centred on the desktop
+    # layout) made labels readable but cropped 11 of 15 nodes off
+    # a 390px screen. Cycle 18b gives the <=860px breakpoint its
+    # own portrait viewBox + positions (model/narrow_layout.py).
+    # R16 verifies the shipped narrow geometry the way R13
+    # verifies desktop, with narrow metrics: conservative char
+    # widths scaled from R13's (title 7.0px/char at 12.5px ->
+    # 10.1 at 18px; sub 6.1 at 10px -> 10.1 at 16.5px; edge 6.7
+    # at 10.5px -> 10.6 at 16.5px), label boxes at the narrow
+    # baselines' extents, hit circles (r=34/26) as the
+    # label-clearance circles (stricter than R13's halo radii —
+    # a label inside another node's tap target would steal its
+    # taps). Assert: every node positioned, every label box and
+    # hit circle inside the narrow viewBox (with the fit-all
+    # default view that is the all-nodes-visible proof), no
+    # label overlap, no label on another node's hit circle, edge
+    # labels inside the viewBox and clear of node labels, hit
+    # circles, endpoint cores (r=19/11), each other and other
+    # lines. Plus the shipped-CSS contract: the stage
+    # aspect-ratio equals the narrow viewBox ratio (no letterbox)
+    # and the narrow font sizes render at >=11px titles / >=10px
+    # subs and edge labels on a 390px phone (stage 348px =
+    # 390 - 40 wrap padding - 2 graph-box border). Line-vs-circle
+    # crossings are NOT asserted (the accepted residual class —
+    # lines draw before nodes, circles cover them; the Cycle 18b
+    # search reports them for the record).
+    _npos = extract_js_array(html, "NARROW_POS")
+    _nvb = extract_js_array(html, "NARROW_VIEWBOX")
+    _nep = extract_js_array(html, "NARROW_EDGE_POS") or {}
+    _nlab = extract_js_array(html, "NARROW_EDGE_LABEL") or {}
+    _r16_detail = []
+    _r16_ok = True
+    if not isinstance(_npos, dict) or not _npos \
+            or not isinstance(_nvb, dict) \
+            or not isinstance(_nvb.get("w"), (int, float)) \
+            or not isinstance(_nvb.get("h"), (int, float)):
+        _r16_ok = False
+        _r16_detail.append("NARROW_POS / NARROW_VIEWBOX missing or malformed")
+    else:
+        _NW, _NH = _nvb["w"], _nvb["h"]
+        if not _NH > _NW:
+            _r16_ok = False
+            _r16_detail.append(f"narrow viewBox {_NW}x{_NH} is not portrait")
+        _W_LBL_N, _W_SUB_N, _W_EDGE_N = 10.1, 10.1, 10.6
+        _nboxes = []  # (kind, id, x0, y0, x1, y1, text)
+        _ncircs = []  # (id, x, y, hit_r, core_r)
+        for _p in proofs:
+            if not isinstance(_p, dict):
+                continue
+            _pid = _p["id"]
+            _pt = _npos.get(_pid)
+            if _pt is None:
+                _r16_ok = False
+                _r16_detail.append(f"NARROW_POS missing theorem {_pid}")
+                continue
+            _lab = _short.get(_pid) or _p["title"].split(" — ")[0]
+            _lw = len(_lab) * _W_LBL_N
+            _nboxes.append(("thm-label", _pid, _pt["x"] - _lw / 2,
+                            _pt["y"] + 38, _pt["x"] + _lw / 2,
+                            _pt["y"] + 58, _lab))
+            _sw = len(_p.get("field", "")) * _W_SUB_N
+            _nboxes.append(("thm-sub", _pid, _pt["x"] - _sw / 2,
+                            _pt["y"] + 53, _pt["x"] + _sw / 2,
+                            _pt["y"] + 73, _p.get("field", "")))
+            _ncircs.append((_pid, _pt["x"], _pt["y"], 34, 19))
+        for _c in concepts:
+            if not isinstance(_c, dict):
+                continue
+            _pt = _npos.get(_c["id"])
+            if _pt is None:
+                _r16_ok = False
+                _r16_detail.append(f"NARROW_POS missing concept {_c['id']}")
+                continue
+            _lw = len(_c.get("label", "")) * _W_LBL_N
+            _nboxes.append(("cpt-label", _c["id"], _pt["x"] - _lw / 2,
+                            _pt["y"] + 20, _pt["x"] + _lw / 2,
+                            _pt["y"] + 40, _c.get("label", "")))
+            _sw = len(_c.get("sub", "")) * _W_SUB_N
+            _nboxes.append(("cpt-sub", _c["id"], _pt["x"] - _sw / 2,
+                            _pt["y"] + 34, _pt["x"] + _sw / 2,
+                            _pt["y"] + 54, _c.get("sub", "")))
+            _ncircs.append((_c["id"], _pt["x"], _pt["y"], 26, 11))
+        for (_cid, _cx, _cy, _hr, _cr) in _ncircs:
+            if _cx - _hr < 0 or _cx + _hr > _NW \
+                    or _cy - _hr < 0 or _cy + _hr > _NH:
+                _r16_ok = False
+                _r16_detail.append(f"narrow node circle out of viewBox: "
+                                   f"{_cid} at ({_cx},{_cy}) r={_hr}")
+        for _b in _nboxes:
+            if _b[2] < 0 or _b[4] > _NW or _b[3] < 0 or _b[5] > _NH:
+                _r16_ok = False
+                _r16_detail.append(f"narrow label out of viewBox: {_b[0]} "
+                                   f"{_b[1]} {_b[6]!r} x[{_b[2]:.0f},{_b[4]:.0f}] "
+                                   f"y[{_b[3]:.0f},{_b[5]:.0f}]")
+        for _i in range(len(_nboxes)):
+            for _j in range(_i + 1, len(_nboxes)):
+                _a, _b = _nboxes[_i], _nboxes[_j]
+                if _a[1] == _b[1]:
+                    continue
+                if _a[2] < _b[4] and _b[2] < _a[4] \
+                        and _a[3] < _b[5] and _b[3] < _a[5]:
+                    _r16_ok = False
+                    _r16_detail.append(f"narrow label overlap: {_a[0]} "
+                                       f"{_a[1]} {_a[6]!r} vs {_b[0]} "
+                                       f"{_b[1]} {_b[6]!r}")
+        def _nbox_circle(_b, _cx, _cy, _r):
+            _nx = max(_b[2], min(_cx, _b[4]))
+            _ny = max(_b[3], min(_cy, _b[5]))
+            return (_nx - _cx) ** 2 + (_ny - _cy) ** 2 < _r ** 2
+        for _b in _nboxes:
+            for (_cid, _cx, _cy, _hr, _cr) in _ncircs:
+                if _cid == _b[1]:
+                    continue
+                if _nbox_circle(_b, _cx, _cy, _hr):
+                    _r16_ok = False
+                    _r16_detail.append(f"narrow label on node: {_b[0]} "
+                                       f"{_b[1]} {_b[6]!r} overlaps node "
+                                       f"{_cid} hit r={_hr}")
+        def _nseg_hits_box(_x1, _y1, _x2, _y2, _bx0, _by0, _bx1, _by1):
+            _dx, _dy = _x2 - _x1, _y2 - _y1
+            _t0, _t1 = 0.0, 1.0
+            for _p, _q in ((-_dx, _x1 - _bx0), (_dx, _bx1 - _x1),
+                           (-_dy, _y1 - _by0), (_dy, _by1 - _y1)):
+                if _p == 0:
+                    if _q < 0:
+                        return False
+                else:
+                    _t = _q / _p
+                    if _p < 0:
+                        _t0 = max(_t0, _t)
+                    else:
+                        _t1 = min(_t1, _t)
+                    if _t0 > _t1:
+                        return False
+            return True
+        _nedge_boxes = []
+        for _e in edges:
+            if not isinstance(_e, list) or len(_e) < 6:
+                continue
+            _a = _npos.get(_e[0])
+            _b = _npos.get(_e[1])
+            if _a is None or _b is None:
+                continue
+            _ep = _nep.get(f"{_e[0]}->{_e[1]}") or [0.5, 0, -10]
+            _frac = _ep[0] if isinstance(_ep[0], (int, float)) else 0.5
+            _ox = _ep[1] or 0
+            _oy = _ep[2] if isinstance(_ep[2], (int, float)) else -10
+            _lx = _a["x"] + (_b["x"] - _a["x"]) * _frac + _ox
+            _ly = _a["y"] + (_b["y"] - _a["y"]) * _frac + _oy
+            # Narrow label text: the NARROW_EDGE_LABEL abbreviation
+            # where the generator emitted one (the 201-unit
+            # "modern telling uses" has no valid portrait
+            # placement), else the desktop e[2] text.
+            _ltxt = _nlab.get(f"{_e[0]}->{_e[1]}") or str(_e[2])
+            _lw = len(_ltxt) * _W_EDGE_N
+            _eb = (_lx - _lw / 2, _ly - 10, _lx + _lw / 2, _ly + 10)
+            _nedge_boxes.append((_e, _eb))
+            if _eb[0] < 0 or _eb[2] > _NW or _eb[1] < 0 or _eb[3] > _NH:
+                _r16_ok = False
+                _r16_detail.append(f"narrow edge label out of viewBox: "
+                                   f"{_e[2]!r} ({_e[0]}->{_e[1]}) at "
+                                   f"({_lx:.0f},{_ly:.0f})")
+            for _b in _nboxes:
+                if _eb[0] < _b[4] and _b[2] < _eb[2] \
+                        and _eb[1] < _b[5] and _b[3] < _eb[3]:
+                    _r16_ok = False
+                    _r16_detail.append(f"narrow edge label {_e[2]!r} "
+                                       f"({_e[0]}->{_e[1]}) overlaps "
+                                       f"{_b[0]} {_b[1]} {_b[6]!r}")
+            for (_cid, _cx, _cy, _hr, _cr) in _ncircs:
+                _r = _cr if _cid in (_e[0], _e[1]) else _hr
+                if _nbox_circle((None, None, _eb[0], _eb[1], _eb[2],
+                                 _eb[3], None), _cx, _cy, _r):
+                    _r16_ok = False
+                    _r16_detail.append(f"narrow edge label {_e[2]!r} "
+                                       f"({_e[0]}->{_e[1]}) on node "
+                                       f"{_cid} r={_r}")
+        for _i in range(len(_nedge_boxes)):
+            for _j in range(_i + 1, len(_nedge_boxes)):
+                _ei, _bi = _nedge_boxes[_i]
+                _ej, _bj = _nedge_boxes[_j]
+                if (_bi[0] < _bj[2] and _bj[0] < _bi[2]
+                        and _bi[1] < _bj[3] and _bj[1] < _bi[3]):
+                    _r16_ok = False
+                    _r16_detail.append(f"narrow edge labels overlap: "
+                                       f"{_ei[2]!r} ({_ei[0]}->{_ei[1]}) "
+                                       f"vs {_ej[2]!r} "
+                                       f"({_ej[0]}->{_ej[1]})")
+        for _e, _eb in _nedge_boxes:
+            for _o in edges:
+                if not isinstance(_o, list) or len(_o) < 2 or _o is _e:
+                    continue
+                _oa = _npos.get(_o[0])
+                _ob = _npos.get(_o[1])
+                if _oa is None or _ob is None:
+                    continue
+                if _nseg_hits_box(_oa["x"], _oa["y"], _ob["x"], _ob["y"],
+                                  _eb[0], _eb[1], _eb[2], _eb[3]):
+                    _r16_ok = False
+                    _r16_detail.append(f"narrow edge label {_e[2]!r} "
+                                       f"({_e[0]}->{_e[1]}) crossed by "
+                                       f"line {_o[0]}->{_o[1]}")
+        # Shipped-CSS contract: stage aspect-ratio == viewBox
+        # ratio (no letterbox) and rendered sizes at 390px.
+        _ar = re.search(r"\.graph-stage\{height:auto;aspect-ratio:"
+                        r"(\d+)/(\d+);", html)
+        if not _ar:
+            _r16_ok = False
+            _r16_detail.append("narrow .graph-stage aspect-ratio rule missing")
+        elif (int(_ar.group(1)), int(_ar.group(2))) != (_NW, _NH):
+            _r16_ok = False
+            _r16_detail.append(f"stage aspect-ratio {_ar.group(1)}/"
+                               f"{_ar.group(2)} != narrow viewBox "
+                               f"{_NW}/{_NH} — the stage would letterbox")
+        _css = re.search(r"@media \(max-width:860px\)\{\s*"
+                         r"\.node text\{font-size:([\d.]+)px\}\s*"
+                         r"\.node \.sub\{font-size:([\d.]+)px\}\s*"
+                         r"\.edge-label\{font-size:([\d.]+)px\}", html)
+        if not _css:
+            _r16_ok = False
+            _r16_detail.append("narrow label font-size rules missing")
+        else:
+            _s390 = 348 / _NW
+            _rt = float(_css.group(1)) * _s390
+            _rs = float(_css.group(2)) * _s390
+            _re = float(_css.group(3)) * _s390
+            if _rt < 11 or _rs < 10 or _re < 10:
+                _r16_ok = False
+                _r16_detail.append(f"rendered sizes at 390px below "
+                                   f"target: titles {_rt:.2f}px "
+                                   f"(>=11), subs {_rs:.2f}px (>=10), "
+                                   f"edge labels {_re:.2f}px (>=10)")
+    check("R16 narrow portrait layout (all nodes + labels in the "
+          "narrow viewBox, no overlaps, edge labels clear, stage "
+          "aspect-ratio matches, rendered sizes at 390px)",
+          _r16_ok,
+          "; ".join(_r16_detail) if _r16_detail else
+          f"{len(_npos) if isinstance(_npos, dict) else 0} narrow "
+          f"positions, viewBox "
+          f"{_nvb.get('w') if isinstance(_nvb, dict) else '?'}x"
+          f"{_nvb.get('h') if isinstance(_nvb, dict) else '?'}")
 except Exception as exc:  # the suite fails with a named check, never crashes
     check("suite_error", False, f"{type(exc).__name__}: {exc}")
 

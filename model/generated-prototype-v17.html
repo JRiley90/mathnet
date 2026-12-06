@@ -87,9 +87,10 @@
   .node text{paint-order:stroke;stroke:#020304;stroke-width:3.5px;stroke-linejoin:round}
   .node .hit{fill:rgba(0,0,0,0);pointer-events:all}
   @media (max-width:860px){
-    .node text{font-size:15px}
-    .node .sub{font-size:12px}
-    .edge-label{font-size:13px}
+    .node text{font-size:18px}
+    .node .sub{font-size:16.5px}
+    .edge-label{font-size:16.5px}
+    .graph-stage{height:auto;aspect-ratio:560/928;max-height:92vh}
     .graph-stage{touch-action:pan-y}
     .graph-stage.graph-zoomed{touch-action:none}
     .node{touch-action:none}
@@ -488,21 +489,33 @@ var EDGES = [
 var POS = {"primes": {"x": 290, "y": 170}, "sqrt2": {"x": 545, "y": 170}, "sum": {"x": 775, "y": 300}, "pythagoras": {"x": 290, "y": 430}, "fta": {"x": 545, "y": 430}, "euclid-lemma": {"x": 775, "y": 430}, "bezout": {"x": 545, "y": 300}, "fermat": {"x": 290, "y": 300}, "angle-sum": {"x": 105, "y": 210}, "geom-sum": {"x": 740, "y": 185}};
 var SHORT_LABEL = {"sum": "Sum of the First n Numbers"};
 
+/* Cycle 18b (MN-BL-17): narrow portrait layout data, computed
+   by model/narrow_layout.py from the model (columns by field,
+   rows by level + model order, concepts packed into a top
+   band). Under the 860px breakpoint the graph uses this
+   viewBox + positions so every node is visible at load on a
+   phone; desktop keeps POS/CONCEPTS and the 900x520 viewBox.
+   NARROW_EDGE_LABEL carries narrow-only label abbreviations
+   (full labels stay on desktop). */
+var NARROW_VIEWBOX = {"w": 560, "h": 928};
+var NARROW_POS = {"c-prime": {"x": 121, "y": 60}, "c-div": {"x": 295, "y": 60}, "c-induct": {"x": 455, "y": 60}, "c-contra": {"x": 185, "y": 150}, "c-right": {"x": 395, "y": 150}, "primes": {"x": 175, "y": 250}, "sqrt2": {"x": 175, "y": 365}, "fta": {"x": 175, "y": 480}, "euclid-lemma": {"x": 175, "y": 595}, "bezout": {"x": 175, "y": 710}, "fermat": {"x": 175, "y": 825}, "pythagoras": {"x": 385, "y": 308}, "angle-sum": {"x": 385, "y": 423}, "sum": {"x": 385, "y": 538}, "geom-sum": {"x": 385, "y": 653}};
+var NARROW_EDGE_POS = {"c-prime->primes": [0.02, 0, -25], "c-div->primes": [0.5, 0, -10], "c-div->sqrt2": [0.555, -3, -10], "c-contra->sqrt2": [0.98, -80, 21], "c-contra->primes": [0.77, -100, 51], "c-induct->sum": [0.02, 0, -31], "c-right->pythagoras": [0.03, -5, -26], "sqrt2->pythagoras": [0.64, 0, -10], "c-prime->fta": [0.2, -60, -20], "c-div->fta": [0.95, 16, -10], "sqrt2->fta": [0.85, -80, -10], "fta->euclid-lemma": [0.945, -68, 34], "euclid-lemma->bezout": [0.885, -55, 41], "c-div->bezout": [0.13, 27, -12], "fermat->euclid-lemma": [0.1, -51, -9], "c-prime->fermat": [0.235, -45, -7], "c-div->fermat": [0.445, 16, -11], "c-right->angle-sum": [0.9, -3, -4], "c-induct->geom-sum": [0.965, 0, -10]};
+var NARROW_EDGE_LABEL = {"c-contra->primes": "modern uses"};
 var svg = document.getElementById('graph-svg');
 var NS = "http://www.w3.org/2000/svg";
-/* Cycle 18 (MN-BL-17): narrow-width graph defaults. At 390px the
-   900-unit viewBox renders at ~0.39x, so 12.5px node titles land
-   at ~5px — present but unreadable. Under the 860px breakpoint
-   the CSS raises label sizes (15/12/13px) and the initial view
-   starts zoomed to k=1.95 about the graph centre, so titles
-   render at ~11px without zooming. Desktop keeps {0,0,1}. */
+/* Cycle 18b (MN-BL-17): narrow-width graph defaults. The
+   portrait layout (NARROW_POS above) fits its whole
+   viewBox at k=1 with titles rendering >=11px at 390px,
+   so both layouts start fit-all at {0,0,1}; zoom, pinch
+   and pan work from there. */
 function narrowGraph(){
   return !!(window.matchMedia && window.matchMedia('(max-width:860px)').matches);
 }
 function defaultView(){
-  if (!narrowGraph()) return {x:0, y:0, k:1};
-  var k = 1.95;
-  return {x: 450*(1-k), y: 260*(1-k), k: k};
+  /* Fit-all on both layouts: desktop 900x520, narrow the
+     portrait viewBox (the stage aspect-ratio matches it,
+     so nothing is cropped or letterboxed). */
+  return {x:0, y:0, k:1};
 }
 function maxZoom(){ return narrowGraph() ? 3.0 : 2.2; }
 function ctmScale(){
@@ -512,9 +525,10 @@ function ctmScale(){
 /* Client point -> viewBox point from the svg rect and the
    viewBox meet-letterbox maths (pure; svgPoint prefers the
    CTM inverse where available). */
-function svgPointFromRect(rect, cx, cy){
-  var s = Math.min(rect.width/900, rect.height/520);
-  var ox = (rect.width - 900*s)/2, oy = (rect.height - 520*s)/2;
+function svgPointFromRect(rect, cx, cy, vb){
+  var W = vb ? vb.w : 900, H = vb ? vb.h : 520;
+  var s = Math.min(rect.width/W, rect.height/H);
+  var ox = (rect.width - W*s)/2, oy = (rect.height - H*s)/2;
   return {x: (cx - rect.left - ox)/s, y: (cy - rect.top - oy)/s};
 }
 function svgPoint(cx, cy){
@@ -523,7 +537,8 @@ function svgPoint(cx, cy){
     var p = new DOMPoint(cx, cy).matrixTransform(c.inverse());
     return {x: p.x, y: p.y};
   }
-  return svgPointFromRect(svg.getBoundingClientRect(), cx, cy);
+  var L = graphLayout();
+  return svgPointFromRect(svg.getBoundingClientRect(), cx, cy, {w: L.vbW, h: L.vbH});
 }
 /* Pinch zoom (pure): given the view at pinch start (v0,k0), the
    viewBox point under the initial midpoint (u0), the viewBox
@@ -543,11 +558,25 @@ window.addEventListener('resize', function(){
 });
 var selectedId = null;
 
+/* Cycle 18b: layout selection (pure). Desktop keeps the
+   900x520 viewBox, POS/CONCEPTS positions and the emitted
+   edge-label positions (e[3..5]); narrow switches to the
+   portrait viewBox, NARROW_POS and NARROW_EDGE_POS so
+   every node is visible at load on a phone. */
+function layoutFor(narrow){
+  if (narrow) return {vbW: NARROW_VIEWBOX.w, vbH: NARROW_VIEWBOX.h, pos: NARROW_POS, edgePos: NARROW_EDGE_POS};
+  return {vbW: 900, vbH: 520, pos: null, edgePos: null};
+}
+function graphLayout(){ return layoutFor(narrowGraph()); }
 function nodePos(id){
+  var L = graphLayout();
+  if (L.pos && L.pos[id]) return L.pos[id];
   for (var i=0;i<CONCEPTS.length;i++) if (CONCEPTS[i].id===id) return CONCEPTS[i];
   return POS[id];
 }
 function renderGraph(){
+  var L = graphLayout();
+  svg.setAttribute("viewBox", "0 0 " + L.vbW + " " + L.vbH);
   svg.innerHTML = "";
   var g = document.createElementNS(NS,"g");
   g.setAttribute("transform","translate("+view.x+","+view.y+") scale("+view.k+")");
@@ -575,10 +604,11 @@ function renderGraph(){
     line.setAttribute("class","edge"+((visible[e[0]]&&visible[e[1]])?"":" dim"));
     g.appendChild(line);
     var t=document.createElementNS(NS,"text");
-    var frac=(typeof e[3]==="number")?e[3]:0.5, ox=e[4]||0, oy=(typeof e[5]==="number")?e[5]:-6;
+    var ep = L.edgePos ? (L.edgePos[e[0]+"->"+e[1]] || [0.5,0,-10]) : [e[3],e[4],e[5]];
+    var frac=(typeof ep[0]==="number")?ep[0]:0.5, ox=ep[1]||0, oy=(typeof ep[2]==="number")?ep[2]:-6;
     t.setAttribute("x", a.x+(b.x-a.x)*frac + ox); t.setAttribute("y", a.y+(b.y-a.y)*frac + oy);
     t.setAttribute("text-anchor","middle"); t.setAttribute("class","edge-label"+((visible[e[0]]&&visible[e[1]])?"":" dim"));
-    t.textContent=e[2]; g.appendChild(t);
+    t.textContent = (L.edgePos && NARROW_EDGE_LABEL[e[0]+"->"+e[1]]) || e[2]; g.appendChild(t);
     var hit=document.createElementNS(NS,"line");
     hit.setAttribute("x1",a.x); hit.setAttribute("y1",a.y);
     hit.setAttribute("x2",b.x); hit.setAttribute("y2",b.y);
@@ -780,7 +810,7 @@ function onNodeClick(id, isTheorem){
   }
 }
 function startNodeDrag(ev, id){
-  var pt0 = POS[id]; if (!pt0) return;
+  var pt0 = nodePos(id); if (!pt0) return;
   dragState = {id: id, startX: ev.clientX, startY: ev.clientY,
                origX: pt0.x, origY: pt0.y, moved: false};
   hideNodePreview();
@@ -796,18 +826,20 @@ function moveNodeDrag(clientX, clientY){
   var dx = clientX - dragState.startX, dy = clientY - dragState.startY;
   if (Math.abs(dx) + Math.abs(dy) > 4) dragState.moved = true;
   if (!dragState.moved) return;
-  /* client px -> graph units: the svg scales 900 viewBox units across
-     its displayed width, and the inner <g> adds the zoom factor. */
+  /* client px -> graph units: the svg scales the active
+     viewBox units across its displayed width, and the
+     inner <g> adds the zoom factor. */
   var ctm = svg.getScreenCTM(), scale = 0;
   if (ctm && ctm.a) scale = ctm.a * view.k;
   if (!scale){
     var r = svg.getBoundingClientRect();
-    if (r.width) scale = (r.width / 900) * view.k;
+    if (r.width) scale = (r.width / graphLayout().vbW) * view.k;
   }
   if (!scale) return;
-  var nx = Math.max(20, Math.min(880, dragState.origX + dx / scale));
-  var ny = Math.max(20, Math.min(500, dragState.origY + dy / scale));
-  POS[dragState.id] = {x: Math.round(nx), y: Math.round(ny)};
+  var L = graphLayout();
+  var nx = Math.max(20, Math.min(L.vbW - 20, dragState.origX + dx / scale));
+  var ny = Math.max(20, Math.min(L.vbH - 20, dragState.origY + dy / scale));
+  (L.pos || POS)[dragState.id] = {x: Math.round(nx), y: Math.round(ny)};
   renderGraph();
 }
 function endNodeDrag(){

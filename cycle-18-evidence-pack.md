@@ -1,84 +1,99 @@
 
 ========================================================================
-PART 0 — CYCLE 18 EVIDENCE PACK: WHAT THIS IS
+PART 0 — CYCLE 18 + 18b EVIDENCE PACK: WHAT THIS IS
 ========================================================================
 
-MATHNET — Cycle 18 Evidence Pack (slim pack, Gemini Cycle 18 (e);
-fix cycle). Assembled 6 Dec 2026. Repo head b8d98756 (Cycle 16
-workflow commit; CI is no-arg). Live artifact: v16 (deployed
-6 Dec 2026 ~08:57am). NOTHING in this cycle has been pushed; no CI
-run exists for Cycle 18 yet — do NOT claim CI passes. The parent
-uploads ONCE (cycle-18-log.md §10.1, 26 content paths), observes
-CI, runs the live check (interactivity + scrolled 390px + touch),
-then Jake's deploy yes. Wave 2 follows (Gemini (f)).
+MATHNET — Cycle 18 Evidence Pack (slim pack; FINAL state after
+Cycle 18b). Assembled 6 Dec 2026. Repo head d2b2b96b (the Cycle 18
+content push; CI run #20 GREEN for Cycle 18). Live artifact: v16
+(deployed 6 Dec 2026 ~08:57am); the v17 artifact build is shipped
+but NOT shared — the public link still serves v16. Cycle 18b has
+NOT been pushed: no CI run exists for 18b — do NOT claim CI passes
+for 18b. The parent re-pushes ONCE (cycle-18-log.md §14.5, 12
+content paths vs d2b2b96b), observes CI, re-runs the live 390px
+check (scrolled capture + real touch test), then Jake's deploy
+yes. Wave 2 follows.
 
-CYCLE 18 RESULT: the UI-filter bug from the Cycle 18 verdict (a)
-is FIXED (MN-THM-000010.field "Algebra" -> "Algebra & series";
-model re-chained ONCE from the Cycle 16 base: chain 103 -> 117,
-cumulative 18f05a21e96c -> 0479abc468f0, model SHA
-00541f6c16cf...). The parity check (d)1 is implemented as R15 and
-break-proven. The v16 live-check defects are fixed: hover-preview
-clip (measured placement; old formula reproduced clipping at
-left=-91) and edge-label crowding (EDGE_POS retuned to zero hard
-violations under desktop + mobile metrics; node-text halo; R13
-extended). MN-BL-17 mobile graph usability is IMPLEMENTED, live
-re-verify pending (not done). v17 rebuilt: 125,314 bytes, SHA
-64dfef8d6cd3...; run_all_checks.py PRE-FLIGHT OK (7/7). Counts
-unchanged: 10/18/11/12/19/30/8. No Lean change, no pipeline run.
+CYCLE 18 RESULT (detail cycle-18-log.md §§1-13): the UI-filter
+bug from the Cycle 18 verdict (a) FIXED (MN-THM-000010.field
+"Algebra" -> "Algebra & series"; model re-chained ONCE from the
+Cycle 16 base: chain 103 -> 117, cumulative 18f05a21e96c ->
+0479abc468f0, model SHA 00541f6c16cf...). Parity check (d)1
+implemented as R15, break-proven. v16 live-check defects fixed:
+hover-preview clip (measured placement) and edge-label crowding
+(EDGE_POS retune, halo, R13 (i)/(ii)). Counts 10/18/11/12/19/30/8.
 
-STEP 0 (Gemini's claim verified on disk first): TRUE on all
-points — MN-THM-000010.field was "Algebra"; MN-THM-000003.field
-"Algebra & series"; both filter selects offer "Algebra & series"
-and not "Algebra"; exact-equality filtering hid geom-sum.
-`discipline` ("algebra") is not the filter key and is untouched.
+CYCLE 18b RESULT (detail cycle-18-log.md §14): the post-upload
+390px inspection found the Cycle 18 narrow view (k=1.95 centred)
+cropped 11 of 15 nodes off-screen at 390px (incl. angle-sum
+x=105, geom-sum x=740) inside a ~201px letterboxed band. 18b
+replaces it with a portrait narrow layout computed from the model
+(model/narrow_layout.py): viewBox 560x928, columns by field, rows
+by level + model order, concepts packed into a top band; stage
+aspect-ratio 560/928 (577px at 390px, no letterbox); fit-all
+default view on both layouts; rendered sizes at 390px titles
+11.19px / subs 10.25px / edge labels 10.25px; ALL 15 nodes
+visible at load. Narrow edge labels tuned to hard=0 under R16 +
+PIL metrics (one narrow-only abbreviation: "modern uses" for
+"modern telling uses", search-proven, PART 5). New R16 verifies
+the narrow geometry (break-proven, PART 7). v17 rebuilt:
+128,130 bytes, SHA 6a644a57a77b...; run_all_checks.py PRE-FLIGHT
+OK (7/7). Desktop presentation byte-unchanged (POS/CONCEPTS/
+EDGE_POS, 900x520, 12.5/10/10.5px). NO model change in 18b (no
+regeneration, no pipeline run, latest.json untouched). MN-BL-17:
+"portrait re-layout implemented, live re-verify pending" — NOT
+done until the live touch check passes. Honest limit: no DOM
+test on this VM.
 
-VERDICT DISPOSITION (detail in cycle-18-log.md §2):
-- (a) PASS WITH CHANGES: field bug FIXED (PART 2). Admissions
-  otherwise verified; the re-chain preserves chain 117 + prev pin
-  18f05a21e96c + the run record.
+CYCLE 18 VERDICT DISPOSITION (detail cycle-18-log.md §2):
+- (a) PASS WITH CHANGES: field bug FIXED (PART 2).
 - (b) PASS: no action; live DOM check is the parent's step.
-- (c) PASS: no action (run_all_checks label R0-R15, PART 4).
+- (c) PASS: no action.
 - (d)1 parity check: FIXED as R15 (PART 3), break-proven (PART 7).
 - (d)2 T4c accent/name variants: noted, not changed (backlog).
 - (d)3 R12 substring vs verbatim axiom list: noted, not changed
   (backlog).
 - (e) slim packs standard: this pack.
-- (f) order: fixes first (this pack), upload once, CI, live
-  check, deploy; Wave 2 after.
+- (f) order: fixes first, upload once, CI, live check, deploy;
+  Wave 2 after. (18b inserted after the live 390px check found
+  the crop; the order otherwise stands.)
 
 SLIM-PACK RULE: full files for new/heavily-rewritten
-(build_prototype.py + test_prototype.py PART 3; cycle18-work
-scripts PART 5; break scripts PART 7; the log PART 1). Small
-edits are diff -u + SHA-256 pins on both sides (PART 4;
-before-states reconstructed and SHA-verified against the Cycle 17
-pack pins). The model is evidenced at record granularity
-(PART 2) — the Cycle 18 delta vs the Cycle 17 pack's model is
-one field value + 3 history reasons + chain; the full model file
-is in the §10 upload list. generated-prototype-v17.html is pinned
-by SHA-256 + size with suite evidence (PART 6) — the generator
+(build_prototype.py + test_prototype.py + narrow_layout.py
+PART 3; cycle18-work + cycle18b-work scripts PART 5; break
+scripts PART 7; the log PART 1). Small edits are diff -u +
+SHA-256 pins on both sides (PART 4; before-states are the
+cycle18b-work/pre-cycle18b-* snapshots, pinned in
+pre-cycle18b-shas.txt). The model is evidenced at record
+granularity (PART 2). generated-prototype-v17.html is pinned by
+SHA-256 + size with suite evidence (PART 6) — the generator
 (PART 3) + model pin reproduce it; check_committed_html FRESH
 proves the committed HTML matches. Unchanged files are pinned by
 SHA with pointers to the Cycle 17 pack (PART 8). Suite outputs
 are fresh and verbatim (PARTS 6-7).
 
-FILE INVENTORY (changed this cycle; SHA-256 of the current file):
-- model/mathnet-model-v1.json     00541f6c16cffce82e94a3c8209d9d38742866646a03173df459cd2152469eff  (PART 2 record evidence)
-- model/chain-anchor.json         c173ea82378adc027a9c72fe83b6bcaa04a2e22f4b7a24fd17371f32d3a1cf21  (full PART 2)
-- model/build_prototype.py        d0768525bf22c145b88c88f2239c2edf3d80d6c2ec2bf7c3957675441f6a24ac  (full PART 3)
-- model/test_prototype.py         fe9ad5b6f24724157e359d12941a68f492123cd8d8b9a500857230c50a4d5593  (full PART 3)
-- model/generated-prototype-v17.html 64dfef8d6cd37b6f90f0b9a1f5d2ea2bf995bc3564240190d095dcfe9f4f9545  (pin + evidence PART 6)
-- run_all_checks.py               5073493acac62695a5972834c615f184b6b23ed27e681b7d13504b61f50c1275  (diff PART 4)
-- backlog.md                      15ee1bfa460d40098711002ef07acb6ffbb2be02e98804c301635837d09cac8e  (diff PART 4)
-- cycle-18-log.md                 98255aeca7b20fffd50323ff30ea675eb44b6a5ccde4d3453e14e9e37dcb2e30  (full PART 1, NEW)
-- cycle18-work/apply_field_fix.py 62947fd2c723742e28a1942364ea85cbbe762a6ebc558920be7c9aaa04afd6c8  (full PART 5, NEW)
-- cycle18-work/analyze_labels.py  c13631714deffdda4d9bc2838deb6b0c0b1f378980f1877d5d906ad4ac39ebed  (full PART 5, NEW)
-- cycle18-work/search_edge_pos.py 548f0a7a5a623b87de89b32378c8beed4118659da17d03eb2241e204bfb6ebba  (full PART 5, NEW)
+FILE INVENTORY (changed in Cycle 18/18b; SHA-256 of current file):
+- model/mathnet-model-v1.json     00541f6c16cffce82e94a3c8209d9d38742866646a03173df459cd2152469eff  (PART 2; unchanged in 18b)
+- model/chain-anchor.json         c173ea82378adc027a9c72fe83b6bcaa04a2e22f4b7a24fd17371f32d3a1cf21  (full PART 2; unchanged in 18b)
+- model/build_prototype.py        8210657de35014cae879fddad2080de110b289e734181aba7ea731e21885fd77  (full PART 3)
+- model/test_prototype.py         b3ced9a05a0b07ea3fc631f44de7af8623babb98a736a1d41a31ebe7d9dbe4c4  (full PART 3)
+- model/narrow_layout.py          e950e3e48f1f999a4d32a9ea3e5b29f9d9dd2eb87595894230f65d4c651d4a2e  (full PART 3, NEW in 18b)
+- model/generated-prototype-v17.html 6a644a57a77b4f2be0be2eb32cea8c2d7b6de311083f805184ef2672c74e051d  (pin + evidence PART 6)
+- run_all_checks.py               c0b17ed0fec704a82c953c0006aae0e0829fdf99ff8aa2bfe9ecddff4f89a2de  (diff PART 4)
+- backlog.md                      5afc5c39c85c77f92324ac1e60a8585a8832fca1bb45a3e027ee98286d254eec  (diff PART 4)
+- cycle-18-log.md                 39c666fe39036407d35759ff13903930134904ab88eca313e677792ec661138b  (full PART 1, incl. §14)
+- cycle18-work/apply_field_fix.py 62947fd2c723742e28a1942364ea85cbbe762a6ebc558920be7c9aaa04afd6c8  (full PART 5)
+- cycle18-work/analyze_labels.py  c13631714deffdda4d9bc2838deb6b0c0b1f378980f1877d5d906ad4ac39ebed  (full PART 5)
+- cycle18-work/search_edge_pos.py 548f0a7a5a623b87de89b32378c8beed4118659da17d03eb2241e204bfb6ebba  (full PART 5)
+- cycle18b-work/search_narrow_edge_pos.py e093dd50933a71b4d266a3f01b2e6902fdec1b42198689305de7b77d2a934c20  (full PART 5, NEW)
+- cycle18b-work/diagnose_stuck.py 47774ff26f9e9a9e3d8f5452d8c91c710a61fd2b99dfe470459fcc6f3601bb9d  (full PART 5, NEW)
+- cycle18b-work/analyze_narrow_labels.py f8d91b36e63fba91ca4ba207935c2b8a0465b1243baf758ffeb3215bde417811  (full PART 5, NEW)
 - cycle18-work/build_pack.py      (this builder; SHA in PART 5 header note)
 
 ========================================================================
-PART 1 — cycle-18-log.md (full)
+PART 1 — cycle-18-log.md (full, incl. §14 Cycle 18b)
 ========================================================================
------ BEGIN FILE cycle-18-log.md (sha256 98255aeca7b20fffd50323ff30ea675eb44b6a5ccde4d3453e14e9e37dcb2e30) -----
+----- BEGIN FILE cycle-18-log.md (sha256 39c666fe39036407d35759ff13903930134904ab88eca313e677792ec661138b) -----
 # MATHNET — Cycle 18 Log
 
 **Date:** 6 Dec 2026, ~09:05–09:20am (implementation agent).
@@ -557,11 +572,222 @@ Doc: see the CYCLE 18 FIXES COMPLETED record in the shared Doc.
 - Unchanged in Cycle 18: VerifyClassics.lean, pipeline + tests,
   run records, latest.json, test_model.py,
   check_committed_html.py, workflow, spec, template.
+
+## 14. Cycle 18b addendum — mobile graph portrait re-layout (6 Dec 2026)
+
+Cycle 18b is a disk-only fix round on top of the uploaded Cycle 18
+state (repo head d2b2b96b, CI run #20 green). Generator only; no
+model change, no regeneration, no pipeline re-run, nothing pushed
+or deployed by this round. The re-push, CI check and live 390px
+re-check follow under the parent, then Jake's deploy yes.
+
+### 14.1 What the post-upload inspection found
+
+The 390px inspection of the v17 build (parent, after the Cycle 18
+upload) found the MN-BL-17 zoom fix wrong in one important way.
+The narrow default view (k=1.95 centred on the desktop 900×520
+layout) made on-screen labels readable (~11px) but silently
+CROPPED the graph: 11 of 15 nodes started off-screen at 390px,
+including both new theorems (angle-sum x=105, geom-sum x=740).
+The ~201px rendered graph band also still letterboxed inside the
+fixed 520px stage (~160px empty top/bottom). A phone user had to
+pan to discover most of the graph existed — the opposite of the
+"readable at a glance" goal in MN-BL-17.
+
+### 14.2 The fix (generator step 17 + model/narrow_layout.py)
+
+All scoped under the existing 860px breakpoint. Desktop view
+{x:0,y:0,k:1}, desktop POS/CONCEPTS, desktop EDGE_POS and desktop
+label sizes (12.5/10/10.5px) are byte-unchanged; R13 still
+verifies desktop exactly as before.
+
+**Layout rule (model/narrow_layout.py, new file — the single
+source of the narrow layout; imported by the generator, which
+asserts its node-geometry verification is clean or fails the
+build loudly).** The narrow layout is computed from the same
+model data as the desktop graph, never hand-maintained:
+
+- Theorems: columns by field — Number theory → column 0,
+  Geometry / Algebra & series → column 1; a field with no
+  column mapping (e.g. Wave 2's Combinatorics) falls back to
+  the currently shorter column, ties to column 1. Rows within a
+  column by (pathway level, model order). Result: left column
+  primes, sqrt2, fta, euclid-lemma, bezout, fermat (chain-
+  adjacent); right column pythagoras, angle-sum, sum, geom-sum.
+- Geometry: viewBox width 560, columns at x=175/385, row pitch
+  115, right column staggered +58. Concepts: affinity = majority
+  column of theorem neighbours (ties/none → 0), sorted by
+  (affinity, model order), first-fit packed by label width into
+  top-band rows (row pitch 90 from y=60): row A c-prime (121,60),
+  c-div (295,60), c-induct (455,60); row B c-contra (185,150),
+  c-right (395,150). First theorem row centre = last concept row
+  + 100. Resulting viewBox: **560×928** (portrait, aspect 0.603).
+- Wave 2 theorems land by the same rule (column by field or the
+  shorter-column fallback, row by level + model order); a title
+  too wide for its column fails the generator's node-geometry
+  assertion instead of shipping broken.
+
+**Stage + view.** Under 860px `.graph-stage` is now
+`height:auto; aspect-ratio:560/928; max-height:92vh` — at 390px
+(348px stage width) the stage is 577px tall and the viewBox
+fills it exactly: no letterbox, no 201px band. (max-height only
+binds on short/wide screens, where meet-letterboxing keeps
+everything visible.) The narrow default view is fit-all
+{x:0,y:0,k:1} on BOTH layouts — the k=1.95 crop is gone; Reset
+returns to the fit-all narrow view under 860px. Narrow fonts
+18/16.5/16.5px render at 390px (scale 348/560 = 0.6214) as:
+**titles 11.19px (≥11), subs 10.25px (≥10), edge labels 10.25px
+(≥10)**. Theorem tap diameter 42.3px, concept 32.3px (hit
+radii 34/26 kept; the whole node group incl. label text is
+clickable). ALL 15 nodes are visible at load without panning.
+
+**Layout switching.** `layoutFor(narrow)` (pure) selects
+{900×520, POS/CONCEPTS, desktop edge positions} or
+{NARROW_VIEWBOX, NARROW_POS, NARROW_EDGE_POS}; `graphLayout()`
+feeds nodePos, renderGraph (which sets the svg viewBox),
+svgPoint (via the viewBox-aware `svgPointFromRect`, desktop
+default preserved), and node drag (read/write/clamp follow the
+active layout; narrow drags write NARROW_POS, session-only like
+desktop POS drags). The breakpoint-resize handler already reset
+view + re-rendered; it now switches layouts cleanly both ways.
+Kept untouched: pinch zoom (pinchView unchanged, narrow kMax
+3.0), 1:1 pan, zoom buttons, node drag incl. touch, click
+highlight, edge click, hover-preview clamp, edge-label halo,
+panel scrollIntoView on tap, scroll pass-through (`graph-zoomed`
+now compares against the fit-all k=1), and the side-panel hint
+"Tap any glowing node" — accurate again with all nodes visible.
+
+**Edge labels.** Narrow edge-label positions were tuned by
+coordinate descent (cycle18b-work/search_narrow_edge_pos.py)
+under BOTH metric sets (R16 char widths AND PIL DejaVu):
+final **hard=0** (no label-label overlaps, no label-line
+crossings, labels in viewBox, clear of node boxes and circles),
+soft=104.56. One label needed a narrow-only abbreviation:
+MN-DEP-000005's "modern telling uses" (201 units) has no valid
+portrait placement near its short c-contra→primes line — proven
+by search (best single-edge move over the full coarse grid
+still violated; cycle18b-work/diagnose_stuck.py is the audit
+trail). Narrow shows "modern uses" (117 units, accurate
+shorthand, recorded in narrow_layout.NARROW_LABEL_OVERRIDES —
+add an entry only with the same search evidence); desktop keeps
+the full label; the edge-info panel carries relationship +
+source either way.
+
+**Verification.** New **R16** in test_prototype.py verifies the
+shipped narrow geometry the way R13 verifies desktop: every
+node positioned, hit circles + label boxes inside the narrow
+viewBox (with the fit-all default view this is the
+all-nodes-visible proof), no label overlap, no label on another
+node's hit circle, edge labels in viewBox and clear of node
+labels, hit circles, endpoint cores, each other and other
+lines; plus the shipped-CSS contract (stage aspect-ratio ==
+viewBox ratio; rendered sizes ≥11/≥10/≥10px at 390px).
+Independent cross-check: cycle18b-work/analyze_narrow_labels.py
+on the shipped HTML — **CLEAN under both R16 and PIL metrics**
+(node violations 0, edge-label violations 0, (i) overlaps 0,
+(ii) crossings 0). Class (iii) node-label line crossings: 102
+under both metrics, record only (incident lines start at the
+node by construction; the paint-order halo masks them — the
+accepted residual class, as on desktop). Through-core lines:
+9 (record only; lines draw before nodes, circles cover them;
+fermat→euclid-lemma passes through bezout's centre — the
+single-column chain span, unavoidable with euclid-lemma's
+chain degree 3).
+
+### 14.3 Test results
+
+- Rebuild: **generated-prototype-v17.html 128,130 bytes, SHA-256
+  6a644a57a77b4f2be0be2eb32cea8c2d7b6de311083f805184ef2672c74e051d**
+  (was 125,314 bytes, 64dfef8d…). Generator step 13 suite PASS
+  R0–R16 incl. new R16 ("15 narrow positions, viewBox 560x928").
+  Preserved, verified on the shipped file: "Ten records" hero,
+  counts 10/18/19, geom-sum field "Algebra & series" ×2 and
+  bare `"field": "Algebra"` ×0 (R15 PASS), desktop viewBox
+  default 900×520, desktop POS/EDGES unchanged, "modern telling
+  uses" still on desktop, k=1.95 gone, hint text unchanged.
+  latest.json untouched (SHA c83c34f963fd… before and after);
+  model + anchor untouched (SHA 00541f6c16cf… / c173ea82378a…,
+  the Cycle 18 pins).
+- `run_all_checks.py --base-model
+  cycle17-work/base-model-cycle16.json --base-anchor
+  cycle17-work/base-anchor-cycle16.json` → **PRE-FLIGHT OK: all
+  7 checks passed** (run_all_checks label updated R0-R15 →
+  R0-R16).
+- Break tests (cycle18b-break-scripts/, NOT in repo):
+  break_r16_narrow.py — **ALL CAUGHT** (control passes R13+R16;
+  5 narrow mutations each FAIL R16 with the expected needle
+  while R13 still passes: fta label out of viewBox,
+  bezout/euclid-lemma label collision, sqrt2→fta edge label on
+  a label zone, aspect-ratio tampered, title font shrunk below
+  11px rendered). test_narrow_layout.js (Node) — **ALL PASS**
+  (layoutFor both ways, fit-all defaultView, all-15-visible
+  incl. angle-sum + geom-sum, rendered sizes 11.19/10.25/10.25px,
+  aspect-ratio == viewBox, 577px stage, nodePos both layouts,
+  resize switching, narrow svgPoint exact, desktop svgPoint
+  unchanged, label abbreviation).
+- Cycle 18 break tests re-run: break_parity.py ALL CAUGHT,
+  break_r13_labels.py ALL CAUGHT, break_field_fix.py ALL
+  CAUGHT, test_preview_placement.js ALL PASS.
+  test_mobile_graph.js: pinch + svgPoint + desktop assertions
+  still PASS; its 3 narrow-defaultView assertions FAIL by
+  design (they assert the k=1.95 cropped view and its 15px-font
+  size formula — superseded by test_narrow_layout.js; recorded
+  here, not silently dropped).
+
+### 14.4 Honest limits
+
+- **No DOM test on this VM** (no headless browser): R11
+  node --check + R16 geometry + pure-function Node tests + the
+  PIL/R16 label analysis are the strongest checks done. The
+  live 390px re-check (scrolled capture + real touch test:
+  pinch, 1:1 pan, scroll pass-through, panel scroll,
+  all-15-visible) is the parent's post-re-upload step.
+  MN-BL-17 therefore stays "portrait re-layout implemented,
+  live re-verify pending" — NOT done.
+- R16 geometry is at the fit-all default view in viewBox
+  coordinates; pinch/pan/drag behaviour at other zooms is
+  covered by the Node pure-function tests, not by a rendered
+  check.
+- 9 through-core lines and 102 class-(iii) node-label crossings
+  remain (accepted residual class, halo-masked, recorded
+  above) — not eliminated.
+- The narrow "modern uses" abbreviation is a real (if minor)
+  information difference between narrow and desktop edge
+  labels; the full label + relationship + source remain one
+  tap away in the edge-info panel.
+
+### 14.5 Re-push path list (changed files only vs commit d2b2b96b)
+
+Content-only push; workflow untouched (no-arg). Break scripts
+and pre-cycle18b snapshots stay out of the repo, per established
+practice.
+
+1. model/build_prototype.py (step 17 + NARROW_EDGE_POS table)
+2. model/test_prototype.py (R16 + R14 fragments)
+3. model/narrow_layout.py (NEW — layout rule + verification)
+4. model/generated-prototype-v17.html (128,130 bytes,
+   SHA 6a644a57…)
+5. run_all_checks.py (label R0-R15 → R0-R16)
+6. backlog.md (MN-BL-17 → portrait re-layout implemented)
+7. cycle-18-log.md (this §14 addendum)
+8. cycle-18-evidence-pack.md (regenerated to final state)
+9. cycle18-work/build_pack.py (18b pack sections)
+10. cycle18b-work/search_narrow_edge_pos.py
+11. cycle18b-work/diagnose_stuck.py
+12. cycle18b-work/analyze_narrow_labels.py
+
+Unchanged in Cycle 18b: model/mathnet-model-v1.json,
+model/chain-anchor.json, VerifyClassics.lean, pipeline + tests,
+run records, latest.json, test_model.py, check_committed_html.py,
+workflow, spec, template, desktop graph data (POS/CONCEPTS/
+EDGE_POS) and desktop CSS.
 ----- END FILE cycle-18-log.md -----
 
 ========================================================================
 PART 2 — Model evidence (record granularity) + anchor
 ========================================================================
+CYCLE 18b MODEL STATE: UNCHANGED. Model SHA-256 00541f6c16cffce82e94a3c8209d9d38742866646a03173df459cd2152469eff and anchor SHA-256 c173ea82378adc027a9c72fe83b6bcaa04a2e22f4b7a24fd17371f32d3a1cf21 are the Cycle 18 pins (model 00541f6c16cf..., anchor c173ea82378a...); no regeneration, no pipeline run, latest.json untouched (SHA c83c34f963fdcd20b0adc52024fca722465962a2008e16ad3787fe6bc135479d).
+
 Cycle 18 model delta vs the Cycle 17 final model (cycle18-work/pre-cycle18-model.json, the Cycle 17 pack's model):
 - model SHA-256: c37482ea3aab147de324fc80aa629562ab33968860f168416e898374ad883ea1 -> 00541f6c16cffce82e94a3c8209d9d38742866646a03173df459cd2152469eff
 - anchor SHA-256: 8279abab2053f2413b3fb9590114cde1d94964e05649f78d7c4ced27f2b6a3ff -> c173ea82378adc027a9c72fe83b6bcaa04a2e22f4b7a24fd17371f32d3a1cf21
@@ -638,9 +864,9 @@ Cycle 18 model delta vs the Cycle 17 final model (cycle18-work/pre-cycle18-model
 ----- END FILE model/chain-anchor.json -----
 
 ========================================================================
-PART 3 — Generator + HTML suite (full; heavily rewritten)
+PART 3 — Generator + HTML suite + narrow layout (full; heavily rewritten)
 ========================================================================
------ BEGIN FILE model/build_prototype.py (sha256 d0768525bf22c145b88c88f2239c2edf3d80d6c2ec2bf7c3957675441f6a24ac) -----
+----- BEGIN FILE model/build_prototype.py (sha256 8210657de35014cae879fddad2080de110b289e734181aba7ea731e21885fd77) -----
 #!/usr/bin/env python3
 """MATHNET Step 1 — build_prototype.py.
 
@@ -724,6 +950,18 @@ Rules:
     zoom, invisible node tap targets, 1:1 pan tracking, page-scroll
     pass-through at default zoom, and the detail panel scrolls into
     view on node tap. Output stays v17 (rebuilt, new SHA).
+  * Cycle 18b: the Cycle 18 centred initial zoom made narrow labels
+    readable but silently cropped the graph (11 of 15 nodes
+    off-screen at 390px) and letterboxed inside the 520px stage.
+    Step 17 replaces it with a portrait re-layout under the 860px
+    breakpoint: a narrow viewBox + rule-derived node positions
+    (model/narrow_layout.py — columns by field, rows by level,
+    concepts packed into a top band), tuned narrow edge-label
+    positions, and a stage aspect-ratio matching the narrow
+    viewBox, so at 390px every node is visible at load with
+    titles >=11px and no letterbox. Desktop layout, positions and
+    label sizes are unchanged. R16 verifies the narrow geometry
+    the way R13 verifies desktop. Output stays v17 (rebuilt).
 """
 import datetime
 import hashlib
@@ -1897,6 +2135,236 @@ patch_once("  highlightId = (highlightId === id) ? null : id;\n"
            "  }",
            "C18-PANEL-SCROLL")
 
+# ---- 17. Cycle 18b: narrow portrait re-layout (MN-BL-17 follow-up) ----
+# The 390px inspection of the Cycle 18 build found the centred
+# initial zoom (k=1.95) crops the graph: 11 of 15 nodes start
+# off-screen at 390px (including both Cycle 17 theorems) and the
+# ~201px graph band letterboxes inside the fixed 520px stage.
+# Step 17 gives the narrow breakpoint its own portrait layout:
+#   * positions + viewBox computed by model/narrow_layout.py from
+#     the model (columns by field, rows by (level, model order),
+#     concepts packed first-fit into a top band; a field outside
+#     the column map falls to the shorter column, so Wave 2
+#     theorems land by rule, not by a hand-maintained copy);
+#   * NARROW_EDGE_POS tuned by cycle18b-work/
+#     search_narrow_edge_pos.py to zero hard violations under R16
+#     char widths AND PIL DejaVu at rounded-up narrow sizes;
+#   * the stage aspect-ratio is emitted from the same viewBox
+#     numbers, so the stage matches the viewBox at every narrow
+#     width (no letterbox, no crop);
+#   * layoutFor()/graphLayout() select the layout; nodePos,
+#     renderGraph (viewBox + edge labels), svgPointFromRect and
+#     the node drag all read the active layout. Desktop keeps
+#     {0,0,1}, POS/CONCEPTS and the emitted edge positions —
+#     byte-identical behaviour above 860px.
+# The build fails loudly if the narrow node geometry has any hard
+# violation (a future title too wide for its column stops the
+# build instead of shipping a clipped phone graph).
+sys.path.insert(0, str(_HERE))
+import narrow_layout as _NL
+_narrow = _NL.compute_narrow_layout(m, short)
+_narrow_bad = _NL.verify_node_geometry(m, _narrow, short)
+assert not _narrow_bad, "NARROW LAYOUT FAIL: " + "; ".join(_narrow_bad)
+# Tuned by cycle18b-work/search_narrow_edge_pos.py (coordinate
+# descent; zero hard violations under R16 + PIL metrics; see
+# cycle-18-log.md §14). Keyed by (from, to) in emitted direction,
+# like EDGE_POS; an untuned future edge falls back to (0.5,0,-10)
+# in the renderer and R16 catches a bad fallback on admission.
+NARROW_EDGE_POS = {
+    ('c-prime', 'primes'): (0.02, 0, -25),  # MN-DEP-000001 'depends on'
+    ('c-div', 'primes'): (0.5, 0, -10),  # MN-DEP-000002 'uses'
+    ('c-div', 'sqrt2'): (0.555, -3, -10),  # MN-DEP-000003 'uses'
+    ('c-contra', 'sqrt2'): (0.98, -80, 21),  # MN-DEP-000004 'proved by'
+    ('c-contra', 'primes'): (0.77, -100, 51),  # MN-DEP-000005 'modern uses'
+    ('c-induct', 'sum'): (0.02, 0, -31),  # MN-DEP-000006 'proved by'
+    ('c-right', 'pythagoras'): (0.03, -5, -26),  # MN-DEP-000007 'depends on'
+    ('sqrt2', 'pythagoras'): (0.64, 0, -10),  # MN-DEP-000008 'depends on'
+    ('c-prime', 'fta'): (0.2, -60, -20),  # MN-DEP-000009 'depends on'
+    ('c-div', 'fta'): (0.95, 16, -10),  # MN-DEP-000010 'uses'
+    ('sqrt2', 'fta'): (0.85, -80, -10),  # MN-DEP-000011 'depends on'
+    ('fta', 'euclid-lemma'): (0.945, -68, 34),  # MN-DEP-000012 'depends on'
+    ('euclid-lemma', 'bezout'): (0.885, -55, 41),  # MN-DEP-000013 'proved by'
+    ('c-div', 'bezout'): (0.13, 27, -12),  # MN-DEP-000014 'uses'
+    ('fermat', 'euclid-lemma'): (0.1, -51, -9),  # MN-DEP-000015 'proved by'
+    ('c-prime', 'fermat'): (0.235, -45, -7),  # MN-DEP-000016 'depends on'
+    ('c-div', 'fermat'): (0.445, 16, -11),  # MN-DEP-000017 'uses'
+    ('c-right', 'angle-sum'): (0.9, -3, -4),  # MN-DEP-000018 'uses'
+    ('c-induct', 'geom-sum'): (0.965, 0, -10),  # MN-DEP-000019 'proved by'
+}
+# Narrow label abbreviations (narrow_layout.NARROW_LABEL_OVERRIDES),
+# keyed by emitted edge direction like NARROW_EDGE_POS.
+_narrow_labels = {}
+for _d in m["dependencies"]:
+    if _d["id"] in _NL.NARROW_LABEL_OVERRIDES:
+        _f = LEGACY.get(_d["from_id"], _d["from_id"])
+        _t = LEGACY.get(_d["to_id"], _d["to_id"])
+        if _d["from_kind"] == "theorem" and _d["to_kind"] == "concept":
+            _f, _t = _t, _f
+        _narrow_labels[f"{_f}->{_t}"] = _NL.NARROW_LABEL_OVERRIDES[_d["id"]]
+_narrow_js = (
+    "/* Cycle 18b (MN-BL-17): narrow portrait layout data, computed\n"
+    "   by model/narrow_layout.py from the model (columns by field,\n"
+    "   rows by level + model order, concepts packed into a top\n"
+    "   band). Under the 860px breakpoint the graph uses this\n"
+    "   viewBox + positions so every node is visible at load on a\n"
+    "   phone; desktop keeps POS/CONCEPTS and the 900x520 viewBox.\n"
+    "   NARROW_EDGE_LABEL carries narrow-only label abbreviations\n"
+    "   (full labels stay on desktop). */\n"
+    "var NARROW_VIEWBOX = " + json.dumps(
+        {"w": _narrow["vb_w"], "h": _narrow["vb_h"]}) + ";\n"
+    "var NARROW_POS = " + json.dumps(_narrow["pos"],
+                                     ensure_ascii=False) + ";\n"
+    "var NARROW_EDGE_POS = " + json.dumps(
+        {f"{k[0]}->{k[1]}": list(v)
+         for k, v in NARROW_EDGE_POS.items()},
+        ensure_ascii=False) + ";\n"
+    "var NARROW_EDGE_LABEL = " + json.dumps(_narrow_labels,
+                                            ensure_ascii=False) + ";\n"
+)
+patch_once("var svg = document.getElementById('graph-svg');",
+           _narrow_js + "var svg = document.getElementById('graph-svg');",
+           "C18B-DATA")
+# Layout selection + nodePos consults the active layout. Desktop
+# (L.pos null) falls through to the exact old CONCEPTS/POS logic.
+patch_once("function nodePos(id){\n"
+           "  for (var i=0;i<CONCEPTS.length;i++) if (CONCEPTS[i].id===id) return CONCEPTS[i];\n"
+           "  return POS[id];\n"
+           "}",
+           "/* Cycle 18b: layout selection (pure). Desktop keeps the\n"
+           "   900x520 viewBox, POS/CONCEPTS positions and the emitted\n"
+           "   edge-label positions (e[3..5]); narrow switches to the\n"
+           "   portrait viewBox, NARROW_POS and NARROW_EDGE_POS so\n"
+           "   every node is visible at load on a phone. */\n"
+           "function layoutFor(narrow){\n"
+           "  if (narrow) return {vbW: NARROW_VIEWBOX.w, vbH: NARROW_VIEWBOX.h, pos: NARROW_POS, edgePos: NARROW_EDGE_POS};\n"
+           "  return {vbW: 900, vbH: 520, pos: null, edgePos: null};\n"
+           "}\n"
+           "function graphLayout(){ return layoutFor(narrowGraph()); }\n"
+           "function nodePos(id){\n"
+           "  var L = graphLayout();\n"
+           "  if (L.pos && L.pos[id]) return L.pos[id];\n"
+           "  for (var i=0;i<CONCEPTS.length;i++) if (CONCEPTS[i].id===id) return CONCEPTS[i];\n"
+           "  return POS[id];\n"
+           "}",
+           "C18B-LAYOUT")
+# Default view: fit-all on both layouts (the Cycle 18 centred
+# k=1.95 crop is gone; the narrow viewBox fits the stage exactly).
+patch_once("/* Cycle 18 (MN-BL-17): narrow-width graph defaults. At 390px the\n"
+           "   900-unit viewBox renders at ~0.39x, so 12.5px node titles land\n"
+           "   at ~5px — present but unreadable. Under the 860px breakpoint\n"
+           "   the CSS raises label sizes (15/12/13px) and the initial view\n"
+           "   starts zoomed to k=1.95 about the graph centre, so titles\n"
+           "   render at ~11px without zooming. Desktop keeps {0,0,1}. */",
+           "/* Cycle 18b (MN-BL-17): narrow-width graph defaults. The\n"
+           "   portrait layout (NARROW_POS above) fits its whole\n"
+           "   viewBox at k=1 with titles rendering >=11px at 390px,\n"
+           "   so both layouts start fit-all at {0,0,1}; zoom, pinch\n"
+           "   and pan work from there. */",
+           "C18B-VIEW-COMMENT")
+patch_once("function defaultView(){\n"
+           "  if (!narrowGraph()) return {x:0, y:0, k:1};\n"
+           "  var k = 1.95;\n"
+           "  return {x: 450*(1-k), y: 260*(1-k), k: k};\n"
+           "}",
+           "function defaultView(){\n"
+           "  /* Fit-all on both layouts: desktop 900x520, narrow the\n"
+           "     portrait viewBox (the stage aspect-ratio matches it,\n"
+           "     so nothing is cropped or letterboxed). */\n"
+           "  return {x:0, y:0, k:1};\n"
+           "}",
+           "C18B-DEFAULTVIEW")
+# Client->viewBox mapping reads the active viewBox dimensions
+# (the pure helper keeps its 900x520 default for the desktop
+# contract; svgPoint passes the active layout's dimensions).
+patch_once("function svgPointFromRect(rect, cx, cy){\n"
+           "  var s = Math.min(rect.width/900, rect.height/520);\n"
+           "  var ox = (rect.width - 900*s)/2, oy = (rect.height - 520*s)/2;\n"
+           "  return {x: (cx - rect.left - ox)/s, y: (cy - rect.top - oy)/s};\n"
+           "}",
+           "function svgPointFromRect(rect, cx, cy, vb){\n"
+           "  var W = vb ? vb.w : 900, H = vb ? vb.h : 520;\n"
+           "  var s = Math.min(rect.width/W, rect.height/H);\n"
+           "  var ox = (rect.width - W*s)/2, oy = (rect.height - H*s)/2;\n"
+           "  return {x: (cx - rect.left - ox)/s, y: (cy - rect.top - oy)/s};\n"
+           "}",
+           "C18B-SVGPOINT-RECT")
+patch_once("  return svgPointFromRect(svg.getBoundingClientRect(), cx, cy);",
+           "  var L = graphLayout();\n"
+           "  return svgPointFromRect(svg.getBoundingClientRect(), cx, cy, {w: L.vbW, h: L.vbH});",
+           "C18B-SVGPOINT")
+# renderGraph: set the viewBox from the active layout and place
+# edge labels from the layout's edge positions.
+patch_once("function renderGraph(){\n"
+           "  svg.innerHTML = \"\";",
+           "function renderGraph(){\n"
+           "  var L = graphLayout();\n"
+           "  svg.setAttribute(\"viewBox\", \"0 0 \" + L.vbW + \" \" + L.vbH);\n"
+           "  svg.innerHTML = \"\";",
+           "C18B-RENDER-VIEWBOX")
+patch_once("    var t=document.createElementNS(NS,\"text\");\n"
+           "    var frac=(typeof e[3]===\"number\")?e[3]:0.5, ox=e[4]||0, oy=(typeof e[5]===\"number\")?e[5]:-6;",
+           "    var t=document.createElementNS(NS,\"text\");\n"
+           "    var ep = L.edgePos ? (L.edgePos[e[0]+\"->\"+e[1]] || [0.5,0,-10]) : [e[3],e[4],e[5]];\n"
+           "    var frac=(typeof ep[0]===\"number\")?ep[0]:0.5, ox=ep[1]||0, oy=(typeof ep[2]===\"number\")?ep[2]:-6;",
+           "C18B-RENDER-EDGEPOS")
+# Narrow label abbreviations: the portrait layout cannot place the
+# 201-unit "modern telling uses" label anywhere near its line
+# (search-proven), so narrow draws the shorthand from
+# NARROW_EDGE_LABEL; desktop keeps the full e[2] text.
+patch_once("    t.textContent=e[2]; g.appendChild(t);",
+           "    t.textContent = (L.edgePos && NARROW_EDGE_LABEL[e[0]+\"->\"+e[1]]) || e[2]; g.appendChild(t);",
+           "C18B-RENDER-LABEL")
+# Node drag: read/write the active layout's positions, clamp to
+# the active viewBox (desktop: POS, [20,880]x[20,500] — identical
+# to the old hardcoded bounds).
+patch_once("  var pt0 = POS[id]; if (!pt0) return;",
+           "  var pt0 = nodePos(id); if (!pt0) return;",
+           "C18B-DRAG-READ")
+patch_once("  /* client px -> graph units: the svg scales 900 viewBox units across\n"
+           "     its displayed width, and the inner <g> adds the zoom factor. */\n"
+           "  var ctm = svg.getScreenCTM(), scale = 0;\n"
+           "  if (ctm && ctm.a) scale = ctm.a * view.k;\n"
+           "  if (!scale){\n"
+           "    var r = svg.getBoundingClientRect();\n"
+           "    if (r.width) scale = (r.width / 900) * view.k;\n"
+           "  }\n"
+           "  if (!scale) return;\n"
+           "  var nx = Math.max(20, Math.min(880, dragState.origX + dx / scale));\n"
+           "  var ny = Math.max(20, Math.min(500, dragState.origY + dy / scale));\n"
+           "  POS[dragState.id] = {x: Math.round(nx), y: Math.round(ny)};",
+           "  /* client px -> graph units: the svg scales the active\n"
+           "     viewBox units across its displayed width, and the\n"
+           "     inner <g> adds the zoom factor. */\n"
+           "  var ctm = svg.getScreenCTM(), scale = 0;\n"
+           "  if (ctm && ctm.a) scale = ctm.a * view.k;\n"
+           "  if (!scale){\n"
+           "    var r = svg.getBoundingClientRect();\n"
+           "    if (r.width) scale = (r.width / graphLayout().vbW) * view.k;\n"
+           "  }\n"
+           "  if (!scale) return;\n"
+           "  var L = graphLayout();\n"
+           "  var nx = Math.max(20, Math.min(L.vbW - 20, dragState.origX + dx / scale));\n"
+           "  var ny = Math.max(20, Math.min(L.vbH - 20, dragState.origY + dy / scale));\n"
+           "  (L.pos || POS)[dragState.id] = {x: Math.round(nx), y: Math.round(ny)};",
+           "C18B-DRAG-WRITE")
+# CSS: narrow label sizes for the portrait scale (titles render
+# 18 x 348/560 = 11.19px at 390px; subs/edge 16.5 -> 10.25px)
+# and a stage aspect-ratio matching the narrow viewBox (emitted
+# from the same numbers, so the stage can never letterbox the
+# portrait graph inside the old fixed 520px height).
+patch_once("  @media (max-width:860px){\n"
+           "    .node text{font-size:15px}\n"
+           "    .node .sub{font-size:12px}\n"
+           "    .edge-label{font-size:13px}\n"
+           "    .graph-stage{touch-action:pan-y}",
+           "  @media (max-width:860px){\n"
+           "    .node text{font-size:18px}\n"
+           "    .node .sub{font-size:16.5px}\n"
+           "    .edge-label{font-size:16.5px}\n"
+           f"    .graph-stage{{height:auto;aspect-ratio:{_narrow['vb_w']}/{_narrow['vb_h']};max-height:92vh}}\n"
+           "    .graph-stage{touch-action:pan-y}",
+           "C18B-CSS")
+
 open(_HERE / (OUT + ".tmp"), "w").write(html)
 print(f"WROTE {OUT}.tmp ({len(html.encode('utf-8'))} bytes; {len(html)} chars)")
 print("Checks:")
@@ -1933,7 +2401,7 @@ os.replace(_HERE / (OUT + ".tmp"), _HERE / OUT)
 print(f"SHIPPED {OUT}")
 print("Generated-HTML test suite (MN-BL-02) PASS on generated output.")
 ----- END FILE model/build_prototype.py -----
------ BEGIN FILE model/test_prototype.py (sha256 fe9ad5b6f24724157e359d12941a68f492123cd8d8b9a500857230c50a4d5593) -----
+----- BEGIN FILE model/test_prototype.py (sha256 b3ced9a05a0b07ea3fc631f44de7af8623babb98a736a1d41a31ebe7d9dbe4c4) -----
 #!/usr/bin/env python3
 """MATHNET generated-HTML code/data test suite — MN-BL-02 (Cycle 4, Step 3a).
 
@@ -2041,6 +2509,16 @@ Checks (backlog MN-BL-02):
       option set. The geometric-series theorem shipped with field
       "Algebra" beside an "Algebra & series" option, so the filter
       hid it — no check compared fields to options.
+  R16 Narrow portrait layout (Cycle 18b): the <=860px graph layout
+      (NARROW_VIEWBOX / NARROW_POS / NARROW_EDGE_POS) verified the
+      way R13 verifies desktop, with narrow metrics — every node
+      and label inside the narrow viewBox (the all-nodes-visible
+      proof at the fit-all default), no label overlaps, edge
+      labels clear of labels/circles/lines, the stage
+      aspect-ratio equal to the viewBox ratio, and rendered label
+      sizes >=11px titles / >=10px subs+edge at 390px. The Cycle
+      18 centred zoom cropped 11 of 15 nodes off a phone screen;
+      R16 is the guard that cannot recur silently.
   R10 checkTag matches the model (Cycle 10): a PROOFS entry's
       checkTag is "lean" iff its main proof's dimension 3
       ("Formal Lean verification") is "present", else "none" —
@@ -2888,7 +3366,18 @@ try:
                   "paint-order:stroke;stroke:#020304;stroke-width:3.5px",
                   ".graph-stage{touch-action:pan-y}",
                   ".graph-stage.graph-zoomed{touch-action:none}",
-                  ".node{touch-action:none}"):
+                  ".node{touch-action:none}",
+                  # Cycle 18b: narrow portrait re-layout — layout
+                  # selection, narrow data blocks, viewBox switch,
+                  # stage aspect-ratio (geometry itself is R16).
+                  "function layoutFor",
+                  "function graphLayout",
+                  "var NARROW_VIEWBOX",
+                  "var NARROW_POS",
+                  "var NARROW_EDGE_POS",
+                  "var NARROW_EDGE_LABEL",
+                  'setAttribute("viewBox"',
+                  ".graph-stage{height:auto;aspect-ratio:"):
         if _frag not in html:
             r14_ok = False
             r14_detail.append(f"missing: {_frag}")
@@ -2989,6 +3478,249 @@ try:
           "; ".join(r15_detail) if r15_detail else
           f"{len(proofs)} fields all in options {_opts}"
           + (f"; unused options: {_unused}" if _unused else ""))
+
+    # --- R16: narrow portrait layout geometry (Cycle 18b) ---
+    # The Cycle 18 narrow view (k=1.95 centred on the desktop
+    # layout) made labels readable but cropped 11 of 15 nodes off
+    # a 390px screen. Cycle 18b gives the <=860px breakpoint its
+    # own portrait viewBox + positions (model/narrow_layout.py).
+    # R16 verifies the shipped narrow geometry the way R13
+    # verifies desktop, with narrow metrics: conservative char
+    # widths scaled from R13's (title 7.0px/char at 12.5px ->
+    # 10.1 at 18px; sub 6.1 at 10px -> 10.1 at 16.5px; edge 6.7
+    # at 10.5px -> 10.6 at 16.5px), label boxes at the narrow
+    # baselines' extents, hit circles (r=34/26) as the
+    # label-clearance circles (stricter than R13's halo radii —
+    # a label inside another node's tap target would steal its
+    # taps). Assert: every node positioned, every label box and
+    # hit circle inside the narrow viewBox (with the fit-all
+    # default view that is the all-nodes-visible proof), no
+    # label overlap, no label on another node's hit circle, edge
+    # labels inside the viewBox and clear of node labels, hit
+    # circles, endpoint cores (r=19/11), each other and other
+    # lines. Plus the shipped-CSS contract: the stage
+    # aspect-ratio equals the narrow viewBox ratio (no letterbox)
+    # and the narrow font sizes render at >=11px titles / >=10px
+    # subs and edge labels on a 390px phone (stage 348px =
+    # 390 - 40 wrap padding - 2 graph-box border). Line-vs-circle
+    # crossings are NOT asserted (the accepted residual class —
+    # lines draw before nodes, circles cover them; the Cycle 18b
+    # search reports them for the record).
+    _npos = extract_js_array(html, "NARROW_POS")
+    _nvb = extract_js_array(html, "NARROW_VIEWBOX")
+    _nep = extract_js_array(html, "NARROW_EDGE_POS") or {}
+    _nlab = extract_js_array(html, "NARROW_EDGE_LABEL") or {}
+    _r16_detail = []
+    _r16_ok = True
+    if not isinstance(_npos, dict) or not _npos \
+            or not isinstance(_nvb, dict) \
+            or not isinstance(_nvb.get("w"), (int, float)) \
+            or not isinstance(_nvb.get("h"), (int, float)):
+        _r16_ok = False
+        _r16_detail.append("NARROW_POS / NARROW_VIEWBOX missing or malformed")
+    else:
+        _NW, _NH = _nvb["w"], _nvb["h"]
+        if not _NH > _NW:
+            _r16_ok = False
+            _r16_detail.append(f"narrow viewBox {_NW}x{_NH} is not portrait")
+        _W_LBL_N, _W_SUB_N, _W_EDGE_N = 10.1, 10.1, 10.6
+        _nboxes = []  # (kind, id, x0, y0, x1, y1, text)
+        _ncircs = []  # (id, x, y, hit_r, core_r)
+        for _p in proofs:
+            if not isinstance(_p, dict):
+                continue
+            _pid = _p["id"]
+            _pt = _npos.get(_pid)
+            if _pt is None:
+                _r16_ok = False
+                _r16_detail.append(f"NARROW_POS missing theorem {_pid}")
+                continue
+            _lab = _short.get(_pid) or _p["title"].split(" — ")[0]
+            _lw = len(_lab) * _W_LBL_N
+            _nboxes.append(("thm-label", _pid, _pt["x"] - _lw / 2,
+                            _pt["y"] + 38, _pt["x"] + _lw / 2,
+                            _pt["y"] + 58, _lab))
+            _sw = len(_p.get("field", "")) * _W_SUB_N
+            _nboxes.append(("thm-sub", _pid, _pt["x"] - _sw / 2,
+                            _pt["y"] + 53, _pt["x"] + _sw / 2,
+                            _pt["y"] + 73, _p.get("field", "")))
+            _ncircs.append((_pid, _pt["x"], _pt["y"], 34, 19))
+        for _c in concepts:
+            if not isinstance(_c, dict):
+                continue
+            _pt = _npos.get(_c["id"])
+            if _pt is None:
+                _r16_ok = False
+                _r16_detail.append(f"NARROW_POS missing concept {_c['id']}")
+                continue
+            _lw = len(_c.get("label", "")) * _W_LBL_N
+            _nboxes.append(("cpt-label", _c["id"], _pt["x"] - _lw / 2,
+                            _pt["y"] + 20, _pt["x"] + _lw / 2,
+                            _pt["y"] + 40, _c.get("label", "")))
+            _sw = len(_c.get("sub", "")) * _W_SUB_N
+            _nboxes.append(("cpt-sub", _c["id"], _pt["x"] - _sw / 2,
+                            _pt["y"] + 34, _pt["x"] + _sw / 2,
+                            _pt["y"] + 54, _c.get("sub", "")))
+            _ncircs.append((_c["id"], _pt["x"], _pt["y"], 26, 11))
+        for (_cid, _cx, _cy, _hr, _cr) in _ncircs:
+            if _cx - _hr < 0 or _cx + _hr > _NW \
+                    or _cy - _hr < 0 or _cy + _hr > _NH:
+                _r16_ok = False
+                _r16_detail.append(f"narrow node circle out of viewBox: "
+                                   f"{_cid} at ({_cx},{_cy}) r={_hr}")
+        for _b in _nboxes:
+            if _b[2] < 0 or _b[4] > _NW or _b[3] < 0 or _b[5] > _NH:
+                _r16_ok = False
+                _r16_detail.append(f"narrow label out of viewBox: {_b[0]} "
+                                   f"{_b[1]} {_b[6]!r} x[{_b[2]:.0f},{_b[4]:.0f}] "
+                                   f"y[{_b[3]:.0f},{_b[5]:.0f}]")
+        for _i in range(len(_nboxes)):
+            for _j in range(_i + 1, len(_nboxes)):
+                _a, _b = _nboxes[_i], _nboxes[_j]
+                if _a[1] == _b[1]:
+                    continue
+                if _a[2] < _b[4] and _b[2] < _a[4] \
+                        and _a[3] < _b[5] and _b[3] < _a[5]:
+                    _r16_ok = False
+                    _r16_detail.append(f"narrow label overlap: {_a[0]} "
+                                       f"{_a[1]} {_a[6]!r} vs {_b[0]} "
+                                       f"{_b[1]} {_b[6]!r}")
+        def _nbox_circle(_b, _cx, _cy, _r):
+            _nx = max(_b[2], min(_cx, _b[4]))
+            _ny = max(_b[3], min(_cy, _b[5]))
+            return (_nx - _cx) ** 2 + (_ny - _cy) ** 2 < _r ** 2
+        for _b in _nboxes:
+            for (_cid, _cx, _cy, _hr, _cr) in _ncircs:
+                if _cid == _b[1]:
+                    continue
+                if _nbox_circle(_b, _cx, _cy, _hr):
+                    _r16_ok = False
+                    _r16_detail.append(f"narrow label on node: {_b[0]} "
+                                       f"{_b[1]} {_b[6]!r} overlaps node "
+                                       f"{_cid} hit r={_hr}")
+        def _nseg_hits_box(_x1, _y1, _x2, _y2, _bx0, _by0, _bx1, _by1):
+            _dx, _dy = _x2 - _x1, _y2 - _y1
+            _t0, _t1 = 0.0, 1.0
+            for _p, _q in ((-_dx, _x1 - _bx0), (_dx, _bx1 - _x1),
+                           (-_dy, _y1 - _by0), (_dy, _by1 - _y1)):
+                if _p == 0:
+                    if _q < 0:
+                        return False
+                else:
+                    _t = _q / _p
+                    if _p < 0:
+                        _t0 = max(_t0, _t)
+                    else:
+                        _t1 = min(_t1, _t)
+                    if _t0 > _t1:
+                        return False
+            return True
+        _nedge_boxes = []
+        for _e in edges:
+            if not isinstance(_e, list) or len(_e) < 6:
+                continue
+            _a = _npos.get(_e[0])
+            _b = _npos.get(_e[1])
+            if _a is None or _b is None:
+                continue
+            _ep = _nep.get(f"{_e[0]}->{_e[1]}") or [0.5, 0, -10]
+            _frac = _ep[0] if isinstance(_ep[0], (int, float)) else 0.5
+            _ox = _ep[1] or 0
+            _oy = _ep[2] if isinstance(_ep[2], (int, float)) else -10
+            _lx = _a["x"] + (_b["x"] - _a["x"]) * _frac + _ox
+            _ly = _a["y"] + (_b["y"] - _a["y"]) * _frac + _oy
+            # Narrow label text: the NARROW_EDGE_LABEL abbreviation
+            # where the generator emitted one (the 201-unit
+            # "modern telling uses" has no valid portrait
+            # placement), else the desktop e[2] text.
+            _ltxt = _nlab.get(f"{_e[0]}->{_e[1]}") or str(_e[2])
+            _lw = len(_ltxt) * _W_EDGE_N
+            _eb = (_lx - _lw / 2, _ly - 10, _lx + _lw / 2, _ly + 10)
+            _nedge_boxes.append((_e, _eb))
+            if _eb[0] < 0 or _eb[2] > _NW or _eb[1] < 0 or _eb[3] > _NH:
+                _r16_ok = False
+                _r16_detail.append(f"narrow edge label out of viewBox: "
+                                   f"{_e[2]!r} ({_e[0]}->{_e[1]}) at "
+                                   f"({_lx:.0f},{_ly:.0f})")
+            for _b in _nboxes:
+                if _eb[0] < _b[4] and _b[2] < _eb[2] \
+                        and _eb[1] < _b[5] and _b[3] < _eb[3]:
+                    _r16_ok = False
+                    _r16_detail.append(f"narrow edge label {_e[2]!r} "
+                                       f"({_e[0]}->{_e[1]}) overlaps "
+                                       f"{_b[0]} {_b[1]} {_b[6]!r}")
+            for (_cid, _cx, _cy, _hr, _cr) in _ncircs:
+                _r = _cr if _cid in (_e[0], _e[1]) else _hr
+                if _nbox_circle((None, None, _eb[0], _eb[1], _eb[2],
+                                 _eb[3], None), _cx, _cy, _r):
+                    _r16_ok = False
+                    _r16_detail.append(f"narrow edge label {_e[2]!r} "
+                                       f"({_e[0]}->{_e[1]}) on node "
+                                       f"{_cid} r={_r}")
+        for _i in range(len(_nedge_boxes)):
+            for _j in range(_i + 1, len(_nedge_boxes)):
+                _ei, _bi = _nedge_boxes[_i]
+                _ej, _bj = _nedge_boxes[_j]
+                if (_bi[0] < _bj[2] and _bj[0] < _bi[2]
+                        and _bi[1] < _bj[3] and _bj[1] < _bi[3]):
+                    _r16_ok = False
+                    _r16_detail.append(f"narrow edge labels overlap: "
+                                       f"{_ei[2]!r} ({_ei[0]}->{_ei[1]}) "
+                                       f"vs {_ej[2]!r} "
+                                       f"({_ej[0]}->{_ej[1]})")
+        for _e, _eb in _nedge_boxes:
+            for _o in edges:
+                if not isinstance(_o, list) or len(_o) < 2 or _o is _e:
+                    continue
+                _oa = _npos.get(_o[0])
+                _ob = _npos.get(_o[1])
+                if _oa is None or _ob is None:
+                    continue
+                if _nseg_hits_box(_oa["x"], _oa["y"], _ob["x"], _ob["y"],
+                                  _eb[0], _eb[1], _eb[2], _eb[3]):
+                    _r16_ok = False
+                    _r16_detail.append(f"narrow edge label {_e[2]!r} "
+                                       f"({_e[0]}->{_e[1]}) crossed by "
+                                       f"line {_o[0]}->{_o[1]}")
+        # Shipped-CSS contract: stage aspect-ratio == viewBox
+        # ratio (no letterbox) and rendered sizes at 390px.
+        _ar = re.search(r"\.graph-stage\{height:auto;aspect-ratio:"
+                        r"(\d+)/(\d+);", html)
+        if not _ar:
+            _r16_ok = False
+            _r16_detail.append("narrow .graph-stage aspect-ratio rule missing")
+        elif (int(_ar.group(1)), int(_ar.group(2))) != (_NW, _NH):
+            _r16_ok = False
+            _r16_detail.append(f"stage aspect-ratio {_ar.group(1)}/"
+                               f"{_ar.group(2)} != narrow viewBox "
+                               f"{_NW}/{_NH} — the stage would letterbox")
+        _css = re.search(r"@media \(max-width:860px\)\{\s*"
+                         r"\.node text\{font-size:([\d.]+)px\}\s*"
+                         r"\.node \.sub\{font-size:([\d.]+)px\}\s*"
+                         r"\.edge-label\{font-size:([\d.]+)px\}", html)
+        if not _css:
+            _r16_ok = False
+            _r16_detail.append("narrow label font-size rules missing")
+        else:
+            _s390 = 348 / _NW
+            _rt = float(_css.group(1)) * _s390
+            _rs = float(_css.group(2)) * _s390
+            _re = float(_css.group(3)) * _s390
+            if _rt < 11 or _rs < 10 or _re < 10:
+                _r16_ok = False
+                _r16_detail.append(f"rendered sizes at 390px below "
+                                   f"target: titles {_rt:.2f}px "
+                                   f"(>=11), subs {_rs:.2f}px (>=10), "
+                                   f"edge labels {_re:.2f}px (>=10)")
+    check("R16 narrow portrait layout (all nodes + labels in the "
+          "narrow viewBox, no overlaps, edge labels clear, stage "
+          "aspect-ratio matches, rendered sizes at 390px)",
+          _r16_ok,
+          "; ".join(_r16_detail) if _r16_detail else
+          f"{len(_npos) if isinstance(_npos, dict) else 0} narrow "
+          f"positions, viewBox "
+          f"{_nvb.get('w') if isinstance(_nvb, dict) else '?'}x"
+          f"{_nvb.get('h') if isinstance(_nvb, dict) else '?'}")
 except Exception as exc:  # the suite fails with a named check, never crashes
     check("suite_error", False, f"{type(exc).__name__}: {exc}")
 
@@ -2998,70 +3730,409 @@ if fails:
     sys.exit(1)
 print("RESULT: ALL CHECKS PASS")
 ----- END FILE model/test_prototype.py -----
+----- BEGIN FILE model/narrow_layout.py (sha256 e950e3e48f1f999a4d32a9ea3e5b29f9d9dd2eb87595894230f65d4c651d4a2e) -----
+#!/usr/bin/env python3
+"""MATHNET narrow (<=860px) portrait graph layout — Cycle 18b.
+
+The Cycle 18 MN-BL-17 fix started the narrow view zoomed (k=1.95
+centred on the desktop 900x520 layout): labels became readable
+(~11px at 390px) but 11 of 15 nodes started off-screen, including
+both Cycle 17 theorems, and the ~201px graph band letterboxed
+inside the fixed 520px stage. Cycle 18b replaces that with a true
+portrait re-layout: under the 860px breakpoint the graph uses its
+own narrow viewBox and node positions, so at 390px ALL nodes are
+visible at load with readable labels and no letterbox.
+
+This module is the single source of the narrow layout rule. It is
+imported by build_prototype.py (which emits NARROW_POS /
+NARROW_VIEWBOX / NARROW_EDGE_POS and the matching CSS
+aspect-ratio) and by the cycle18b-work search/analysis scripts.
+test_prototype.py R16 re-verifies the emitted artifact
+independently (it does not import this module).
+
+THE RULE (data-driven from the model; Wave 2 theorems land by the
+same rule, no hand-maintained second copy of the data):
+
+  * Columns: a theorem's column comes from its field —
+    "Number theory" -> column 0 (left); "Geometry" and
+    "Algebra & series" -> column 1 (right). A theorem whose field
+    is not in the map (e.g. a future "Combinatorics") goes to the
+    currently shorter column (ties -> column 1), so the layout
+    stays balanced as the collection grows.
+  * Row order within a column: (level, model order) — pathway
+    level first, then admission order, which followed the
+    dependency chain (FTA -> Euclid's lemma -> Bezout -> Fermat),
+    so chain neighbours sit in adjacent rows.
+  * Column x: 175 / 385 in a 560-wide viewBox. Row pitch 115;
+    the right column is staggered +58 so cross-column label zones
+    never share a y band.
+  * Concepts: affinity = the majority column of the concept's
+    theorem neighbours (ties / no neighbours -> column 0).
+    Concepts are sorted by (affinity, model order) and packed
+    first-fit into band rows at the top: a concept joins the
+    first row whose packed label width (narrow metrics) plus its
+    own still fits the viewBox minus margins, else a new row.
+    Each row is packed by label width with 8-unit gaps and
+    centred. Rows are 90 units apart starting at y=60. A new
+    concept re-packs the band; the theorem area starts below it.
+  * viewBox height is computed: last theorem row + label zone +
+    30 units of bottom margin. The generator emits the CSS
+    aspect-ratio from the same numbers, so the stage always
+    matches the viewBox (no letterbox at any narrow width).
+
+Geometry is verified with conservative char widths scaled from
+R13's (title 7.0px/char at 12.5px -> 10.1 at 18px; sub 6.1 at
+10px -> 10.1 at 16.5px; edge 6.7 at 10.5px -> 10.6 at 16.5px).
+verify_node_geometry() must return no violations or the build
+fails loudly — a future theorem whose title cannot fit its
+column stops the build instead of shipping a clipped graph
+(the same fail-loud contract as the LEVELS template-copy check).
+
+Rendered sizes at a 390px viewport: the stage is 348px wide
+(390 - 40 wrap padding - 2 graph-box border), so the scale is
+348/560 = 0.6214 and the narrow CSS fonts render at title
+18 x 0.6214 = 11.19px, sub 16.5 x 0.6214 = 10.25px, edge label
+16.5 x 0.6214 = 10.25px — all at or above the MN-BL-17 targets
+(>=11px titles, >=10px subs/edge labels) with every node visible.
+"""
+
+FIELD_COLUMN = {"Number theory": 0, "Geometry": 1,
+                "Algebra & series": 1}
+# Narrow-only edge-label abbreviations, by dependency id. The
+# portrait layout cannot place the 201-unit "modern telling uses"
+# label (MN-DEP-000005) anywhere near its short c-contra->primes
+# line: the c-div fan, c-right's near-vertical lines and the
+# neighbouring label zones fence every 201-wide slot (search-
+# proven — every candidate violates >=2 hard constraints; see
+# cycle-18-log.md §14). Narrow shows the accurate shorthand
+# "modern uses" (117 units); desktop keeps the full label, and
+# the edge-info panel carries the relationship + source either
+# way. Add an entry here only with the same search evidence.
+NARROW_LABEL_OVERRIDES = {"MN-DEP-000005": "modern uses"}
+
+
+def narrow_edge_label(dep_id, label):
+    """The edge label text the narrow layout draws."""
+    return NARROW_LABEL_OVERRIDES.get(dep_id, label)
+VB_W = 560
+COL_X = [175, 385]
+ROW_PITCH = 115
+STAGGER = 58
+CONCEPT_ROW_Y0 = 60
+CONCEPT_ROW_PITCH = 90
+CONCEPT_GAP = 8
+CONCEPT_MARGIN = 8
+# Clearance from the concept band's label-zone bottom to the first
+# theorem row centre: label zone ends at row_y+54; the first
+# theorem hit circle (r=34) must clear it: 54 + 34 + 12 margin.
+THEOREM_Y_CLEARANCE = 100
+BOTTOM_MARGIN = 30
+
+# Narrow CSS font sizes (SVG units) and the conservative per-char
+# widths R16 asserts with (scaled from R13's, rounded up).
+FONT_TITLE, FONT_SUB, FONT_EDGE = 18, 16.5, 16.5
+W_TITLE, W_SUB, W_EDGE = 10.1, 10.1, 10.6
+# Label box extents relative to the node centre (the renderer puts
+# theorem titles at y+48, subs at y+63, concept titles at y+30,
+# concept subs at y+44; boxes are baseline +/- ~0.56em, scaled).
+THM_TITLE_BOX = (38, 58)
+THM_SUB_BOX = (53, 73)
+CPT_TITLE_BOX = (20, 40)
+CPT_SUB_BOX = (34, 54)
+EDGE_BOX_HALF = 10
+HIT_R = {"theorem": 34, "concept": 26}
+CORE_R = {"theorem": 19, "concept": 11}
+# Stage width at a 390px viewport (390 - 40 wrap padding - 2
+# graph-box border); the rendered-size acceptance maths uses it.
+STAGE_W_390 = 348
+
+
+def theorem_label(t, short):
+    """The graph title the renderer draws for a theorem:
+    SHORT_LABEL override, else the title before ' — '."""
+    return short.get(t["legacy_id"]) or t["title"].split(" — ")[0]
+
+
+def assign_columns(model):
+    """legacy_id -> column (0/1), by the field rule above."""
+    cols = {}
+    counts = [0, 0]
+    for t in model["theorems"]:
+        c = FIELD_COLUMN.get(t["field"])
+        if c is None:
+            c = 0 if counts[0] < counts[1] else 1
+        cols[t["legacy_id"]] = c
+        counts[c] += 1
+    return cols
+
+
+def concept_affinity(model, cols):
+    """concept id -> majority column of its theorem neighbours."""
+    legacy = {t["id"]: t["legacy_id"] for t in model["theorems"]}
+    out = {}
+    for c in model["concepts"]:
+        votes = [0, 0]
+        for d in model["dependencies"]:
+            if d["to_id"] == c["id"] and d["from_kind"] == "theorem":
+                votes[cols[legacy[d["from_id"]]]] += 1
+        out[c["id"]] = 0 if votes[0] >= votes[1] else 1
+    return out
+
+
+def compute_narrow_layout(model, short):
+    """Return {vb_w, vb_h, pos, columns, concept_rows}.
+
+    pos maps every node id (theorem legacy ids + concept ids) to
+    {"x": int, "y": int} in narrow viewBox coordinates."""
+    cols = assign_columns(model)
+    order = {t["legacy_id"]: i for i, t in enumerate(model["theorems"])}
+    by_col = {0: [], 1: []}
+    for t in model["theorems"]:
+        by_col[cols[t["legacy_id"]]].append(t)
+    for c in (0, 1):
+        by_col[c].sort(key=lambda t: (t["level"], order[t["legacy_id"]]))
+
+    # --- concepts: first-fit band rows, packed by label width ---
+    aff = concept_affinity(model, cols)
+    concepts = sorted(model["concepts"],
+                      key=lambda c: (aff[c["id"]],
+                                     [x["id"] for x in model["concepts"]].index(c["id"])))
+    half_w = {c["id"]: len(c["label"]) * W_TITLE / 2 for c in concepts}
+    rows = []  # list of concept lists
+    row_w = []  # packed width (labels + gaps) per row
+    for c in concepts:
+        w = 2 * half_w[c["id"]]
+        placed = False
+        for i in range(len(rows)):
+            if row_w[i] + CONCEPT_GAP + w <= VB_W - 2 * CONCEPT_MARGIN:
+                rows[i].append(c)
+                row_w[i] += CONCEPT_GAP + w
+                placed = True
+                break
+        if not placed:
+            rows.append([c])
+            row_w.append(w)
+    pos = {}
+    for i, row in enumerate(rows):
+        y = CONCEPT_ROW_Y0 + i * CONCEPT_ROW_PITCH
+        cursor = CONCEPT_MARGIN
+        xs = {}
+        for c in row:
+            xs[c["id"]] = cursor + half_w[c["id"]]
+            cursor += 2 * half_w[c["id"]] + CONCEPT_GAP
+        right_edge = cursor - CONCEPT_GAP
+        shift = (VB_W - right_edge - CONCEPT_MARGIN) / 2
+        for c in row:
+            pos[c["id"]] = {"x": int(round(xs[c["id"]] + shift)), "y": y}
+
+    # --- theorems: two columns below the concept band ---
+    band_last_y = CONCEPT_ROW_Y0 + (len(rows) - 1) * CONCEPT_ROW_PITCH
+    y0 = band_last_y + THEOREM_Y_CLEARANCE
+    max_y = y0
+    for c in (0, 1):
+        for i, t in enumerate(by_col[c]):
+            y = y0 + i * ROW_PITCH + (STAGGER if c == 1 else 0)
+            pos[t["legacy_id"]] = {"x": COL_X[c], "y": y}
+            max_y = max(max_y, y)
+    vb_h = max_y + THM_SUB_BOX[1] + BOTTOM_MARGIN
+    return {"vb_w": VB_W, "vb_h": vb_h, "pos": pos, "columns": cols,
+            "concept_rows": [[c["id"] for c in r] for r in rows],
+            "theorem_rows": {c: [t["legacy_id"] for t in by_col[c]]
+                             for c in (0, 1)}}
+
+
+def node_boxes(model, layout, short):
+    """(kind, id, x0, y0, x1, y1, text) label boxes, narrow metrics."""
+    pos = layout["pos"]
+    out = []
+    for t in model["theorems"]:
+        p = pos[t["legacy_id"]]
+        lab = theorem_label(t, short)
+        lw = len(lab) * W_TITLE
+        out.append(("thm-label", t["legacy_id"], p["x"] - lw / 2,
+                    p["y"] + THM_TITLE_BOX[0], p["x"] + lw / 2,
+                    p["y"] + THM_TITLE_BOX[1], lab))
+        sw = len(t["field"]) * W_SUB
+        out.append(("thm-sub", t["legacy_id"], p["x"] - sw / 2,
+                    p["y"] + THM_SUB_BOX[0], p["x"] + sw / 2,
+                    p["y"] + THM_SUB_BOX[1], t["field"]))
+    for c in model["concepts"]:
+        p = pos[c["id"]]
+        lw = len(c["label"]) * W_TITLE
+        out.append(("cpt-label", c["id"], p["x"] - lw / 2,
+                    p["y"] + CPT_TITLE_BOX[0], p["x"] + lw / 2,
+                    p["y"] + CPT_TITLE_BOX[1], c["label"]))
+        sw = len(c["sub"]) * W_SUB
+        out.append(("cpt-sub", c["id"], p["x"] - sw / 2,
+                    p["y"] + CPT_SUB_BOX[0], p["x"] + sw / 2,
+                    p["y"] + CPT_SUB_BOX[1], c["sub"]))
+    return out
+
+
+def circles(model, layout):
+    """(id, x, y, hit_r, core_r) per node."""
+    pos = layout["pos"]
+    out = [(t["legacy_id"], pos[t["legacy_id"]]["x"],
+            pos[t["legacy_id"]]["y"], HIT_R["theorem"],
+            CORE_R["theorem"]) for t in model["theorems"]]
+    out += [(c["id"], pos[c["id"]]["x"], pos[c["id"]]["y"],
+             HIT_R["concept"], CORE_R["concept"])
+            for c in model["concepts"]]
+    return out
+
+
+def _box_circle(bx0, by0, bx1, by1, cx, cy, r):
+    nx = max(bx0, min(cx, bx1))
+    ny = max(by0, min(cy, by1))
+    return (nx - cx) ** 2 + (ny - cy) ** 2 < r ** 2
+
+
+def verify_node_geometry(model, layout, short):
+    """Hard violations of the node-label geometry (edge labels are
+    verified separately once NARROW_EDGE_POS is tuned). Empty list
+    = the layout is sound. Mirrors R16's node checks exactly."""
+    vb_w, vb_h = layout["vb_w"], layout["vb_h"]
+    boxes = node_boxes(model, layout, short)
+    circs = circles(model, layout)
+    bad = []
+    for (cid, cx, cy, hr, _cr) in circs:
+        if cx - hr < 0 or cx + hr > vb_w or cy - hr < 0 or cy + hr > vb_h:
+            bad.append(f"node circle out of viewBox: {cid} at ({cx},{cy}) r={hr}")
+    for b in boxes:
+        if b[2] < 0 or b[4] > vb_w or b[3] < 0 or b[5] > vb_h:
+            bad.append(f"label out of viewBox: {b[0]} {b[1]} {b[6]!r} "
+                       f"x[{b[2]:.0f},{b[4]:.0f}] y[{b[3]:.0f},{b[5]:.0f}]")
+    for i in range(len(boxes)):
+        for j in range(i + 1, len(boxes)):
+            a, b = boxes[i], boxes[j]
+            if a[1] == b[1]:
+                continue
+            if a[2] < b[4] and b[2] < a[4] and a[3] < b[5] and b[3] < a[5]:
+                bad.append(f"label overlap: {a[0]} {a[1]} {a[6]!r} vs "
+                           f"{b[0]} {b[1]} {b[6]!r}")
+    for b in boxes:
+        for (cid, cx, cy, hr, _cr) in circs:
+            if cid == b[1]:
+                continue
+            if _box_circle(b[2], b[3], b[4], b[5], cx, cy, hr):
+                bad.append(f"label on node: {b[0]} {b[1]} {b[6]!r} "
+                           f"overlaps node {cid} hit r={hr}")
+    return bad
+
+
+def rendered_sizes(vb_w):
+    """Rendered font sizes (px) at a 390px viewport."""
+    s = STAGE_W_390 / vb_w
+    return {"scale": s, "title": FONT_TITLE * s, "sub": FONT_SUB * s,
+            "edge": FONT_EDGE * s,
+            "stage_h": STAGE_W_390 * 1.0}  # stage_h filled by caller
+
+
+if __name__ == "__main__":
+    import json
+    from pathlib import Path
+    m = json.loads((Path(__file__).parent / "mathnet-model-v1.json")
+                   .read_text())
+    short = {}
+    for t in m["theorems"]:
+        if ", by " in t["title"]:
+            short[t["legacy_id"]] = t["title"].split(", by ")[0]
+    lay = compute_narrow_layout(m, short)
+    print(f"viewBox: 0 0 {lay['vb_w']} {lay['vb_h']}")
+    print(f"concept rows: {lay['concept_rows']}")
+    print(f"theorem rows: {lay['theorem_rows']}")
+    for nid in sorted(lay["pos"]):
+        print(f"  {nid}: {lay['pos'][nid]}")
+    bad = verify_node_geometry(m, lay, short)
+    print(f"node geometry violations: {len(bad)}")
+    for b in bad:
+        print("  " + b)
+    rs = rendered_sizes(lay["vb_w"])
+    print(f"rendered at 390px (stage {STAGE_W_390}px): scale "
+          f"{rs['scale']:.4f}, titles {rs['title']:.2f}px, subs "
+          f"{rs['sub']:.2f}px, edge labels {rs['edge']:.2f}px, "
+          f"stage height {STAGE_W_390 * lay['vb_h'] / lay['vb_w']:.0f}px")
+----- END FILE model/narrow_layout.py -----
 
 ========================================================================
-PART 4 — Small-edit diffs (before-states SHA-verified against the Cycle 17 pack pins)
+PART 4 — Small-edit diffs (before-states = cycle18b-work/pre-cycle18b-* snapshots)
 ========================================================================
-run_all_checks.py: before SHA bbf917ffa5fd0a4e583bcf1027c97544f4b0c8a5093fe9a6a0beb267c6d4df13 (Cycle 17 pack pin bbf917ffa5fd0a4e... — match: True); after SHA 5073493acac62695a5972834c615f184b6b23ed27e681b7d13504b61f50c1275
---- run_all_checks.py (Cycle 17)
-+++ run_all_checks.py (Cycle 18)
+Snapshot pins (cycle18b-work/pre-cycle18b-shas.txt):
+64dfef8d6cd37b6f90f0b9a1f5d2ea2bf995bc3564240190d095dcfe9f4f9545  model/generated-prototype-v17.html
+d0768525bf22c145b88c88f2239c2edf3d80d6c2ec2bf7c3957675441f6a24ac  model/build_prototype.py
+fe9ad5b6f24724157e359d12941a68f492123cd8d8b9a500857230c50a4d5593  model/test_prototype.py
+15ee1bfa460d40098711002ef07acb6ffbb2be02e98804c301635837d09cac8e  backlog.md
+98255aeca7b20fffd50323ff30ea675eb44b6a5ccde4d3453e14e9e37dcb2e30  cycle-18-log.md
+5073493acac62695a5972834c615f184b6b23ed27e681b7d13504b61f50c1275  run_all_checks.py
+
+
+run_all_checks.py: before SHA 5073493acac62695a5972834c615f184b6b23ed27e681b7d13504b61f50c1275 (snapshot cycle18b-work/pre-cycle18b-run_all_checks.py); after SHA c0b17ed0fec704a82c953c0006aae0e0829fdf99ff8aa2bfe9ecddff4f89a2de
+--- run_all_checks.py (pre-18b)
++++ run_all_checks.py (18b)
 @@ -69,7 +69,7 @@
          ("model suite (T1-T14)", [sys.executable, "model/test_model.py"]),
          ("pipeline unit suite",
           [sys.executable, "lean-test/test_verify_pipeline.py"]),
--        ("generated-HTML suite (R0-R14)",
-+        ("generated-HTML suite (R0-R15)",
+-        ("generated-HTML suite (R0-R15)",
++        ("generated-HTML suite (R0-R16)",
           [sys.executable, "model/test_prototype.py"]),
          ("committed HTML freshness",
           [sys.executable, "model/check_committed_html.py"]),
 
-backlog.md: before SHA 80785864fba9d6ef02021dd6fe88f1118271cb9f7a5262d6087613d8f62d6eba (the backlog as found at Cycle 18 start; the Cycle 17 pack pin d02f7331318c484d... predates the parent's MN-BL-03-done + MN-BL-17-creation edits of 6 Dec ~09:01am, so it does not match — the diff below is the Cycle 18 change against the as-found state); after SHA 15ee1bfa460d40098711002ef07acb6ffbb2be02e98804c301635837d09cac8e
---- backlog.md (Cycle 17)
-+++ backlog.md (Cycle 18)
-@@ -739,9 +739,35 @@
+backlog.md: before SHA 15ee1bfa460d40098711002ef07acb6ffbb2be02e98804c301635837d09cac8e (snapshot cycle18b-work/pre-cycle18b-backlog.md); after SHA 5afc5c39c85c77f92324ac1e60a8585a8832fca1bb45a3e027ee98286d254eec
+--- backlog.md (pre-18b)
++++ backlog.md (18b)
+@@ -739,20 +739,29 @@
    edge). **Effort:** low. **Risk:** low — tests only.
  
  ## MN-BL-17 — Mobile graph usability (from the 390px check, 6 Dec 2026)
--- **Status:** todo — Cycle 18 fix scope (with the hover-preview clip
--  and edge-label overlap fixes from the v16 live check)
--- **Problem:** at 390px the graph renders at ~0.39× (900×520 viewBox
-+- **Status:** implemented, live re-verify pending (Cycle 18,
-+  6 Dec 2026 — generator step 16; NOT done until the parent's
-+  post-upload scrolled 390px capture + real touch test passes).
-+  Implemented: narrow default view k=1.95 centred (titles render
-+  11.31px at 390px with the 15px narrow CSS), two-finger pinch
-+  zoom, invisible hit circles (r=34/26; 51.3px/39.2px tap
-+  diameters at the initial view), 1:1 pan via the CTM scale,
-+  `touch-action:pan-y` scroll pass-through at default zoom
-+  (`graph-zoomed` class captures when zoomed), detail-panel
-+  scrollIntoView on node tap, breakpoint-resize view reset.
-+  Verified on disk: Node pure-function tests (pinch anchor
-+  invariance, letterbox maths, defaultView), R13/R14/R15 green,
-+  PRE-FLIGHT OK. Honest limit: no DOM test on this VM — the live
-+  touch check decides. See cycle-18-log.md §7–§8.
-+  Also fixed in Cycle 18 (v16 live-check defects, same scope):
-+  hover-preview clip (measured placement) and edge-label crowding
-+  (EDGE_POS retune + node-text halo + R13 (i)/(ii)).
-+- **Parity guard (Cycle 18, Gemini (d)1):** R15 in
-+  test_prototype.py asserts every theorem's field is one of the
-+  emitted field-filter `<option>` values (both selects agree;
-+  model == page). Break-proven. Wave 2 note: "Combinatorics"
-+  (Pigeonhole) is not yet an option — add it with the admission
-+  (unused options are lawful in advance).
-+- **Test-hardening notes (Gemini (d)2/(d)3, non-blocking, todo):**
-+  T4c duplicate-name check misses accent/name variants ("L. Euler"
-+  vs "Leonhard Euler"); R12 checks substring presence rather than
-+  the verbatim axiom list vs latest.json. Harden when the
-+  contributor/axiom sets next change.
-+- **Problem (original):** at 390px the graph renders at ~0.39× (900×520 viewBox
-   in a ~348px column): node titles ~5px, edge labels ~4px,
-   letterboxed in the 520px stage; node cores ~15px (fiddly taps);
-   no pinch zoom; pan at ~0.39× finger speed; `touch-action:none`
+-- **Status:** implemented, live re-verify pending (Cycle 18,
+-  6 Dec 2026 — generator step 16; NOT done until the parent's
+-  post-upload scrolled 390px capture + real touch test passes).
+-  Implemented: narrow default view k=1.95 centred (titles render
+-  11.31px at 390px with the 15px narrow CSS), two-finger pinch
+-  zoom, invisible hit circles (r=34/26; 51.3px/39.2px tap
+-  diameters at the initial view), 1:1 pan via the CTM scale,
+-  `touch-action:pan-y` scroll pass-through at default zoom
+-  (`graph-zoomed` class captures when zoomed), detail-panel
+-  scrollIntoView on node tap, breakpoint-resize view reset.
+-  Verified on disk: Node pure-function tests (pinch anchor
+-  invariance, letterbox maths, defaultView), R13/R14/R15 green,
+-  PRE-FLIGHT OK. Honest limit: no DOM test on this VM — the live
+-  touch check decides. See cycle-18-log.md §7–§8.
++- **Status:** portrait re-layout implemented, live re-verify
++  pending (Cycle 18b, 6 Dec 2026 — generator step 17 +
++  model/narrow_layout.py; NOT done until the parent's
++  post-re-upload scrolled 390px capture + real touch test
++  passes). The Cycle 18 narrow view (k=1.95 centred) was found
++  by the post-upload 390px inspection to crop 11 of 15 nodes
++  off-screen (incl. angle-sum x=105, geom-sum x=740) inside a
++  ~201px letterboxed band. Cycle 18b replaces it: portrait
++  narrow viewBox 560×928 computed from the model (columns by
++  field, rows by level + model order, concepts packed into a
++  top band), stage aspect-ratio 560/928 (577px tall at 390px,
++  no letterbox), fit-all default view {0,0,1} on both layouts,
++  narrow fonts 18/16.5/16.5px rendering 11.19px titles /
++  10.25px subs / 10.25px edge labels at 390px, all 15 nodes
++  visible at load. Kept from Cycle 18: pinch zoom, 1:1 pan,
++  hit circles r=34/26, `touch-action:pan-y` scroll
++  pass-through (`graph-zoomed` captures when zoomed), panel
++  scrollIntoView, breakpoint-resize reset (now also switches
++  layout/viewBox both ways). Verified on disk: R16 narrow
++  geometry check (break-proven), Node layout tests, narrow
++  label analysis CLEAN under R16 + PIL metrics, PRE-FLIGHT OK.
++  Honest limit: no DOM test on this VM — the live touch check
++  decides. See cycle-18-log.md §14.
+   Also fixed in Cycle 18 (v16 live-check defects, same scope):
+   hover-preview clip (measured placement) and edge-label crowding
+   (EDGE_POS retune + node-text halo + R13 (i)/(ii)).
+
+(Cycle 18's PART 4 diffs — run_all_checks R0-R14 -> R0-R15 and the MN-BL-17 creation — are in the previous version of this pack; the snapshot pins above chain from that state.)
 
 ========================================================================
-PART 5 — cycle18-work scripts (full)
+PART 5 — cycle18-work + cycle18b-work scripts (full)
 ========================================================================
-(build_pack.py, this builder: SHA-256 7fe1bb3cbb672973f2a7491da499fd3699be47c1bb3631f78bff4c2d1a0bd316 at pack-build time; embedded last in this part.)
+(build_pack.py, this builder: SHA-256 dd53dcd7c6eadf6c7b55ed1f0f0d23410c84636bc3e2752d610abb7f1542fad2 at pack-build time; embedded last in this part.)
 
 ----- BEGIN FILE cycle18-work/apply_field_fix.py (sha256 62947fd2c723742e28a1942364ea85cbbe762a6ebc558920be7c9aaa04afd6c8) -----
 #!/usr/bin/env python3
@@ -3592,23 +4663,726 @@ for e in edges:
     key = (e["frm"], e["to"])
     print(f'    {key!r}: {state[key]!r},')
 ----- END FILE cycle18-work/search_edge_pos.py -----
------ BEGIN FILE cycle18-work/build_pack.py (sha256 7fe1bb3cbb672973f2a7491da499fd3699be47c1bb3631f78bff4c2d1a0bd316) -----
+----- BEGIN FILE cycle18b-work/search_narrow_edge_pos.py (sha256 e093dd50933a71b4d266a3f01b2e6902fdec1b42198689305de7b77d2a934c20) -----
 #!/usr/bin/env python3
-"""MATHNET Cycle 18 evidence-pack builder (slim format).
+"""MATHNET Cycle 18b — NARROW_EDGE_POS search (v2, precomputed).
 
-Assembles cycle-18-evidence-pack.md:
-  PART 0  header + verdict disposition + file inventory (SHA-256)
-  PART 1  cycle-18-log.md (full)
-  PART 2  model evidence at record granularity + anchor (full)
-  PART 3  model/build_prototype.py + model/test_prototype.py (full;
-          heavily rewritten this cycle — step 16, EDGE_POS retune,
-          R13 extension, R15)
+Coordinate descent over (frac, ox, oy) per edge for the narrow
+portrait layout (model/narrow_layout.py). Hard constraints (must
+reach 0), under BOTH metric sets:
+  R16 char widths (title 10.1 / sub 10.1 / edge 10.6 per char):
+    edge-label in viewBox, clear of node label/sub boxes, clear
+    of non-endpoint hit circles (r=34/26) and endpoint cores
+    (r=19/11), no edge-label vs edge-label overlap, no
+    edge-label crossed by another line;
+  PIL DejaVu at rounded-up narrow sizes (sans 19 / mono 17 /
+    mono 17; CSS is 18/16.5/16.5): same classes, real widths.
+Soft: crowding (edge-label boxes within 6 units, R16 metrics,
++5); perpendicular distance from own line beyond 20 (+0.2/unit);
+drift from the (0.5, 0, -10) default (tie-break, +0.02/unit).
+
+v2 speed: static_hard(e, cand) is state-independent, so it is
+precomputed once per (edge, candidate); the descent then only
+recomputes pair terms. Phase 1: coarse grid (frac step .05,
+ox/oy step 5). Phase 2: fine local grid around each edge's
+current position (frac step .005, ox/oy step 2) until hard=0
+and no improvement. Deterministic throughout. Prints the tuned
+NARROW_EDGE_POS table, any residual hard violations by name,
+and a through-core line report (accepted residual class;
+record only).
+"""
+import ast
+import json
+import math
+import re
+import sys
+from pathlib import Path
+
+from PIL import ImageFont
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+sys.path.insert(0, str(ROOT / "model"))
+import narrow_layout as NL
+
+SANS = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+MONO = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"
+FL = ImageFont.truetype(SANS, 19)
+FS = ImageFont.truetype(MONO, 17)
+FE = ImageFont.truetype(MONO, 17)
+
+bp = (ROOT / "model" / "build_prototype.py").read_text()
+EDGE_LABEL = ast.literal_eval(re.search(r"EDGE_LABEL = (\{.*\})", bp).group(1))
+
+m = json.loads((ROOT / "model" / "mathnet-model-v1.json").read_text())
+short = {}
+for t in m["theorems"]:
+    if ", by " in t["title"]:
+        short[t["legacy_id"]] = t["title"].split(", by ")[0]
+lay = NL.compute_narrow_layout(m, short)
+pos = lay["pos"]
+VB_W, VB_H = lay["vb_w"], lay["vb_h"]
+bad = NL.verify_node_geometry(m, lay, short)
+assert not bad, f"node geometry violations before search: {bad}"
+
+LEGACY = {t["id"]: t["legacy_id"] for t in m["theorems"]}
+edges = []
+for d in m["dependencies"]:
+    frm = LEGACY.get(d["from_id"], d["from_id"])
+    to = LEGACY.get(d["to_id"], d["to_id"])
+    if d["from_kind"] == "theorem" and d["to_kind"] == "concept":
+        frm, to = to, frm
+    label = EDGE_LABEL.get(d["relationship"], d["relationship"])
+    if d["id"] == "MN-DEP-000005":
+        label = "modern telling uses"
+    label = NL.narrow_edge_label(d["id"], label)
+    edges.append({"id": d["id"], "frm": frm, "to": to, "label": label})
+
+
+def node_boxes(w_lbl, w_sub):
+    out = []
+    for t in m["theorems"]:
+        p = pos[t["legacy_id"]]
+        lab = NL.theorem_label(t, short)
+        lw = w_lbl(lab)
+        out.append((t["legacy_id"], p["x"] - lw / 2,
+                    p["y"] + NL.THM_TITLE_BOX[0], p["x"] + lw / 2,
+                    p["y"] + NL.THM_TITLE_BOX[1]))
+        sw = w_sub(t["field"])
+        out.append((t["legacy_id"], p["x"] - sw / 2,
+                    p["y"] + NL.THM_SUB_BOX[0], p["x"] + sw / 2,
+                    p["y"] + NL.THM_SUB_BOX[1]))
+    for c in m["concepts"]:
+        p = pos[c["id"]]
+        lw = w_lbl(c["label"])
+        out.append((c["id"], p["x"] - lw / 2,
+                    p["y"] + NL.CPT_TITLE_BOX[0], p["x"] + lw / 2,
+                    p["y"] + NL.CPT_TITLE_BOX[1]))
+        sw = w_sub(c["sub"])
+        out.append((c["id"], p["x"] - sw / 2,
+                    p["y"] + NL.CPT_SUB_BOX[0], p["x"] + sw / 2,
+                    p["y"] + NL.CPT_SUB_BOX[1]))
+    return out
+
+
+NB_R = node_boxes(lambda s: len(s) * NL.W_TITLE,
+                  lambda s: len(s) * NL.W_SUB)
+NB_P = node_boxes(lambda s: FL.getlength(s), lambda s: FS.getlength(s))
+circles = NL.circles(m, lay)
+
+
+def seg_hits_box(x1, y1, x2, y2, bx0, by0, bx1, by1):
+    dx, dy = x2 - x1, y2 - y1
+    t0, t1 = 0.0, 1.0
+    for p, q in ((-dx, x1 - bx0), (dx, bx1 - x1),
+                 (-dy, y1 - by0), (dy, by1 - y1)):
+        if p == 0:
+            if q < 0:
+                return False
+        else:
+            t = q / p
+            if p < 0:
+                t0 = max(t0, t)
+            else:
+                t1 = min(t1, t)
+            if t0 > t1:
+                return False
+    return True
+
+
+def box_circle(bx0, by0, bx1, by1, cx, cy, r):
+    nx = max(bx0, min(cx, bx1))
+    ny = max(by0, min(cy, by1))
+    return (nx - cx) ** 2 + (ny - cy) ** 2 < r ** 2
+
+
+def edge_box(e, frac, ox, oy, w_edge):
+    a, b = pos[e["frm"]], pos[e["to"]]
+    lx = a["x"] + (b["x"] - a["x"]) * frac + ox
+    ly = a["y"] + (b["y"] - a["y"]) * frac + oy
+    lw = w_edge(e["label"])
+    return (lx - lw / 2, ly - NL.EDGE_BOX_HALF,
+            lx + lw / 2, ly + NL.EDGE_BOX_HALF)
+
+
+def perp_dist(e, frac, ox, oy):
+    a, b = pos[e["frm"]], pos[e["to"]]
+    lx = a["x"] + (b["x"] - a["x"]) * frac + ox
+    ly = a["y"] + (b["y"] - a["y"]) * frac + oy
+    dx, dy = b["x"] - a["x"], b["y"] - a["y"]
+    L = math.hypot(dx, dy)
+    return abs((lx - a["x"]) * dy - (ly - a["y"]) * dx) / L if L else 0.0
+
+
+W_R = lambda s: len(s) * NL.W_EDGE
+W_P = lambda s: FE.getlength(s)
+
+
+def static_hard(e, cand, detail=None):
+    """State-independent hard violations of e's label alone."""
+    frac, ox, oy = cand
+    hard = 0
+    for (w_edge, nbs, mname) in ((W_R, NB_R, "R16"), (W_P, NB_P, "PIL")):
+        bx0, by0, bx1, by1 = edge_box(e, frac, ox, oy, w_edge)
+        if bx0 < 0 or bx1 > VB_W or by0 < 0 or by1 > VB_H:
+            hard += 1
+            if detail is not None:
+                detail.append(f"{e['id']} {e['label']!r} out of viewBox [{mname}]")
+        for nb in nbs:
+            if bx0 < nb[3] and nb[1] < bx1 and by0 < nb[4] and nb[2] < by1:
+                hard += 1
+                if detail is not None:
+                    detail.append(f"{e['id']} {e['label']!r} overlaps node box {nb[0]} [{mname}]")
+        for (cid, cx, cy, r_hit, r_core) in circles:
+            if cid in (e["frm"], e["to"]):
+                if box_circle(bx0, by0, bx1, by1, cx, cy, r_core):
+                    hard += 1
+                    if detail is not None:
+                        detail.append(f"{e['id']} {e['label']!r} on endpoint core {cid} [{mname}]")
+            elif box_circle(bx0, by0, bx1, by1, cx, cy, r_hit):
+                hard += 1
+                if detail is not None:
+                    detail.append(f"{e['id']} {e['label']!r} on node {cid} hit r={r_hit} [{mname}]")
+        for o in edges:
+            if o["id"] == e["id"]:
+                continue
+            a, b = pos[o["frm"]], pos[o["to"]]
+            if seg_hits_box(a["x"], a["y"], b["x"], b["y"],
+                            bx0, by0, bx1, by1):
+                hard += 1
+                if detail is not None:
+                    detail.append(f"{e['id']} {e['label']!r} crossed by line {o['id']} [{mname}]")
+    return hard
+
+
+def pair_terms(e, cand, boxes_r, boxes_p, state):
+    """(hard, soft) from edge-label pairs involving e. boxes_r/p
+    map edge id -> current box under each metric set."""
+    hard = 0
+    soft = 0.0
+    br = edge_box(e, *cand, W_R)
+    bpi = edge_box(e, *cand, W_P)
+    for o in edges:
+        if o["id"] == e["id"]:
+            continue
+        orr, opi = boxes_r[o["id"]], boxes_p[o["id"]]
+        for (bi, bj) in ((br, orr), (bpi, opi)):
+            if bi[0] < bj[2] and bj[0] < bi[2] and bi[1] < bj[3] and bj[1] < bi[3]:
+                hard += 1
+        if (br[0] - 6 < orr[2] and orr[0] < br[2] + 6
+                and br[1] - 6 < orr[3] and orr[1] < br[3] + 6):
+            soft += 5
+    return hard, soft
+
+
+def edge_soft(e, cand):
+    soft = 0.2 * max(0.0, perp_dist(e, *cand) - 20)
+    soft += 0.02 * (abs(cand[0] - 0.5) * 100 + abs(cand[1])
+                    + abs(cand[2] + 10))
+    return soft
+
+
+def boxes_for(state):
+    br = {e["id"]: edge_box(e, *state[(e["frm"], e["to"])], W_R)
+          for e in edges}
+    bp_ = {e["id"]: edge_box(e, *state[(e["frm"], e["to"])], W_P)
+           for e in edges}
+    return br, bp_
+
+
+def total(state, static_cache):
+    br, bp_ = boxes_for(state)
+    hard = 0
+    soft = 0.0
+    for e in edges:
+        cand = state[(e["frm"], e["to"])]
+        hard += static_cache[(e["id"], cand)]
+        soft += edge_soft(e, cand)
+        ph, ps = pair_terms(e, cand, br, bp_, state)
+        hard += ph
+        soft += ps
+    return hard, soft
+
+
+def descend(state, cands_by_edge, static_cache, label, max_iter=30):
+    cur = total(state, static_cache)
+    print(f"{label} start: hard={cur[0]} soft={cur[1]:.2f}", flush=True)
+    for it in range(max_iter):
+        improved = False
+        br, bp_ = boxes_for(state)
+        for e in edges:
+            key = (e["frm"], e["to"])
+            cur_e = state[key]
+            base_h = static_cache[(e["id"], cur_e)] + \
+                pair_terms(e, cur_e, br, bp_, state)[0]
+            base_s = edge_soft(e, cur_e) + \
+                pair_terms(e, cur_e, br, bp_, state)[1]
+            best, best_key = cur_e, (base_h, base_s)
+            for cand in cands_by_edge[e["id"]]:
+                if cand == cur_e:
+                    continue
+                sh = static_cache[(e["id"], cand)]
+                if sh > best_key[0]:
+                    continue  # cannot win on hard
+                h = sh + pair_terms(e, cand, br, bp_, state)[0]
+                s = edge_soft(e, cand) + \
+                    pair_terms(e, cand, br, bp_, state)[1]
+                if h * 1000 + s < best_key[0] * 1000 + best_key[1] - 1e-9:
+                    best, best_key = cand, (h, s)
+            if best != cur_e:
+                state[key] = best
+                br[e["id"]] = edge_box(e, *best, W_R)
+                bp_[e["id"]] = edge_box(e, *best, W_P)
+                improved = True
+        cur = total(state, static_cache)
+        print(f"{label} iter {it}: hard={cur[0]} soft={cur[1]:.2f}",
+              flush=True)
+        if not improved:
+            break
+    return cur
+
+
+DEFAULT = (0.5, 0, -10)
+state = {(e["frm"], e["to"]): DEFAULT for e in edges}
+
+# Phase 1: coarse grid, static scores precomputed.
+FRACS = [round(0.05 + 0.05 * i, 2) for i in range(19)]
+OXS = list(range(-160, 161, 5))
+OYS = list(range(-50, 51, 5))
+COARSE = [(f, x, y) for f in FRACS for x in OXS for y in OYS]
+print(f"precomputing static scores: {len(COARSE)} candidates x "
+      f"{len(edges)} edges", flush=True)
+static_cache = {}
+for e in edges:
+    for cand in COARSE:
+        static_cache[(e["id"], cand)] = static_hard(e, cand)
+    static_cache[(e["id"], DEFAULT)] = static_hard(e, DEFAULT)
+cands1 = {e["id"]: COARSE for e in edges}
+cur = descend(state, cands1, static_cache, "phase1")
+
+# Phase 2: fine local grid around each current position.
+for round_ in range(6):
+    if cur[0] == 0:
+        # one fine polish pass for soft, then stop
+        pass
+    cands2 = {}
+    for e in edges:
+        f0, x0, y0 = state[(e["frm"], e["to"])]
+        cset = set()
+        for df in [round(-0.05 + 0.005 * i, 3) for i in range(21)]:
+            f = round(f0 + df, 3)
+            if not (0.02 <= f <= 0.98):
+                continue
+            for dx in range(-20, 21, 2):
+                for dy in range(-20, 21, 2):
+                    cset.add((f, x0 + dx, y0 + dy))
+        cands2[e["id"]] = sorted(cset)
+        for cand in cands2[e["id"]]:
+            if (e["id"], cand) not in static_cache:
+                static_cache[(e["id"], cand)] = static_hard(e, cand)
+    cur = descend(state, cands2, static_cache, f"phase2.{round_}")
+    if cur[0] == 0:
+        break
+
+print(f"final: hard={cur[0]} soft={cur[1]:.2f}")
+if cur[0]:
+    print("RESIDUAL HARD VIOLATIONS:")
+    br, bp_ = boxes_for(state)
+    for e in edges:
+        det = []
+        static_hard(e, state[(e["frm"], e["to"])], det)
+        for d in det:
+            print("  " + d)
+        ph, _ = pair_terms(e, state[(e["frm"], e["to"])], br, bp_, state)
+        if ph:
+            print(f"  {e['id']} {e['label']!r}: {ph} pair overlap(s)")
+print("NARROW_EDGE_POS = {")
+for e in edges:
+    key = (e["frm"], e["to"])
+    print(f'    {key!r}: {state[key]!r},  # {e["id"]} {e["label"]!r}')
+print("}")
+
+
+def seg_point_dist(x1, y1, x2, y2, px, py):
+    dx, dy = x2 - x1, y2 - y1
+    L2 = dx * dx + dy * dy
+    t = 0.0 if L2 == 0 else max(0.0, min(1.0,
+                                         ((px - x1) * dx + (py - y1) * dy) / L2))
+    return math.hypot(px - (x1 + t * dx), py - (y1 + t * dy))
+
+
+print("\nthrough-core lines (record only):")
+n_through = 0
+for e in edges:
+    a, b = pos[e["frm"]], pos[e["to"]]
+    for (cid, cx, cy, r_hit, r_core) in circles:
+        if cid in (e["frm"], e["to"]):
+            continue
+        d = seg_point_dist(a["x"], a["y"], b["x"], b["y"], cx, cy)
+        if d < r_core:
+            n_through += 1
+            print(f"  {e['id']} {e['frm']}->{e['to']} passes {d:.1f} "
+                  f"from {cid} centre (core r={r_core})")
+print(f"  total: {n_through}")
+----- END FILE cycle18b-work/search_narrow_edge_pos.py -----
+----- BEGIN FILE cycle18b-work/diagnose_stuck.py (sha256 47774ff26f9e9a9e3d8f5452d8c91c710a61fd2b99dfe470459fcc6f3601bb9d) -----
+#!/usr/bin/env python3
+"""Cycle 18b — diagnose the search's stuck hard=2 state.
+
+Re-runs phase 1 (deterministic, fast with precomputation), then
+prints every residual hard violation by name and, for each stuck
+edge, the minimum achievable (static + pair) hard over the FULL
+coarse candidate set given the others fixed — i.e. whether a
+single-edge move can fix it at all.
+"""
+import ast
+import json
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import importlib.util
+spec = importlib.util.spec_from_file_location(
+    "search", Path(__file__).parent / "search_narrow_edge_pos.py")
+# Reuse the search module's machinery without running its main body:
+src = (Path(__file__).parent / "search_narrow_edge_pos.py").read_text()
+head = src.split("DEFAULT = (0.5, 0, -10)")[0]
+ns = {"__file__": str(Path(__file__).parent / "search_narrow_edge_pos.py")}
+exec(head, ns)
+
+edges = ns["edges"]
+static_hard = ns["static_hard"]
+pair_terms = ns["pair_terms"]
+edge_soft = ns["edge_soft"]
+boxes_for = ns["boxes_for"]
+total = ns["total"]
+edge_box = ns["edge_box"]
+W_R, W_P = ns["W_R"], ns["W_P"]
+pos = ns["pos"]
+
+FRACS = [round(0.05 + 0.05 * i, 2) for i in range(19)]
+OXS = list(range(-160, 161, 5))
+OYS = list(range(-50, 51, 5))
+COARSE = [(f, x, y) for f in FRACS for x in OXS for y in OYS]
+DEFAULT = (0.5, 0, -10)
+state = {(e["frm"], e["to"]): DEFAULT for e in edges}
+static_cache = {}
+for e in edges:
+    for cand in COARSE:
+        static_cache[(e["id"], cand)] = static_hard(e, cand)
+    static_cache[(e["id"], DEFAULT)] = static_hard(e, DEFAULT)
+
+# phase-1 descent (same as the search)
+for it in range(30):
+    improved = False
+    br, bp_ = boxes_for(state)
+    for e in edges:
+        key = (e["frm"], e["to"])
+        cur_e = state[key]
+        base_h = static_cache[(e["id"], cur_e)] + pair_terms(e, cur_e, br, bp_, state)[0]
+        base_s = edge_soft(e, cur_e) + pair_terms(e, cur_e, br, bp_, state)[1]
+        best, best_key = cur_e, (base_h, base_s)
+        for cand in COARSE:
+            if cand == cur_e:
+                continue
+            sh = static_cache[(e["id"], cand)]
+            if sh > best_key[0]:
+                continue
+            h = sh + pair_terms(e, cand, br, bp_, state)[0]
+            s = edge_soft(e, cand) + pair_terms(e, cand, br, bp_, state)[1]
+            if h * 1000 + s < best_key[0] * 1000 + best_key[1] - 1e-9:
+                best, best_key = cand, (h, s)
+        if best != cur_e:
+            state[key] = best
+            br[e["id"]] = edge_box(e, *best, W_R)
+            bp_[e["id"]] = edge_box(e, *best, W_P)
+            improved = True
+    cur = total(state, static_cache)
+    print(f"iter {it}: hard={cur[0]} soft={cur[1]:.2f}")
+    if not improved:
+        break
+
+print("\nRESIDUAL VIOLATIONS (named):")
+br, bp_ = boxes_for(state)
+for e in edges:
+    cand = state[(e["frm"], e["to"])]
+    det = []
+    sh = static_hard(e, cand, det)
+    ph, _ = pair_terms(e, cand, br, bp_, state)
+    if sh or ph:
+        print(f"{e['id']} {e['frm']}->{e['to']} {e['label']!r} at {cand}: "
+              f"static={sh} pair={ph}")
+        for d in det:
+            print("   " + d)
+        # best achievable single-edge move (full coarse set)
+        best_h, best_c = None, None
+        for c2 in COARSE:
+            h = static_cache[(e["id"], c2)] + pair_terms(e, c2, br, bp_, state)[0]
+            if best_h is None or h < best_h:
+                best_h, best_c = h, c2
+        print(f"   best single-edge move: hard={best_h} at {best_c}")
+        a, b = pos[e["frm"]], pos[e["to"]]
+        lx = a["x"] + (b["x"] - a["x"]) * cand[0] + cand[1]
+        ly = a["y"] + (b["y"] - a["y"]) * cand[0] + cand[2]
+        print(f"   label centre now ({lx:.0f},{ly:.0f}); line "
+              f"({a['x']},{a['y']})->({b['x']},{b['y']})")
+print("\nstate:")
+for e in edges:
+    print(f'    {(e["frm"], e["to"])!r}: {state[(e["frm"], e["to"])]!r},')
+----- END FILE cycle18b-work/diagnose_stuck.py -----
+----- BEGIN FILE cycle18b-work/analyze_narrow_labels.py (sha256 f8d91b36e63fba91ca4ba207935c2b8a0465b1243baf758ffeb3215bde417811) -----
+#!/usr/bin/env python3
+"""Cycle 18b independent narrow-label analysis (mirror of Cycle 18's
+analyze_labels.py discipline, for the portrait layout).
+
+Reads the SHIPPED model/generated-prototype-v17.html narrow data
+blocks (NARROW_VIEWBOX / NARROW_POS / NARROW_EDGE_POS /
+NARROW_EDGE_LABEL) plus PROOFS/CONCEPTS/EDGES, and verifies the
+narrow geometry under TWO metric sets:
+
+  - R16 metrics: char widths 10.1 (titles/subs) / 10.6 (edge),
+    label box extents thm 38..58 / 53..73, cpt 20..40 / 34..54,
+    edge box +-10, hit circles 34/26, endpoint cores 19/11.
+  - PIL metrics: real DejaVu Sans 18px / DejaVu Sans Mono 16.5px
+    text widths measured with PIL (the generator's label fonts
+    are system sans/mono stacks; DejaVu is the conservative
+    stand-in used since Cycle 18).
+
+Classes (same as Cycle 18):
+  (i)   edge-label vs edge-label overlap      -- must be empty
+  (ii)  edge-label crossed by another line    -- must be empty
+  (iii) node-label line crossings             -- reported only
+        (incident lines start at the node by construction; the
+        paint-order halo masks them; accepted residual class)
+Plus: node geometry (circles + label boxes in viewBox, no
+label-label overlap, no label on another node's hit circle),
+edge labels in viewBox / clear of node boxes / clear of circles,
+and the through-core line report (record only).
+
+Exit 0 iff (i) and (ii) are empty under BOTH metric sets and
+node geometry is clean under both.
+"""
+import json
+import math
+import re
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+HTML = HERE.parent / "model" / "generated-prototype-v17.html"
+
+from PIL import ImageFont
+
+SANS = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+MONO = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"
+f_title = ImageFont.truetype(SANS, 18)
+f_sub = ImageFont.truetype(MONO, 17)   # 16.5px -> 17 (ceil)
+f_edge = ImageFont.truetype(MONO, 17)
+
+
+def pil_w(font, text):
+    return font.getlength(text)
+
+
+def extract(html, name):
+    m = re.search(r"var " + re.escape(name) + r" = (\[.*?\]|\{.*?\});",
+                  html, re.S)
+    return json.loads(m.group(1)) if m else None
+
+
+def seg_hits_box(x1, y1, x2, y2, bx0, by0, bx1, by1):
+    dx, dy = x2 - x1, y2 - y1
+    t0, t1 = 0.0, 1.0
+    for p, q in ((-dx, x1 - bx0), (dx, bx1 - x1),
+                 (-dy, y1 - by0), (dy, by1 - y1)):
+        if p == 0:
+            if q < 0:
+                return False
+        else:
+            t = q / p
+            if p < 0:
+                t0 = max(t0, t)
+            else:
+                t1 = min(t1, t)
+            if t0 > t1:
+                return False
+    return True
+
+
+def box_circle(b, cx, cy, r):
+    nx = max(b[0], min(cx, b[2]))
+    ny = max(b[1], min(cy, b[3]))
+    return (nx - cx) ** 2 + (ny - cy) ** 2 < r ** 2
+
+
+def overlap(a, b):
+    return a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
+
+
+def main():
+    html = HTML.read_text(encoding="utf-8")
+    proofs = extract(html, "PROOFS")
+    concepts = extract(html, "CONCEPTS")
+    edges = extract(html, "EDGES")
+    pos = extract(html, "NARROW_POS")
+    vb = extract(html, "NARROW_VIEWBOX")
+    nep = extract(html, "NARROW_EDGE_POS") or {}
+    nlab = extract(html, "NARROW_EDGE_LABEL") or {}
+    short = extract(html, "SHORT_LABEL") or {}
+    NW, NH = vb["w"], vb["h"]
+    print(f"narrow viewBox {NW}x{NH}; {len(pos)} positions; "
+          f"{len(edges)} edges")
+
+    metric_sets = {
+        "R16": (lambda t: len(t) * 10.1, lambda t: len(t) * 10.1,
+                lambda t: len(t) * 10.6),
+        "PIL": (lambda t: pil_w(f_title, t),
+                lambda t: pil_w(f_sub, t),
+                lambda t: pil_w(f_edge, t)),
+    }
+    all_clean = True
+    for name, (wt, ws, we) in metric_sets.items():
+        boxes = []   # (kind, id, x0,y0,x1,y1, text)
+        circs = []   # (id, x, y, hit, core)
+        for p in proofs:
+            pt = pos[p["id"]]
+            lab = short.get(p["id"]) or p["title"].split(" — ")[0]
+            lw = wt(lab)
+            boxes.append(("thm-label", p["id"], pt["x"] - lw / 2,
+                          pt["y"] + 38, pt["x"] + lw / 2,
+                          pt["y"] + 58, lab))
+            sw = ws(p.get("field", ""))
+            boxes.append(("thm-sub", p["id"], pt["x"] - sw / 2,
+                          pt["y"] + 53, pt["x"] + sw / 2,
+                          pt["y"] + 73, p.get("field", "")))
+            circs.append((p["id"], pt["x"], pt["y"], 34, 19))
+        for c in concepts:
+            pt = pos[c["id"]]
+            lw = wt(c.get("label", ""))
+            boxes.append(("cpt-label", c["id"], pt["x"] - lw / 2,
+                          pt["y"] + 20, pt["x"] + lw / 2,
+                          pt["y"] + 40, c.get("label", "")))
+            sw = ws(c.get("sub", ""))
+            boxes.append(("cpt-sub", c["id"], pt["x"] - sw / 2,
+                          pt["y"] + 34, pt["x"] + sw / 2,
+                          pt["y"] + 54, c.get("sub", "")))
+            circs.append((c["id"], pt["x"], pt["y"], 26, 11))
+        node_viol = []
+        for (cid, cx, cy, hr, cr) in circs:
+            if cx - hr < 0 or cx + hr > NW or cy - hr < 0 or cy + hr > NH:
+                node_viol.append(f"circle out of viewBox {cid}")
+        for b in boxes:
+            if b[2] < 0 or b[4] > NW or b[3] < 0 or b[5] > NH:
+                node_viol.append(f"label out of viewBox {b[0]} {b[1]}")
+        for i in range(len(boxes)):
+            for j in range(i + 1, len(boxes)):
+                a, b = boxes[i], boxes[j]
+                if a[1] != b[1] and overlap(a[2:6], b[2:6]):
+                    node_viol.append(f"label overlap {a[1]} vs {b[1]}")
+        for b in boxes:
+            for (cid, cx, cy, hr, cr) in circs:
+                if cid != b[1] and box_circle(b[2:6], cx, cy, hr):
+                    node_viol.append(f"label {b[1]} on node {cid}")
+        eboxes = []
+        edge_viol = []
+        for e in edges:
+            a, b = pos[e[0]], pos[e[1]]
+            ep = nep.get(f"{e[0]}->{e[1]}") or [0.5, 0, -10]
+            lx = a["x"] + (b["x"] - a["x"]) * ep[0] + ep[1]
+            ly = a["y"] + (b["y"] - a["y"]) * ep[0] + ep[2]
+            txt = nlab.get(f"{e[0]}->{e[1]}") or str(e[2])
+            lw = we(txt)
+            eb = (lx - lw / 2, ly - 10, lx + lw / 2, ly + 10)
+            eboxes.append((e, eb))
+            if eb[0] < 0 or eb[2] > NW or eb[1] < 0 or eb[3] > NH:
+                edge_viol.append(f"edge label out of viewBox {e[0]}->{e[1]}")
+            for bx in boxes:
+                if overlap(eb, bx[2:6]):
+                    edge_viol.append(
+                        f"edge label {e[0]}->{e[1]} on {bx[0]} {bx[1]}")
+            for (cid, cx, cy, hr, cr) in circs:
+                r = cr if cid in (e[0], e[1]) else hr
+                if box_circle(eb, cx, cy, r):
+                    edge_viol.append(
+                        f"edge label {e[0]}->{e[1]} on node {cid}")
+        cls_i, cls_ii, cls_iii = [], [], []
+        for i in range(len(eboxes)):
+            for j in range(i + 1, len(eboxes)):
+                ei, bi = eboxes[i]
+                ej, bj = eboxes[j]
+                if overlap(bi, bj):
+                    cls_i.append(f"{ei[0]}->{ei[1]} vs {ej[0]}->{ej[1]}")
+        for e, eb in eboxes:
+            for o in edges:
+                if o is e:
+                    continue
+                oa, ob = pos[o[0]], pos[o[1]]
+                if seg_hits_box(oa["x"], oa["y"], ob["x"], ob["y"],
+                                eb[0], eb[1], eb[2], eb[3]):
+                    cls_ii.append(
+                        f"label {e[0]}->{e[1]} crossed by {o[0]}->{o[1]}")
+        for b in boxes:
+            for o in edges:
+                oa, ob = pos[o[0]], pos[o[1]]
+                if seg_hits_box(oa["x"], oa["y"], ob["x"], ob["y"],
+                                b[2], b[3], b[4], b[5]):
+                    cls_iii.append(
+                        f"{b[0]} {b[1]} crossed by {o[0]}->{o[1]}")
+        clean = not node_viol and not edge_viol and not cls_i and not cls_ii
+        all_clean = all_clean and clean
+        print(f"[{name}] node violations: {len(node_viol)}; "
+              f"edge-label violations: {len(edge_viol)}; "
+              f"(i) overlaps: {len(cls_i)}; (ii) crossings: "
+              f"{len(cls_ii)}; (iii) node-label crossings "
+              f"(record only): {len(cls_iii)}")
+        for v in node_viol + edge_viol + cls_i + cls_ii:
+            print(f"  VIOLATION [{name}] {v}")
+    # through-core report (record only, accepted residual class)
+    print("through-core lines (record only):")
+    n = 0
+    for e in edges:
+        a, b = pos[e[0]], pos[e[1]]
+        for p in proofs:
+            if p["id"] in (e[0], e[1]):
+                continue
+            pt = pos[p["id"]]
+            dx, dy = b["x"] - a["x"], b["y"] - a["y"]
+            L2 = dx * dx + dy * dy
+            t = max(0.0, min(1.0, ((pt["x"] - a["x"]) * dx +
+                                   (pt["y"] - a["y"]) * dy) / L2))
+            d = math.hypot(pt["x"] - (a["x"] + t * dx),
+                           pt["y"] - (a["y"] + t * dy))
+            if d < 19:
+                n += 1
+                print(f"  {e[0]}->{e[1]} passes {d:.1f} from "
+                      f"{p['id']} centre (core r=19)")
+    print(f"  total: {n}")
+    print("RESULT:", "CLEAN" if all_clean else "VIOLATIONS PRESENT")
+    return 0 if all_clean else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+----- END FILE cycle18b-work/analyze_narrow_labels.py -----
+----- BEGIN FILE cycle18-work/build_pack.py (sha256 dd53dcd7c6eadf6c7b55ed1f0f0d23410c84636bc3e2752d610abb7f1542fad2) -----
+#!/usr/bin/env python3
+"""MATHNET Cycle 18 + 18b evidence-pack builder (slim format, final).
+
+Assembles cycle-18-evidence-pack.md (final state after Cycle 18b):
+  PART 0  header + Cycle 18 verdict disposition + 18b result +
+          file inventory (SHA-256)
+  PART 1  cycle-18-log.md (full, incl. the §14 Cycle 18b addendum)
+  PART 2  model evidence: Cycle 18 record-granularity delta +
+          Cycle 18b unchanged proof + anchor (full)
+  PART 3  model/build_prototype.py + model/test_prototype.py +
+          model/narrow_layout.py (full; heavily rewritten)
   PART 4  small-edit diffs: run_all_checks.py label, backlog.md
-          MN-BL-17 (before-states reconstructed and SHA-verified
-          against the Cycle 17 pack pins)
-  PART 5  cycle18-work scripts (full)
+          MN-BL-17 (before-states = cycle18b-work/pre-cycle18b-*
+          snapshots, SHA-pinned in pre-cycle18b-shas.txt)
+  PART 5  cycle18-work + cycle18b-work scripts (full)
   PART 6  fresh suite outputs (verbatim)
-  PART 7  break scripts (full) + outputs
+  PART 7  break scripts (full) + outputs (Cycle 18 + 18b)
   PART 8  unchanged files pinned by SHA (Cycle 17 pack pointers)
 Embedded files sit between BEGIN/END FILE markers; run with
 --verify to re-extract and SHA-compare byte-identical.
@@ -3659,87 +5433,109 @@ def build():
     out = []
     out.append(f"""
 {EQ}
-PART 0 — CYCLE 18 EVIDENCE PACK: WHAT THIS IS
+PART 0 — CYCLE 18 + 18b EVIDENCE PACK: WHAT THIS IS
 {EQ}
 
-MATHNET — Cycle 18 Evidence Pack (slim pack, Gemini Cycle 18 (e);
-fix cycle). Assembled 6 Dec 2026. Repo head b8d98756 (Cycle 16
-workflow commit; CI is no-arg). Live artifact: v16 (deployed
-6 Dec 2026 ~08:57am). NOTHING in this cycle has been pushed; no CI
-run exists for Cycle 18 yet — do NOT claim CI passes. The parent
-uploads ONCE (cycle-18-log.md §10.1, 26 content paths), observes
-CI, runs the live check (interactivity + scrolled 390px + touch),
-then Jake's deploy yes. Wave 2 follows (Gemini (f)).
+MATHNET — Cycle 18 Evidence Pack (slim pack; FINAL state after
+Cycle 18b). Assembled 6 Dec 2026. Repo head d2b2b96b (the Cycle 18
+content push; CI run #20 GREEN for Cycle 18). Live artifact: v16
+(deployed 6 Dec 2026 ~08:57am); the v17 artifact build is shipped
+but NOT shared — the public link still serves v16. Cycle 18b has
+NOT been pushed: no CI run exists for 18b — do NOT claim CI passes
+for 18b. The parent re-pushes ONCE (cycle-18-log.md §14.5, 12
+content paths vs d2b2b96b), observes CI, re-runs the live 390px
+check (scrolled capture + real touch test), then Jake's deploy
+yes. Wave 2 follows.
 
-CYCLE 18 RESULT: the UI-filter bug from the Cycle 18 verdict (a)
-is FIXED (MN-THM-000010.field "Algebra" -> "Algebra & series";
-model re-chained ONCE from the Cycle 16 base: chain 103 -> 117,
-cumulative 18f05a21e96c -> 0479abc468f0, model SHA
-00541f6c16cf...). The parity check (d)1 is implemented as R15 and
-break-proven. The v16 live-check defects are fixed: hover-preview
-clip (measured placement; old formula reproduced clipping at
-left=-91) and edge-label crowding (EDGE_POS retuned to zero hard
-violations under desktop + mobile metrics; node-text halo; R13
-extended). MN-BL-17 mobile graph usability is IMPLEMENTED, live
-re-verify pending (not done). v17 rebuilt: 125,314 bytes, SHA
-64dfef8d6cd3...; run_all_checks.py PRE-FLIGHT OK (7/7). Counts
-unchanged: 10/18/11/12/19/30/8. No Lean change, no pipeline run.
+CYCLE 18 RESULT (detail cycle-18-log.md §§1-13): the UI-filter
+bug from the Cycle 18 verdict (a) FIXED (MN-THM-000010.field
+"Algebra" -> "Algebra & series"; model re-chained ONCE from the
+Cycle 16 base: chain 103 -> 117, cumulative 18f05a21e96c ->
+0479abc468f0, model SHA 00541f6c16cf...). Parity check (d)1
+implemented as R15, break-proven. v16 live-check defects fixed:
+hover-preview clip (measured placement) and edge-label crowding
+(EDGE_POS retune, halo, R13 (i)/(ii)). Counts 10/18/11/12/19/30/8.
 
-STEP 0 (Gemini's claim verified on disk first): TRUE on all
-points — MN-THM-000010.field was "Algebra"; MN-THM-000003.field
-"Algebra & series"; both filter selects offer "Algebra & series"
-and not "Algebra"; exact-equality filtering hid geom-sum.
-`discipline` ("algebra") is not the filter key and is untouched.
+CYCLE 18b RESULT (detail cycle-18-log.md §14): the post-upload
+390px inspection found the Cycle 18 narrow view (k=1.95 centred)
+cropped 11 of 15 nodes off-screen at 390px (incl. angle-sum
+x=105, geom-sum x=740) inside a ~201px letterboxed band. 18b
+replaces it with a portrait narrow layout computed from the model
+(model/narrow_layout.py): viewBox 560x928, columns by field, rows
+by level + model order, concepts packed into a top band; stage
+aspect-ratio 560/928 (577px at 390px, no letterbox); fit-all
+default view on both layouts; rendered sizes at 390px titles
+11.19px / subs 10.25px / edge labels 10.25px; ALL 15 nodes
+visible at load. Narrow edge labels tuned to hard=0 under R16 +
+PIL metrics (one narrow-only abbreviation: "modern uses" for
+"modern telling uses", search-proven, PART 5). New R16 verifies
+the narrow geometry (break-proven, PART 7). v17 rebuilt:
+128,130 bytes, SHA 6a644a57a77b...; run_all_checks.py PRE-FLIGHT
+OK (7/7). Desktop presentation byte-unchanged (POS/CONCEPTS/
+EDGE_POS, 900x520, 12.5/10/10.5px). NO model change in 18b (no
+regeneration, no pipeline run, latest.json untouched). MN-BL-17:
+"portrait re-layout implemented, live re-verify pending" — NOT
+done until the live touch check passes. Honest limit: no DOM
+test on this VM.
 
-VERDICT DISPOSITION (detail in cycle-18-log.md §2):
-- (a) PASS WITH CHANGES: field bug FIXED (PART 2). Admissions
-  otherwise verified; the re-chain preserves chain 117 + prev pin
-  18f05a21e96c + the run record.
+CYCLE 18 VERDICT DISPOSITION (detail cycle-18-log.md §2):
+- (a) PASS WITH CHANGES: field bug FIXED (PART 2).
 - (b) PASS: no action; live DOM check is the parent's step.
-- (c) PASS: no action (run_all_checks label R0-R15, PART 4).
+- (c) PASS: no action.
 - (d)1 parity check: FIXED as R15 (PART 3), break-proven (PART 7).
 - (d)2 T4c accent/name variants: noted, not changed (backlog).
 - (d)3 R12 substring vs verbatim axiom list: noted, not changed
   (backlog).
 - (e) slim packs standard: this pack.
-- (f) order: fixes first (this pack), upload once, CI, live
-  check, deploy; Wave 2 after.
+- (f) order: fixes first, upload once, CI, live check, deploy;
+  Wave 2 after. (18b inserted after the live 390px check found
+  the crop; the order otherwise stands.)
 
 SLIM-PACK RULE: full files for new/heavily-rewritten
-(build_prototype.py + test_prototype.py PART 3; cycle18-work
-scripts PART 5; break scripts PART 7; the log PART 1). Small
-edits are diff -u + SHA-256 pins on both sides (PART 4;
-before-states reconstructed and SHA-verified against the Cycle 17
-pack pins). The model is evidenced at record granularity
-(PART 2) — the Cycle 18 delta vs the Cycle 17 pack's model is
-one field value + 3 history reasons + chain; the full model file
-is in the §10 upload list. generated-prototype-v17.html is pinned
-by SHA-256 + size with suite evidence (PART 6) — the generator
+(build_prototype.py + test_prototype.py + narrow_layout.py
+PART 3; cycle18-work + cycle18b-work scripts PART 5; break
+scripts PART 7; the log PART 1). Small edits are diff -u +
+SHA-256 pins on both sides (PART 4; before-states are the
+cycle18b-work/pre-cycle18b-* snapshots, pinned in
+pre-cycle18b-shas.txt). The model is evidenced at record
+granularity (PART 2). generated-prototype-v17.html is pinned by
+SHA-256 + size with suite evidence (PART 6) — the generator
 (PART 3) + model pin reproduce it; check_committed_html FRESH
 proves the committed HTML matches. Unchanged files are pinned by
 SHA with pointers to the Cycle 17 pack (PART 8). Suite outputs
 are fresh and verbatim (PARTS 6-7).
 
-FILE INVENTORY (changed this cycle; SHA-256 of the current file):
-- model/mathnet-model-v1.json     {sha(read('model/mathnet-model-v1.json'))}  (PART 2 record evidence)
-- model/chain-anchor.json         {sha(read('model/chain-anchor.json'))}  (full PART 2)
+FILE INVENTORY (changed in Cycle 18/18b; SHA-256 of current file):
+- model/mathnet-model-v1.json     {sha(read('model/mathnet-model-v1.json'))}  (PART 2; unchanged in 18b)
+- model/chain-anchor.json         {sha(read('model/chain-anchor.json'))}  (full PART 2; unchanged in 18b)
 - model/build_prototype.py        {sha(read('model/build_prototype.py'))}  (full PART 3)
 - model/test_prototype.py         {sha(read('model/test_prototype.py'))}  (full PART 3)
+- model/narrow_layout.py          {sha(read('model/narrow_layout.py'))}  (full PART 3, NEW in 18b)
 - model/generated-prototype-v17.html {sha(read('model/generated-prototype-v17.html'))}  (pin + evidence PART 6)
 - run_all_checks.py               {sha(read('run_all_checks.py'))}  (diff PART 4)
 - backlog.md                      {sha(read('backlog.md'))}  (diff PART 4)
-- cycle-18-log.md                 {sha(read('cycle-18-log.md'))}  (full PART 1, NEW)
-- cycle18-work/apply_field_fix.py {sha(read('cycle18-work/apply_field_fix.py'))}  (full PART 5, NEW)
-- cycle18-work/analyze_labels.py  {sha(read('cycle18-work/analyze_labels.py'))}  (full PART 5, NEW)
-- cycle18-work/search_edge_pos.py {sha(read('cycle18-work/search_edge_pos.py'))}  (full PART 5, NEW)
+- cycle-18-log.md                 {sha(read('cycle-18-log.md'))}  (full PART 1, incl. §14)
+- cycle18-work/apply_field_fix.py {sha(read('cycle18-work/apply_field_fix.py'))}  (full PART 5)
+- cycle18-work/analyze_labels.py  {sha(read('cycle18-work/analyze_labels.py'))}  (full PART 5)
+- cycle18-work/search_edge_pos.py {sha(read('cycle18-work/search_edge_pos.py'))}  (full PART 5)
+- cycle18b-work/search_narrow_edge_pos.py {sha(read('cycle18b-work/search_narrow_edge_pos.py'))}  (full PART 5, NEW)
+- cycle18b-work/diagnose_stuck.py {sha(read('cycle18b-work/diagnose_stuck.py'))}  (full PART 5, NEW)
+- cycle18b-work/analyze_narrow_labels.py {sha(read('cycle18b-work/analyze_narrow_labels.py'))}  (full PART 5, NEW)
 - cycle18-work/build_pack.py      (this builder; SHA in PART 5 header note)
 """)
 
-    out.append(part(1, "cycle-18-log.md (full)"))
+    out.append(part(1, "cycle-18-log.md (full, incl. §14 Cycle 18b)"))
     out.append(embed("cycle-18-log.md"))
 
-    # PART 2 — model evidence at record granularity
+    # PART 2 — model evidence: Cycle 18 delta + 18b unchanged proof
     out.append(part(2, "Model evidence (record granularity) + anchor"))
+    out.append("CYCLE 18b MODEL STATE: UNCHANGED. Model SHA-256 "
+               f"{sha(read('model/mathnet-model-v1.json'))} and anchor "
+               f"SHA-256 {sha(read('model/chain-anchor.json'))} are "
+               "the Cycle 18 pins (model 00541f6c16cf..., anchor "
+               "c173ea82378a...); no regeneration, no pipeline run, "
+               "latest.json untouched (SHA "
+               f"{sha(read('lean-test/runs/latest.json'))}).\n\n")
     old = json.loads(text("cycle18-work/pre-cycle18-model.json"))
     new = json.loads(text("model/mathnet-model-v1.json"))
     old_anchor = json.loads(text("cycle18-work/pre-cycle18-anchor.json"))
@@ -3803,48 +5599,43 @@ FILE INVENTORY (changed this cycle; SHA-256 of the current file):
     out.append("\n".join(lines) + "\n\n")
     out.append(embed("model/chain-anchor.json"))
 
-    out.append(part(3, "Generator + HTML suite (full; heavily rewritten)"))
+    out.append(part(3, "Generator + HTML suite + narrow layout "
+                       "(full; heavily rewritten)"))
     out.append(embed("model/build_prototype.py"))
     out.append(embed("model/test_prototype.py"))
+    out.append(embed("model/narrow_layout.py"))
 
-    # PART 4 — small diffs with reconstructed before-states
-    out.append(part(4, "Small-edit diffs (before-states SHA-verified "
-                       "against the Cycle 17 pack pins)"))
-    rac_now = text("run_all_checks.py")
-    rac_before = rac_now.replace('("generated-HTML suite (R0-R15)"',
-                                 '("generated-HTML suite (R0-R14)"')
-    rac_before_sha = sha(rac_before.encode())
-    out.append(f"run_all_checks.py: before SHA {rac_before_sha} "
-               f"(Cycle 17 pack pin bbf917ffa5fd0a4e... — match: "
-               f"{rac_before_sha.startswith('bbf917ffa5fd0a4e')}); "
-               f"after SHA {sha(read('run_all_checks.py'))}\n")
-    out.append("".join(difflib.unified_diff(
-        rac_before.splitlines(keepends=True),
-        rac_now.splitlines(keepends=True),
-        "run_all_checks.py (Cycle 17)", "run_all_checks.py (Cycle 18)")))
-    bl_now = text("backlog.md")
-    bl_before = bl_now.replace(BL_NEW, BL_OLD)
-    assert bl_before != bl_now, "backlog before-state reconstruction failed"
-    bl_before_sha = sha(bl_before.encode())
-    out.append(f"\nbacklog.md: before SHA {bl_before_sha} "
-               f"(the backlog as found at Cycle 18 start; the Cycle 17 "
-               f"pack pin d02f7331318c484d... predates the parent's "
-               f"MN-BL-03-done + MN-BL-17-creation edits of 6 Dec "
-               f"~09:01am, so it does not match — the diff below is "
-               f"the Cycle 18 change against the as-found state); "
-               f"after SHA {sha(read('backlog.md'))}\n")
-    out.append("".join(difflib.unified_diff(
-        bl_before.splitlines(keepends=True),
-        bl_now.splitlines(keepends=True),
-        "backlog.md (Cycle 17)", "backlog.md (Cycle 18)")))
+    # PART 4 — small diffs vs pre-cycle18b snapshots
+    out.append(part(4, "Small-edit diffs (before-states = "
+                       "cycle18b-work/pre-cycle18b-* snapshots)"))
+    out.append("Snapshot pins (cycle18b-work/pre-cycle18b-shas.txt):\n"
+               + text("cycle18b-work/pre-cycle18b-shas.txt") + "\n")
+    for path, snap in (("run_all_checks.py",
+                        "cycle18b-work/pre-cycle18b-run_all_checks.py"),
+                       ("backlog.md",
+                        "cycle18b-work/pre-cycle18b-backlog.md")):
+        before, now = text(snap), text(path)
+        out.append(f"\n{path}: before SHA {sha(read(snap))} "
+                   f"(snapshot {snap}); after SHA {sha(read(path))}\n")
+        out.append("".join(difflib.unified_diff(
+            before.splitlines(keepends=True),
+            now.splitlines(keepends=True),
+            f"{path} (pre-18b)", f"{path} (18b)")))
+    out.append("\n(Cycle 18's PART 4 diffs — run_all_checks R0-R14 -> "
+               "R0-R15 and the MN-BL-17 creation — are in the "
+               "previous version of this pack; the snapshot pins "
+               "above chain from that state.)\n")
 
-    out.append(part(5, "cycle18-work scripts (full)"))
+    out.append(part(5, "cycle18-work + cycle18b-work scripts (full)"))
     out.append(f"(build_pack.py, this builder: SHA-256 "
                f"{sha(Path(__file__).read_bytes())} at pack-build time; "
                f"embedded last in this part.)\n\n")
     for p in ("cycle18-work/apply_field_fix.py",
               "cycle18-work/analyze_labels.py",
               "cycle18-work/search_edge_pos.py",
+              "cycle18b-work/search_narrow_edge_pos.py",
+              "cycle18b-work/diagnose_stuck.py",
+              "cycle18b-work/analyze_narrow_labels.py",
               "cycle18-work/build_pack.py"):
         out.append(embed(p))
 
@@ -3857,40 +5648,65 @@ FILE INVENTORY (changed this cycle; SHA-256 of the current file):
                f"cycle17-work/base-anchor-cycle16.json  (rc={rc})\n{o}\n\n")
     rc, o = run([sys.executable, "model/test_prototype.py"])
     keep = [ln for ln in o.splitlines()
-            if ln.startswith(("PASS R13", "PASS R14", "PASS R15", "RESULT"))]
-    out.append(f"$ python3 model/test_prototype.py (rc={rc}; R13/R14/R15 "
-               f"+ RESULT lines)\n" + "\n".join(keep) + "\n\n")
-    rc, o = run([sys.executable, "cycle18-work/analyze_labels.py"])
-    head = [ln for ln in o.splitlines()
-            if ln.startswith(("==", "(i)", "(ii)", "(iii)", "RESULT"))]
-    out.append(f"$ python3 cycle18-work/analyze_labels.py (rc={rc}; "
-               f"summary lines)\n" + "\n".join(head) + "\n\n")
+            if ln.startswith(("PASS R13", "PASS R14", "PASS R15",
+                              "PASS R16", "RESULT"))]
+    out.append(f"$ python3 model/test_prototype.py (rc={rc}; "
+               f"R13/R14/R15/R16 + RESULT lines)\n"
+               + "\n".join(keep) + "\n\n")
+    rc, o = run([sys.executable, "cycle18b-work/analyze_narrow_labels.py"])
+    out.append(f"$ python3 cycle18b-work/analyze_narrow_labels.py "
+               f"(rc={rc})\n{o}\n\n")
+    out.append("$ narrow edge-label search (recorded output, "
+               "cycle18b-work/search-output.txt)\n"
+               + text("cycle18b-work/search-output.txt") + "\n")
+    rc, o = run([sys.executable, "model/narrow_layout.py"])
+    out.append(f"$ python3 model/narrow_layout.py (rc={rc})\n{o}\n\n")
     rc, o = run([sys.executable, "-c",
                  "import json, re; html=open('model/generated-prototype-v17.html').read(); "
                  "proofs=json.loads(re.search(r'var PROOFS = (\\[.*?\\]);', html, re.S).group(1)); "
                  "[print(p['id'], 'field:', repr(p['field'])) for p in proofs if p['id'] in ('geom-sum','sum')]; "
                  "print('Algebra & series occurrences:', html.count('Algebra & series'), "
-                 "'| bare Algebra field occurrences:', html.count('\"field\": \"Algebra\"'))"])
-    out.append(f"$ geom-sum field check on the rebuilt v17 (rc={rc})\n{o}\n")
+                 "'| bare Algebra field occurrences:', html.count('\"field\": \"Algebra\"')); "
+                 "print('Ten records hero:', 'Ten records' in html); "
+                 "print('desktop viewBox default 900x520:', 'viewBox=\"0 0 900 520\"' in html); "
+                 "print('narrow viewBox 560x928:', '\"w\": 560, \"h\": 928' in html); "
+                 "print('aspect-ratio 560/928:', 'aspect-ratio:560/928' in html); "
+                 "print('k=1.95 crop gone:', '1.95' not in html); "
+                 "pos=json.loads(re.search(r'var POS = (\\{.*?\\});', html, re.S).group(1)); "
+                 "print('desktop POS unchanged:', pos)"])
+    out.append(f"$ preservation checks on the rebuilt v17 (rc={rc})\n{o}\n")
 
     out.append(part(7, "Break scripts (full) + outputs"))
     for p in ("cycle18-break-scripts/break_parity.py",
               "cycle18-break-scripts/break_r13_labels.py",
               "cycle18-break-scripts/break_field_fix.py",
               "cycle18-break-scripts/test_preview_placement.js",
-              "cycle18-break-scripts/test_mobile_graph.js"):
+              "cycle18-break-scripts/test_mobile_graph.js",
+              "cycle18b-break-scripts/break_r16_narrow.py",
+              "cycle18b-break-scripts/test_narrow_layout.js"):
         out.append(embed(p))
     for cmd in ([sys.executable, "cycle18-break-scripts/break_parity.py"],
                 [sys.executable, "cycle18-break-scripts/break_r13_labels.py"],
                 [sys.executable, "cycle18-break-scripts/break_field_fix.py"],
                 ["node", "cycle18-break-scripts/test_preview_placement.js"],
-                ["node", "cycle18-break-scripts/test_mobile_graph.js"]):
+                [sys.executable, "cycle18b-break-scripts/break_r16_narrow.py"],
+                ["node", "cycle18b-break-scripts/test_narrow_layout.js"]):
         rc, o = run(cmd)
         out.append(f"\n$ {' '.join(cmd)}  (rc={rc})\n{o}\n")
+    rc, o = run(["node", "cycle18-break-scripts/test_mobile_graph.js"])
+    out.append(f"\n$ node cycle18-break-scripts/test_mobile_graph.js  "
+               f"(rc={rc} — EXPECTED: its 3 narrow-defaultView "
+               f"assertions assert the Cycle 18 k=1.95 cropped view "
+               f"and FAIL by design against the 18b fit-all build; "
+               f"its pinch/svgPoint/desktop assertions still PASS. "
+               f"Superseded by test_narrow_layout.js above; recorded "
+               f"in cycle-18-log.md §14.3.)\n{o}\n")
 
     out.append(part(8, "Unchanged files pinned by SHA-256 "
                        "(full text in the Cycle 17 pack)"))
     unchanged = [
+        ("model/mathnet-model-v1.json", "PART 2 record evidence; unchanged in 18b"),
+        ("model/chain-anchor.json", "PART 2 full; unchanged in 18b"),
         ("model/test_model.py", "Cycle 17 pack PART 2 diff"),
         ("model/check_committed_html.py", "Cycle 17 pack PART 2 diff"),
         ("lean-test/verify_pipeline.py", "Cycle 17 pack PART 3 diff"),
@@ -3909,48 +5725,13 @@ FILE INVENTORY (changed this cycle; SHA-256 of the current file):
         out.append(f"- {p}  {sha(read(p))}  ({where})\n")
     out.append("\nAlso unchanged: the workflow (.github/workflows/*, "
                "no-arg at b8d98756), the spec, the template, "
-               "model/README.md.\n")
+               "model/README.md, desktop graph data (POS/CONCEPTS/"
+               "EDGE_POS) and desktop CSS.\n")
 
     out.append("\n--- END OF PACK ---\n")
     PACK.write_text("".join(out), encoding="utf-8")
     print(f"pack written: {PACK} ({PACK.stat().st_size} bytes, "
           f"sha256 {sha(PACK.read_bytes())})")
-
-
-BL_OLD = """## MN-BL-17 — Mobile graph usability (from the 390px check, 6 Dec 2026)
-- **Status:** todo — Cycle 18 fix scope (with the hover-preview clip
-  and edge-label overlap fixes from the v16 live check)
-- **Problem:** at 390px the graph renders at ~0.39× (900×520 viewBox"""
-BL_NEW = """## MN-BL-17 — Mobile graph usability (from the 390px check, 6 Dec 2026)
-- **Status:** implemented, live re-verify pending (Cycle 18,
-  6 Dec 2026 — generator step 16; NOT done until the parent's
-  post-upload scrolled 390px capture + real touch test passes).
-  Implemented: narrow default view k=1.95 centred (titles render
-  11.31px at 390px with the 15px narrow CSS), two-finger pinch
-  zoom, invisible hit circles (r=34/26; 51.3px/39.2px tap
-  diameters at the initial view), 1:1 pan via the CTM scale,
-  `touch-action:pan-y` scroll pass-through at default zoom
-  (`graph-zoomed` class captures when zoomed), detail-panel
-  scrollIntoView on node tap, breakpoint-resize view reset.
-  Verified on disk: Node pure-function tests (pinch anchor
-  invariance, letterbox maths, defaultView), R13/R14/R15 green,
-  PRE-FLIGHT OK. Honest limit: no DOM test on this VM — the live
-  touch check decides. See cycle-18-log.md §7–§8.
-  Also fixed in Cycle 18 (v16 live-check defects, same scope):
-  hover-preview clip (measured placement) and edge-label crowding
-  (EDGE_POS retune + node-text halo + R13 (i)/(ii)).
-- **Parity guard (Cycle 18, Gemini (d)1):** R15 in
-  test_prototype.py asserts every theorem's field is one of the
-  emitted field-filter `<option>` values (both selects agree;
-  model == page). Break-proven. Wave 2 note: "Combinatorics"
-  (Pigeonhole) is not yet an option — add it with the admission
-  (unused options are lawful in advance).
-- **Test-hardening notes (Gemini (d)2/(d)3, non-blocking, todo):**
-  T4c duplicate-name check misses accent/name variants ("L. Euler"
-  vs "Leonhard Euler"); R12 checks substring presence rather than
-  the verbatim axiom list vs latest.json. Harden when the
-  contributor/axiom sets next change.
-- **Problem (original):** at 390px the graph renders at ~0.39× (900×520 viewBox"""
 
 
 def verify():
@@ -4372,9 +6153,10 @@ PASS R12 hero + Lean Centre copy derived from the model (counts, VerifyClassics 
 PASS R13 graph geometry at default zoom (labels in viewBox, no label overlap, no label on node, edge labels clear of nodes, each other and other lines) — 30 label boxes, 19 edge labels
 PASS R14 graph interactivity present (hover preview data + div, edge source + relationship, drag/highlight handlers) — 10 PROOFS with proofCount, 19 EDGES with source + relationship
 PASS R15 field-filter parity (every theorem field is a filter <option>, model == page, both selects agree) — 10 fields all in options ['Number theory', 'Geometry', 'Algebra & series']
+PASS R16 narrow portrait layout (all nodes + labels in the narrow viewBox, no overlaps, edge labels clear, stage aspect-ratio matches, rendered sizes at 390px) — 15 narrow positions, viewBox 560x928
 
 RESULT: ALL CHECKS PASS
-[PASS] generated-HTML suite (R0-R15)
+[PASS] generated-HTML suite (R0-R16)
 latest.json: PASS — run-20261206T033733310315Z.json (2026-12-06T03:37:33.310136+00:00)
 MATHNET generated-HTML code/data test suite — MN-BL-02 (Cycle 4)
   html=/home/hatch/workspace/commercial/mathnet/model/generated-prototype-v17.html model=/home/hatch/workspace/commercial/mathnet/model/mathnet-model-v1.json
@@ -4397,6 +6179,7 @@ PASS R12 hero + Lean Centre copy derived from the model (counts, VerifyClassics 
 PASS R13 graph geometry at default zoom (labels in viewBox, no label overlap, no label on node, edge labels clear of nodes, each other and other lines) — 30 label boxes, 19 edge labels
 PASS R14 graph interactivity present (hover preview data + div, edge source + relationship, drag/highlight handlers) — 10 PROOFS with proofCount, 19 EDGES with source + relationship
 PASS R15 field-filter parity (every theorem field is a filter <option>, model == page, both selects agree) — 10 fields all in options ['Number theory', 'Geometry', 'Algebra & series']
+PASS R16 narrow portrait layout (all nodes + labels in the narrow viewBox, no overlaps, edge labels clear, stage aspect-ratio matches, rendered sizes at 390px) — 15 narrow positions, viewBox 560x928
 
 RESULT: ALL CHECKS PASS
 RESULT: FRESH — generated-prototype-v17.html matches the model and latest.json.
@@ -4558,31 +6341,111 @@ test_line_numbers_preserved (__main__.TestStripComments.test_line_numbers_preser
 test_nested_block_comments (__main__.TestStripComments.test_nested_block_comments) ... ok
 
 ----------------------------------------------------------------------
-Ran 71 tests in 2.035s
+Ran 71 tests in 2.025s
 
 OK
 
-$ python3 model/test_prototype.py (rc=0; R13/R14/R15 + RESULT lines)
+$ python3 model/test_prototype.py (rc=0; R13/R14/R15/R16 + RESULT lines)
 PASS R13 graph geometry at default zoom (labels in viewBox, no label overlap, no label on node, edge labels clear of nodes, each other and other lines) — 30 label boxes, 19 edge labels
 PASS R14 graph interactivity present (hover preview data + div, edge source + relationship, drag/highlight handlers) — 10 PROOFS with proofCount, 19 EDGES with source + relationship
 PASS R15 field-filter parity (every theorem field is a filter <option>, model == page, both selects agree) — 10 fields all in options ['Number theory', 'Geometry', 'Algebra & series']
+PASS R16 narrow portrait layout (all nodes + labels in the narrow viewBox, no overlaps, edge labels clear, stage aspect-ratio matches, rendered sizes at 390px) — 15 narrow positions, viewBox 560x928
 RESULT: ALL CHECKS PASS
 
-$ python3 cycle18-work/analyze_labels.py (rc=0; summary lines)
-== metrics: pil ==
-(i) edge-label vs edge-label overlaps: 0
-(ii) edge-label crossed by other lines: 0
-(iii) node label/sub crossed by lines (record only): 37
-== metrics: r13 ==
-(i) edge-label vs edge-label overlaps: 0
-(ii) edge-label crossed by other lines: 0
-(iii) node label/sub crossed by lines (record only): 39
-RESULT: CLEAN (i+ii empty under both metrics)
+$ python3 cycle18b-work/analyze_narrow_labels.py (rc=0)
+narrow viewBox 560x928; 15 positions; 19 edges
+[R16] node violations: 0; edge-label violations: 0; (i) overlaps: 0; (ii) crossings: 0; (iii) node-label crossings (record only): 102
+[PIL] node violations: 0; edge-label violations: 0; (i) overlaps: 0; (ii) crossings: 0; (iii) node-label crossings (record only): 102
+through-core lines (record only):
+  c-contra->sqrt2 passes 5.3 from primes centre (core r=19)
+  c-induct->sum passes 16.7 from angle-sum centre (core r=19)
+  c-prime->fta passes 14.7 from sqrt2 centre (core r=19)
+  fermat->euclid-lemma passes 0.0 from bezout centre (core r=19)
+  c-prime->fermat passes 16.2 from euclid-lemma centre (core r=19)
+  c-prime->fermat passes 8.1 from bezout centre (core r=19)
+  c-div->fermat passes 17.8 from bezout centre (core r=19)
+  c-right->angle-sum passes 4.2 from pythagoras centre (core r=19)
+  c-induct->geom-sum passes 13.5 from sum centre (core r=19)
+  total: 9
+RESULT: CLEAN
 
-$ geom-sum field check on the rebuilt v17 (rc=0)
+$ narrow edge-label search (recorded output, cycle18b-work/search-output.txt)
+precomputing static scores: 25935 candidates x 19 edges
+phase1 start: hard=164 soft=60.00
+phase1 iter 0: hard=0 soft=109.94
+phase1 iter 1: hard=0 soft=108.41
+phase1 iter 2: hard=0 soft=107.92
+phase1 iter 3: hard=0 soft=107.92
+phase2.0 start: hard=0 soft=107.92
+phase2.0 iter 0: hard=0 soft=104.56
+phase2.0 iter 1: hard=0 soft=104.56
+final: hard=0 soft=104.56
+NARROW_EDGE_POS = {
+    ('c-prime', 'primes'): (0.02, 0, -25),  # MN-DEP-000001 'depends on'
+    ('c-div', 'primes'): (0.5, 0, -10),  # MN-DEP-000002 'uses'
+    ('c-div', 'sqrt2'): (0.555, -3, -10),  # MN-DEP-000003 'uses'
+    ('c-contra', 'sqrt2'): (0.98, -80, 21),  # MN-DEP-000004 'proved by'
+    ('c-contra', 'primes'): (0.77, -100, 51),  # MN-DEP-000005 'modern uses'
+    ('c-induct', 'sum'): (0.02, 0, -31),  # MN-DEP-000006 'proved by'
+    ('c-right', 'pythagoras'): (0.03, -5, -26),  # MN-DEP-000007 'depends on'
+    ('sqrt2', 'pythagoras'): (0.64, 0, -10),  # MN-DEP-000008 'depends on'
+    ('c-prime', 'fta'): (0.2, -60, -20),  # MN-DEP-000009 'depends on'
+    ('c-div', 'fta'): (0.95, 16, -10),  # MN-DEP-000010 'uses'
+    ('sqrt2', 'fta'): (0.85, -80, -10),  # MN-DEP-000011 'depends on'
+    ('fta', 'euclid-lemma'): (0.945, -68, 34),  # MN-DEP-000012 'depends on'
+    ('euclid-lemma', 'bezout'): (0.885, -55, 41),  # MN-DEP-000013 'proved by'
+    ('c-div', 'bezout'): (0.13, 27, -12),  # MN-DEP-000014 'uses'
+    ('fermat', 'euclid-lemma'): (0.1, -51, -9),  # MN-DEP-000015 'proved by'
+    ('c-prime', 'fermat'): (0.235, -45, -7),  # MN-DEP-000016 'depends on'
+    ('c-div', 'fermat'): (0.445, 16, -11),  # MN-DEP-000017 'uses'
+    ('c-right', 'angle-sum'): (0.9, -3, -4),  # MN-DEP-000018 'uses'
+    ('c-induct', 'geom-sum'): (0.965, 0, -10),  # MN-DEP-000019 'proved by'
+}
+
+through-core lines (record only):
+  MN-DEP-000004 c-contra->sqrt2 passes 5.3 from primes centre (core r=19)
+  MN-DEP-000006 c-induct->sum passes 16.7 from angle-sum centre (core r=19)
+  MN-DEP-000009 c-prime->fta passes 14.7 from sqrt2 centre (core r=19)
+  MN-DEP-000015 fermat->euclid-lemma passes 0.0 from bezout centre (core r=19)
+  MN-DEP-000016 c-prime->fermat passes 16.2 from euclid-lemma centre (core r=19)
+  MN-DEP-000016 c-prime->fermat passes 8.1 from bezout centre (core r=19)
+  MN-DEP-000017 c-div->fermat passes 17.8 from bezout centre (core r=19)
+  MN-DEP-000018 c-right->angle-sum passes 4.2 from pythagoras centre (core r=19)
+  MN-DEP-000019 c-induct->geom-sum passes 13.5 from sum centre (core r=19)
+  total: 9
+
+$ python3 model/narrow_layout.py (rc=0)
+viewBox: 0 0 560 928
+concept rows: [['c-prime', 'c-div', 'c-induct'], ['c-contra', 'c-right']]
+theorem rows: {0: ['primes', 'sqrt2', 'fta', 'euclid-lemma', 'bezout', 'fermat'], 1: ['pythagoras', 'angle-sum', 'sum', 'geom-sum']}
+  angle-sum: {'x': 385, 'y': 423}
+  bezout: {'x': 175, 'y': 710}
+  c-contra: {'x': 185, 'y': 150}
+  c-div: {'x': 295, 'y': 60}
+  c-induct: {'x': 455, 'y': 60}
+  c-prime: {'x': 121, 'y': 60}
+  c-right: {'x': 395, 'y': 150}
+  euclid-lemma: {'x': 175, 'y': 595}
+  fermat: {'x': 175, 'y': 825}
+  fta: {'x': 175, 'y': 480}
+  geom-sum: {'x': 385, 'y': 653}
+  primes: {'x': 175, 'y': 250}
+  pythagoras: {'x': 385, 'y': 308}
+  sqrt2: {'x': 175, 'y': 365}
+  sum: {'x': 385, 'y': 538}
+node geometry violations: 0
+rendered at 390px (stage 348px): scale 0.6214, titles 11.19px, subs 10.25px, edge labels 10.25px, stage height 577px
+
+$ preservation checks on the rebuilt v17 (rc=0)
 sum field: 'Algebra & series'
 geom-sum field: 'Algebra & series'
 Algebra & series occurrences: 2 | bare Algebra field occurrences: 0
+Ten records hero: True
+desktop viewBox default 900x520: True
+narrow viewBox 560x928: True
+aspect-ratio 560/928: True
+k=1.95 crop gone: True
+desktop POS unchanged: {'primes': {'x': 290, 'y': 170}, 'sqrt2': {'x': 545, 'y': 170}, 'sum': {'x': 775, 'y': 300}, 'pythagoras': {'x': 290, 'y': 430}, 'fta': {'x': 545, 'y': 430}, 'euclid-lemma': {'x': 775, 'y': 430}, 'bezout': {'x': 545, 'y': 300}, 'fermat': {'x': 290, 'y': 300}, 'angle-sum': {'x': 105, 'y': 210}, 'geom-sum': {'x': 740, 'y': 185}}
 
 ========================================================================
 PART 7 — Break scripts (full) + outputs
@@ -5049,6 +6912,388 @@ function near(a, b, eps) { return Math.abs(a - b) <= (eps || 1e-9); }
 console.log(fails ? `RESULT: ${fails} FAILING` : 'RESULT: ALL PASS');
 process.exit(fails ? 1 : 0);
 ----- END FILE cycle18-break-scripts/test_mobile_graph.js -----
+----- BEGIN FILE cycle18b-break-scripts/break_r16_narrow.py (sha256 64a039f86530c3937600f1471d0dddc2fb90200c4a14900626fd756bb7311241) -----
+#!/usr/bin/env python3
+"""MATHNET Cycle 18b break test — R16 narrow-layout guard.
+
+Proves R16 (test_prototype.py) catches narrow-layout corruptions
+while the desktop R13 check stays green on the same mutated page
+(the narrow guard is what fails, not a collateral desktop break):
+
+  1. fta narrow x 175 -> 40 (its 317-unit label leaves the
+     viewBox) -> R16 FAIL "narrow label out of viewBox".
+  2. bezout narrow y -> euclid-lemma's y (labels collide) ->
+     R16 FAIL "narrow label overlap" / "narrow label on node".
+  3. NARROW_EDGE_POS sqrt2->fta -> [0.5, 0, 0] (label lands on
+     sqrt2's label zone) -> R16 FAIL "narrow edge label".
+  4. stage aspect-ratio tampered 560/<h> -> 560/520 (letterbox
+     returns) -> R16 FAIL "aspect-ratio".
+  5. narrow title font 18px -> 12px (renders 7.46px at 390px) ->
+     R16 FAIL "rendered sizes".
+Control: the unmutated page passes R13 AND R16.
+
+Mutations run on copies in scratch-r16/; the shipped page is
+never touched. Exit 0 only if every mutation is caught by R16
+with R13 still passing.
+"""
+import json
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+SRC = ROOT / "model" / "generated-prototype-v17.html"
+SCRATCH = HERE / "scratch-r16"
+html = SRC.read_text()
+
+
+def run_suite(path):
+    proc = subprocess.run(
+        [sys.executable, str(ROOT / "model" / "test_prototype.py"),
+         str(path)],
+        capture_output=True, text=True, cwd=ROOT / "model")
+    return proc.returncode, proc.stdout + proc.stderr
+
+
+def r16_failed(out):
+    return "FAIL R16" in out
+
+
+def r13_passed(out):
+    return "PASS R13" in out
+
+
+def mutate_narrow_pos(fn):
+    m = re.search(r"var NARROW_POS = (\{.*?\});", html)
+    pos = json.loads(m.group(1))
+    fn(pos)
+    return html.replace(m.group(1),
+                        json.dumps(pos, ensure_ascii=False))
+
+
+def mutate_edge_pos(key, val):
+    m = re.search(r"var NARROW_EDGE_POS = (\{.*?\});", html)
+    ep = json.loads(m.group(1))
+    ep[key] = val
+    return html.replace(m.group(1),
+                        json.dumps(ep, ensure_ascii=False))
+
+
+cases = []
+
+
+def case_fta_out(pos):
+    pos["fta"]["x"] = 40
+
+
+cases.append(("1 fta label out of viewBox",
+              mutate_narrow_pos(case_fta_out), "narrow label out of viewBox"))
+
+
+def case_bezout_collide(pos):
+    pos["bezout"]["y"] = pos["euclid-lemma"]["y"]
+
+
+cases.append(("2 bezout/euclid-lemma label collision",
+              mutate_narrow_pos(case_bezout_collide), "narrow label"))
+
+
+cases.append(("3 sqrt2->fta edge label on sqrt2 label zone",
+              mutate_edge_pos("sqrt2->fta", [0.5, 0, 0]),
+              "narrow edge label"))
+
+vb_h = json.loads(re.search(r"var NARROW_VIEWBOX = (\{.*?\});",
+                            html).group(1))["h"]
+cases.append(("4 stage aspect-ratio tampered (letterbox returns)",
+              html.replace(f"aspect-ratio:560/{vb_h}",
+                           "aspect-ratio:560/520"),
+              "aspect-ratio"))
+
+cases.append(("5 narrow title font shrunk (renders <11px)",
+              html.replace(".node text{font-size:18px}",
+                           ".node text{font-size:12px}"),
+              "rendered sizes"))
+
+SCRATCH.mkdir(exist_ok=True)
+ok = True
+
+rc, out = run_suite(SRC)
+control_ok = rc == 0 and r13_passed(out) and "PASS R16" in out
+print(f"{'PASS' if control_ok else 'FAIL'} control: unmutated page "
+      f"passes R13 + R16 (rc={rc})")
+ok = ok and control_ok
+
+for name, mutated, needle in cases:
+    assert mutated != html, f"mutation {name} did not change the page"
+    p = SCRATCH / (name.split()[0] + ".html")
+    p.write_text(mutated)
+    rc, out = run_suite(p)
+    caught = r16_failed(out) and needle in out
+    r13 = r13_passed(out)
+    good = caught and r13
+    print(f"{'PASS' if good else 'FAIL'} {name}: R16 "
+          f"{'caught' if caught else 'MISSED'} (needle {needle!r} "
+          f"{'found' if needle in out else 'absent'}), R13 "
+          f"{'still PASS' if r13 else 'also failed'}")
+    if not good:
+        for ln in out.splitlines():
+            if "R13" in ln or "R16" in ln:
+                print("   " + ln[:220])
+    ok = ok and good
+
+shutil.rmtree(SCRATCH)
+print("RESULT:", "ALL CAUGHT" if ok else "BREAK TEST FAILED")
+sys.exit(0 if ok else 1)
+----- END FILE cycle18b-break-scripts/break_r16_narrow.py -----
+----- BEGIN FILE cycle18b-break-scripts/test_narrow_layout.js (sha256 d7b0b712e88f241f8a8f49a4f2a89143e4397731789f3b3373bb2d659246a49a) -----
+/* MATHNET Cycle 18b break test — narrow portrait layout maths.
+   Extracts layoutFor(), graphLayout(), nodePos(), defaultView()
+   and svgPointFromRect() plus the NARROW_* data blocks from the
+   emitted page and tests:
+     - layoutFor: desktop {900x520, pos null, edgePos null};
+       narrow {NARROW_VIEWBOX, NARROW_POS, NARROW_EDGE_POS},
+     - defaultView: fit-all {0,0,1} on BOTH layouts (the Cycle 18
+       k=1.95 crop is gone),
+     - every NARROW_POS node (15) inside the narrow viewBox with
+       its hit circle and label box (all-visible at load),
+     - rendered label sizes at 390px from the shipped CSS fonts:
+       titles >=11px, subs/edge >=10px (stage 348px),
+     - stage aspect-ratio in the CSS equals the viewBox ratio,
+     - nodePos returns narrow coords when narrow, desktop coords
+       when not (incl. concept fallback),
+     - svgPointFromRect with the narrow viewBox: stage centre ->
+       viewBox centre, corners -> (0,0)/(w,h); desktop default
+       (no vb argument) unchanged.
+   Supersedes the defaultView-narrow assertions of
+   cycle18-break-scripts/test_mobile_graph.js (k=1.95 centred —
+   the cropped view this cycle replaces); that script's pinch and
+   letterbox assertions still hold.
+   Honest limit: pure-function + data tests only — no DOM, no
+   real touch events, no browser layout. The live 390px re-check
+   is the parent's post-upload step; MN-BL-17 stays "portrait
+   re-layout implemented, live re-verify pending" until then. */
+'use strict';
+const fs = require('fs');
+const path = require('path');
+
+const html = fs.readFileSync(
+  path.join(__dirname, '..', 'model', 'generated-prototype-v17.html'),
+  'utf8');
+
+function extract(name) {
+  const start = html.indexOf('function ' + name + '(');
+  if (start < 0) { console.log('FAIL: ' + name + ' not found in page'); process.exit(1); }
+  let i = html.indexOf('{', start);
+  let depth = 0;
+  for (; i < html.length; i++) {
+    if (html[i] === '{') depth++;
+    else if (html[i] === '}') { depth--; if (depth === 0) break; }
+  }
+  return html.slice(start, i + 1);
+}
+function extractData(name) {
+  const m = html.match(new RegExp('var ' + name + ' = (\\{[\\s\\S]*?\\});'));
+  if (!m) { console.log('FAIL: ' + name + ' not found in page'); process.exit(1); }
+  return JSON.parse(m[1]);
+}
+
+const NARROW_VIEWBOX = extractData('NARROW_VIEWBOX');
+const NARROW_POS = extractData('NARROW_POS');
+const NARROW_EDGE_POS = extractData('NARROW_EDGE_POS');
+const NARROW_EDGE_LABEL = extractData('NARROW_EDGE_LABEL');
+global.NARROW_VIEWBOX = NARROW_VIEWBOX;
+global.NARROW_POS = NARROW_POS;
+global.NARROW_EDGE_POS = NARROW_EDGE_POS;
+
+/* Desktop data for nodePos fallback tests. */
+const POS = extractData('POS');
+const CONCEPTS = JSON.parse(html.match(/var CONCEPTS = (\[[\s\S]*?\]);/)[1]);
+const PROOFS = JSON.parse(html.match(/var PROOFS = (\[[\s\S]*?\]);/)[1]);
+const SHORT_LABEL = extractData('SHORT_LABEL');
+global.POS = POS;
+global.CONCEPTS = CONCEPTS;
+
+let narrow = false;
+global.window = { matchMedia: () => ({ matches: narrow }) };
+global.narrowGraph = eval('(' + extract('narrowGraph').replace('function narrowGraph', 'function') + ')');
+const layoutFor = eval('(' + extract('layoutFor').replace('function layoutFor', 'function') + ')');
+global.layoutFor = layoutFor;
+const graphLayout = eval('(' + extract('graphLayout').replace('function graphLayout', 'function') + ')');
+global.graphLayout = graphLayout;
+const nodePos = eval('(' + extract('nodePos').replace('function nodePos', 'function') + ')');
+const defaultView = eval('(' + extract('defaultView').replace('function defaultView', 'function') + ')');
+const svgPointFromRect = eval('(' + extract('svgPointFromRect').replace('function svgPointFromRect', 'function') + ')');
+
+let fails = 0;
+function check(name, cond, detail) {
+  console.log((cond ? 'PASS ' : 'FAIL ') + name + (detail ? ' — ' + detail : ''));
+  if (!cond) fails++;
+}
+function near(a, b, eps) { return Math.abs(a - b) <= (eps || 1e-9); }
+
+/* --- layoutFor --- */
+(function () {
+  const d = layoutFor(false);
+  check('layoutFor desktop = 900x520, pos/edgePos null',
+        d.vbW === 900 && d.vbH === 520 && d.pos === null && d.edgePos === null,
+        JSON.stringify(d));
+  const n = layoutFor(true);
+  check('layoutFor narrow = NARROW_VIEWBOX + NARROW_POS + NARROW_EDGE_POS',
+        n.vbW === NARROW_VIEWBOX.w && n.vbH === NARROW_VIEWBOX.h &&
+        n.pos === NARROW_POS && n.edgePos === NARROW_EDGE_POS,
+        `${n.vbW}x${n.vbH}`);
+  check('narrow viewBox is portrait', NARROW_VIEWBOX.h > NARROW_VIEWBOX.w,
+        `${NARROW_VIEWBOX.w}x${NARROW_VIEWBOX.h}`);
+})();
+
+/* --- defaultView: fit-all both ways --- */
+(function () {
+  narrow = false;
+  const d = defaultView();
+  check('defaultView desktop = {0,0,1}', d.x === 0 && d.y === 0 && d.k === 1,
+        JSON.stringify(d));
+  narrow = true;
+  const n = defaultView();
+  check('defaultView narrow = {0,0,1} fit-all (no k=1.95 crop)',
+        n.x === 0 && n.y === 0 && n.k === 1, JSON.stringify(n));
+})();
+
+/* --- all 15 nodes visible at load (fit-all viewBox) --- */
+(function () {
+  const W = NARROW_VIEWBOX.w, H = NARROW_VIEWBOX.h;
+  const ids = Object.keys(NARROW_POS);
+  check('NARROW_POS covers 15 nodes (10 theorems + 5 concepts)',
+        ids.length === 15, ids.length + ' entries');
+  let allIn = true, worst = '';
+  for (const p of PROOFS) {
+    const pt = NARROW_POS[p.id];
+    if (!pt) { allIn = false; worst = p.id + ' missing'; continue; }
+    const lab = SHORT_LABEL[p.id] || p.title.split(' — ')[0];
+    const lw = lab.length * 10.1, sw = p.field.length * 10.1;
+    const boxes = [
+      [pt.x - lw / 2, pt.y + 38, pt.x + lw / 2, pt.y + 58],
+      [pt.x - sw / 2, pt.y + 53, pt.x + sw / 2, pt.y + 73],
+      [pt.x - 34, pt.y - 34, pt.x + 34, pt.y + 34]];
+    for (const b of boxes) {
+      if (b[0] < 0 || b[2] > W || b[1] < 0 || b[3] > H) {
+        allIn = false; worst = `${p.id} box [${b.map(v => v.toFixed(0)).join(',')}]`;
+      }
+    }
+  }
+  for (const c of CONCEPTS) {
+    const pt = NARROW_POS[c.id];
+    if (!pt) { allIn = false; worst = c.id + ' missing'; continue; }
+    const lw = c.label.length * 10.1, sw = c.sub.length * 10.1;
+    const boxes = [
+      [pt.x - lw / 2, pt.y + 20, pt.x + lw / 2, pt.y + 40],
+      [pt.x - sw / 2, pt.y + 34, pt.x + sw / 2, pt.y + 54],
+      [pt.x - 26, pt.y - 26, pt.x + 26, pt.y + 26]];
+    for (const b of boxes) {
+      if (b[0] < 0 || b[2] > W || b[1] < 0 || b[3] > H) {
+        allIn = false; worst = `${c.id} box [${b.map(v => v.toFixed(0)).join(',')}]`;
+      }
+    }
+  }
+  check('all 15 nodes + labels + hit circles inside the narrow viewBox',
+        allIn, worst || `viewBox ${W}x${H}`);
+  /* the two Cycle 17 theorems the old view cropped */
+  for (const id of ['angle-sum', 'geom-sum']) {
+    const pt = NARROW_POS[id];
+    check(`${id} visible at load (was cropped by k=1.95)`,
+          !!pt && pt.x >= 0 && pt.x <= W && pt.y >= 0 && pt.y <= H,
+          pt ? `(${pt.x},${pt.y})` : 'missing');
+  }
+})();
+
+/* --- rendered sizes + aspect-ratio from the shipped CSS --- */
+(function () {
+  const css = html.match(/@media \(max-width:860px\)\{\s*\.node text\{font-size:([\d.]+)px\}\s*\.node \.sub\{font-size:([\d.]+)px\}\s*\.edge-label\{font-size:([\d.]+)px\}/);
+  check('narrow font-size rules present', !!css);
+  if (css) {
+    const s = 348 / NARROW_VIEWBOX.w;
+    const t = parseFloat(css[1]) * s, sb = parseFloat(css[2]) * s,
+          e = parseFloat(css[3]) * s;
+    check('titles render >=11px at 390px', t >= 11, t.toFixed(2) + 'px');
+    check('subs render >=10px at 390px', sb >= 10, sb.toFixed(2) + 'px');
+    check('edge labels render >=10px at 390px', e >= 10, e.toFixed(2) + 'px');
+  }
+  const ar = html.match(/\.graph-stage\{height:auto;aspect-ratio:(\d+)\/(\d+);/);
+  check('stage aspect-ratio == narrow viewBox ratio',
+        !!ar && +ar[1] === NARROW_VIEWBOX.w && +ar[2] === NARROW_VIEWBOX.h,
+        ar ? `${ar[1]}/${ar[2]}` : 'missing');
+  const stageH = 348 * NARROW_VIEWBOX.h / NARROW_VIEWBOX.w;
+  check('stage height at 390px fills the viewBox (no 201px band)',
+        stageH > 500, stageH.toFixed(0) + 'px tall at 348px wide');
+})();
+
+/* --- nodePos layout switching --- */
+(function () {
+  narrow = true;
+  const np = nodePos('fta');
+  check('nodePos narrow returns NARROW_POS coords',
+        np.x === NARROW_POS['fta'].x && np.y === NARROW_POS['fta'].y,
+        JSON.stringify(np));
+  const nc = nodePos('c-div');
+  check('nodePos narrow returns narrow concept coords',
+        nc.x === NARROW_POS['c-div'].x && nc.y === NARROW_POS['c-div'].y,
+        JSON.stringify(nc));
+  narrow = false;
+  const dp = nodePos('fta');
+  check('nodePos desktop returns POS coords (unchanged)',
+        dp.x === POS['fta'].x && dp.y === POS['fta'].y, JSON.stringify(dp));
+  const dc = nodePos('c-div');
+  const cdiv = CONCEPTS.find(c => c.id === 'c-div');
+  check('nodePos desktop returns CONCEPTS coords (unchanged)',
+        dc.x === cdiv.x && dc.y === cdiv.y, JSON.stringify(dc));
+  /* graphLayout follows the breakpoint both ways */
+  narrow = true;
+  check('graphLayout narrow after resize-in', graphLayout().vbW === NARROW_VIEWBOX.w);
+  narrow = false;
+  check('graphLayout desktop after resize-out', graphLayout().vbW === 900);
+})();
+
+/* --- svgPointFromRect with the narrow viewBox --- */
+(function () {
+  const W = NARROW_VIEWBOX.w, H = NARROW_VIEWBOX.h;
+  const stageH = 348 * H / W;
+  const rect = { left: 21, top: 300, width: 348, height: stageH };
+  const vb = { w: W, h: H };
+  const centre = svgPointFromRect(rect, 21 + 174, 300 + stageH / 2, vb);
+  check('narrow svgPoint: stage centre -> viewBox centre',
+        near(centre.x, W / 2, 0.5) && near(centre.y, H / 2, 0.5),
+        `(${centre.x.toFixed(1)},${centre.y.toFixed(1)})`);
+  const tl = svgPointFromRect(rect, 21, 300, vb);
+  check('narrow svgPoint: top-left -> (0,0) (no letterbox offset)',
+        near(tl.x, 0, 0.5) && near(tl.y, 0, 0.5),
+        `(${tl.x.toFixed(1)},${tl.y.toFixed(1)})`);
+  const br = svgPointFromRect(rect, 21 + 348, 300 + stageH, vb);
+  check('narrow svgPoint: bottom-right -> (w,h)',
+        near(br.x, W, 0.5) && near(br.y, H, 0.5),
+        `(${br.x.toFixed(1)},${br.y.toFixed(1)})`);
+  const rectD = { left: 0, top: 0, width: 1050, height: 520 };
+  const cD = svgPointFromRect(rectD, 525, 260);
+  check('desktop svgPoint (no vb arg) unchanged -> (450,260)',
+        near(cD.x, 450, 0.5) && near(cD.y, 260, 0.5),
+        `(${cD.x.toFixed(1)},${cD.y.toFixed(1)})`);
+})();
+
+/* --- narrow label abbreviation (desktop keeps the full text) --- */
+(function () {
+  check('NARROW_EDGE_LABEL abbreviates c-contra->primes to "modern uses"',
+        NARROW_EDGE_LABEL['c-contra->primes'] === 'modern uses',
+        JSON.stringify(NARROW_EDGE_LABEL));
+  const EDGES = JSON.parse(html.match(/var EDGES = (\[[\s\S]*?\]);/)[1]);
+  const e5 = EDGES.find(e => e[0] === 'c-contra' && e[1] === 'primes');
+  check('desktop EDGES still carries "modern telling uses"',
+        !!e5 && e5[2] === 'modern telling uses', e5 ? e5[2] : 'missing');
+})();
+
+console.log(fails ? `RESULT: ${fails} FAILING` : 'RESULT: ALL PASS');
+process.exit(fails ? 1 : 0);
+----- END FILE cycle18b-break-scripts/test_narrow_layout.js -----
 
 $ /usr/bin/python3 cycle18-break-scripts/break_parity.py  (rc=0)
 control: rc=0 PASS R15 field-filter parity (every theorem field is a filter <option>, model == page, both selects agree) — 10 fields a
@@ -5080,7 +7325,46 @@ PASS desktop: card right of node, inside — left=574
 PASS sweep: all node positions inside narrow stage
 RESULT: ALL PASS
 
-$ node cycle18-break-scripts/test_mobile_graph.js  (rc=0)
+$ /usr/bin/python3 cycle18b-break-scripts/break_r16_narrow.py  (rc=0)
+PASS control: unmutated page passes R13 + R16 (rc=0)
+PASS 1 fta label out of viewBox: R16 caught (needle 'narrow label out of viewBox' found), R13 still PASS
+PASS 2 bezout/euclid-lemma label collision: R16 caught (needle 'narrow label' found), R13 still PASS
+PASS 3 sqrt2->fta edge label on sqrt2 label zone: R16 caught (needle 'narrow edge label' found), R13 still PASS
+PASS 4 stage aspect-ratio tampered (letterbox returns): R16 caught (needle 'aspect-ratio' found), R13 still PASS
+PASS 5 narrow title font shrunk (renders <11px): R16 caught (needle 'rendered sizes' found), R13 still PASS
+RESULT: ALL CAUGHT
+
+$ node cycle18b-break-scripts/test_narrow_layout.js  (rc=0)
+PASS layoutFor desktop = 900x520, pos/edgePos null — {"vbW":900,"vbH":520,"pos":null,"edgePos":null}
+PASS layoutFor narrow = NARROW_VIEWBOX + NARROW_POS + NARROW_EDGE_POS — 560x928
+PASS narrow viewBox is portrait — 560x928
+PASS defaultView desktop = {0,0,1} — {"x":0,"y":0,"k":1}
+PASS defaultView narrow = {0,0,1} fit-all (no k=1.95 crop) — {"x":0,"y":0,"k":1}
+PASS NARROW_POS covers 15 nodes (10 theorems + 5 concepts) — 15 entries
+PASS all 15 nodes + labels + hit circles inside the narrow viewBox — viewBox 560x928
+PASS angle-sum visible at load (was cropped by k=1.95) — (385,423)
+PASS geom-sum visible at load (was cropped by k=1.95) — (385,653)
+PASS narrow font-size rules present
+PASS titles render >=11px at 390px — 11.19px
+PASS subs render >=10px at 390px — 10.25px
+PASS edge labels render >=10px at 390px — 10.25px
+PASS stage aspect-ratio == narrow viewBox ratio — 560/928
+PASS stage height at 390px fills the viewBox (no 201px band) — 577px tall at 348px wide
+PASS nodePos narrow returns NARROW_POS coords — {"x":175,"y":480}
+PASS nodePos narrow returns narrow concept coords — {"x":295,"y":60}
+PASS nodePos desktop returns POS coords (unchanged) — {"x":545,"y":430}
+PASS nodePos desktop returns CONCEPTS coords (unchanged) — {"id":"c-div","label":"Divisibility & parity","sub":"definitions","x":450,"y":55}
+PASS graphLayout narrow after resize-in
+PASS graphLayout desktop after resize-out
+PASS narrow svgPoint: stage centre -> viewBox centre — (280.0,464.0)
+PASS narrow svgPoint: top-left -> (0,0) (no letterbox offset) — (0.0,0.0)
+PASS narrow svgPoint: bottom-right -> (w,h) — (560.0,928.0)
+PASS desktop svgPoint (no vb arg) unchanged -> (450,260) — (450.0,260.0)
+PASS NARROW_EDGE_LABEL abbreviates c-contra->primes to "modern uses" — {"c-contra->primes":"modern uses"}
+PASS desktop EDGES still carries "modern telling uses" — modern telling uses
+RESULT: ALL PASS
+
+$ node cycle18-break-scripts/test_mobile_graph.js  (rc=1 — EXPECTED: its 3 narrow-defaultView assertions assert the Cycle 18 k=1.95 cropped view and FAIL by design against the 18b fit-all build; its pinch/svgPoint/desktop assertions still PASS. Superseded by test_narrow_layout.js above; recorded in cycle-18-log.md §14.3.)
 PASS pinch: k doubles at ratio 2 — k=3
 PASS pinch: anchor content point stays under midpoint — (366.67,206.67) vs (366.67,206.67)
 PASS pinch: clamps at kMax — k=3
@@ -5091,15 +7375,17 @@ PASS svgPoint: rendered graph top-left -> (0,0) — (0.0,0.0)
 PASS svgPoint: rendered graph bottom-right -> (900,520) — (900.0,520.0)
 PASS svgPoint: desktop centre -> (450,260) — (450.0,260.0)
 PASS defaultView desktop = {0,0,1} (unchanged) — {"x":0,"y":0,"k":1}
-PASS defaultView narrow: k=1.95 — k=1.95
-PASS defaultView narrow: graph centre maps to itself — x=-427.5 y=-247
-PASS narrow titles render >=11px at 390px — 11.31px (15px font, stage 348px)
-PASS narrow subs render >=9px at 390px — 9.05px
-RESULT: ALL PASS
+FAIL defaultView narrow: k=1.95 — k=1
+PASS defaultView narrow: graph centre maps to itself — x=0 y=0
+FAIL narrow titles render >=11px at 390px — 5.80px (15px font, stage 348px)
+FAIL narrow subs render >=9px at 390px — 4.64px
+RESULT: 3 FAILING
 
 ========================================================================
 PART 8 — Unchanged files pinned by SHA-256 (full text in the Cycle 17 pack)
 ========================================================================
+- model/mathnet-model-v1.json  00541f6c16cffce82e94a3c8209d9d38742866646a03173df459cd2152469eff  (PART 2 record evidence; unchanged in 18b)
+- model/chain-anchor.json  c173ea82378adc027a9c72fe83b6bcaa04a2e22f4b7a24fd17371f32d3a1cf21  (PART 2 full; unchanged in 18b)
 - model/test_model.py  dbf6e144b71fcd21d19db1d69aca9abeca550c9fd6822797fd14b7e54e109728  (Cycle 17 pack PART 2 diff)
 - model/check_committed_html.py  fd69139851c5a3b0db84739d82b6189e130f319aef11bd717f8c9f5300d73465  (Cycle 17 pack PART 2 diff)
 - lean-test/verify_pipeline.py  245c7f22dd97e2048e19639c2efc5cf229aef6c9776fca5956dbda01e89ab60a  (Cycle 17 pack PART 3 diff)
@@ -5114,6 +7400,6 @@ PART 8 — Unchanged files pinned by SHA-256 (full text in the Cycle 17 pack)
 - cycle-17-log.md  81491cd3a0ad8eeb1fbcceaac5d8e89f3e5034cb2c187fb0d9a46c2d4d1eb3c3  (Cycle 17 pack PART 1 full)
 - cycle-17-evidence-pack.md  0ccc624e0e85b084729adc42e9c4e20abc29815031cf219329fd9ea9aa9b3630  (the Cycle 17 pack itself)
 
-Also unchanged: the workflow (.github/workflows/*, no-arg at b8d98756), the spec, the template, model/README.md.
+Also unchanged: the workflow (.github/workflows/*, no-arg at b8d98756), the spec, the template, model/README.md, desktop graph data (POS/CONCEPTS/EDGE_POS) and desktop CSS.
 
 --- END OF PACK ---

@@ -476,3 +476,212 @@ Doc: see the CYCLE 18 FIXES COMPLETED record in the shared Doc.
 - Unchanged in Cycle 18: VerifyClassics.lean, pipeline + tests,
   run records, latest.json, test_model.py,
   check_committed_html.py, workflow, spec, template.
+
+## 14. Cycle 18b addendum — mobile graph portrait re-layout (6 Dec 2026)
+
+Cycle 18b is a disk-only fix round on top of the uploaded Cycle 18
+state (repo head d2b2b96b, CI run #20 green). Generator only; no
+model change, no regeneration, no pipeline re-run, nothing pushed
+or deployed by this round. The re-push, CI check and live 390px
+re-check follow under the parent, then Jake's deploy yes.
+
+### 14.1 What the post-upload inspection found
+
+The 390px inspection of the v17 build (parent, after the Cycle 18
+upload) found the MN-BL-17 zoom fix wrong in one important way.
+The narrow default view (k=1.95 centred on the desktop 900×520
+layout) made on-screen labels readable (~11px) but silently
+CROPPED the graph: 11 of 15 nodes started off-screen at 390px,
+including both new theorems (angle-sum x=105, geom-sum x=740).
+The ~201px rendered graph band also still letterboxed inside the
+fixed 520px stage (~160px empty top/bottom). A phone user had to
+pan to discover most of the graph existed — the opposite of the
+"readable at a glance" goal in MN-BL-17.
+
+### 14.2 The fix (generator step 17 + model/narrow_layout.py)
+
+All scoped under the existing 860px breakpoint. Desktop view
+{x:0,y:0,k:1}, desktop POS/CONCEPTS, desktop EDGE_POS and desktop
+label sizes (12.5/10/10.5px) are byte-unchanged; R13 still
+verifies desktop exactly as before.
+
+**Layout rule (model/narrow_layout.py, new file — the single
+source of the narrow layout; imported by the generator, which
+asserts its node-geometry verification is clean or fails the
+build loudly).** The narrow layout is computed from the same
+model data as the desktop graph, never hand-maintained:
+
+- Theorems: columns by field — Number theory → column 0,
+  Geometry / Algebra & series → column 1; a field with no
+  column mapping (e.g. Wave 2's Combinatorics) falls back to
+  the currently shorter column, ties to column 1. Rows within a
+  column by (pathway level, model order). Result: left column
+  primes, sqrt2, fta, euclid-lemma, bezout, fermat (chain-
+  adjacent); right column pythagoras, angle-sum, sum, geom-sum.
+- Geometry: viewBox width 560, columns at x=175/385, row pitch
+  115, right column staggered +58. Concepts: affinity = majority
+  column of theorem neighbours (ties/none → 0), sorted by
+  (affinity, model order), first-fit packed by label width into
+  top-band rows (row pitch 90 from y=60): row A c-prime (121,60),
+  c-div (295,60), c-induct (455,60); row B c-contra (185,150),
+  c-right (395,150). First theorem row centre = last concept row
+  + 100. Resulting viewBox: **560×928** (portrait, aspect 0.603).
+- Wave 2 theorems land by the same rule (column by field or the
+  shorter-column fallback, row by level + model order); a title
+  too wide for its column fails the generator's node-geometry
+  assertion instead of shipping broken.
+
+**Stage + view.** Under 860px `.graph-stage` is now
+`height:auto; aspect-ratio:560/928; max-height:92vh` — at 390px
+(348px stage width) the stage is 577px tall and the viewBox
+fills it exactly: no letterbox, no 201px band. (max-height only
+binds on short/wide screens, where meet-letterboxing keeps
+everything visible.) The narrow default view is fit-all
+{x:0,y:0,k:1} on BOTH layouts — the k=1.95 crop is gone; Reset
+returns to the fit-all narrow view under 860px. Narrow fonts
+18/16.5/16.5px render at 390px (scale 348/560 = 0.6214) as:
+**titles 11.19px (≥11), subs 10.25px (≥10), edge labels 10.25px
+(≥10)**. Theorem tap diameter 42.3px, concept 32.3px (hit
+radii 34/26 kept; the whole node group incl. label text is
+clickable). ALL 15 nodes are visible at load without panning.
+
+**Layout switching.** `layoutFor(narrow)` (pure) selects
+{900×520, POS/CONCEPTS, desktop edge positions} or
+{NARROW_VIEWBOX, NARROW_POS, NARROW_EDGE_POS}; `graphLayout()`
+feeds nodePos, renderGraph (which sets the svg viewBox),
+svgPoint (via the viewBox-aware `svgPointFromRect`, desktop
+default preserved), and node drag (read/write/clamp follow the
+active layout; narrow drags write NARROW_POS, session-only like
+desktop POS drags). The breakpoint-resize handler already reset
+view + re-rendered; it now switches layouts cleanly both ways.
+Kept untouched: pinch zoom (pinchView unchanged, narrow kMax
+3.0), 1:1 pan, zoom buttons, node drag incl. touch, click
+highlight, edge click, hover-preview clamp, edge-label halo,
+panel scrollIntoView on tap, scroll pass-through (`graph-zoomed`
+now compares against the fit-all k=1), and the side-panel hint
+"Tap any glowing node" — accurate again with all nodes visible.
+
+**Edge labels.** Narrow edge-label positions were tuned by
+coordinate descent (cycle18b-work/search_narrow_edge_pos.py)
+under BOTH metric sets (R16 char widths AND PIL DejaVu):
+final **hard=0** (no label-label overlaps, no label-line
+crossings, labels in viewBox, clear of node boxes and circles),
+soft=104.56. One label needed a narrow-only abbreviation:
+MN-DEP-000005's "modern telling uses" (201 units) has no valid
+portrait placement near its short c-contra→primes line — proven
+by search (best single-edge move over the full coarse grid
+still violated; cycle18b-work/diagnose_stuck.py is the audit
+trail). Narrow shows "modern uses" (117 units, accurate
+shorthand, recorded in narrow_layout.NARROW_LABEL_OVERRIDES —
+add an entry only with the same search evidence); desktop keeps
+the full label; the edge-info panel carries relationship +
+source either way.
+
+**Verification.** New **R16** in test_prototype.py verifies the
+shipped narrow geometry the way R13 verifies desktop: every
+node positioned, hit circles + label boxes inside the narrow
+viewBox (with the fit-all default view this is the
+all-nodes-visible proof), no label overlap, no label on another
+node's hit circle, edge labels in viewBox and clear of node
+labels, hit circles, endpoint cores, each other and other
+lines; plus the shipped-CSS contract (stage aspect-ratio ==
+viewBox ratio; rendered sizes ≥11/≥10/≥10px at 390px).
+Independent cross-check: cycle18b-work/analyze_narrow_labels.py
+on the shipped HTML — **CLEAN under both R16 and PIL metrics**
+(node violations 0, edge-label violations 0, (i) overlaps 0,
+(ii) crossings 0). Class (iii) node-label line crossings: 102
+under both metrics, record only (incident lines start at the
+node by construction; the paint-order halo masks them — the
+accepted residual class, as on desktop). Through-core lines:
+9 (record only; lines draw before nodes, circles cover them;
+fermat→euclid-lemma passes through bezout's centre — the
+single-column chain span, unavoidable with euclid-lemma's
+chain degree 3).
+
+### 14.3 Test results
+
+- Rebuild: **generated-prototype-v17.html 128,130 bytes, SHA-256
+  6a644a57a77b4f2be0be2eb32cea8c2d7b6de311083f805184ef2672c74e051d**
+  (was 125,314 bytes, 64dfef8d…). Generator step 13 suite PASS
+  R0–R16 incl. new R16 ("15 narrow positions, viewBox 560x928").
+  Preserved, verified on the shipped file: "Ten records" hero,
+  counts 10/18/19, geom-sum field "Algebra & series" ×2 and
+  bare `"field": "Algebra"` ×0 (R15 PASS), desktop viewBox
+  default 900×520, desktop POS/EDGES unchanged, "modern telling
+  uses" still on desktop, k=1.95 gone, hint text unchanged.
+  latest.json untouched (SHA c83c34f963fd… before and after);
+  model + anchor untouched (SHA 00541f6c16cf… / c173ea82378a…,
+  the Cycle 18 pins).
+- `run_all_checks.py --base-model
+  cycle17-work/base-model-cycle16.json --base-anchor
+  cycle17-work/base-anchor-cycle16.json` → **PRE-FLIGHT OK: all
+  7 checks passed** (run_all_checks label updated R0-R15 →
+  R0-R16).
+- Break tests (cycle18b-break-scripts/, NOT in repo):
+  break_r16_narrow.py — **ALL CAUGHT** (control passes R13+R16;
+  5 narrow mutations each FAIL R16 with the expected needle
+  while R13 still passes: fta label out of viewBox,
+  bezout/euclid-lemma label collision, sqrt2→fta edge label on
+  a label zone, aspect-ratio tampered, title font shrunk below
+  11px rendered). test_narrow_layout.js (Node) — **ALL PASS**
+  (layoutFor both ways, fit-all defaultView, all-15-visible
+  incl. angle-sum + geom-sum, rendered sizes 11.19/10.25/10.25px,
+  aspect-ratio == viewBox, 577px stage, nodePos both layouts,
+  resize switching, narrow svgPoint exact, desktop svgPoint
+  unchanged, label abbreviation).
+- Cycle 18 break tests re-run: break_parity.py ALL CAUGHT,
+  break_r13_labels.py ALL CAUGHT, break_field_fix.py ALL
+  CAUGHT, test_preview_placement.js ALL PASS.
+  test_mobile_graph.js: pinch + svgPoint + desktop assertions
+  still PASS; its 3 narrow-defaultView assertions FAIL by
+  design (they assert the k=1.95 cropped view and its 15px-font
+  size formula — superseded by test_narrow_layout.js; recorded
+  here, not silently dropped).
+
+### 14.4 Honest limits
+
+- **No DOM test on this VM** (no headless browser): R11
+  node --check + R16 geometry + pure-function Node tests + the
+  PIL/R16 label analysis are the strongest checks done. The
+  live 390px re-check (scrolled capture + real touch test:
+  pinch, 1:1 pan, scroll pass-through, panel scroll,
+  all-15-visible) is the parent's post-re-upload step.
+  MN-BL-17 therefore stays "portrait re-layout implemented,
+  live re-verify pending" — NOT done.
+- R16 geometry is at the fit-all default view in viewBox
+  coordinates; pinch/pan/drag behaviour at other zooms is
+  covered by the Node pure-function tests, not by a rendered
+  check.
+- 9 through-core lines and 102 class-(iii) node-label crossings
+  remain (accepted residual class, halo-masked, recorded
+  above) — not eliminated.
+- The narrow "modern uses" abbreviation is a real (if minor)
+  information difference between narrow and desktop edge
+  labels; the full label + relationship + source remain one
+  tap away in the edge-info panel.
+
+### 14.5 Re-push path list (changed files only vs commit d2b2b96b)
+
+Content-only push; workflow untouched (no-arg). Break scripts
+and pre-cycle18b snapshots stay out of the repo, per established
+practice.
+
+1. model/build_prototype.py (step 17 + NARROW_EDGE_POS table)
+2. model/test_prototype.py (R16 + R14 fragments)
+3. model/narrow_layout.py (NEW — layout rule + verification)
+4. model/generated-prototype-v17.html (128,130 bytes,
+   SHA 6a644a57…)
+5. run_all_checks.py (label R0-R15 → R0-R16)
+6. backlog.md (MN-BL-17 → portrait re-layout implemented)
+7. cycle-18-log.md (this §14 addendum)
+8. cycle-18-evidence-pack.md (regenerated to final state)
+9. cycle18-work/build_pack.py (18b pack sections)
+10. cycle18b-work/search_narrow_edge_pos.py
+11. cycle18b-work/diagnose_stuck.py
+12. cycle18b-work/analyze_narrow_labels.py
+
+Unchanged in Cycle 18b: model/mathnet-model-v1.json,
+model/chain-anchor.json, VerifyClassics.lean, pipeline + tests,
+run records, latest.json, test_model.py, check_committed_html.py,
+workflow, spec, template, desktop graph data (POS/CONCEPTS/
+EDGE_POS) and desktop CSS.

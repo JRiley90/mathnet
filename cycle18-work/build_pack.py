@@ -1,19 +1,20 @@
 #!/usr/bin/env python3
-"""MATHNET Cycle 18 evidence-pack builder (slim format).
+"""MATHNET Cycle 18 + 18b evidence-pack builder (slim format, final).
 
-Assembles cycle-18-evidence-pack.md:
-  PART 0  header + verdict disposition + file inventory (SHA-256)
-  PART 1  cycle-18-log.md (full)
-  PART 2  model evidence at record granularity + anchor (full)
-  PART 3  model/build_prototype.py + model/test_prototype.py (full;
-          heavily rewritten this cycle — step 16, EDGE_POS retune,
-          R13 extension, R15)
+Assembles cycle-18-evidence-pack.md (final state after Cycle 18b):
+  PART 0  header + Cycle 18 verdict disposition + 18b result +
+          file inventory (SHA-256)
+  PART 1  cycle-18-log.md (full, incl. the §14 Cycle 18b addendum)
+  PART 2  model evidence: Cycle 18 record-granularity delta +
+          Cycle 18b unchanged proof + anchor (full)
+  PART 3  model/build_prototype.py + model/test_prototype.py +
+          model/narrow_layout.py (full; heavily rewritten)
   PART 4  small-edit diffs: run_all_checks.py label, backlog.md
-          MN-BL-17 (before-states reconstructed and SHA-verified
-          against the Cycle 17 pack pins)
-  PART 5  cycle18-work scripts (full)
+          MN-BL-17 (before-states = cycle18b-work/pre-cycle18b-*
+          snapshots, SHA-pinned in pre-cycle18b-shas.txt)
+  PART 5  cycle18-work + cycle18b-work scripts (full)
   PART 6  fresh suite outputs (verbatim)
-  PART 7  break scripts (full) + outputs
+  PART 7  break scripts (full) + outputs (Cycle 18 + 18b)
   PART 8  unchanged files pinned by SHA (Cycle 17 pack pointers)
 Embedded files sit between BEGIN/END FILE markers; run with
 --verify to re-extract and SHA-compare byte-identical.
@@ -64,87 +65,109 @@ def build():
     out = []
     out.append(f"""
 {EQ}
-PART 0 — CYCLE 18 EVIDENCE PACK: WHAT THIS IS
+PART 0 — CYCLE 18 + 18b EVIDENCE PACK: WHAT THIS IS
 {EQ}
 
-MATHNET — Cycle 18 Evidence Pack (slim pack, Gemini Cycle 18 (e);
-fix cycle). Assembled 6 Dec 2026. Repo head b8d98756 (Cycle 16
-workflow commit; CI is no-arg). Live artifact: v16 (deployed
-6 Dec 2026 ~08:57am). NOTHING in this cycle has been pushed; no CI
-run exists for Cycle 18 yet — do NOT claim CI passes. The parent
-uploads ONCE (cycle-18-log.md §10.1, 26 content paths), observes
-CI, runs the live check (interactivity + scrolled 390px + touch),
-then Jake's deploy yes. Wave 2 follows (Gemini (f)).
+MATHNET — Cycle 18 Evidence Pack (slim pack; FINAL state after
+Cycle 18b). Assembled 6 Dec 2026. Repo head d2b2b96b (the Cycle 18
+content push; CI run #20 GREEN for Cycle 18). Live artifact: v16
+(deployed 6 Dec 2026 ~08:57am); the v17 artifact build is shipped
+but NOT shared — the public link still serves v16. Cycle 18b has
+NOT been pushed: no CI run exists for 18b — do NOT claim CI passes
+for 18b. The parent re-pushes ONCE (cycle-18-log.md §14.5, 12
+content paths vs d2b2b96b), observes CI, re-runs the live 390px
+check (scrolled capture + real touch test), then Jake's deploy
+yes. Wave 2 follows.
 
-CYCLE 18 RESULT: the UI-filter bug from the Cycle 18 verdict (a)
-is FIXED (MN-THM-000010.field "Algebra" -> "Algebra & series";
-model re-chained ONCE from the Cycle 16 base: chain 103 -> 117,
-cumulative 18f05a21e96c -> 0479abc468f0, model SHA
-00541f6c16cf...). The parity check (d)1 is implemented as R15 and
-break-proven. The v16 live-check defects are fixed: hover-preview
-clip (measured placement; old formula reproduced clipping at
-left=-91) and edge-label crowding (EDGE_POS retuned to zero hard
-violations under desktop + mobile metrics; node-text halo; R13
-extended). MN-BL-17 mobile graph usability is IMPLEMENTED, live
-re-verify pending (not done). v17 rebuilt: 125,314 bytes, SHA
-64dfef8d6cd3...; run_all_checks.py PRE-FLIGHT OK (7/7). Counts
-unchanged: 10/18/11/12/19/30/8. No Lean change, no pipeline run.
+CYCLE 18 RESULT (detail cycle-18-log.md §§1-13): the UI-filter
+bug from the Cycle 18 verdict (a) FIXED (MN-THM-000010.field
+"Algebra" -> "Algebra & series"; model re-chained ONCE from the
+Cycle 16 base: chain 103 -> 117, cumulative 18f05a21e96c ->
+0479abc468f0, model SHA 00541f6c16cf...). Parity check (d)1
+implemented as R15, break-proven. v16 live-check defects fixed:
+hover-preview clip (measured placement) and edge-label crowding
+(EDGE_POS retune, halo, R13 (i)/(ii)). Counts 10/18/11/12/19/30/8.
 
-STEP 0 (Gemini's claim verified on disk first): TRUE on all
-points — MN-THM-000010.field was "Algebra"; MN-THM-000003.field
-"Algebra & series"; both filter selects offer "Algebra & series"
-and not "Algebra"; exact-equality filtering hid geom-sum.
-`discipline` ("algebra") is not the filter key and is untouched.
+CYCLE 18b RESULT (detail cycle-18-log.md §14): the post-upload
+390px inspection found the Cycle 18 narrow view (k=1.95 centred)
+cropped 11 of 15 nodes off-screen at 390px (incl. angle-sum
+x=105, geom-sum x=740) inside a ~201px letterboxed band. 18b
+replaces it with a portrait narrow layout computed from the model
+(model/narrow_layout.py): viewBox 560x928, columns by field, rows
+by level + model order, concepts packed into a top band; stage
+aspect-ratio 560/928 (577px at 390px, no letterbox); fit-all
+default view on both layouts; rendered sizes at 390px titles
+11.19px / subs 10.25px / edge labels 10.25px; ALL 15 nodes
+visible at load. Narrow edge labels tuned to hard=0 under R16 +
+PIL metrics (one narrow-only abbreviation: "modern uses" for
+"modern telling uses", search-proven, PART 5). New R16 verifies
+the narrow geometry (break-proven, PART 7). v17 rebuilt:
+128,130 bytes, SHA 6a644a57a77b...; run_all_checks.py PRE-FLIGHT
+OK (7/7). Desktop presentation byte-unchanged (POS/CONCEPTS/
+EDGE_POS, 900x520, 12.5/10/10.5px). NO model change in 18b (no
+regeneration, no pipeline run, latest.json untouched). MN-BL-17:
+"portrait re-layout implemented, live re-verify pending" — NOT
+done until the live touch check passes. Honest limit: no DOM
+test on this VM.
 
-VERDICT DISPOSITION (detail in cycle-18-log.md §2):
-- (a) PASS WITH CHANGES: field bug FIXED (PART 2). Admissions
-  otherwise verified; the re-chain preserves chain 117 + prev pin
-  18f05a21e96c + the run record.
+CYCLE 18 VERDICT DISPOSITION (detail cycle-18-log.md §2):
+- (a) PASS WITH CHANGES: field bug FIXED (PART 2).
 - (b) PASS: no action; live DOM check is the parent's step.
-- (c) PASS: no action (run_all_checks label R0-R15, PART 4).
+- (c) PASS: no action.
 - (d)1 parity check: FIXED as R15 (PART 3), break-proven (PART 7).
 - (d)2 T4c accent/name variants: noted, not changed (backlog).
 - (d)3 R12 substring vs verbatim axiom list: noted, not changed
   (backlog).
 - (e) slim packs standard: this pack.
-- (f) order: fixes first (this pack), upload once, CI, live
-  check, deploy; Wave 2 after.
+- (f) order: fixes first, upload once, CI, live check, deploy;
+  Wave 2 after. (18b inserted after the live 390px check found
+  the crop; the order otherwise stands.)
 
 SLIM-PACK RULE: full files for new/heavily-rewritten
-(build_prototype.py + test_prototype.py PART 3; cycle18-work
-scripts PART 5; break scripts PART 7; the log PART 1). Small
-edits are diff -u + SHA-256 pins on both sides (PART 4;
-before-states reconstructed and SHA-verified against the Cycle 17
-pack pins). The model is evidenced at record granularity
-(PART 2) — the Cycle 18 delta vs the Cycle 17 pack's model is
-one field value + 3 history reasons + chain; the full model file
-is in the §10 upload list. generated-prototype-v17.html is pinned
-by SHA-256 + size with suite evidence (PART 6) — the generator
+(build_prototype.py + test_prototype.py + narrow_layout.py
+PART 3; cycle18-work + cycle18b-work scripts PART 5; break
+scripts PART 7; the log PART 1). Small edits are diff -u +
+SHA-256 pins on both sides (PART 4; before-states are the
+cycle18b-work/pre-cycle18b-* snapshots, pinned in
+pre-cycle18b-shas.txt). The model is evidenced at record
+granularity (PART 2). generated-prototype-v17.html is pinned by
+SHA-256 + size with suite evidence (PART 6) — the generator
 (PART 3) + model pin reproduce it; check_committed_html FRESH
 proves the committed HTML matches. Unchanged files are pinned by
 SHA with pointers to the Cycle 17 pack (PART 8). Suite outputs
 are fresh and verbatim (PARTS 6-7).
 
-FILE INVENTORY (changed this cycle; SHA-256 of the current file):
-- model/mathnet-model-v1.json     {sha(read('model/mathnet-model-v1.json'))}  (PART 2 record evidence)
-- model/chain-anchor.json         {sha(read('model/chain-anchor.json'))}  (full PART 2)
+FILE INVENTORY (changed in Cycle 18/18b; SHA-256 of current file):
+- model/mathnet-model-v1.json     {sha(read('model/mathnet-model-v1.json'))}  (PART 2; unchanged in 18b)
+- model/chain-anchor.json         {sha(read('model/chain-anchor.json'))}  (full PART 2; unchanged in 18b)
 - model/build_prototype.py        {sha(read('model/build_prototype.py'))}  (full PART 3)
 - model/test_prototype.py         {sha(read('model/test_prototype.py'))}  (full PART 3)
+- model/narrow_layout.py          {sha(read('model/narrow_layout.py'))}  (full PART 3, NEW in 18b)
 - model/generated-prototype-v17.html {sha(read('model/generated-prototype-v17.html'))}  (pin + evidence PART 6)
 - run_all_checks.py               {sha(read('run_all_checks.py'))}  (diff PART 4)
 - backlog.md                      {sha(read('backlog.md'))}  (diff PART 4)
-- cycle-18-log.md                 {sha(read('cycle-18-log.md'))}  (full PART 1, NEW)
-- cycle18-work/apply_field_fix.py {sha(read('cycle18-work/apply_field_fix.py'))}  (full PART 5, NEW)
-- cycle18-work/analyze_labels.py  {sha(read('cycle18-work/analyze_labels.py'))}  (full PART 5, NEW)
-- cycle18-work/search_edge_pos.py {sha(read('cycle18-work/search_edge_pos.py'))}  (full PART 5, NEW)
+- cycle-18-log.md                 {sha(read('cycle-18-log.md'))}  (full PART 1, incl. §14)
+- cycle18-work/apply_field_fix.py {sha(read('cycle18-work/apply_field_fix.py'))}  (full PART 5)
+- cycle18-work/analyze_labels.py  {sha(read('cycle18-work/analyze_labels.py'))}  (full PART 5)
+- cycle18-work/search_edge_pos.py {sha(read('cycle18-work/search_edge_pos.py'))}  (full PART 5)
+- cycle18b-work/search_narrow_edge_pos.py {sha(read('cycle18b-work/search_narrow_edge_pos.py'))}  (full PART 5, NEW)
+- cycle18b-work/diagnose_stuck.py {sha(read('cycle18b-work/diagnose_stuck.py'))}  (full PART 5, NEW)
+- cycle18b-work/analyze_narrow_labels.py {sha(read('cycle18b-work/analyze_narrow_labels.py'))}  (full PART 5, NEW)
 - cycle18-work/build_pack.py      (this builder; SHA in PART 5 header note)
 """)
 
-    out.append(part(1, "cycle-18-log.md (full)"))
+    out.append(part(1, "cycle-18-log.md (full, incl. §14 Cycle 18b)"))
     out.append(embed("cycle-18-log.md"))
 
-    # PART 2 — model evidence at record granularity
+    # PART 2 — model evidence: Cycle 18 delta + 18b unchanged proof
     out.append(part(2, "Model evidence (record granularity) + anchor"))
+    out.append("CYCLE 18b MODEL STATE: UNCHANGED. Model SHA-256 "
+               f"{sha(read('model/mathnet-model-v1.json'))} and anchor "
+               f"SHA-256 {sha(read('model/chain-anchor.json'))} are "
+               "the Cycle 18 pins (model 00541f6c16cf..., anchor "
+               "c173ea82378a...); no regeneration, no pipeline run, "
+               "latest.json untouched (SHA "
+               f"{sha(read('lean-test/runs/latest.json'))}).\n\n")
     old = json.loads(text("cycle18-work/pre-cycle18-model.json"))
     new = json.loads(text("model/mathnet-model-v1.json"))
     old_anchor = json.loads(text("cycle18-work/pre-cycle18-anchor.json"))
@@ -208,48 +231,43 @@ FILE INVENTORY (changed this cycle; SHA-256 of the current file):
     out.append("\n".join(lines) + "\n\n")
     out.append(embed("model/chain-anchor.json"))
 
-    out.append(part(3, "Generator + HTML suite (full; heavily rewritten)"))
+    out.append(part(3, "Generator + HTML suite + narrow layout "
+                       "(full; heavily rewritten)"))
     out.append(embed("model/build_prototype.py"))
     out.append(embed("model/test_prototype.py"))
+    out.append(embed("model/narrow_layout.py"))
 
-    # PART 4 — small diffs with reconstructed before-states
-    out.append(part(4, "Small-edit diffs (before-states SHA-verified "
-                       "against the Cycle 17 pack pins)"))
-    rac_now = text("run_all_checks.py")
-    rac_before = rac_now.replace('("generated-HTML suite (R0-R15)"',
-                                 '("generated-HTML suite (R0-R14)"')
-    rac_before_sha = sha(rac_before.encode())
-    out.append(f"run_all_checks.py: before SHA {rac_before_sha} "
-               f"(Cycle 17 pack pin bbf917ffa5fd0a4e... — match: "
-               f"{rac_before_sha.startswith('bbf917ffa5fd0a4e')}); "
-               f"after SHA {sha(read('run_all_checks.py'))}\n")
-    out.append("".join(difflib.unified_diff(
-        rac_before.splitlines(keepends=True),
-        rac_now.splitlines(keepends=True),
-        "run_all_checks.py (Cycle 17)", "run_all_checks.py (Cycle 18)")))
-    bl_now = text("backlog.md")
-    bl_before = bl_now.replace(BL_NEW, BL_OLD)
-    assert bl_before != bl_now, "backlog before-state reconstruction failed"
-    bl_before_sha = sha(bl_before.encode())
-    out.append(f"\nbacklog.md: before SHA {bl_before_sha} "
-               f"(the backlog as found at Cycle 18 start; the Cycle 17 "
-               f"pack pin d02f7331318c484d... predates the parent's "
-               f"MN-BL-03-done + MN-BL-17-creation edits of 6 Dec "
-               f"~09:01am, so it does not match — the diff below is "
-               f"the Cycle 18 change against the as-found state); "
-               f"after SHA {sha(read('backlog.md'))}\n")
-    out.append("".join(difflib.unified_diff(
-        bl_before.splitlines(keepends=True),
-        bl_now.splitlines(keepends=True),
-        "backlog.md (Cycle 17)", "backlog.md (Cycle 18)")))
+    # PART 4 — small diffs vs pre-cycle18b snapshots
+    out.append(part(4, "Small-edit diffs (before-states = "
+                       "cycle18b-work/pre-cycle18b-* snapshots)"))
+    out.append("Snapshot pins (cycle18b-work/pre-cycle18b-shas.txt):\n"
+               + text("cycle18b-work/pre-cycle18b-shas.txt") + "\n")
+    for path, snap in (("run_all_checks.py",
+                        "cycle18b-work/pre-cycle18b-run_all_checks.py"),
+                       ("backlog.md",
+                        "cycle18b-work/pre-cycle18b-backlog.md")):
+        before, now = text(snap), text(path)
+        out.append(f"\n{path}: before SHA {sha(read(snap))} "
+                   f"(snapshot {snap}); after SHA {sha(read(path))}\n")
+        out.append("".join(difflib.unified_diff(
+            before.splitlines(keepends=True),
+            now.splitlines(keepends=True),
+            f"{path} (pre-18b)", f"{path} (18b)")))
+    out.append("\n(Cycle 18's PART 4 diffs — run_all_checks R0-R14 -> "
+               "R0-R15 and the MN-BL-17 creation — are in the "
+               "previous version of this pack; the snapshot pins "
+               "above chain from that state.)\n")
 
-    out.append(part(5, "cycle18-work scripts (full)"))
+    out.append(part(5, "cycle18-work + cycle18b-work scripts (full)"))
     out.append(f"(build_pack.py, this builder: SHA-256 "
                f"{sha(Path(__file__).read_bytes())} at pack-build time; "
                f"embedded last in this part.)\n\n")
     for p in ("cycle18-work/apply_field_fix.py",
               "cycle18-work/analyze_labels.py",
               "cycle18-work/search_edge_pos.py",
+              "cycle18b-work/search_narrow_edge_pos.py",
+              "cycle18b-work/diagnose_stuck.py",
+              "cycle18b-work/analyze_narrow_labels.py",
               "cycle18-work/build_pack.py"):
         out.append(embed(p))
 
@@ -262,40 +280,65 @@ FILE INVENTORY (changed this cycle; SHA-256 of the current file):
                f"cycle17-work/base-anchor-cycle16.json  (rc={rc})\n{o}\n\n")
     rc, o = run([sys.executable, "model/test_prototype.py"])
     keep = [ln for ln in o.splitlines()
-            if ln.startswith(("PASS R13", "PASS R14", "PASS R15", "RESULT"))]
-    out.append(f"$ python3 model/test_prototype.py (rc={rc}; R13/R14/R15 "
-               f"+ RESULT lines)\n" + "\n".join(keep) + "\n\n")
-    rc, o = run([sys.executable, "cycle18-work/analyze_labels.py"])
-    head = [ln for ln in o.splitlines()
-            if ln.startswith(("==", "(i)", "(ii)", "(iii)", "RESULT"))]
-    out.append(f"$ python3 cycle18-work/analyze_labels.py (rc={rc}; "
-               f"summary lines)\n" + "\n".join(head) + "\n\n")
+            if ln.startswith(("PASS R13", "PASS R14", "PASS R15",
+                              "PASS R16", "RESULT"))]
+    out.append(f"$ python3 model/test_prototype.py (rc={rc}; "
+               f"R13/R14/R15/R16 + RESULT lines)\n"
+               + "\n".join(keep) + "\n\n")
+    rc, o = run([sys.executable, "cycle18b-work/analyze_narrow_labels.py"])
+    out.append(f"$ python3 cycle18b-work/analyze_narrow_labels.py "
+               f"(rc={rc})\n{o}\n\n")
+    out.append("$ narrow edge-label search (recorded output, "
+               "cycle18b-work/search-output.txt)\n"
+               + text("cycle18b-work/search-output.txt") + "\n")
+    rc, o = run([sys.executable, "model/narrow_layout.py"])
+    out.append(f"$ python3 model/narrow_layout.py (rc={rc})\n{o}\n\n")
     rc, o = run([sys.executable, "-c",
                  "import json, re; html=open('model/generated-prototype-v17.html').read(); "
                  "proofs=json.loads(re.search(r'var PROOFS = (\\[.*?\\]);', html, re.S).group(1)); "
                  "[print(p['id'], 'field:', repr(p['field'])) for p in proofs if p['id'] in ('geom-sum','sum')]; "
                  "print('Algebra & series occurrences:', html.count('Algebra & series'), "
-                 "'| bare Algebra field occurrences:', html.count('\"field\": \"Algebra\"'))"])
-    out.append(f"$ geom-sum field check on the rebuilt v17 (rc={rc})\n{o}\n")
+                 "'| bare Algebra field occurrences:', html.count('\"field\": \"Algebra\"')); "
+                 "print('Ten records hero:', 'Ten records' in html); "
+                 "print('desktop viewBox default 900x520:', 'viewBox=\"0 0 900 520\"' in html); "
+                 "print('narrow viewBox 560x928:', '\"w\": 560, \"h\": 928' in html); "
+                 "print('aspect-ratio 560/928:', 'aspect-ratio:560/928' in html); "
+                 "print('k=1.95 crop gone:', '1.95' not in html); "
+                 "pos=json.loads(re.search(r'var POS = (\\{.*?\\});', html, re.S).group(1)); "
+                 "print('desktop POS unchanged:', pos)"])
+    out.append(f"$ preservation checks on the rebuilt v17 (rc={rc})\n{o}\n")
 
     out.append(part(7, "Break scripts (full) + outputs"))
     for p in ("cycle18-break-scripts/break_parity.py",
               "cycle18-break-scripts/break_r13_labels.py",
               "cycle18-break-scripts/break_field_fix.py",
               "cycle18-break-scripts/test_preview_placement.js",
-              "cycle18-break-scripts/test_mobile_graph.js"):
+              "cycle18-break-scripts/test_mobile_graph.js",
+              "cycle18b-break-scripts/break_r16_narrow.py",
+              "cycle18b-break-scripts/test_narrow_layout.js"):
         out.append(embed(p))
     for cmd in ([sys.executable, "cycle18-break-scripts/break_parity.py"],
                 [sys.executable, "cycle18-break-scripts/break_r13_labels.py"],
                 [sys.executable, "cycle18-break-scripts/break_field_fix.py"],
                 ["node", "cycle18-break-scripts/test_preview_placement.js"],
-                ["node", "cycle18-break-scripts/test_mobile_graph.js"]):
+                [sys.executable, "cycle18b-break-scripts/break_r16_narrow.py"],
+                ["node", "cycle18b-break-scripts/test_narrow_layout.js"]):
         rc, o = run(cmd)
         out.append(f"\n$ {' '.join(cmd)}  (rc={rc})\n{o}\n")
+    rc, o = run(["node", "cycle18-break-scripts/test_mobile_graph.js"])
+    out.append(f"\n$ node cycle18-break-scripts/test_mobile_graph.js  "
+               f"(rc={rc} — EXPECTED: its 3 narrow-defaultView "
+               f"assertions assert the Cycle 18 k=1.95 cropped view "
+               f"and FAIL by design against the 18b fit-all build; "
+               f"its pinch/svgPoint/desktop assertions still PASS. "
+               f"Superseded by test_narrow_layout.js above; recorded "
+               f"in cycle-18-log.md §14.3.)\n{o}\n")
 
     out.append(part(8, "Unchanged files pinned by SHA-256 "
                        "(full text in the Cycle 17 pack)"))
     unchanged = [
+        ("model/mathnet-model-v1.json", "PART 2 record evidence; unchanged in 18b"),
+        ("model/chain-anchor.json", "PART 2 full; unchanged in 18b"),
         ("model/test_model.py", "Cycle 17 pack PART 2 diff"),
         ("model/check_committed_html.py", "Cycle 17 pack PART 2 diff"),
         ("lean-test/verify_pipeline.py", "Cycle 17 pack PART 3 diff"),
@@ -314,48 +357,13 @@ FILE INVENTORY (changed this cycle; SHA-256 of the current file):
         out.append(f"- {p}  {sha(read(p))}  ({where})\n")
     out.append("\nAlso unchanged: the workflow (.github/workflows/*, "
                "no-arg at b8d98756), the spec, the template, "
-               "model/README.md.\n")
+               "model/README.md, desktop graph data (POS/CONCEPTS/"
+               "EDGE_POS) and desktop CSS.\n")
 
     out.append("\n--- END OF PACK ---\n")
     PACK.write_text("".join(out), encoding="utf-8")
     print(f"pack written: {PACK} ({PACK.stat().st_size} bytes, "
           f"sha256 {sha(PACK.read_bytes())})")
-
-
-BL_OLD = """## MN-BL-17 — Mobile graph usability (from the 390px check, 6 Dec 2026)
-- **Status:** todo — Cycle 18 fix scope (with the hover-preview clip
-  and edge-label overlap fixes from the v16 live check)
-- **Problem:** at 390px the graph renders at ~0.39× (900×520 viewBox"""
-BL_NEW = """## MN-BL-17 — Mobile graph usability (from the 390px check, 6 Dec 2026)
-- **Status:** implemented, live re-verify pending (Cycle 18,
-  6 Dec 2026 — generator step 16; NOT done until the parent's
-  post-upload scrolled 390px capture + real touch test passes).
-  Implemented: narrow default view k=1.95 centred (titles render
-  11.31px at 390px with the 15px narrow CSS), two-finger pinch
-  zoom, invisible hit circles (r=34/26; 51.3px/39.2px tap
-  diameters at the initial view), 1:1 pan via the CTM scale,
-  `touch-action:pan-y` scroll pass-through at default zoom
-  (`graph-zoomed` class captures when zoomed), detail-panel
-  scrollIntoView on node tap, breakpoint-resize view reset.
-  Verified on disk: Node pure-function tests (pinch anchor
-  invariance, letterbox maths, defaultView), R13/R14/R15 green,
-  PRE-FLIGHT OK. Honest limit: no DOM test on this VM — the live
-  touch check decides. See cycle-18-log.md §7–§8.
-  Also fixed in Cycle 18 (v16 live-check defects, same scope):
-  hover-preview clip (measured placement) and edge-label crowding
-  (EDGE_POS retune + node-text halo + R13 (i)/(ii)).
-- **Parity guard (Cycle 18, Gemini (d)1):** R15 in
-  test_prototype.py asserts every theorem's field is one of the
-  emitted field-filter `<option>` values (both selects agree;
-  model == page). Break-proven. Wave 2 note: "Combinatorics"
-  (Pigeonhole) is not yet an option — add it with the admission
-  (unused options are lawful in advance).
-- **Test-hardening notes (Gemini (d)2/(d)3, non-blocking, todo):**
-  T4c duplicate-name check misses accent/name variants ("L. Euler"
-  vs "Leonhard Euler"); R12 checks substring presence rather than
-  the verbatim axiom list vs latest.json. Harden when the
-  contributor/axiom sets next change.
-- **Problem (original):** at 390px the graph renders at ~0.39× (900×520 viewBox"""
 
 
 def verify():

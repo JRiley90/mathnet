@@ -739,20 +739,29 @@ logs use the v2.0 labels; nothing in this backlog certifies itself.)
   edge). **Effort:** low. **Risk:** low — tests only.
 
 ## MN-BL-17 — Mobile graph usability (from the 390px check, 6 Dec 2026)
-- **Status:** implemented, live re-verify pending (Cycle 18,
-  6 Dec 2026 — generator step 16; NOT done until the parent's
-  post-upload scrolled 390px capture + real touch test passes).
-  Implemented: narrow default view k=1.95 centred (titles render
-  11.31px at 390px with the 15px narrow CSS), two-finger pinch
-  zoom, invisible hit circles (r=34/26; 51.3px/39.2px tap
-  diameters at the initial view), 1:1 pan via the CTM scale,
-  `touch-action:pan-y` scroll pass-through at default zoom
-  (`graph-zoomed` class captures when zoomed), detail-panel
-  scrollIntoView on node tap, breakpoint-resize view reset.
-  Verified on disk: Node pure-function tests (pinch anchor
-  invariance, letterbox maths, defaultView), R13/R14/R15 green,
-  PRE-FLIGHT OK. Honest limit: no DOM test on this VM — the live
-  touch check decides. See cycle-18-log.md §7–§8.
+- **Status:** portrait re-layout implemented, live re-verify
+  pending (Cycle 18b, 6 Dec 2026 — generator step 17 +
+  model/narrow_layout.py; NOT done until the parent's
+  post-re-upload scrolled 390px capture + real touch test
+  passes). The Cycle 18 narrow view (k=1.95 centred) was found
+  by the post-upload 390px inspection to crop 11 of 15 nodes
+  off-screen (incl. angle-sum x=105, geom-sum x=740) inside a
+  ~201px letterboxed band. Cycle 18b replaces it: portrait
+  narrow viewBox 560×928 computed from the model (columns by
+  field, rows by level + model order, concepts packed into a
+  top band), stage aspect-ratio 560/928 (577px tall at 390px,
+  no letterbox), fit-all default view {0,0,1} on both layouts,
+  narrow fonts 18/16.5/16.5px rendering 11.19px titles /
+  10.25px subs / 10.25px edge labels at 390px, all 15 nodes
+  visible at load. Kept from Cycle 18: pinch zoom, 1:1 pan,
+  hit circles r=34/26, `touch-action:pan-y` scroll
+  pass-through (`graph-zoomed` captures when zoomed), panel
+  scrollIntoView, breakpoint-resize reset (now also switches
+  layout/viewBox both ways). Verified on disk: R16 narrow
+  geometry check (break-proven), Node layout tests, narrow
+  label analysis CLEAN under R16 + PIL metrics, PRE-FLIGHT OK.
+  Honest limit: no DOM test on this VM — the live touch check
+  decides. See cycle-18-log.md §14.
   Also fixed in Cycle 18 (v16 live-check defects, same scope):
   hover-preview clip (measured placement) and edge-label crowding
   (EDGE_POS retune + node-text halo + R13 (i)/(ii)).
