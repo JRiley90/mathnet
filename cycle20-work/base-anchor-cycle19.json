@@ -1,0 +1,35 @@
+{
+ "anchor_version": 1,
+ "model_file": "model/mathnet-model-v1.json",
+ "model_sha256": "d2bb4695a5e33dcd6ae289a0f5f7cc9790013a225339dcddbed13d5791ba6122",
+ "chain_tip_record_id": "MN-AGT-000001",
+ "chain_tip_sha256": "5dda97330319b8711de0d80b378ef7975b80f09ee52f820607c41a799f9a6aab",
+ "chain_cumulative_sha256": "7d0e180b30c72941c73c8b4d86ae174731388ce3464e57d4b50fab3bbe711cb5",
+ "chain_length": 145,
+ "manifest_counts": {
+  "theorems": 13,
+  "proofs": 22,
+  "formal_proofs": 14,
+  "verification_runs": 15,
+  "sources": 37,
+  "dependencies": 22,
+  "contributors": 13,
+  "pathways": 3,
+  "concepts": 5,
+  "ai_agents": 1
+ },
+ "prev_chain_tip_sha256": "5dda97330319b8711de0d80b378ef7975b80f09ee52f820607c41a799f9a6aab",
+ "prev_chain_cumulative_sha256": "0479abc468f0ae97fc789eaeb1c5be0fefedaf97097770a68d9e62a6312d1efd",
+ "prev_chain_length": 117,
+ "tombstones_sha256": "3f7472b17ed6b2a126b620f2a385c752c673dcd3884312423954c8d50187b478",
+ "environment_sha256": "4c7f70e352c152c28359673207eea7967bcca0a748aa4db828d96ca53f429570",
+ "tombstone_count": 1,
+ "tombstone_hashes": [
+  "64ef62fe1cc5779b67b9c23605ceb4110d6adcd94ca72f96b8fbb1aaf3366424"
+ ],
+ "prev_tombstones_sha256": "3f7472b17ed6b2a126b620f2a385c752c673dcd3884312423954c8d50187b478",
+ "prev_environment_sha256": "21bbd55b9fb46fe96f3fbb612263504443d560ec0c9baa884a7d2e8f5e96b7fd",
+ "anchored_utc": "2026-12-06T15:13:51.171212+00:00",
+ "anchored_by": "MN-AGT-000001",
+ "anchor_reason": "Cycle 19: Wave 2 Batch 1 admissions (Pigeonhole Principle, Binomial Theorem, Cantor's Theorem) with Lean verification, plus pathway steps and the VerifyClassics pin update"
+}

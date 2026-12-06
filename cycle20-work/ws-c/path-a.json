@@ -1,0 +1,53 @@
+{
+ "id": "path-a",
+ "title": "The Road to the Irrationality of √2",
+ "lede": "Start with a square and its diagonal, and you meet a length no fraction can name. This path proves that twice: first with bare hands (even versus odd), then with the full machinery of prime factorisation — so you can see what the heavier tools buy you.",
+ "route": [
+  {
+   "node": "c-right",
+   "note": "Begin with the definitions: what a right angle is, and what 'the square on a side' means. Everything on this path is built from these."
+  },
+  {
+   "node": "MN-THM-000004",
+   "note": "Pythagoras turns geometry into arithmetic: the diagonal of a 1×1 square has length √2 because 1² + 1² = 2. Notice the theorem is about areas — that is what makes the equation exact."
+  },
+  {
+   "node": "c-div",
+   "note": "Divisibility and parity — even versus odd — are the only tools the first proof needs. Watch how much mileage one parity fact gives."
+  },
+  {
+   "node": "c-contra",
+   "note": "Proof by contradiction: assume the fraction exists, and show the assumption destroys itself. This is the engine of the parity proof."
+  },
+  {
+   "node": "MN-THM-000002",
+   "proof": "MN-PRF-000005",
+   "note": "The parity proof: √2 = a/b in lowest terms forces a and b both even — impossible. Notice the proof needs nothing beyond 'if a² is even then a is even'."
+  }
+ ],
+ "branch": {
+  "title": "The same summit by the high road",
+  "note": "The branch rebuilds the result from prime factorisation. It is longer, but the final step — counting how many times 2 appears — generalises to √p for every prime p at once.",
+  "route": [
+   {
+    "node": "MN-THM-000007",
+    "note": "Bézout's Identity: the gcd of two integers is a mixture of them. This additive fact is what makes primes behave multiplicatively."
+   },
+   {
+    "node": "MN-THM-000006",
+    "note": "Euclid's Lemma: a prime dividing a product divides a factor. Notice it is exactly Bézout that powers this step."
+   },
+   {
+    "node": "MN-THM-000005",
+    "note": "The Fundamental Theorem of Arithmetic: unique prime factorisation. Uniqueness is what lets us count 'how many 2s' in a number unambiguously."
+   },
+   {
+    "node": "MN-THM-000002",
+    "proof": "MN-PRF-000006",
+    "note": "The valuation proof: in a² = 2b² the prime 2 appears an even number of times on the left and an odd number on the right — impossible. No lowest-terms assumption needed."
+   }
+  ]
+ },
+ "closing_note": "Two routes, one summit. The parity proof is short and self-contained but works only for √2-style cases one at a time; the factorisation route costs three theorems of machinery and repays it with a single argument for every √p. That trade — effort up front, generality after — is the basic economy of mathematics.",
+ "verification": "All node ids verified against model/mathnet-model-v1.json (concepts c-right, c-div, c-contra; theorems MN-THM-000002/4/5/6/7; proofs MN-PRF-000005 parity main proof of MN-THM-000002, MN-PRF-000006 unique-factorisation proof of MN-THM-000002). Route order follows Gemini Part 2(d) Path A."
+}

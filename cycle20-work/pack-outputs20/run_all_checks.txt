@@ -1,0 +1,808 @@
+PASS T4a no duplicate IDs — 178 ids, 178 unique
+PASS T4b every MN- reference resolves — missing: []
+PASS T4c no duplicate contributor names — 16 contributors, names unique
+PASS T1 every edge has a resolvable source — 25 edges, 0 without a source
+PASS T2 at least one theorem→theorem edge — 5 found: ['MN-DEP-000008', 'MN-DEP-000011', 'MN-DEP-000012', 'MN-DEP-000013', 'MN-DEP-000015']
+PASS T3 two-source rule MN-THM-000001 (PROVED) — 5 independent parties: ['Euclid / Heath-Joyce edition', 'Euler / St. Petersburg Academy', 'Fürstenberg / American Mathematical Monthly', 'Mathlib community', 'ProofWiki community']
+PASS T3 two-source rule MN-THM-000002 (PROVED) — 5 independent parties: ['Aristotle / Jenkinson translation', 'Aristotle / Loeb-Thomas edition', 'Corry / Tel Aviv University', 'Euclidean tradition / Heiberg edition', 'Mathlib community']
+PASS T3 two-source rule MN-THM-000003 (PROVED) — 4 independent parties: ['Mathlib community', 'OpenStax / Strang & Herman', 'Oscar Levin / OpenMathBooks', 'UT Austin course text']
+PASS T3 two-source rule MN-THM-000004 (PROVED) — 3 independent parties: ['Euclid / Heath-Joyce edition', 'Mathlib community', 'Todhunter edition (independent edition from Heath-Joyce)']
+PASS T3 two-source rule MN-THM-000005 (PROVED) — 3 independent parties: ['Euclid / Heath-Joyce edition', 'Gauss', 'Mathlib community']
+PASS T3 two-source rule MN-THM-000006 (PROVED) — 4 independent parties: ['Euclid / Heath-Joyce edition', 'Euclid / Heath-Perseus edition', 'Mathlib community', 'ProofWiki community']
+PASS T3 two-source rule MN-THM-000007 (PROVED) — 4 independent parties: ['Mathlib community', 'ProofWiki community', 'University of Southampton (course material)', 'Wikipedia community']
+PASS T3 two-source rule MN-THM-000008 (PROVED) — 4 independent parties: ['Keith Conrad, University of Connecticut (course material)', 'Mathlib community', 'ProofWiki community', 'Wikipedia community']
+PASS T3 two-source rule MN-THM-000009 (PROVED) — 3 independent parties: ['Euclid / Heath-Joyce edition', 'Mathlib community', 'Wikipedia community']
+PASS T3 two-source rule MN-THM-000010 (PROVED) — 3 independent parties: ['Euclid / Heath-Joyce edition', 'Mathlib community', 'OpenStax / Strang & Herman']
+PASS T3 two-source rule MN-THM-000011 (PROVED) — 3 independent parties: ['Mathlib community', 'University of Louisiana / Ilioaea', 'Wikipedia community']
+PASS T3 two-source rule MN-THM-000012 (PROVED) — 3 independent parties: ['Mathlib community', 'OpenStax', 'Wikipedia community']
+PASS T3 two-source rule MN-THM-000013 (PROVED) — 4 independent parties: ['Georg Cantor / Jahresbericht DMV', 'Mathlib community', 'NYU / Cian Dorr', 'Wikipedia community']
+PASS T3 two-source rule MN-THM-000014 (PROVED) — 4 independent parties: ['Mathlib community', 'OpenStax', 'Wikipedia community', 'Wolfram MathWorld / Eric W. Weisstein']
+PASS T3 two-source rule MN-THM-000015 (PROVED) — 3 independent parties: ['Brilliant', 'Mathlib community', 'Wikipedia community']
+PASS T3 two-source rule MN-THM-000016 (PROVED) — 4 independent parties: ['Bernard Bolzano / DML-CZ (Czech Digital Mathematics Library)', 'Mathlib community', 'UCLA (MATH 131BH course notes)', 'Wikipedia community']
+PASS T5a MN-THM-000001 has exactly one main proof — 1 main, 4 total
+PASS T5b MN-PRF-000001 has own ancestry + 5 evidence dims
+PASS T5b MN-PRF-000002 has own ancestry + 5 evidence dims
+PASS T5b MN-PRF-000003 has own ancestry + 5 evidence dims
+PASS T5b MN-PRF-000004 has own ancestry + 5 evidence dims
+PASS T5a MN-THM-000002 has exactly one main proof — 1 main, 2 total
+PASS T5b MN-PRF-000005 has own ancestry + 5 evidence dims
+PASS T5b MN-PRF-000006 has own ancestry + 5 evidence dims
+PASS T5a MN-THM-000003 has exactly one main proof — 1 main, 3 total
+PASS T5b MN-PRF-000007 has own ancestry + 5 evidence dims
+PASS T5b MN-PRF-000008 has own ancestry + 5 evidence dims
+PASS T5b MN-PRF-000009 has own ancestry + 5 evidence dims
+PASS T5a MN-THM-000004 has exactly one main proof — 1 main, 3 total
+PASS T5b MN-PRF-000010 has own ancestry + 5 evidence dims
+PASS T5b MN-PRF-000011 has own ancestry + 5 evidence dims
+PASS T5b MN-PRF-000012 has own ancestry + 5 evidence dims
+PASS T5a MN-THM-000005 has exactly one main proof — 1 main, 1 total
+PASS T5b MN-PRF-000013 has own ancestry + 5 evidence dims
+PASS T5a MN-THM-000006 has exactly one main proof — 1 main, 1 total
+PASS T5b MN-PRF-000014 has own ancestry + 5 evidence dims
+PASS T5a MN-THM-000007 has exactly one main proof — 1 main, 1 total
+PASS T5b MN-PRF-000015 has own ancestry + 5 evidence dims
+PASS T5a MN-THM-000008 has exactly one main proof — 1 main, 1 total
+PASS T5b MN-PRF-000016 has own ancestry + 5 evidence dims
+PASS T5a MN-THM-000009 has exactly one main proof — 1 main, 1 total
+PASS T5b MN-PRF-000017 has own ancestry + 5 evidence dims
+PASS T5a MN-THM-000010 has exactly one main proof — 1 main, 1 total
+PASS T5b MN-PRF-000018 has own ancestry + 5 evidence dims
+PASS T5a MN-THM-000011 has exactly one main proof — 1 main, 1 total
+PASS T5b MN-PRF-000019 has own ancestry + 5 evidence dims
+PASS T5a MN-THM-000012 has exactly one main proof — 1 main, 2 total
+PASS T5b MN-PRF-000020 has own ancestry + 5 evidence dims
+PASS T5b MN-PRF-000022 has own ancestry + 5 evidence dims
+PASS T5a MN-THM-000013 has exactly one main proof — 1 main, 1 total
+PASS T5b MN-PRF-000021 has own ancestry + 5 evidence dims
+PASS T5a MN-THM-000014 has exactly one main proof — 1 main, 2 total
+PASS T5b MN-PRF-000023 has own ancestry + 5 evidence dims
+PASS T5b MN-PRF-000024 has own ancestry + 5 evidence dims
+PASS T5a MN-THM-000015 has exactly one main proof — 1 main, 2 total
+PASS T5b MN-PRF-000025 has own ancestry + 5 evidence dims
+PASS T5b MN-PRF-000026 has own ancestry + 5 evidence dims
+PASS T5a MN-THM-000016 has exactly one main proof — 1 main, 2 total
+PASS T5b MN-PRF-000027 has own ancestry + 5 evidence dims
+PASS T5b MN-PRF-000028 has own ancestry + 5 evidence dims
+PASS T5c no orphan proofs — orphans: []
+PASS T6a MN-PRF-000001 dim3 present has a successful run, standard axioms — run MN-VRF-000001
+PASS T6a MN-PRF-000005 dim3 present has a successful run, standard axioms — run MN-VRF-000002
+PASS T6a MN-PRF-000007 dim3 present has a successful run, standard axioms — run MN-VRF-000003
+PASS T6a MN-PRF-000010 dim3 present has a successful run, standard axioms — run MN-VRF-000004
+PASS T6a MN-PRF-000013 dim3 present has a successful run, standard axioms — run MN-VRF-000007
+PASS T6a MN-PRF-000014 dim3 present has a successful run, standard axioms — run MN-VRF-000008
+PASS T6a MN-PRF-000015 dim3 present has a successful run, standard axioms — run MN-VRF-000009
+PASS T6a MN-PRF-000016 dim3 present has a successful run, standard axioms — run MN-VRF-000010
+PASS T6a MN-PRF-000017 dim3 present has a successful run, standard axioms — run MN-VRF-000011
+PASS T6a MN-PRF-000018 dim3 present has a successful run, standard axioms — run MN-VRF-000012
+PASS T6a MN-PRF-000019 dim3 present has a successful run, standard axioms — run MN-VRF-000013
+PASS T6a MN-PRF-000020 dim3 present has a successful run, standard axioms — run MN-VRF-000014
+PASS T6a MN-PRF-000021 dim3 present has a successful run, standard axioms — run MN-VRF-000015
+PASS T6a MN-PRF-000023 dim3 present has a successful run, standard axioms — run MN-VRF-000016
+PASS T6a MN-PRF-000025 dim3 present has a successful run, standard axioms — run MN-VRF-000017
+PASS T6a MN-PRF-000027 dim3 present has a successful run, standard axioms — run MN-VRF-000018
+PASS T6b MN-FML-000001 (proof MN-PRF-000001) verified, standard axioms — status=verified latest=PASS dim3=present
+PASS T6b MN-FML-000002 (proof MN-PRF-000005) verified, standard axioms — status=verified latest=PASS dim3=present
+PASS T6b MN-FML-000003 (proof MN-PRF-000007) verified, standard axioms — status=verified latest=PASS dim3=present
+PASS T6b MN-FML-000004 (proof MN-PRF-000010) verified, standard axioms — status=verified latest=PASS dim3=present
+PASS T6b MN-FML-000005 (proof MN-PRF-000010) verified, standard axioms — status=verified latest=PASS dim3=present
+PASS T6b MN-FML-000006 (proof MN-PRF-000013) verified, standard axioms — status=verified latest=PASS dim3=present
+PASS T6b MN-FML-000007 (proof MN-PRF-000014) verified, standard axioms — status=verified latest=PASS dim3=present
+PASS T6b MN-FML-000008 (proof MN-PRF-000015) verified, standard axioms — status=verified latest=PASS dim3=present
+PASS T6b MN-FML-000009 (proof MN-PRF-000016) verified, standard axioms — status=verified latest=PASS dim3=present
+PASS T6b MN-FML-000010 (proof MN-PRF-000017) verified, standard axioms — status=verified latest=PASS dim3=present
+PASS T6b MN-FML-000011 (proof MN-PRF-000018) verified, standard axioms — status=verified latest=PASS dim3=present
+PASS T6b MN-FML-000012 (proof MN-PRF-000019) verified, standard axioms — status=verified latest=PASS dim3=present
+PASS T6b MN-FML-000013 (proof MN-PRF-000020) verified, standard axioms — status=verified latest=PASS dim3=present
+PASS T6b MN-FML-000014 (proof MN-PRF-000021) verified, standard axioms — status=verified latest=PASS dim3=present
+PASS T6b MN-FML-000015 (proof MN-PRF-000023) verified, standard axioms — status=verified latest=PASS dim3=present
+PASS T6b MN-FML-000016 (proof MN-PRF-000025) verified, standard axioms — status=verified latest=PASS dim3=present
+PASS T6b MN-FML-000017 (proof MN-PRF-000027) verified, standard axioms — status=verified latest=PASS dim3=present
+PASS T7 no NQE / Theorem 8.7 as content — scope_note exclusion mention only
+PASS T7b no theorem/proof record for NQE
+PASS T8 AI-discovery claims require human review — bad: []
+PASS T9a every status_source of MN-THM-000001 actually supports it — 5 sources all support MN-THM-000001
+PASS T9a every status_source of MN-THM-000002 actually supports it — 5 sources all support MN-THM-000002
+PASS T9a every status_source of MN-THM-000003 actually supports it — 4 sources all support MN-THM-000003
+PASS T9a every status_source of MN-THM-000004 actually supports it — 5 sources all support MN-THM-000004
+PASS T9a every status_source of MN-THM-000005 actually supports it — 4 sources all support MN-THM-000005
+PASS T9a every status_source of MN-THM-000006 actually supports it — 4 sources all support MN-THM-000006
+PASS T9a every status_source of MN-THM-000007 actually supports it — 4 sources all support MN-THM-000007
+PASS T9a every status_source of MN-THM-000008 actually supports it — 4 sources all support MN-THM-000008
+PASS T9a every status_source of MN-THM-000009 actually supports it — 3 sources all support MN-THM-000009
+PASS T9a every status_source of MN-THM-000010 actually supports it — 3 sources all support MN-THM-000010
+PASS T9a every status_source of MN-THM-000011 actually supports it — 3 sources all support MN-THM-000011
+PASS T9a every status_source of MN-THM-000012 actually supports it — 3 sources all support MN-THM-000012
+PASS T9a every status_source of MN-THM-000013 actually supports it — 4 sources all support MN-THM-000013
+PASS T9a every status_source of MN-THM-000014 actually supports it — 4 sources all support MN-THM-000014
+PASS T9a every status_source of MN-THM-000015 actually supports it — 3 sources all support MN-THM-000015
+PASS T9a every status_source of MN-THM-000016 actually supports it — 4 sources all support MN-THM-000016
+PASS T9a2 source MN-SRC-000001 supports_theorems reciprocated by each theorem's status_sources — 1 theorem(s) reciprocate
+PASS T9a2 source MN-SRC-000002 supports_theorems reciprocated by each theorem's status_sources — 1 theorem(s) reciprocate
+PASS T9a2 source MN-SRC-000003 supports_theorems reciprocated by each theorem's status_sources — 1 theorem(s) reciprocate
+PASS T9a2 source MN-SRC-000004 supports_theorems reciprocated by each theorem's status_sources — 1 theorem(s) reciprocate
+PASS T9a2 source MN-SRC-000005 supports_theorems reciprocated by each theorem's status_sources — 1 theorem(s) reciprocate
+PASS T9a2 source MN-SRC-000006 supports_theorems reciprocated by each theorem's status_sources — 1 theorem(s) reciprocate
+PASS T9a2 source MN-SRC-000007 supports_theorems reciprocated by each theorem's status_sources — 1 theorem(s) reciprocate
+PASS T9a2 source MN-SRC-000008 supports_theorems reciprocated by each theorem's status_sources — 16 theorem(s) reciprocate
+PASS T9a2 source MN-SRC-000009 supports_theorems reciprocated by each theorem's status_sources — 1 theorem(s) reciprocate
+PASS T9a2 source MN-SRC-000010 supports_theorems reciprocated by each theorem's status_sources — 1 theorem(s) reciprocate
+PASS T9a2 source MN-SRC-000011 supports_theorems reciprocated by each theorem's status_sources — 1 theorem(s) reciprocate
+PASS T9a2 source MN-SRC-000012 supports_theorems reciprocated by each theorem's status_sources — 1 theorem(s) reciprocate
+PASS T9a2 source MN-SRC-000013 supports_theorems reciprocated by each theorem's status_sources — 1 theorem(s) reciprocate
+PASS T9a2 source MN-SRC-000014 supports_theorems reciprocated by each theorem's status_sources — 1 theorem(s) reciprocate
+PASS T9a2 source MN-SRC-000015 supports_theorems reciprocated by each theorem's status_sources — 1 theorem(s) reciprocate
+PASS T9a2 source MN-SRC-000016 supports_theorems reciprocated by each theorem's status_sources — 1 theorem(s) reciprocate
+PASS T9a2 source MN-SRC-000017 supports_theorems reciprocated by each theorem's status_sources — 2 theorem(s) reciprocate
+PASS T9a2 source MN-SRC-000018 supports_theorems reciprocated by each theorem's status_sources — 1 theorem(s) reciprocate
+PASS T9a2 source MN-SRC-000019 supports_theorems reciprocated by each theorem's status_sources — 1 theorem(s) reciprocate
+PASS T9a2 source MN-SRC-000020 supports_theorems reciprocated by each theorem's status_sources — 1 theorem(s) reciprocate
+PASS T9a2 source MN-SRC-000021 supports_theorems reciprocated by each theorem's status_sources — 1 theorem(s) reciprocate
+PASS T9a2 source MN-SRC-000022 supports_theorems reciprocated by each theorem's status_sources — 1 theorem(s) reciprocate
+PASS T9a2 source MN-SRC-000023 supports_theorems reciprocated by each theorem's status_sources — 1 theorem(s) reciprocate
+PASS T9a2 source MN-SRC-000024 supports_theorems reciprocated by each theorem's status_sources — 1 theorem(s) reciprocate
+PASS T9a2 source MN-SRC-000025 supports_theorems reciprocated by each theorem's status_sources — 1 theorem(s) reciprocate
+PASS T9a2 source MN-SRC-000026 supports_theorems reciprocated by each theorem's status_sources — 1 theorem(s) reciprocate
+PASS T9a2 source MN-SRC-000027 supports_theorems reciprocated by each theorem's status_sources — 1 theorem(s) reciprocate
+PASS T9a2 source MN-SRC-000028 supports_theorems reciprocated by each theorem's status_sources — 1 theorem(s) reciprocate
+PASS T9a2 source MN-SRC-000029 supports_theorems reciprocated by each theorem's status_sources — 1 theorem(s) reciprocate
+PASS T9a2 source MN-SRC-000030 supports_theorems reciprocated by each theorem's status_sources — 1 theorem(s) reciprocate
+PASS T9a2 source MN-SRC-000031 supports_theorems reciprocated by each theorem's status_sources — 1 theorem(s) reciprocate
+PASS T9a2 source MN-SRC-000032 supports_theorems reciprocated by each theorem's status_sources — 1 theorem(s) reciprocate
+PASS T9a2 source MN-SRC-000033 supports_theorems reciprocated by each theorem's status_sources — 1 theorem(s) reciprocate
+PASS T9a2 source MN-SRC-000034 supports_theorems reciprocated by each theorem's status_sources — 1 theorem(s) reciprocate
+PASS T9a2 source MN-SRC-000035 supports_theorems reciprocated by each theorem's status_sources — 1 theorem(s) reciprocate
+PASS T9a2 source MN-SRC-000036 supports_theorems reciprocated by each theorem's status_sources — 1 theorem(s) reciprocate
+PASS T9a2 source MN-SRC-000037 supports_theorems reciprocated by each theorem's status_sources — 1 theorem(s) reciprocate
+PASS T9a2 source MN-SRC-000038 supports_theorems reciprocated by each theorem's status_sources — 1 theorem(s) reciprocate
+PASS T9a2 source MN-SRC-000039 supports_theorems reciprocated by each theorem's status_sources — 1 theorem(s) reciprocate
+PASS T9a2 source MN-SRC-000040 supports_theorems reciprocated by each theorem's status_sources — 1 theorem(s) reciprocate
+PASS T9a2 source MN-SRC-000041 supports_theorems reciprocated by each theorem's status_sources — 1 theorem(s) reciprocate
+PASS T9a2 source MN-SRC-000042 supports_theorems reciprocated by each theorem's status_sources — 1 theorem(s) reciprocate
+PASS T9a2 source MN-SRC-000043 supports_theorems reciprocated by each theorem's status_sources — 1 theorem(s) reciprocate
+PASS T9a2 source MN-SRC-000044 supports_theorems reciprocated by each theorem's status_sources — 1 theorem(s) reciprocate
+PASS T9a2 source MN-SRC-000045 supports_theorems reciprocated by each theorem's status_sources — 1 theorem(s) reciprocate
+PASS T9a2 source MN-SRC-000046 supports_theorems reciprocated by each theorem's status_sources — 1 theorem(s) reciprocate
+PASS T9b verified formal proof MN-FML-000001 has a passing MN-VRF — logs=['MN-VRF-000001'] latest=success
+PASS T9b verified formal proof MN-FML-000002 has a passing MN-VRF — logs=['MN-VRF-000002'] latest=success
+PASS T9b verified formal proof MN-FML-000003 has a passing MN-VRF — logs=['MN-VRF-000003'] latest=success
+PASS T9b verified formal proof MN-FML-000004 has a passing MN-VRF — logs=['MN-VRF-000004'] latest=success
+PASS T9b verified formal proof MN-FML-000005 has a passing MN-VRF — logs=['MN-VRF-000005'] latest=success
+PASS T9b verified formal proof MN-FML-000006 has a passing MN-VRF — logs=['MN-VRF-000007'] latest=success
+PASS T9b verified formal proof MN-FML-000007 has a passing MN-VRF — logs=['MN-VRF-000008'] latest=success
+PASS T9b verified formal proof MN-FML-000008 has a passing MN-VRF — logs=['MN-VRF-000009'] latest=success
+PASS T9b verified formal proof MN-FML-000009 has a passing MN-VRF — logs=['MN-VRF-000010'] latest=success
+PASS T9b verified formal proof MN-FML-000010 has a passing MN-VRF — logs=['MN-VRF-000011'] latest=success
+PASS T9b verified formal proof MN-FML-000011 has a passing MN-VRF — logs=['MN-VRF-000012'] latest=success
+PASS T9b verified formal proof MN-FML-000012 has a passing MN-VRF — logs=['MN-VRF-000013'] latest=success
+PASS T9b verified formal proof MN-FML-000013 has a passing MN-VRF — logs=['MN-VRF-000014'] latest=success
+PASS T9b verified formal proof MN-FML-000014 has a passing MN-VRF — logs=['MN-VRF-000015'] latest=success
+PASS T9b verified formal proof MN-FML-000015 has a passing MN-VRF — logs=['MN-VRF-000016'] latest=success
+PASS T9b verified formal proof MN-FML-000016 has a passing MN-VRF — logs=['MN-VRF-000017'] latest=success
+PASS T9b verified formal proof MN-FML-000017 has a passing MN-VRF — logs=['MN-VRF-000018'] latest=success
+PASS T9c MN-PRF-000001 formalisation belongs to this proof — formal proof MN-FML-000001 proof_id=MN-PRF-000001
+PASS T9c MN-PRF-000005 formalisation belongs to this proof — formal proof MN-FML-000002 proof_id=MN-PRF-000005
+PASS T9c MN-PRF-000007 formalisation belongs to this proof — formal proof MN-FML-000003 proof_id=MN-PRF-000007
+PASS T9c MN-PRF-000010 formalisation belongs to this proof — formal proof MN-FML-000004 proof_id=MN-PRF-000010
+PASS T9c MN-PRF-000013 formalisation belongs to this proof — formal proof MN-FML-000006 proof_id=MN-PRF-000013
+PASS T9c MN-PRF-000014 formalisation belongs to this proof — formal proof MN-FML-000007 proof_id=MN-PRF-000014
+PASS T9c MN-PRF-000015 formalisation belongs to this proof — formal proof MN-FML-000008 proof_id=MN-PRF-000015
+PASS T9c MN-PRF-000016 formalisation belongs to this proof — formal proof MN-FML-000009 proof_id=MN-PRF-000016
+PASS T9c MN-PRF-000017 formalisation belongs to this proof — formal proof MN-FML-000010 proof_id=MN-PRF-000017
+PASS T9c MN-PRF-000018 formalisation belongs to this proof — formal proof MN-FML-000011 proof_id=MN-PRF-000018
+PASS T9c MN-PRF-000019 formalisation belongs to this proof — formal proof MN-FML-000012 proof_id=MN-PRF-000019
+PASS T9c MN-PRF-000020 formalisation belongs to this proof — formal proof MN-FML-000013 proof_id=MN-PRF-000020
+PASS T9c MN-PRF-000021 formalisation belongs to this proof — formal proof MN-FML-000014 proof_id=MN-PRF-000021
+PASS T9c MN-PRF-000023 formalisation belongs to this proof — formal proof MN-FML-000015 proof_id=MN-PRF-000023
+PASS T9c MN-PRF-000025 formalisation belongs to this proof — formal proof MN-FML-000016 proof_id=MN-PRF-000025
+PASS T9c MN-PRF-000027 formalisation belongs to this proof — formal proof MN-FML-000017 proof_id=MN-PRF-000027
+PASS T10a manifest count matches theorems — manifest=16 actual=16
+PASS T10b theorems ids contiguous from 1 (deletion breaks this) — ids=['MN-THM-000001', 'MN-THM-000002', 'MN-THM-000003', 'MN-THM-000004', 'MN-THM-000005', 'MN-THM-000006', 'MN-THM-000007', 'MN-THM-000008', 'MN-THM-000009', 'MN-THM-000010', 'MN-THM-000011', 'MN-THM-000012', 'MN-THM-000013', 'MN-THM-000014', 'MN-THM-000015', 'MN-THM-000016']
+PASS T10a manifest count matches proofs — manifest=28 actual=28
+PASS T10b proofs ids contiguous from 1 (deletion breaks this) — ids=['MN-PRF-000001', 'MN-PRF-000002', 'MN-PRF-000003', 'MN-PRF-000004', 'MN-PRF-000005', 'MN-PRF-000006', 'MN-PRF-000007', 'MN-PRF-000008', 'MN-PRF-000009', 'MN-PRF-000010', 'MN-PRF-000011', 'MN-PRF-000012', 'MN-PRF-000013', 'MN-PRF-000014', 'MN-PRF-000015', 'MN-PRF-000016', 'MN-PRF-000017', 'MN-PRF-000018', 'MN-PRF-000019', 'MN-PRF-000020', 'MN-PRF-000021', 'MN-PRF-000022', 'MN-PRF-000023', 'MN-PRF-000024', 'MN-PRF-000025', 'MN-PRF-000026', 'MN-PRF-000027', 'MN-PRF-000028']
+PASS T10a manifest count matches formal_proofs — manifest=17 actual=17
+PASS T10b formal_proofs ids contiguous from 1 (deletion breaks this) — ids=['MN-FML-000001', 'MN-FML-000002', 'MN-FML-000003', 'MN-FML-000004', 'MN-FML-000005', 'MN-FML-000006', 'MN-FML-000007', 'MN-FML-000008', 'MN-FML-000009', 'MN-FML-000010', 'MN-FML-000011', 'MN-FML-000012', 'MN-FML-000013', 'MN-FML-000014', 'MN-FML-000015', 'MN-FML-000016', 'MN-FML-000017']
+PASS T10a manifest count matches verification_runs — manifest=18 actual=18
+PASS T10b verification_runs ids contiguous from 1 (deletion breaks this) — ids=['MN-VRF-000001', 'MN-VRF-000002', 'MN-VRF-000003', 'MN-VRF-000004', 'MN-VRF-000005', 'MN-VRF-000006', 'MN-VRF-000007', 'MN-VRF-000008', 'MN-VRF-000009', 'MN-VRF-000010', 'MN-VRF-000011', 'MN-VRF-000012', 'MN-VRF-000013', 'MN-VRF-000014', 'MN-VRF-000015', 'MN-VRF-000016', 'MN-VRF-000017', 'MN-VRF-000018']
+PASS T10a manifest count matches sources — manifest=46 actual=46
+PASS T10b sources ids contiguous from 1 (deletion breaks this) — ids=['MN-SRC-000001', 'MN-SRC-000002', 'MN-SRC-000003', 'MN-SRC-000004', 'MN-SRC-000005', 'MN-SRC-000006', 'MN-SRC-000007', 'MN-SRC-000008', 'MN-SRC-000009', 'MN-SRC-000010', 'MN-SRC-000011', 'MN-SRC-000012', 'MN-SRC-000013', 'MN-SRC-000014', 'MN-SRC-000015', 'MN-SRC-000016', 'MN-SRC-000017', 'MN-SRC-000018', 'MN-SRC-000019', 'MN-SRC-000020', 'MN-SRC-000021', 'MN-SRC-000022', 'MN-SRC-000023', 'MN-SRC-000024', 'MN-SRC-000025', 'MN-SRC-000026', 'MN-SRC-000027', 'MN-SRC-000028', 'MN-SRC-000029', 'MN-SRC-000030', 'MN-SRC-000031', 'MN-SRC-000032', 'MN-SRC-000033', 'MN-SRC-000034', 'MN-SRC-000035', 'MN-SRC-000036', 'MN-SRC-000037', 'MN-SRC-000038', 'MN-SRC-000039', 'MN-SRC-000040', 'MN-SRC-000041', 'MN-SRC-000042', 'MN-SRC-000043', 'MN-SRC-000044', 'MN-SRC-000045', 'MN-SRC-000046']
+PASS T10a manifest count matches dependencies — manifest=25 actual=25
+PASS T10b dependencies ids contiguous from 1 (deletion breaks this) — ids=['MN-DEP-000001', 'MN-DEP-000002', 'MN-DEP-000003', 'MN-DEP-000004', 'MN-DEP-000005', 'MN-DEP-000006', 'MN-DEP-000007', 'MN-DEP-000008', 'MN-DEP-000009', 'MN-DEP-000010', 'MN-DEP-000011', 'MN-DEP-000012', 'MN-DEP-000013', 'MN-DEP-000014', 'MN-DEP-000015', 'MN-DEP-000016', 'MN-DEP-000017', 'MN-DEP-000018', 'MN-DEP-000019', 'MN-DEP-000020', 'MN-DEP-000021', 'MN-DEP-000022', 'MN-DEP-000023', 'MN-DEP-000024', 'MN-DEP-000025']
+PASS T10a manifest count matches contributors — manifest=16 actual=16
+PASS T10b contributors ids contiguous from 1 (deletion breaks this) — ids=['MN-CON-000001', 'MN-CON-000002', 'MN-CON-000003', 'MN-CON-000004', 'MN-CON-000005', 'MN-CON-000006', 'MN-CON-000007', 'MN-CON-000008', 'MN-CON-000009', 'MN-CON-000010', 'MN-CON-000011', 'MN-CON-000012', 'MN-CON-000013', 'MN-CON-000014', 'MN-CON-000015', 'MN-CON-000016']
+PASS T10a manifest count matches pathways — manifest=4 actual=4
+PASS T10b pathways ids contiguous from 1 (deletion breaks this) — ids=['MN-PTH-000001', 'MN-PTH-000002', 'MN-PTH-000003', 'MN-PTH-000004']
+PASS T10a manifest count matches concepts — manifest=6 actual=6
+PASS T10a manifest count matches ai_agents — manifest=1 actual=1
+PASS T10b ai_agents ids contiguous from 1 (deletion breaks this) — ids=['MN-AGT-000001']
+PASS T10a manifest count matches guided_paths — manifest=1 actual=1
+PASS T10b guided_paths ids contiguous from 1 (deletion breaks this) — ids=['MN-GP-000001']
+PASS T10c revision_history of MN-THM-000001 contiguous from 1 — versions=[1, 2]
+PASS T10c revision_history of MN-THM-000002 contiguous from 1 — versions=[1, 2, 3, 4, 5, 6]
+PASS T10c revision_history of MN-THM-000003 contiguous from 1 — versions=[1, 2, 3]
+PASS T10c revision_history of MN-THM-000004 contiguous from 1 — versions=[1, 2, 3]
+PASS T10c revision_history of MN-THM-000005 contiguous from 1 — versions=[1, 2, 3]
+PASS T10c revision_history of MN-THM-000006 contiguous from 1 — versions=[1, 2, 3, 4]
+PASS T10c revision_history of MN-THM-000007 contiguous from 1 — versions=[1, 2]
+PASS T10c revision_history of MN-THM-000008 contiguous from 1 — versions=[1, 2]
+PASS T10c revision_history of MN-THM-000009 contiguous from 1 — versions=[1, 2]
+PASS T10c revision_history of MN-THM-000010 contiguous from 1 — versions=[1, 2]
+PASS T10c revision_history of MN-THM-000011 contiguous from 1 — versions=[1, 2]
+PASS T10c revision_history of MN-THM-000012 contiguous from 1 — versions=[1, 2]
+PASS T10c revision_history of MN-THM-000013 contiguous from 1 — versions=[1, 2]
+PASS T10c revision_history of MN-THM-000014 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-THM-000015 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-THM-000016 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-PRF-000001 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-PRF-000002 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-PRF-000003 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-PRF-000004 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-PRF-000005 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-PRF-000006 contiguous from 1 — versions=[1, 2]
+PASS T10c revision_history of MN-PRF-000007 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-PRF-000008 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-PRF-000009 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-PRF-000010 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-PRF-000011 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-PRF-000012 contiguous from 1 — versions=[1, 2]
+PASS T10c revision_history of MN-PRF-000013 contiguous from 1 — versions=[1, 2]
+PASS T10c revision_history of MN-PRF-000014 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-PRF-000015 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-PRF-000016 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-PRF-000017 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-PRF-000018 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-PRF-000019 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-PRF-000020 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-PRF-000021 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-PRF-000022 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-PRF-000023 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-PRF-000024 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-PRF-000025 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-PRF-000026 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-PRF-000027 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-PRF-000028 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-FML-000001 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-FML-000002 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-FML-000003 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-FML-000004 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-FML-000005 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-FML-000006 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-FML-000007 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-FML-000008 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-FML-000009 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-FML-000010 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-FML-000011 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-FML-000012 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-FML-000013 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-FML-000014 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-FML-000015 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-FML-000016 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-FML-000017 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-VRF-000001 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-VRF-000002 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-VRF-000003 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-VRF-000004 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-VRF-000005 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-VRF-000006 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-VRF-000007 contiguous from 1 — versions=[1, 2]
+PASS T10c revision_history of MN-VRF-000008 contiguous from 1 — versions=[1, 2]
+PASS T10c revision_history of MN-VRF-000009 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-VRF-000010 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-VRF-000011 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-VRF-000012 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-VRF-000013 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-VRF-000014 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-VRF-000015 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-VRF-000016 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-VRF-000017 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-VRF-000018 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-SRC-000001 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-SRC-000002 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-SRC-000003 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-SRC-000004 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-SRC-000005 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-SRC-000006 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-SRC-000007 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-SRC-000008 contiguous from 1 — versions=[1, 2, 3, 4, 5, 6, 7, 8]
+PASS T10c revision_history of MN-SRC-000009 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-SRC-000010 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-SRC-000011 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-SRC-000012 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-SRC-000013 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-SRC-000014 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-SRC-000015 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-SRC-000016 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-SRC-000017 contiguous from 1 — versions=[1, 2]
+PASS T10c revision_history of MN-SRC-000018 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-SRC-000019 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-SRC-000020 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-SRC-000021 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-SRC-000022 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-SRC-000023 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-SRC-000024 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-SRC-000025 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-SRC-000026 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-SRC-000027 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-SRC-000028 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-SRC-000029 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-SRC-000030 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-SRC-000031 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-SRC-000032 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-SRC-000033 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-SRC-000034 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-SRC-000035 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-SRC-000036 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-SRC-000037 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-SRC-000038 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-SRC-000039 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-SRC-000040 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-SRC-000041 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-SRC-000042 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-SRC-000043 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-SRC-000044 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-SRC-000045 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-SRC-000046 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-DEP-000001 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-DEP-000002 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-DEP-000003 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-DEP-000004 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-DEP-000005 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-DEP-000006 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-DEP-000007 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-DEP-000008 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-DEP-000009 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-DEP-000010 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-DEP-000011 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-DEP-000012 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-DEP-000013 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-DEP-000014 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-DEP-000015 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-DEP-000016 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-DEP-000017 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-DEP-000018 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-DEP-000019 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-DEP-000020 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-DEP-000021 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-DEP-000022 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-DEP-000023 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-DEP-000024 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-DEP-000025 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-CON-000001 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-CON-000002 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-CON-000003 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-CON-000004 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-CON-000005 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-CON-000006 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-CON-000007 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-CON-000008 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-CON-000009 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-CON-000010 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-CON-000011 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-CON-000012 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-CON-000013 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-CON-000014 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-CON-000015 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-CON-000016 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-PTH-000001 contiguous from 1 — versions=[1, 2, 3]
+PASS T10c revision_history of MN-PTH-000002 contiguous from 1 — versions=[1, 2]
+PASS T10c revision_history of MN-PTH-000003 contiguous from 1 — versions=[1, 2, 3, 4, 5, 6, 7, 8]
+PASS T10c revision_history of MN-PTH-000004 contiguous from 1 — versions=[1]
+PASS T10c revision_history of c-prime contiguous from 1 — versions=[1, 2]
+PASS T10c revision_history of c-div contiguous from 1 — versions=[1, 2, 3]
+PASS T10c revision_history of c-contra contiguous from 1 — versions=[1, 2, 3]
+PASS T10c revision_history of c-induct contiguous from 1 — versions=[1, 2]
+PASS T10c revision_history of c-right contiguous from 1 — versions=[1, 2]
+PASS T10c revision_history of c-cont contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-AGT-000001 contiguous from 1 — versions=[1]
+PASS T10c revision_history of MN-GP-000001 contiguous from 1 — versions=[1]
+PASS T10d revision_chain recomputes (hash chain over current versions) — 178 entries, 178 records
+PASS T10f chain anchor matches the model (tip + cumulative tip + length + model SHA + manifest counts) — anchor tip=cda8452cd202 model tip=cda8452cd202 anchor cumulative=a8d541dbc140 current=a8d541dbc140 anchor model sha=5eb9243e309a current=5eb9243e309a
+PASS T10e dated tombstone for the intentional NQE 8.7 removal — 1 tombstone(s)
+PASS T10g anchor pins tombstones + environment hashes, tombstone count and per-tombstone hashes — anchor tombstones=3f7472b17ed6 current=3f7472b17ed6 anchor env=cf5c98803df0 current=cf5c98803df0 anchor count=1 actual=1 anchor tombstone_hashes=['64ef62fe'] current=['64ef62fe']
+PASS T11a publication_reference of MN-THM-000001 resolves to MN-SRC keys with URLs — ['MN-SRC-000001']
+PASS T11a publication_reference of MN-THM-000002 resolves to MN-SRC keys with URLs — ['MN-SRC-000004', 'MN-SRC-000005', 'MN-SRC-000015']
+PASS T11a publication_reference of MN-THM-000003 resolves to MN-SRC keys with URLs — ['MN-SRC-000009', 'MN-SRC-000013', 'MN-SRC-000014']
+PASS T11a publication_reference of MN-THM-000004 resolves to MN-SRC keys with URLs — ['MN-SRC-000002', 'MN-SRC-000003']
+PASS T11a publication_reference of MN-THM-000005 resolves to MN-SRC keys with URLs — ['MN-SRC-000016', 'MN-SRC-000017', 'MN-SRC-000018']
+PASS T11a publication_reference of MN-THM-000006 resolves to MN-SRC keys with URLs — ['MN-SRC-000017', 'MN-SRC-000019']
+PASS T11a publication_reference of MN-THM-000007 resolves to MN-SRC keys with URLs — ['MN-SRC-000021', 'MN-SRC-000022', 'MN-SRC-000023']
+PASS T11a publication_reference of MN-THM-000008 resolves to MN-SRC keys with URLs — ['MN-SRC-000024', 'MN-SRC-000025', 'MN-SRC-000026']
+PASS T11a publication_reference of MN-THM-000009 resolves to MN-SRC keys with URLs — ['MN-SRC-000027', 'MN-SRC-000028']
+PASS T11a publication_reference of MN-THM-000010 resolves to MN-SRC keys with URLs — ['MN-SRC-000029', 'MN-SRC-000030']
+PASS T11a publication_reference of MN-THM-000011 resolves to MN-SRC keys with URLs — ['MN-SRC-000032', 'MN-SRC-000031']
+PASS T11a publication_reference of MN-THM-000012 resolves to MN-SRC keys with URLs — ['MN-SRC-000033', 'MN-SRC-000034']
+PASS T11a publication_reference of MN-THM-000013 resolves to MN-SRC keys with URLs — ['MN-SRC-000036', 'MN-SRC-000037']
+PASS T11a publication_reference of MN-THM-000014 resolves to MN-SRC keys with URLs — ['MN-SRC-000038', 'MN-SRC-000039']
+PASS T11a publication_reference of MN-THM-000015 resolves to MN-SRC keys with URLs — ['MN-SRC-000041', 'MN-SRC-000042']
+PASS T11a publication_reference of MN-THM-000016 resolves to MN-SRC keys with URLs — ['MN-SRC-000045', 'MN-SRC-000044']
+PASS T11b MN-PRF-000003 peer-reviewed 'present' backed by a qualifying source — ref=MN-SRC-000007 source_type=peer_reviewed_journal
+PASS T11b MN-PRF-000021 peer-reviewed 'present' backed by a qualifying source — ref=MN-SRC-000036 source_type=peer_reviewed_journal
+PASS T12a latest.json exists and parses
+PASS T12b latest.json result is PASS/FAIL/ERROR — result=PASS
+PASS T12c latest.json run_file exists in runs/ — run_file=run-20261206T165059156430Z.json
+PASS T12d latest.json run_finished_utc is a valid ISO timestamp — run_finished_utc=2026-12-06T16:50:59.156272+00:00
+PASS T12e latest.json verify_file_sha256 == model pin == on-disk file hash — latest=938123ee6839 model=938123ee6839 disk=938123ee6839
+PASS T12e latest.json test_file_sha256 == model pin == on-disk file hash — latest=6aba60dad635 model=6aba60dad635 disk=6aba60dad635
+PASS T12f latest.json is byte-identical to runs/<run_file> on disk — run file sha=893a47faef8f latest sha=893a47faef8f
+PASS T12g latest.json OBSERVED lean_toolchain / mathlib_rev match the model pins — observed toolchain=leanprover/lean4:v4.36.0 mathlib=fc4f59e577fe pinned toolchain=4.36.0 model toolchain=4.36.0 model mathlib=fc4f59e577fe
+PASS T13a theorem statements non-empty and distinct — 16 statements, 16 distinct
+PASS T13b MN-THM-000001 author resolves to a contributor or 'unknown' — author=['MN-CON-000001']
+PASS T13c MN-THM-000001 date present — date=c. 300 BCE
+PASS T13d MN-THM-000001 statement is not another record's title/author/date — statement looks swapped with another record's title
+PASS T13b MN-THM-000002 author resolves to a contributor or 'unknown' — author=unknown
+PASS T13c MN-THM-000002 date present — date=Earliest surviving reference in Aristotle, Prior Analytics I.23 (c. 350 BCE — standard scholarly estimate, not stated in the text)
+PASS T13d MN-THM-000002 statement is not another record's title/author/date — statement looks swapped with another record's title
+PASS T13b MN-THM-000003 author resolves to a contributor or 'unknown' — author=unknown
+PASS T13c MN-THM-000003 date present — date=Unknown for the original result
+PASS T13d MN-THM-000003 statement is not another record's title/author/date — statement looks swapped with another record's title
+PASS T13b MN-THM-000004 author resolves to a contributor or 'unknown' — author=['MN-CON-000001']
+PASS T13c MN-THM-000004 date present — date=c. 300 BCE for Euclid's proof, Elements Book I, Proposition 47 (forward) and Proposition 48 (converse)
+PASS T13d MN-THM-000004 statement is not another record's title/author/date — statement looks swapped with another record's title
+PASS T13b MN-THM-000005 author resolves to a contributor or 'unknown' — author=['MN-CON-000001', 'MN-CON-000005']
+PASS T13c MN-THM-000005 date present — date=c. 300 BCE (Euclid); 1801 (Gauss, explicit full statement and proof)
+PASS T13d MN-THM-000005 statement is not another record's title/author/date — statement looks swapped with another record's title
+PASS T13b MN-THM-000006 author resolves to a contributor or 'unknown' — author=['MN-CON-000001']
+PASS T13c MN-THM-000006 date present — date=c. 300 BCE
+PASS T13d MN-THM-000006 statement is not another record's title/author/date — statement looks swapped with another record's title
+PASS T13b MN-THM-000007 author resolves to a contributor or 'unknown' — author=['MN-CON-000006', 'MN-CON-000007']
+PASS T13c MN-THM-000007 date present — date=1624 / 1779
+PASS T13d MN-THM-000007 statement is not another record's title/author/date — statement looks swapped with another record's title
+PASS T13b MN-THM-000008 author resolves to a contributor or 'unknown' — author=['MN-CON-000008', 'MN-CON-000003']
+PASS T13c MN-THM-000008 date present — date=1640 / 1736
+PASS T13d MN-THM-000008 statement is not another record's title/author/date — statement looks swapped with another record's title
+PASS T13b MN-THM-000009 author resolves to a contributor or 'unknown' — author=['MN-CON-000001']
+PASS T13c MN-THM-000009 date present — date=c. 300 BCE
+PASS T13d MN-THM-000009 statement is not another record's title/author/date — statement looks swapped with another record's title
+PASS T13b MN-THM-000010 author resolves to a contributor or 'unknown' — author=['MN-CON-000001']
+PASS T13c MN-THM-000010 date present — date=c. 300 BCE
+PASS T13d MN-THM-000010 statement is not another record's title/author/date — statement looks swapped with another record's title
+PASS T13b MN-THM-000011 author resolves to a contributor or 'unknown' — author=['MN-CON-000009', 'MN-CON-000010']
+PASS T13c MN-THM-000011 date present — date=1622 (first written reference); 1834 (Dirichlet's formal treatment)
+PASS T13d MN-THM-000011 statement is not another record's title/author/date — statement looks swapped with another record's title
+PASS T13b MN-THM-000012 author resolves to a contributor or 'unknown' — author=['MN-CON-000011', 'MN-CON-000012']
+PASS T13c MN-THM-000012 date present — date=c. 1000 (first appearance); 1654 (rigorous proof)
+PASS T13d MN-THM-000012 statement is not another record's title/author/date — statement looks swapped with another record's title
+PASS T13b MN-THM-000013 author resolves to a contributor or 'unknown' — author=['MN-CON-000013']
+PASS T13c MN-THM-000013 date present — date=1891
+PASS T13d MN-THM-000013 statement is not another record's title/author/date — statement looks swapped with another record's title
+PASS T13b MN-THM-000014 author resolves to a contributor or 'unknown' — author=['MN-CON-000014']
+PASS T13c MN-THM-000014 date present — date=c. 1350
+PASS T13d MN-THM-000014 statement is not another record's title/author/date — statement looks swapped with another record's title
+PASS T13b MN-THM-000015 author resolves to a contributor or 'unknown' — author=['MN-CON-000015']
+PASS T13c MN-THM-000015 date present — date=1821 (Cauchy's general proof); two-variable case implicit in Euclid, Elements V.25
+PASS T13d MN-THM-000015 statement is not another record's title/author/date — statement looks swapped with another record's title
+PASS T13b MN-THM-000016 author resolves to a contributor or 'unknown' — author=['MN-CON-000016']
+PASS T13c MN-THM-000016 date present — date=1817
+PASS T13d MN-THM-000016 statement is not another record's title/author/date — statement looks swapped with another record's title
+PASS T13e dependency MN-DEP-000001 endpoints resolve — theorem:MN-THM-000001 -> concept:c-prime
+PASS T13e dependency MN-DEP-000002 endpoints resolve — theorem:MN-THM-000001 -> concept:c-div
+PASS T13e dependency MN-DEP-000003 endpoints resolve — theorem:MN-THM-000002 -> concept:c-div
+PASS T13e dependency MN-DEP-000004 endpoints resolve — theorem:MN-THM-000002 -> concept:c-contra
+PASS T13e dependency MN-DEP-000005 endpoints resolve — theorem:MN-THM-000001 -> concept:c-contra
+PASS T13e dependency MN-DEP-000006 endpoints resolve — theorem:MN-THM-000003 -> concept:c-induct
+PASS T13e dependency MN-DEP-000007 endpoints resolve — theorem:MN-THM-000004 -> concept:c-right
+PASS T13e dependency MN-DEP-000008 endpoints resolve — theorem:MN-THM-000002 -> theorem:MN-THM-000004
+PASS T13e dependency MN-DEP-000009 endpoints resolve — theorem:MN-THM-000005 -> concept:c-prime
+PASS T13e dependency MN-DEP-000010 endpoints resolve — theorem:MN-THM-000005 -> concept:c-div
+PASS T13e dependency MN-DEP-000011 endpoints resolve — theorem:MN-THM-000002 -> theorem:MN-THM-000005
+PASS T13e dependency MN-DEP-000012 endpoints resolve — theorem:MN-THM-000005 -> theorem:MN-THM-000006
+PASS T13e dependency MN-DEP-000013 endpoints resolve — theorem:MN-THM-000006 -> theorem:MN-THM-000007
+PASS T13e dependency MN-DEP-000014 endpoints resolve — theorem:MN-THM-000007 -> concept:c-div
+PASS T13e dependency MN-DEP-000015 endpoints resolve — theorem:MN-THM-000008 -> theorem:MN-THM-000006
+PASS T13e dependency MN-DEP-000016 endpoints resolve — theorem:MN-THM-000008 -> concept:c-prime
+PASS T13e dependency MN-DEP-000017 endpoints resolve — theorem:MN-THM-000008 -> concept:c-div
+PASS T13e dependency MN-DEP-000018 endpoints resolve — theorem:MN-THM-000009 -> concept:c-right
+PASS T13e dependency MN-DEP-000019 endpoints resolve — theorem:MN-THM-000010 -> concept:c-induct
+PASS T13e dependency MN-DEP-000020 endpoints resolve — theorem:MN-THM-000011 -> concept:c-contra
+PASS T13e dependency MN-DEP-000021 endpoints resolve — theorem:MN-THM-000012 -> concept:c-induct
+PASS T13e dependency MN-DEP-000022 endpoints resolve — theorem:MN-THM-000013 -> concept:c-contra
+PASS T13e dependency MN-DEP-000023 endpoints resolve — theorem:MN-THM-000014 -> concept:c-induct
+PASS T13e dependency MN-DEP-000024 endpoints resolve — theorem:MN-THM-000016 -> concept:c-cont
+PASS T13e dependency MN-DEP-000025 endpoints resolve — theorem:MN-THM-000015 -> concept:c-induct
+PASS T13f theorem→theorem MN-DEP relationships are valid spec §3.2.6 values — 5 theorem→theorem edges, relationships valid
+PASS T13g every MN-DEP relationship is a valid spec §3.2.6 value — 25 dependencies, relationships valid
+PASS T13f no duplicate theorem→theorem (from_id, to_id) edges — 5 edges, all distinct
+PASS T13f theorem→theorem dependency graph is acyclic (no A -> B -> A, no self-loop A -> A) — 5 edges, acyclic
+PASS T13f MN-THM-000001 prerequisites match theorem→theorem MN-DEP edges — prerequisites=[] edges=[]
+PASS T13f MN-THM-000001 dependents match theorem→theorem MN-DEP edges — dependents=[] edges=[]
+PASS T13f MN-THM-000002 prerequisites match theorem→theorem MN-DEP edges — prerequisites=['MN-THM-000004', 'MN-THM-000005'] edges=['MN-THM-000004', 'MN-THM-000005']
+PASS T13f MN-THM-000002 dependents match theorem→theorem MN-DEP edges — dependents=[] edges=[]
+PASS T13f MN-THM-000003 prerequisites match theorem→theorem MN-DEP edges — prerequisites=[] edges=[]
+PASS T13f MN-THM-000003 dependents match theorem→theorem MN-DEP edges — dependents=[] edges=[]
+PASS T13f MN-THM-000004 prerequisites match theorem→theorem MN-DEP edges — prerequisites=[] edges=[]
+PASS T13f MN-THM-000004 dependents match theorem→theorem MN-DEP edges — dependents=['MN-THM-000002'] edges=['MN-THM-000002']
+PASS T13f MN-THM-000005 prerequisites match theorem→theorem MN-DEP edges — prerequisites=['MN-THM-000006'] edges=['MN-THM-000006']
+PASS T13f MN-THM-000005 dependents match theorem→theorem MN-DEP edges — dependents=['MN-THM-000002'] edges=['MN-THM-000002']
+PASS T13f MN-THM-000006 prerequisites match theorem→theorem MN-DEP edges — prerequisites=['MN-THM-000007'] edges=['MN-THM-000007']
+PASS T13f MN-THM-000006 dependents match theorem→theorem MN-DEP edges — dependents=['MN-THM-000005', 'MN-THM-000008'] edges=['MN-THM-000005', 'MN-THM-000008']
+PASS T13f MN-THM-000007 prerequisites match theorem→theorem MN-DEP edges — prerequisites=[] edges=[]
+PASS T13f MN-THM-000007 dependents match theorem→theorem MN-DEP edges — dependents=['MN-THM-000006'] edges=['MN-THM-000006']
+PASS T13f MN-THM-000008 prerequisites match theorem→theorem MN-DEP edges — prerequisites=['MN-THM-000006'] edges=['MN-THM-000006']
+PASS T13f MN-THM-000008 dependents match theorem→theorem MN-DEP edges — dependents=[] edges=[]
+PASS T13f MN-THM-000009 prerequisites match theorem→theorem MN-DEP edges — prerequisites=[] edges=[]
+PASS T13f MN-THM-000009 dependents match theorem→theorem MN-DEP edges — dependents=[] edges=[]
+PASS T13f MN-THM-000010 prerequisites match theorem→theorem MN-DEP edges — prerequisites=[] edges=[]
+PASS T13f MN-THM-000010 dependents match theorem→theorem MN-DEP edges — dependents=[] edges=[]
+PASS T13f MN-THM-000011 prerequisites match theorem→theorem MN-DEP edges — prerequisites=[] edges=[]
+PASS T13f MN-THM-000011 dependents match theorem→theorem MN-DEP edges — dependents=[] edges=[]
+PASS T13f MN-THM-000012 prerequisites match theorem→theorem MN-DEP edges — prerequisites=[] edges=[]
+PASS T13f MN-THM-000012 dependents match theorem→theorem MN-DEP edges — dependents=[] edges=[]
+PASS T13f MN-THM-000013 prerequisites match theorem→theorem MN-DEP edges — prerequisites=[] edges=[]
+PASS T13f MN-THM-000013 dependents match theorem→theorem MN-DEP edges — dependents=[] edges=[]
+PASS T13f MN-THM-000014 prerequisites match theorem→theorem MN-DEP edges — prerequisites=[] edges=[]
+PASS T13f MN-THM-000014 dependents match theorem→theorem MN-DEP edges — dependents=[] edges=[]
+PASS T13f MN-THM-000015 prerequisites match theorem→theorem MN-DEP edges — prerequisites=[] edges=[]
+PASS T13f MN-THM-000015 dependents match theorem→theorem MN-DEP edges — dependents=[] edges=[]
+PASS T13f MN-THM-000016 prerequisites match theorem→theorem MN-DEP edges — prerequisites=[] edges=[]
+PASS T13f MN-THM-000016 dependents match theorem→theorem MN-DEP edges — dependents=[] edges=[]
+PASS T14 formal_proofs mathlib_declaration == VerifyClassics.lean #print axioms declarations — lean=['EuclideanGeometry.angle_add_angle_add_angle_eq_pi', 'EuclideanGeometry.dist_sq_eq_dist_sq_add_dist_sq_iff_angle_eq_pi_div_two', 'Finset.sum_range_id', 'Fintype.exists_ne_map_eq_of_card_lt', 'Function.cantor_surjective', 'Int.gcd_eq_gcd_ab', 'Nat.Prime.dvd_mul', 'Nat.infinite_setOfPred_prime', 'Nat.primeFactorsList_unique', 'Real.geom_mean_le_arith_mean2_weighted', 'Real.not_summable_one_div_natCast', 'ZMod.pow_card_sub_one_eq_one', 'add_pow', 'geom_sum_eq', 'intermediate_value_Icc', 'irrational_sqrt_two', 'norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero'] model=['EuclideanGeometry.angle_add_angle_add_angle_eq_pi', 'EuclideanGeometry.dist_sq_eq_dist_sq_add_dist_sq_iff_angle_eq_pi_div_two', 'Finset.sum_range_id', 'Fintype.exists_ne_map_eq_of_card_lt', 'Function.cantor_surjective', 'Int.gcd_eq_gcd_ab', 'Nat.Prime.dvd_mul', 'Nat.infinite_setOfPred_prime', 'Nat.primeFactorsList_unique', 'Real.geom_mean_le_arith_mean2_weighted', 'Real.not_summable_one_div_natCast', 'ZMod.pow_card_sub_one_eq_one', 'add_pow', 'geom_sum_eq', 'intermediate_value_Icc', 'irrational_sqrt_two', 'norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero']
+PASS T15 challenge_log schema on every theorem (L6)
+PASS T16 computational_checks pinned to the recorded run (L5)
+PASS T17 Proof Journey Levels 0-2 complete + provenance
+PASS T18 guided_paths resolve to model records
+PASS T19 target queue disjoint from admitted theorems
+
+RESULT: ALL TESTS PASS
+test_write_record_does_not_touch_the_model (__main__.TestAtomicWriteAndNoMint.test_write_record_does_not_touch_the_model) ... ok
+test_write_record_is_atomic_and_valid (__main__.TestAtomicWriteAndNoMint.test_write_record_is_atomic_and_valid) ... ok
+test_boundary_derived_without_hardcoded_version (__main__.TestBoundaryAndPaths.test_boundary_derived_without_hardcoded_version) ... ok
+test_boundary_from_model_verbatim (__main__.TestBoundaryAndPaths.test_boundary_from_model_verbatim) ... ok
+test_unique_run_paths_do_not_collide (__main__.TestBoundaryAndPaths.test_unique_run_paths_do_not_collide) ... ok
+test_axiom_reasons_cover_every_test_decl (__main__.TestClassifyResult.test_axiom_reasons_cover_every_test_decl) ... ok
+test_genuine_failure_is_fail (__main__.TestClassifyResult.test_genuine_failure_is_fail) ... ok
+test_genuine_failure_outranks_infra_error (__main__.TestClassifyResult.test_genuine_failure_outranks_infra_error) ... ok
+test_infra_only_is_error_not_fail (__main__.TestClassifyResult.test_infra_only_is_error_not_fail) ... ok
+test_no_failures_is_pass (__main__.TestClassifyResult.test_no_failures_is_pass) ... ok
+test_pipeline_error_only_is_error (__main__.TestClassifyResult.test_pipeline_error_only_is_error) ... ok
+test_sha_mismatch_is_never_downgraded_to_error (__main__.TestClassifyResult.test_sha_mismatch_is_never_downgraded_to_error) ... ok
+test_sorry_is_never_downgraded_to_error (__main__.TestClassifyResult.test_sorry_is_never_downgraded_to_error) ... ok
+test_137_and_143_are_infra (__main__.TestClassifySubprocessExit.test_137_and_143_are_infra) ... ok
+test_exit_0_is_pass (__main__.TestClassifySubprocessExit.test_exit_0_is_pass) ... ok
+test_exit_1_is_genuine (__main__.TestClassifySubprocessExit.test_exit_1_is_genuine) ... ok
+test_negative_return_code_is_infra (__main__.TestClassifySubprocessExit.test_negative_return_code_is_infra) ... ok
+test_none_exit_is_infra (__main__.TestClassifySubprocessExit.test_none_exit_is_infra) ... ok
+test_timeout_is_infra (__main__.TestClassifySubprocessExit.test_timeout_is_infra) ... ok
+test_counts_trailing_errors_on_same_sha (__main__.TestConsecutiveErrors.test_counts_trailing_errors_on_same_sha) ... ok
+test_different_sha_breaks_the_streak (__main__.TestConsecutiveErrors.test_different_sha_breaks_the_streak) ... ok
+test_mixed_streak_timeouts_reset_on_non_timeout_error (__main__.TestConsecutiveErrors.test_mixed_streak_timeouts_reset_on_non_timeout_error) ... ok
+test_non_timeout_errors_count_toward_error_streak (__main__.TestConsecutiveErrors.test_non_timeout_errors_count_toward_error_streak) ... ok
+test_pass_breaks_the_streak (__main__.TestConsecutiveErrors.test_pass_breaks_the_streak) ... ok
+test_error_never_requires_mint (__main__.TestMintDecision.test_error_never_requires_mint) ... ok
+test_fail_on_verified_proof_requires_mint (__main__.TestMintDecision.test_fail_on_verified_proof_requires_mint) ... ok
+test_fail_with_nothing_verified_requires_no_mint (__main__.TestMintDecision.test_fail_with_nothing_verified_requires_no_mint) ... ok
+test_pass_never_requires_mint (__main__.TestMintDecision.test_pass_never_requires_mint) ... ok
+test_custom_axiom_rejected (__main__.TestParseAxioms.test_custom_axiom_rejected) ... ok
+test_duplicate_across_forms_rejected (__main__.TestParseAxioms.test_duplicate_across_forms_rejected) ... ok
+test_duplicate_declaration_rejected (__main__.TestParseAxioms.test_duplicate_declaration_rejected) ... ok
+test_empty_stdout_rejected (__main__.TestParseAxioms.test_empty_stdout_rejected) ... ok
+test_extra_declaration_rejected (__main__.TestParseAxioms.test_extra_declaration_rejected) ... ok
+test_missing_declaration_rejected (__main__.TestParseAxioms.test_missing_declaration_rejected) ... ok
+test_of_reduce_bool_and_trust_compiler_rejected (__main__.TestParseAxioms.test_of_reduce_bool_and_trust_compiler_rejected) ... ok
+test_reordered_axiom_lists (__main__.TestParseAxioms.test_reordered_axiom_lists) ... ok
+test_sorry_ax_rejected (__main__.TestParseAxioms.test_sorry_ax_rejected) ... ok
+test_stderr_error_rejected (__main__.TestParseAxioms.test_stderr_error_rejected) ... ok
+test_stderr_sorry_rejected (__main__.TestParseAxioms.test_stderr_sorry_rejected) ... ok
+test_test_lean_expected_axioms (__main__.TestParseAxioms.test_test_lean_expected_axioms) ... ok
+test_wrapped_output (__main__.TestParseAxioms.test_wrapped_output) ... ok
+test_zero_axiom_form (__main__.TestParseAxioms.test_zero_axiom_form) ... ok
+test_classical_axiom_regression_into_rfl_decl_fails (__main__.TestPerDeclMaxAxiomGate.test_classical_axiom_regression_into_rfl_decl_fails) ... ok
+test_classical_choice_in_bezout_fails_tightened_gate (__main__.TestPerDeclMaxAxiomGate.test_classical_choice_in_bezout_fails_tightened_gate) ... ok
+test_classical_choice_in_cantor_fails_tightened_gate (__main__.TestPerDeclMaxAxiomGate.test_classical_choice_in_cantor_fails_tightened_gate) ... ok
+test_current_map_passes_max_gate (__main__.TestPerDeclMaxAxiomGate.test_current_map_passes_max_gate) ... ok
+test_cycle20_tight_bounds_match_observed_axioms (__main__.TestPerDeclMaxAxiomGate.test_cycle20_tight_bounds_match_observed_axioms) ... ok
+test_dropping_an_axiom_still_passes_tightened_gate (__main__.TestPerDeclMaxAxiomGate.test_dropping_an_axiom_still_passes_tightened_gate) ... ok
+test_empty_axiom_map_fails_max_gate (__main__.TestPerDeclMaxAxiomGate.test_empty_axiom_map_fails_max_gate) ... ok
+test_empty_max_map_with_axioms_fails (__main__.TestPerDeclMaxAxiomGate.test_empty_max_map_with_axioms_fails) ... ok
+test_exact_match_is_not_a_gate (__main__.TestPerDeclMaxAxiomGate.test_exact_match_is_not_a_gate) ... ok
+test_forbidden_axiom_fails_max_gate (__main__.TestPerDeclMaxAxiomGate.test_forbidden_axiom_fails_max_gate) ... ok
+test_future_propext_free_map_passes (__main__.TestPerDeclMaxAxiomGate.test_future_propext_free_map_passes) ... ok
+test_global_subset_gate_is_gone (__main__.TestPerDeclMaxAxiomGate.test_global_subset_gate_is_gone) ... ok
+test_known_declarations_all_have_explicit_bounds (__main__.TestPerDeclMaxAxiomGate.test_known_declarations_all_have_explicit_bounds) ... ok
+test_no_silent_default_max_in_step_4 (__main__.TestPerDeclMaxAxiomGate.test_no_silent_default_max_in_step_4) ... ok
+test_propext_regression_into_sum_first_three_fails (__main__.TestPerDeclMaxAxiomGate.test_propext_regression_into_sum_first_three_fails) ... ok
+test_quot_sound_regression_into_add_comm_fails (__main__.TestPerDeclMaxAxiomGate.test_quot_sound_regression_into_add_comm_fails) ... ok
+test_unknown_declaration_has_no_silent_default_max (__main__.TestPerDeclMaxAxiomGate.test_unknown_declaration_has_no_silent_default_max) ... ok
+test_false_exit_1_is_genuine (__main__.TestRealSubprocessClassification.test_false_exit_1_is_genuine) ... ok
+test_nonexistent_binary_raises_file_not_found (__main__.TestRealSubprocessClassification.test_nonexistent_binary_raises_file_not_found) ... ok
+test_sigkill_gives_negative_return_code (__main__.TestRealSubprocessClassification.test_sigkill_gives_negative_return_code) ... ok
+test_sleep_with_short_timeout_raises (__main__.TestRealSubprocessClassification.test_sleep_with_short_timeout_raises) ... ok
+test_true_exit_0_is_pass (__main__.TestRealSubprocessClassification.test_true_exit_0_is_pass) ... ok
+test_clean_stderr_is_none (__main__.TestStderrSorryScan.test_clean_stderr_is_none) ... ok
+test_run_captured_keeps_timeout_stderr (__main__.TestStderrSorryScan.test_run_captured_keeps_timeout_stderr) ... ok
+test_run_captured_pass_returns_proc_no_exc (__main__.TestStderrSorryScan.test_run_captured_pass_returns_proc_no_exc) ... ok
+test_sorry_ax_in_stderr_found (__main__.TestStderrSorryScan.test_sorry_ax_in_stderr_found) ... ok
+test_sorry_in_stderr_found (__main__.TestStderrSorryScan.test_sorry_in_stderr_found) ... ok
+test_block_comment_markers_inside_string_preserved (__main__.TestStripComments.test_block_comment_markers_inside_string_preserved) ... ok
+test_block_comment_with_sorry_removed (__main__.TestStripComments.test_block_comment_with_sorry_removed) ... ok
+test_dashes_inside_string_preserved (__main__.TestStripComments.test_dashes_inside_string_preserved) ... ok
+test_line_comment_with_sorry_removed (__main__.TestStripComments.test_line_comment_with_sorry_removed) ... ok
+test_line_numbers_preserved (__main__.TestStripComments.test_line_numbers_preserved) ... ok
+test_nested_block_comments (__main__.TestStripComments.test_nested_block_comments) ... ok
+
+----------------------------------------------------------------------
+Ran 75 tests in 2.024s
+
+OK
+[PASS] model suite (T1-T19)
+[PASS] pipeline unit suite
+MATHNET generated-HTML code/data test suite — MN-BL-02 (Cycle 4)
+  html=/home/hatch/workspace/commercial/mathnet/model/generated-prototype-v20.html model=/home/hatch/workspace/commercial/mathnet/model/mathnet-model-v1.json
+PASS R0 PROOFS/CONCEPTS/EDGES parse as JSON — proofs=list concepts=list edges=list
+PASS R1 theorem count matches the model, MN- IDs match the model — 16 proofs, mnIds=['MN-THM-000001', 'MN-THM-000002', 'MN-THM-000003', 'MN-THM-000004', 'MN-THM-000005', 'MN-THM-000006', 'MN-THM-000007', 'MN-THM-000008', 'MN-THM-000009', 'MN-THM-000010', 'MN-THM-000011', 'MN-THM-000012', 'MN-THM-000013', 'MN-THM-000014', 'MN-THM-000015', 'MN-THM-000016'], model=['MN-THM-000001', 'MN-THM-000002', 'MN-THM-000003', 'MN-THM-000004', 'MN-THM-000005', 'MN-THM-000006', 'MN-THM-000007', 'MN-THM-000008', 'MN-THM-000009', 'MN-THM-000010', 'MN-THM-000011', 'MN-THM-000012', 'MN-THM-000013', 'MN-THM-000014', 'MN-THM-000015', 'MN-THM-000016']
+PASS R2 0 quarantine matches (NQE / Theorem 8.7 / Jensen stability / Theorem 8 / Nonlinear Quantum Extensions / Thm 8.7, regex-scoped) — counts={'\\bNQE\\b': 0, 'Theorem\\s+8\\.7\\b': 0, 'Jensen\\s+stability': 0, 'Theorem\\s+8\\b': 0, 'Nonlinear\\s+Quantum\\s+Extensions': 0, '\\bThm\\.?\\s*8\\.7\\b': 0}
+PASS R3 edges count matches model, all endpoints resolve — 25 edges in page, 25 in model, unresolved=[], field errors=[]
+PASS R3b theorem->theorem edge sqrt2 -> pythagoras present — model theorem->theorem edges=5
+PASS R4 evidence 5 rows per proof, labels + values match model — 16 proofs x 5 rows, values match model
+PASS R5 back-nav + scroll-restoration code present (code-presence only, not a rendering check) — 11 needles present
+PASS R6 lean code-block wrapping CSS present (.term pre) (code-presence only) — rule=found
+PASS R6b evidence-cell wrapping CSS present (td.note) (code-presence only) — rule=found
+PASS R7 footer model counts match the model — footer=('16', '28', '25', '5', '17', '18') expected=(16, 28, 25, 5, 17, 18); 'Data model:' paragraphs=1 (must be 1)
+PASS R8 LEVELS visit arrays + POS (parsed) contain all theorem legacy ids — POS ids=['am-gm', 'angle-sum', 'bezout', 'binomial', 'cantor', 'euclid-lemma', 'fermat', 'fta', 'geom-sum', 'harmonic', 'ivt', 'pigeonhole', 'primes', 'pythagoras', 'sqrt2', 'sum'] visit ids=['am-gm', 'angle-sum', 'bezout', 'binomial', 'cantor', 'euclid-lemma', 'fermat', 'fta', 'geom-sum', 'harmonic', 'ivt', 'pigeonhole', 'primes', 'pythagoras', 'sqrt2', 'sum'] legacy=['am-gm', 'angle-sum', 'bezout', 'binomial', 'cantor', 'euclid-lemma', 'fermat', 'fta', 'geom-sum', 'harmonic', 'ivt', 'pigeonhole', 'primes', 'pythagoras', 'sqrt2', 'sum']
+PASS R8b no duplicate MN- IDs or proof ids — mnIds=['MN-THM-000001', 'MN-THM-000002', 'MN-THM-000003', 'MN-THM-000004', 'MN-THM-000005', 'MN-THM-000006', 'MN-THM-000007', 'MN-THM-000008', 'MN-THM-000009', 'MN-THM-000010', 'MN-THM-000011', 'MN-THM-000012', 'MN-THM-000013', 'MN-THM-000014', 'MN-THM-000015', 'MN-THM-000016']
+PASS R9 footer latest Lean re-run matches latest.json exactly (result + run file + run_finished_utc + sha prefix; banner iff FAIL/ERROR with result + timestamp + wording; FAIL banner only when no proof still claims verified and no formalised proof's dim3 is still present; footer note iff not PASS) — footer shows PASS — run-20261206T165059156430Z.json (2026-12-06T16:50:59.156272+00:00, sha 938123ee6839…); banner absent with result wording; footer note absent as required for PASS
+PASS R10 checkTag matches the model (lean iff formal Lean verification present, else none) — 16 proofs, checkTag derived from dim3
+PASS R11 emitted JavaScript parses (node --check on <script> + JSON parse of data blocks) — node --check OK (2 script block(s))
+PASS R12 hero + Lean Centre + status-bar copy derived from the model (counts, evidence depth, last verification, manifesto verbatim, avatar once, VerifyClassics examples, axiom audit, run date) — 16 theorems, 16 formalised, 17 formal proofs
+PASS R13 desktop graph geometry (LAYOUT glyph boxes + 2-unit margin, zero curve crossings, >=11px titles at 804px, canvas paint order labels last) — counts={'a_outside': 0, 'b_overlap': 0, 'c_core': 0, 'd_edge_label': 0, 'e_edge_overlap': 0, 'f_curve_crossings': 0}
+PASS R14 graph + inspector interactivity present (canvas, mirror keyboard list, cones, pin-path, 7 tabs, levels, query box, filters) — 56 fragments + 7 tabs + levels ok
+PASS R15 field-filter parity (options derived from the model: set equality, "All areas" first, model == page, both selects agree) — 16 fields, options == model fields ['Number theory', 'Algebra & series', 'Geometry', 'Combinatorics', 'Set theory & logic', 'Analysis']
+PASS R16 narrow portrait layout (zero hard geometry violations, >=11px titles at 350px, aspect-fit stage, scroll pass-through) — counts={'a_outside': 0, 'b_overlap': 0, 'c_core': 0, 'd_edge_label': 0, 'e_edge_overlap': 0, 'f_curve_crossings': 0}
+PASS R17 Research Lab segregation + honesty (disjoint ids, counts exclude preprints, banner verbatim, per-item chips + statements, quarantine regexes, RL-036 failure stated) — 39 preprints, 6 with Lean bundles, 0 human-refereed
+PASS R18 AI/SI Breakthroughs guards (schema, two distinct sources, status enum, sourced numbers, Banzai bubbles verbatim, segregation, no proof language) — 14 breakthroughs, bubbles verbatim, sources linked
+PASS R19 six-layer evidence derivations recomputed (layers, strength, depth, gate, status bar) — 16 theorems recomputed, bar matches
+PASS R20 Established gate integrity in rendered data — gate counts {'ESTABLISHED': 16, 'UNDER_CHALLENGE': 0, 'NOT_ESTABLISHED': 0}
+PASS R21 graph structural contract + cones vs Python BFS — cones + pin rows match BFS
+PASS R22 View-in-Lean links pinned + Lean Centre queue — 17 queue rows, all permalinks pinned
+PASS R23 query engine catalogue + Node suites + queue embed — catalogue + 3 Node suites pass
+PASS R24 light-mode WCAG AA contrast + toggle persistence — all light pairs >= 4.5
+
+RESULT: ALL CHECKS PASS
+[PASS] generated-HTML suite (R0-R24)
+latest.json: PASS — run-20261206T165059156430Z.json (2026-12-06T16:50:59.156272+00:00)
+MATHNET generated-HTML code/data test suite — MN-BL-02 (Cycle 4)
+  html=/home/hatch/workspace/commercial/mathnet/model/generated-prototype-v20.html model=/home/hatch/workspace/commercial/mathnet/model/mathnet-model-v1.json
+PASS R0 PROOFS/CONCEPTS/EDGES parse as JSON — proofs=list concepts=list edges=list
+PASS R1 theorem count matches the model, MN- IDs match the model — 16 proofs, mnIds=['MN-THM-000001', 'MN-THM-000002', 'MN-THM-000003', 'MN-THM-000004', 'MN-THM-000005', 'MN-THM-000006', 'MN-THM-000007', 'MN-THM-000008', 'MN-THM-000009', 'MN-THM-000010', 'MN-THM-000011', 'MN-THM-000012', 'MN-THM-000013', 'MN-THM-000014', 'MN-THM-000015', 'MN-THM-000016'], model=['MN-THM-000001', 'MN-THM-000002', 'MN-THM-000003', 'MN-THM-000004', 'MN-THM-000005', 'MN-THM-000006', 'MN-THM-000007', 'MN-THM-000008', 'MN-THM-000009', 'MN-THM-000010', 'MN-THM-000011', 'MN-THM-000012', 'MN-THM-000013', 'MN-THM-000014', 'MN-THM-000015', 'MN-THM-000016']
+PASS R2 0 quarantine matches (NQE / Theorem 8.7 / Jensen stability / Theorem 8 / Nonlinear Quantum Extensions / Thm 8.7, regex-scoped) — counts={'\\bNQE\\b': 0, 'Theorem\\s+8\\.7\\b': 0, 'Jensen\\s+stability': 0, 'Theorem\\s+8\\b': 0, 'Nonlinear\\s+Quantum\\s+Extensions': 0, '\\bThm\\.?\\s*8\\.7\\b': 0}
+PASS R3 edges count matches model, all endpoints resolve — 25 edges in page, 25 in model, unresolved=[], field errors=[]
+PASS R3b theorem->theorem edge sqrt2 -> pythagoras present — model theorem->theorem edges=5
+PASS R4 evidence 5 rows per proof, labels + values match model — 16 proofs x 5 rows, values match model
+PASS R5 back-nav + scroll-restoration code present (code-presence only, not a rendering check) — 11 needles present
+PASS R6 lean code-block wrapping CSS present (.term pre) (code-presence only) — rule=found
+PASS R6b evidence-cell wrapping CSS present (td.note) (code-presence only) — rule=found
+PASS R7 footer model counts match the model — footer=('16', '28', '25', '5', '17', '18') expected=(16, 28, 25, 5, 17, 18); 'Data model:' paragraphs=1 (must be 1)
+PASS R8 LEVELS visit arrays + POS (parsed) contain all theorem legacy ids — POS ids=['am-gm', 'angle-sum', 'bezout', 'binomial', 'cantor', 'euclid-lemma', 'fermat', 'fta', 'geom-sum', 'harmonic', 'ivt', 'pigeonhole', 'primes', 'pythagoras', 'sqrt2', 'sum'] visit ids=['am-gm', 'angle-sum', 'bezout', 'binomial', 'cantor', 'euclid-lemma', 'fermat', 'fta', 'geom-sum', 'harmonic', 'ivt', 'pigeonhole', 'primes', 'pythagoras', 'sqrt2', 'sum'] legacy=['am-gm', 'angle-sum', 'bezout', 'binomial', 'cantor', 'euclid-lemma', 'fermat', 'fta', 'geom-sum', 'harmonic', 'ivt', 'pigeonhole', 'primes', 'pythagoras', 'sqrt2', 'sum']
+PASS R8b no duplicate MN- IDs or proof ids — mnIds=['MN-THM-000001', 'MN-THM-000002', 'MN-THM-000003', 'MN-THM-000004', 'MN-THM-000005', 'MN-THM-000006', 'MN-THM-000007', 'MN-THM-000008', 'MN-THM-000009', 'MN-THM-000010', 'MN-THM-000011', 'MN-THM-000012', 'MN-THM-000013', 'MN-THM-000014', 'MN-THM-000015', 'MN-THM-000016']
+PASS R9 footer latest Lean re-run matches latest.json exactly (result + run file + run_finished_utc + sha prefix; banner iff FAIL/ERROR with result + timestamp + wording; FAIL banner only when no proof still claims verified and no formalised proof's dim3 is still present; footer note iff not PASS) — footer shows PASS — run-20261206T165059156430Z.json (2026-12-06T16:50:59.156272+00:00, sha 938123ee6839…); banner absent with result wording; footer note absent as required for PASS
+PASS R10 checkTag matches the model (lean iff formal Lean verification present, else none) — 16 proofs, checkTag derived from dim3
+PASS R11 emitted JavaScript parses (node --check on <script> + JSON parse of data blocks) — node --check OK (2 script block(s))
+PASS R12 hero + Lean Centre + status-bar copy derived from the model (counts, evidence depth, last verification, manifesto verbatim, avatar once, VerifyClassics examples, axiom audit, run date) — 16 theorems, 16 formalised, 17 formal proofs
+PASS R13 desktop graph geometry (LAYOUT glyph boxes + 2-unit margin, zero curve crossings, >=11px titles at 804px, canvas paint order labels last) — counts={'a_outside': 0, 'b_overlap': 0, 'c_core': 0, 'd_edge_label': 0, 'e_edge_overlap': 0, 'f_curve_crossings': 0}
+PASS R14 graph + inspector interactivity present (canvas, mirror keyboard list, cones, pin-path, 7 tabs, levels, query box, filters) — 56 fragments + 7 tabs + levels ok
+PASS R15 field-filter parity (options derived from the model: set equality, "All areas" first, model == page, both selects agree) — 16 fields, options == model fields ['Number theory', 'Algebra & series', 'Geometry', 'Combinatorics', 'Set theory & logic', 'Analysis']
+PASS R16 narrow portrait layout (zero hard geometry violations, >=11px titles at 350px, aspect-fit stage, scroll pass-through) — counts={'a_outside': 0, 'b_overlap': 0, 'c_core': 0, 'd_edge_label': 0, 'e_edge_overlap': 0, 'f_curve_crossings': 0}
+PASS R17 Research Lab segregation + honesty (disjoint ids, counts exclude preprints, banner verbatim, per-item chips + statements, quarantine regexes, RL-036 failure stated) — 39 preprints, 6 with Lean bundles, 0 human-refereed
+PASS R18 AI/SI Breakthroughs guards (schema, two distinct sources, status enum, sourced numbers, Banzai bubbles verbatim, segregation, no proof language) — 14 breakthroughs, bubbles verbatim, sources linked
+PASS R19 six-layer evidence derivations recomputed (layers, strength, depth, gate, status bar) — 16 theorems recomputed, bar matches
+PASS R20 Established gate integrity in rendered data — gate counts {'ESTABLISHED': 16, 'UNDER_CHALLENGE': 0, 'NOT_ESTABLISHED': 0}
+PASS R21 graph structural contract + cones vs Python BFS — cones + pin rows match BFS
+PASS R22 View-in-Lean links pinned + Lean Centre queue — 17 queue rows, all permalinks pinned
+PASS R23 query engine catalogue + Node suites + queue embed — catalogue + 3 Node suites pass
+PASS R24 light-mode WCAG AA contrast + toggle persistence — all light pairs >= 4.5
+
+RESULT: ALL CHECKS PASS
+RESULT: FRESH — generated-prototype-v20.html matches the model and latest.json.
+[PASS] committed HTML freshness
+THEOREMS
+--------
+MN-THM-000001  Infinitude of Primes  [PROVED]  level 2  number theory
+    author: ['MN-CON-000001']  |  date: c. 300 BCE
+    proofs: MN-PRF-000001 (main), MN-PRF-000002 (independent_route), MN-PRF-000003 (independent_route), MN-PRF-000004 (variant)
+MN-THM-000002  Irrationality of √2  [PROVED]  level 3  number theory
+    author: Unknown — traditionally attributed to the Pythagoreans. Shown as unknown rather than guessing. Aristotle (Prior Analytics I.23, c. 350 BCE) is the earliest surviving textual witness citing an already-known odd/even reductio, NOT its discoverer/author; c. 350 BCE is a standard scholarly date estimate, not stated in the text.  |  date: Earliest surviving reference in Aristotle, Prior Analytics I.23 (c. 350 BCE — standard scholarly estimate, not stated in the text)
+    proofs: MN-PRF-000005 (main), MN-PRF-000006 (independent_route)
+MN-THM-000003  Sum of the First n Numbers, by Induction  [PROVED]  level 3  algebra
+    author: Unknown (result known since antiquity; the induction proof is the standard modern form). The famous classroom anecdote about the young Gauss is a story, not a traceable proof record, so it is not used as evidence here.  |  date: Unknown for the original result
+    proofs: MN-PRF-000007 (main), MN-PRF-000008 (independent_route), MN-PRF-000009 (independent_route)
+MN-THM-000004  Pythagorean Theorem  [PROVED]  level 1  geometry
+    author: Euclid (proof as recorded in Elements I.47/I.48, c. 300 BCE); the result was known in several ancient cultures — the relation was known to Old Babylonians ca. 1900–1600 BCE (Plimpton 322). I.47 is "often called the Pythagorean theorem, called so by Proclus and others centuries after Pythagoras"; per Proclus the specific proof in the Elements is Euclid's own. Pythagorean attribution is traditional/via Proclus, not Pythagoras's own proof. No single inventor is named because none can be traced.  |  date: c. 300 BCE for Euclid's proof, Elements Book I, Proposition 47 (forward) and Proposition 48 (converse)
+    proofs: MN-PRF-000010 (main), MN-PRF-000011 (independent_route), MN-PRF-000012 (independent_route)
+MN-THM-000005  Fundamental Theorem of Arithmetic  [PROVED]  level 3  number theory
+    author: Euclid proved the pieces (Euclid's lemma, Elements VII.30; uniqueness for least multiples, IX.14, c. 300 BCE); Carl Friedrich Gauss gave the first explicit full statement and proof of uniqueness, Disquisitiones Arithmeticae §16 (1801). Credited to both, in that order — Euclid for the foundations, Gauss for the theorem as stated.  |  date: c. 300 BCE (Euclid); 1801 (Gauss, explicit full statement and proof)
+    proofs: MN-PRF-000013 (main)
+MN-THM-000006  Euclid's Lemma  [PROVED]  level 3  number theory
+    author: Euclid, Elements Book VII, Proposition 30 (c. 300 BCE) — the earliest surviving statement and proof; the lemma is named after Euclid and is the key step in the uniqueness proof of the fundamental theorem of arithmetic.  |  date: c. 300 BCE
+    proofs: MN-PRF-000014 (main)
+MN-THM-000007  Bézout's Identity  [PROVED]  level 3  number theory
+    author: Claude Gaspard Bachet de Méziriac first noticed it for integers (Problèmes plaisants et délectables, 1624); Étienne Bézout generalised it to polynomials (Théorie générale des équations algébriques, 1779) — hence the name. The identity is the key step in the Bézout proof of Euclid's lemma (MN-THM-000006).  |  date: 1624 / 1779
+    proofs: MN-PRF-000015 (main)
+MN-THM-000008  Fermat's Little Theorem  [PROVED]  level 3  number theory
+    author: Pierre de Fermat stated it in a letter to Frénicle de Bessy, 18 Oct 1640, without proof; Leonhard Euler gave the first published proof in 1736 (Theorematum Quorundam ad Numeros Primos Spectantium Demonstratio, Commentarii Academiae Scientiarum Imperialis Petropolitanae 8, pp. 141–146). Leibniz had virtually the same proof in an unpublished manuscript from before 1683.  |  date: 1640 / 1736
+    proofs: MN-PRF-000016 (main)
+MN-THM-000009  Sum of Angles of a Triangle  [PROVED]  level 1  geometry
+    author: Euclid's Elements I.32 (c. 300 BCE) is the earliest surviving written proof. Proclus, in his Commentary on Euclid's Elements Book I, attributes the theorem to the Pythagoreans — the same attribution nuance as I.47 (Pythagoras): the discovery may be older than the written proof, but Euclid's text is the first proof we still have.  |  date: c. 300 BCE
+    proofs: MN-PRF-000017 (main)
+MN-THM-000010  Sum of a Geometric Series  [PROVED]  level 3  algebra
+    author: Euclid's Elements IX.35 (c. 300 BCE) is the earliest surviving general finite proof of the geometric sum — stated for numbers in continued proportion and proved by Euclid's own route. The multiply-and-subtract (telescoping) proof used in modern textbooks is the same result in algebraic dress.  |  date: c. 300 BCE
+    proofs: MN-PRF-000018 (main)
+MN-THM-000011  Pigeonhole Principle  [PROVED]  level 1  combinatorics
+    author: The principle's first written reference is Jean Leurechon's Selectæ Propositiones (1622); Peter Gustav Lejeune Dirichlet gave it its first formal treatment in 1834 under the name Schubfachprinzip ('drawer principle'), using it in Diophantine approximation. Both sources below agree on this history.  |  date: 1622 (first written reference); 1834 (Dirichlet's formal treatment)
+    proofs: MN-PRF-000019 (main)
+MN-THM-000012  Binomial Theorem  [PROVED]  level 3  algebra
+    author: The theorem's first appearance is credited to al-Karajī (c. 1000), whose now-lost book contained the binomial theorem and a table of binomial coefficients; al-Samawʾal's al-Bāhir (12th century) states it explicitly. Blaise Pascal's Traité du triangle arithmétique (1654) gave the first rigorous proof, by complete induction. Special cases are far older — Euclid's Elements gives n = 2 geometrically (4th century BCE) and the coefficient triangle appears in Piṅgala's and Halāyudha's work on Sanskrit prosody. Newton's generalised binomial theorem (1664–65), for fractional and negative exponents, is a different theorem and is not recorded here.  |  date: c. 1000 (first appearance); 1654 (rigorous proof)
+    proofs: MN-PRF-000020 (main), MN-PRF-000022 (independent_route)
+MN-THM-000013  Cantor's Theorem  [PROVED]  level 3  set theory
+    author: Georg Cantor published the diagonal argument in 1891 ('Ueber eine elementare Frage der Mannigfaltigkeitslehre', Jahresbericht der Deutschen Mathematiker-Vereinigung 1, 75–78), including the general proposition that for any given set there is a set of larger cardinality. His first proof that the reals are uncountable (1874) used a different, nested-interval argument.  |  date: 1891
+    proofs: MN-PRF-000021 (main)
+MN-THM-000014  Divergence of the Harmonic Series  [PROVED]  level 3  analysis
+    author: Nicole Oresme first proved the divergence in the 14th century (Wikipedia: 'first proven in 1350 by Nicole Oresme'; MathWorld: 'first demonstrated by Nicole d'Oresme (ca. 1323-1382), but was mislaid for several centuries'). The result was proved again by Pietro Mengoli in 1647, by Johann Bernoulli in 1687, and by Jakob Bernoulli shortly thereafter (MathWorld, citing Derbyshire 2004).  |  date: c. 1350
+    proofs: MN-PRF-000023 (main), MN-PRF-000024 (independent_route)
+MN-THM-000015  AM–GM Inequality  [PROVED]  level 2  algebra
+    author: The two-variable case is implicit in Euclid's Elements, Book V, Proposition 25 (Wikipedia). The general inequality's classical proof is Augustin-Louis Cauchy's forward–backward induction, in his Cours d'analyse (1821, Note II, Theorem 17, pp. 457–459 — Wikipedia; Brilliant states the proof as Cauchy's). No single inventor of the two-variable inequality is claimed.  |  date: 1821 (Cauchy's general proof); two-variable case implicit in Euclid, Elements V.25
+    proofs: MN-PRF-000025 (main), MN-PRF-000026 (independent_route)
+MN-THM-000016  Intermediate Value Theorem  [PROVED]  level 4  analysis
+    author: Bernard Bolzano first proved the theorem in 1817 (Wikipedia: 'The theorem was first proved by Bernard Bolzano in 1817'; UCLA notes: 'the classical result dating back to B. Bolzano in 1817 (although attributions to K. Weierstrass are made as well)'). His Rein analytischer Beweis (Gottlieb Haase, Prague, 1817) is the primary source (MN-SRC-000045): between any two values giving opposite-sign results lies a real root.  |  date: 1817
+    proofs: MN-PRF-000027 (main), MN-PRF-000028 (independent_route)
+
+DEPENDENCY EDGES (with sources)
+--------------------------------
+MN-DEP-000001  [theorem→concept]  MN-THM-000001 (Infinitude of Primes) --depends_on--> c-prime (c-prime)
+    confidence: traced  |  source: MN-SRC-000001 — Euclid, Elements, Book IX, Proposition 20
+MN-DEP-000002  [theorem→concept]  MN-THM-000001 (Infinitude of Primes) --uses_definition--> c-div (c-div)
+    confidence: traced  |  source: MN-SRC-000001 — Euclid, Elements, Book IX, Proposition 20
+MN-DEP-000003  [theorem→concept]  MN-THM-000002 (Irrationality of √2) --uses_definition--> c-div (c-div)
+    confidence: traced  |  source: MN-SRC-000004 — Aristotle, Prior Analytics, Book I, chapter 23 (41a26-27)
+MN-DEP-000004  [theorem→concept]  MN-THM-000002 (Irrationality of √2) --proves_using--> c-contra (c-contra)
+    confidence: traced  |  source: MN-SRC-000004 — Aristotle, Prior Analytics, Book I, chapter 23 (41a26-27)
+MN-DEP-000005  [theorem→concept]  MN-THM-000001 (Infinitude of Primes) --proves_using--> c-contra (c-contra)
+    confidence: inferred_from_source  |  source: MN-SRC-000010 — ProofWiki — Euclid, The Elements, Book IX
+MN-DEP-000006  [theorem→concept]  MN-THM-000003 (Sum of the First n Numbers, by Induction) --proves_using--> c-induct (c-induct)
+    confidence: traced  |  source: MN-SRC-000009 — The Sum of the First n Positive Integers (University of Texas at Austin course text)
+MN-DEP-000007  [theorem→concept]  MN-THM-000004 (Pythagorean Theorem) --depends_on--> c-right (c-right)
+    confidence: traced  |  source: MN-SRC-000002 — Euclid, Elements, Book I, Proposition 47
+MN-DEP-000008  [THEOREM→THEOREM]  MN-THM-000002 (Irrationality of √2) --depends_on--> MN-THM-000004 (Pythagorean Theorem)
+    confidence: traced  |  source: MN-SRC-000012 — Corry — footnote on Aristotle on incommensurability (Heath's I.47 justification)
+MN-DEP-000009  [theorem→concept]  MN-THM-000005 (Fundamental Theorem of Arithmetic) --depends_on--> c-prime (c-prime)
+    confidence: traced  |  source: MN-SRC-000016 — Gauss, Disquisitiones Arithmeticae, §16
+MN-DEP-000010  [theorem→concept]  MN-THM-000005 (Fundamental Theorem of Arithmetic) --uses_definition--> c-div (c-div)
+    confidence: traced  |  source: MN-SRC-000016 — Gauss, Disquisitiones Arithmeticae, §16
+MN-DEP-000011  [THEOREM→THEOREM]  MN-THM-000002 (Irrationality of √2) --depends_on--> MN-THM-000005 (Fundamental Theorem of Arithmetic)
+    confidence: traced  |  source: MN-SRC-000005 — Euclid, Elements, Book X, Appendix 27 (formerly Proposition 117) — later interpolation
+MN-DEP-000012  [THEOREM→THEOREM]  MN-THM-000005 (Fundamental Theorem of Arithmetic) --depends_on--> MN-THM-000006 (Euclid's Lemma)
+    confidence: traced  |  source: MN-SRC-000017 — Euclid, Elements, Book VII, Proposition 30 (Euclid's lemma)
+MN-DEP-000013  [THEOREM→THEOREM]  MN-THM-000006 (Euclid's Lemma) --proves_using--> MN-THM-000007 (Bézout's Identity)
+    confidence: traced  |  source: MN-SRC-000021 — ProofWiki — Bézout's Identity
+MN-DEP-000014  [theorem→concept]  MN-THM-000007 (Bézout's Identity) --uses_definition--> c-div (c-div)
+    confidence: traced  |  source: MN-SRC-000022 — University of Southampton MATH1001 Introduction to Number Theory — Theorem 3.16 Bézout's Identity
+MN-DEP-000015  [THEOREM→THEOREM]  MN-THM-000008 (Fermat's Little Theorem) --proves_using--> MN-THM-000006 (Euclid's Lemma)
+    confidence: traced  |  source: MN-SRC-000026 — Keith Conrad (University of Connecticut) — Fermat's Little Theorem
+MN-DEP-000016  [theorem→concept]  MN-THM-000008 (Fermat's Little Theorem) --depends_on--> c-prime (c-prime)
+    confidence: traced  |  source: MN-SRC-000025 — Wikipedia — Fermat's little theorem
+MN-DEP-000017  [theorem→concept]  MN-THM-000008 (Fermat's Little Theorem) --uses_definition--> c-div (c-div)
+    confidence: traced  |  source: MN-SRC-000026 — Keith Conrad (University of Connecticut) — Fermat's Little Theorem
+MN-DEP-000018  [theorem→concept]  MN-THM-000009 (Sum of Angles of a Triangle) --uses_definition--> c-right (c-right)
+    confidence: traced  |  source: MN-SRC-000027 — Euclid, Elements, Book I, Proposition 32
+MN-DEP-000019  [theorem→concept]  MN-THM-000010 (Sum of a Geometric Series) --proves_using--> c-induct (c-induct)
+    confidence: traced  |  source: MN-SRC-000030 — Strang & Herman, Calculus Volume 2 (OpenStax), §5.2 Infinite Series
+MN-DEP-000020  [theorem→concept]  MN-THM-000011 (Pigeonhole Principle) --proves_using--> c-contra (c-contra)
+    confidence: traced  |  source: MN-SRC-000032 — Ilioaea, Logical Thinking through Discrete Mathematics, §6.3 The Pigeonhole Principle (University of Louisiana Pressbooks)
+MN-DEP-000021  [theorem→concept]  MN-THM-000012 (Binomial Theorem) --proves_using--> c-induct (c-induct)
+    confidence: traced  |  source: MN-SRC-000034 — Wikipedia — Binomial theorem
+MN-DEP-000022  [theorem→concept]  MN-THM-000013 (Cantor's Theorem) --proves_using--> c-contra (c-contra)
+    confidence: traced  |  source: MN-SRC-000036 — Cantor (1891), Ueber eine elementare Frage der Mannigfaltigkeitslehre, Jahresbericht der Deutschen Mathematiker-Vereinigung 1, 75–78
+MN-DEP-000023  [theorem→concept]  MN-THM-000014 (Divergence of the Harmonic Series) --proves_using--> c-induct (c-induct)
+    confidence: inferred_from_source  |  source: MN-SRC-000038 — Wikipedia — Harmonic series (mathematics)
+MN-DEP-000024  [theorem→concept]  MN-THM-000016 (Intermediate Value Theorem) --depends_on--> c-cont (c-cont)
+    confidence: traced  |  source: MN-SRC-000043 — Wikipedia — Intermediate value theorem
+MN-DEP-000025  [theorem→concept]  MN-THM-000015 (AM–GM Inequality) --proves_using--> c-induct (c-induct)
+    confidence: traced  |  source: MN-SRC-000042 — Brilliant Math & Science Wiki — Arithmetic Mean - Geometric Mean
+
+Totals: 16 theorems, 25 edges, 5 theorem→theorem edge(s)
+QUERY OK: complete correct list for all 16 theorems and all 25 edges.
+[PASS] model query
+chain (Cycle 20 (11 collections)): OK — 178 entries verify
+anchor: OK — tip=cda8452cd202 model tip=cda8452cd202 cumulative=a8d541dbc140 model cumulative=a8d541dbc140 tombstones=3f7472b17ed6 env=cf5c98803df0 tombstone_count=1
+[PASS] chain verify-only
+base=HEAD~1 model_changed=True anchor_changed=True chain_length=145->178
+RESULT: ANCHOR HISTORY OK — anchor pins the HEAD model, continuity holds, no count decreased
+[PASS] anchor history
+PRE-FLIGHT OK: all 7 checks passed.

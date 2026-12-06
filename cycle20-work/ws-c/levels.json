@@ -1,0 +1,1497 @@
+{
+ "MN-THM-000001": {
+  "title": "Infinitude of Primes",
+  "levels": {
+   "0": {
+    "objectives": [
+     "Feel why no list of primes can ever be finished",
+     "See the multiply-and-add-one trick"
+    ],
+    "steps": [
+     {
+      "title": "Imagine the primes run out",
+      "body": "Suppose someone hands you a list and claims it contains every prime: 2, 3, 5, 7, 11 — done, they say.",
+      "why": "Framing the claim to be tested: a complete finite list."
+     },
+     {
+      "title": "Build a number the list cannot divide",
+      "body": "Multiply every prime on the list together and add 1. For 2, 3, 5: 2×3×5+1 = 31. Every listed prime leaves remainder 1 when dividing this new number.",
+      "why": "The +1 is the whole trick: the new number dodges every listed prime."
+     },
+     {
+      "title": "A new prime must appear",
+      "body": "The new number is bigger than 1, so it has a prime divisor — and that prime cannot be on the list, because no listed prime divides it. The list was incomplete.",
+      "why": "The same move works for any list, however long, so the primes never run out."
+     }
+    ],
+    "misconceptions": "Thinking the new number itself must be prime. It need not be — only one of its prime divisors has to be new.",
+    "provenance": "authored from plain + main proof (Cycle 20 WS-C)"
+   },
+   "1": {
+    "objectives": [
+     "Carry out Euclid's construction for an arbitrary finite list",
+     "Explain why the new prime divisor is genuinely new"
+    ],
+    "steps": [
+     {
+      "title": "Start with any finite list",
+      "body": "Take any finite list of primes p₁, …, pₙ. We show it misses a prime.",
+      "why": "Working with an arbitrary list proves no finite list is complete."
+     },
+     {
+      "title": "Multiply and add one",
+      "body": "Form N = p₁·p₂·…·pₙ + 1.",
+      "why": "N is built to leave remainder 1 under every listed prime."
+     },
+     {
+      "title": "N has a prime divisor",
+      "body": "N > 1, so N has at least one prime divisor q (N is prime itself or built from primes).",
+      "why": "Every integer > 1 has a prime divisor."
+     },
+     {
+      "title": "q is not on the list",
+      "body": "If q were listed, q would divide both the product and N, hence their difference 1 — impossible, since no prime divides 1.",
+      "why": "This is the contradiction that forces q to be new."
+     },
+     {
+      "title": "Conclusion",
+      "body": "So q is a prime missing from the list. Any finite list misses a prime, so there are infinitely many primes. ∎",
+      "why": "The construction works for every finite list, which is exactly infinitude."
+     }
+    ],
+    "misconceptions": "Claiming N itself must be prime (it may be a product of new primes).",
+    "provenance": "authored from main proof (Cycle 20 WS-C)"
+   },
+   "2": {
+    "objectives": [
+     "State the construction for an arbitrary finite set of primes",
+     "Use divisibility of a difference to exclude every listed prime"
+    ],
+    "steps": [
+     {
+      "title": "Where this proof sits",
+      "body": "Logical ancestry: Definition — prime number → Definition — divisibility → Fact — every number > 1 has a prime divisor → Construction — multiply the list and add 1 → Theorem — Infinitude of Primes. The steps below reproduce the recorded main proof (MN-PRF-000001) rigorously.",
+      "why": "Shows exactly which definitions and earlier results the proof may use — nothing else is smuggled in."
+     },
+     {
+      "title": "Step 1",
+      "body": "Start with any finite list of primes — say p₁, p₂, …, pₙ. The claim is that this list can never be complete.",
+      "why": "Main-proof step, reproduced from the model record."
+     },
+     {
+      "title": "Step 2",
+      "body": "Multiply them all together and add 1: N = p₁·p₂·…·pₙ + 1.",
+      "why": "Main-proof step, reproduced from the model record."
+     },
+     {
+      "title": "Step 3",
+      "body": "N is bigger than 1, so N has at least one prime divisor — call it q. (Every whole number bigger than 1 is either prime itself or built from primes.)",
+      "why": "Main-proof step, reproduced from the model record."
+     },
+     {
+      "title": "Step 4",
+      "body": "q cannot be on the list. Every listed prime divides the product exactly, so if q were listed it would divide both the product and N — and so it would divide their difference, which is 1. No prime divides 1.",
+      "why": "Main-proof step, reproduced from the model record."
+     },
+     {
+      "title": "Step 5",
+      "body": "So q is a prime that was not on the list. Any finite list misses at least one prime, therefore there are infinitely many primes. ∎",
+      "why": "Main-proof step, reproduced from the model record."
+     }
+    ],
+    "misconceptions": "A common slip is claiming N itself must be prime. It doesn't — N might be a product of new primes. The proof only needs N to have a prime divisor that isn't on the list.",
+    "provenance": "main-proof"
+   }
+  }
+ },
+ "MN-THM-000002": {
+  "title": "Irrationality of √2",
+  "levels": {
+   "0": {
+    "objectives": [
+     "See √2 as the diagonal of a 1×1 square",
+     "Feel why no fraction of whole numbers can land on it exactly"
+    ],
+    "steps": [
+     {
+      "title": "The diagonal of a unit square",
+      "body": "Draw a square with side 1. By Pythagoras (MN-THM-000004), the diagonal's length squared is 1² + 1² = 2, so the diagonal is √2.",
+      "why": "Grounds √2 as a concrete geometric length, not an abstract symbol."
+     },
+     {
+      "title": "Try to measure it with a tiny ruler",
+      "body": "Suppose a fraction a/b in lowest terms hits √2 exactly. Then a² = 2b².",
+      "why": "Lowest terms means a and b are not both even — we've already cancelled any shared factor of 2."
+     },
+     {
+      "title": "The infinite halving trap",
+      "body": "a² = 2b² forces a² to be even, so a must be even (a = 2k). Plugging back gives 4k² = 2b², so b² = 2k², forcing b to be even too! Both a and b are even — contradicting lowest terms!",
+      "why": "You could keep halving a and b forever, which is impossible for positive whole numbers."
+     }
+    ],
+    "misconceptions": "Thinking 1.41421356 or 99/70 equals √2 (those are close approximations; √2 never terminates or repeats).",
+    "provenance": "gemini-pilot (verified, corrections logged)"
+   },
+   "1": {
+    "objectives": [
+     "Execute the parity lemma (a² even ⟹ a even)",
+     "Complete a clean proof by contradiction"
+    ],
+    "steps": [
+     {
+      "title": "Assume rationality in lowest terms",
+      "body": "Suppose √2 = a/b with a, b positive integers and gcd(a, b) = 1.",
+      "why": "Every positive rational has a reduced form; if we show 2 ∣ a and 2 ∣ b, we break gcd(a, b) = 1."
+     },
+     {
+      "title": "Square both sides",
+      "body": "2 = a²/b² ⟹ a² = 2b², so a² is even.",
+      "why": "Moves the equation into integers where divisibility applies."
+     },
+     {
+      "title": "Parity lemma",
+      "body": "The square of any odd integer (2m+1)² = 4m² + 4m + 1 is odd. Contrapositively, a² even ⟹ a even, so a = 2k for some integer k.",
+      "why": "Rules out the possibility that an odd a could have an even square."
+     },
+     {
+      "title": "Repeat for b",
+      "body": "Substituting a = 2k gives 4k² = 2b² ⟹ b² = 2k², so b² is even, hence b is even. Thus 2 divides gcd(a, b) = 1, contradiction. ∎",
+      "why": "Directly contradicts the reduced-fraction assumption."
+     }
+    ],
+    "misconceptions": "Skipping the parity lemma (a² even ⟹ a even) without justification; thinking the same proof fails for √4 only because of arithmetic (for √4, a² = 4b² ⟹ 2 ∣ a ⟹ 4k² = 4b² ⟹ k² = b², which does NOT force 2 ∣ b!).",
+    "provenance": "gemini-pilot (verified, corrections logged)"
+   },
+   "2": {
+    "objectives": [
+     "Prove √2 ∉ ℚ in 3 lines using FTA (MN-THM-000005) and p-adic valuations",
+     "See why it immediately generalises to √p for every prime p"
+    ],
+    "steps": [
+     {
+      "title": "Apply FTA (MN-THM-000005)",
+      "body": "For any positive integer n, let v₂(n) be the exponent of 2 in the unique prime factorisation of n. Then v₂(n²) = 2·v₂(n) is always even.",
+      "why": "FTA guarantees v₂(n) is well-defined and additive: v₂(xy) = v₂(x) + v₂(y)."
+     },
+     {
+      "title": "Compare valuations in a² = 2b²",
+      "body": "Taking v₂ of both sides gives 2·v₂(a) = 1 + 2·v₂(b).",
+      "why": "No coprimality or lowest-terms assumption is even needed!"
+     },
+     {
+      "title": "Parity contradiction",
+      "body": "The LHS is even and the RHS is odd, impossible in ℤ. Hence √2 ∉ ℚ. ∎",
+      "why": "Replacing 2 by any prime p — or any non-square integer — proves irrationality in one stroke."
+     }
+    ],
+    "misconceptions": "Assuming gcd(a, b) = 1 is strictly required for the FTA route (the valuation parity contradiction holds for ANY positive integers a, b).",
+    "provenance": "gemini-pilot (verified, corrections logged)"
+   }
+  }
+ },
+ "MN-THM-000003": {
+  "title": "Sum of the First n Numbers, by Induction",
+  "levels": {
+   "0": {
+    "objectives": [
+     "See adding 1 to 100 as one multiplication, not a hundred additions",
+     "Feel how a pattern, once started, keeps going"
+    ],
+    "steps": [
+     {
+      "title": "The long way is painful",
+      "body": "Adding 1 + 2 + … + 100 one number at a time works, but it is slow and error-prone.",
+      "why": "Motivates looking for a formula."
+     },
+     {
+      "title": "A formula instead",
+      "body": "The answer is always n × (n+1) ÷ 2. For n = 100: 100 × 101 ÷ 2 = 5,050.",
+      "why": "One multiplication replaces the whole addition chain."
+     },
+     {
+      "title": "Why it keeps working",
+      "body": "Once the formula is true for some n, adding the next number n+1 keeps it true — like a row of dominoes, each one knocking over the next.",
+      "why": "This domino picture is exactly what induction makes precise."
+     }
+    ],
+    "misconceptions": "Thinking checking a few values (n = 1, 2, 3) proves the formula for all n — the domino step must be proved, not sampled.",
+    "provenance": "authored from plain + main proof (Cycle 20 WS-C)"
+   },
+   "1": {
+    "objectives": [
+     "Prove the sum formula by induction",
+     "Identify the base case and the induction step"
+    ],
+    "steps": [
+     {
+      "title": "Base case",
+      "body": "For n = 1: the sum is 1, and the formula gives 1 × 2 / 2 = 1. ✓",
+      "why": "Induction needs a verified first link."
+     },
+     {
+      "title": "Induction hypothesis",
+      "body": "Assume the formula holds for n = k: 1 + … + k = k(k+1)/2.",
+      "why": "This is the assumption we are allowed to use for the next case."
+     },
+     {
+      "title": "Add the next term",
+      "body": "Add k+1 to both sides: 1 + … + k + (k+1) = k(k+1)/2 + (k+1).",
+      "why": "The left side is now the sum up to k+1."
+     },
+     {
+      "title": "Tidy up",
+      "body": "k(k+1)/2 + (k+1) = (k+1)(k+2)/2 — exactly the formula with n = k+1.",
+      "why": "Pure algebra turns the old formula into the new one."
+     },
+     {
+      "title": "Conclusion",
+      "body": "True at n = 1, and truth at k forces truth at k+1, so the formula holds for every positive integer n. ∎",
+      "why": "That is the principle of induction."
+     }
+    ],
+    "misconceptions": "Skipping the base case — the step alone proves nothing without a verified first link.",
+    "provenance": "authored from main proof (Cycle 20 WS-C)"
+   },
+   "2": {
+    "objectives": [
+     "Apply mathematical induction correctly (base + step)",
+     "Carry out the algebraic rearrangement in the induction step"
+    ],
+    "steps": [
+     {
+      "title": "Where this proof sits",
+      "body": "Logical ancestry: Definition — the sum 1 + … + n → Principle — mathematical induction → Base case — n = 1 → Induction step — k to k + 1 → Theorem — sum formula. The steps below reproduce the recorded main proof (MN-PRF-000007) rigorously.",
+      "why": "Shows exactly which definitions and earlier results the proof may use — nothing else is smuggled in."
+     },
+     {
+      "title": "Step 1",
+      "body": "Base case — check n = 1: the sum is just 1, and the formula gives 1 × 2 / 2 = 1. It works at the start.",
+      "why": "Main-proof step, reproduced from the model record."
+     },
+     {
+      "title": "Step 2",
+      "body": "Induction step — assume it works for n = k: 1 + … + k = k(k + 1)/2. This assumption is the “induction hypothesis”.",
+      "why": "Main-proof step, reproduced from the model record."
+     },
+     {
+      "title": "Step 3",
+      "body": "Add the next term, k + 1, to both sides: 1 + … + k + (k+1) = k(k+1)/2 + (k+1).",
+      "why": "Main-proof step, reproduced from the model record."
+     },
+     {
+      "title": "Step 4",
+      "body": "Tidy the right-hand side: k(k+1)/2 + (k+1) = (k+1)(k+2)/2 — which is exactly the formula with n = k + 1.",
+      "why": "Main-proof step, reproduced from the model record."
+     },
+     {
+      "title": "Step 5",
+      "body": "Conclusion: the formula holds for 1, and whenever it holds for k it holds for k + 1 — so it holds for every positive whole number n. ∎",
+      "why": "Main-proof step, reproduced from the model record."
+     }
+    ],
+    "misconceptions": "Skipping the base case. The induction step alone proves nothing: a chain of “if it works here it works next” needs a verified first link, or the whole chain floats.",
+    "provenance": "main-proof"
+   }
+  }
+ },
+ "MN-THM-000004": {
+  "title": "Pythagorean Theorem",
+  "levels": {
+   "0": {
+    "objectives": [
+     "See the theorem as a statement about areas, not just lengths",
+     "Feel why the right angle is essential"
+    ],
+    "steps": [
+     {
+      "title": "Squares on the sides",
+      "body": "Take a right-angled triangle and build a square outward on each side. The theorem says the two smaller squares together have exactly the area of the big one.",
+      "why": "'The square on a side' means an actual square — area is the point."
+     },
+     {
+      "title": "The windmill picture",
+      "body": "Euclid's diagram — squares on all three sides — is nicknamed the windmill. A line from the right angle splits the big square into two rectangles.",
+      "why": "Splitting the big square lets each small square be matched to one rectangle."
+     },
+     {
+      "title": "Matching areas",
+      "body": "Each small square turns out to have exactly the area of one rectangle, so together they fill the big square: a² + b² = c².",
+      "why": "Congruent triangles are the tool that proves the areas match."
+     }
+    ],
+    "misconceptions": "Using the theorem on a triangle without a right angle, or using the distance formula to prove it (the distance formula is itself built on Pythagoras).",
+    "provenance": "authored from plain + main proof (Cycle 20 WS-C)"
+   },
+   "1": {
+    "objectives": [
+     "Follow Euclid's area argument (Elements I.47)",
+     "See where congruence is converted into equality of areas"
+    ],
+    "steps": [
+     {
+      "title": "Set up the figure",
+      "body": "Right-angled triangle, squares built outward on all three sides.",
+      "why": "The figure makes the area claim visible."
+     },
+     {
+      "title": "Split the big square",
+      "body": "Draw the line from the right angle through the hypotenuse square, splitting it into two rectangles.",
+      "why": "Each rectangle will be matched to one small square."
+     },
+     {
+      "title": "Two congruent triangles",
+      "body": "Two triangles in the figure are congruent by side-angle-side (proved earlier in Book I).",
+      "why": "Congruence is the bridge from lengths to areas."
+     },
+     {
+      "title": "Congruence becomes area",
+      "body": "Each small square has the same area as one rectangle inside the big square (using Book I's area results).",
+      "why": "Equal triangles give equal areas via the parallelogram results."
+     },
+     {
+      "title": "Add the pieces",
+      "body": "The two small squares fill the big square exactly: a² + b² = c². ∎",
+      "why": "Adding the two area equalities gives the theorem."
+     }
+    ],
+    "misconceptions": "Assuming the theorem while proving it — e.g. via coordinates and the distance formula.",
+    "provenance": "authored from main proof (Cycle 20 WS-C)"
+   },
+   "2": {
+    "objectives": [
+     "Trace the dependency on Book I congruence and area results",
+     "Convert congruence into area equalities rigorously"
+    ],
+    "steps": [
+     {
+      "title": "Where this proof sits",
+      "body": "Logical ancestry: Definitions — right angle, square, area → Earlier Book I results — congruence criteria → Earlier Book I results — parallelograms and areas → Construction — the windmill figure → Theorem — I.47, a² + b² = c². The steps below reproduce the recorded main proof (MN-PRF-000010) rigorously.",
+      "why": "Shows exactly which definitions and earlier results the proof may use — nothing else is smuggled in."
+     },
+     {
+      "title": "Step 1",
+      "body": "Set up the figure: a right-angled triangle with squares built outward on all three sides — Euclid's famous “windmill” diagram.",
+      "why": "Main-proof step, reproduced from the model record."
+     },
+     {
+      "title": "Step 2",
+      "body": "Draw the altitude line from the right angle straight through the square on the hypotenuse, splitting that big square into two rectangles.",
+      "why": "Main-proof step, reproduced from the model record."
+     },
+     {
+      "title": "Step 3",
+      "body": "Show two triangles are congruent (same size and shape) using the side-angle-side criterion established earlier in Book I.",
+      "why": "Main-proof step, reproduced from the model record."
+     },
+     {
+      "title": "Step 4",
+      "body": "Convert congruence into areas: each small square is shown to have exactly the same area as one of the two rectangles inside the big square.",
+      "why": "Main-proof step, reproduced from the model record."
+     },
+     {
+      "title": "Step 5",
+      "body": "Add the pieces: the two small squares together fill the big square exactly — a² + b² = c². ∎",
+      "why": "Main-proof step, reproduced from the model record."
+     }
+    ],
+    "misconceptions": "Assuming the theorem while proving it — for example, using coordinates and the distance formula, which is itself built on Pythagoras. Euclid's route carefully uses only results proved earlier in Book I.",
+    "provenance": "main-proof"
+   }
+  }
+ },
+ "MN-THM-000005": {
+  "title": "Fundamental Theorem of Arithmetic",
+  "levels": {
+   "0": {
+    "objectives": [
+     "Understand primes as indivisible building blocks",
+     "Grasp that every whole number ≥ 2 has a unique prime “fingerprint”"
+    ],
+    "steps": [
+     {
+      "title": "Break numbers down like Lego bricks",
+      "body": "Take 12. Split it into 3 × 4, then split 4 into 2 × 2. You reach 2 × 2 × 3. None of those pieces can be split further.",
+      "why": "Every composite number splits into strictly smaller pieces, so the splitting must eventually stop at primes."
+     },
+     {
+      "title": "Try a different split",
+      "body": "Start with 12 = 2 × 6, then split 6 into 2 × 3. You get 2 × 2 × 3 — the exact same bag of bricks, just in a different order.",
+      "why": "It shows the surprising half of the theorem: not only do primes build every number, no two different bags of primes ever multiply to the same number."
+     },
+     {
+      "title": "Why 1 is excluded",
+      "body": "If 1 counted as a prime, 12 = 2 × 2 × 3 = 1 × 2 × 2 × 3 = 1 × 1 × 2 × 2 × 3 would destroy uniqueness.",
+      "why": "That is the exact reason mathematicians exclude 1 from the primes."
+     }
+    ],
+    "misconceptions": "Thinking 1 is prime; thinking 2 × 3 and 3 × 2 count as two different factorisations (order doesn't matter).",
+    "provenance": "gemini-pilot (verified, corrections logged)"
+   },
+   "1": {
+    "objectives": [
+     "Prove existence by strong induction",
+     "See why uniqueness needs Euclid's Lemma"
+    ],
+    "steps": [
+     {
+      "title": "Existence (factor tree terminates)",
+      "body": "Every integer n ≥ 2 is either prime (done) or n = ab with 1 < a, b < n. By strong induction, both a and b are products of primes, so n = ab is too.",
+      "why": "Strong induction lets us assume the claim for ALL smaller numbers, not just n−1."
+     },
+     {
+      "title": "Uniqueness setup",
+      "body": "Suppose n = p₁p₂···pᵣ = q₁q₂···qₛ are two prime factorisations of the smallest counterexample n.",
+      "why": "Assuming a minimal counterexample lets us cancel a shared prime and reach a contradiction."
+     },
+     {
+      "title": "Invoke Euclid's Lemma",
+      "body": "Since p₁ divides q₁q₂···qₛ, Euclid's Lemma (applied repeatedly across the factors) forces p₁ ∣ qⱼ for some j. Because both p₁ and qⱼ are prime, p₁ = qⱼ.",
+      "why": "This is the non-trivial heart of uniqueness — in other number systems like ℤ[√−5], 6 = 2·3 = (1+√−5)(1−√−5) breaks uniqueness because Euclid's Lemma fails there (2, 3 and 1±√−5 are each unsplittable in that ring, yet 2 divides the product (1+√−5)(1−√−5) without dividing either factor)."
+     },
+     {
+      "title": "Cancel and finish",
+      "body": "Divide both sides by p₁ = qⱼ. The smaller number n/p₁ has a unique factorisation, forcing the remaining primes to match identically. ∎",
+      "why": "Completes the induction on n."
+     }
+    ],
+    "misconceptions": "Assuming uniqueness is “obvious” without Euclid's Lemma (refuted by ℤ[√−5]).",
+    "provenance": "gemini-pilot (verified, corrections logged)"
+   },
+   "2": {
+    "objectives": [
+     "State FTA as a bijection between the positive integers and finitely supported multisets of primes",
+     "Trace the exact dependency chain Bézout → Euclid's Lemma → FTA"
+    ],
+    "steps": [
+     {
+      "title": "Well-ordering & existence",
+      "body": "Let S = {n ≥ 2 : n has no prime factorisation}. If S ≠ ∅, its least element m cannot be prime, so m = ab with 2 ≤ a, b < m; then a, b ∉ S implies m ∉ S, contradiction.",
+      "why": "Uses the Well-Ordering Principle on ℕ, equivalent to strong induction."
+     },
+     {
+      "title": "Primality from irreducibility via Bézout",
+      "body": "If p is prime and p ∣ ab with p ∤ a, then gcd(p, a) = 1. By Bézout's Identity (MN-THM-000007), px + ay = 1 for some integers x, y, so p(bx) + (ab)y = b, forcing p ∣ b (Euclid's Lemma, MN-THM-000006).",
+      "why": "Bridges additive structure of ℤ to multiplicative primality."
+     },
+     {
+      "title": "Multiset uniqueness",
+      "body": "Induct on the length r of a prime list p₁···pᵣ = q₁···qₛ. Repeated application of Euclid's Lemma matches p₁ = qⱼ; cancellation in the integral domain ℤ reduces to length r − 1, proving the prime multiset is unique. ∎",
+      "why": "Establishes ℤ as a Unique Factorisation Domain."
+     }
+    ],
+    "misconceptions": "Confusing irreducible elements with prime elements (equivalent in ℤ and PIDs, distinct in general integral domains).",
+    "provenance": "gemini-pilot (verified, corrections logged)"
+   }
+  }
+ },
+ "MN-THM-000006": {
+  "title": "Euclid's Lemma",
+  "levels": {
+   "0": {
+    "objectives": [
+     "Feel why a prime cannot hide inside a product",
+     "See why the statement fails for non-primes"
+    ],
+    "steps": [
+     {
+      "title": "A prime dividing a product",
+      "body": "3 divides 6 × 10 = 60. Sure enough, 3 divides 6. The claim: a prime dividing a product always divides one of the factors.",
+      "why": "A prime has no factors of its own to split across the two sides."
+     },
+     {
+      "title": "Why non-primes fail",
+      "body": "6 divides 4 × 9 = 36, yet 6 divides neither 4 nor 9 — the 2 hid in the 4 and the 3 hid in the 9.",
+      "why": "Composite numbers can split across factors; primes cannot."
+     }
+    ],
+    "misconceptions": "Thinking the lemma works for any number — 6 ∣ 4×9 is the standard counterexample.",
+    "provenance": "authored from plain + main proof (Cycle 20 WS-C)"
+   },
+   "1": {
+    "objectives": [
+     "Prove the lemma by Euclid's ratio argument (VII.30)",
+     "Identify where primality is used"
+    ],
+    "steps": [
+     {
+      "title": "Set up",
+      "body": "Let prime D divide the product C = A·B. Suppose D does not divide A.",
+      "why": "We show D must then divide B."
+     },
+     {
+      "title": "Relatively prime",
+      "body": "A prime that does not divide A is relatively prime to A (VII.29): D and A share only the unit.",
+      "why": "Primality enters here: D's only divisors are 1 and D."
+     },
+     {
+      "title": "Turn products into a proportion",
+      "body": "Write C = D·E as well. Then D·E = A·B, so D is to A as B is to E (VII.19).",
+      "why": "Equal products become equal ratios."
+     },
+     {
+      "title": "Least ratios",
+      "body": "D and A are relatively prime, hence the smallest in their ratio (VII.21); the smallest measure the numbers in the same ratio the same number of times (VII.20) — so D divides B.",
+      "why": "This is Euclid's mechanism for forcing D into B."
+     },
+     {
+      "title": "Conclusion",
+      "body": "Symmetrically, if D ∤ B then D ∣ A. So D divides A or B. ∎",
+      "why": "Both cases covered."
+     }
+    ],
+    "misconceptions": "Thinking the lemma holds for composite divisors (6 ∣ 4 × 9 refutes it).",
+    "provenance": "authored from main proof (Cycle 20 WS-C)"
+   },
+   "2": {
+    "objectives": [
+     "Reconstruct Euclid's VII.19–VII.21 ratio argument",
+     "Locate the exact step where primality is essential"
+    ],
+    "steps": [
+     {
+      "title": "Where this proof sits",
+      "body": "Logical ancestry: Definition — prime number → Definition — divisibility → VII.29 — relative primality → VII.19 — proportions → VII.20–21 — least ratios → Theorem — Euclid's lemma. The steps below reproduce the recorded main proof (MN-PRF-000014) rigorously.",
+      "why": "Shows exactly which definitions and earlier results the proof may use — nothing else is smuggled in."
+     },
+     {
+      "title": "Step 1",
+      "body": "Start with two numbers multiplied together. Say A times B makes C. Now suppose a prime number D measures the product C — D divides C exactly.",
+      "why": "Main-proof step, reproduced from the model record."
+     },
+     {
+      "title": "Step 2",
+      "body": "Suppose D does not measure A. Then D and A have nothing in common but the unit: a prime that doesn't divide a number is relatively prime to it (VII.29).",
+      "why": "Main-proof step, reproduced from the model record."
+     },
+     {
+      "title": "Step 3",
+      "body": "Count how many times D measures C, and call that E. So D times E makes C, and A times B also makes C — the two products are equal. That means D is to A as B is to E (VII.19).",
+      "why": "Main-proof step, reproduced from the model record."
+     },
+     {
+      "title": "Step 4",
+      "body": "But D and A are relatively prime, and relatively prime numbers are the smallest in their ratio (VII.21). And the smallest numbers measure the numbers in the same ratio the same number of times (VII.20) — so D measures B.",
+      "why": "Main-proof step, reproduced from the model record."
+     },
+     {
+      "title": "Step 5",
+      "body": "The same argument works the other way round. If D does not measure B, it must measure A. So D measures one of A or B. ∎",
+      "why": "Main-proof step, reproduced from the model record."
+     }
+    ],
+    "misconceptions": "The classic slip is thinking the lemma works for any number — it doesn't. 6 divides 4 × 9 = 36, but 6 divides neither 4 nor 9. Primality is doing all the work: a prime has no divisors to hide behind, so if it divides a product it has to show up in one of the factors.",
+    "provenance": "main-proof"
+   }
+  }
+ },
+ "MN-THM-000007": {
+  "title": "Bézout's Identity",
+  "levels": {
+   "0": {
+    "objectives": [
+     "See the gcd as something you can cook up from the two numbers",
+     "Feel why remainders keep shrinking until the gcd appears"
+    ],
+    "steps": [
+     {
+      "title": "A mix that makes 3",
+      "body": "15 and 69 have gcd 3 — and 3 = 15 × (−9) + 69 × 2. The gcd is a mixture of the two numbers.",
+      "why": "The theorem says this is always possible, for any two integers."
+     },
+     {
+      "title": "Divide and shrink",
+      "body": "Divide 69 by 15: remainder 9. Divide 15 by 9: remainder 6. Then 3, then 0. The last non-zero remainder is the gcd.",
+      "why": "Remainders strictly shrink, so the process must stop."
+     },
+     {
+      "title": "Work backwards",
+      "body": "Each remainder is a mixture of earlier ones, so unwinding the steps writes 3 as a mixture of 69 and 15.",
+      "why": "Backwards substitution is the engine of the proof."
+     }
+    ],
+    "misconceptions": "Thinking the mixture is unique (it is not — adding multiples of the other number gives more), or that it only works for coprime pairs.",
+    "provenance": "authored from plain + main proof (Cycle 20 WS-C)"
+   },
+   "1": {
+    "objectives": [
+     "Run the Euclidean algorithm and unwind it",
+     "Explain why every remainder is an integer combination"
+    ],
+    "steps": [
+     {
+      "title": "Euclid's algorithm",
+      "body": "69 = 4·15 + 9; 15 = 1·9 + 6; 9 = 1·6 + 3; 6 = 2·3 + 0. Last non-zero remainder 3 is gcd(69, 15).",
+      "why": "Repeated division with remainder finds the gcd."
+     },
+     {
+      "title": "Unwind",
+      "body": "3 = 9 − 6 = 9 − (15 − 9) = 2·9 − 15 = 2·(69 − 4·15) − 15 = 2·69 − 9·15.",
+      "why": "Each substitution replaces a remainder by earlier numbers."
+     },
+     {
+      "title": "Why it always works",
+      "body": "Every remainder is a combination of the two starting numbers, because each step only adds or subtracts multiples of earlier remainders.",
+      "why": "So the gcd, being a remainder, is a combination too."
+     },
+     {
+      "title": "General statement",
+      "body": "For any integers a, b there exist integers x, y with ax + by = gcd(a, b). ∎",
+      "why": "The example's argument used nothing special about 69 and 15."
+     }
+    ],
+    "misconceptions": "Believing x and y are unique, or that the identity needs gcd = 1.",
+    "provenance": "authored from main proof (Cycle 20 WS-C)"
+   },
+   "2": {
+    "objectives": [
+     "Prove termination of Euclid's algorithm via decreasing remainders",
+     "Show by unwinding that the gcd is an integer combination"
+    ],
+    "steps": [
+     {
+      "title": "Where this proof sits",
+      "body": "Logical ancestry: Definition — divisibility → Definition — greatest common divisor → Euclid's algorithm → Working backwards → Theorem — Bézout's identity. The steps below reproduce the recorded main proof (MN-PRF-000015) rigorously.",
+      "why": "Shows exactly which definitions and earlier results the proof may use — nothing else is smuggled in."
+     },
+     {
+      "title": "Step 1",
+      "body": "Run Euclid's algorithm on the two numbers. Take 69 and 15. Divide: 69 = 4 × 15 + 9. Then divide 15 by the remainder 9: 15 = 1 × 9 + 6. Then 9 = 1 × 6 + 3. Then 6 = 2 × 3 + 0. The last non-zero remainder, 3, is the greatest common divisor — Euclid's algorithm guarantees it.",
+      "why": "Main-proof step, reproduced from the model record."
+     },
+     {
+      "title": "Step 2",
+      "body": "Now work backwards, turning each remainder into a mix of the two original numbers. From the third line: 3 = 9 − 1 × 6. From the second line, 6 = 15 − 1 × 9, so 3 = 9 − (15 − 9) = 2 × 9 − 15. From the first line, 9 = 69 − 4 × 15, so 3 = 2 × (69 − 4 × 15) − 15 = 2 × 69 − 9 × 15.",
+      "why": "Main-proof step, reproduced from the model record."
+     },
+     {
+      "title": "Step 3",
+      "body": "Every remainder is a mix of 69 and 15, because each step only adds or subtracts multiples of earlier remainders — and the earlier remainders are themselves mixes of 69 and 15. So the last non-zero remainder, the gcd, is a mix too: 3 = 69 × 2 + 15 × (−9).",
+      "why": "Main-proof step, reproduced from the model record."
+     },
+     {
+      "title": "Step 4",
+      "body": "The same argument works for any two integers. Euclid's algorithm always stops (the remainders keep shrinking), and working backwards always expresses the last remainder — the gcd — as a combination of the two starting numbers. ∎",
+      "why": "Main-proof step, reproduced from the model record."
+     }
+    ],
+    "misconceptions": "The classic slip is thinking the two numbers x and y are unique — they aren't. If 3 = 69 × 2 + 15 × (−9), then also 3 = 69 × (2 + 5k) + 15 × (−9 − 23k) for any whole number k, because 69 × 5 = 15 × 23. Another slip is thinking the identity only works when the two numbers have nothing in common — it works for any two integers; the coprime case (gcd = 1) is just the special case where the mix equals 1.",
+    "provenance": "main-proof"
+   }
+  }
+ },
+ "MN-THM-000008": {
+  "title": "Fermat's Little Theorem",
+  "levels": {
+   "0": {
+    "objectives": [
+     "See remainders shuffle without colliding",
+     "Feel why raising to p−1 lands back at remainder 1"
+    ],
+    "steps": [
+     {
+      "title": "Multiply and shuffle",
+      "body": "Mod 7, multiply 1, 2, 3, 4, 5, 6 by 2 and take remainders: 2, 4, 6, 1, 3, 5 — the same six numbers shuffled.",
+      "why": "Multiplying by a number the prime does not divide just rearranges the remainders."
+     },
+     {
+      "title": "Compare the products",
+      "body": "Both lists multiply to the same thing, so 2⁶ must leave remainder 1 — and indeed 64 = 9×7 + 1.",
+      "why": "The shuffle forces a^(p−1) ≡ 1."
+     },
+     {
+      "title": "A primality test",
+      "body": "If the remainder is ever not 1, the number tested is definitely not prime.",
+      "why": "The contrapositive is what makes the Fermat test work."
+     }
+    ],
+    "misconceptions": "Thinking the theorem says a^p ≡ 1 (it says a^(p−1) ≡ 1, and a^p ≡ a), or forgetting the condition that p must not divide a.",
+    "provenance": "authored from plain + main proof (Cycle 20 WS-C)"
+   },
+   "1": {
+    "objectives": [
+     "Carry out the permutation proof",
+     "Use Euclid's Lemma to show the residues stay distinct"
+    ],
+    "steps": [
+     {
+      "title": "Set up",
+      "body": "Prime p, a not divisible by p. Consider the residues 1, …, p−1 multiplied by a, mod p.",
+      "why": "Example: p = 7, a = 2 gives 2, 4, 6, 1, 3, 5."
+     },
+     {
+      "title": "They are all distinct",
+      "body": "If ax ≡ ay (mod p) then p ∣ a(x−y); since p is prime and p ∤ a, Euclid's Lemma gives p ∣ (x−y), so x = y. None is 0 mod p either.",
+      "why": "Euclid's Lemma is what makes the shuffle collision-free."
+     },
+     {
+      "title": "Multiply both lists",
+      "body": "(p−1)! ≡ a^(p−1)·(p−1)! (mod p). Since p ∤ (p−1)!, cancel it: a^(p−1) ≡ 1 (mod p).",
+      "why": "Cancellation is legal precisely because (p−1)! shares no factor with p."
+     },
+     {
+      "title": "Conclusion",
+      "body": "This holds for every prime p and every a not divisible by p. ∎",
+      "why": "Nothing about 7 and 2 was special."
+     }
+    ],
+    "misconceptions": "Cancelling a factor divisible by p, or applying the theorem when p ∣ a.",
+    "provenance": "authored from main proof (Cycle 20 WS-C)"
+   },
+   "2": {
+    "objectives": [
+     "Prove distinctness of the multiplied residues via Euclid's Lemma",
+     "Justify the cancellation of (p−1)! modulo p"
+    ],
+    "steps": [
+     {
+      "title": "Where this proof sits",
+      "body": "Logical ancestry: Definition — divisibility → Definition — prime number → Residues mod p → Multiplying by a shuffles the residues → Multiply the two lists and cancel → Theorem — Fermat's little theorem. The steps below reproduce the recorded main proof (MN-PRF-000016) rigorously.",
+      "why": "Shows exactly which definitions and earlier results the proof may use — nothing else is smuggled in."
+     },
+     {
+      "title": "Step 1",
+      "body": "Take a prime p and a number a that p does not divide — say p = 7 and a = 2. Look at the numbers 1, 2, 3, 4, 5, 6 (everything below 7), and multiply each by 2, taking remainders mod 7: you get 2, 4, 6, 1, 3, 5 — the same six numbers, just shuffled.",
+      "why": "Main-proof step, reproduced from the model record."
+     },
+     {
+      "title": "Step 2",
+      "body": "They must be a shuffle. If two of them agreed mod 7, say 2x ≡ 2y, then 7 would divide 2(x−y) — and since 7 is prime and does not divide 2, Euclid's lemma forces 7 to divide (x−y), so x = y. None of them is 0 mod 7 either, for the same reason.",
+      "why": "Main-proof step, reproduced from the model record."
+     },
+     {
+      "title": "Step 3",
+      "body": "Multiply both lists together: 1 × 2 × 3 × 4 × 5 × 6 ≡ 2^6 × (1 × 2 × 3 × 4 × 5 × 6) mod 7. The product 6! is not divisible by 7, so it can be cancelled from both sides — leaving 2^6 ≡ 1 mod 7. And 64 = 9 × 7 + 1, so it checks out.",
+      "why": "Main-proof step, reproduced from the model record."
+     },
+     {
+      "title": "Step 4",
+      "body": "The same argument works for any prime p and any a not divisible by p: multiplying the residues 1..p−1 by a shuffles them, the products match, cancelling (p−1)! leaves a^(p−1) ≡ 1 mod p. ∎",
+      "why": "Main-proof step, reproduced from the model record."
+     }
+    ],
+    "misconceptions": "The classic slip is thinking the theorem says a^p ≡ 1 — it says a^(p−1) ≡ 1 (and a^p ≡ a). Another is forgetting the condition: if p divides a, then a^(p−1) ≡ 0, not 1. And the cancellation step only works because (p−1)! shares no factor with p — cancelling a factor the prime divides would be invalid.",
+    "provenance": "main-proof"
+   }
+  }
+ },
+ "MN-THM-000009": {
+  "title": "Sum of Angles of a Triangle",
+  "levels": {
+   "0": {
+    "objectives": [
+     "See the three corners reassembled along a straight line",
+     "Feel why flatness (parallel lines) is doing the work"
+    ],
+    "steps": [
+     {
+      "title": "Copy the base angles up",
+      "body": "Draw a line through the top corner parallel to the base. The two base angles reappear at the top, one on each side.",
+      "why": "Parallel lines copy angles across — alternate interior angles are equal."
+     },
+     {
+      "title": "Three angles on a straight line",
+      "body": "At the top corner, the two copied angles and the triangle's own angle sit side by side on a straight line: 50° + 70° + 60° = 180°.",
+      "why": "Angles on a straight line add to two right angles."
+     },
+     {
+      "title": "Always 180°",
+      "body": "No triangle shape was assumed, so every (flat) triangle's angles sum to exactly 180°.",
+      "why": "Knowing two corners therefore determines the third."
+     }
+    ],
+    "misconceptions": "Thinking the sum is 180° on a sphere too — on a curved surface there are no parallel lines and the sum exceeds 180°.",
+    "provenance": "authored from plain + main proof (Cycle 20 WS-C)"
+   },
+   "1": {
+    "objectives": [
+     "Reconstruct Euclid I.32's parallel-line proof",
+     "Identify the exact earlier results used (I.13, I.29, I.31)"
+    ],
+    "steps": [
+     {
+      "title": "Draw the parallel",
+      "body": "Through vertex C draw the line parallel to base AB (I.31).",
+      "why": "The parallel is the tool that transports angles."
+     },
+     {
+      "title": "Alternate interior angles",
+      "body": "AC crosses the parallels, so the angle at C on the left equals the angle at A (I.29); likewise BC copies the angle at B to the right at C.",
+      "why": "Each base angle is copied up to C."
+     },
+     {
+      "title": "Straight line at C",
+      "body": "The three angles at C lie on a straight line, so they sum to two right angles (I.13): A + B + C = 180°. ∎",
+      "why": "The straight line is where the total is read off."
+     },
+     {
+      "title": "Read off the total",
+      "body": "The three angles at C — the copy of A, C itself, the copy of B — exactly fill the straight line, so A + B + C = 180°.",
+      "why": "The straight line is where the total is read off."
+     }
+    ],
+    "misconceptions": "Confusing the exterior angle (equal to the sum of the two opposite interior angles) with the interior sum itself.",
+    "provenance": "authored from main proof (Cycle 20 WS-C)"
+   },
+   "2": {
+    "objectives": [
+     "Use I.29/I.31 to transport angles",
+     "Read the total off a straight line via I.13"
+    ],
+    "steps": [
+     {
+      "title": "Where this proof sits",
+      "body": "Logical ancestry: Definition — right angle → Angles on a straight line → The parallel through the vertex → Theorem — sum of angles of a triangle. The steps below reproduce the recorded main proof (MN-PRF-000017) rigorously.",
+      "why": "Shows exactly which definitions and earlier results the proof may use — nothing else is smuggled in."
+     },
+     {
+      "title": "Step 1",
+      "body": "Take any triangle ABC — say the corners measure 50° at A, 60° at B and 70° at C. Draw a line through C parallel to the base AB (Euclid I.31 builds it). The line AC crosses the two parallels, so the alternate interior angles are equal (I.29): the angle between the new line and AC on the left equals the 50° at A. The same trick with BC: the angle between the new line and BC on the right equals the 60° at B.",
+      "why": "Main-proof step, reproduced from the model record."
+     },
+     {
+      "title": "Step 2",
+      "body": "Now look at the straight line through C. Three angles sit on it side by side: the 50° copy, the triangle's own 70° at C, and the 60° copy. Angles on a straight line add to two right angles — 180°. So 50 + 70 + 60 = 180.",
+      "why": "Main-proof step, reproduced from the model record."
+     },
+     {
+      "title": "Step 3",
+      "body": "Nothing about 50, 60 and 70 was special: the parallel line copies the two base angles up to the third vertex, and the three of them fill a straight line. So for every triangle, the three interior angles add to two right angles. ∎",
+      "why": "Main-proof step, reproduced from the model record."
+     }
+    ],
+    "misconceptions": "The classic slip is thinking the angles add to 180° on a sphere too — on a curved surface the sum is more than 180°, because there are no parallel lines. Another is mixing up the exterior angle (which equals the sum of the two opposite interior angles) with the interior sum itself.",
+    "provenance": "main-proof"
+   }
+  }
+ },
+ "MN-THM-000010": {
+  "title": "Sum of a Geometric Series",
+  "levels": {
+   "0": {
+    "objectives": [
+     "See a long sum collapse to its two ends",
+     "Feel the multiply-and-subtract trick"
+    ],
+    "steps": [
+     {
+      "title": "A doubling run",
+      "body": "1 + 2 + 4 + 8 = 15. The formula (2⁴ − 1)/(2 − 1) = 15 gives it without adding.",
+      "why": "The formula replaces adding with one subtraction and division."
+     },
+     {
+      "title": "Shift and subtract",
+      "body": "Double the sum: 2 + 4 + 8 + 16. Subtract the original: everything in the middle cancels, leaving 16 − 1.",
+      "why": "The shifted copy overlaps the original almost perfectly."
+     },
+     {
+      "title": "Only the ends survive",
+      "body": "For any ratio and any number of terms, the same cancellation leaves just the two ends.",
+      "why": "That is why the formula has the shape (xⁿ − 1)/(x − 1)."
+     }
+    ],
+    "misconceptions": "Using the formula at x = 1 (division by zero — the sum is then simply n), or confusing the finite sum with the infinite one.",
+    "provenance": "authored from plain + main proof (Cycle 20 WS-C)"
+   },
+   "1": {
+    "objectives": [
+     "Prove the finite geometric sum formula",
+     "Handle the x = 1 case separately"
+    ],
+    "steps": [
+     {
+      "title": "Write the sum",
+      "body": "S = 1 + x + … + xⁿ⁻¹. Multiply by x: xS = x + … + xⁿ.",
+      "why": "Multiplying shifts every term one place."
+     },
+     {
+      "title": "Subtract",
+      "body": "xS − S = xⁿ − 1: every middle term appears in both lists and cancels.",
+      "why": "The cancellation is exact, term by term."
+     },
+     {
+      "title": "Divide",
+      "body": "(x − 1)S = xⁿ − 1, and for x ≠ 1, S = (xⁿ − 1)/(x − 1). ∎",
+      "why": "Division is legal exactly when x ≠ 1; at x = 1 the sum is n."
+     },
+     {
+      "title": "Check with the example",
+      "body": "For x = 2, n = 4: (16 − 1)/(2 − 1) = 15 = 1 + 2 + 4 + 8. ✓",
+      "why": "The example confirms the algebra, though the proof above covers every x ≠ 1 and every n."
+     }
+    ],
+    "misconceptions": "Applying the infinite-series formula a/(1−r) without |r| < 1; the finite formula needs only x ≠ 1.",
+    "provenance": "authored from main proof (Cycle 20 WS-C)"
+   },
+   "2": {
+    "objectives": [
+     "Execute the telescoping cancellation rigorously",
+     "State the exact domain (x ≠ 1) of the closed form"
+    ],
+    "steps": [
+     {
+      "title": "Where this proof sits",
+      "body": "Logical ancestry: Definition — induction → Multiply by the ratio → Subtract and watch it telescope → Theorem — sum of a geometric series. The steps below reproduce the recorded main proof (MN-PRF-000018) rigorously.",
+      "why": "Shows exactly which definitions and earlier results the proof may use — nothing else is smuggled in."
+     },
+     {
+      "title": "Step 1",
+      "body": "Write the sum down: S = 1 + x + x² + … + xⁿ⁻¹ — say x = 2 and n = 4, so S = 1 + 2 + 4 + 8. Multiply everything by x: xS = x + x² + … + xⁿ — for the example, 2S = 2 + 4 + 8 + 16.",
+      "why": "Main-proof step, reproduced from the model record."
+     },
+     {
+      "title": "Step 2",
+      "body": "Subtract S from xS. Every middle term appears in both lists and cancels: xS − S = xⁿ − 1. In the example: 2S − S = 16 − 1 = 15 — and indeed 1 + 2 + 4 + 8 = 15.",
+      "why": "Main-proof step, reproduced from the model record."
+     },
+     {
+      "title": "Step 3",
+      "body": "Divide: xS − S = (x − 1)S, so (x − 1)S = xⁿ − 1, and since x ≠ 1 we can divide both sides by (x − 1): S = (xⁿ − 1) / (x − 1). The cancellation works for every ratio and every number of terms. ∎",
+      "why": "Main-proof step, reproduced from the model record."
+     }
+    ],
+    "misconceptions": "The classic slip is using the formula when x = 1 — then every term is 1 and the sum is simply n; the formula would divide by zero. Another is mixing the finite sum up with the infinite one: the infinite sum a/(1−r) only works when |r| < 1, while the finite formula works for every x ≠ 1.",
+    "provenance": "main-proof"
+   }
+  }
+ },
+ "MN-THM-000011": {
+  "title": "Pigeonhole Principle",
+  "levels": {
+   "0": {
+    "objectives": [
+     "Feel why a clash is unavoidable with more things than boxes",
+     "See that the principle guarantees a clash exists, not where"
+    ],
+    "steps": [
+     {
+      "title": "Five pigeons, four holes",
+      "body": "However the five pigeons arrange themselves, one hole gets two. There is no clever arrangement that avoids it.",
+      "why": "Counting alone forces the clash."
+     },
+     {
+      "title": "Suppose nobody shares",
+      "body": "If every hole held at most one pigeon, four holes hold at most four pigeons — but there are five.",
+      "why": "The supposition contradicts the count."
+     },
+     {
+      "title": "A tool everywhere",
+      "body": "Whenever a problem has more objects than slots, two must collide — birthdays, remainders, socks in a drawer.",
+      "why": "The principle is a counting argument in disguise."
+     }
+    ],
+    "misconceptions": "Applying it backwards (more holes than pigeons forces nothing), or concluding which hole is doubled.",
+    "provenance": "authored from plain + main proof (Cycle 20 WS-C)"
+   },
+   "1": {
+    "objectives": [
+     "Prove the principle by counting and contradiction",
+     "Translate it into function language (non-injectivity)"
+    ],
+    "steps": [
+     {
+      "title": "Assume no sharing",
+      "body": "Suppose n pigeons, k holes, n > k, and every hole holds at most one pigeon.",
+      "why": "This is the assumption to destroy."
+     },
+     {
+      "title": "Count",
+      "body": "At most k pigeons can be placed, but there are n > k — at least one has nowhere to go. Contradiction.",
+      "why": "The total falls short by n − k ≥ 1."
+     },
+     {
+      "title": "Conclusion",
+      "body": "So some hole holds at least two pigeons. In function language: a map from a larger finite set to a smaller one cannot be injective — some x ≠ y have f(x) = f(y). ∎",
+      "why": "The function form is how the principle is used in proofs."
+     },
+     {
+      "title": "Why finiteness matters",
+      "body": "The counting used that k holes hold at most k pigeons — a finite count. With infinitely many holes the argument needs Cantor's theorem instead.",
+      "why": "Finiteness is a real hypothesis, not a technicality."
+     }
+    ],
+    "misconceptions": "Forgetting finiteness: with infinite pigeons and holes the simple 'more than' comparison breaks down (Cantor's theorem takes over).",
+    "provenance": "authored from main proof (Cycle 20 WS-C)"
+   },
+   "2": {
+    "objectives": [
+     "Formalise the counting bound (at most k placed)",
+     "State the equivalent non-injectivity form"
+    ],
+    "steps": [
+     {
+      "title": "Where this proof sits",
+      "body": "Logical ancestry: Definition — proof by contradiction → Count the holes → The total falls short → Theorem — pigeonhole principle. The steps below reproduce the recorded main proof (MN-PRF-000019) rigorously.",
+      "why": "Shows exactly which definitions and earlier results the proof may use — nothing else is smuggled in."
+     },
+     {
+      "title": "Step 1",
+      "body": "Suppose, to get a contradiction, that no hole holds more than one pigeon. Say there are n pigeons and k holes with n > k — five pigeons, four holes. If every hole holds at most one pigeon, the holes between them hold at most k pigeons in total.",
+      "why": "Main-proof step, reproduced from the model record."
+     },
+     {
+      "title": "Step 2",
+      "body": "But there are n pigeons and n > k. At most k pigeons placed means at least n − k pigeons — at least one — have nowhere to go. Contradiction: the supposition that every hole holds at most one pigeon cannot stand.",
+      "why": "Main-proof step, reproduced from the model record."
+     },
+     {
+      "title": "Step 3",
+      "body": "So some hole holds at least two pigeons. In function language: a map f from a larger finite set to a smaller one cannot be one-to-one — two distinct inputs x ≠ y must land on the same output, f x = f y. ∎",
+      "why": "Main-proof step, reproduced from the model record."
+     }
+    ],
+    "misconceptions": "The common slip is applying it backwards — with more holes than pigeons nothing is forced. Another is concluding that a particular hole is doubled: the principle guarantees a clash exists, not where it is. And the counting needs finite sets: with infinite pigeons and infinite holes the simple 'more than' comparison breaks down — that is where Cantor's theorem takes over.",
+    "provenance": "main-proof"
+   }
+  }
+ },
+ "MN-THM-000012": {
+  "title": "Binomial Theorem",
+  "levels": {
+   "0": {
+    "objectives": [
+     "See coefficients as counts of choices",
+     "Feel why Pascal's triangle appears"
+    ],
+    "steps": [
+     {
+      "title": "Squaring (x + y)",
+      "body": "(x + y)² = x² + 2xy + y². The 2 counts the two ways to pick one x and one y.",
+      "why": "Coefficients are counting something."
+     },
+     {
+      "title": "Cubing",
+      "body": "(x + y)³ = x³ + 3x²y + 3xy² + y³ — the 3s count the ways to choose which factor supplies the odd one out.",
+      "why": "Each coefficient (n choose k) counts choices of k factors."
+     },
+     {
+      "title": "Pascal's triangle",
+      "body": "Each entry is the sum of the two above it — and those entries are exactly the coefficients, row by row.",
+      "why": "The triangle is the induction step drawn as a picture."
+     }
+    ],
+    "misconceptions": "Dropping the middle terms ((x + y)² ≠ x² + y²), or using the finite formula for fractional/negative exponents (that is Newton's generalised theorem, a different result).",
+    "provenance": "authored from plain + main proof (Cycle 20 WS-C)"
+   },
+   "1": {
+    "objectives": [
+     "Prove the theorem by Pascal's induction",
+     "Explain Pascal's rule as the coefficient recurrence"
+    ],
+    "steps": [
+     {
+      "title": "Base cases",
+      "body": "n = 0: (x+y)⁰ = 1, single term (0 choose 0) = 1. n = 1: x + y, coefficients 1, 1. ✓",
+      "why": "Induction needs its first links verified."
+     },
+     {
+      "title": "Multiply by (x + y)",
+      "body": "Assume the formula for n. Each term (n choose k)xᵏyⁿ⁻ᵏ produces two terms at level n+1, one via ×x and one via ×y.",
+      "why": "The coefficient of xᵏyⁿ⁺¹⁻ᵏ collects (n choose k−1) + (n choose k)."
+     },
+     {
+      "title": "Pascal's rule",
+      "body": "(n choose k−1) + (n choose k) = (n+1 choose k), so the formula holds for n+1, hence for all n. ∎",
+      "why": "Pascal's rule is exactly the needed recombination."
+     },
+     {
+      "title": "Check the pattern",
+      "body": "For n = 2 the formula gives (2 choose 0)y² + (2 choose 1)xy + (2 choose 2)x² = x² + 2xy + y². ✓",
+      "why": "The smallest cases confirm the coefficients the induction produces."
+     }
+    ],
+    "misconceptions": "Double-counting choices in the counting proof, or confusing this finite theorem with Newton's infinite generalised binomial series.",
+    "provenance": "authored from main proof (Cycle 20 WS-C)"
+   },
+   "2": {
+    "objectives": [
+     "Run the induction with Pascal's rule",
+     "Track how each coefficient splits and recombines"
+    ],
+    "steps": [
+     {
+      "title": "Where this proof sits",
+      "body": "Logical ancestry: Definition — induction → Multiply by (x + y) → Pascal's rule recombines the coefficients → Theorem — binomial theorem. The steps below reproduce the recorded main proof (MN-PRF-000020) rigorously.",
+      "why": "Shows exactly which definitions and earlier results the proof may use — nothing else is smuggled in."
+     },
+     {
+      "title": "Step 1",
+      "body": "Start small. For n = 0 the claim says (x + y)⁰ = 1, and the sum has a single term, (0 choose 0)x⁰y⁰ = 1. True. For n = 1: (x + y)¹ = x + y, and the formula gives (1 choose 0)y + (1 choose 1)x = y + x. True again.",
+      "why": "Main-proof step, reproduced from the model record."
+     },
+     {
+      "title": "Step 2",
+      "body": "Now the step. Suppose the formula holds for n. Multiply both sides by (x + y): each term (n choose k)xᵏyⁿ⁻ᵏ produces two terms in the expansion of (x + y)ⁿ⁺¹ — one multiplied by x, one by y. The coefficient of xᵏyⁿ⁺¹⁻ᵏ in the new expansion collects (n choose k − 1) from the x-multiplication and (n choose k) from the y-multiplication.",
+      "why": "Main-proof step, reproduced from the model record."
+     },
+     {
+      "title": "Step 3",
+      "body": "Pascal's rule finishes it: (n choose k − 1) + (n choose k) = (n + 1 choose k) — each entry of Pascal's triangle is the sum of the two above it. So the coefficient is exactly (n + 1 choose k), the formula holds for n + 1, and by induction it holds for every n. ∎",
+      "why": "Main-proof step, reproduced from the model record."
+     }
+    ],
+    "misconceptions": "The classic slip is dropping the middle terms — (x + y)² is not x² + y²; the 2xy term is the whole point. Another is using the finite formula for a fractional or negative exponent: that is Newton's generalised binomial theorem, an infinite series with convergence conditions — a different theorem, not this one.",
+    "provenance": "main-proof"
+   }
+  }
+ },
+ "MN-THM-000013": {
+  "title": "Cantor's Theorem",
+  "levels": {
+   "0": {
+    "objectives": [
+     "See a labelling of all subsets defeat itself",
+     "Feel why 'bigger' still means something for infinite sets"
+    ],
+    "steps": [
+     {
+      "title": "Label every subset",
+      "body": "Try to label all subsets of a set A using A's own elements — one label per element, every subset labelled.",
+      "why": "The claim is that this always fails."
+     },
+     {
+      "title": "Build the dodging subset",
+      "body": "Collect exactly the elements that are NOT in their own labelled subset. This new subset dodges its own label.",
+      "why": "The diagonal set is built from the labelling itself."
+     },
+     {
+      "title": "It cannot be on the list",
+      "body": "If some element b labelled this subset, asking 'is b in it?' gives a contradiction either way. The labelling missed it.",
+      "why": "So the subsets are genuinely more numerous than the elements — even for infinite A."
+     }
+    ],
+    "misconceptions": "Thinking the argument needs infinite sets or decimal expansions — it works for every set and never mentions numbers; or confusing 'not surjective' with 'not injective'.",
+    "provenance": "authored from plain + main proof (Cycle 20 WS-C)"
+   },
+   "1": {
+    "objectives": [
+     "Construct the diagonal set and derive the contradiction",
+     "State the conclusion as non-surjectivity"
+    ],
+    "steps": [
+     {
+      "title": "Suppose a listing exists",
+      "body": "Let f assign to each a ∈ A a subset f(a), supposedly covering every subset of A.",
+      "why": "f is arbitrary — we defeat every candidate."
+     },
+     {
+      "title": "Diagonal set",
+      "body": "D = {x ∈ A : x ∉ f(x)} — the elements not in their own assigned subset. D ⊆ A, so some b should have f(b) = D.",
+      "why": "D is defined from f itself; change f and D changes."
+     },
+     {
+      "title": "The fatal question",
+      "body": "b ∈ D ⟺ b ∉ f(b) = D. Both answers contradict themselves, so no such b exists: D is missed, f is not surjective. ∎",
+      "why": "The power set is strictly bigger than the set."
+     },
+     {
+      "title": "Bigger, always",
+      "body": "Repeating the argument, P(P(A)) is bigger than P(A), and so on — infinities come in endless sizes.",
+      "why": "The same diagonal trick applies at every level."
+     }
+    ],
+    "misconceptions": "Mixing up surjectivity with injectivity: the claim is f cannot reach every subset, not that it repeats values.",
+    "provenance": "authored from main proof (Cycle 20 WS-C)"
+   },
+   "2": {
+    "objectives": [
+     "Define D from f and prove b ∈ D ⟺ b ∉ D",
+     "Conclude non-surjectivity for arbitrary f"
+    ],
+    "steps": [
+     {
+      "title": "Where this proof sits",
+      "body": "Logical ancestry: Definition — proof by contradiction → The diagonal set → The fatal question → Theorem — Cantor's theorem. The steps below reproduce the recorded main proof (MN-PRF-000021) rigorously.",
+      "why": "Shows exactly which definitions and earlier results the proof may use — nothing else is smuggled in."
+     },
+     {
+      "title": "Step 1",
+      "body": "Suppose someone hands you a function f that claims to list every subset of a set A — for each element a of A, f(a) is a subset, and every subset of A is supposed to appear. Cantor's idea: build the subset that the list must miss.",
+      "why": "Main-proof step, reproduced from the model record."
+     },
+     {
+      "title": "Step 2",
+      "body": "Form the diagonal set D = {x ∈ A : x ∉ f(x)} — collect exactly those elements that are not in their own assigned subset. D is a subset of A, so if f really listed everything, some element b would have f(b) = D.",
+      "why": "Main-proof step, reproduced from the model record."
+     },
+     {
+      "title": "Step 3",
+      "body": "Ask whether b is in D. If b ∈ D, then by D's definition b ∉ f(b) = D — contradiction. If b ∉ D, then by D's definition b ∈ f(b) = D — contradiction again. Either way the supposition collapses: no such b exists, D is not in f's range, and f is not surjective. Since f was arbitrary, no function from A to its power set is surjective — the power set is strictly bigger than the set itself. ∎",
+      "why": "Main-proof step, reproduced from the model record."
+     }
+    ],
+    "misconceptions": "The common misunderstanding is thinking the argument needs infinite sets or decimal expansions — it works for every set, finite or infinite, and never mentions numbers. Another is mixing up 'not surjective' with 'not injective': the claim is that f cannot reach every subset, not that it repeats values. And the diagonal set is defined from f itself — change f and D changes with it.",
+    "provenance": "main-proof"
+   }
+  }
+ },
+ "MN-THM-000014": {
+  "title": "Divergence of the Harmonic Series",
+  "levels": {
+   "0": {
+    "objectives": [
+     "Feel why adding ever-smaller pieces can still grow forever",
+     "See the grouping trick: blocks that each add at least a half"
+    ],
+    "steps": [
+     {
+      "title": "Smaller and smaller pieces",
+      "body": "1 + 1/2 + 1/3 + 1/4 + … The pieces shrink toward zero, so it feels like the total should settle down.",
+      "why": "The intuition 'terms → 0' is true but not enough — that is the trap this theorem exposes."
+     },
+     {
+      "title": "Group into blocks",
+      "body": "Group the terms in doubling blocks: (1/3 + 1/4), (1/5 + … + 1/8), (1/9 + … + 1/16), … Each block adds up to at least 1/2.",
+      "why": "Inside a block every term is at least the block's last term, and there are enough of them."
+     },
+     {
+      "title": "Half after half, forever",
+      "body": "There are infinitely many blocks, each contributing at least 1/2, so the total passes any bound you name — 10, 1000, a million.",
+      "why": "Infinitely many halves cannot fit under any ceiling."
+     }
+    ],
+    "misconceptions": "“The terms go to zero, so the sum must converge.” Terms tending to zero is necessary for convergence but not sufficient — the harmonic series is the standard counterexample.",
+    "provenance": "authored from plain + main proof (Cycle 20 WS-C)"
+   },
+   "1": {
+    "objectives": [
+     "Prove divergence by Oresme's grouping",
+     "Show partial sums exceed any given bound"
+    ],
+    "steps": [
+     {
+      "title": "Write the partial sums",
+      "body": "Let Hₙ = 1 + 1/2 + … + 1/n. We show Hₙ grows beyond every bound.",
+      "why": "Divergence means exactly this: no ceiling contains all partial sums."
+     },
+     {
+      "title": "Group in powers of two",
+      "body": "Block k consists of the terms from 1/(2^{k−1}+1) to 1/2^k: there are 2^{k−1} terms, each at least 1/2^k.",
+      "why": "Grouping by powers of two makes each block easy to bound below."
+     },
+     {
+      "title": "Each block contributes ≥ 1/2",
+      "body": "Block k sums to at least 2^{k−1} × (1/2^k) = 1/2.",
+      "why": "The smallest term in the block, times the number of terms, gives the bound."
+     },
+     {
+      "title": "Exceed any bound",
+      "body": "H_{2^k} ≥ 1 + k/2. Given any bound M, choose k > 2M; then H_{2^k} > M. The partial sums are unbounded, so the series diverges. ∎",
+      "why": "k blocks give k halves — enough to beat any fixed M."
+     }
+    ],
+    "misconceptions": "Concluding convergence from 1/n → 0. The correct test is whether the partial sums stay bounded — here they do not.",
+    "provenance": "authored from main proof (Cycle 20 WS-C)"
+   },
+   "2": {
+    "objectives": [
+     "Prove H_{2^k} ≥ 1 + k/2 by block estimation",
+     "Conclude non-summability from unbounded partial sums"
+    ],
+    "steps": [
+     {
+      "title": "Where this proof sits",
+      "body": "Logical ancestry: Definition — partial sum and convergence → Block estimate (2^{k−1} terms, each ≥ 1/2^k) → Unbounded partial sums → Theorem — the harmonic series diverges. The argument is Oresme's grouping proof.",
+      "why": "Shows the proof needs only the definition of divergence via partial sums and one block estimate."
+     },
+     {
+      "title": "Step 1",
+      "body": "Define Hₙ = Σ_{j=1}^{n} 1/j. The series Σ 1/j converges only if the partial sums Hₙ form a bounded (indeed convergent) sequence.",
+      "why": "For series of positive terms, convergence is equivalent to boundedness of partial sums."
+     },
+     {
+      "title": "Step 2",
+      "body": "For k ≥ 1, the block Bₖ = Σ_{j=2^{k−1}+1}^{2^k} 1/j has exactly 2^{k−1} terms, and each term satisfies 1/j ≥ 1/2^k. Hence Bₖ ≥ 2^{k−1}·(1/2^k) = 1/2.",
+      "why": "The uniform lower bound 1/2^k on every term of the block is the whole estimate."
+     },
+     {
+      "title": "Step 3",
+      "body": "Summing the first k blocks: H_{2^k} = 1 + Σ_{i=1}^{k} Bᵢ ≥ 1 + k/2. Given any M, choose k with 1 + k/2 > M; then H_{2^k} > M. The partial sums are unbounded, so Σ 1/n diverges (is not summable). ∎",
+      "why": "Unbounded partial sums are exactly divergence for a positive-term series."
+     }
+    ],
+    "misconceptions": "Inferring convergence from 1/n → 0. Termwise decay to zero is necessary but not sufficient; the harmonic series diverges despite 1/n → 0.",
+    "provenance": "authored from Cycle 20 admission brief (Oresme grouping); no prior model record"
+   }
+  }
+ },
+ "MN-THM-000015": {
+  "title": "AM–GM Inequality (two variables)",
+  "levels": {
+   "0": {
+    "objectives": [
+     "See that the average of two positive numbers is never below their geometric mean",
+     "Feel the equality case: the gap vanishes exactly when the numbers match"
+    ],
+    "steps": [
+     {
+      "title": "Two kinds of average",
+      "body": "For 4 and 9: the ordinary average is 6.5; the geometric mean √(4×9) = 6. The ordinary average wins.",
+      "why": "The theorem says this always happens for non-negative numbers."
+     },
+     {
+      "title": "The gap is a square",
+      "body": "The difference between the averages is half of (√a − √b)² — a square, so it can never be negative.",
+      "why": "Squares are never negative: that single fact is the whole proof in embryo."
+     },
+     {
+      "title": "When are they equal?",
+      "body": "Exactly when √a = √b, i.e. when a = b. Otherwise the arithmetic mean is strictly bigger.",
+      "why": "Equality holds precisely for equal inputs."
+     }
+    ],
+    "misconceptions": "Applying the inequality to negative numbers (square roots of negatives are not real, and the statement is for a, b ≥ 0), or reversing the mean chain: the order is harmonic ≤ geometric ≤ arithmetic ≤ quadratic (RMS).",
+    "provenance": "authored from plain + main proof (Cycle 20 WS-C)"
+   },
+   "1": {
+    "objectives": [
+     "Prove √(ab) ≤ (a+b)/2 from (√a − √b)² ≥ 0",
+     "Determine the equality case"
+    ],
+    "steps": [
+     {
+      "title": "Start from a square",
+      "body": "For a, b ≥ 0, (√a − √b)² ≥ 0, since every square of a real number is non-negative.",
+      "why": "One non-negativity fact drives everything."
+     },
+     {
+      "title": "Expand",
+      "body": "(√a − √b)² = a − 2√(ab) + b ≥ 0, so a + b ≥ 2√(ab).",
+      "why": "Expanding converts the square into the two means."
+     },
+     {
+      "title": "Divide by 2",
+      "body": "(a + b)/2 ≥ √(ab): the arithmetic mean is at least the geometric mean. ∎",
+      "why": "Dividing by 2 puts both sides in mean form."
+     },
+     {
+      "title": "Equality case",
+      "body": "Equality holds iff (√a − √b)² = 0 iff √a = √b iff a = b.",
+      "why": "The square vanishes exactly when its base does."
+     }
+    ],
+    "misconceptions": "Forgetting the hypothesis a, b ≥ 0, or claiming equality can hold for distinct a, b.",
+    "provenance": "authored from main proof (Cycle 20 WS-C)"
+   },
+   "2": {
+    "objectives": [
+     "Prove AM–GM for two non-negative reals via the square (√a − √b)²",
+     "Characterise equality exactly"
+    ],
+    "steps": [
+     {
+      "title": "Where this proof sits",
+      "body": "Logical ancestry: Definition — arithmetic and geometric means for a, b ≥ 0 → Squares of reals are non-negative → Expansion of (√a − √b)² → Theorem — √(ab) ≤ (a+b)/2 with equality iff a = b.",
+      "why": "The proof rests on a single order fact about ℝ: squares are non-negative."
+     },
+     {
+      "title": "Step 1",
+      "body": "Let a, b ≥ 0. Then √a, √b are real and (√a − √b)² ≥ 0.",
+      "why": "Non-negativity of squares is the only inequality input."
+     },
+     {
+      "title": "Step 2",
+      "body": "Expanding: a − 2√a√b + b ≥ 0. Since √a√b = √(ab) for a, b ≥ 0, this gives a + b ≥ 2√(ab), i.e. (a+b)/2 ≥ √(ab). ∎",
+      "why": "The cross term of the square is exactly twice the geometric mean."
+     },
+     {
+      "title": "Step 3",
+      "body": "Equality holds iff (√a − √b)² = 0 iff √a = √b iff a = b.",
+      "why": "A square is zero iff its base is zero."
+     }
+    ],
+    "misconceptions": "Dropping the non-negativity hypothesis, or misstating the mean chain (the correct order is HM ≤ GM ≤ AM ≤ RMS).",
+    "provenance": "authored from Cycle 20 admission brief ((√a−√b)² ≥ 0); no prior model record"
+   }
+  }
+ },
+ "MN-THM-000016": {
+  "title": "Intermediate Value Theorem",
+  "levels": {
+   "0": {
+    "objectives": [
+     "See a continuous curve cannot jump over a height",
+     "Feel the bisection idea: trap the crossing in ever-smaller intervals"
+    ],
+    "steps": [
+     {
+      "title": "No jumps allowed",
+      "body": "Draw a curve from height 1 to height 5 without lifting your pen. Somewhere it must pass through height 3 — it cannot jump over it.",
+      "why": "Continuity is exactly 'no jumps': the pen never leaves the page."
+     },
+     {
+      "title": "Halve the trap",
+      "body": "Check the midpoint's height. If it is below 3, the crossing is in the right half; if above, in the left half. Repeat: the interval trapping the crossing halves each time.",
+      "why": "Bisection keeps the target height bracketed between a low point and a high point."
+     },
+     {
+      "title": "The trap closes on a point",
+      "body": "The intervals shrink to a single point c, and continuity forces the curve's height at c to be exactly 3.",
+      "why": "The crossing point is where the shrinking trap closes."
+     }
+    ],
+    "misconceptions": "Thinking the IVT 'finds' or constructs the root (it proves existence, not a formula), that it works for discontinuous functions, or that the crossing point is unique (a curve can cross many times).",
+    "provenance": "authored from plain + main proof (Cycle 20 WS-C)"
+   },
+   "1": {
+    "objectives": [
+     "Prove the IVT via the least upper bound of the 'below' set",
+     "Explain where completeness of ℝ enters"
+    ],
+    "steps": [
+     {
+      "title": "Set up",
+      "body": "Let f be continuous on [a, b] with f(a) ≤ y ≤ f(b). Let S = {x ∈ [a, b] : f(x) ≤ y} and c = sup S (the least upper bound; it exists by completeness of ℝ).",
+      "why": "c is the last point where f is still at or below y — intuitively, the crossing."
+     },
+     {
+      "title": "f(c) cannot exceed y",
+      "body": "If f(c) > y, continuity gives a whole interval left of c where f > y, so points of S stay below c − δ — contradicting c being the least upper bound.",
+      "why": "Continuity spreads the value f(c) > y to a neighbourhood, pushing sup(S) down."
+     },
+     {
+      "title": "f(c) cannot be below y",
+      "body": "If f(c) < y then c < b (since f(b) ≥ y), and continuity gives points right of c with f < y, i.e. points of S beyond c — contradicting c being an upper bound.",
+      "why": "Continuity spreads f(c) < y rightwards, breaking the upper bound."
+     },
+     {
+      "title": "Conclusion",
+      "body": "Both alternatives fail, so f(c) = y: the intermediate value y is attained. ∎",
+      "why": "Completeness supplied c; continuity pinned its value."
+     }
+    ],
+    "misconceptions": "Believing the IVT needs no completeness (over ℚ it fails: x² − 2 changes sign on ℚ ∩ [1, 2] with no rational root), or that it gives uniqueness.",
+    "provenance": "authored from main proof (Cycle 20 WS-C)"
+   },
+   "2": {
+    "objectives": [
+     "Prove the IVT rigorously from completeness (existence of suprema) and ε–δ continuity",
+     "Locate exactly where each hypothesis is used"
+    ],
+    "steps": [
+     {
+      "title": "Where this proof sits",
+      "body": "Logical ancestry: Definitions — continuity and completeness (least upper bound property) → The set S = {x ∈ [a,b] : f(x) ≤ y} and c = sup S → Two ε–δ exclusions (f(c) > y and f(c) < y both impossible) → Theorem — every intermediate value is attained.",
+      "why": "Completeness of ℝ provides the candidate point c; continuity alone cannot."
+     },
+     {
+      "title": "Step 1",
+      "body": "Let f : [a,b] → ℝ be continuous, f(a) ≤ y ≤ f(b). Set S = {x ∈ [a,b] : f(x) ≤ y}. S is non-empty (a ∈ S) and bounded above by b, so by completeness c := sup S exists and c ∈ [a,b].",
+      "why": "The least-upper-bound property of ℝ is what makes c available."
+     },
+     {
+      "title": "Step 2",
+      "body": "Suppose f(c) > y. Let ε = f(c) − y > 0. By continuity at c there is δ > 0 with f(x) > y for all x ∈ [a,b] with |x − c| < δ. Then no point of S lies in (c − δ, c], so sup S ≤ c − δ < c (or S ∩ (c−δ, c] = ∅ forces a smaller upper bound), contradicting c = sup S. Hence f(c) ≤ y.",
+      "why": "Continuity turns the strict inequality f(c) > y into a whole excluded interval, contradicting leastness of the upper bound."
+     },
+     {
+      "title": "Step 3",
+      "body": "Suppose f(c) < y. Then c ≠ b (as f(b) ≥ y), so c < b. Let ε = y − f(c) > 0; continuity gives δ > 0 with f(x) < y for x ∈ [a,b], |x − c| < δ. Points x with c < x < min(b, c + δ) lie in S, contradicting c being an upper bound of S. Hence f(c) ≥ y. Combined with Step 2, f(c) = y. ∎",
+      "why": "Continuity turns f(c) < y into points of S beyond c, contradicting c being an upper bound at all."
+     }
+    ],
+    "misconceptions": "Assuming the IVT constructs the root or gives uniqueness; assuming it holds over ℚ (it fails there — completeness is essential); applying it to discontinuous f.",
+    "provenance": "authored from Cycle 20 admission brief (sup proof + bisection intuition); no prior model record"
+   }
+  }
+ }
+}

@@ -1,0 +1,8 @@
+PASS  RL id leaked into Explore view: suite rc=1, named=True (looking for 'an RL id appears outside the Research Lab view')
+PASS  MN id leaked into Lab view: suite rc=1, named=True (looking for 'an MN id appears in the Research Lab view')
+PASS  spelled-out NQE injected: suite rc=1, named=True (looking for 'R2 0 quarantine matches')
+PASS  abbreviated Thm 8.7 injected: suite rc=1, named=True (looking for 'R2 0 quarantine matches')
+PASS  abbreviated Thm. 8.7 injected: suite rc=1, named=True (looking for 'R2 0 quarantine matches')
+PASS  pristine v19 passes (lawful Jensen content): rc=0
+
+6/6 break-proofs pass

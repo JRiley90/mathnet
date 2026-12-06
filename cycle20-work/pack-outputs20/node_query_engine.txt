@@ -1,0 +1,30 @@
+PASS match by legacy id
+PASS match by synonym
+PASS match by title
+PASS match unknown -> null
+PASS explain fta L0 kind
+PASS explain cites record
+PASS explain unauthored level falls back honestly
+PASS path sqrt2->bezout directed exists
+PASS path cites dep records
+PASS path directed-absent but undirected found (via c-contra)
+PASS path truly disconnected stated honestly
+PASS foundational leader is bezout or euclid-lemma
+PASS foundational counts transitive
+PASS weakest first is Cantor (72)
+PASS weakest lists L4 missing
+PASS weakest notes Cantor L5 N/A
+PASS missing lists queue + honesty note
+PASS zero-axiom returns Cantor only
+PASS search diagonal -> cantor first
+PASS search synonym -> primes
+PASS unknown -> refusal
+PASS deterministic output
+PASS citations for: Explain fta at level 0
+PASS citations for: Most foundational results
+PASS citations for: Weakest evidence trails
+PASS citations for: Zero-axiom proofs
+PASS citations for: diagonal
+PASS citations for: path from sqrt2 to bezout
+
+28 PASS, 0 FAIL

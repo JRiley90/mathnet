@@ -1,0 +1,36 @@
+{
+ "anchor_version": 1,
+ "model_file": "model/mathnet-model-v1.json",
+ "model_sha256": "a4c939a35e6d13ebdee0a7656bd5d8eaab9eedaf5a585bf14941f20bb6bd7fba",
+ "chain_tip_record_id": "MN-GP-000001",
+ "chain_tip_sha256": "cda8452cd2021074b94ff3e6d2d13cfed24222c17c55862958f32b5117a87c6b",
+ "chain_cumulative_sha256": "d132bf82885a6e24813cd64304e23b3b0d2594cf480512112bfd296516295a49",
+ "chain_length": 177,
+ "manifest_counts": {
+  "theorems": 16,
+  "proofs": 28,
+  "formal_proofs": 17,
+  "verification_runs": 18,
+  "sources": 46,
+  "dependencies": 24,
+  "contributors": 16,
+  "pathways": 4,
+  "concepts": 6,
+  "ai_agents": 1,
+  "guided_paths": 1
+ },
+ "prev_chain_tip_sha256": "5dda97330319b8711de0d80b378ef7975b80f09ee52f820607c41a799f9a6aab",
+ "prev_chain_cumulative_sha256": "7d0e180b30c72941c73c8b4d86ae174731388ce3464e57d4b50fab3bbe711cb5",
+ "prev_chain_length": 145,
+ "tombstones_sha256": "3f7472b17ed6b2a126b620f2a385c752c673dcd3884312423954c8d50187b478",
+ "environment_sha256": "cf5c98803df04d49807d470f6aef3dee2ec8b578d201c3214769691a80ac6775",
+ "tombstone_count": 1,
+ "tombstone_hashes": [
+  "64ef62fe1cc5779b67b9c23605ceb4110d6adcd94ca72f96b8fbb1aaf3366424"
+ ],
+ "prev_tombstones_sha256": "3f7472b17ed6b2a126b620f2a385c752c673dcd3884312423954c8d50187b478",
+ "prev_environment_sha256": "4c7f70e352c152c28359673207eea7967bcca0a748aa4db828d96ca53f429570",
+ "anchored_utc": "2026-12-06T17:19:47.556744+00:00",
+ "anchored_by": "MN-AGT-000001",
+ "anchor_reason": "Cycle 20: Wave 2 Batch 2 admissions (Divergence of the Harmonic Series, AM-GM Inequality, Intermediate Value Theorem) with Lean verification; six-layer evidence fields (challenge logs, computational checks, Proof Journey levels); guided path to the irrationality of sqrt(2); Book VI similarity source for the similar-triangles proof of Pythagoras; Level 4 pathway."
+}

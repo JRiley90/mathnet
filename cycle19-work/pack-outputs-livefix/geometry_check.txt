@@ -1,0 +1,13 @@
+baseline desktop hard: 0 soft: {'line_circle_crossings': 0}
+
+core/halo intersections (incident nodes):
+  c-induct->sum 'proved by' intersects sum r=19 at label centre (774.3,282.6)
+  c-right->pythagoras 'depends on' intersects pythagoras r=30 at label centre (265.2,419.5)
+  euclid-lemma->bezout 'proved by' intersects euclid-lemma r=30 at label centre (715.2,406.6)
+  c-prime->fermat 'depends on' intersects c-prime r=11 at label centre (120.5,98.1)
+  c-right->angle-sum 'uses' intersects angle-sum r=19 at label centre (104.8,413.0)
+  c-induct->binomial 'proved by' intersects binomial r=19 at label centre (695.9,136.2)
+  c-contra->cantor 'proved by' intersects cantor r=19 at label centre (831.2,83.7)
+label-vs-title/sub intersections: 0
+incident-core inflated hits: 0
+edges checked: 22 | title boxes: 36

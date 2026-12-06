@@ -1,0 +1,34 @@
+  PASS #proof=primes -> detail
+  PASS #view=universe
+  PASS #view=lean
+  PASS #view=lab
+  PASS #view=ai
+  PASS #lab=RL-010 -> lab item
+  PASS #lab=RL-039 -> lab item
+  PASS #ai=AI-004 -> ai item
+  PASS #ai=AI-014 -> ai item
+  PASS #lab=RL-001 resolves to a card in the page
+  PASS #lab=RL-036 resolves to a card in the page
+  PASS #ai=AI-001 resolves to a card in the page
+  PASS #ai=AI-013 resolves to a card in the page
+  PASS "" -> null
+  PASS "#" -> null
+  PASS "#lab=RL-10" -> null
+  PASS "#lab=RL-0100" -> null
+  PASS "#lab=rl-010" -> null
+  PASS "#ai=AI-4" -> null
+  PASS "#ai=AI-0004" -> null
+  PASS "#view=Lab" -> null
+  PASS "#view=detail" -> null
+  PASS "#proof=" -> null
+  PASS "#nonsense" -> null
+  PASS "#lab=RL-010x" -> null
+  PASS labFilter function present
+  PASS lab part filter wired
+  PASS lab lean filter wired
+  PASS 39 lab cards in page (got 39)
+  PASS 14 breakthrough cards in page (got 14)
+  PASS 14 speech bubbles (got 14)
+  PASS avatar embedded exactly once (got 1)
+  PASS lab Lean copy buttons present (got 9)
+ALL PASS

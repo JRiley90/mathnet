@@ -1,0 +1,7 @@
+PASS  scroll-margin-top shrunk to 100px: suite rc=1, named=True (looking for 'scroll-margin-top missing or < 180px')
+PASS  mobile tabs wrap again: suite rc=1, named=True (looking for 'not a single scrollable row')
+PASS  .tab flex:0 0 auto removed: suite rc=1, named=True (looking for 'flex:0 0 auto missing')
+PASS  desktop tab row altered: suite rc=1, named=True (looking for 'desktop .tabs-inner wrapping rule changed')
+PASS  pristine v19 passes: rc=0
+
+5/5 break-proofs pass

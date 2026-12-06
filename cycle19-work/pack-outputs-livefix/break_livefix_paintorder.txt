@@ -1,0 +1,8 @@
+PASS  paint order reverted (gLabels before gNodes): suite rc=1, named=True (looking for 'paint-order group appends missing/out of order')
+PASS  label routed to bare group: suite rc=1, named=True (looking for 'bare-group append survives')
+PASS  Cantor label on Cantor title: suite rc=1, named=True (looking for 'overlaps thm-label cantor')
+PASS  Cantor label on Cantor core (original defect): suite rc=1, named=True (looking for 'on incident node core cantor')
+PASS  edge-label pointer-events:none removed: suite rc=1, named=True (looking for 'pointer-events:none missing')
+PASS  pristine v19 passes: rc=0
+
+6/6 break-proofs pass

@@ -1,0 +1,688 @@
+{
+ "desktop": {
+  "w": 1001.5,
+  "h": 1242,
+  "nodes": {
+   "am-gm": {
+    "x": 302.5,
+    "y": 869,
+    "kind": "theorem"
+   },
+   "angle-sum": {
+    "x": 458.5,
+    "y": 225,
+    "kind": "theorem"
+   },
+   "bezout": {
+    "x": 174.5,
+    "y": 409,
+    "kind": "theorem"
+   },
+   "binomial": {
+    "x": 466.5,
+    "y": 685,
+    "kind": "theorem"
+   },
+   "c-cont": {
+    "x": 849.0,
+    "y": 54,
+    "kind": "concept"
+   },
+   "c-contra": {
+    "x": 402.0,
+    "y": 54,
+    "kind": "concept"
+   },
+   "c-div": {
+    "x": 152.5,
+    "y": 54,
+    "kind": "concept"
+   },
+   "c-induct": {
+    "x": 377.06,
+    "y": 128,
+    "kind": "concept"
+   },
+   "c-prime": {
+    "x": 152.5,
+    "y": 128,
+    "kind": "concept"
+   },
+   "c-right": {
+    "x": 512.56,
+    "y": 128,
+    "kind": "concept"
+   },
+   "cantor": {
+    "x": 694.5,
+    "y": 225,
+    "kind": "theorem"
+   },
+   "euclid-lemma": {
+    "x": 186.5,
+    "y": 593,
+    "kind": "theorem"
+   },
+   "fermat": {
+    "x": 160.5,
+    "y": 777,
+    "kind": "theorem"
+   },
+   "fta": {
+    "x": 186.5,
+    "y": 961,
+    "kind": "theorem"
+   },
+   "geom-sum": {
+    "x": 310.5,
+    "y": 501,
+    "kind": "theorem"
+   },
+   "harmonic": {
+    "x": 833.0,
+    "y": 317,
+    "kind": "theorem"
+   },
+   "ivt": {
+    "x": 849.0,
+    "y": 501,
+    "kind": "theorem"
+   },
+   "pigeonhole": {
+    "x": 576.5,
+    "y": 317,
+    "kind": "theorem"
+   },
+   "primes": {
+    "x": 136.5,
+    "y": 225,
+    "kind": "theorem"
+   },
+   "pythagoras": {
+    "x": 496.5,
+    "y": 409,
+    "kind": "theorem"
+   },
+   "sqrt2": {
+    "x": 172.5,
+    "y": 1145,
+    "kind": "theorem"
+   },
+   "sum": {
+    "x": 190.5,
+    "y": 317,
+    "kind": "theorem"
+   }
+  },
+  "edges": [
+   {
+    "from": "angle-sum",
+    "to": "c-right",
+    "cx": 468.07,
+    "cy": 166.77,
+    "label_x": 463.65,
+    "label_y": 190.38,
+    "label": "uses"
+   },
+   {
+    "from": "bezout",
+    "to": "c-div",
+    "cx": -277.94,
+    "cy": 383.58,
+    "label_x": 17.8,
+    "label_y": 307.79,
+    "label": "uses"
+   },
+   {
+    "from": "binomial",
+    "to": "c-induct",
+    "cx": -592.4,
+    "cy": 397.94,
+    "label_x": 38.8,
+    "label_y": 417.45,
+    "label": "proved by"
+   },
+   {
+    "from": "cantor",
+    "to": "c-contra",
+    "cx": 579.03,
+    "cy": 86.85,
+    "label_x": 565.66,
+    "label_y": 109.72,
+    "label": "proved by"
+   },
+   {
+    "from": "euclid-lemma",
+    "to": "bezout",
+    "cx": 147.38,
+    "cy": 503.16,
+    "label_x": 159.95,
+    "label_y": 502.34,
+    "label": "proved by"
+   },
+   {
+    "from": "fermat",
+    "to": "c-div",
+    "cx": -173.48,
+    "cy": 419.15,
+    "label_x": 17.8,
+    "label_y": 362.56,
+    "label": "uses"
+   },
+   {
+    "from": "fermat",
+    "to": "c-prime",
+    "cx": -293.47,
+    "cy": 458.05,
+    "label_x": 43.0,
+    "label_y": 455.32,
+    "label": "depends on"
+   },
+   {
+    "from": "fermat",
+    "to": "euclid-lemma",
+    "cx": 206.62,
+    "cy": 689.68,
+    "label_x": 194.02,
+    "label_y": 687.9,
+    "label": "proved by"
+   },
+   {
+    "from": "fta",
+    "to": "c-div",
+    "cx": -347.42,
+    "cy": 599.54,
+    "label_x": 17.8,
+    "label_y": 621.35,
+    "label": "uses"
+   },
+   {
+    "from": "fta",
+    "to": "c-prime",
+    "cx": -400.03,
+    "cy": 567.75,
+    "label_x": 43.0,
+    "label_y": 577.35,
+    "label": "depends on"
+   },
+   {
+    "from": "fta",
+    "to": "euclid-lemma",
+    "cx": -143.5,
+    "cy": 777.0,
+    "label_x": 43.0,
+    "label_y": 777.0,
+    "label": "depends on"
+   },
+   {
+    "from": "geom-sum",
+    "to": "c-induct",
+    "cx": 299.48,
+    "cy": 306.59,
+    "label_x": 314.57,
+    "label_y": 328.63,
+    "label": "proved by"
+   },
+   {
+    "from": "harmonic",
+    "to": "c-induct",
+    "cx": 662.47,
+    "cy": 83.93,
+    "label_x": 651.88,
+    "label_y": 172.35,
+    "label": "proved by"
+   },
+   {
+    "from": "ivt",
+    "to": "c-cont",
+    "cx": 1179.0,
+    "cy": 366.9,
+    "label_x": 958.5,
+    "label_y": 322.2,
+    "label": "depends on"
+   },
+   {
+    "from": "pigeonhole",
+    "to": "c-contra",
+    "cx": 680.9,
+    "cy": 58.34,
+    "label_x": 563.21,
+    "label_y": 84.97,
+    "label": "proved by"
+   },
+   {
+    "from": "primes",
+    "to": "c-contra",
+    "cx": 269.25,
+    "cy": 139.5,
+    "label_x": 263.84,
+    "label_y": 131.09,
+    "label": "modern telling uses"
+   },
+   {
+    "from": "primes",
+    "to": "c-div",
+    "cx": -4.85,
+    "cy": 125.53,
+    "label_x": 67.51,
+    "label_y": 122.98,
+    "label": "uses"
+   },
+   {
+    "from": "primes",
+    "to": "c-prime",
+    "cx": 161.96,
+    "cy": 179.38,
+    "label_x": 154.56,
+    "label_y": 190.98,
+    "label": "depends on"
+   },
+   {
+    "from": "pythagoras",
+    "to": "c-right",
+    "cx": 120.97,
+    "cy": 319.88,
+    "label_x": 309.96,
+    "label_y": 308.86,
+    "label": "depends on"
+   },
+   {
+    "from": "sqrt2",
+    "to": "c-contra",
+    "cx": 1798.0,
+    "cy": 461.59,
+    "label_x": 962.7,
+    "label_y": 503.73,
+    "label": "proved by"
+   },
+   {
+    "from": "sqrt2",
+    "to": "c-div",
+    "cx": -415.0,
+    "cy": 741.05,
+    "label_x": 17.8,
+    "label_y": 697.66,
+    "label": "uses"
+   },
+   {
+    "from": "sqrt2",
+    "to": "fta",
+    "cx": 212.62,
+    "cy": 1055.52,
+    "label_x": 200.05,
+    "label_y": 1054.56,
+    "label": "depends on"
+   },
+   {
+    "from": "sqrt2",
+    "to": "pythagoras",
+    "cx": 746.36,
+    "cy": 958.31,
+    "label_x": 544.09,
+    "label_y": 869.27,
+    "label": "depends on"
+   },
+   {
+    "from": "sum",
+    "to": "c-induct",
+    "cx": 317.8,
+    "cy": 256.08,
+    "label_x": 293.67,
+    "label_y": 232.27,
+    "label": "proved by"
+   }
+  ],
+  "fonts": {
+   "title": 16.0,
+   "sub": 12.5,
+   "edge": 13.0
+  },
+  "core_r": {
+   "theorem": 19,
+   "concept": 11
+  }
+ },
+ "narrow": {
+  "w": 560,
+  "h": 1358,
+  "nodes": {
+   "am-gm": {
+    "x": 385,
+    "y": 1088,
+    "kind": "theorem"
+   },
+   "angle-sum": {
+    "x": 385,
+    "y": 628,
+    "kind": "theorem"
+   },
+   "bezout": {
+    "x": 175,
+    "y": 455,
+    "kind": "theorem"
+   },
+   "binomial": {
+    "x": 385,
+    "y": 858,
+    "kind": "theorem"
+   },
+   "c-cont": {
+    "x": 135.65,
+    "y": 60,
+    "kind": "concept"
+   },
+   "c-contra": {
+    "x": 344.6,
+    "y": 150,
+    "kind": "concept"
+   },
+   "c-div": {
+    "x": 280.0,
+    "y": 240,
+    "kind": "concept"
+   },
+   "c-induct": {
+    "x": 505.15,
+    "y": 60,
+    "kind": "concept"
+   },
+   "c-prime": {
+    "x": 164.9,
+    "y": 150,
+    "kind": "concept"
+   },
+   "c-right": {
+    "x": 360.8,
+    "y": 60,
+    "kind": "concept"
+   },
+   "cantor": {
+    "x": 385,
+    "y": 973,
+    "kind": "theorem"
+   },
+   "euclid-lemma": {
+    "x": 175,
+    "y": 915,
+    "kind": "theorem"
+   },
+   "fermat": {
+    "x": 175,
+    "y": 1145,
+    "kind": "theorem"
+   },
+   "fta": {
+    "x": 175,
+    "y": 1030,
+    "kind": "theorem"
+   },
+   "geom-sum": {
+    "x": 385,
+    "y": 743,
+    "kind": "theorem"
+   },
+   "harmonic": {
+    "x": 175,
+    "y": 685,
+    "kind": "theorem"
+   },
+   "ivt": {
+    "x": 175,
+    "y": 800,
+    "kind": "theorem"
+   },
+   "pigeonhole": {
+    "x": 175,
+    "y": 570,
+    "kind": "theorem"
+   },
+   "primes": {
+    "x": 175,
+    "y": 340,
+    "kind": "theorem"
+   },
+   "pythagoras": {
+    "x": 385,
+    "y": 513,
+    "kind": "theorem"
+   },
+   "sqrt2": {
+    "x": 175,
+    "y": 1260,
+    "kind": "theorem"
+   },
+   "sum": {
+    "x": 385,
+    "y": 398,
+    "kind": "theorem"
+   }
+  },
+  "edges": [
+   {
+    "from": "angle-sum",
+    "to": "c-right",
+    "cx": 863.03,
+    "cy": 453.99,
+    "label_x": 537.8,
+    "label_y": 338.64,
+    "label": "uses"
+   },
+   {
+    "from": "bezout",
+    "to": "c-div",
+    "cx": 426.87,
+    "cy": 383.62,
+    "label_x": 324.22,
+    "label_y": 378.42,
+    "label": "uses"
+   },
+   {
+    "from": "binomial",
+    "to": "c-induct",
+    "cx": 848.01,
+    "cy": 805.3,
+    "label_x": 511.3,
+    "label_y": 521.24,
+    "label": "proved by"
+   },
+   {
+    "from": "cantor",
+    "to": "c-contra",
+    "cx": 860.93,
+    "cy": 776.39,
+    "label_x": 511.3,
+    "label_y": 766.22,
+    "label": "proved by"
+   },
+   {
+    "from": "euclid-lemma",
+    "to": "bezout",
+    "cx": -275.0,
+    "cy": 846.0,
+    "label_x": 48.7,
+    "label_y": 777.2,
+    "label": "proved by"
+   },
+   {
+    "from": "fermat",
+    "to": "c-div",
+    "cx": 1361.44,
+    "cy": 897.44,
+    "label_x": 537.8,
+    "label_y": 840.63,
+    "label": "uses"
+   },
+   {
+    "from": "fermat",
+    "to": "c-prime",
+    "cx": -525.97,
+    "cy": 1052.61,
+    "label_x": 54.0,
+    "label_y": 824.44,
+    "label": "depends on"
+   },
+   {
+    "from": "fermat",
+    "to": "euclid-lemma",
+    "cx": -275.0,
+    "cy": 1076.0,
+    "label_x": 48.7,
+    "label_y": 1053.0,
+    "label": "proved by"
+   },
+   {
+    "from": "fta",
+    "to": "c-div",
+    "cx": 1218.78,
+    "cy": 766.75,
+    "label_x": 537.8,
+    "label_y": 741.19,
+    "label": "uses"
+   },
+   {
+    "from": "fta",
+    "to": "c-prime",
+    "cx": -276.49,
+    "cy": 903.16,
+    "label_x": 54.0,
+    "label_y": 700.68,
+    "label": "depends on"
+   },
+   {
+    "from": "fta",
+    "to": "euclid-lemma",
+    "cx": 195.7,
+    "cy": 972.5,
+    "label_x": 187.2,
+    "label_y": 999.01,
+    "label": "depends on"
+   },
+   {
+    "from": "geom-sum",
+    "to": "c-induct",
+    "cx": 846.22,
+    "cy": 718.51,
+    "label_x": 511.3,
+    "label_y": 623.77,
+    "label": "proved by"
+   },
+   {
+    "from": "harmonic",
+    "to": "c-induct",
+    "cx": 859.98,
+    "cy": 886.95,
+    "label_x": 511.3,
+    "label_y": 646.93,
+    "label": "proved by"
+   },
+   {
+    "from": "ivt",
+    "to": "c-cont",
+    "cx": -296.3,
+    "cy": 787.96,
+    "label_x": 54.0,
+    "label_y": 661.52,
+    "label": "depends on"
+   },
+   {
+    "from": "pigeonhole",
+    "to": "c-contra",
+    "cx": 871.57,
+    "cy": 714.5,
+    "label_x": 511.3,
+    "label_y": 487.63,
+    "label": "proved by"
+   },
+   {
+    "from": "primes",
+    "to": "c-contra",
+    "cx": 539.91,
+    "cy": 426.75,
+    "label_x": 402.84,
+    "label_y": 338.54,
+    "label": "modern uses"
+   },
+   {
+    "from": "primes",
+    "to": "c-div",
+    "cx": 245.5,
+    "cy": 308.9,
+    "label_x": 236.56,
+    "label_y": 304.87,
+    "label": "uses"
+   },
+   {
+    "from": "primes",
+    "to": "c-prime",
+    "cx": 125.01,
+    "cy": 247.39,
+    "label_x": 165.46,
+    "label_y": 245.24,
+    "label": "depends on"
+   },
+   {
+    "from": "pythagoras",
+    "to": "c-right",
+    "cx": 830.73,
+    "cy": 421.04,
+    "label_x": 506.0,
+    "label_y": 304.27,
+    "label": "depends on"
+   },
+   {
+    "from": "sqrt2",
+    "to": "c-contra",
+    "cx": 1222.89,
+    "cy": 1022.54,
+    "label_x": 511.3,
+    "label_y": 864.37,
+    "label": "proved by"
+   },
+   {
+    "from": "sqrt2",
+    "to": "c-div",
+    "cx": 1363.05,
+    "cy": 949.36,
+    "label_x": 537.8,
+    "label_y": 949.74,
+    "label": "uses"
+   },
+   {
+    "from": "sqrt2",
+    "to": "fta",
+    "cx": -155.0,
+    "cy": 1191.0,
+    "label_x": 54.0,
+    "label_y": 1168.0,
+    "label": "depends on"
+   },
+   {
+    "from": "sqrt2",
+    "to": "pythagoras",
+    "cx": 1098.28,
+    "cy": 1116.54,
+    "label_x": 506.0,
+    "label_y": 983.21,
+    "label": "depends on"
+   },
+   {
+    "from": "sum",
+    "to": "c-induct",
+    "cx": 487.48,
+    "cy": 244.07,
+    "label_x": 473.01,
+    "label_y": 229.36,
+    "label": "proved by"
+   }
+  ],
+  "fonts": {
+   "title": 18.0,
+   "sub": 16.5,
+   "edge": 16.5
+  },
+  "core_r": {
+   "theorem": 19,
+   "concept": 11
+  }
+ }
+}

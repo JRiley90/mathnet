@@ -1,0 +1,24 @@
+PASS R19 break: strength drift — guard fired
+PASS R20 break: NOT_ESTABLISHED rendered — guard fired
+PASS R21 break: NODES depth drift — guard fired
+PASS R22 break: permalink line drift — guard fired
+PASS R23 break: refusal text drift — guard fired
+PASS R24 break: light ink contrast — guard fired
+PASS R13 break: desktop title size — guard fired
+PASS R16 break: narrow title size — guard fired
+PASS Gate refusal: L3 absent build refused — ESTABLISHED GATE REFUSAL (Cycle 20): theorem(s) MN-THM-000001 fail the L1+L2+L3 gate and must not render as Established.
+  [skip SHORT_LABEL: already applied]
+Back-nav fix (§19.1) confirmed present in template — not re-applied.
+  [skip card MN id: already applied]
+  [skip detail MN id: already applied]
+v6 fixes confirmed in generated output (scroll restoration + evidence wrap).
+v7 fix confirmed in generated output (lean code block wrap).
+WROTE generated-prototype-v20.html.tmp (770909 bytes; 761746 chars)
+Checks:
+  MN ids present: 16 / 16
+  theorem->theorem edge present: True
+  quarantine regex counts (must be 0): {'\\bNQE\\b': 0, 'Theorem\\s+8\\.7\\b': 0, 'Jensen\\s+stability': 0, 'Theorem\\s+8\\b': 0, 'Nonlinear\\s+Quantum\\s+Extensions': 0, '\\bThm\\.?\\s*8\\.7\\b': 0}
+  back-nav fix present: True
+  detailOrigin occurrences: 6
+PASS UNDER_CHALLENGE renders amber (build succeeds)
+\n10/10 break-proofs pass

@@ -1,0 +1,36 @@
+parseHash (URL deep-linking):
+  PASS #proof=pigeonhole -> detail
+  PASS #proof=euclid-lemma -> detail
+  PASS #view=lean -> lean
+  PASS #view=universe -> universe
+  PASS #view=explore -> explore
+  PASS #view=journey -> journey
+  PASS #view=detail -> null (detail is not a tab)
+  PASS #bogus -> null (home fallback)
+  PASS empty -> null
+  PASS "#" -> null
+  PASS #proof with illegal chars -> null
+  PASS null -> null
+pinchView + zoomBy maths (Bug 1 fix):
+  PASS zoomBy(1.2) from fit-all -> k=1.2 about centre (-90,-52)
+  PASS graph centre stays fixed under zoomBy
+  PASS zoomBy(1/1.2) returns to fit-all
+  PASS zoomBy clamps at maxZoom 2.2 (desktop)
+  PASS zoomBy clamps at min 0.5
+  PASS zoomBy centres on the narrow layout centre too
+  PASS pinchView ratio 1 is identity
+previewPlacement (Cycle 18 clamp, re-verified):
+  PASS mid-stage card fully inside
+  PASS right-edge card flips + clamps inside
+  PASS top-left card clamped to margin
+  PASS narrow-stage card fully inside
+dependencyChain (real emitted data):
+  PASS chain(bezout) = direction-separated closure (shipped semantics)
+  PASS chain(pigeonhole) singleton (no tt edges)
+  PASS chain(binomial) singleton (no tt edges)
+  PASS chain(cantor) singleton (no tt edges)
+  PASS chain(pythagoras) = {pythagoras, sqrt2} (shipped semantics)
+  PASS PROOFS carries 13 theorems
+  PASS EDGES carries 22 edges
+
+ALL JS TESTS PASS

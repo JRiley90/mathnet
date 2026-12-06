@@ -1,0 +1,24 @@
+ok   bezierPoint endpoints and midpoint
+ok   bezierDistance: on-curve ~0, far point large
+ok   easeOutCubic endpoints + monotonic
+ok   pinchView keeps anchored world point under midpoint
+ok   pinchView clamps k to [kMin,kMax]
+ok   clampView pulls an off-stage view back
+ok   previewPlacement: right side when room
+ok   previewPlacement: flips left at right edge, clamps inside
+ok   previewPlacement: bottom clamp + oversized card clamp
+ok   cones(fta): ancestors include euclid-lemma + bezout, not sqrt2
+ok   cones(sqrt2): prereq cone includes fta + pythagoras chain
+ok   cones(bezout): descendants include euclid-lemma, fta, sqrt2, fermat
+ok   pinPathLayout(sqrt2): concepts top, target bottom, chain ordered
+ok   hitTestNode: core hit, touch radius, miss
+ok   hitTestEdge: point on curve hits, far point misses
+ok   computeControl bows away from nearest non-incident node
+     desktop stage 900x1242 fonts {"edge":13,"sub":12.5,"title":16} titlePx@804 14.29 counts {"a_outside":0,"b_overlap":0,"c_core":0,"d_edge_label":0,"e_edge_overlap":0,"f_curve_crossings":0} soft {"curve_vs_core":0,"curve_vs_edge_label":12,"f_segments":0}
+ok   geometry 13 (real Cycle 19 model): desktop hard == 0, titles >= 11px at 804px stage
+     narrow stage 560x1038 counts {"a_outside":0,"b_overlap":0,"c_core":0,"d_edge_label":0,"e_edge_overlap":0,"f_curve_crossings":2} soft {"curve_vs_core":6,"curve_vs_edge_label":18,"f_segments":2}
+ok   geometry 13 narrow: node/edge-label checks clean, crossings reported
+ok   determinism: layout twice -> byte-identical JSON
+     desktop stage 933.5x1322 titlePx@804 13.78 counts {"a_outside":0,"b_overlap":0,"c_core":0,"d_edge_label":0,"e_edge_overlap":0,"f_curve_crossings":0}
+     narrow counts {"a_outside":0,"b_overlap":0,"c_core":0,"d_edge_label":0,"e_edge_overlap":0,"f_curve_crossings":0}
+ok   geometry 16 (synthetic Cycle 20 shape): desktop hard == 0, titles >= 11px at 804px stage

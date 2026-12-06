@@ -1,0 +1,38 @@
+MATHNET Lean verification pipeline — Cycle 20 (Step 2, v6)
+  PASS verify_file_path_resolves 'lean-test/leantest/Leantest/VerifyClassics.lean' (repo-relative)
+  PASS test_file_path_resolves 'lean-test/Test.lean' (repo-relative)
+  PASS formal_proofs_carry_lean_declarations mathlib_declaration values: ['Nat.infinite_setOfPred_prime', 'irrational_sqrt_two', 'Finset.sum_range_id', 'EuclideanGeometry.dist_sq_eq_dist_sq_add_dist_sq_iff_angle_eq_pi_div_two', 'norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero', 'Nat.primeFactorsList_unique', 'Nat.Prime.dvd_mul', 'Int.gcd_eq_gcd_ab', 'ZMod.pow_card_sub_one_eq_one', 'EuclideanGeometry.angle_add_angle_add_angle_eq_pi', 'geom_sum_eq', 'Fintype.exists_ne_map_eq_of_card_lt', 'add_pow', 'Function.cantor_surjective', 'Real.not_summable_one_div_natCast', 'Real.geom_mean_le_arith_mean2_weighted', 'intermediate_value_Icc']
+  PASS verify_file_sha256_matches_model 938123ee6839… vs pinned 938123ee6839…
+  PASS lean_toolchain_matches_model 'leanprover/lean4:v4.36.0' vs pinned 'leanprover/lean4:v4.36.0'
+  PASS mathlib_rev_matches_model fc4f59e577fe… vs pinned fc4f59e577fe…
+  PASS test_file_sha256_matches_model 6aba60dad635… vs pinned 6aba60dad635…
+  PASS olean_cache_present 2 expected .olean files present
+  PASS no_sorry_in_verify_file hits=[]
+  PASS no_sorry_in_test_file hits=[]
+  PASS verifyclassics_exit_0 exit=0 duration=7.8s
+  PASS axioms_parse parsed 17 declarations
+  PASS axioms_every_declaration_has_explicit_max_bound 17 declarations, all with explicit max bounds
+  PASS axioms_Nat.infinite_setOfPred_prime_within_max got=['propext', 'Classical.choice', 'Quot.sound'] max=['propext', 'Classical.choice', 'Quot.sound']
+  PASS axioms_irrational_sqrt_two_within_max got=['propext', 'Classical.choice', 'Quot.sound'] max=['propext', 'Classical.choice', 'Quot.sound']
+  PASS axioms_Finset.sum_range_id_within_max got=['propext', 'Classical.choice', 'Quot.sound'] max=['propext', 'Classical.choice', 'Quot.sound']
+  PASS axioms_EuclideanGeometry.dist_sq_eq_dist_sq_add_dist_sq_iff_angle_eq_pi_div_two_within_max got=['propext', 'Classical.choice', 'Quot.sound'] max=['propext', 'Classical.choice', 'Quot.sound']
+  PASS axioms_norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero_within_max got=['propext', 'Classical.choice', 'Quot.sound'] max=['propext', 'Classical.choice', 'Quot.sound']
+  PASS axioms_Nat.primeFactorsList_unique_within_max got=['propext', 'Classical.choice', 'Quot.sound'] max=['propext', 'Classical.choice', 'Quot.sound']
+  PASS axioms_Nat.Prime.dvd_mul_within_max got=['propext', 'Classical.choice', 'Quot.sound'] max=['propext', 'Classical.choice', 'Quot.sound']
+  PASS axioms_Int.gcd_eq_gcd_ab_within_max got=['propext', 'Quot.sound'] max=['propext', 'Quot.sound']
+  PASS axioms_ZMod.pow_card_sub_one_eq_one_within_max got=['propext', 'Classical.choice', 'Quot.sound'] max=['propext', 'Classical.choice', 'Quot.sound']
+  PASS axioms_EuclideanGeometry.angle_add_angle_add_angle_eq_pi_within_max got=['propext', 'Classical.choice', 'Quot.sound'] max=['propext', 'Classical.choice', 'Quot.sound']
+  PASS axioms_geom_sum_eq_within_max got=['propext', 'Classical.choice', 'Quot.sound'] max=['propext', 'Classical.choice', 'Quot.sound']
+  PASS axioms_Fintype.exists_ne_map_eq_of_card_lt_within_max got=['propext', 'Classical.choice', 'Quot.sound'] max=['propext', 'Classical.choice', 'Quot.sound']
+  PASS axioms_add_pow_within_max got=['propext', 'Classical.choice', 'Quot.sound'] max=['propext', 'Classical.choice', 'Quot.sound']
+  PASS axioms_Function.cantor_surjective_within_max got=[] max=[]
+  PASS axioms_Real.not_summable_one_div_natCast_within_max got=['propext', 'Classical.choice', 'Quot.sound'] max=['propext', 'Classical.choice', 'Quot.sound']
+  PASS axioms_Real.geom_mean_le_arith_mean2_weighted_within_max got=['propext', 'Classical.choice', 'Quot.sound'] max=['propext', 'Classical.choice', 'Quot.sound']
+  PASS axioms_intermediate_value_Icc_within_max got=['propext', 'Classical.choice', 'Quot.sound'] max=['propext', 'Classical.choice', 'Quot.sound']
+  PASS axioms_all_expected_present found=17 expected=17
+  PASS test_lean_exit_0 exit=0 duration=1.3s
+  PASS test_axioms_parse parsed 4 declarations
+  PASS test_axioms_within_max axioms={'three_dvd_twelve': ['propext'], 'two_plus_two': [], 'add_comm_example': [], 'sum_first_three': []} violations={} max_bounds={'two_plus_two': [], 'three_dvd_twelve': ['propext'], 'add_comm_example': [], 'sum_first_three': []} (documented expectations, not a gate: {'two_plus_two': [], 'three_dvd_twelve': ['propext'], 'add_comm_example': [], 'sum_first_three': []})
+
+Run record: /home/hatch/workspace/commercial/mathnet/cycle20-work/ws-a/stage/lean-test/runs/run-20261206T165059156430Z.json (sha256 893a47faef8f…) + latest.json
+RESULT: PASS (pass) — 34 checks, 0 failures: []

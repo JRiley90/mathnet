@@ -1,0 +1,24 @@
+PASS Q2 break: unallowlisted not_applicable (T16) — allowlist guard fired
+PASS Q2 break: derivation treats unallowlisted N/A as absent — L5=absent strength=65
+PASS Q2 control: Cantor N/A honoured + renormalised — L5=not_applicable strength=72
+PASS Q3 break: tampered comp script vs T16 pin — pin guard fired
+PASS Q4 break: NODES gate drift (R20) — guard fired
+PASS Q4 break: amber branch removed (R20) — guard fired
+  [skip SHORT_LABEL: already applied]
+Back-nav fix (§19.1) confirmed present in template — not re-applied.
+  [skip card MN id: already applied]
+  [skip detail MN id: already applied]
+v6 fixes confirmed in generated output (scroll restoration + evidence wrap).
+v7 fix confirmed in generated output (lean code block wrap).
+WROTE generated-prototype-v20.html.tmp (773998 bytes; 764825 chars)
+Checks:
+  MN ids present: 16 / 16
+  theorem->theorem edge present: True
+  quarantine regex counts (must be 0): {'\\bNQE\\b': 0, 'Theorem\\s+8\\.7\\b': 0, 'Jensen\\s+stability': 0, 'Theorem\\s+8\\b': 0, 'Nonlinear\\s+Quantum\\s+Extensions': 0, '\\bThm\\.?\\s*8\\.7\\b': 0}
+  back-nav fix present: True
+  detailOrigin occurrences: 6
+PASS Q4 scratch: UNDER_CHALLENGE excluded + amber-gated
+PASS Q5 break: mirrorIds Node assertion bites — good=0 broken=1
+PASS Q5 break: mirrorIds fragment absent (R21) — guard fired
+
+9/9 break-proofs pass

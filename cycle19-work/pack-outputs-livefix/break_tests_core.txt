@@ -1,0 +1,18 @@
+PASS  R13 geometry (POS swap): suite rc=1, named=True (looking for 'FAIL R13')
+PASS  R13 edge-label halo: suite rc=1, named=True (looking for 'edge-label halo CSS missing')
+PASS  R15 orphan option: suite rc=1, named=True (looking for 'FAIL R15')
+PASS  R15 missing option: suite rc=1, named=True (looking for 'FAIL R15')
+PASS  R16 max-height cap: suite rc=1, named=True (looking for 'max-height:92vh')
+PASS  R16 narrow halo: suite rc=1, named=True (looking for 'narrow node-text halo (5px) missing')
+PASS  R16 crossings bound: suite rc=1, named=True (looking for 'exceed the Cycle 19 bound')
+PASS  R14 zoomBy (Bug 1): suite rc=1, named=True (looking for 'missing: function zoomBy')
+PASS  R14 pinch guard (Bug 2): suite rc=1, named=True (looking for 'missing: pinch.d0>1')
+PASS  R14 narrow scroll guard (Bug 3): suite rc=1, named=True (looking for 'missing: narrowGraph() && view.k <= defaultView().k + 0.01')
+PASS  R14 parseHash: suite rc=1, named=True (looking for 'missing: function parseHash')
+PASS  R14 chain banner: suite rc=1, named=True (looking for 'missing: id="chain-banner"')
+PASS  R14 keyboard nav: suite rc=1, named=True (looking for 'missing: setAttribute("tabindex","0")')
+PASS  R14 buildsOn derivation: suite rc=1, named=True (looking for 'buildsOn theorems')
+PASS  R14 formal derivation: suite rc=1, named=True (looking for 'formal block does not match')
+PASS  pristine v18: suite rc=0
+
+16/16 break-proofs pass

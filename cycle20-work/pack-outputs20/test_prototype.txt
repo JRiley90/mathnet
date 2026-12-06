@@ -1,0 +1,32 @@
+MATHNET generated-HTML code/data test suite — MN-BL-02 (Cycle 4)
+  html=/home/hatch/workspace/commercial/mathnet/model/generated-prototype-v20.html model=/home/hatch/workspace/commercial/mathnet/model/mathnet-model-v1.json
+PASS R0 PROOFS/CONCEPTS/EDGES parse as JSON — proofs=list concepts=list edges=list
+PASS R1 theorem count matches the model, MN- IDs match the model — 16 proofs, mnIds=['MN-THM-000001', 'MN-THM-000002', 'MN-THM-000003', 'MN-THM-000004', 'MN-THM-000005', 'MN-THM-000006', 'MN-THM-000007', 'MN-THM-000008', 'MN-THM-000009', 'MN-THM-000010', 'MN-THM-000011', 'MN-THM-000012', 'MN-THM-000013', 'MN-THM-000014', 'MN-THM-000015', 'MN-THM-000016'], model=['MN-THM-000001', 'MN-THM-000002', 'MN-THM-000003', 'MN-THM-000004', 'MN-THM-000005', 'MN-THM-000006', 'MN-THM-000007', 'MN-THM-000008', 'MN-THM-000009', 'MN-THM-000010', 'MN-THM-000011', 'MN-THM-000012', 'MN-THM-000013', 'MN-THM-000014', 'MN-THM-000015', 'MN-THM-000016']
+PASS R2 0 quarantine matches (NQE / Theorem 8.7 / Jensen stability / Theorem 8 / Nonlinear Quantum Extensions / Thm 8.7, regex-scoped) — counts={'\\bNQE\\b': 0, 'Theorem\\s+8\\.7\\b': 0, 'Jensen\\s+stability': 0, 'Theorem\\s+8\\b': 0, 'Nonlinear\\s+Quantum\\s+Extensions': 0, '\\bThm\\.?\\s*8\\.7\\b': 0}
+PASS R3 edges count matches model, all endpoints resolve — 25 edges in page, 25 in model, unresolved=[], field errors=[]
+PASS R3b theorem->theorem edge sqrt2 -> pythagoras present — model theorem->theorem edges=5
+PASS R4 evidence 5 rows per proof, labels + values match model — 16 proofs x 5 rows, values match model
+PASS R5 back-nav + scroll-restoration code present (code-presence only, not a rendering check) — 11 needles present
+PASS R6 lean code-block wrapping CSS present (.term pre) (code-presence only) — rule=found
+PASS R6b evidence-cell wrapping CSS present (td.note) (code-presence only) — rule=found
+PASS R7 footer model counts match the model — footer=('16', '28', '25', '5', '17', '18') expected=(16, 28, 25, 5, 17, 18); 'Data model:' paragraphs=1 (must be 1)
+PASS R8 LEVELS visit arrays + POS (parsed) contain all theorem legacy ids — POS ids=['am-gm', 'angle-sum', 'bezout', 'binomial', 'cantor', 'euclid-lemma', 'fermat', 'fta', 'geom-sum', 'harmonic', 'ivt', 'pigeonhole', 'primes', 'pythagoras', 'sqrt2', 'sum'] visit ids=['am-gm', 'angle-sum', 'bezout', 'binomial', 'cantor', 'euclid-lemma', 'fermat', 'fta', 'geom-sum', 'harmonic', 'ivt', 'pigeonhole', 'primes', 'pythagoras', 'sqrt2', 'sum'] legacy=['am-gm', 'angle-sum', 'bezout', 'binomial', 'cantor', 'euclid-lemma', 'fermat', 'fta', 'geom-sum', 'harmonic', 'ivt', 'pigeonhole', 'primes', 'pythagoras', 'sqrt2', 'sum']
+PASS R8b no duplicate MN- IDs or proof ids — mnIds=['MN-THM-000001', 'MN-THM-000002', 'MN-THM-000003', 'MN-THM-000004', 'MN-THM-000005', 'MN-THM-000006', 'MN-THM-000007', 'MN-THM-000008', 'MN-THM-000009', 'MN-THM-000010', 'MN-THM-000011', 'MN-THM-000012', 'MN-THM-000013', 'MN-THM-000014', 'MN-THM-000015', 'MN-THM-000016']
+PASS R9 footer latest Lean re-run matches latest.json exactly (result + run file + run_finished_utc + sha prefix; banner iff FAIL/ERROR with result + timestamp + wording; FAIL banner only when no proof still claims verified and no formalised proof's dim3 is still present; footer note iff not PASS) — footer shows PASS — run-20261206T165059156430Z.json (2026-12-06T16:50:59.156272+00:00, sha 938123ee6839…); banner absent with result wording; footer note absent as required for PASS
+PASS R10 checkTag matches the model (lean iff formal Lean verification present, else none) — 16 proofs, checkTag derived from dim3
+PASS R11 emitted JavaScript parses (node --check on <script> + JSON parse of data blocks) — node --check OK (2 script block(s))
+PASS R12 hero + Lean Centre + status-bar copy derived from the model (counts, evidence depth, last verification, manifesto verbatim, avatar once, VerifyClassics examples, axiom audit, run date) — 16 theorems, 16 formalised, 17 formal proofs
+PASS R13 desktop graph geometry (LAYOUT glyph boxes + 2-unit margin, zero curve crossings, >=11px titles at 804px, canvas paint order labels last) — counts={'a_outside': 0, 'b_overlap': 0, 'c_core': 0, 'd_edge_label': 0, 'e_edge_overlap': 0, 'f_curve_crossings': 0}
+PASS R14 graph + inspector interactivity present (canvas, mirror keyboard list, cones, pin-path, 7 tabs, levels, query box, filters) — 56 fragments + 7 tabs + levels ok
+PASS R15 field-filter parity (options derived from the model: set equality, "All areas" first, model == page, both selects agree) — 16 fields, options == model fields ['Number theory', 'Algebra & series', 'Geometry', 'Combinatorics', 'Set theory & logic', 'Analysis']
+PASS R16 narrow portrait layout (zero hard geometry violations, >=11px titles at 350px, aspect-fit stage, scroll pass-through) — counts={'a_outside': 0, 'b_overlap': 0, 'c_core': 0, 'd_edge_label': 0, 'e_edge_overlap': 0, 'f_curve_crossings': 0}
+PASS R17 Research Lab segregation + honesty (disjoint ids, counts exclude preprints, banner verbatim, per-item chips + statements, quarantine regexes, RL-036 failure stated) — 39 preprints, 6 with Lean bundles, 0 human-refereed
+PASS R18 AI/SI Breakthroughs guards (schema, two distinct sources, status enum, sourced numbers, Banzai bubbles verbatim, segregation, no proof language) — 14 breakthroughs, bubbles verbatim, sources linked
+PASS R19 six-layer evidence derivations recomputed (layers, strength, depth, gate, status bar) — 16 theorems recomputed, bar matches
+PASS R20 Established gate integrity in rendered data — gate counts {'ESTABLISHED': 16, 'UNDER_CHALLENGE': 0, 'NOT_ESTABLISHED': 0}
+PASS R21 graph structural contract + cones vs Python BFS — cones + pin rows match BFS
+PASS R22 View-in-Lean links pinned + Lean Centre queue — 17 queue rows, all permalinks pinned
+PASS R23 query engine catalogue + Node suites + queue embed — catalogue + 3 Node suites pass
+PASS R24 light-mode WCAG AA contrast + toggle persistence — all light pairs >= 4.5
+
+RESULT: ALL CHECKS PASS

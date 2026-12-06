@@ -1,0 +1,6 @@
+PASS  substring digit '12' (of sourced '2012'): suite rc=1, named=True
+PASS  unsourced digit '7': suite rc=1, named=True
+PASS  exact sourced token '2012' (positive control): suite rc=0
+PASS  pristine scratch tree passes: rc=0
+
+4/4 break-proofs pass
