@@ -5,14 +5,14 @@
  "created": "2026-12-05",
  "created_by": "Muse (Banzai) — MATHNET Step 1, Gemini Brief 002 top-ranked next step",
  "spec": "workspace/commercial/mathnet/02-technical-specification.md (FROZEN 5 Dec 2026, §3.1–§3.2). This file is the single source of truth for the prototype's collection data. The prototype HTML is generated from this model by build_prototype.py; do not hand-edit the prototype data after this.",
- "scope_note": "Proven, checkable world proofs only. Five classical theorems. NQE Theorem 8.7 is NOT in this model (pulled out by Jake, 5 Dec 2026, awaiting human review). No conjecture, open problem or unproven claim is content here.",
+ "scope_note": "Proven, checkable world proofs only. Six classical theorems. NQE Theorem 8.7 is NOT in this model (pulled out by Jake, 5 Dec 2026, awaiting human review). No conjecture, open problem or unproven claim is content here.",
  "environment": {
   "lean_toolchain": "4.36.0",
   "lake": "5.0.0",
   "mathlib_version": "v4.36.0",
   "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
   "verify_file": "lean-test/leantest/Leantest/VerifyClassics.lean",
-  "verify_file_sha256": "e18b33fa31ab27e0162a549c56f7dc7d0bf00e65575cd6caa962c800303e7c04",
+  "verify_file_sha256": "5206aed6ffbc8cf47df78440c712d747c03746336f8f2dd3971ea00ba96d7bbe",
   "test_file_sha256": "6aba60dad63505614c2eb0abfdb2f24d1fb4f2edda94a11206a6536cb3c71e9a",
   "verification_boundary": "Type-checked locally against Mathlib v4.36.0 (fc4f59e) pre-built .olean cache with exit 0 and standard axiom closure (propext, Classical.choice, Quot.sound); upstream proofs not recompiled from source.",
   "test_file": "lean-test/Test.lean"
@@ -230,7 +230,8 @@
     "MN-THM-000002",
     "MN-THM-000003",
     "MN-THM-000004",
-    "MN-THM-000005"
+    "MN-THM-000005",
+    "MN-THM-000006"
    ],
    "source_type": "repo",
    "revision_history": [
@@ -246,6 +247,13 @@
      "date": "2026-12-06",
      "by": "MN-AGT-000001",
      "reason": "Cycle 13: admit FTA (MN-THM-000005) as theorem #5 and mint MN-VRF-000007 from the pipeline PASS run run-20261206T003638496123Z.json (23 checks, 0 failures) — closes the unmodelled unique-factorisation dependency of MN-PRF-000006 (theorem-to-theorem edge sqrt2 -> fta). Single regeneration: the two-phase staging is folded into one anchored step so the anchor's prev_* fields pin the Cycle 12 base.",
+     "changes": "Changed field(s): supports_theorems"
+    },
+    {
+     "version": 3,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 14: admit Euclid's Lemma (MN-THM-000006) as theorem #6 + FTA data fixes per Gemini Cycle 14 verdict (a)1-(a)2 (VRF-000007 duration 13.3->18.1; THM-000005 dependents []->[MN-THM-000002]) + T13f prerequisites/dependents symmetry check",
      "changes": "Changed field(s): supports_theorems"
     }
    ]
@@ -481,7 +489,8 @@
    "source_party": "Euclid / Heath-Joyce edition",
    "verified_live": "2026-12-06 (Joyce page text fetched live: Euclid's lemma verbatim)",
    "supports_theorems": [
-    "MN-THM-000005"
+    "MN-THM-000005",
+    "MN-THM-000006"
    ],
    "source_type": "critical_edition",
    "revision_history": [
@@ -491,6 +500,13 @@
      "by": "MN-AGT-000001",
      "reason": "Cycle 13: admitted with FTA (MN-THM-000005) — Euclid's lemma is the key step of the uniqueness proof.",
      "changes": "Created."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 14: admit Euclid's Lemma (MN-THM-000006) as theorem #6 + FTA data fixes per Gemini Cycle 14 verdict (a)1-(a)2 (VRF-000007 duration 13.3->18.1; THM-000005 dependents []->[MN-THM-000002]) + T13f prerequisites/dependents symmetry check",
+     "changes": "Changed field(s): supports_theorems"
     }
    ]
   },
@@ -517,6 +533,61 @@
      "date": "2026-12-06",
      "by": "MN-AGT-000001",
      "reason": "Cycle 13: admitted with FTA (MN-THM-000005) — Euclid's uniqueness result for least multiples.",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-SRC-000019",
+   "type": "book",
+   "title": "Euclid, Elements, Book VII, Proposition 30 (Euclid's lemma) — Perseus Digital Library",
+   "authors": [
+    "MN-CON-000001"
+   ],
+   "publication_reference": "Euclid, Elements, Book VII, Proposition 30 (Heath translation, Perseus Digital Library, Tufts University, vol. 2, p. 331)",
+   "source_url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0086%3Avolume%3D2%3Apage%3D331",
+   "date": "c. 300 BCE",
+   "peer_reviewed": "no",
+   "source_party": "Euclid / Heath-Perseus edition",
+   "verified_live": "2026-12-06 (Perseus page text fetched live: Euclid's lemma verbatim, Heath translation, vol. 2 p. 331)",
+   "supports_theorems": [
+    "MN-THM-000006"
+   ],
+   "source_type": "critical_edition",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 14: admitted with Euclid's Lemma (MN-THM-000006) — second independent edition of the Elements text.",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-SRC-000020",
+   "type": "other",
+   "title": "ProofWiki — Euclid's Lemma (Bézout proof)",
+   "authors": [
+    "unknown"
+   ],
+   "publication_reference": "ProofWiki, 'Euclid's Lemma', Proof 2 (Bézout's identity route), citing Whitelaw, An Introduction to Abstract Algebra (1978), Ch. 2, Ex. 2.5",
+   "source_url": "https://proofwiki.org/wiki/Euclid%27s_Lemma",
+   "date": "unknown",
+   "peer_reviewed": "no",
+   "source_party": "ProofWiki community",
+   "verified_live": "2026-12-06 (ProofWiki page fetched live: Euclid's Lemma, Proof 2 — Bézout's identity route, a different proof from Euclid's VII.19–21 argument; article was Featured Proof 29 Dec 2008 – 19 Jan 2009)",
+   "supports_theorems": [
+    "MN-THM-000006"
+   ],
+   "source_type": "wiki",
+   "note": "Secondary exposition, not the primary text — used only as the independent-reproduction evidence for Euclid's lemma, never as the primary source for its PROVED status.",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 14: admitted with Euclid's Lemma (MN-THM-000006) — independent modern (Bézout) reproduction of the lemma.",
      "changes": "Created."
     }
    ]
@@ -749,6 +820,10 @@
   },
   "MN-THM-000005": {
    "x": 545,
+   "y": 430
+  },
+  "MN-THM-000006": {
+   "x": 775,
    "y": 430
   }
  },
@@ -1127,8 +1202,12 @@
     "MN-SRC-000008"
    ],
    "status_sources_note": "PROVED rests on four independent sources from three distinct parties (Gauss, Euclid/Heath-Joyce, Mathlib community). The Two-Person, Two-Source Rule needs two; this record has four.",
-   "prerequisites": [],
-   "dependents": [],
+   "prerequisites": [
+    "MN-THM-000006"
+   ],
+   "dependents": [
+    "MN-THM-000002"
+   ],
    "field": "Number theory",
    "technique_main": "Proof by contradiction via Euclid's lemma (VII.30)",
    "badges": [
@@ -1146,6 +1225,85 @@
      "date": "2026-12-06",
      "by": "MN-AGT-000001",
      "reason": "Cycle 13: admitted (Wave 1, FTA first, per Jake's Growth Directive) — closes the unmodelled unique-factorisation dependency of MN-PRF-000006.",
+     "changes": "Created."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 14: admit Euclid's Lemma (MN-THM-000006) as theorem #6 + FTA data fixes per Gemini Cycle 14 verdict (a)1-(a)2 (VRF-000007 duration 13.3->18.1; THM-000005 dependents []->[MN-THM-000002]) + T13f prerequisites/dependents symmetry check",
+     "changes": "Changed field(s): dependents, prerequisites"
+    }
+   ]
+  },
+  {
+   "id": "MN-THM-000006",
+   "legacy_id": "euclid-lemma",
+   "discipline": "number theory",
+   "title": "Euclid's Lemma",
+   "informal_statement": "If a prime number divides the product of two whole numbers, it must divide at least one of the two numbers.",
+   "plain": "Take a prime — say 3. If 3 divides 6 × 10 = 60, then 3 must divide 6 or divide 10 (or both). A prime can't hide inside a product without dividing one of the factors. That's only true for primes: 6 divides 4 × 9 = 36, but 6 divides neither 4 nor 9.",
+   "formal_statement": "∀ {p m n : ℕ}, Nat.Prime p → p ∣ m * n → p ∣ m ∨ p ∣ n",
+   "definitions": [
+    {
+     "term": "prime number",
+     "definition": "A whole number greater than 1 whose only divisors are 1 and itself.",
+     "source_id": "MN-SRC-000017"
+    },
+    {
+     "term": "divisibility",
+     "definition": "One number divides another when it measures it exactly, with nothing left over.",
+     "source_id": "MN-SRC-000019"
+    }
+   ],
+   "assumptions": [],
+   "difficulty": "introductory",
+   "level": 3,
+   "author": [
+    "MN-CON-000001"
+   ],
+   "author_note": "Euclid, Elements Book VII, Proposition 30 (c. 300 BCE) — the earliest surviving statement and proof; the lemma is named after Euclid and is the key step in the uniqueness proof of the fundamental theorem of arithmetic.",
+   "date": "c. 300 BCE",
+   "publication_reference": [
+    "MN-SRC-000017",
+    "MN-SRC-000019"
+   ],
+   "source_url": [
+    "http://aleph0.clarku.edu/~djoyce/elements/bookVII/propVII30.html",
+    "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0086%3Avolume%3D2%3Apage%3D331"
+   ],
+   "formalisation_status": "formalised_and_verified",
+   "verification_status": "verified",
+   "human_review_status": "unreviewed",
+   "status": "PROVED",
+   "status_sources": [
+    "MN-SRC-000017",
+    "MN-SRC-000019",
+    "MN-SRC-000020",
+    "MN-SRC-000008"
+   ],
+   "status_sources_note": "PROVED rests on the Elements text in two independent editions (Joyce, Perseus) plus an independent modern reproduction (ProofWiki, Bézout route) and the Mathlib formalisation — four sources from four distinct parties. The Two-Person, Two-Source Rule needs two; this record has four.",
+   "prerequisites": [],
+   "dependents": [
+    "MN-THM-000005"
+   ],
+   "field": "Number theory",
+   "technique_main": "Case argument via relative primality (VII.29) and least ratios (VII.20–21)",
+   "badges": [
+    "human",
+    "repro"
+   ],
+   "badgeLabels": [
+    "Human-discovered",
+    "Independently reproduced"
+   ],
+   "checkTag": "lean",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 14: admitted (Wave 1, Euclid's Lemma second, per Jake's Growth Directive) — the lemma behind FTA's uniqueness proof (MN-THM-000005 depends on it, MN-DEP-000012).",
      "changes": "Created."
     }
    ]
@@ -2703,8 +2861,9 @@
     },
     {
      "title": "Lemma — Euclid's lemma (Elements VII.30)",
-     "kind": "text",
-     "desc": "If a prime divides a product, it divides one of the factors. Verified live (Joyce, Clark University). Euclid's lemma is not a theorem record in this model — it is a lemma cited from the literature."
+     "kind": "theorem",
+     "desc": "If a prime divides a product, it divides one of the factors. Admitted as a theorem record in this model in Cycle 14 (MN-THM-000006) — the lemma behind FTA's uniqueness proof.",
+     "theorem_id": "MN-THM-000006"
     },
     {
      "title": "Method — proof by contradiction",
@@ -2742,6 +2901,151 @@
      "date": "2026-12-06",
      "by": "MN-AGT-000001",
      "reason": "Cycle 13: admitted with FTA (MN-THM-000005) — Gauss §16, the main proof.",
+     "changes": "Created."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 14: admit Euclid's Lemma (MN-THM-000006) as theorem #6 + FTA data fixes per Gemini Cycle 14 verdict (a)1-(a)2 (VRF-000007 duration 13.3->18.1; THM-000005 dependents []->[MN-THM-000002]) + T13f prerequisites/dependents symmetry check",
+     "changes": "Changed field(s): ancestry_logical"
+    }
+   ]
+  },
+  {
+   "id": "MN-PRF-000014",
+   "theorem_id": "MN-THM-000006",
+   "title": "Euclid's proof (Elements VII.30) — the main proof",
+   "route_class": "main",
+   "proof": [
+    "<strong>Start with two numbers multiplied together.</strong> Say A times B makes C. Now suppose a prime number D measures the product C — D divides C exactly.",
+    "<strong>Suppose D does not measure A.</strong> Then D and A have nothing in common but the unit: a prime that doesn't divide a number is relatively prime to it (VII.29).",
+    "<strong>Count how many times D measures C, and call that E.</strong> So D times E makes C, and A times B also makes C — the two products are equal. That means D is to A as B is to E (VII.19).",
+    "<strong>But D and A are relatively prime, and relatively prime numbers are the smallest in their ratio (VII.21).</strong> And the smallest numbers measure the numbers in the same ratio the same number of times (VII.20) — so D measures B.",
+    "<strong>The same argument works the other way round.</strong> If D does not measure B, it must measure A. So D measures one of A or B. ∎"
+   ],
+   "mistakes": "The classic slip is thinking the lemma works for any number — it doesn't. 6 divides 4 × 9 = 36, but 6 divides neither 4 nor 9. Primality is doing all the work: a prime has no divisors to hide behind, so if it divides a product it has to show up in one of the factors.",
+   "technique": "case analysis",
+   "author": [
+    "MN-CON-000001"
+   ],
+   "author_note": "Euclid, Elements Book VII, Proposition 30 (c. 300 BCE), Heath translation (ed. D. E. Joyce, Clark University). The lemma is named after Euclid; it is the key step in the uniqueness proof of the fundamental theorem of arithmetic.",
+   "date": "c. 300 BCE",
+   "publication_reference": [
+    "MN-SRC-000017"
+   ],
+   "source_url": [
+    "http://aleph0.clarku.edu/~djoyce/elements/bookVII/propVII30.html"
+   ],
+   "formalisation": "MN-FML-000007",
+   "verification_status": "verified",
+   "human_review_status": "unreviewed",
+   "status": "PROVED",
+   "evidence": {
+    "established_proof_in_literature": {
+     "value": "present",
+     "evidence_ref": "MN-SRC-000017",
+     "note": "Euclid, Elements Book VII, Proposition 30 (c. 300 BCE) — the statement and proof verbatim in the Heath translation (Joyce, Clark University)."
+    },
+    "peer_reviewed_publication": {
+     "value": "absent",
+     "evidence_ref": null,
+     "note": "An ancient text, not a journal article — it predates the modern journal system by two thousand years, so there is no peer-reviewed journal publication. Its authority is the literature record itself."
+    },
+    "formal_lean_verification": {
+     "value": "present",
+     "evidence_ref": "MN-VRF-000008",
+     "note": "Formalised in Mathlib as Nat.Prime.dvd_mul (Mathlib/Data/Nat/Prime/Defs.lean:424). Local MATHNET replay: VerifyClassics.lean type-checked it against the Mathlib v4.36.0 pre-built cache, exit 0, standard axioms only (propext, Classical.choice, Quot.sound); upstream proofs not recompiled from source. Separate from the core-Lean demonstration run shown in the Lean Centre."
+    },
+    "independent_reproduction": {
+     "value": "present",
+     "evidence_ref": "MN-SRC-000020",
+     "note": "ProofWiki's Euclid's Lemma, Proof 2, proves the same lemma by a different route — Bézout's identity (if p does not divide a, then gcd(p,a) = 1) — instead of Euclid's proportion argument (VII.19–21)."
+    },
+    "ai_contribution": {
+     "value": "absent",
+     "evidence_ref": null,
+     "note": "None in the discovery — this is Euclid's proof from c. 300 BCE. AI formalisation of a classic like this would be translation work, not a new discovery, and none is claimed here."
+    }
+   },
+   "ai_contribution": {
+    "ai_discovery": {
+     "value": "none",
+     "agent_id": null,
+     "evidence_ref": null,
+     "note": "Absent — human discovery, c. 300 BCE."
+    },
+    "ai_formalisation": {
+     "value": "none",
+     "agent_id": null,
+     "evidence_ref": null,
+     "note": "Formalised versions exist in Lean/Mathlib — translation of an existing proof, not a new discovery."
+    },
+    "ai_verification": {
+     "value": "evidenced",
+     "agent_id": "MN-AGT-000001",
+     "evidence_ref": "MN-VRF-000008",
+     "note": "The local MATHNET Lean replay (VerifyClassics.lean, 6 Dec 2026) was executed by a Muse AI subagent (Banzai) — an AI-run check of existing Mathlib formalisations, not an AI discovery and not an independent human review."
+    }
+   },
+   "ancestry_logical": [
+    {
+     "title": "Definition — prime number",
+     "kind": "concept",
+     "concept_id": "c-prime",
+     "desc": "A whole number greater than 1 whose only divisors are 1 and itself."
+    },
+    {
+     "title": "Definition — divisibility",
+     "kind": "concept",
+     "concept_id": "c-div",
+     "desc": "What it means for one number to divide another exactly, with nothing left over."
+    },
+    {
+     "title": "VII.29 — relative primality",
+     "kind": "text",
+     "desc": "Any prime is relatively prime to any number it does not measure. This is the step that turns 'D does not measure A' into 'D and A are relatively prime'."
+    },
+    {
+     "title": "VII.19 — proportions",
+     "kind": "text",
+     "desc": "If D×E = A×B, then D is to A as B is to E. The product equality becomes a proportion."
+    },
+    {
+     "title": "VII.20–21 — least ratios",
+     "kind": "text",
+     "desc": "Relatively prime numbers are the least in their ratio, and the least measure the numbers in the same ratio the same number of times — so D measures B."
+    },
+    {
+     "title": "Theorem — Euclid's lemma",
+     "kind": "theorem",
+     "theorem_id": "MN-THM-000006",
+     "desc": "The conclusion: a prime dividing a product divides one of the factors."
+    }
+   ],
+   "ancestry_historical": [
+    {
+     "when": "c. 300 BCE",
+     "title": "Euclid, Elements VII.30",
+     "desc": "The earliest surviving statement and proof, in Alexandria."
+    },
+    {
+     "when": "Modern era",
+     "title": "Bézout's identity proof",
+     "desc": "The same lemma proved by a different route — if p does not divide a, then gcd(p,a) = 1, so Bézout's identity gives xp + ya = 1, and multiplying by b shows p divides b. Recorded in ProofWiki's Euclid's Lemma (Proof 2)."
+    },
+    {
+     "when": "Modern era",
+     "title": "Standard textbook lemma",
+     "desc": "Euclid's lemma becomes the opening lemma of every number theory course — the key step in proving unique prime factorisation."
+    }
+   ],
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 14: admitted with Euclid's Lemma (MN-THM-000006) — Euclid VII.30, the main proof.",
      "changes": "Created."
     }
    ]
@@ -2969,6 +3273,44 @@
      "changes": "Created."
     }
    ]
+  },
+  {
+   "id": "MN-FML-000007",
+   "proof_id": "MN-PRF-000014",
+   "lean_source": "example {p m n : ℕ} (pp : Nat.Prime p) (h : p ∣ m * n) : p ∣ m ∨ p ∣ n := (Nat.Prime.dvd_mul pp).1 h",
+   "mathlib_declaration": "Nat.Prime.dvd_mul",
+   "mathlib_file": "Mathlib/Data/Nat/Prime/Defs.lean",
+   "mathlib_line": 424,
+   "mathlib_line_note": "No doc comment directly above it — the theorem follows Prime.coprime_iff_not_dvd with a blank line.",
+   "lean_version": "4.36.0",
+   "mathlib_version": "v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)",
+   "dependencies": [
+    "Mathlib v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)"
+   ],
+   "verification_logs": [
+    "MN-VRF-000008"
+   ],
+   "verification_status": "verified",
+   "axioms_used": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "author": [
+    "MN-AGT-000001"
+   ],
+   "author_note": "Formalisation written by a Muse AI subagent (Banzai) as an exact application of the named Mathlib declaration — translation of an existing result, not a discovery.",
+   "date": "2026-12-06",
+   "status": "FORMALLY VERIFIED",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 14: admitted with Euclid's Lemma (MN-THM-000006) — exact application of Nat.Prime.dvd_mul.",
+     "changes": "Created."
+    }
+   ]
   }
  ],
  "verification_runs": [
@@ -3184,11 +3526,11 @@
     "Quot.sound"
    ],
    "assumptions": [],
-   "log": "Cycle 13 pipeline run run-20261206T003638496123Z.json (SHA-256 ff1ecfaa2ba0…): PASS, 23 checks, 0 failures. VerifyClassics.lean exit 0 in 13.3s; all six declarations type-checked against the Mathlib v4.36.0 pre-built .olean cache, including the new Nat.primeFactorsList_unique (FTA) with axioms [propext, Classical.choice, Quot.sound] only. Upstream proofs not recompiled from source. Run record in lean-test/runs/run-20261206T003638496123Z.json (+ latest.json, byte-identical).",
+   "log": "Cycle 13 pipeline run run-20261206T003638496123Z.json (SHA-256 ff1ecfaa2ba0…): PASS, 23 checks, 0 failures. VerifyClassics.lean exit 0 in 18.1s; all six declarations type-checked against the Mathlib v4.36.0 pre-built .olean cache, including the new Nat.primeFactorsList_unique (FTA) with axioms [propext, Classical.choice, Quot.sound] only. Upstream proofs not recompiled from source. Run record in lean-test/runs/run-20261206T003638496123Z.json (+ latest.json, byte-identical).",
    "log_hash": "not recorded as a separate hash — see lean-test/runs/run-20261206T003638496123Z.json",
    "timestamp": "2026-12-06T00:36:38Z",
    "worker_id": "muse-subagent-banzai",
-   "duration_seconds": 13.3,
+   "duration_seconds": 18.1,
    "status": "FORMALLY VERIFIED",
    "revision_history": [
     {
@@ -3196,6 +3538,46 @@
      "date": "2026-12-06",
      "by": "MN-AGT-000001",
      "reason": "Cycle 13: minted from the pipeline PASS run run-20261206T003638496123Z.json — the material event that admitted FTA (MN-THM-000005). Manual operator mint: the pipeline never mints and never edits the model (Cycle 6 structural gap, recorded honestly).",
+     "changes": "Created."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 14: admit Euclid's Lemma (MN-THM-000006) as theorem #6 + FTA data fixes per Gemini Cycle 14 verdict (a)1-(a)2 (VRF-000007 duration 13.3->18.1; THM-000005 dependents []->[MN-THM-000002]) + T13f prerequisites/dependents symmetry check",
+     "changes": "Changed field(s): duration_seconds, log"
+    }
+   ]
+  },
+  {
+   "id": "MN-VRF-000008",
+   "formal_proof_id": "MN-FML-000007",
+   "formal_proof_version": 1,
+   "environment": {
+    "lean_toolchain": "4.36.0",
+    "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "manifest": "VerifyClassics.lean, SHA-256 5206aed6ffbc8cf47df78440c712d747c03746336f8f2dd3971ea00ba96d7bbe",
+    "worker": "local MATHNET replay, Muse AI subagent (Banzai)"
+   },
+   "build_result": "success",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "assumptions": [],
+   "log": "Cycle 14 pipeline run run-20261206T010428165672Z.json (SHA-256 a826954c331e…): PASS, 23 checks, 0 failures. VerifyClassics.lean exit 0 in 26.6s; all seven declarations type-checked against the Mathlib v4.36.0 pre-built cache, including the new Nat.Prime.dvd_mul (Euclid's lemma) with axioms [propext, Classical.choice, Quot.sound] only. Upstream proofs not recompiled from source. Run record in lean-test/runs/run-20261206T010428165672Z.json (+ latest.json, byte-identical).",
+   "log_hash": "not recorded as a separate hash — see lean-test/runs/run-20261206T010428165672Z.json",
+   "timestamp": "2026-12-06T01:04:28.165522+00:00",
+   "worker_id": "muse-subagent-banzai",
+   "duration_seconds": 26.6,
+   "status": "FORMALLY VERIFIED",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 14: minted from the pipeline PASS run run-20261206T010428165672Z.json — the material event that admitted Euclid's Lemma (MN-THM-000006). Manual operator mint: the pipeline never mints and never edits the model (Cycle 6 structural gap, recorded honestly).",
      "changes": "Created."
     }
    ]
@@ -3453,6 +3835,28 @@
      "changes": "Created."
     }
    ]
+  },
+  {
+   "id": "MN-DEP-000012",
+   "from_id": "MN-THM-000005",
+   "from_kind": "theorem",
+   "to_id": "MN-THM-000006",
+   "to_kind": "theorem",
+   "relationship": "depends_on",
+   "date_established": "unknown",
+   "author": "unknown",
+   "source": "MN-SRC-000017",
+   "confidence": "traced",
+   "notes": "THEOREM-TO-THEOREM EDGE (third in the graph). FTA's proof leans on Euclid's lemma: Gauss's uniqueness argument (Disquisitiones §16) and Euclid IX.14 before it both need the fact that a prime dividing a product divides a factor. This edge records the lemma behind the theorem.",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 14: admitted with Euclid's Lemma (MN-THM-000006) — FTA depends on the lemma.",
+     "changes": "Created."
+    }
+   ]
   }
  ],
  "pathways": [
@@ -3512,6 +3916,7 @@
    "level": 3,
    "steps": [
     "MN-THM-000002",
+    "MN-THM-000006",
     "MN-THM-000005",
     "MN-THM-000003"
    ],
@@ -3536,28 +3941,36 @@
      "by": "MN-AGT-000001",
      "reason": "Cycle 13: admit FTA (MN-THM-000005) as theorem #5 and mint MN-VRF-000007 from the pipeline PASS run run-20261206T003638496123Z.json (23 checks, 0 failures) — closes the unmodelled unique-factorisation dependency of MN-PRF-000006 (theorem-to-theorem edge sqrt2 -> fta). Single regeneration: the two-phase staging is folded into one anchored step so the anchor's prev_* fields pin the Cycle 12 base.",
      "changes": "Changed field(s): steps"
+    },
+    {
+     "version": 3,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 14: admit Euclid's Lemma (MN-THM-000006) as theorem #6 + FTA data fixes per Gemini Cycle 14 verdict (a)1-(a)2 (VRF-000007 duration 13.3->18.1; THM-000005 dependents []->[MN-THM-000002]) + T13f prerequisites/dependents symmetry check",
+     "changes": "Changed field(s): steps"
     }
    ]
   }
  ],
  "record_manifest": {
   "theorems": {
-   "count": 5,
+   "count": 6,
    "first_id": "MN-THM-000001",
-   "last_id": "MN-THM-000005",
+   "last_id": "MN-THM-000006",
    "ids": [
     "MN-THM-000001",
     "MN-THM-000002",
     "MN-THM-000003",
     "MN-THM-000004",
-    "MN-THM-000005"
+    "MN-THM-000005",
+    "MN-THM-000006"
    ],
    "contiguous_from_1": true
   },
   "proofs": {
-   "count": 13,
+   "count": 14,
    "first_id": "MN-PRF-000001",
-   "last_id": "MN-PRF-000013",
+   "last_id": "MN-PRF-000014",
    "ids": [
     "MN-PRF-000001",
     "MN-PRF-000002",
@@ -3571,28 +3984,30 @@
     "MN-PRF-000010",
     "MN-PRF-000011",
     "MN-PRF-000012",
-    "MN-PRF-000013"
+    "MN-PRF-000013",
+    "MN-PRF-000014"
    ],
    "contiguous_from_1": true
   },
   "formal_proofs": {
-   "count": 6,
+   "count": 7,
    "first_id": "MN-FML-000001",
-   "last_id": "MN-FML-000006",
+   "last_id": "MN-FML-000007",
    "ids": [
     "MN-FML-000001",
     "MN-FML-000002",
     "MN-FML-000003",
     "MN-FML-000004",
     "MN-FML-000005",
-    "MN-FML-000006"
+    "MN-FML-000006",
+    "MN-FML-000007"
    ],
    "contiguous_from_1": true
   },
   "verification_runs": {
-   "count": 7,
+   "count": 8,
    "first_id": "MN-VRF-000001",
-   "last_id": "MN-VRF-000007",
+   "last_id": "MN-VRF-000008",
    "ids": [
     "MN-VRF-000001",
     "MN-VRF-000002",
@@ -3600,14 +4015,15 @@
     "MN-VRF-000004",
     "MN-VRF-000005",
     "MN-VRF-000006",
-    "MN-VRF-000007"
+    "MN-VRF-000007",
+    "MN-VRF-000008"
    ],
    "contiguous_from_1": true
   },
   "sources": {
-   "count": 18,
+   "count": 20,
    "first_id": "MN-SRC-000001",
-   "last_id": "MN-SRC-000018",
+   "last_id": "MN-SRC-000020",
    "ids": [
     "MN-SRC-000001",
     "MN-SRC-000002",
@@ -3626,14 +4042,16 @@
     "MN-SRC-000015",
     "MN-SRC-000016",
     "MN-SRC-000017",
-    "MN-SRC-000018"
+    "MN-SRC-000018",
+    "MN-SRC-000019",
+    "MN-SRC-000020"
    ],
    "contiguous_from_1": true
   },
   "dependencies": {
-   "count": 11,
+   "count": 12,
    "first_id": "MN-DEP-000001",
-   "last_id": "MN-DEP-000011",
+   "last_id": "MN-DEP-000012",
    "ids": [
     "MN-DEP-000001",
     "MN-DEP-000002",
@@ -3645,7 +4063,8 @@
     "MN-DEP-000008",
     "MN-DEP-000009",
     "MN-DEP-000010",
-    "MN-DEP-000011"
+    "MN-DEP-000011",
+    "MN-DEP-000012"
    ],
    "contiguous_from_1": true
   },
@@ -3733,14 +4152,20 @@
   },
   {
    "record_id": "MN-THM-000005",
-   "version": 1,
+   "version": 2,
    "prev_revision_sha256": "00316853fa9a1d5207dd11fecc99bed450857f201e3f3d247ce6a9b28fb9d58f",
-   "record_sha256": "f46cef64142741aa15c14746145551eaa932b9fa8be43205862191fc5ded0b20"
+   "record_sha256": "c9b03e241cc170bd1a0a6c968ca3c197198e8fffa41a63d1d106099c483054f8"
+  },
+  {
+   "record_id": "MN-THM-000006",
+   "version": 1,
+   "prev_revision_sha256": "c9b03e241cc170bd1a0a6c968ca3c197198e8fffa41a63d1d106099c483054f8",
+   "record_sha256": "269e228bf9205bf7e83b7dc5f22d4bb880c72a4ac5f000025662806bd3354d1c"
   },
   {
    "record_id": "MN-PRF-000001",
    "version": 1,
-   "prev_revision_sha256": "f46cef64142741aa15c14746145551eaa932b9fa8be43205862191fc5ded0b20",
+   "prev_revision_sha256": "269e228bf9205bf7e83b7dc5f22d4bb880c72a4ac5f000025662806bd3354d1c",
    "record_sha256": "8e61b22ee23239a3d2644dd065d378429f4523ec3c90068fbd9b9b1d1ddd962f"
   },
   {
@@ -3811,14 +4236,20 @@
   },
   {
    "record_id": "MN-PRF-000013",
-   "version": 1,
+   "version": 2,
    "prev_revision_sha256": "38ad5c1c52e9c30da0983d7796a6fe416abe0ba046eac8e331996513d4c0c720",
-   "record_sha256": "ef171803e9c0c0d57948f009af5261f26f879a58aa6e31c35f284b47324af80f"
+   "record_sha256": "4c2201c60483ba1f2d7773002f9749a27b337376ebe225a813f29d3ebf136237"
+  },
+  {
+   "record_id": "MN-PRF-000014",
+   "version": 1,
+   "prev_revision_sha256": "4c2201c60483ba1f2d7773002f9749a27b337376ebe225a813f29d3ebf136237",
+   "record_sha256": "51b54b156bf28f4156bc1c76eea88921492384aab3cb51c4609fc73005afa8ac"
   },
   {
    "record_id": "MN-FML-000001",
    "version": 1,
-   "prev_revision_sha256": "ef171803e9c0c0d57948f009af5261f26f879a58aa6e31c35f284b47324af80f",
+   "prev_revision_sha256": "51b54b156bf28f4156bc1c76eea88921492384aab3cb51c4609fc73005afa8ac",
    "record_sha256": "e057ac3e583860de1c42f21367c005fbc2031f183bf73efc4ce1ef4f43d0dc7b"
   },
   {
@@ -3852,9 +4283,15 @@
    "record_sha256": "cab6d3e7918f256bd6fcb120188b1c876b5e4fb800059cbfe78fd480588d6012"
   },
   {
-   "record_id": "MN-VRF-000001",
+   "record_id": "MN-FML-000007",
    "version": 1,
    "prev_revision_sha256": "cab6d3e7918f256bd6fcb120188b1c876b5e4fb800059cbfe78fd480588d6012",
+   "record_sha256": "bca6cdc68d72108442e464449eba8d820d9c51cd1c79b9628e161735ec55faba"
+  },
+  {
+   "record_id": "MN-VRF-000001",
+   "version": 1,
+   "prev_revision_sha256": "bca6cdc68d72108442e464449eba8d820d9c51cd1c79b9628e161735ec55faba",
    "record_sha256": "95e9881e981e7ba36414fac7813290e574853fe2c2d1a64c1c2572d47cd77fd7"
   },
   {
@@ -3889,14 +4326,20 @@
   },
   {
    "record_id": "MN-VRF-000007",
-   "version": 1,
+   "version": 2,
    "prev_revision_sha256": "1819a080410a75bacd36df2a5a44c15395d17dbca273ffef65fdfd4c76d2c944",
-   "record_sha256": "faf9a098410d7d3d8772f54fc9735da013b7575dd624821b99237acf5ce8e690"
+   "record_sha256": "9942d0d1f4db8562975d11841ff97a9b38c155e97bffde80487708314f1e170d"
+  },
+  {
+   "record_id": "MN-VRF-000008",
+   "version": 1,
+   "prev_revision_sha256": "9942d0d1f4db8562975d11841ff97a9b38c155e97bffde80487708314f1e170d",
+   "record_sha256": "160408fbd42a92693f5073600e91bab2c65ffd5140abbc3d329777b5f8529304"
   },
   {
    "record_id": "MN-SRC-000001",
    "version": 1,
-   "prev_revision_sha256": "faf9a098410d7d3d8772f54fc9735da013b7575dd624821b99237acf5ce8e690",
+   "prev_revision_sha256": "160408fbd42a92693f5073600e91bab2c65ffd5140abbc3d329777b5f8529304",
    "record_sha256": "1573097c592c4a1d080aa71d4086293ddc1e8e0f38258e1e9c9696bbfa5feac1"
   },
   {
@@ -3937,14 +4380,14 @@
   },
   {
    "record_id": "MN-SRC-000008",
-   "version": 2,
+   "version": 3,
    "prev_revision_sha256": "13231b6c1c9d8b6f4a547cb9b4b2ae3bad025adb586a38b891f12f2b9f6ddb77",
-   "record_sha256": "e9db0b697725b66a518366537e583114b6b01bd10746da7fceedc17dd5a3efc8"
+   "record_sha256": "c324f0658c1183a4c2f05c3c770d0d671d73c046f866ae3495b1ae3020bff9dd"
   },
   {
    "record_id": "MN-SRC-000009",
    "version": 1,
-   "prev_revision_sha256": "e9db0b697725b66a518366537e583114b6b01bd10746da7fceedc17dd5a3efc8",
+   "prev_revision_sha256": "c324f0658c1183a4c2f05c3c770d0d671d73c046f866ae3495b1ae3020bff9dd",
    "record_sha256": "3581bf76dbf3b3e9aec031ad84c925e725e31078914bc3c6345eb277022cb4bd"
   },
   {
@@ -3991,20 +4434,32 @@
   },
   {
    "record_id": "MN-SRC-000017",
-   "version": 1,
+   "version": 2,
    "prev_revision_sha256": "01d20a9f3da585db8e58e0e3f61835b8b9facfd03f14d3001c4ec9de2a72eb9f",
-   "record_sha256": "6f6cccdabaad2631aca1d76d3ccb7f375e5379215fefcb2cf4a3b914b54b5949"
+   "record_sha256": "b6a097bba8100d61fabfa97192ee470fafffe51bc795814754b2f334a8031f70"
   },
   {
    "record_id": "MN-SRC-000018",
    "version": 1,
-   "prev_revision_sha256": "6f6cccdabaad2631aca1d76d3ccb7f375e5379215fefcb2cf4a3b914b54b5949",
+   "prev_revision_sha256": "b6a097bba8100d61fabfa97192ee470fafffe51bc795814754b2f334a8031f70",
    "record_sha256": "1aad5f990aaa0d4a070df25033618a783b8aec0a2bb78f03a855fc54cf1ca413"
+  },
+  {
+   "record_id": "MN-SRC-000019",
+   "version": 1,
+   "prev_revision_sha256": "1aad5f990aaa0d4a070df25033618a783b8aec0a2bb78f03a855fc54cf1ca413",
+   "record_sha256": "a785d481dbf509c35b44d98bf19e3921553864d73ece18c9089f7ea823bb141f"
+  },
+  {
+   "record_id": "MN-SRC-000020",
+   "version": 1,
+   "prev_revision_sha256": "a785d481dbf509c35b44d98bf19e3921553864d73ece18c9089f7ea823bb141f",
+   "record_sha256": "2d6cb77eb79581551420a7f99d19e214c80c5a70db49406701d68e0ab253fe39"
   },
   {
    "record_id": "MN-DEP-000001",
    "version": 1,
-   "prev_revision_sha256": "1aad5f990aaa0d4a070df25033618a783b8aec0a2bb78f03a855fc54cf1ca413",
+   "prev_revision_sha256": "2d6cb77eb79581551420a7f99d19e214c80c5a70db49406701d68e0ab253fe39",
    "record_sha256": "f4a77e158d3508d1ed1d3d8a9c2541d83df7185c34a5054a815ab335ce7ebf7f"
   },
   {
@@ -4068,9 +4523,15 @@
    "record_sha256": "432cf74ebdccd33de44bc0d68112fef35586f81c9cbd5a165ad02bc9f9f1550b"
   },
   {
-   "record_id": "MN-CON-000001",
+   "record_id": "MN-DEP-000012",
    "version": 1,
    "prev_revision_sha256": "432cf74ebdccd33de44bc0d68112fef35586f81c9cbd5a165ad02bc9f9f1550b",
+   "record_sha256": "cffb1143a9ad25c7d08c2bff2e65c4fcd647133f6d7400aee9f8dfbf4de89ab0"
+  },
+  {
+   "record_id": "MN-CON-000001",
+   "version": 1,
+   "prev_revision_sha256": "cffb1143a9ad25c7d08c2bff2e65c4fcd647133f6d7400aee9f8dfbf4de89ab0",
    "record_sha256": "81afe4aa9891bfe42ba83df16c48b5ee3611ff1cb50c7c8a7b7e8a97e415c79b"
   },
   {
@@ -4111,14 +4572,14 @@
   },
   {
    "record_id": "MN-PTH-000003",
-   "version": 2,
+   "version": 3,
    "prev_revision_sha256": "1c43d7a65d31d75c097ff8b347ed0be93574bd87ff7d61078bd88b34b7c958e0",
-   "record_sha256": "de5d8e45b1d59bb81da9ee23401ecd189ff4cbe683d91405d86340d69ac55f93"
+   "record_sha256": "9de42c8edc2b49f2d2df0d098140c93b6f5df192b1e5e1aee7d49e54a8c1e62c"
   },
   {
    "record_id": "c-prime",
    "version": 1,
-   "prev_revision_sha256": "de5d8e45b1d59bb81da9ee23401ecd189ff4cbe683d91405d86340d69ac55f93",
+   "prev_revision_sha256": "9de42c8edc2b49f2d2df0d098140c93b6f5df192b1e5e1aee7d49e54a8c1e62c",
    "record_sha256": "360ee331a2f6ae048c26addc23403c1d97c2804153df00e9376d24a4a78bca00"
   },
   {

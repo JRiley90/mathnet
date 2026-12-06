@@ -9,7 +9,7 @@ this. Frozen spec: `../02-technical-specification.md` (§3.1–§3.2) — NOT am
 
 | File | What it is |
 |---|---|
-| `mathnet-model-v1.json` | The model. 5 theorems, 13 proofs, 6 formal proofs, 7 verification runs, 11 dependencies, 18 sources, 5 contributors, 1 AI agent, 5 concepts, 3 pathways. |
+| `mathnet-model-v1.json` | The model. 6 theorems, 14 proofs, 7 formal proofs, 8 verification runs, 12 dependencies, 20 sources, 5 contributors, 1 AI agent, 5 concepts, 3 pathways. |
 | `build_prototype.py` | Generator. Reads the model, uses the on-disk export (`workspace/your_files/mathnet-mathematical-intelligence-network/mathnet-mathematical-intelligence-network.html`, currently v5 content) as template, writes `generated-prototype-v8.html`. Most patches are idempotent (skip if already applied) so the generator can be re-run against its own earlier output; the data-block patches regenerate from the model every run. Every non-idempotent patch must match exactly once or the build FAILS. |
 | `generated-prototype-v8.html` | Generated prototype (75,028 bytes, SHA-256 `aa1d74c80819fdd8d0ca5e11af86fba88f2ce5a96d429b16967cb3f26ef50db4`). JS syntax-checked; data-level runtime checks pass (see below). Build v8: footer surfaces the latest Lean verification re-run from `lean-test/runs/latest.json` (spec §4.5, Cycle 4). Diff v7→v8 is the footer latest-run line only. |
 | `generated-prototype-v7.html` | Previous generated prototype (74,724 bytes, SHA-256 `69b97e71…c8c0a10`), kept for the v7→v8 diff. |
@@ -19,26 +19,31 @@ this. Frozen spec: `../02-technical-specification.md` (§3.1–§3.2) — NOT am
 
 ## What the model holds
 
-- **Theorems** `MN-THM-000001–000004`: primes, √2, sum, Pythagoras. Status PROVED.
+- **Theorems** `MN-THM-000001–000006`: primes, √2, sum, Pythagoras, FTA,
+  Euclid's lemma. Status PROVED.
   Each carries `status_sources` — the sources backing its PROVED label.
-- **Proofs** `MN-PRF-000001–000012`: one `main` per theorem plus
+- **Proofs** `MN-PRF-000001–000014`: one `main` per theorem plus
   `independent_route` / `variant` records, each with its own ancestry
   (logical + historical) and its own five evidence dimensions.
-- **Formal proofs** `MN-FML-000001–000005`: the four classical theorems
-  (Pythagoras twice — geometry iff form + vector inner-product form),
+- **Formal proofs** `MN-FML-000001–000007`: the six classical theorems
+  (Pythagoras twice — geometry iff form + vector inner-product form —
+  plus FTA and Euclid's lemma),
   each an exact application of a named Mathlib declaration, verified by
   `lake env lean` / `lake build` exit 0 with only the standard axioms
   (propext, Classical.choice, Quot.sound). No sorryAx.
-- **Verification runs** `MN-VRF-000001–000006`: the five VerifyClassics runs
+- **Verification runs** `MN-VRF-000001–000008`: the seven VerifyClassics runs
   plus the core-Lean Test.lean smoke-test run kept as a separate record so
   it is never confused with a theorem verification.
-- **Dependencies** `MN-DEP-000001–000008`: 7 concept→theorem edges (as stored:
-  theorem→concept) + **1 theorem→theorem edge** — MN-THM-000002 (√2)
+- **Dependencies** `MN-DEP-000001–000012`: 9 concept edges (as stored:
+  theorem→concept) + **3 theorem→theorem edges** — MN-THM-000002 (√2)
   depends on MN-THM-000004 (Pythagoras), traced to Heath via Corry's
   footnote on Aristotle I.23: the preserved √2 proof's step AC² = 2AB²
   rests on Elements I.47. Nuance recorded in the edge: the arithmetic
   parity argument itself does not use Pythagoras; the geometric framing does.
-- **Sources** `MN-SRC-000001–000012`: live-verified URLs/DOIs where a stable
+  MN-THM-000002 (√2) also depends on MN-THM-000005 (FTA, unique
+  factorisation — MN-DEP-000011), and MN-THM-000005 (FTA) depends on
+  MN-THM-000006 (Euclid's lemma — MN-DEP-000012).
+- **Sources** `MN-SRC-000001–000020`: live-verified URLs/DOIs where a stable
   recognised edition exists. No DOIs invented. The Pollack DOI (10.4171/EM/268)
   is for Pollack 2015 discussing Euler's proof, NOT Euler's original paper —
   recorded as such. Mathlib is cited by file path + pinned rev fc4f59e +
@@ -54,7 +59,7 @@ Every theorem's PROVED label must have ≥2 independent sources
 `test_model.py` T3 — the build fails if any label has fewer.
 Current counts: primes 5 parties, √2 4, sum 4 (Cycle 4: Levin §4.3
 + OpenStax §5.1 added, both verified live — was 2, "only just"),
-Pythagoras 3.
+Pythagoras 3, FTA 3, Euclid's lemma 4.
 
 ## Known gaps / debts (recorded in the model, not hidden)
 
@@ -66,6 +71,10 @@ Pythagoras 3.
   factorisation (MN-PRF-000006) was unmodelled until Cycle 13, when
   FTA was admitted as MN-THM-000005 and the dependency became the
   theorem→theorem edge MN-DEP-000011 (sqrt2 -> fta) — closed.
+  Euclid's lemma (MN-PRF-000013 ancestry) was a cited lemma, not a
+  record, until Cycle 14, when it was admitted as MN-THM-000006 and
+  the dependency became the theorem→theorem edge MN-DEP-000012
+  (fta -> euclid-lemma) — closed.
 - MN-DEP-000005 (primes ↔ proof by contradiction) is
   `inferred_from_source`, not `traced` — the contradiction framing is a
   modern textbook re-dressing, not Euclid's wording.
@@ -80,7 +89,7 @@ Pythagoras 3.
 
 ## Verification (5 Dec 2026)
 
-- `python3 query_model.py` — QUERY OK: 5 theorems, 11 edges, 2 theorem→theorem.
+- `python3 query_model.py` — QUERY OK: 6 theorems, 12 edges, 3 theorem→theorem.
 - `python3 test_model.py` — ALL TESTS PASS (T1–T8, incl. two-source rule,
   referential integrity, axiom audit, NQE exclusion).
 - Generator output: JS syntax valid (`node --check`); Node data-level

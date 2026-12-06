@@ -31,6 +31,15 @@ were NOT certified by Gemini (files not in evidence in its chat) —
 Cycle 6 ships a pasteable evidence pack (cycle-06-evidence-pack.md)
 so Cycle 7 can certify from the actual files.
 
+Cycle 14 (6 Dec 2026): Euclid's Lemma admitted as theorem #6
+(MN-THM-000006, Wave 1 second, per Jake's Growth Directive) via the
+full Admission Checklist; T13f prerequisites/dependents symmetry
+check added to test_model.py (Gemini Cycle 14 verdict (b)); FTA data
+fixes (VRF-000007 duration 13.3 → 18.1, THM-000005 dependents [] →
+[MN-THM-000002]); R8 POS regex fixed for hyphenated legacy ids
+(`\w+` → `[\w-]+`); CI runs #9 and #12 observed GREEN, so MN-BL-13
+is now done (workflow v14 refs pending the parent web-UI push).
+
 Frozen spec: `02-technical-specification.md` — amended only as
 recorded in its §0 scope-change log (Cycle 3: §§3.6/4.5 MN-VRF reserve
 policy, Jake authorised ~8:43pm; Cycle 4: §§3.2.5/3.6/4.5 failure-vs-
@@ -322,9 +331,13 @@ logs use the v2.0 labels; nothing in this backlog certifies itself.)
 ## MN-BL-07 — Model the unmodelled dependencies (or flag them properly)
 - **Status:** done (partial) — Cycle 13: unique factorisation CLOSED
   (FTA admitted as MN-THM-000005; the dependency is now the traced
-  theorem→theorem edge MN-DEP-000011, sqrt2 -> fta). Book VI similarity
-  theory (MN-PRF-000012, Pythagoras) is STILL unmodelled — that half
-  of this item remains open. Concept nodes are still not spec §3.1
+  theorem→theorem edge MN-DEP-000011, sqrt2 -> fta). **Cycle 14:
+  Euclid's lemma CLOSED** (admitted as MN-THM-000006; the dependency
+  is now the traced theorem→theorem edge MN-DEP-000012, fta ->
+  euclid-lemma; MN-PRF-000013's ancestry entry upgraded kind "text"
+  -> "theorem" with theorem_id). Book VI similarity theory
+  (MN-PRF-000012, Pythagoras) is STILL unmodelled — that half of
+  this item remains open. Concept nodes are still not spec §3.1
   entities (frozen spec has no concept type).
 - **Problem:** Two dependencies are flagged in the model but are NOT
   records: unique factorisation (used by MN-PRF-000006, √2) and Book VI
@@ -372,6 +385,13 @@ logs use the v2.0 labels; nothing in this backlog certifies itself.)
   human_review_status is "unreviewed" — no human specialist has
   reviewed the admission; the bar met is established literature +
   Lean verification + two-source rule, per the Directive.
+- **Cycle 14 update (6 Dec 2026):** Wave 1 continues — Euclid's
+  Lemma admitted as theorem #6 (MN-THM-000006) via the same
+  Checklist: 4 independent source parties verified live (Joyce
+  VII.30, Perseus/Heath Vol. 2 p. 331, ProofWiki Bézout proof,
+  Mathlib Nat.Prime.dvd_mul, Defs.lean:424, pinned rev fc4f59e),
+  Lean pipeline PASS (24 checks), MN-VRF-000008 minted. Same honest
+  limit: human_review_status "unreviewed".
 - **(Previous status, kept for the record:** deferred — Gemini Brief
   002 challenge: pipeline/tests first (MN-BL-01/02), then growth)
 - **Problem:** 4 theorems is small next to ProofWiki's thousands; but
@@ -409,6 +429,14 @@ logs use the v2.0 labels; nothing in this backlog certifies itself.)
 ## MN-BL-10 — Levels 4–6 learning pathways
 - **Status:** todo — unblocked by MN-BL-09 in Cycle 13 (FTA admitted),
   not started. FTA is Level 3, so no Level 4–6 material exists yet.
+- **Cycle 14 note (Gemini Cycle 14 verdict (c), Wave 2 gate —
+  do NOT act now):** admitting a Level 4+ theorem (e.g.
+  Intermediate Value Theorem) will INTENTIONALLY fail generator
+  step 6 until Level 4+ pedagogical copy (name/lede/skills/
+  scaffold) is added to the template — the LEVELS entries carry
+  copy that is not in the model, so a genuinely new level needs a
+  template edit, not a silent omission. Recorded here as a known
+  Wave 2 gate; no Level 4+ copy is built in Cycle 14.
 - **(Previous status, kept for the record:** blocked — no admitted
   Level 4–6 material exists yet)
 - **Problem:** Pathways exist only for Levels 1–3 (MN-PTH-000001–
@@ -524,6 +552,13 @@ logs use the v2.0 labels; nothing in this backlog certifies itself.)
   earlier version is caught only via the manifest/counts, not via
   a stored prior hash); dependency `date_established` is not
   validated against ancestor dates.
+- **Cycle 14 update (6 Dec 2026):** T13f added (Gemini Cycle 14
+  verdict (b)) — per-theorem prerequisites/dependents must match
+  the theorem→theorem MN-DEP edges, in both directions (12 checks
+  for 6 theorems). Proven by break test: the literal Cycle 13 drift
+  (MN-THM-000005 dependents=[]) and a spurious prerequisite both
+  FAIL T13f naming the drifted theorem. test_model.py now 249 PASS,
+  0 FAIL.
 - **Problem:** Gemini Cycle 5 challenge: T1–T8 left blind spots —
   a wrong-party source, a silently dropped revision/proof, a bad
   publication reference, or a format-only SHA could all pass.
@@ -533,8 +568,22 @@ logs use the v2.0 labels; nothing in this backlog certifies itself.)
   model fields. **Dependencies:** MN-BL-01/02 (same discipline).
 
 ## MN-BL-13 — CI / pre-commit wiring for the test suites
-- **Status:** done (partial) — Cycle 8, 5 Dec 2026. `.github/workflows/mathnet-ci.yml` is committed: on every push/PR it runs test_model.py, test_verify_pipeline.py, test_prototype.py on the committed v10 HTML, check_committed_html.py, and model/check_anchor_history.py (anchor pinned against the previous commit). `.githooks/pre-commit` is committed (install with `git config core.hooksPath .githooks` — NOT installed by default, by design). Every CI step was run locally and passes on this tree. HONEST LIMIT: the first GitHub Actions run has NOT yet been observed — do NOT claim CI runs in GitHub until a workflow run is seen passing there. Also, the workflow does NOT run the live Lean pipeline (no pre-built Mathlib .olean cache on GitHub runners; a from-source build is impractical) — the live run stays an operator step, and its run record is what R9 checks against.
+- **Status:** done (Cycle 14, 6 Dec 2026 — first live Actions runs
+  observed GREEN, runs #9 and #12; was done (partial) since Cycle 8
+  pending a live green run)
+- **Cycle 8 outcome (kept for the record):** `.github/workflows/mathnet-ci.yml` is committed: on every push/PR it runs test_model.py, test_verify_pipeline.py, test_prototype.py on the committed v10 HTML, check_committed_html.py, and model/check_anchor_history.py (anchor pinned against the previous commit). `.githooks/pre-commit` is committed (install with `git config core.hooksPath .githooks` — NOT installed by default, by design). Every CI step was run locally and passes on this tree. HONEST LIMIT (as of Cycle 8): the first GitHub Actions run has NOT yet been observed — do NOT claim CI runs in GitHub until a workflow run is seen passing there. Also, the workflow does NOT run the live Lean pipeline (no pre-built Mathlib .olean cache on GitHub runners; a from-source build is impractical) — the live run stays an operator step, and its run record is what R9 checks against.
 - **Cycle 10 hardening (Gemini Cycle 9 challenge), 5 Dec 2026 ~11:30pm–12:00am:** the workflow now checks out with fetch-depth: 0 (was 2 — a shallow checkout silently disabled the anchor-history gate on any multi-commit push: the base SHA was not in the clone, git show failed, and the tool skipped every history rule as a "first anchor commit"); check_anchor_history.py FAILS LOUDLY when its base ref is missing from git history instead of skipping; the workflow runs test_prototype.py / check_committed_html.py on the committed v11 HTML and the R0–R10 suite; the run-*.json file latest.json points at is now committed with it (T12c/T12f need it on disk in CI — this was the Cycle 9 pack discrepancy 2 blocker). The workflow file itself goes in via the GitHub web UI (the connector cannot create .github/workflows/* files — GitHub Apps lack the workflows permission). MN-BL-13 stays done (partial) until the first live Actions run is observed and passes.
+- **Cycle 14 update (6 Dec 2026):** first live GitHub Actions runs
+  OBSERVED GREEN — run #9 (commit ed61bf558,
+  https://github.com/JRiley90/mathnet/actions/runs/47587038933,
+  first green run ever) and run #12 (commit 1fb72b1,
+  https://github.com/JRiley90/mathnet/actions/runs/47589704243,
+  second green, first on the v13 workflow with FTA). MN-BL-13 is
+  now **done** (was done (partial) pending a live green run).
+  Workflow v13→v14 reference change (generated-prototype-v13.html
+  → -v14.html, two steps + header comment) is reported for the
+  parent to push via the GitHub web UI — the connector cannot create
+  `.github/workflows/*` files. **Status: done** (Cycle 14).
 - **Cycle 6 precursor:** `model/check_committed_html.py` exists and
   passes on v9 (pre-commit/CI-ready: runs test_prototype.py on the
   committed HTML and checks the footer latest-run line against
@@ -574,7 +623,8 @@ logs use the v2.0 labels; nothing in this backlog certifies itself.)
   is a genuinely independent *party*.
 - **Content-aware mathematical search** (search by symbol / MN-ID /
   formula): useful, but text search already exists and the collection
-  is 4 theorems — premature at this size. Revisit after MN-BL-09.
+  is 6 theorems — premature at this size. Revisit when the collection
+  grows further.
 - **Contribution / review process for new proofs:** needed before any
   public launch, premature while the repo is private and Jake is the
   only editor. Revisit with any public-launch decision (Jake's approval

@@ -7,7 +7,7 @@ restoration behaviour, or how the page renders (that is MN-BL-03,
 blocked — it needs a browser task). R5/R6/R6b are code-presence
 checks, honestly labelled as such. Run against a generated prototype:
 
-  python3 test_prototype.py [generated-prototype-v13.html] [mathnet-model-v1.json]
+  python3 test_prototype.py [generated-prototype-v14.html] [mathnet-model-v1.json]
 
 Exit 0 only if every check passes; exit 1 otherwise, with the failing
 check named. No model file, prototype HTML or GitHub state is changed
@@ -83,7 +83,7 @@ _HERE = Path(__file__).resolve().parent
 # root and died with "cannot read html/model". The defaults are now
 # resolved from this file's own location, so the suite works from
 # ANY working directory.
-HTML = sys.argv[1] if len(sys.argv) > 1 else str(_HERE / "generated-prototype-v13.html")
+HTML = sys.argv[1] if len(sys.argv) > 1 else str(_HERE / "generated-prototype-v14.html")
 MODEL = sys.argv[2] if len(sys.argv) > 2 else str(_HERE / "mathnet-model-v1.json")
 
 DIM_LABELS = [
@@ -309,7 +309,10 @@ try:
     pos_ids = set()
     pos_ok = False
     if pos_m:
-        pos_ids = set(re.findall(r"(\w+):\{x:", pos_m.group(1)))
+        # Cycle 14: \w+ does not match hyphens, so the legacy id
+        # "euclid-lemma" parsed as "lemma" and R8 failed on a correct
+        # build. Legacy ids are hyphenated slugs — match them fully.
+        pos_ids = set(re.findall(r"([\w-]+):\{x:", pos_m.group(1)))
         pos_ok = pos_ids == legacy_ids
     levels_m = re.search(r"var LEVELS = \[(.*?)\n\];", html, re.S)
     visit_ids = set()

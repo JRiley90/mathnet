@@ -8,7 +8,7 @@ as the template.
 
   python3 build_prototype.py
 
-Writes: generated-prototype-v13.html (next to this file)
+Writes: generated-prototype-v14.html (next to this file)
 Rules:
   * The model is the source of truth for PROOFS / CONCEPTS / EDGES / POS /
     SHORT_LABEL / LEVELS. The template HTML is never hand-edited.
@@ -57,7 +57,7 @@ Rules:
   * Cycle 13: the LEVELS visit arrays are derived from the model's
     pathways (no more hand-edited template for a new theorem), new
     dependency edges fall back to a centred label position, and the
-    output is v13 (FTA admitted — five theorems).
+    output is v14 (Euclid's lemma admitted — six theorems).
 """
 import datetime
 import hashlib
@@ -74,7 +74,7 @@ _HERE = Path(__file__).resolve().parent
 # so the generator works from ANY working directory.
 MODEL = str(_HERE / "mathnet-model-v1.json")
 TEMPLATE = str((_HERE / "../../../your_files/mathnet-mathematical-intelligence-network/mathnet-mathematical-intelligence-network.html").resolve())
-OUT = "generated-prototype-v13.html"
+OUT = "generated-prototype-v14.html"
 
 m = json.load(open(MODEL))
 html = open(TEMPLATE).read()

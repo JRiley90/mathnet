@@ -64,6 +64,10 @@ Tests (build fails — exit 1 — if any fails):
       theorem's statement is non-empty and distinct, its author
       resolves to a contributor or 'unknown', its date is present;
       every dependency endpoint resolves to a theorem or concept.
+      T13f (Cycle 14, Gemini Cycle 14 (b)): prerequisites/dependents
+      symmetry — a theorem's prerequisites are exactly the
+      theorem→theorem depends_on edges leaving it, and its dependents
+      exactly the ones entering it.
   T14 Model↔Lean declaration binding: the formal_proofs records'
       mathlib_declaration values are exactly the declarations
       VerifyClassics.lean prints axioms for. The Lean file is read
@@ -576,6 +580,27 @@ for d in m["dependencies"]:
           _endpoint_ok(d["from_kind"], d["from_id"])
           and _endpoint_ok(d["to_kind"], d["to_id"]),
           f"{d['from_kind']}:{d['from_id']} -> {d['to_kind']}:{d['to_id']}")
+
+# T13f prerequisites/dependents <-> MN-DEP symmetry (Cycle 14, Gemini
+# Cycle 14 (b)): a theorem's prerequisites must be exactly the
+# theorem→theorem depends_on edges leaving it, and its dependents
+# exactly the ones entering it. The Cycle 13 model passed all 215
+# checks with MN-THM-000005.dependents == [] while MN-DEP-000011
+# (sqrt2 -> fta) said otherwise — the drift was invisible until now.
+# Only depends_on edges count: concept edges (uses_definition,
+# proves_using) are not prerequisites/dependents.
+_tt = [d for d in m["dependencies"]
+       if d["from_kind"] == "theorem" and d["to_kind"] == "theorem"
+       and d.get("relationship") == "depends_on"]
+for t in m["theorems"]:
+    _pre = sorted(d["to_id"] for d in _tt if d["from_id"] == t["id"])
+    _dep = sorted(d["from_id"] for d in _tt if d["to_id"] == t["id"])
+    check(f"T13f {t['id']} prerequisites match theorem→theorem MN-DEP edges",
+          sorted(t.get("prerequisites", [])) == _pre,
+          f"prerequisites={t.get('prerequisites')} edges={_pre}")
+    check(f"T13f {t['id']} dependents match theorem→theorem MN-DEP edges",
+          sorted(t.get("dependents", [])) == _dep,
+          f"dependents={t.get('dependents')} edges={_dep}")
 
 # T14 model<->Lean declaration binding (Cycle 8, Gemini Cycle 7 (e)):
 # the formal_proofs records' mathlib_declaration values must be

@@ -1,4 +1,4 @@
--- MATHNET Dimension 3 (strong path): Lean verification of five classical theorems
+-- MATHNET Dimension 3 (strong path): Lean verification of six classical theorems
 -- Project: leantest, Mathlib v4.36.0 (rev fc4f59e577feb1a4956671bc04ac18aaaf8cd842)
 -- Each `example` below is proved by `exact` applied to the exact Mathlib
 -- declaration named in the comment, so the Lean kernel must resolve and
@@ -16,6 +16,7 @@
 -- strength — the kernel still checks each `example` against the exact
 -- Mathlib declaration named in its comment.
 import Mathlib.Data.Nat.PrimeFin
+import Mathlib.Data.Nat.Prime.Defs
 import Mathlib.Data.Nat.Factors
 import Mathlib.NumberTheory.Real.Irrational
 import Mathlib.Algebra.BigOperators.Intervals
@@ -91,6 +92,19 @@ example {n : ℕ} {l : List ℕ} (h₁ : List.prod l = n)
     List.Perm l (Nat.primeFactorsList n) :=
   Nat.primeFactorsList_unique h₁ h₂
 
+/-- 6. Euclid's lemma (Elements VII.30): if a prime divides a product,
+    it divides one of the factors — the key step in the uniqueness
+    proof of the fundamental theorem of arithmetic.
+    Mathlib declaration: `Nat.Prime.dvd_mul`
+    Source: Mathlib/Data/Nat/Prime/Defs.lean, line 424 (verified
+    6 Dec 2026 against rev fc4f59e; no doc comment directly above it —
+    the theorem follows `Prime.coprime_iff_not_dvd` with a blank line).
+    (The declaration is an iff; `.1` is the forward direction — the
+    lemma as Euclid states it.) -/
+example {p m n : ℕ} (pp : Nat.Prime p) (h : p ∣ m * n) :
+    p ∣ m ∨ p ∣ n :=
+  (Nat.Prime.dvd_mul pp).1 h
+
 -- Axiom cleanliness audit (each must report only standard axioms, no sorryAx).
 #print axioms Nat.infinite_setOfPred_prime
 #print axioms irrational_sqrt_two
@@ -98,3 +112,4 @@ example {n : ℕ} {l : List ℕ} (h₁ : List.prod l = n)
 #print axioms EuclideanGeometry.dist_sq_eq_dist_sq_add_dist_sq_iff_angle_eq_pi_div_two
 #print axioms norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero
 #print axioms Nat.primeFactorsList_unique
+#print axioms Nat.Prime.dvd_mul
