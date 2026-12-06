@@ -8,7 +8,7 @@ as the template.
 
   python3 build_prototype.py
 
-Writes: generated-prototype-v12.html (next to this file)
+Writes: generated-prototype-v13.html (next to this file)
 Rules:
   * The model is the source of truth for PROOFS / CONCEPTS / EDGES / POS /
     SHORT_LABEL / LEVELS. The template HTML is never hand-edited.
@@ -54,6 +54,10 @@ Rules:
     are none (step 12b refuses to build until every formalised
     proof's dimension 3 reads "absent"), so the wording now says
     the rows read "absent".
+  * Cycle 13: the LEVELS visit arrays are derived from the model's
+    pathways (no more hand-edited template for a new theorem), new
+    dependency edges fall back to a centred label position, and the
+    output is v13 (FTA admitted — five theorems).
 """
 import datetime
 import hashlib
@@ -70,7 +74,7 @@ _HERE = Path(__file__).resolve().parent
 # so the generator works from ANY working directory.
 MODEL = str(_HERE / "mathnet-model-v1.json")
 TEMPLATE = str((_HERE / "../../../your_files/mathnet-mathematical-intelligence-network/mathnet-mathematical-intelligence-network.html").resolve())
-OUT = "generated-prototype-v12.html"
+OUT = "generated-prototype-v13.html"
 
 m = json.load(open(MODEL))
 html = open(TEMPLATE).read()
@@ -238,7 +242,11 @@ for d in m["dependencies"]:
     label = EDGE_LABEL[d["relationship"]]
     if d["id"] == "MN-DEP-000005":
         label = "modern telling uses"  # modern re-dressing, not Euclid's wording
-    frac, ox, oy = EDGE_POS[(frm, to)]
+    # Cycle 13, Gemini Cycle 13 (d)2: a new dependency edge has no
+    # tuned position — .get() falls back to the centred default
+    # (0.5, 0, -10) instead of raising KeyError, so admitting a
+    # theorem can never break the build here.
+    frac, ox, oy = EDGE_POS.get((frm, to), (0.5, 0, -10))
     edge_lines.append(f'  ["{frm}","{to}","{label}",{frac},{ox},{oy}],')
 edges_js = "var EDGES = [\n" + "\n".join(edge_lines)[:-1] + "\n];"
 patch_block(r"var EDGES = \[", "var POS =", edges_js + "\n", "EDGES")
@@ -262,10 +270,31 @@ short_js = "var SHORT_LABEL = " + json.dumps(short, ensure_ascii=False) + ";"
 # Idempotent: the v5 export already carries the model-generated form.
 patch_once_idempotent('var SHORT_LABEL = { sum:"Sum of the First n Numbers" };', short_js, "SHORT_LABEL")
 
-# ---- 6. LEVELS visit lists: legacy ids -> MN ids (graph uses legacy keys) ----
-# LEVELS live in the PROOFS-derived section; visit arrays use legacy ids.
-# They are correct as-is (render uses p.id = legacy id). No change needed,
-# but assert all four legacy ids still appear in LEVELS.
+# ---- 6. LEVELS visit lists: derived from model["pathways"] ----
+# The template's LEVELS entries carry pedagogical copy (name/lede/
+# skills/scaffold) that is NOT in the model — only the visit arrays
+# are derived: pathway.steps (MN-THM ids, in order) -> legacy ids,
+# matched to the LEVELS entry with the same n. Admitting a theorem
+# into a pathway updates the page with no template edit.
+# Cycle 13, Gemini Cycle 13 (d)3: the old step only asserted the
+# legacy ids were present, so a new theorem needed a hand-edited
+# template (the Cycle 12 dummy-5th-theorem break test had to patch
+# the scratch template's visit array by hand). A pathway level with
+# no LEVELS entry in the template fails loudly here — a genuinely
+# new level needs template copy (name/lede/skills/scaffold), which
+# is a template concern, not a silent omission.
+for _pth in sorted(m["pathways"], key=lambda p: p["level"]):
+    _visit = [LEGACY[s] for s in _pth["steps"]]
+    _pat = re.compile(r"(\{ n:%d,.*?visit:)\[[^\]]*\]"
+                       % _pth["level"], re.S)
+    html, _n = _pat.subn(
+        lambda _mo: _mo.group(1) + json.dumps(_visit, ensure_ascii=False,
+                                              separators=(",", ":")),
+        html, count=1)
+    assert _n == 1, (f"LEVELS entry n={_pth['level']} not found exactly "
+                     f"once in the template")
+# Cross-check: every theorem legacy id now appears in some visit array
+# (the R8 suite check asserts the same from the built page).
 for legacy in LEGACY.values():
     assert f'"{legacy}"' in html, f"LEVELS missing legacy id {legacy}"
 

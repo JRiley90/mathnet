@@ -320,7 +320,12 @@ logs use the v2.0 labels; nothing in this backlog certifies itself.)
   live; `test_model.py` still passes.
 
 ## MN-BL-07 — Model the unmodelled dependencies (or flag them properly)
-- **Status:** todo
+- **Status:** done (partial) — Cycle 13: unique factorisation CLOSED
+  (FTA admitted as MN-THM-000005; the dependency is now the traced
+  theorem→theorem edge MN-DEP-000011, sqrt2 -> fta). Book VI similarity
+  theory (MN-PRF-000012, Pythagoras) is STILL unmodelled — that half
+  of this item remains open. Concept nodes are still not spec §3.1
+  entities (frozen spec has no concept type).
 - **Problem:** Two dependencies are flagged in the model but are NOT
   records: unique factorisation (used by MN-PRF-000006, √2) and Book VI
   similarity theory (used by MN-PRF-000012, Pythagoras). The ancestry
@@ -357,8 +362,18 @@ logs use the v2.0 labels; nothing in this backlog certifies itself.)
   trapped focus; contrast ratios recorded; fixes re-tested.
 
 ## MN-BL-09 — Add a 5th theorem to the collection
-- **Status:** deferred — Gemini Brief 002 challenge: pipeline/tests
-  first (MN-BL-01/02), then growth
+- **Status:** done — Cycle 13: Fundamental Theorem of Arithmetic
+  admitted as MN-THM-000005 (Wave 1, FTA first, per Jake's Growth
+  Directive), via the full Admission Checklist: ≥2 independent source
+  parties verified live (Gauss §16, Euclid VII.30 + IX.14, Mathlib),
+  Mathlib declaration Nat.primeFactorsList_unique (Factors.lean:168)
+  at the pinned rev, Lean pipeline PASS (23 checks), MN-VRF-000007
+  minted. Honest limit, unchanged from the other four theorems:
+  human_review_status is "unreviewed" — no human specialist has
+  reviewed the admission; the bar met is established literature +
+  Lean verification + two-source rule, per the Directive.
+- **(Previous status, kept for the record:** deferred — Gemini Brief
+  002 challenge: pipeline/tests first (MN-BL-01/02), then growth)
 - **Problem:** 4 theorems is small next to ProofWiki's thousands; but
   small-and-fully-traceable is the stated advantage, and every new
   record must independently meet the admission bar (established
@@ -392,7 +407,10 @@ logs use the v2.0 labels; nothing in this backlog certifies itself.)
   two-source rule holds for the new label; Lean run recorded if claimed.
 
 ## MN-BL-10 — Levels 4–6 learning pathways
-- **Status:** blocked — no admitted Level 4–6 material exists yet
+- **Status:** todo — unblocked by MN-BL-09 in Cycle 13 (FTA admitted),
+  not started. FTA is Level 3, so no Level 4–6 material exists yet.
+- **(Previous status, kept for the record:** blocked — no admitted
+  Level 4–6 material exists yet)
 - **Problem:** Pathways exist only for Levels 1–3 (MN-PTH-000001–
   000003). Levels 4–6 are in the frozen spec (§7) but have no content,
   and no pathway may point at unadmitted material.

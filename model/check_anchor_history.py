@@ -279,6 +279,12 @@ def main(argv):
     # hashes must survive as a prefix of the head hashes. A base
     # anchor that predates the Cycle 12 pins has no such field, so
     # the check is skipped for that transition only.
+    # Cycle 13, Gemini Cycle 13 (b): the old guard skipped the
+    # prefix check whenever EITHER side was not a list — so a
+    # commit that REMOVES tombstone_hashes from the anchor (or
+    # sets it to null) silently skipped Rule 4 entirely. A base
+    # that pins hashes while the head carries none is now an
+    # explicit failure, not a skip.
     base_hashes = base_anchor.get("tombstone_hashes")
     head_hashes = head_anchor.get("tombstone_hashes")
     if isinstance(base_hashes, list) and isinstance(head_hashes, list):
@@ -287,6 +293,11 @@ def main(argv):
                          "not start with the BASE hashes — a tombstone "
                          "was swapped or removed; tombstones are "
                          "append-only")
+    elif isinstance(base_hashes, list):
+        fails.append("tombstone_hashes missing in HEAD anchor: the BASE "
+                     "anchor pins per-tombstone hashes but the HEAD "
+                     "anchor carries none (removed or null) — a "
+                     "tombstone deletion must fail, never skip Rule 4")
 
     print(f"base={base_ref} model_changed={model_changed} "
           f"anchor_changed={anchor_changed} "

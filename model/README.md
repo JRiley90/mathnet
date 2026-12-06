@@ -9,7 +9,7 @@ this. Frozen spec: `../02-technical-specification.md` (§3.1–§3.2) — NOT am
 
 | File | What it is |
 |---|---|
-| `mathnet-model-v1.json` | The model. 4 theorems, 12 proofs, 5 formal proofs, 6 verification runs, 8 dependencies, 12 sources, 4 contributors, 1 AI agent, 5 concepts, 3 pathways. |
+| `mathnet-model-v1.json` | The model. 5 theorems, 13 proofs, 6 formal proofs, 7 verification runs, 11 dependencies, 18 sources, 5 contributors, 1 AI agent, 5 concepts, 3 pathways. |
 | `build_prototype.py` | Generator. Reads the model, uses the on-disk export (`workspace/your_files/mathnet-mathematical-intelligence-network/mathnet-mathematical-intelligence-network.html`, currently v5 content) as template, writes `generated-prototype-v8.html`. Most patches are idempotent (skip if already applied) so the generator can be re-run against its own earlier output; the data-block patches regenerate from the model every run. Every non-idempotent patch must match exactly once or the build FAILS. |
 | `generated-prototype-v8.html` | Generated prototype (75,028 bytes, SHA-256 `aa1d74c80819fdd8d0ca5e11af86fba88f2ce5a96d429b16967cb3f26ef50db4`). JS syntax-checked; data-level runtime checks pass (see below). Build v8: footer surfaces the latest Lean verification re-run from `lean-test/runs/latest.json` (spec §4.5, Cycle 4). Diff v7→v8 is the footer latest-run line only. |
 | `generated-prototype-v7.html` | Previous generated prototype (74,724 bytes, SHA-256 `69b97e71…c8c0a10`), kept for the v7→v8 diff. |
@@ -61,9 +61,11 @@ Pythagoras 3.
 - Concept nodes (c-prime, c-div, c-contra, c-induct, c-right) are
   definition/method nodes, NOT spec §3.1 entities — the frozen spec has
   no concept type. Recorded as a gap.
-- Unmodelled dependencies flagged in the model: unique factorisation
-  (MN-PRF-000006) and Book VI similarity theory (MN-PRF-000012) are NOT
-  records in the collection.
+- Unmodelled dependencies flagged in the model: Book VI similarity
+  theory (MN-PRF-000012) is NOT a record in the collection. Unique
+  factorisation (MN-PRF-000006) was unmodelled until Cycle 13, when
+  FTA was admitted as MN-THM-000005 and the dependency became the
+  theorem→theorem edge MN-DEP-000011 (sqrt2 -> fta) — closed.
 - MN-DEP-000005 (primes ↔ proof by contradiction) is
   `inferred_from_source`, not `traced` — the contradiction framing is a
   modern textbook re-dressing, not Euclid's wording.
@@ -78,7 +80,7 @@ Pythagoras 3.
 
 ## Verification (5 Dec 2026)
 
-- `python3 query_model.py` — QUERY OK: 4 theorems, 8 edges, 1 theorem→theorem.
+- `python3 query_model.py` — QUERY OK: 5 theorems, 11 edges, 2 theorem→theorem.
 - `python3 test_model.py` — ALL TESTS PASS (T1–T8, incl. two-source rule,
   referential integrity, axiom audit, NQE exclusion).
 - Generator output: JS syntax valid (`node --check`); Node data-level

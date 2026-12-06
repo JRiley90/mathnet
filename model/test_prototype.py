@@ -7,7 +7,7 @@ restoration behaviour, or how the page renders (that is MN-BL-03,
 blocked — it needs a browser task). R5/R6/R6b are code-presence
 checks, honestly labelled as such. Run against a generated prototype:
 
-  python3 test_prototype.py [generated-prototype-v12.html] [mathnet-model-v1.json]
+  python3 test_prototype.py [generated-prototype-v13.html] [mathnet-model-v1.json]
 
 Exit 0 only if every check passes; exit 1 otherwise, with the failing
 check named. No model file, prototype HTML or GitHub state is changed
@@ -83,7 +83,7 @@ _HERE = Path(__file__).resolve().parent
 # root and died with "cannot read html/model". The defaults are now
 # resolved from this file's own location, so the suite works from
 # ANY working directory.
-HTML = sys.argv[1] if len(sys.argv) > 1 else str(_HERE / "generated-prototype-v12.html")
+HTML = sys.argv[1] if len(sys.argv) > 1 else str(_HERE / "generated-prototype-v13.html")
 MODEL = sys.argv[2] if len(sys.argv) > 2 else str(_HERE / "mathnet-model-v1.json")
 
 DIM_LABELS = [
@@ -207,8 +207,15 @@ try:
           len(edges) == len(model["dependencies"]) and not unresolved,
           f"{len(edges)} edges in page, {len(model['dependencies'])} in model, "
           f"unresolved={unresolved}")
+    # Cycle 13, Gemini Cycle 13 (d)1: the count was `== 1` until
+    # Cycle 13 — but admitting FTA adds a second theorem→theorem
+    # edge (sqrt2 -> fta), so the count is now 2 and the old
+    # equality would fail the suite on a lawful admission. The
+    # Cycle 12 log §1 Finding 6 wrongly claimed this had already
+    # been changed to >= 1; the file still had == 1 — the log was
+    # wrong, the file is the truth, and this is the correction.
     check("R3b theorem->theorem edge sqrt2 -> pythagoras present",
-          tt_present and len(tt_model) == 1,
+          tt_present and len(tt_model) >= 1,
           f"model theorem->theorem edges={len(tt_model)}")
 
     # --- R4: evidence 5 rows per proof, labels + values match the model ---

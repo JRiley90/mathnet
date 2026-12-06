@@ -1,4 +1,4 @@
--- MATHNET Dimension 3 (strong path): Lean verification of four classical theorems
+-- MATHNET Dimension 3 (strong path): Lean verification of five classical theorems
 -- Project: leantest, Mathlib v4.36.0 (rev fc4f59e577feb1a4956671bc04ac18aaaf8cd842)
 -- Each `example` below is proved by `exact` applied to the exact Mathlib
 -- declaration named in the comment, so the Lean kernel must resolve and
@@ -16,6 +16,7 @@
 -- strength — the kernel still checks each `example` against the exact
 -- Mathlib declaration named in its comment.
 import Mathlib.Data.Nat.PrimeFin
+import Mathlib.Data.Nat.Factors
 import Mathlib.NumberTheory.Real.Irrational
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Analysis.InnerProductSpace.Basic
@@ -74,9 +75,26 @@ example {𝕜 E : Type*} [RCLike 𝕜] [SeminormedAddCommGroup E] [InnerProductS
     ‖x + y‖ * ‖x + y‖ = ‖x‖ * ‖x‖ + ‖y‖ * ‖y‖ :=
   norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero x y h
 
+/-- 5. Fundamental theorem of arithmetic (unique prime factorisation):
+    any list of primes multiplying to n is a permutation of n's own
+    prime-factor list — so every whole number factors into primes in
+    exactly one way, up to order.
+    Mathlib declaration: `Nat.primeFactorsList_unique`
+    Source: Mathlib/Data/Nat/Factors.lean, line 168 (verified
+    6 Dec 2026 against rev fc4f59e; the doc comment above it reads
+    "**Fundamental theorem of arithmetic**").
+    (The statement is written with `List.Perm` spelled out: `~` is
+    the same relation, but the explicit form leaves no notation
+    to resolve.) -/
+example {n : ℕ} {l : List ℕ} (h₁ : List.prod l = n)
+    (h₂ : ∀ p ∈ l, Nat.Prime p) :
+    List.Perm l (Nat.primeFactorsList n) :=
+  Nat.primeFactorsList_unique h₁ h₂
+
 -- Axiom cleanliness audit (each must report only standard axioms, no sorryAx).
 #print axioms Nat.infinite_setOfPred_prime
 #print axioms irrational_sqrt_two
 #print axioms Finset.sum_range_id
 #print axioms EuclideanGeometry.dist_sq_eq_dist_sq_add_dist_sq_iff_angle_eq_pi_div_two
 #print axioms norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero
+#print axioms Nat.primeFactorsList_unique

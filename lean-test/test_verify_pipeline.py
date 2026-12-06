@@ -69,6 +69,8 @@ class TestParseAxioms(unittest.TestCase):
             "depends on axioms: [propext,\nClassical.choice, Quot.sound]\n"
             "'norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero' depends on "
             "axioms: [propext, Classical.choice, Quot.sound]\n"
+            "'Nat.primeFactorsList_unique' depends on axioms: [propext,\n"
+            "Classical.choice, Quot.sound]\n"
         )
         result = parse_axioms(out)
         self.assertEqual(set(result), set(EXPECTED_DECLS))
