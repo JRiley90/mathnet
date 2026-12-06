@@ -1,0 +1,25 @@
+PASS frac reduces
+PASS frac negative den
+PASS fracAdd
+PASS fracPow
+PASS decimal 1/3
+PASS decimal 2/3 rounds
+PASS decimal 1/2 exact
+PASS decimal 22/7
+PASS decimal carry
+PASS decimal negative
+PASS geom partial == closed form (5 ratios x n=1..20)
+PASS geom S_5 r=1/2 = 31/16
+PASS geom limit r=1/2 = 2
+PASS geom limit r=2/3 = 3
+PASS geom limit r=-1/2 = 2/3
+PASS S_20 < 2 exactly
+PASS cantor anti-diagonal differs (exhaustive 3x3)
+PASS cantor example
+PASS pi(10)=4
+PASS pi(100)=25
+PASS pi(200)=46
+PASS sieve marks 29 prime, 27 not
+PASS sieve 0,1 not prime
+
+23 PASS, 0 FAIL

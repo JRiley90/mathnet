@@ -1,0 +1,62 @@
+PASS fixture: 21 theorems incl. Wilson/CRT/Euler
+PASS fixture: Bézout direct dependents are Euclid/Wilson/CRT/Euler
+PASS live phrasing -> dependents (not search)
+PASS live phrasing names Euclid + Wilson + CRT + Euler
+PASS live phrasing links all four dependents
+PASS live phrasing cites Bézout + dep records
+PASS FTA plural phrasing -> dependents
+PASS FTA plural phrasing includes Irrationality of √2
+PASS plural form: which theorems depend on bezout
+PASS plural form: what theorems depend on bezout
+PASS plural form: which results depend on bezout
+PASS plural form: what results depend on bezout
+PASS plural form: which theorems use bezout
+PASS plural form: which results use bezout
+PASS plural form: what theorems use bezout
+PASS plural form: what results use bezout
+PASS plural form: which theorems rely on bezout
+PASS plural form: what theorems rely on bezout
+PASS singular/legacy form: what depends on bezout
+PASS singular/legacy form: what uses bezout
+PASS singular/legacy form: what theorems depends on bezout
+PASS singular/legacy form: what theorems uses bezout
+PASS singular/legacy form: what is built on bezout
+PASS singular/legacy form: what rests on bezout
+PASS singular/legacy form: dependents of bezout
+PASS singular/legacy form: which results rely on bezout
+PASS no shadowing (dependencies): what does bezout depend on
+PASS no shadowing (dependencies): What does the Fundamental Theorem of Arithmetic depend on?
+PASS no shadowing (dependencies): what does euclid-lemma rely on
+PASS no shadowing (dependencies): what fta depends on
+PASS trailing ! still dispatches to dependents
+PASS gibberish -> refusal
+PASS refusal string byte-identical
+PASS plural form, unknown target -> refusal (not search)
+PASS plural use form, unknown target -> refusal
+PASS live phrasing answer deterministic
+PASS firstVisibleHit exported
+PASS firstVisibleHit: first hit when all visible (map)
+PASS firstVisibleHit: skips hidden first hit
+PASS firstVisibleHit: skips multiple hidden hits
+PASS firstVisibleHit: null when none visible (empty map)
+PASS firstVisibleHit: null when visible set lacks every hit
+PASS firstVisibleHit: null for empty hits
+PASS firstVisibleHit: null for missing hits
+PASS firstVisibleHit: Set visibleIds works
+PASS firstVisibleHit: array visibleIds works
+PASS firstVisibleHit: null visibleIds = unrestricted (first hit)
+PASS firstVisibleHit: returns the hit object itself
+PASS firstVisibleHit: visible concept hit is pickable
+PASS firstVisibleHit: bare string hits tolerated
+PASS integration: 'prime' search returns hits to filter
+PASS integration: first hit filtered out -> second hit picked
+PASS integration: everything filtered out -> null
+PASS integration: all hits visible -> top hit picked
+PASS wiring: Enter uses firstVisibleHit(hits, currentVisibleIds())
+PASS wiring: old focusNode(hits[0].id) gone
+PASS wiring: focus goes to the picked target
+PASS wiring: no visible target -> no focus call (guard return)
+PASS wiring: currentVisibleIds + visibleIdSetFor defined
+PASS wiring: expandFieldsFor typeof-guarded, before focusing
+
+60 PASS, 0 FAIL

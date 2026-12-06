@@ -1,0 +1,34 @@
+FAIL A1 counter correct pre-init (no 'Showing 0') :: counter=Showing 0 of 26 theorems
+FAIL A1b wiring defines onClusterChange :: undefined
+FAIL A2 onClusterChange fired on layout load :: calls=0
+FAIL A2 counter correct after init, no interaction :: counter=Showing 0 of 26 theorems
+FAIL A3 clusters container connected to document :: absent
+FAIL A3 one chip per field :: chips=0 fields=6
+FAIL A3 chip counts sum to theorem total :: sum=0
+PASS A3 all chips expanded by default
+PASS A4 mirror lists every node after init
+FAIL A5 Number theory chip exists to click :: chip absent (container disconnected?)
+FAIL A5 chip toggle fires onClusterChange :: calls 0 -> 0
+FAIL A5 counter refreshes immediately on chip toggle :: counter=Showing 0 of 26 theorems
+FAIL A5 chip pressed state :: 
+FAIL A5 mirror swaps collapsed theorems for one pill :: mirror=33 pills=0
+FAIL A6 search auto-expands collapsed cluster :: 
+PASS A6 counter shows search state
+PASS A6 mirror contains the hit
+PASS A6 clearing search restores full counter
+PASS A7 filter counter
+FAIL A7 chip visible-count follows filter :: chip absent
+PASS A7 clearing filter restores counter
+FAIL A8 pill present before expand :: 
+FAIL A8 pill click expands + counter refreshes :: counter=Showing 26 of 26 theorems
+FAIL B1 counter honest pre-init with hidden stage :: counter=Showing 0 of 26 theorems
+FAIL B2 counter honest while layout deferred :: counter=Showing 0 of 26 theorems
+PASS B2 no connected chips while stage has no size
+FAIL B3 layout completion fires onClusterChange :: calls=0
+FAIL B3 chips connected after stage gains size :: chips=0
+FAIL B3 counter + mirror consistent after deferred layout :: counter=Showing 0 of 26 theorems
+FAIL C1 narrow counter correct pre-init :: counter=Showing 0 of 26 theorems
+FAIL C2 narrow counter + chips after init :: counter=Showing 0 of 26 theorems chips=0
+FAIL C3 narrow collapse refreshes counter :: counter=Showing 0 of 26 theorems
+
+RESULT: 8 passed, 24 failed

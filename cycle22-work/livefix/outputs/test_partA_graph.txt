@@ -1,0 +1,31 @@
+PASS focusHighlight: visible node highlights itself
+PASS focusHighlight: filtered-out node gets no ring
+PASS focusHighlight: unknown id -> null
+PASS focusHighlight: no focus -> null
+PASS focusRingSpec theorem: double ring outside core
+PASS focusRingSpec concept: ring outside concept core
+PASS focusRingSpec: missing coreR falls back
+PASS ensureVisible: centred node -> null
+PASS ensureVisible: edge node -> camera move
+PASS ensureVisible: moved view centres the node
+PASS ensureVisible: zoom preserved on move
+PASS visibleBox all: spans every node + pad
+PASS visibleBox single: node + pad
+PASS visibleBox none visible -> null
+PASS fitViewToBox single node: centred
+PASS fitViewToBox: zoom clamped to kMax
+PASS fitViewToBox: zoom clamped to kMin
+PASS fitViewToBox exact: k=2 centred at origin corner
+PASS refit to subset zooms in vs fit-all
+PASS drawDecision: real size draws
+PASS drawDecision: zero width defers
+PASS drawDecision: zero height defers
+PASS drawDecision: 0x0 defers
+PASS scheduler: first schedule accepted
+PASS scheduler: pending while frame outstanding
+PASS scheduler: second schedule coalesced
+PASS scheduler: exactly one draw after frame
+PASS scheduler: schedule again after frame
+PASS scheduler: second frame draws again
+
+29 PASS, 0 FAIL

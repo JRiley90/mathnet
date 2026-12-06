@@ -1,0 +1,49 @@
+PASS fixture: FTA has recorded prerequisites
+PASS deps form: What does the Fundamental Theorem of Arithmetic depend on?
+PASS deps form: What does the Fundamental Theorem of Arithmetic depend on
+PASS deps form: what does fta depend on
+PASS deps form: what does FTA rely on?
+PASS deps form: on what does fta depend
+PASS deps form: what fta depends on
+PASS deps form: prerequisites of fta
+PASS deps form: prerequisites for the Fundamental Theorem of Arithmetic
+PASS deps form: what are the prerequisites of fta?
+PASS deps form: dependencies of fta
+PASS deps form: what is fta built on
+PASS deps form: what is the Fundamental Theorem of Arithmetic based on?
+PASS deps form: what does MN-THM-000005 depend on
+PASS deps form: what does unique factorisation depend on
+PASS placeholder example is dependencies, not search/refusal
+PASS placeholder answer links the proof page
+PASS dependents form: what uses fta
+PASS dependents form: what depends on fta
+PASS dependents form: what depends on the Fundamental Theorem of Arithmetic?
+PASS dependents form: which theorems use fta
+PASS dependents form: what is built on fta
+PASS dependents form: what rests on fta
+PASS dependents form: dependents of fta
+PASS dependents form: what uses MN-THM-000005
+PASS dependents of a concept
+PASS no-dependents stated honestly
+PASS unknown deps target -> verbatim refusal
+PASS refusal text unchanged
+PASS refusal lists new catalogue forms
+PASS explain with ? still explains
+PASS foundational with ? still works
+PASS deps answer deterministic
+PASS search: empty query -> []
+PASS search: whitespace -> []
+PASS search: stopwords only -> []
+PASS search 'prime': primes theorem first
+PASS search 'prime': concept c-prime matched by label
+PASS search 'euclid' (person): euclid-lemma best match
+PASS search matches people via author field
+PASS search 'geometry' (field): geometry theorems hit
+PASS search by MN id: cantor first
+PASS search synonym: fta first
+PASS search statement/plain text: pythagoras hit
+PASS search nonsense -> []
+PASS search deterministic
+PASS search scores sorted desc
+
+47 PASS, 0 FAIL

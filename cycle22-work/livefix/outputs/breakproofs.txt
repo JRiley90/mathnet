@@ -1,0 +1,25 @@
+PASS BP-1 M1 toggle-refresh removal caught
+PASS BP-1 M2 re-attach removal caught
+PASS BP-1 M3 readiness removal caught (counter 0 returns)
+PASS BP-1 M4 loadLayout notification removal caught
+PASS BP-1 M5 callback removal caught
+PASS BP-1 control: fixed HTML passes harness :: RESULT: 32 passed, 0 failed
+PASS BP-2 core dot-form docs URL caught by R22 :: FAIL R22 View-in-Lean links pinned + Lean Centre queue — MN-FML-000026: slash-form docs link absent (https://leanprover-community.github.io/mathlib4_docs/Init/Data/Nat/Div/Basic.html#Nat.div_add_mod);
+PASS BP-2 Mathlib dot-form docs URL caught by R22 :: FAIL R22 View-in-Lean links pinned + Lean Centre queue — MN-FML-000006: slash-form docs link absent (https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Factors.html#Nat.primeFactors
+PASS BP-2 control: fixed HTML passes R22 :: PASS R22 View-in-Lean links pinned + Lean Centre queue — 30 queue rows, all permalinks pinned
+PASS BP-3 R2 bans 'Theorem 8.' :: FAIL R2 0 quarantine matches (NQE / Theorem 8.7 / Jensen stability / Theorem 8 / Nonlinear Quantum Extensions / Thm 8.7, regex-scoped) — counts={'\\bNQE\\b': 0, 'Theorem\\s+8\\.7\\b': 0, 'Jensen\\s+st
+PASS BP-3 R2 bans 'Theorem 8.7' :: FAIL R2 0 quarantine matches (NQE / Theorem 8.7 / Jensen stability / Theorem 8 / Nonlinear Quantum Extensions / Thm 8.7, regex-scoped) — counts={'\\bNQE\\b': 0, 'Theorem\\s+8\\.7\\b': 1, 'Jensen\\s+st
+PASS BP-3 R2 passes 'Theorem 8.3' :: PASS R2 0 quarantine matches (NQE / Theorem 8.7 / Jensen stability / Theorem 8 / Nonlinear Quantum Extensions / Thm 8.7, regex-scoped) — counts={'\\bNQE\\b': 0, 'Theorem\\s+8\\.7\\b': 0, 'Jensen\\s+st
+PASS BP-3 R2 passes 'Theorem 81' :: PASS R2 0 quarantine matches (NQE / Theorem 8.7 / Jensen stability / Theorem 8 / Nonlinear Quantum Extensions / Thm 8.7, regex-scoped) — counts={'\\bNQE\\b': 0, 'Theorem\\s+8\\.7\\b': 0, 'Jensen\\s+st
+PASS BP-4 T1 adjacency-across-concept: old T18b passed it (bypass proven) :: PASS T18b guided-path adjacency is edge-backed or motivates
+PASS BP-4 T1 adjacency-across-concept: new T18b fails it :: FAIL T18b guided-path adjacency is edge-backed or motivates — MN-GP-000002 steps: adjacent theorems MN-THM-000022 -> MN-THM-000007 have no dependency edge and no motivates marker
+PASS BP-4 T2 unbacked concept bridge caught :: FAIL T18b guided-path adjacency is edge-backed or motivates — MN-GP-000001 steps: concept step 'c-cont' is not a prerequisite concept of MN-THM-000002 (no theorem->concept edge)
+PASS BP-4 T3 trailing concept caught :: FAIL T18b guided-path adjacency is edge-backed or motivates — MN-GP-000003 steps: trailing concept step(s) ['c-prime'] not followed by a theorem that uses them
+PASS BP-4 T4 direct adjacency swap caught :: FAIL T18b guided-path adjacency is edge-backed or motivates — MN-GP-000002 steps: adjacent theorems MN-THM-000023 -> MN-THM-000006 have no dependency edge and no motivates marker; MN-GP-000002 steps: 
+PASS BP-4 control: canonical model passes T18b :: PASS T18b guided-path adjacency is edge-backed or motivates
+PASS BP-5 renamed callback caught by R27 :: FAIL R27 Cycle 22 live-fix init-order counter/cluster refresh contract — wiring cluster-change callback: 'window.onClusterChange = function' absent; graph_wiring.js not embedded verbatim in shipped HT
+PASS BP-5 removed call site caught by R27 (count) :: FAIL R27 Cycle 22 live-fix init-order counter/cluster refresh contract — cb.clusterChange() call sites 3 != 4 (loadLayout/applyVisibility/setFieldCollapsed/expandFieldsFor); graph_v2.js not embedded v
+PASS BP-5 control: fixed HTML passes R27 :: PASS R27 Cycle 22 live-fix init-order counter/cluster refresh contract — counter/chips/mirror consistent pre+post init, 
+PASS Canonical files SHA-unchanged by break-proofs
+
+BREAK-PROOFS: 23/23 as expected

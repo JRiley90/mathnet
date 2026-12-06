@@ -1,0 +1,76 @@
+PASS pills: nothing collapsed -> no pills
+PASS pills: null collapsed -> no pills
+PASS pills: one pill for collapsed NT
+PASS pills: count = visible theorems in field (3)
+PASS pills: ids sorted, concepts excluded
+PASS pills: centroid is the mean of member positions
+PASS pills: two collapsed fields -> two pills sorted by field
+PASS pills: concept with field Geometry is NOT in the Geo pill
+PASS pills: filter-hidden theorems leave count + centroid
+PASS pills: collapsed field with zero visible theorems -> no pill
+PASS drawVisible: visible + expanded -> drawn
+PASS drawVisible: visible + collapsed theorem -> hidden
+PASS drawVisible: concept in a collapsed-named field still drawn
+PASS drawVisible: filter-hidden stays hidden when expanded
+PASS drawVisible: unknown id -> false
+PASS drawVisibleSet: NT collapsed leaves Geo + concepts
+PASS drawVisibleSet: default equals all nodes
+PASS mirror: collapsed theorems absent, pill present once
+PASS mirror: concepts unaffected by collapse
+PASS mirror: nothing collapsed == mirrorIds membership
+PASS mirror: filtered mirror keeps pill count honest
+PASS mirrorIds: old signature still filters (regression)
+PASS counter: hidden count = pill counts summed
+PASS counter: summary arithmetic (visible/drawn/hidden)
+PASS counter: filtered summary counts visible only
+PASS fieldList: totals + visible per field, sorted
+PASS toggleCollapsed: adds field, input unmutated
+PASS toggleCollapsed: off removes the field
+PASS expandFields: removes listed fields, input unmutated
+PASS expandFor: hit in collapsed field expands it
+PASS expandFor: hits across fields -> both, sorted
+PASS expandFor: expanded-field hit -> nothing
+PASS expandFor: concept hit never expands
+PASS expandFor: unknown/empty ids ignored
+PASS chainAutoExpand: selected in collapsed field expands
+PASS chainAutoExpand: hover in collapsed field expands
+PASS chainAutoExpand: expanded selection -> no-op
+PASS collapseSideEffects: selection+focus inside clear, hover kept
+PASS collapseSideEffects: outside selection/focus untouched
+PASS pillText: field + count (plural + singular)
+PASS pillAriaLabel: exact accessible name
+PASS pillAriaLabel: singular theorem
+PASS pillRect: centred on centroid, min width honoured
+PASS hitTestPill: centre hits, far point misses
+PASS hitTestPill: nearest pill wins on overlap
+PASS pillFocusHighlight: known field -> pill, else null
+PASS endpoints: plain edge resolves to node positions
+PASS endpoints: collapsed endpoint resolves to pill centre
+PASS endpoints: two collapsed fields -> pill to pill
+PASS endpoints: same-pill edge is internal
+PASS endpoints: unresolvable endpoint -> null
+PASS endpoints: resolution works via pills[].ids without meta
+PASS bundles: Geo->NT collapses to one pill->pill bundle x2
+PASS bundles: internal edges excluded (NT x2 + Geo x1 gone)
+PASS bundles: theorem->concept aggregates to pill->concept
+PASS bundles: nothing collapsed -> every edge plain, count 1
+PASS bundles: filter-hidden edges excluded
+PASS bundles: aggregated control point is finite + clamped
+PASS chainPills: pill touching the chain is flagged
+PASS focus: collapsed node gets no ring (drawn-set composition)
+PASS drawnBox: no collapse == visibleBox
+PASS drawnBox: pill rect extends the box past node centres
+PASS drawnBox: nothing drawn -> null
+PASS defer: drawDecision(0,0) defers
+PASS defer: action queues no frame, marks redraw pending
+PASS defer: zero-size draws queue no rAF frame
+PASS defer: needsRedraw records the debt
+PASS defer: observer reschedule queues exactly one frame
+PASS defer: queued frame runs the draw callback once
+PASS defer: a sized draw clears the redraw debt
+PASS defer: draw() body contains no scheduleDraw() call
+PASS defer: draw() applies drawDeferAction on the defer path
+PASS clusters: draw() paints pills + skips aggregated labels
+PASS api: source exposes the cluster API surface
+
+74 PASS, 0 FAIL

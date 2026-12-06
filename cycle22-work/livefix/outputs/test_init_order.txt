@@ -1,0 +1,34 @@
+PASS A1 counter correct pre-init (no 'Showing 0')
+PASS A1b wiring defines onClusterChange
+PASS A2 onClusterChange fired on layout load
+PASS A2 counter correct after init, no interaction
+PASS A3 clusters container connected to document
+PASS A3 one chip per field
+PASS A3 chip counts sum to theorem total
+PASS A3 all chips expanded by default
+PASS A4 mirror lists every node after init
+PASS A5 Number theory chip exists to click
+PASS A5 chip toggle fires onClusterChange
+PASS A5 counter refreshes immediately on chip toggle
+PASS A5 chip pressed state
+PASS A5 mirror swaps collapsed theorems for one pill
+PASS A6 search auto-expands collapsed cluster
+PASS A6 counter shows search state
+PASS A6 mirror contains the hit
+PASS A6 clearing search restores full counter
+PASS A7 filter counter
+PASS A7 chip visible-count follows filter
+PASS A7 clearing filter restores counter
+PASS A8 pill present before expand
+PASS A8 pill click expands + counter refreshes
+PASS B1 counter honest pre-init with hidden stage
+PASS B2 counter honest while layout deferred
+PASS B2 no connected chips while stage has no size
+PASS B3 layout completion fires onClusterChange
+PASS B3 chips connected after stage gains size
+PASS B3 counter + mirror consistent after deferred layout
+PASS C1 narrow counter correct pre-init
+PASS C2 narrow counter + chips after init
+PASS C3 narrow collapse refreshes counter
+
+RESULT: 32 passed, 0 failed
