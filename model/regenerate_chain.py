@@ -89,7 +89,12 @@ ANCHOR_PATH = HERE / "chain-anchor.json"
 
 CHAIN_COLLECTIONS = ("theorems", "proofs", "formal_proofs",
                      "verification_runs", "sources", "dependencies",
-                     "contributors", "pathways", "concepts", "ai_agents")
+                     "contributors", "pathways", "concepts", "ai_agents",
+                     # Cycle 20: guided paths join the chain as
+                     # the 11th collection (appended last, so the
+                     # Cycle 19 chain verifies unchanged under the
+                     # extended shape — model.get(key, []) = []).
+                     "guided_paths")
 # The Cycle 6 chain covered only these four collections; the
 # pre-regeneration check verifies the existing chain in its own
 # shape before extending it.
@@ -313,7 +318,7 @@ def verify_current_chain(model):
     Returns (ok, detail, shape)."""
     ok, detail = verify_chain(model, CHAIN_COLLECTIONS)
     if ok:
-        return ok, detail, "Cycle 8 (10 collections)"
+        return ok, detail, "Cycle 20 (11 collections)"
     ok, detail = verify_chain(model, CYCLE6_COLLECTIONS)
     return ok, detail, "Cycle 6 (4 collections)"
 

@@ -61,7 +61,7 @@
   .graph-stage:active{cursor:grabbing}
   .graph-stage svg{width:100%;height:100%;display:block}
   .edge{stroke:#8fa6ad;stroke-width:1;opacity:.55}
-  .edge-label{font-family:var(--mono);font-size:10.5px;fill:#9db8bf;letter-spacing:.04em;paint-order:stroke;stroke:#020304;stroke-width:4px;stroke-linejoin:round}
+  .edge-label{font-family:var(--mono);font-size:10.5px;fill:#9db8bf;letter-spacing:.04em;paint-order:stroke;stroke:#020304;stroke-width:4px;stroke-linejoin:round;pointer-events:none}
   .node{cursor:pointer}
   .node circle.core{fill:#0a1416;stroke:var(--silver);stroke-width:1.4}
   .node.theorem circle.core{stroke:var(--cyan);fill:#062a2e}
@@ -313,12 +313,14 @@
   .ai-src-line{font-size:.85rem}
   .flash{outline:2px solid var(--cyan);outline-offset:2px}
   @media (max-width:640px){
+    .tabs-inner{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}
+    .tab{flex:0 0 auto}
     .banzai-row{flex-direction:column}
     .speech-bubble::before{left:18px;top:-7px;transform:rotate(135deg)}
     .lab-card,.ai-card{padding:16px}
     .brand{gap:12px}
     .banzai-avatar{width:48px;height:48px}
-    .lab-card,.ai-card{scroll-margin-top:210px}
+    .lab-card,.ai-card{scroll-margin-top:180px}
   }
 </style>
 </head>
@@ -1709,7 +1711,7 @@ var EDGES = [
   ["c-div","sqrt2","uses",0.24,0,-1,"Aristotle, Prior Analytics, Book I, chapter 23 (41a26-27)","uses_definition"],
   ["c-contra","sqrt2","proved by",0.55,0,-5,"Aristotle, Prior Analytics, Book I, chapter 23 (41a26-27)","proves_using"],
   ["c-contra","primes","modern telling uses",0.42,0,0,"ProofWiki — Euclid, The Elements, Book IX","proves_using"],
-  ["c-induct","sum","proved by",0.96,0,-1,"The Sum of the First n Positive Integers (University of Texas at Austin course text)","proves_using"],
+  ["c-induct","sum","proved by",1.0,0,-25,"The Sum of the First n Positive Integers (University of Texas at Austin course text)","proves_using"],
   ["c-right","pythagoras","depends on",0.77,0,-1,"Euclid, Elements, Book I, Proposition 47","depends_on"],
   ["sqrt2","pythagoras","depends on",0.04,-80,76,"Corry — footnote on Aristotle on incommensurability (Heath's I.47 justification)","depends_on"],
   ["c-prime","fta","depends on",0.48,1,-1,"Gauss, Disquisitiones Arithmeticae, §16","depends_on"],
@@ -1719,13 +1721,13 @@ var EDGES = [
   ["euclid-lemma","bezout","proved by",0.2,1,-1,"ProofWiki — Bézout's Identity","proves_using"],
   ["c-div","bezout","uses",0.49,-1,-1,"University of Southampton MATH1001 Introduction to Number Theory — Theorem 3.16 Bézout's Identity","uses_definition"],
   ["fermat","euclid-lemma","proved by",0.6,1,0,"Keith Conrad (University of Connecticut) — Fermat's Little Theorem","proves_using"],
-  ["c-prime","fermat","depends on",0.02,-8,-12,"Wikipedia — Fermat's little theorem","depends_on"],
+  ["c-prime","fermat","depends on",0.14,-28,-46,"Wikipedia — Fermat's little theorem","depends_on"],
   ["c-div","fermat","uses",0.3,0,0,"Keith Conrad (University of Connecticut) — Fermat's Little Theorem","uses_definition"],
-  ["c-right","angle-sum","uses",0.76,-1,1,"Euclid, Elements, Book I, Proposition 32","uses_definition"],
+  ["c-right","angle-sum","uses",0.76,-27,-2,"Euclid, Elements, Book I, Proposition 32","uses_definition"],
   ["c-induct","geom-sum","proved by",0.76,-1,-2,"Strang & Herman, Calculus Volume 2 (OpenStax), §5.2 Infinite Series","proves_using"],
   ["c-contra","pigeonhole","proved by",0.45,-1,1,"Ilioaea, Logical Thinking through Discrete Mathematics, §6.3 The Pigeonhole Principle (University of Louisiana Pressbooks)","proves_using"],
-  ["c-induct","binomial","proved by",0.02,-60,52,"Wikipedia — Binomial theorem","proves_using"],
-  ["c-contra","cantor","proved by",0.96,0,0,"Cantor (1891), Ueber eine elementare Frage der Mannigfaltigkeitslehre, Jahresbericht der Deutschen Mathematiker-Vereinigung 1, 75–78","proves_using"]
+  ["c-induct","binomial","proved by",0.0,-62,88,"Wikipedia — Binomial theorem","proves_using"],
+  ["c-contra","cantor","proved by",0.78,34,-18,"Cantor (1891), Ueber eine elementare Frage der Mannigfaltigkeitslehre, Jahresbericht der Deutschen Mathematiker-Vereinigung 1, 75–78","proves_using"]
 ];
 var POS = {"primes": {"x": 289, "y": 124}, "sqrt2": {"x": 566, "y": 168}, "sum": {"x": 775, "y": 292}, "pythagoras": {"x": 313, "y": 441}, "fta": {"x": 463, "y": 406}, "euclid-lemma": {"x": 754, "y": 434}, "bezout": {"x": 555, "y": 302}, "fermat": {"x": 299, "y": 313}, "angle-sum": {"x": 106, "y": 431}, "geom-sum": {"x": 182, "y": 245}, "pigeonhole": {"x": 639, "y": 454}, "binomial": {"x": 703, "y": 141}, "cantor": {"x": 839, "y": 85}};
 var SHORT_LABEL = {"sum": "Sum of the First n Numbers"};
@@ -1835,6 +1837,9 @@ function renderGraph(){
   document.getElementById('graph-stage').classList.toggle('graph-zoomed', view.k > defaultView().k + 0.01);
   updateChainBanner();
   svg.appendChild(g);
+  var gEdges = document.createElementNS(NS,"g"); gEdges.setAttribute("class","g-edges"); g.appendChild(gEdges);
+  var gNodes = document.createElementNS(NS,"g"); gNodes.setAttribute("class","g-nodes"); g.appendChild(gNodes);
+  var gLabels = document.createElementNS(NS,"g"); gLabels.setAttribute("class","g-labels"); g.appendChild(gLabels);
   var fField = document.getElementById('filter-field').value;
   var fCheck = document.getElementById('filter-check').value;
   function proofVisible(p){
@@ -1862,19 +1867,19 @@ function renderGraph(){
     line.setAttribute("x1",a.x); line.setAttribute("y1",a.y);
     line.setAttribute("x2",b.x); line.setAttribute("y2",b.y);
     line.setAttribute("class","edge"+((visible[e[0]]&&visible[e[1]])?"":" dim")+(_chainEdge(e)?" chain":""));
-    g.appendChild(line);
+    gEdges.appendChild(line);
     var t=document.createElementNS(NS,"text");
     var ep = L.edgePos ? (L.edgePos[e[0]+"->"+e[1]] || [0.5,0,-10]) : [e[3],e[4],e[5]];
     var frac=(typeof ep[0]==="number")?ep[0]:0.5, ox=ep[1]||0, oy=(typeof ep[2]==="number")?ep[2]:-6;
     t.setAttribute("x", a.x+(b.x-a.x)*frac + ox); t.setAttribute("y", a.y+(b.y-a.y)*frac + oy);
     t.setAttribute("text-anchor","middle"); t.setAttribute("class","edge-label"+((visible[e[0]]&&visible[e[1]])?"":" dim")+(_chainEdge(e)?" chain":""));
-    t.textContent = (L.edgePos && NARROW_EDGE_LABEL[e[0]+"->"+e[1]]) || e[2]; g.appendChild(t);
+    t.textContent = (L.edgePos && NARROW_EDGE_LABEL[e[0]+"->"+e[1]]) || e[2]; gLabels.appendChild(t);
     var hit=document.createElementNS(NS,"line");
     hit.setAttribute("x1",a.x); hit.setAttribute("y1",a.y);
     hit.setAttribute("x2",b.x); hit.setAttribute("y2",b.y);
     hit.setAttribute("class","edge-hit");
     hit.addEventListener("click",function(ev){ ev.stopPropagation(); showEdgeInfo(e); });
-    g.appendChild(hit);
+    gEdges.appendChild(hit);
   });
   function drawNode(id,label,sub,isTheorem,isAI){
     var p=nodePos(id);
@@ -1909,7 +1914,7 @@ function renderGraph(){
       grp.addEventListener("mousedown",function(ev){ ev.stopPropagation(); startNodeDrag(ev, id); });
       grp.addEventListener("touchstart",function(ev){ if(ev.touches && ev.touches[0]){ ev.stopPropagation(); startNodeDrag(ev.touches[0], id); } },{passive:false});
     }
-    g.appendChild(grp);
+    gNodes.appendChild(grp);
   }
   CONCEPTS.forEach(function(c){ drawNode(c.id,c.label,c.sub,false,false); });
   PROOFS.forEach(function(p){

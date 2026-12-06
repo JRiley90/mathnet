@@ -1,4 +1,4 @@
--- MATHNET Dimension 3 (strong path): Lean verification of thirteen classical theorems
+-- MATHNET Dimension 3 (strong path): Lean verification of sixteen classical theorems
 -- Project: leantest, Mathlib v4.36.0 (rev fc4f59e577feb1a4956671bc04ac18aaaf8cd842)
 -- Each `example` below is proved by `exact` applied to the exact Mathlib
 -- declaration named in the comment, so the Lean kernel must resolve and
@@ -29,6 +29,10 @@ import Mathlib.Algebra.Field.GeomSum
 import Mathlib.Data.Fintype.Pigeonhole
 import Mathlib.Data.Nat.Choose.Sum
 import Mathlib.Logic.Function.Basic
+import Mathlib.Analysis.PSeries
+import Mathlib.Analysis.MeanInequalities
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Topology.Order.IntermediateValue
 
 open Finset
 
@@ -220,6 +224,66 @@ example {R : Type*} [CommSemiring R] (x y : R) (n : ℕ) :
 example {α : Type*} (f : α → Set α) : ¬ Function.Surjective f :=
   Function.cantor_surjective f
 
+/- Divergence of the Harmonic Series (MN-THM-000014): the harmonic
+    series ∑ 1/n does not converge — its partial sums grow without
+    bound even though the terms tend to 0.
+    Mathlib declaration: `Real.not_summable_one_div_natCast`
+    Source: Mathlib/Analysis/PSeries.lean, line 355 (verified
+    6 Dec 2026 against rev fc4f59e; doc comment: "Harmonic series
+    is not unconditionally summable."). The companion
+    `Real.tendsto_sum_range_one_div_nat_succ_atTop`, same file
+    line 359 (doc comment: "**Divergence of the Harmonic
+    Series**"), states the partial sums tend to atTop; it is NOT
+    the declaration used — `not_summable_one_div_natCast` is the
+    primary declaration because it states non-summability
+    directly, and the tendsto form is derived from it in
+    Mathlib's own proof. -/
+example : ¬ Summable (fun n => 1 / n : ℕ → ℝ) :=
+  Real.not_summable_one_div_natCast
+
+/- AM–GM Inequality (MN-THM-000015), classical two-variable form:
+    for non-negative a b, √(a * b) ≤ (a + b) / 2. Proved here from
+    the weighted two-variable declaration at weights 1/2, 1/2:
+    a^(1/2) * b^(1/2) ≤ (1/2) * a + (1/2) * b, with
+    `Real.sqrt_eq_rpow` (√x = x^(1/2), Mathlib/Analysis/
+    SpecialFunctions/Pow/Real.lean, line 990) and `Real.mul_rpow`
+    ((x * y) ^ z = x ^ z * y ^ z for 0 ≤ x, 0 ≤ y, same file
+    line 476) converting √(a * b) to a^(1/2) * b^(1/2).
+    Mathlib declaration: `Real.geom_mean_le_arith_mean2_weighted`
+    Source: Mathlib/Analysis/MeanInequalities.lean, line 389
+    (verified 6 Dec 2026 against rev fc4f59e; statement:
+    p₁ ^ w₁ * p₂ ^ w₂ ≤ w₁ * p₁ + w₂ * p₂ given 0 ≤ w₁, 0 ≤ w₂,
+    0 ≤ p₁, 0 ≤ p₂ and w₁ + w₂ = 1). NOT the NNReal version
+    (same file, line 364) and NOT the ENNReal version (line 461). -/
+example (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) :
+    Real.sqrt (a * b) ≤ (a + b) / 2 := by
+  have h := Real.geom_mean_le_arith_mean2_weighted
+    (w₁ := (1 : ℝ) / 2) (w₂ := (1 : ℝ) / 2) (p₁ := a) (p₂ := b)
+    (by norm_num) (by norm_num) ha hb (by norm_num)
+  calc Real.sqrt (a * b) = a ^ ((1 : ℝ) / 2) * b ^ ((1 : ℝ) / 2) := by
+        rw [Real.sqrt_eq_rpow, Real.mul_rpow ha hb]
+    _ ≤ (1 : ℝ) / 2 * a + (1 : ℝ) / 2 * b := h
+    _ = (a + b) / 2 := by ring
+
+/- Intermediate Value Theorem (MN-THM-000016), real form: a
+    function continuous on [a, b] takes every value between f a
+    and f b — Set.Icc (f a) (f b) ⊆ f '' Set.Icc a b.
+    Mathlib declaration: `intermediate_value_Icc`
+    Source: Mathlib/Topology/Order/IntermediateValue.lean,
+    line 586 (verified 6 Dec 2026 against rev fc4f59e; doc
+    comment: "**Intermediate Value Theorem** for continuous
+    functions on closed intervals, case `f a ≤ t ≤ f b`").
+    The declaration is general (α a conditionally complete linear
+    order, δ a linear order with the order topology); the
+    example below instantiates it at ℝ → ℝ. NOT
+    `intermediate_value_Icc'` (same file, line 592 — the
+    f a ≥ t ≥ f b case) and NOT `intermediate_value_uIcc`
+    (the unordered case). -/
+example {a b : ℝ} (hab : a ≤ b) {f : ℝ → ℝ}
+    (hf : ContinuousOn f (Set.Icc a b)) :
+    Set.Icc (f a) (f b) ⊆ f '' Set.Icc a b :=
+  intermediate_value_Icc hab hf
+
 -- Axiom cleanliness audit (each must report only standard axioms, no sorryAx).
 #print axioms Nat.infinite_setOfPred_prime
 #print axioms irrational_sqrt_two
@@ -235,3 +299,6 @@ example {α : Type*} (f : α → Set α) : ¬ Function.Surjective f :=
 #print axioms Fintype.exists_ne_map_eq_of_card_lt
 #print axioms add_pow
 #print axioms Function.cantor_surjective
+#print axioms Real.not_summable_one_div_natCast
+#print axioms Real.geom_mean_le_arith_mean2_weighted
+#print axioms intermediate_value_Icc

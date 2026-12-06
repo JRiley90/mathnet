@@ -1,9 +1,23 @@
 #!/usr/bin/env python3
-"""MATHNET Cycle 17 — Automated Lean verification pipeline (Step 2, v6).
+"""MATHNET Cycle 20 — Automated Lean verification pipeline (Step 2, v6).
 
 Re-runs the Lean verification that underpins MATHNET Dimension 3 and
 records the run as a machine-readable log, so "Formally Verified" is
 never a hand-typed claim again.
+
+Cycle 20 changes (Gemini Cycle 19 verdict hardening item (iv),
+implemented 6 Dec 2026):
+  - Wave 2 Batch 2 admissions: EXPECTED_DECLS gains
+    Real.not_summable_one_div_natCast,
+    Real.geom_mean_le_arith_mean2_weighted and
+    intermediate_value_Icc (17 declarations).
+  - VERIFY_MAX_AXIOMS tightened from the derived
+    {decl: sorted(ALLOWED_AXIOMS)} to an EXPLICIT per-declaration
+    table whose bounds are the axiom sets actually observed in
+    the Cycle 20 direct type-check: Function.cantor_surjective
+    [] and Int.gcd_eq_gcd_ab [propext, Quot.sound] are now
+    genuinely gated — a Classical.choice regression into either
+    fails (unit-tested in test_verify_pipeline.py).
 
 Cycle 10 changes (Gemini Cycle 9 challenge, implemented 5 Dec 2026):
   - Axiom-gate hardening (d): test_axioms_within_max() no longer
@@ -206,6 +220,13 @@ EXPECTED_DECLS = [
     "Fintype.exists_ne_map_eq_of_card_lt",
     "add_pow",
     "Function.cantor_surjective",
+    # Cycle 20: Wave 2 Batch 2 admissions (Divergence of the
+    # Harmonic Series, AM–GM Inequality, Intermediate Value
+    # Theorem — declarations grepped at fc4f59e, examples +
+    # #print axioms in VerifyClassics.lean).
+    "Real.not_summable_one_div_natCast",
+    "Real.geom_mean_le_arith_mean2_weighted",
+    "intermediate_value_Icc",
 ]
 TEST_DECLS = [
     "two_plus_two",
@@ -255,12 +276,57 @@ TEST_MAX_AXIOMS = {
     "add_comm_example": [],
     "sum_first_three": [],
 }
-# VerifyClassics.lean: today every declaration uses all three standard
-# axioms, so each max is the full allowed set — the SAME per-declaration
-# <= rule, which (unlike the old exact equality) lets a future
-# constructive Mathlib proof drop an axiom without failing the run.
-VERIFY_MAX_AXIOMS = {decl: sorted(ALLOWED_AXIOMS)
-                     for decl in EXPECTED_DECLS}
+# VerifyClassics.lean: EXPLICIT per-declaration max bounds (Cycle 20
+# tightening, Gemini Cycle 19 verdict hardening item (iv)). Each
+# bound is the axiom set ACTUALLY OBSERVED in the Cycle 20 direct
+# type-check of VerifyClassics.lean (6 Dec 2026, exit 0; output in
+# cycle20-work/ws-a/direct-lean-run.txt) — never assumed. The gate
+# remains set(got) <= set(MAX[decl]): a declaration may use FEWER
+# axioms than its bound (a future constructive Mathlib proof that
+# drops an axiom still passes), but never more. Tightening matters
+# for the two declarations that do NOT use the full standard set:
+# Function.cantor_surjective depends on NO axioms (the diagonal
+# argument is constructive) and Int.gcd_eq_gcd_ab uses
+# [propext, Quot.sound] only — under the old derived
+# full-allowed-set bounds, a Classical.choice regression into
+# either would have passed silently. The other fifteen
+# declarations were observed using all three standard axioms.
+VERIFY_MAX_AXIOMS = {
+    "Nat.infinite_setOfPred_prime":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "irrational_sqrt_two":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "Finset.sum_range_id":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "EuclideanGeometry.dist_sq_eq_dist_sq_add_dist_sq_iff_angle_eq_pi_div_two":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "Nat.primeFactorsList_unique":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "Nat.Prime.dvd_mul":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "Int.gcd_eq_gcd_ab":
+        ["propext", "Quot.sound"],
+    "ZMod.pow_card_sub_one_eq_one":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "EuclideanGeometry.angle_add_angle_add_angle_eq_pi":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "geom_sum_eq":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "Fintype.exists_ne_map_eq_of_card_lt":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "add_pow":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "Function.cantor_surjective":
+        [],
+    "Real.not_summable_one_div_natCast":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "Real.geom_mean_le_arith_mean2_weighted":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "intermediate_value_Icc":
+        ["propext", "Classical.choice", "Quot.sound"],
+}
 
 ELAN_BIN = Path.home() / ".elan" / "bin"
 
@@ -710,7 +776,7 @@ def main():
         infra_failures.append(name)
         print(f"  ERROR {name} {detail}")
 
-    print("MATHNET Lean verification pipeline — Cycle 17 (Step 2, v6)")
+    print("MATHNET Lean verification pipeline — Cycle 20 (Step 2, v6)")
     started = datetime.now(timezone.utc).isoformat()
 
     # Defaults so a startup failure still produces a complete record.

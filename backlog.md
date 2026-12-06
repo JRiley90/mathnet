@@ -320,7 +320,17 @@ logs use the v2.0 labels; nothing in this backlog certifies itself.)
   Gemini-sourced only (Cycle 2).
 
 ## MN-BL-06 — Per-source Mathlib doc URLs / DOI coverage
-- **Status:** todo
+- **Status:** done (Mathlib URLs, Cycle 20) — every formal proof
+  now carries a pinned GitHub permalink (fc4f59e) + mathlib4_docs
+  link in the Formal tab and the Lean Centre queue (17 rows);
+  R22 asserts all 17 permalinks/docs links + queue rows. The docs
+  URL pattern was live-verified for 2 declarations (Cycle 20
+  coordinator check); the GitHub permalink fetch failed with a
+  network error (not 404) and is sound by construction from the
+  pinned rev + grepped file:line — logged honestly in
+  cycle-20-log.md. DOI sweep remains open only for sources that
+  actually carry DOIs (none of the 46 current sources records
+  one; the Bolzano source carries a DML persistent handle).
 - **Problem:** Mathlib is cited by file path + pinned rev + line
   (verified locally by grep), but public per-file mathlib4_docs URLs
   were not returned by search — open gap (model README). Generated v7
@@ -363,6 +373,14 @@ logs use the v2.0 labels; nothing in this backlog certifies itself.)
   MN-DEP-000015, fermat -> euclid-lemma, relationship
   "proves_using"). Book VI similarity theory is still the only open
   half of this item.
+  **Cycle 20 (6 Dec 2026): Book VI similarity CLOSED** — MN-SRC-000046
+  (Euclid, Heath/Joyce edition, Book VI) added with live-verified
+  VI.31 statement/proof + VI.8/VI.4 excerpts; MN-PRF-000012's
+  ancestry now sources its similarity steps to Book VI and
+  MN-THM-000004's status_sources include it (same Joyce party, so
+  L1 parties unchanged). The only residue of this item is the
+  frozen-spec concept-type gap (concepts are not spec §3.1
+  entities), which stays by design — no spec change.
 - **Problem:** Two dependencies are flagged in the model but are NOT
   records: unique factorisation (used by MN-PRF-000006, √2) and Book VI
   similarity theory (used by MN-PRF-000012, Pythagoras). The ancestry
@@ -388,10 +406,15 @@ logs use the v2.0 labels; nothing in this backlog certifies itself.)
   highlight + previews; `:focus-visible` styling; focus restored
   after the renderGraph rebuild a selection triggers), verified
   on disk by R14 fragment checks + Node tests (break-proven).
-  NOT marked done: the full audit (contrast ratios recorded,
-  screen-reader pass, keyboard-only walk of every view with no
-  trapped focus) still needs the live browser — no DOM test
-  exists on the build VM. See cycle-19-log.md §6.
+  Cycle 20 strengthens this: the Canvas graph ships an sr-only
+  keyboard mirror (one focusable button per visible node,
+  focus ring drawn on canvas), light-mode contrast is computed
+  and asserted >= 4.5 by R24, and R21 verifies the mirror
+  contract + cones against Python BFS. NOT marked done: the
+  full audit (screen-reader pass, keyboard-only walk of every
+  view with no trapped focus, live contrast spot-checks) still
+  needs the live browser — parent live check after upload.
+  See cycle-19-log.md §6 and cycle-20-log.md.
 - **Problem:** No accessibility check has been run. Generated v7 has 21
   `aria-` attributes and 0 `alt=` attributes (no images, so alt is
   N/A — but keyboard navigation, focus order, contrast and screen-reader
@@ -520,8 +543,13 @@ logs use the v2.0 labels; nothing in this backlog certifies itself.)
   two-source rule holds for the new label; Lean run recorded if claimed.
 
 ## MN-BL-10 — Levels 4–6 learning pathways
-- **Status:** todo — unblocked by MN-BL-09 in Cycle 13 (FTA admitted),
-  not started. FTA is Level 3, so no Level 4–6 material exists yet.
+- **Status:** done (Level 4, Cycle 20) — MN-PTH-000004 (Level 4 —
+  Real Analysis) admitted with the Intermediate Value Theorem
+  (MN-THM-000016) as its first theorem; LEVELS n=4 copy ("The
+  Real Numbers & Continuity") shipped and step-6 derivation
+  passes. Levels 5–6 remain todo: no admitted material at those
+  levels yet (Path C targets — completeness, Archimedean,
+  Bolzano–Weierstrass — sit in model/target-queue.json).
 - **Cycle 14 note (Gemini Cycle 14 verdict (c), Wave 2 gate —
   do NOT act now):** admitting a Level 4+ theorem (e.g.
   Intermediate Value Theorem) will INTENTIONALLY fail generator
@@ -850,7 +878,20 @@ logs use the v2.0 labels; nothing in this backlog certifies itself.)
   analysis admissions), MN-BL-19 (graph scalability).
 
 ## MN-BL-19 — Graph scalability for 100+ theorems (Cycle 20 scope)
-- **Status:** todo — Cycle 20 scope.
+- **Status:** in progress — Cycle 20 ships graph v2: field-
+  clustered hybrid layout (field columns × foundational depth),
+  quadratic-Bezier curved routing with deterministic node-shift
+  descent (desktop AND narrow hard geometry violations = 0 at
+  16 theorems, R13/R16 — the narrow 88-crossing bound is beaten
+  outright), search-to-focus, prerequisite/dependent cone
+  semantics replacing dependencyChain (R21 BFS-verified), and
+  a 1150-unit legibility width cap. Synthetic 100-theorem
+  evidence (full test mode, 37s): stage 1036×6544, titles
+  12.42px at 804px, label geometry (a)–(e) all zero; curve
+  crossings (f) = 405 at 100 nodes under the large-graph
+  route budget — that residue keeps this item in progress.
+  At 16 theorems crossings are 0 on both layouts. See
+  cycle-20-log.md §11.
 - **Problem:** the desktop graph is a hand-searched 900×520
   packing; at 13 theorems the strengthened R13 metric (glyph
   boxes + margin + non-incident line crossings) already needs

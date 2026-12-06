@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MATHNET generated-HTML code/data test suite — MN-BL-02 (Cycle 4, Step 3a).
+r"""MATHNET generated-HTML code/data test suite — MN-BL-02 (Cycle 4, Step 3a).
 
 Checks the GENERATED HTML FILE's data and code presence — it is NOT a
 browser/rendered-page check: it cannot see 390px layout, scroll
@@ -20,10 +20,14 @@ Checks (backlog MN-BL-02):
   R1  Theorem count matches the model, with MN- IDs matching the model.
   R2  0 quarantine matches in the page (case-insensitive):
       /\bNQE\b/, /Theorem\s+8\.7\b/, /Jensen\s+stability/,
-      /Theorem\s+8\b/. Cycle 19 integration: regex-scoped, not
+      /Theorem\s+8\b/, /Nonlinear\s+Quantum\s+Extensions/,
+      /\bThm\.?\s*8\.7\b/. Cycle 19 integration: regex-scoped, not
       bare substrings — the Research Lab lawfully contains
       classical "Jensen's inequality" and measured values like
       "78.7%", which the old substring scan would false-fail.
+      Cycle 19 live-fix (Gemini hardening): the spelled-out
+      "Nonlinear Quantum Extensions" and abbreviated "Thm 8.7"
+      bypasses are banned too.
   R3  Dependency edges: count derived from the model, every endpoint
       resolving to a theorem (legacy id) or concept id; the
       theorem->theorem edge sqrt2 -> pythagoras is present.
@@ -173,7 +177,7 @@ _HERE = Path(__file__).resolve().parent
 # root and died with "cannot read html/model". The defaults are now
 # resolved from this file's own location, so the suite works from
 # ANY working directory.
-HTML = sys.argv[1] if len(sys.argv) > 1 else str(_HERE / "generated-prototype-v19.html")
+HTML = sys.argv[1] if len(sys.argv) > 1 else str(_HERE / "generated-prototype-v20.html")
 MODEL = sys.argv[2] if len(sys.argv) > 2 else str(_HERE / "mathnet-model-v1.json")
 
 DIM_LABELS = [
@@ -202,19 +206,44 @@ def check(name, ok, detail=""):
 
 
 def extract_js_array(html, var):
-    """Return the parsed JSON value of `var NAME = [...];` in the HTML.
-
-    Returns None if the declaration is absent or unparseable — the
-    caller fails a named check instead of crashing.
-    """
-    m = re.search(r"var " + re.escape(var) + r" = (\[.*?\]|\{.*?\});",
-                  html, re.S)
+    """Return the parsed JSON value of `var NAME = [...];` (or an
+    object) in the HTML. Balanced scan respecting strings and
+    escapes — Cycle 20 PROOFS entries carry level/comp text that
+    can contain '];', which truncated the old non-greedy regex.
+    Returns None if absent or unparseable."""
+    m = re.search(r"var " + re.escape(var) + r" = ", html)
     if not m:
         return None
-    try:
-        return json.loads(m.group(1))
-    except (ValueError, json.JSONDecodeError):
+    i = m.end()
+    if i >= len(html) or html[i] not in "[{":
         return None
+    depth = 0
+    in_str = False
+    esc = False
+    j = i
+    while j < len(html):
+        ch = html[j]
+        if in_str:
+            if esc:
+                esc = False
+            elif ch == "\\":
+                esc = True
+            elif ch == '"':
+                in_str = False
+        else:
+            if ch == '"':
+                in_str = True
+            elif ch in "[{":
+                depth += 1
+            elif ch in "]}":
+                depth -= 1
+                if depth == 0:
+                    try:
+                        return json.loads(html[i:j + 1])
+                    except (ValueError, json.JSONDecodeError):
+                        return None
+        j += 1
+    return None
 
 
 print(f"MATHNET generated-HTML code/data test suite — MN-BL-02 (Cycle 4)")
@@ -269,9 +298,11 @@ try:
     # label, Theorem 8.7 / Theorem 8, and Jensen *stability*.
     _banned = {p: len(re.findall(p, html, re.I)) for p in
                (r"\bNQE\b", r"Theorem\s+8\.7\b", r"Jensen\s+stability",
-                r"Theorem\s+8\b")}
+                r"Theorem\s+8\b", r"Nonlinear\s+Quantum\s+Extensions",
+                r"\bThm\.?\s*8\.7\b")}
     check("R2 0 quarantine matches (NQE / Theorem 8.7 / Jensen "
-          "stability / Theorem 8, regex-scoped)",
+          "stability / Theorem 8 / Nonlinear Quantum Extensions / "
+          "Thm 8.7, regex-scoped)",
           all(v == 0 for v in _banned.values()), f"counts={_banned}")
 
     # --- R3: edges resolve, count derived from the model ---
@@ -279,37 +310,54 @@ try:
                 if d["from_kind"] == "theorem" and d["to_kind"] == "theorem"]
 
     def edge_endpoints(e):
-        """(source, target) of an edge, None for any missing element.
-
-        A short or non-list edge must fail R3 as unresolved — never
-        crash the suite with IndexError (Cycle 4 break test caught
-        the first fix missing this: the unresolved comprehension
-        itself indexed e[1]).
-        """
+        """(source, target) of an edge. Cycle 20 EDGES are objects
+        {from, to, label, relationship, sourceTitle, depId}
+        (model direction: dependent -> prerequisite); the old
+        array form is still accepted so a regression to arrays
+        fails on the field checks below, not a crash."""
+        if isinstance(e, dict):
+            return (e.get("from"), e.get("to"))
         if isinstance(e, (list, tuple)):
             return (e[0] if len(e) > 0 else None,
                     e[1] if len(e) > 1 else None)
         return (None, None)
 
+    _dep_by_id = {d["id"]: d for d in model["dependencies"]}
     unresolved = []
+    _edge_bad = []
     for e in edges:
         a, b = edge_endpoints(e)
         if a not in legacy_ids | concept_ids or b not in legacy_ids | concept_ids:
             unresolved.append((a, b))
-    tt_present = any(isinstance(e, (list, tuple)) and len(e) >= 2
-                     and e[0] == "sqrt2" and e[1] == "pythagoras"
-                     for e in edges)
+        if not isinstance(e, dict):
+            _edge_bad.append(f"edge {e!r} is not an object")
+            continue
+        _d = _dep_by_id.get(e.get("depId"))
+        if _d is None:
+            _edge_bad.append(f"edge {a}->{b}: depId "
+                             f"{e.get('depId')!r} not in model")
+            continue
+        if e.get("relationship") != _d["relationship"]:
+            _edge_bad.append(f"{e.get('depId')}: relationship "
+                             f"{e.get('relationship')!r} != model "
+                             f"{_d['relationship']!r}")
+        if not e.get("label") or not e.get("sourceTitle"):
+            _edge_bad.append(f"{e.get('depId')}: label/sourceTitle "
+                             "missing")
+        _exp_from = legacy.get(_d["from_id"], _d["from_id"])
+        _exp_to = legacy.get(_d["to_id"], _d["to_id"])
+        if (a, b) != (_exp_from, _exp_to):
+            _edge_bad.append(f"{e.get('depId')}: endpoints "
+                             f"{a}->{b} != model "
+                             f"{_exp_from}->{_exp_to}")
+    tt_present = any(isinstance(e, dict)
+                     and e.get("from") == "sqrt2"
+                     and e.get("to") == "pythagoras" for e in edges)
     check("R3 edges count matches model, all endpoints resolve",
-          len(edges) == len(model["dependencies"]) and not unresolved,
+          len(edges) == len(model["dependencies"]) and not unresolved
+          and not _edge_bad,
           f"{len(edges)} edges in page, {len(model['dependencies'])} in model, "
-          f"unresolved={unresolved}")
-    # Cycle 13, Gemini Cycle 13 (d)1: the count was `== 1` until
-    # Cycle 13 — but admitting FTA adds a second theorem→theorem
-    # edge (sqrt2 -> fta), so the count is now 2 and the old
-    # equality would fail the suite on a lawful admission. The
-    # Cycle 12 log §1 Finding 6 wrongly claimed this had already
-    # been changed to >= 1; the file still had == 1 — the log was
-    # wrong, the file is the truth, and this is the correction.
+          f"unresolved={unresolved}, field errors={_edge_bad[:4]}")
     check("R3b theorem->theorem edge sqrt2 -> pythagoras present",
           tt_present and len(tt_model) >= 1,
           f"model theorem->theorem edges={len(tt_model)}")
@@ -360,7 +408,7 @@ try:
     # --- R5: back-nav + scroll-restoration CODE present (code-presence only) ---
     needles = [
         "var detailOrigin = 'explore';",
-        "function openDetail(id, origin){",
+        "function openDetail(id, origin) {",
         "detailOrigin = origin || 'explore';",
         "showView(detailOrigin)",
         "backFromDetail",
@@ -667,7 +715,8 @@ try:
     else:
         r11_detail.append("node not on PATH — JS syntax check falls "
                           "back to JSON data-block parse only")
-    for _var in ("PROOFS", "CONCEPTS", "EDGES", "POS", "SHORT_LABEL"):
+    for _var in ("PROOFS", "CONCEPTS", "EDGES", "POS", "SHORT_LABEL",
+                 "LAYOUT", "NODES"):
         if extract_js_array(html, _var) is None:
             r11_ok = False
             r11_detail.append(f"{_var} block does not parse as JSON")
@@ -725,25 +774,79 @@ try:
     # Status-bar derivations, recomputed from the model exactly as
     # the generator computes them (layer mapping documented in
     # build_prototype.py step 19 + the cycle log).
+    _comp12 = json.loads((_HERE / "comp-checks-run.json")
+                         .read_text(encoding="utf-8"))
+    _src12 = {x["id"]: x for x in model["sources"]}
+    _runs12 = {v["id"]: v for v in model["verification_runs"]}
     def _layers12(t):
         _main = next(p for p in model["proofs"]
                      if p["theorem_id"] == t["id"]
                      and p["route_class"] == "main")
         _ev = _main["evidence"]
-        return [_ev["established_proof_in_literature"]["value"] == "present",
-                len(_main.get("proof") or []) >= 2,
-                _ev["formal_lean_verification"]["value"] == "present",
-                _ev["independent_reproduction"]["value"] == "present",
-                _ev["peer_reviewed_publication"]["value"] == "present"]
-    _depth12 = sum(sum(_layers12(t)) for t in model["theorems"]) / len(model["theorems"])
+        _parties = {_src12[x]["source_party"]
+                    for x in t["status_sources"] if x in _src12}
+        _fml = next((f for f in model["formal_proofs"]
+                     if f["id"] == _main.get("formalisation")), None)
+        _logs = [_runs12[r] for r in (_fml or {}).get(
+            "verification_logs", []) if r in _runs12]
+        _l3 = (_ev["formal_lean_verification"]["value"] == "present"
+               and _fml is not None
+               and _fml.get("verification_status") == "verified"
+               and bool(_logs)
+               and _logs[-1].get("build_result") == "success")
+        _cc = (_comp12.get("results") or {}).get(t["id"], {})
+        # Cycle 20b Q2 mirror: not_applicable honoured only for
+        # the allowlisted theorem with a justification note.
+        _l5 = ("present" if _cc.get("status") == "pass"
+               else "not_applicable"
+               if (_cc.get("status") == "not_applicable"
+                   and t["id"] == "MN-THM-000013"
+                   and (_cc.get("note") or "").strip())
+               else "absent")
+        _cl = t.get("challenge_log") or {}
+        _layers = {
+            "L1": _ev["established_proof_in_literature"]["value"]
+                  == "present" and len(_parties) >= 2,
+            "L2": len(_main.get("proof") or []) >= 2
+                  and bool((_main.get("mistakes") or "").strip())
+                  and len(_main.get("ancestry_logical") or []) >= 1,
+            "L3": _l3,
+            "L4": (t.get("independent_reverification") or {}).get(
+                "status") == "present",
+            "L5": _l5 == "present",
+            "L6": _cl.get("log_status") == "open",
+        }
+        _earned = (20 * _layers["L1"] + 15 * _layers["L2"]
+                   + 25 * _layers["L3"] + 20 * _layers["L4"]
+                   + 10 * _layers["L5"])
+        if _layers["L6"]:
+            if int(_cl.get("open_critical_challenges", 0)) == 0:
+                _earned += 5
+            if int(_cl.get("independent_human_reviews", 0)) >= 1:
+                _earned += 5
+        _strength = (int(_earned / 90 * 100 + 0.5)
+                     if _l5 == "not_applicable" else _earned)
+        _depth = sum(_layers.values())
+        _gate = ("NOT_ESTABLISHED"
+                 if not (_layers["L1"] and _layers["L2"]
+                         and _layers["L3"])
+                 else "UNDER_CHALLENGE"
+                 if int(_cl.get("open_critical_challenges", 0)) > 0
+                 else "ESTABLISHED")
+        return _depth, _strength, _gate
+    _stats12 = [_layers12(t) for t in model["theorems"]]
+    _depth12 = sum(x[0] for x in _stats12) / len(_stats12)
+    _strength12 = int(sum(x[1] for x in _stats12) / len(_stats12) + 0.5)
+    _est12 = sum(1 for x in _stats12 if x[2] == "ESTABLISHED")
     _last12 = max(_dt.datetime.fromisoformat(
         v["timestamp"].replace("Z", "+00:00"))
         for v in model["verification_runs"])
     _last12_s = (f"{_last12:%-d %b %Y}, {_last12:%-I}:{_last12:%M}"
                  f"{'am' if _last12.hour < 12 else 'pm'} UTC")
-    for _need in (f"<b>{_n_thm}</b> Established Proven Results",
+    for _need in (f"<b>{_est12}</b> Established Proven Results",
                   "<b>0</b> Conjectures", "<b>0</b> Open Problems",
-                  f"Average Evidence Depth: <b>{_depth12:.1f} of 5 layers</b>",
+                  f"Average Evidence Depth: <b>{_depth12:.1f} of 6 layers</b>",
+                  f"Mean Strength: <b>{_strength12}/100</b>",
                   f"Last formal verification: <b>{_last12_s}</b>"):
         if _need not in html:
             r12_ok = False
@@ -834,457 +937,258 @@ try:
           "; ".join(r12_detail) if r12_detail else
           f"{_n_thm} theorems, {_n_form} formalised, {_n_fml} formal proofs")
 
-    # --- R13: graph geometry at default zoom (Cycle 16, live-page
-    #       fix #3; Cycle 18 extension) ---
-    # The v15 layout had the sqrt2 label + sub sitting on the bezout
-    # node circle. The suite cannot use PIL (CI runs on ubuntu-latest
-    # with no font files guaranteed), so widths are estimated with
-    # font-realistic margins: 7.0px/char for 12.5px proportional sans
-    # (the widest label measures 6.74px/char in DejaVu Sans 13px);
-    # 6.1px/char for 10px mono and 6.7px/char for 10.5px mono —
-    # monospace advance is 0.6em by definition (DejaVu Sans Mono
-    # measures 6.02px at 10px, 6.62px at 11px). (The first R13 draft
-    # used 6.5px/char for both mono sizes and false-positived on a
-    # 0.75 x 0.5px corner graze between the euclid-lemma->bezout
-    # "proved by" label and the sum sub — the PIL checker measures a
-    # real 2.6px gap there.) The offline checker (cycle16-work/
-    # verify_layout.py) measured the same layout with real DejaVu
-    # metrics and found 0 problems. Assert: every label box inside
-    # the 900x520 viewBox, no two label boxes from different nodes
-    # overlap, no label box on another node's circle, every edge label
-    # inside the viewBox and clear of node labels/circles. Cycle 18
-    # (v16 live check found edge labels overlapping each other and
-    # crossed by other lines in the crowded centre): edge-label
-    # boxes must also not overlap each other, and no edge-label box
-    # may be crossed by a DIFFERENT edge's line segment (slab-method
-    # segment/AABB test; a label's own line passes behind its halo
-    # by design and is excluded). Line-vs-circle crossings are still
-    # NOT asserted: the one remaining crossing (sqrt2->fta through
-    # bezout) is a known accepted residual — the line is drawn before
-    # the nodes, so the bezout circle covers it.
-    # Cycle 19 strengthening (the v17 live test found edge labels
-    # struck through by lines and stacked on node titles that the
-    # old metric called clean — a metric-vs-render gap): label
-    # boxes move to glyph extents (baseline -0.8em .. +0.3em)
-    # instead of the old centred approximations; every overlap /
-    # crossing test inflates boxes by a 2-unit clearance margin;
-    # and a NON-INCIDENT edge line crossing a node label/sub box
-    # is now a hard violation (lines incident to the box's own
-    # node are excluded — they necessarily pass its label zone,
-    # where the paint-order halo masks them by design). The
-    # edge-label halo CSS is asserted present.
-    _pos = extract_js_array(html, "POS")
-    _short = extract_js_array(html, "SHORT_LABEL") or {}
-    _r13_detail = []
-    _r13_ok = True
-    if not isinstance(_pos, dict) or not _pos:
-        _r13_ok = False
-        _r13_detail.append("POS block missing or not a dict")
-    else:
-        _W_LBL, _W_SUB, _W_EDGE = 7.0, 6.1, 6.7
-        # Cycle 19: glyph-extent boxes (renderer baselines: thm
-        # title y+48 @12.5px, thm sub y+63 @10px, cpt title y+30
-        # @12.5px, cpt sub y+44 @10px; extents baseline -0.8em ..
-        # +0.3em, rounded outward) + a 2-unit clearance margin
-        # on every overlap/crossing test.
-        _M = 2.0
+    # --- R13: desktop graph geometry (Cycle 20, graph v2) ---
+    # Independent re-implementation of the layout geometry over
+    # the LAYOUT/NODES data the page ships (glyph-extent boxes +
+    # 2-unit margin, the Cycle 19 R13 discipline carried to
+    # Canvas): every label box inside the stage, no label
+    # overlaps, no label on another node's core, edge labels
+    # clear of labels/cores/each other, and zero Bezier curve
+    # crossings through foreign label boxes. Rendered title
+    # size at the real ~804px stage must stay >= 11px, and the
+    # Canvas paint order (edges -> halos -> node labels -> edge
+    # labels last, haloed) is asserted from the emitted JS.
+    _GMET = {
+        "desktop": {"w_title": 9.0, "w_sub": 7.7, "w_edge": 8.4,
+                    "thm_box": (35, 67), "cpt_box": (17, 48),
+                    "edge_box": (-11, 4),
+                    "core_r": {"theorem": 19, "concept": 11}},
+        "narrow": {"w_title": 10.1, "w_sub": 10.1, "w_edge": 10.6,
+                   "thm_box": (33, 68), "cpt_box": (15, 49),
+                   "edge_box": (-13, 5),
+                   "core_r": {"theorem": 19, "concept": 11}},
+    }
+    _layout20 = extract_js_array(html, "LAYOUT")
+    _nodes20 = extract_js_array(html, "NODES")
+    _labels20 = {}
+    for _t in model["theorems"]:
+        _ttl = _t["title"]
+        _ttl = (_ttl.split(", by ")[0] if ", by " in _ttl
+                else _ttl.split(" — ")[0])
+        _labels20[_t["legacy_id"]] = {"title": _ttl,
+                                      "sub": _t["field"]}
+    for _c in model["concepts"]:
+        _labels20[_c["id"]] = {"title": _c["label"],
+                               "sub": _c["sub"]}
 
-        def _ib(_b):
-            return (_b[2] - _M, _b[3] - _M, _b[4] + _M, _b[5] + _M)
+    def _gbox(nid, x, y, kind, m):
+        lab = _labels20[nid]
+        w = max(len(lab["title"]) * m["w_title"],
+                len(lab["sub"]) * m["w_sub"])
+        top, bottom = m["thm_box"] if kind == "theorem" \
+            else m["cpt_box"]
+        return (x - w / 2, y + top, x + w / 2, y + bottom)
 
-        def _ov(_a, _b):
-            return (_a[0] < _b[2] and _b[0] < _a[2]
-                    and _a[1] < _b[3] and _b[1] < _a[3])
+    def _ginflate(b):
+        return (b[0] - 2, b[1] - 2, b[2] + 2, b[3] + 2)
 
-        if "paint-order:stroke;stroke:#020304;stroke-width:4px" not in html:
-            _r13_ok = False
-            _r13_detail.append("edge-label halo CSS missing "
-                               "(paint-order:stroke;stroke:#020304;"
-                               "stroke-width:4px)")
-        _boxes = []  # (kind, id, x0, y0, x1, y1, text)
-        _circs = []  # (id, x, y, r)
-        for _p in proofs:
-            if not isinstance(_p, dict):
-                continue
-            _pid = _p["id"]
-            _pt = _pos.get(_pid)
-            if _pt is None:
-                _r13_ok = False
-                _r13_detail.append(f"POS missing theorem {_pid}")
-                continue
-            _lab = _short.get(_pid) or _p["title"].split(" — ")[0]
-            _lw = len(_lab) * _W_LBL
-            _boxes.append(("thm-label", _pid, _pt["x"] - _lw / 2, _pt["y"] + 38,
-                           _pt["x"] + _lw / 2, _pt["y"] + 52, _lab))
-            _sw = len(_p.get("field", "")) * _W_SUB
-            _boxes.append(("thm-sub", _pid, _pt["x"] - _sw / 2, _pt["y"] + 55,
-                           _pt["x"] + _sw / 2, _pt["y"] + 66, _p.get("field", "")))
-            _circs.append((_pid, _pt["x"], _pt["y"], 30))
-        for _c in concepts:
-            if not isinstance(_c, dict):
-                continue
-            _lw = len(_c.get("label", "")) * _W_LBL
-            _boxes.append(("cpt-label", _c["id"], _c["x"] - _lw / 2, _c["y"] + 20,
-                           _c["x"] + _lw / 2, _c["y"] + 34, _c.get("label", "")))
-            _sw = len(_c.get("sub", "")) * _W_SUB
-            _boxes.append(("cpt-sub", _c["id"], _c["x"] - _sw / 2, _c["y"] + 36,
-                           _c["x"] + _sw / 2, _c["y"] + 47, _c.get("sub", "")))
-            _circs.append((_c["id"], _c["x"], _c["y"], 11))
-        for _b in _boxes:
-            if _b[2] < 0 or _b[4] > 900 or _b[3] < 0 or _b[5] > 520:
-                _r13_ok = False
-                _r13_detail.append(f"label out of viewBox: {_b[0]} {_b[1]} {_b[6]!r} "
-                                   f"x[{_b[2]:.0f},{_b[4]:.0f}] y[{_b[3]:.0f},{_b[5]:.0f}]")
-        for _i in range(len(_boxes)):
-            for _j in range(_i + 1, len(_boxes)):
-                _a, _b = _boxes[_i], _boxes[_j]
-                if _a[1] == _b[1]:
-                    continue
-                if _ov(_ib(_a), (_b[2], _b[3], _b[4], _b[5])):
-                    _r13_ok = False
-                    _r13_detail.append(f"label overlap: {_a[0]} {_a[1]} {_a[6]!r} vs "
-                                       f"{_b[0]} {_b[1]} {_b[6]!r}")
-        def _box_circle(_b, _c):
-            _cx = max(_b[0], min(_c[1], _b[2]))
-            _cy = max(_b[1], min(_c[2], _b[3]))
-            return (_cx - _c[1]) ** 2 + (_cy - _c[2]) ** 2 < _c[3] ** 2
-        for _b in _boxes:
-            for _c in _circs:
-                if _c[0] == _b[1]:
-                    continue
-                if _box_circle(_ib(_b), _c):
-                    _r13_ok = False
-                    _r13_detail.append(f"label on node: {_b[0]} {_b[1]} {_b[6]!r} "
-                                       f"overlaps node {_c[0]} r={_c[3]}")
-        # Edge labels: position from POS + e[3..5] with the renderer's
-        # defaults (frac 0.5, ox 0, oy -6); label text is e[2].
-        def _node_xy(_eid):
-            for _c in concepts:
-                if isinstance(_c, dict) and _c["id"] == _eid:
-                    return _c["x"], _c["y"]
-            _pt = _pos.get(_eid)
-            return (_pt["x"], _pt["y"]) if _pt else None
-        _edge_boxes = []  # (edge, x0, y0, x1, y1) — Cycle 18 (i)/(ii)
-        for _e in edges:
-            if not isinstance(_e, list) or len(_e) < 6:
-                continue
-            _a_xy = _node_xy(_e[0])
-            _b_xy = _node_xy(_e[1])
-            if _a_xy is None or _b_xy is None:
-                continue
-            _frac = _e[3] if isinstance(_e[3], (int, float)) else 0.5
-            _ox = _e[4] or 0
-            _oy = _e[5] if isinstance(_e[5], (int, float)) else -6
-            _lx = _a_xy[0] + (_b_xy[0] - _a_xy[0]) * _frac + _ox
-            _ly = _a_xy[1] + (_b_xy[1] - _a_xy[1]) * _frac + _oy
-            _lw = len(str(_e[2])) * _W_EDGE
-            # Glyph extents for the 10.5px edge font: baseline
-            # -0.8em .. +0.3em (Cycle 19; was +/-6 centred).
-            _eb = (_lx - _lw / 2, _ly - 9, _lx + _lw / 2, _ly + 4)
-            _edge_boxes.append((_e, _eb))
-            if _eb[0] < 0 or _eb[2] > 900 or _eb[1] < 0 or _eb[3] > 520:
-                _r13_ok = False
-                _r13_detail.append(f"edge label out of viewBox: {_e[2]!r} at ({_lx:.0f},{_ly:.0f})")
-            _ieb = (_eb[0] - _M, _eb[1] - _M, _eb[2] + _M, _eb[3] + _M)
-            for _b in _boxes:
-                if _ov(_ieb, (_b[2], _b[3], _b[4], _b[5])):
-                    _r13_ok = False
-                    _r13_detail.append(f"edge label {_e[2]!r} overlaps {_b[0]} {_b[1]} {_b[6]!r}")
-            for _c in _circs:
-                if _c[0] in (_e[0], _e[1]):
-                    continue
-                if _box_circle(_ieb, _c):
-                    _r13_ok = False
-                    _r13_detail.append(f"edge label {_e[2]!r} on node {_c[0]} r={_c[3]}")
-        # Cycle 18 (i): no two edge-label boxes overlap (the v16 live
-        # check's "uses/uses" stack — R13 never compared edge labels
-        # to each other).
-        for _i in range(len(_edge_boxes)):
-            for _j in range(_i + 1, len(_edge_boxes)):
-                _ei, _bi = _edge_boxes[_i]
-                _ej, _bj = _edge_boxes[_j]
-                if _ov((_bi[0] - _M, _bi[1] - _M, _bi[2] + _M, _bi[3] + _M), _bj):
-                    _r13_ok = False
-                    _r13_detail.append(
-                        f"edge labels overlap: {_ei[2]!r} ({_ei[0]}->{_ei[1]}) "
-                        f"vs {_ej[2]!r} ({_ej[0]}->{_ej[1]})")
-        # Cycle 18 (ii): no edge-label box is crossed by a DIFFERENT
-        # edge's line segment (slab-method segment/AABB test). The
-        # label's own line is excluded — it passes behind the label's
-        # halo by design.
-        def _seg_hits_box(_x1, _y1, _x2, _y2, _bx0, _by0, _bx1, _by1):
-            _dx, _dy = _x2 - _x1, _y2 - _y1
-            _t0, _t1 = 0.0, 1.0
-            for _p, _q in ((-_dx, _x1 - _bx0), (_dx, _bx1 - _x1),
-                           (-_dy, _y1 - _by0), (_dy, _by1 - _y1)):
-                if _p == 0:
-                    if _q < 0:
-                        return False
+    def _goverlap(a, b):
+        return a[0] < b[2] and b[0] < a[2] and a[1] < b[3] \
+            and b[1] < a[3]
+
+    def _gcircle(box, cx, cy, r):
+        nx = max(box[0], min(cx, box[2]))
+        ny = max(box[1], min(cy, box[3]))
+        return (nx - cx) ** 2 + (ny - cy) ** 2 < r ** 2
+
+    def _gseg(x1, y1, x2, y2, box):
+        bx0, by0, bx1, by1 = box
+        dx, dy = x2 - x1, y2 - y1
+        t0, t1 = 0.0, 1.0
+        for pp, qq in ((-dx, x1 - bx0), (dx, bx1 - x1),
+                       (-dy, y1 - by0), (dy, by1 - y1)):
+            if pp == 0:
+                if qq < 0:
+                    return False
+            else:
+                tt = qq / pp
+                if pp < 0:
+                    t0 = max(t0, tt)
                 else:
-                    _t = _q / _p
-                    if _p < 0:
-                        _t0 = max(_t0, _t)
-                    else:
-                        _t1 = min(_t1, _t)
-                    if _t0 > _t1:
-                        return False
-            return True
-        for _e, _eb in _edge_boxes:
-            for _o in edges:
-                if not isinstance(_o, list) or len(_o) < 2 or _o is _e:
-                    continue
-                _oa = _node_xy(_o[0])
-                _ob = _node_xy(_o[1])
-                if _oa is None or _ob is None:
-                    continue
-                if _seg_hits_box(_oa[0], _oa[1], _ob[0], _ob[1],
-                                 _eb[0] - _M, _eb[1] - _M,
-                                 _eb[2] + _M, _eb[3] + _M):
-                    _r13_ok = False
-                    _r13_detail.append(
-                        f"edge label {_e[2]!r} ({_e[0]}->{_e[1]}) crossed "
-                        f"by line {_o[0]}->{_o[1]}")
-        # Cycle 19 (iii): no NON-INCIDENT edge line may cross a
-        # node label/sub box. Lines incident to the box's own
-        # node are excluded (they necessarily pass its label
-        # zone; the halo masks them by design). This is the
-        # check whose absence let the v17 live test find lines
-        # striking through node titles the old metric called
-        # clean.
-        for _b in _boxes:
-            _ibx = _ib(_b)
-            for _o in edges:
-                if not isinstance(_o, list) or len(_o) < 2:
-                    continue
-                if _b[1] in (_o[0], _o[1]):
-                    continue
-                _oa = _node_xy(_o[0])
-                _ob = _node_xy(_o[1])
-                if _oa is None or _ob is None:
-                    continue
-                if _seg_hits_box(_oa[0], _oa[1], _ob[0], _ob[1],
-                                 _ibx[0], _ibx[1], _ibx[2], _ibx[3]):
-                    _r13_ok = False
-                    _r13_detail.append(
-                        f"line {_o[0]}->{_o[1]} crosses {_b[0]} "
-                        f"{_b[1]} {_b[6]!r}")
-    check("R13 graph geometry at default zoom (glyph-extent boxes + "
-          "2-unit margin: labels in viewBox, no label overlap, no "
-          "label on node, edge labels clear of nodes, each other "
-          "and other lines, no non-incident line through a node "
-          "label, edge-label halo present)",
-          _r13_ok,
-          "; ".join(_r13_detail) if _r13_detail else
-          f"{len(_boxes) if isinstance(_pos, dict) and _pos else 0} label boxes, "
-          f"{len(edges) if isinstance(edges, list) else 0} edge labels")
+                    t1 = min(t1, tt)
+                if t0 > t1:
+                    return False
+        return True
 
-    # --- R14: graph interactivity present (Cycle 16, Jake's ask) ---
-    # The old v15 HTML has none of these features, so it fails R14:
-    # hover preview data + div, edge relationship labels + sources,
-    # drag/highlight handlers. This is a code/data-presence check, not
-    # a DOM interaction test — no headless browser exists on the
-    # build VM, so the interaction logic itself is exercised by the
-    # node test in cycle16-break-scripts/break_interactivity.py,
-    # which runs the emitted dependencyChain against the real emitted
-    # EDGES/PROOFS data.
-    _TT_RELS = {"depends_on", "uses_definition", "proves_using",
-                "generalises", "specialises", "enables"}
-    r14_detail = []
-    r14_ok = True
-    for _frag in ('id="node-preview"', 'id="npv-title"', 'id="npv-plain"',
-                  'id="npv-count"', 'id="edge-info"', 'id="ei-title"',
-                  'id="ei-rel"', 'id="ei-src"',
-                  "function dependencyChain", "function showNodePreview",
-                  "function showEdgeInfo", "function startNodeDrag",
-                  "function onNodeClick", "function clearHighlight",
-                  "function hideNodePreview", "function hideEdgeInfo",
-                  "edge-hit", "getScreenCTM", "suppressClick",
-                  "mouseenter", "highlightChain",
-                  # Cycle 17: touch node drag (mouse-only drag was the
-                  # Cycle 17 verdict's honest limit) — the node
-                  # touchstart hands a Touch to startNodeDrag and the
-                  # window touchmove drives the same moveNodeDrag as
-                  # the mouse path.
-                  "startNodeDrag(ev.touches[0]",
-                  "moveNodeDrag(ev.touches[0].clientX",
-                  # Cycle 18: hover-preview placement clamp (the v16
-                  # live check found the card clipped at the graph's
-                  # left edge), mobile graph usability (MN-BL-17:
-                  # narrow default view, pinch zoom, 1:1 pan,
-                  # scroll pass-through class, panel scroll-into-
-                  # view), node tap-target hit circles, and the
-                  # node-label paint-order halo (STEP 4).
-                  "function previewPlacement",
-                  "function defaultView",
-                  "function narrowGraph",
-                  "function pinchView",
-                  "function svgPointFromRect",
-                  "graph-zoomed",
-                  "scrollIntoView",
-                  'setAttribute("class","hit")',
-                  "paint-order:stroke;stroke:#020304;stroke-width:3.5px",
-                  ".graph-stage{touch-action:pan-y}",
-                  ".graph-stage.graph-zoomed{touch-action:none}",
-                  ".node{touch-action:none}",
-                  # Cycle 18b: narrow portrait re-layout — layout
-                  # selection, narrow data blocks, viewBox switch,
-                  # stage aspect-ratio (geometry itself is R16).
-                  "function layoutFor",
-                  "function graphLayout",
-                  "var NARROW_VIEWBOX",
-                  "var NARROW_POS",
-                  "var NARROW_EDGE_POS",
-                  "var NARROW_EDGE_LABEL",
-                  'setAttribute("viewBox"',
-                  ".graph-stage{height:auto;aspect-ratio:",
-                  # Cycle 19: the three graph bugs + UX bundle.
-                  # Bug 1: zoom buttons route through zoomBy
-                  # (pinchView about the layout centre). Bug 2:
-                  # pinch divide-by-zero guards. Bug 3: narrow
-                  # default-zoom scroll no longer pans the graph.
-                  "function zoomBy",
-                  "zoomBy(1.2)",
-                  "zoomBy(1/1.2)",
-                  "pinch.d0>1",
-                  "narrowGraph() && view.k <= defaultView().k + 0.01",
-                  # Chain banner + stronger chain edges + panel
-                  # reset + wider edge hit lines.
-                  'id="chain-banner"',
-                  'id="chain-clear"',
-                  "function updateChainBanner",
-                  "Highlighting ",
-                  ".edge.chain",
-                  "stroke-width:26",
-                  "function resetPanel",
-                  # Cursor-centred wheel zoom.
-                  "addEventListener('wheel'",
-                  # Explore counter.
-                  'id="explore-count"',
-                  "'Showing '",
-                  # MN-BL-08 keyboard navigation.
-                  'setAttribute("tabindex","0")',
-                  'setAttribute("role","button")',
-                  'setAttribute("aria-label"',
-                  "'Escape'",
-                  "_focusedNodeId",
-                  # URL hash deep-linking.
-                  "function parseHash",
-                  "function applyHash",
-                  "history.replaceState",
-                  "hashchange",
-                  "#proof=",
-                  "#view=",
-                  # Copy buttons + formal statement block.
-                  "function copyText",
-                  "navigator.clipboard",
-                  "copy-btn",
-                  'id="copy-formal"',
-                  "Copy Lean statement",
-                  "formal-lean",
-                  # Builds-on / Used-by chips + ancestry links.
-                  "Builds on",
-                  "Used by",
-                  "data-goto",
-                  '"buildsOn"',
-                  '"usedBy"',
-                  "keepReturnScroll",
-                  # Cycle 19 integration: lab/ai hash patterns,
-                  # Lab filters, data-copy wiring.
-                  "#view=(universe|explore|journey|lean|lab|ai)",
-                  "#lab=(RL-",
-                  "#ai=(AI-",
-                  "function labFilter(",
-                  "lab-filter-part",
-                  "lab-filter-lean",
-                  "data-copy",
-                  "aria-current"):
+    def _geom20(which):
+        counts = {"a_outside": 0, "b_overlap": 0, "c_core": 0,
+                  "d_edge_label": 0, "e_edge_overlap": 0,
+                  "f_curve_crossings": 0}
+        detail = []
+        if not isinstance(_layout20, dict) \
+                or which not in _layout20:
+            counts["a_outside"] = 1
+            return counts, [f"LAYOUT.{which} missing"]
+        L = _layout20[which]
+        m = _GMET[which]
+        w, h = L["w"], L["h"]
+        nodes = L["nodes"]
+        if set(nodes) != set(_labels20):
+            counts["a_outside"] += 1
+            detail.append(f"{which} node set != model node set")
+        boxes = {nid: _gbox(nid, n["x"], n["y"], n["kind"], m)
+                 for nid, n in nodes.items() if nid in _labels20}
+        cores = [(nid, n["x"], n["y"], m["core_r"][n["kind"]])
+                 for nid, n in sorted(nodes.items())]
+        for nid in sorted(boxes):
+            b = boxes[nid]
+            if b[0] < 0 or b[2] > w or b[1] < 0 or b[3] > h:
+                counts["a_outside"] += 1
+                detail.append(f"{nid} label outside {which} stage")
+        ids = sorted(boxes)
+        for i, a in enumerate(ids):
+            for b in ids[i + 1:]:
+                if _goverlap(_ginflate(boxes[a]), boxes[b]):
+                    counts["b_overlap"] += 1
+                    detail.append(f"{a} label overlaps {b}")
+        for nid in ids:
+            ib = _ginflate(boxes[nid])
+            for (cid, cx, cy, r) in cores:
+                if cid != nid and _gcircle(ib, cx, cy, r):
+                    counts["c_core"] += 1
+                    detail.append(f"{nid} label on core {cid}")
+        eboxes = []
+        for e in L["edges"]:
+            ew = len(e["label"]) * m["w_edge"]
+            eb = (e["label_x"] - ew / 2,
+                  e["label_y"] + m["edge_box"][0],
+                  e["label_x"] + ew / 2,
+                  e["label_y"] + m["edge_box"][1])
+            eboxes.append((e, eb))
+            ieb = _ginflate(eb)
+            if eb[0] < 0 or eb[2] > w or eb[1] < 0 or eb[3] > h:
+                counts["d_edge_label"] += 1
+                detail.append(f"{e['from']}->{e['to']} label outside")
+            for nid in ids:
+                if _goverlap(ieb, boxes[nid]):
+                    counts["d_edge_label"] += 1
+                    detail.append(f"{e['from']}->{e['to']} label on {nid}")
+            for (cid, cx, cy, r) in cores:
+                if _gcircle(ieb, cx, cy, r):
+                    counts["d_edge_label"] += 1
+                    detail.append(f"{e['from']}->{e['to']} label on core {cid}")
+        for i in range(len(eboxes)):
+            for j in range(i + 1, len(eboxes)):
+                if _goverlap(_ginflate(eboxes[i][1]), eboxes[j][1]):
+                    counts["e_edge_overlap"] += 1
+                    detail.append("edge labels overlap")
+        inflated = {nid: _ginflate(b) for nid, b in boxes.items()}
+        for e in L["edges"]:
+            p0 = nodes[e["from"]]
+            p1 = nodes[e["to"]]
+            pts = []
+            for k in range(25):
+                tt = k / 24
+                mt = 1 - tt
+                pts.append((mt * mt * p0["x"] + 2 * mt * tt * e["cx"]
+                            + tt * tt * p1["x"],
+                            mt * mt * p0["y"] + 2 * mt * tt * e["cy"]
+                            + tt * tt * p1["y"]))
+            for nid in ids:
+                if nid in (e["from"], e["to"]):
+                    continue
+                bx = inflated[nid]
+                if any(_gseg(pts[k][0], pts[k][1], pts[k + 1][0],
+                             pts[k + 1][1], bx)
+                       for k in range(24)):
+                    counts["f_curve_crossings"] += 1
+                    detail.append(f"{e['from']}->{e['to']} crosses {nid}")
+        return counts, detail
+
+    r13_counts, r13_detail = _geom20("desktop")
+    r13_ok = all(v == 0 for v in r13_counts.values())
+    if isinstance(_nodes20, dict):
+        for _nid, _lab in _labels20.items():
+            _meta = _nodes20.get(_nid) or {}
+            if _meta.get("title") != _lab["title"] \
+                    or _meta.get("sub") != _lab["sub"]:
+                r13_ok = False
+                r13_detail.append(f"NODES {_nid} label drift")
+    else:
+        r13_ok = False
+        r13_detail.append("NODES missing")
+    if isinstance(_layout20, dict) and "desktop" in _layout20:
+        _dw = _layout20["desktop"]["w"]
+        _df = _layout20["desktop"]["fonts"]
+        _title_px = _df["title"] * 804 / _dw
+        if _title_px < 11:
+            r13_ok = False
+            r13_detail.append(f"desktop title {_title_px:.1f}px "
+                              "at 804px stage < 11px")
+    _paint = [html.find("/* 1. edges */"),
+              html.find("/* 2. node halos"),
+              html.find("/* 3. node labels"),
+              html.find("/* 4. edge labels LAST")]
+    if not (_paint[0] != -1 and _paint == sorted(_paint)):
+        r13_ok = False
+        r13_detail.append(f"canvas paint order wrong: {_paint}")
+    for _frag in ("ctx.strokeText(g.label",
+                  "ctx.strokeText(meta.title", "labelsVisible",
+                  "fitK * 1.35"):
         if _frag not in html:
-            r14_ok = False
-            r14_detail.append(f"missing: {_frag}")
-    # Cycle 17 (Gemini Cycle 17 (e)2): proofCount is derived from the
-    # model for EVERY theorem — expected_count = the number of proof
-    # records whose theorem_id is this theorem. The old hardcoded
-    # pythagoras == 3 check drifted silently the day a theorem gained
-    # or lost an alternative proof.
-    _expected_counts = {t["legacy_id"]: sum(1 for p in model["proofs"]
-                                            if p["theorem_id"] == t["id"])
-                        for t in model["theorems"]}
+            r13_ok = False
+            r13_detail.append(f"paint/halo fragment {_frag!r} absent")
+    check("R13 desktop graph geometry (LAYOUT glyph boxes + "
+          "2-unit margin, zero curve crossings, >=11px titles "
+          "at 804px, canvas paint order labels last)",
+          r13_ok,
+          f"counts={r13_counts}; " + "; ".join(r13_detail[:5])
+          if r13_detail else f"counts={r13_counts}")
+
+    # --- R14: graph + inspector interactivity (Cycle 20) ---
+    # Canvas-era contract: graph_v2 renderer + wiring + 7-tab
+    # inspector + Proof Journey levels + query box. Code/data
+    # presence only (the interaction logic is exercised by the
+    # Node suites in R21/R23 and live-checked by the parent).
+    r14_frags = [
+        'id="graph-canvas"', 'id="graph-mirror"', 'id="pin-path"',
+        'id="graph-preview"', 'window.MathnetGraph',
+        'pinchView', 'previewPlacement', 'pinPathLayout',
+        'hitTestNode', 'hitTestEdge', 'easeOutCubic',
+        'clampView', 'computeControl', 'graph-mirror-btn',
+        'Press Enter to inspect', "addEventListener('focus'",
+        'npv-title', 'onSelectEdge', 'edge-info', 'ei-title',
+        'chain-banner', 'chain-clear', 'edgeInChain',
+        "getElementById('zoom-in')", 'Escape',
+        '#view=(universe|explore|journey|lean|lab|ai|contribute)',
+        'data-insp-tab', 'INSPECTOR_TABS', 'data-level',
+        'data-step-mode', 'data-step-next', 'data-copy-src',
+        'Copy Lean statement', 'data-pin-path', 'mountWidget',
+        'ask-input', 'ask-btn', 'filter-technique',
+        'filter-strength', 'filter-formal', 'filter-depth',
+        'scroll-margin-top', 'data-contribute',
+        'Offer independent verification', 'Challenge this proof',
+        "setHash('#proof='", 'searchTheorems', 'applyVisibility',
+        'focusNode', 'closePinPath', 'data-goto-view',
+        'Lean Centre entry', 'data-ask-example',
+        'id="theme-toggle"', 'data-path-goto', 'data-queue-goto',
+    ]
+    r14_missing = [f for f in r14_frags if f not in html]
+    r14_detail = []
+    if r14_missing:
+        r14_detail.append(f"missing={r14_missing}")
+    for _tab in ("Plain English", "Structured Proof", "Formal",
+                 "Evidence", "Ancestry", "Computation", "History"):
+        if _tab not in html:
+            r14_detail.append(f"inspector tab {_tab!r} absent")
     for _p in proofs:
         if not isinstance(_p, dict):
             continue
-        _pc = _p.get("proofCount")
-        if not isinstance(_pc, int) or _pc < 1:
-            r14_ok = False
-            r14_detail.append(f"{_p.get('id')}: proofCount missing or < 1")
-        elif _pc != _expected_counts.get(_p.get("id")):
-            r14_ok = False
-            r14_detail.append(f"{_p.get('id')}: proofCount={_pc}, expected "
-                              f"{_expected_counts.get(_p.get('id'))} from the model")
-    for _e in edges:
-        if not isinstance(_e, list) or len(_e) != 8:
-            r14_ok = False
-            r14_detail.append(f"edge {_e} does not carry source + relationship (8 elements)")
-            continue
-        if not _e[6]:
-            r14_ok = False
-            r14_detail.append(f"edge {_e[0]}->{_e[1]}: source title empty")
-        if _e[7] not in _TT_RELS:
-            r14_ok = False
-            r14_detail.append(f"edge {_e[0]}->{_e[1]}: relationship {_e[7]!r} not in §3.2.6 set")
-    # Cycle 19: Builds-on / Used-by chip data and the formal
-    # statement block are derived from the model — assert them
-    # against the model for every theorem (a chip pointing at the
-    # wrong theorem, or a stale Lean declaration, must fail here,
-    # not in front of a reader).
-    _legacy_of = {t["id"]: t["legacy_id"] for t in model["theorems"]}
-    _main_of = {t["id"]: next(p for p in model["proofs"]
-                              if p["theorem_id"] == t["id"]
-                              and p["route_class"] == "main")
-                for t in model["theorems"]}
-    _fml_of = {f["id"]: f for f in model["formal_proofs"]}
-    for _p in proofs:
-        if not isinstance(_p, dict):
-            continue
-        _tid = _p.get("mnId")
-        _exp_builds = sorted(
-            _legacy_of[d["to_id"]] for d in model["dependencies"]
-            if d["from_id"] == _tid and d["to_kind"] == "theorem")
-        _got_builds = sorted(c.get("id") for c in _p.get("buildsOn", [])
-                             if not c.get("concept"))
-        if _got_builds != _exp_builds:
-            r14_ok = False
-            r14_detail.append(f"{_p.get('id')}: buildsOn theorems "
-                              f"{_got_builds} != model {_exp_builds}")
-        _exp_used = sorted(
-            _legacy_of[d["from_id"]] for d in model["dependencies"]
-            if d["to_id"] == _tid and d["from_kind"] == "theorem")
-        _got_used = sorted(c.get("id") for c in _p.get("usedBy", []))
-        if _got_used != _exp_used:
-            r14_ok = False
-            r14_detail.append(f"{_p.get('id')}: usedBy {_got_used} "
-                              f"!= model {_exp_used}")
-        _fml = _fml_of.get(_main_of[_tid].get("formalisation")) \
-            if _tid in _main_of else None
-        _formal = _p.get("formal")
-        if _fml is None:
-            if _formal is not None:
-                r14_ok = False
-                r14_detail.append(f"{_p.get('id')}: formal block "
-                                  "present but the model has no "
-                                  "formal proof for the main proof")
-        elif not isinstance(_formal, dict) \
-                or _formal.get("declaration") != _fml["mathlib_declaration"] \
-                or _formal.get("leanSource") != _fml["lean_source"] \
-                or _formal.get("file") != _fml["mathlib_file"] \
-                or _formal.get("line") != _fml["mathlib_line"]:
-            r14_ok = False
-            r14_detail.append(f"{_p.get('id')}: formal block does "
-                              "not match the model formal proof")
-    check("R14 graph interactivity present (hover preview data + div, "
-          "edge source + relationship, drag/highlight handlers)",
-          r14_ok,
-          "; ".join(r14_detail) if r14_detail else
-          f"{len(proofs)} PROOFS with proofCount, {len(edges)} EDGES with source + relationship")
+        if not isinstance(_p.get("proofCount"), int) \
+                or _p["proofCount"] < 1:
+            r14_detail.append(f"{_p.get('id')}: proofCount missing")
+        if not isinstance(_p.get("strength"), int) \
+                or not isinstance(_p.get("depth"), int):
+            r14_detail.append(f"{_p.get('id')}: strength/depth missing")
+        if set((_p.get("levels") or {}).keys()) != \
+                {"0", "1", "2", "3", "4"}:
+            r14_detail.append(f"{_p.get('id')}: levels 0-4 incomplete")
+    check("R14 graph + inspector interactivity present "
+          "(canvas, mirror keyboard list, cones, pin-path, "
+          "7 tabs, levels, query box, filters)",
+          not r14_detail,
+          "; ".join(r14_detail[:6]) if r14_detail
+          else f"{len(r14_frags)} fragments + 7 tabs + levels ok")
 
     # --- R15: field-filter parity (Cycle 18, Gemini Cycle 18 (d)1) ---
     # The geometric-series theorem shipped with field "Algebra"
@@ -1364,317 +1268,40 @@ try:
           "; ".join(r15_detail) if r15_detail else
           f"{len(proofs)} fields, options == model fields {_opts}")
 
-    # --- R16: narrow portrait layout geometry (Cycle 18b) ---
-    # The Cycle 18 narrow view (k=1.95 centred on the desktop
-    # layout) made labels readable but cropped 11 of 15 nodes off
-    # a 390px screen. Cycle 18b gives the <=860px breakpoint its
-    # own portrait viewBox + positions (model/narrow_layout.py).
-    # R16 verifies the shipped narrow geometry the way R13
-    # verifies desktop, with narrow metrics: conservative char
-    # widths scaled from R13's (title 7.0px/char at 12.5px ->
-    # 10.1 at 18px; sub 6.1 at 10px -> 10.1 at 16.5px; edge 6.7
-    # at 10.5px -> 10.6 at 16.5px), label boxes at the narrow
-    # baselines' extents, hit circles (r=34/26) as the
-    # label-clearance circles (stricter than R13's halo radii —
-    # a label inside another node's tap target would steal its
-    # taps). Assert: every node positioned, every label box and
-    # hit circle inside the narrow viewBox (with the fit-all
-    # default view that is the all-nodes-visible proof), no
-    # label overlap, no label on another node's hit circle, edge
-    # labels inside the viewBox and clear of node labels, hit
-    # circles, endpoint cores (r=19/11), each other and other
-    # lines. Plus the shipped-CSS contract: the stage
-    # aspect-ratio equals the narrow viewBox ratio (no letterbox)
-    # and the narrow font sizes render at >=11px titles / >=10px
-    # subs and edge labels on a 390px phone (stage 348px =
-    # 390 - 40 wrap padding - 2 graph-box border). Line-vs-circle
-    # crossings are NOT asserted (the accepted residual class —
-    # lines draw before nodes, circles cover them; the Cycle 18b
-    # search reports them for the record).
-    # Cycle 19 strengthening (same metric-vs-render repair as
-    # R13): glyph-extent boxes + 2-unit margin on every overlap /
-    # crossing test; the narrow stage must NOT carry
-    # max-height:92vh (dropped so the page scrolls naturally —
-    # with the cap gone, 348/_NW is the honest rendered scale);
-    # the edge-label halo and the widened narrow node-text halo
-    # (5px) are asserted; and non-incident line-vs-node-label
-    # crossings are BOUNDED (<= 88, the verified count at 13
-    # theorems) rather than zero — in the two-column portrait
-    # layout straight edges from lower rows to the concept band
-    # must pass upper label zones, so zero is geometrically
-    # impossible; the bound is a no-regression guard and the 5px
-    # halo masks the glyphs (Cycle 20's elbow routing is the
-    # structural cure).
-    _npos = extract_js_array(html, "NARROW_POS")
-    _nvb = extract_js_array(html, "NARROW_VIEWBOX")
-    _nep = extract_js_array(html, "NARROW_EDGE_POS") or {}
-    _nlab = extract_js_array(html, "NARROW_EDGE_LABEL") or {}
-    _r16_detail = []
-    _r16_ok = True
-    if not isinstance(_npos, dict) or not _npos \
-            or not isinstance(_nvb, dict) \
-            or not isinstance(_nvb.get("w"), (int, float)) \
-            or not isinstance(_nvb.get("h"), (int, float)):
-        _r16_ok = False
-        _r16_detail.append("NARROW_POS / NARROW_VIEWBOX missing or malformed")
-    else:
-        _NW, _NH = _nvb["w"], _nvb["h"]
-        if not _NH > _NW:
-            _r16_ok = False
-            _r16_detail.append(f"narrow viewBox {_NW}x{_NH} is not portrait")
-        _W_LBL_N, _W_SUB_N, _W_EDGE_N = 10.1, 10.1, 10.6
-        # Cycle 19: glyph-extent boxes (baselines: thm title
-        # y+48 @18px, thm sub y+63 @16.5px, cpt title y+30
-        # @18px, cpt sub y+44 @16.5px; extents -0.8em..+0.3em)
-        # + 2-unit margin, mirroring narrow_layout.py.
-        _NM = 2.0
-        _N_CROSSING_BOUND = 88
+    # --- R16: narrow portrait layout (Cycle 20) ---
+    # The narrow LAYOUT is verified exactly as R13 verifies
+    # desktop (zero hard violations — stronger than Cycle 19's
+    # <88 straight-line crossing bound), plus rendered sizes
+    # at a 350px render width (390px phone minus page padding)
+    # and the stage aspect/touch contract that keeps every
+    # node visible at fit-all without trapping page scroll.
+    r16_counts, r16_detail = _geom20("narrow")
+    r16_ok = all(v == 0 for v in r16_counts.values())
+    if isinstance(_layout20, dict) and "narrow" in _layout20:
+        _nw = _layout20["narrow"]["w"]
+        _nf = _layout20["narrow"]["fonts"]
+        for _k, _min in (("title", 11), ("sub", 10), ("edge", 10)):
+            _px = _nf[_k] * 350 / _nw
+            if _px < _min:
+                r16_ok = False
+                r16_detail.append(f"narrow {_k} {_px:.1f}px at "
+                                  f"350px < {_min}px")
+    for _frag in ("stage.style.aspectRatio",
+                  ".graph-stage.graph-zoomed{touch-action:none}",
+                  "touch-action:pan-y"):
+        if _frag not in html:
+            r16_ok = False
+            r16_detail.append(f"stage contract {_frag!r} absent")
+    if "max-height:92vh" in html:
+        r16_ok = False
+        r16_detail.append("stage max-height cap present")
+    check("R16 narrow portrait layout (zero hard geometry "
+          "violations, >=11px titles at 350px, aspect-fit "
+          "stage, scroll pass-through)",
+          r16_ok,
+          f"counts={r16_counts}; " + "; ".join(r16_detail[:5])
+          if r16_detail else f"counts={r16_counts}")
 
-        def _nib(_b):
-            return (_b[2] - _NM, _b[3] - _NM, _b[4] + _NM, _b[5] + _NM)
-
-        def _nov(_a, _b):
-            return (_a[0] < _b[2] and _b[0] < _a[2]
-                    and _a[1] < _b[3] and _b[1] < _a[3])
-
-        if "max-height:92vh" in html:
-            _r16_ok = False
-            _r16_detail.append("narrow stage still carries "
-                               "max-height:92vh (Cycle 19 drops "
-                               "the cap; the rendered-size maths "
-                               "assumes it absent)")
-        if "paint-order:stroke;stroke:#020304;stroke-width:4px" not in html:
-            _r16_ok = False
-            _r16_detail.append("edge-label halo CSS missing")
-        if "font-size:18px;stroke-width:5px" not in html:
-            _r16_ok = False
-            _r16_detail.append("narrow node-text halo (5px) missing")
-        _nboxes = []  # (kind, id, x0, y0, x1, y1, text)
-        _ncircs = []  # (id, x, y, hit_r, core_r)
-        for _p in proofs:
-            if not isinstance(_p, dict):
-                continue
-            _pid = _p["id"]
-            _pt = _npos.get(_pid)
-            if _pt is None:
-                _r16_ok = False
-                _r16_detail.append(f"NARROW_POS missing theorem {_pid}")
-                continue
-            _lab = _short.get(_pid) or _p["title"].split(" — ")[0]
-            _lw = len(_lab) * _W_LBL_N
-            _nboxes.append(("thm-label", _pid, _pt["x"] - _lw / 2,
-                            _pt["y"] + 33, _pt["x"] + _lw / 2,
-                            _pt["y"] + 54, _lab))
-            _sw = len(_p.get("field", "")) * _W_SUB_N
-            _nboxes.append(("thm-sub", _pid, _pt["x"] - _sw / 2,
-                            _pt["y"] + 49, _pt["x"] + _sw / 2,
-                            _pt["y"] + 68, _p.get("field", "")))
-            _ncircs.append((_pid, _pt["x"], _pt["y"], 34, 19))
-        for _c in concepts:
-            if not isinstance(_c, dict):
-                continue
-            _pt = _npos.get(_c["id"])
-            if _pt is None:
-                _r16_ok = False
-                _r16_detail.append(f"NARROW_POS missing concept {_c['id']}")
-                continue
-            _lw = len(_c.get("label", "")) * _W_LBL_N
-            _nboxes.append(("cpt-label", _c["id"], _pt["x"] - _lw / 2,
-                            _pt["y"] + 15, _pt["x"] + _lw / 2,
-                            _pt["y"] + 36, _c.get("label", "")))
-            _sw = len(_c.get("sub", "")) * _W_SUB_N
-            _nboxes.append(("cpt-sub", _c["id"], _pt["x"] - _sw / 2,
-                            _pt["y"] + 30, _pt["x"] + _sw / 2,
-                            _pt["y"] + 49, _c.get("sub", "")))
-            _ncircs.append((_c["id"], _pt["x"], _pt["y"], 26, 11))
-        for (_cid, _cx, _cy, _hr, _cr) in _ncircs:
-            if _cx - _hr < 0 or _cx + _hr > _NW \
-                    or _cy - _hr < 0 or _cy + _hr > _NH:
-                _r16_ok = False
-                _r16_detail.append(f"narrow node circle out of viewBox: "
-                                   f"{_cid} at ({_cx},{_cy}) r={_hr}")
-        for _b in _nboxes:
-            if _b[2] < 0 or _b[4] > _NW or _b[3] < 0 or _b[5] > _NH:
-                _r16_ok = False
-                _r16_detail.append(f"narrow label out of viewBox: {_b[0]} "
-                                   f"{_b[1]} {_b[6]!r} x[{_b[2]:.0f},{_b[4]:.0f}] "
-                                   f"y[{_b[3]:.0f},{_b[5]:.0f}]")
-        for _i in range(len(_nboxes)):
-            for _j in range(_i + 1, len(_nboxes)):
-                _a, _b = _nboxes[_i], _nboxes[_j]
-                if _a[1] == _b[1]:
-                    continue
-                if _nov(_nib(_a), (_b[2], _b[3], _b[4], _b[5])):
-                    _r16_ok = False
-                    _r16_detail.append(f"narrow label overlap: {_a[0]} "
-                                       f"{_a[1]} {_a[6]!r} vs {_b[0]} "
-                                       f"{_b[1]} {_b[6]!r}")
-        def _nbox_circle(_b, _cx, _cy, _r):
-            _nx = max(_b[0], min(_cx, _b[2]))
-            _ny = max(_b[1], min(_cy, _b[3]))
-            return (_nx - _cx) ** 2 + (_ny - _cy) ** 2 < _r ** 2
-        for _b in _nboxes:
-            for (_cid, _cx, _cy, _hr, _cr) in _ncircs:
-                if _cid == _b[1]:
-                    continue
-                if _nbox_circle(_nib(_b), _cx, _cy, _hr):
-                    _r16_ok = False
-                    _r16_detail.append(f"narrow label on node: {_b[0]} "
-                                       f"{_b[1]} {_b[6]!r} overlaps node "
-                                       f"{_cid} hit r={_hr}")
-        def _nseg_hits_box(_x1, _y1, _x2, _y2, _bx0, _by0, _bx1, _by1):
-            _dx, _dy = _x2 - _x1, _y2 - _y1
-            _t0, _t1 = 0.0, 1.0
-            for _p, _q in ((-_dx, _x1 - _bx0), (_dx, _bx1 - _x1),
-                           (-_dy, _y1 - _by0), (_dy, _by1 - _y1)):
-                if _p == 0:
-                    if _q < 0:
-                        return False
-                else:
-                    _t = _q / _p
-                    if _p < 0:
-                        _t0 = max(_t0, _t)
-                    else:
-                        _t1 = min(_t1, _t)
-                    if _t0 > _t1:
-                        return False
-            return True
-        _nedge_boxes = []
-        for _e in edges:
-            if not isinstance(_e, list) or len(_e) < 6:
-                continue
-            _a = _npos.get(_e[0])
-            _b = _npos.get(_e[1])
-            if _a is None or _b is None:
-                continue
-            _ep = _nep.get(f"{_e[0]}->{_e[1]}") or [0.5, 0, -10]
-            _frac = _ep[0] if isinstance(_ep[0], (int, float)) else 0.5
-            _ox = _ep[1] or 0
-            _oy = _ep[2] if isinstance(_ep[2], (int, float)) else -10
-            _lx = _a["x"] + (_b["x"] - _a["x"]) * _frac + _ox
-            _ly = _a["y"] + (_b["y"] - _a["y"]) * _frac + _oy
-            # Narrow label text: the NARROW_EDGE_LABEL abbreviation
-            # where the generator emitted one (the 201-unit
-            # "modern telling uses" has no valid portrait
-            # placement), else the desktop e[2] text.
-            _ltxt = _nlab.get(f"{_e[0]}->{_e[1]}") or str(_e[2])
-            _lw = len(_ltxt) * _W_EDGE_N
-            # Glyph extents for the 16.5px narrow edge font:
-            # baseline -0.8em .. +0.3em (Cycle 19; was +/-10).
-            _eb = (_lx - _lw / 2, _ly - 13, _lx + _lw / 2, _ly + 5)
-            _nedge_boxes.append((_e, _eb))
-            if _eb[0] < 0 or _eb[2] > _NW or _eb[1] < 0 or _eb[3] > _NH:
-                _r16_ok = False
-                _r16_detail.append(f"narrow edge label out of viewBox: "
-                                   f"{_e[2]!r} ({_e[0]}->{_e[1]}) at "
-                                   f"({_lx:.0f},{_ly:.0f})")
-            _nieb = (_eb[0] - _NM, _eb[1] - _NM, _eb[2] + _NM, _eb[3] + _NM)
-            for _b in _nboxes:
-                if _nov(_nieb, (_b[2], _b[3], _b[4], _b[5])):
-                    _r16_ok = False
-                    _r16_detail.append(f"narrow edge label {_e[2]!r} "
-                                       f"({_e[0]}->{_e[1]}) overlaps "
-                                       f"{_b[0]} {_b[1]} {_b[6]!r}")
-            for (_cid, _cx, _cy, _hr, _cr) in _ncircs:
-                _r = _cr if _cid in (_e[0], _e[1]) else _hr
-                if _nbox_circle(_nieb, _cx, _cy, _r):
-                    _r16_ok = False
-                    _r16_detail.append(f"narrow edge label {_e[2]!r} "
-                                       f"({_e[0]}->{_e[1]}) on node "
-                                       f"{_cid} r={_r}")
-        for _i in range(len(_nedge_boxes)):
-            for _j in range(_i + 1, len(_nedge_boxes)):
-                _ei, _bi = _nedge_boxes[_i]
-                _ej, _bj = _nedge_boxes[_j]
-                if _nov((_bi[0] - _NM, _bi[1] - _NM,
-                         _bi[2] + _NM, _bi[3] + _NM), _bj):
-                    _r16_ok = False
-                    _r16_detail.append(f"narrow edge labels overlap: "
-                                       f"{_ei[2]!r} ({_ei[0]}->{_ei[1]}) "
-                                       f"vs {_ej[2]!r} "
-                                       f"({_ej[0]}->{_ej[1]})")
-        for _e, _eb in _nedge_boxes:
-            for _o in edges:
-                if not isinstance(_o, list) or len(_o) < 2 or _o is _e:
-                    continue
-                _oa = _npos.get(_o[0])
-                _ob = _npos.get(_o[1])
-                if _oa is None or _ob is None:
-                    continue
-                if _nseg_hits_box(_oa["x"], _oa["y"], _ob["x"], _ob["y"],
-                                  _eb[0] - _NM, _eb[1] - _NM,
-                                  _eb[2] + _NM, _eb[3] + _NM):
-                    _r16_ok = False
-                    _r16_detail.append(f"narrow edge label {_e[2]!r} "
-                                       f"({_e[0]}->{_e[1]}) crossed by "
-                                       f"line {_o[0]}->{_o[1]}")
-        # Cycle 19: non-incident line-vs-node-label crossings,
-        # bounded (see the header note — zero is geometrically
-        # impossible with straight portrait edges; the bound is
-        # the no-regression guard, the 5px halo masks glyphs).
-        _ncross = 0
-        for _b in _nboxes:
-            _ibx = _nib(_b)
-            for _o in edges:
-                if not isinstance(_o, list) or len(_o) < 2:
-                    continue
-                if _b[1] in (_o[0], _o[1]):
-                    continue
-                _oa = _npos.get(_o[0])
-                _ob = _npos.get(_o[1])
-                if _oa is None or _ob is None:
-                    continue
-                if _nseg_hits_box(_oa["x"], _oa["y"], _ob["x"], _ob["y"],
-                                  _ibx[0], _ibx[1], _ibx[2], _ibx[3]):
-                    _ncross += 1
-        if _ncross > _N_CROSSING_BOUND:
-            _r16_ok = False
-            _r16_detail.append(f"narrow line-vs-node-label crossings "
-                               f"{_ncross} exceed the Cycle 19 bound "
-                               f"{_N_CROSSING_BOUND}")
-        # Shipped-CSS contract: stage aspect-ratio == viewBox
-        # ratio (no letterbox) and rendered sizes at 390px.
-        _ar = re.search(r"\.graph-stage\{height:auto;aspect-ratio:"
-                        r"(\d+)/(\d+)[;}]", html)
-        if not _ar:
-            _r16_ok = False
-            _r16_detail.append("narrow .graph-stage aspect-ratio rule missing")
-        elif (int(_ar.group(1)), int(_ar.group(2))) != (_NW, _NH):
-            _r16_ok = False
-            _r16_detail.append(f"stage aspect-ratio {_ar.group(1)}/"
-                               f"{_ar.group(2)} != narrow viewBox "
-                               f"{_NW}/{_NH} — the stage would letterbox")
-        _css = re.search(r"@media \(max-width:860px\)\{\s*"
-                         r"\.node text\{font-size:([\d.]+)px[^}]*\}\s*"
-                         r"\.node \.sub\{font-size:([\d.]+)px\}\s*"
-                         r"\.edge-label\{font-size:([\d.]+)px\}", html)
-        if not _css:
-            _r16_ok = False
-            _r16_detail.append("narrow label font-size rules missing")
-        else:
-            _s390 = 348 / _NW
-            _rt = float(_css.group(1)) * _s390
-            _rs = float(_css.group(2)) * _s390
-            _re = float(_css.group(3)) * _s390
-            if _rt < 11 or _rs < 10 or _re < 10:
-                _r16_ok = False
-                _r16_detail.append(f"rendered sizes at 390px below "
-                                   f"target: titles {_rt:.2f}px "
-                                   f"(>=11), subs {_rs:.2f}px (>=10), "
-                                   f"edge labels {_re:.2f}px (>=10)")
-    check("R16 narrow portrait layout (glyph-extent boxes + 2-unit "
-          "margin: all nodes + labels in the narrow viewBox, no "
-          "overlaps, edge labels clear, line-vs-label crossings "
-          "within bound, no max-height cap, halos present, stage "
-          "aspect-ratio matches, rendered sizes at 390px)",
-          _r16_ok,
-          "; ".join(_r16_detail) if _r16_detail else
-          f"{len(_npos) if isinstance(_npos, dict) else 0} narrow "
-          f"positions, viewBox "
-          f"{_nvb.get('w') if isinstance(_nvb, dict) else '?'}x"
-          f"{_nvb.get('h') if isinstance(_nvb, dict) else '?'}, "
-          f"line-vs-label crossings {_ncross if isinstance(_npos, dict) and _npos else '?'}"
-          f" (bound 88)")
     # --- R17: Research Lab segregation + honesty (Cycle 19
     #       integration) ---
     # The Lab publishes Jake's own unrefereed preprints beside the
@@ -1721,6 +1348,24 @@ try:
     if re.search(r"MN-(THM|PRF|FML|VRF|SRC|DEP|CON)-\d{6}", _lab_text):
         r17_ok = False
         r17_detail.append("lab data references an MN id")
+    # Cycle 19 live-fix (Gemini hardening): HTML-region
+    # segregation mirroring R18's _outside_ai. An RL id leaking
+    # into Universe/Explore/Journey/Lean markup, or an MN id
+    # leaking into the Lab region, must fail here. (The script
+    # hash regex literal "#lab=(RL-\d{3})" cannot match the
+    # digit regex RL-\d{3} — it contains no digits — so the
+    # plain search needs no script exclusion.)
+    _outside_lab = html.replace(_lab_region, "", 1) \
+        if _lab_region else html
+    if re.search(r"RL-\d{3}", _outside_lab):
+        r17_ok = False
+        r17_detail.append("an RL id appears outside the "
+                          "Research Lab view")
+    if re.search(r"MN-(THM|PRF|FML|VRF|SRC|DEP|CON)-\d{6}",
+                 _lab_region):
+        r17_ok = False
+        r17_detail.append("an MN id appears in the Research "
+                          "Lab view")
     _lab_ids = [i.get("id") for i in _lab_items]
     if len(_lab_ids) != len(set(_lab_ids)) or any(
             not re.fullmatch(r"RL-\d{3}", x or "") for x in _lab_ids):
@@ -1749,7 +1394,9 @@ try:
         r17_ok = False
         r17_detail.append("nav label 'Research Lab (Unrefereed)' missing")
     for _pat in (r"\bNQE\b", r"Theorem\s+8\.7\b",
-                 r"Jensen\s+stability", r"Theorem\s+8\b"):
+                 r"Jensen\s+stability", r"Theorem\s+8\b",
+                 r"Nonlinear\s+Quantum\s+Extensions",
+                 r"\bThm\.?\s*8\.7\b"):
         if re.search(_pat, _lab_region, re.I) \
                 or re.search(_pat, _lab_text, re.I):
             r17_ok = False
@@ -1910,8 +1557,16 @@ try:
         _kn_text = " ".join(str(_k.get("label", "")) + " "
                             + str(_k.get("value", ""))
                             for _k in _e.get("key_numbers") or [])
+        # Cycle 19 live-fix (Gemini hardening): exact-token
+        # match, not substring — "12" must not pass because
+        # key_numbers contains "2012", nor "100" because it
+        # contains "1,000,000". Tokens are compared with
+        # trailing sentence punctuation stripped on both sides
+        # ("2012." at a sentence end is the token "2012").
+        _kn_tokens = {t.rstrip(".,") for t in
+                      re.findall(r"\d[\d,.]*", _kn_text)}
         for _num in re.findall(r"\d[\d,.]*", _line):
-            if _num not in _kn_text:
+            if _num.rstrip(".,") not in _kn_tokens:
                 r18_ok = False
                 r18_detail.append(f"{_eid}: banzai_line digit {_num} "
                                   "not in key_numbers")
@@ -1987,6 +1642,547 @@ try:
           "; ".join(r18_detail) if r18_detail else
           f"{len(_ai_data)} breakthroughs, bubbles verbatim, "
           "sources linked")
+
+    # --- R19: six-layer evidence derivations (Cycle 20) ---
+    # Independent re-implementation of Gemini's Part 2(a) model:
+    # recompute every layer/strength/depth/gate from the model +
+    # pinned comp run and compare with the PROOFS data the page
+    # renders. Guards never import the code they check.
+    import hashlib as _hashlib19
+    r19_ok, r19_detail = True, []
+    try:
+        _comp19 = json.loads((_HERE / "comp-checks-run.json")
+                             .read_text(encoding="utf-8"))
+        _script_sha19 = _hashlib19.sha256(
+            (_HERE / "run_comp_checks.py").read_bytes()).hexdigest()
+        if _comp19.get("script_sha256") != _script_sha19:
+            r19_ok = False
+            r19_detail.append("comp run script SHA stale")
+        _src19 = {x["id"]: x for x in model["sources"]}
+        _runs19 = {v["id"]: v for v in model["verification_runs"]}
+        def _rhu19(x):
+            return int(x + 0.5)
+        _exp19 = {}
+        for _t in model["theorems"]:
+            _main = next(x for x in model["proofs"]
+                         if x["theorem_id"] == _t["id"]
+                         and x["route_class"] == "main")
+            _ev = _main["evidence"]
+            _parties = sorted({_src19[x]["source_party"]
+                               for x in _t["status_sources"]
+                               if x in _src19})
+            _peer = _ev["peer_reviewed_publication"]["value"] \
+                == "present"
+            _L1 = ("present" if (_ev["established_proof_in_literature"]
+                    ["value"] == "present" and len(_parties) >= 2)
+                   else "absent")
+            _L2 = ("present" if (len(_main.get("proof") or []) >= 2
+                    and (_main.get("mistakes") or "").strip()
+                    and len(_main.get("ancestry_logical") or []) >= 1)
+                   else "absent")
+            _fml = next((f for f in model["formal_proofs"]
+                         if f["id"] == _main.get("formalisation")),
+                        None)
+            _logs = [_runs19[r] for r in (_fml or {}).get(
+                "verification_logs", []) if r in _runs19]
+            _L3 = ("present" if (_ev["formal_lean_verification"]
+                    ["value"] == "present" and _fml is not None
+                    and _fml.get("verification_status") == "verified"
+                    and bool(_logs)
+                    and _logs[-1].get("build_result") == "success")
+                   else "absent")
+            _L4 = ("present" if (_t.get("independent_reverification")
+                    or {}).get("status") == "present" else "absent")
+            _cc = (_comp19.get("results") or {}).get(_t["id"], {})
+            # Cycle 20b Q2 mirror: allowlist {MN-THM-000013}.
+            _L5 = ("present" if _cc.get("status") == "pass"
+                   else "not_applicable"
+                   if (_cc.get("status") == "not_applicable"
+                       and _t["id"] == "MN-THM-000013"
+                       and (_cc.get("note") or "").strip())
+                   else "absent")
+            _cl = _t.get("challenge_log") or {}
+            _ch = int(_cl.get("open_critical_challenges", 0))
+            _rv = int(_cl.get("independent_human_reviews", 0))
+            _L6 = "present" if _cl.get("log_status") == "open" \
+                else "absent"
+            _layers = {"L1": _L1, "L2": _L2, "L3": _L3, "L4": _L4,
+                       "L5": _L5, "L6": _L6}
+            _earned = (20 * (_L1 == "present")
+                       + 15 * (_L2 == "present")
+                       + 25 * (_L3 == "present")
+                       + 20 * (_L4 == "present")
+                       + 10 * (_L5 == "present"))
+            if _L6 == "present":
+                if _ch == 0:
+                    _earned += 5
+                if _rv >= 1:
+                    _earned += 5
+            _strength = (_rhu19(_earned / 90 * 100)
+                         if _L5 == "not_applicable" else _earned)
+            _depth = sum(1 for v in _layers.values()
+                         if v == "present")
+            if not all(_layers[k] == "present"
+                       for k in ("L1", "L2", "L3")):
+                _gate = "NOT_ESTABLISHED"
+            elif _ch > 0:
+                _gate = "UNDER_CHALLENGE"
+            else:
+                _gate = "ESTABLISHED"
+            _exp19[_t["legacy_id"]] = (_layers, _strength, _depth,
+                                       _gate, _parties, _peer,
+                                       _ch, _rv)
+        if len(proofs) != len(_exp19):
+            r19_ok = False
+            r19_detail.append("proof count != model theorems")
+        for _p in proofs:
+            if not isinstance(_p, dict) or _p.get("id") not in _exp19:
+                r19_ok = False
+                r19_detail.append(f"page proof {_p.get('id')!r} "
+                                  "not in model")
+                continue
+            (_layers, _strength, _depth, _gate, _parties, _peer,
+             _ch, _rv) = _exp19[_p["id"]]
+            for _k in ("L1", "L2", "L3", "L4", "L5", "L6"):
+                _got = ((_p.get("layers") or {}).get(_k) or {}) \
+                    .get("status")
+                if _got != _layers[_k]:
+                    r19_ok = False
+                    r19_detail.append(
+                        f"{_p['id']} {_k}: page {_got!r} != "
+                        f"recomputed {_layers[_k]!r}")
+            if _p.get("strength") != _strength:
+                r19_ok = False
+                r19_detail.append(
+                    f"{_p['id']}: strength {_p.get('strength')} "
+                    f"!= {_strength}")
+            if _p.get("depth") != _depth:
+                r19_ok = False
+                r19_detail.append(
+                    f"{_p['id']}: depth {_p.get('depth')} "
+                    f"!= {_depth}")
+            if _p.get("gate") != _gate:
+                r19_ok = False
+                r19_detail.append(
+                    f"{_p['id']}: gate {_p.get('gate')} != {_gate}")
+            _l1 = (_p.get("layers") or {}).get("L1") or {}
+            if sorted(_l1.get("parties") or []) != _parties:
+                r19_ok = False
+                r19_detail.append(f"{_p['id']}: L1 parties drift")
+            if bool(_l1.get("peerReviewed")) != _peer:
+                r19_ok = False
+                r19_detail.append(f"{_p['id']}: L1 peer badge drift")
+            _l6 = (_p.get("layers") or {}).get("L6") or {}
+            if _l6.get("challenges") != _ch \
+                    or _l6.get("reviews") != _rv:
+                r19_ok = False
+                r19_detail.append(f"{_p['id']}: L6 counts drift")
+        _est19 = sum(1 for v in _exp19.values()
+                     if v[3] == "ESTABLISHED")
+        _mean_d19 = sum(v[2] for v in _exp19.values()) / len(_exp19)
+        _mean_s19 = _rhu19(sum(v[1] for v in _exp19.values())
+                           / len(_exp19))
+        _bar19 = re.search(r'<div class="status-bar".*?</div></div>',
+                           html, re.S)
+        _bar_text19 = _norm(re.sub(r"<[^>]+>", " ",
+                                   _bar19.group(0))) \
+            if _bar19 else ""
+        for _frag in (f"{_est19} Established Proven Results",
+                      "0 Conjectures", "0 Open Problems",
+                      f"Average Evidence Depth: "
+                      f"{_mean_d19:.1f} of 6 layers",
+                      f"Mean Strength: {_mean_s19}/100"):
+            if _frag not in _bar_text19:
+                r19_ok = False
+                r19_detail.append(f"status bar missing {_frag!r}")
+    except Exception as _e19:
+        r19_ok = False
+        r19_detail.append(f"{type(_e19).__name__}: {_e19}")
+    check("R19 six-layer evidence derivations recomputed "
+          "(layers, strength, depth, gate, status bar)",
+          r19_ok, "; ".join(r19_detail[:6])
+          if r19_detail else "16 theorems recomputed, bar matches")
+
+    # --- R20: Established gate integrity (Cycle 20) ---
+    r20_ok, r20_detail = True, []
+    _gate_counts = {"ESTABLISHED": 0, "UNDER_CHALLENGE": 0,
+                    "NOT_ESTABLISHED": 0}
+    for _p in proofs:
+        if not isinstance(_p, dict):
+            continue
+        _g = _p.get("gate")
+        if _g not in _gate_counts:
+            r20_ok = False
+            r20_detail.append(f"{_p.get('id')}: gate {_g!r} unknown")
+            continue
+        _gate_counts[_g] += 1
+        _lay = _p.get("layers") or {}
+        if _g == "NOT_ESTABLISHED":
+            r20_ok = False
+            r20_detail.append(f"{_p['id']}: NOT_ESTABLISHED "
+                              "rendered — generator gate failed")
+        if _g == "ESTABLISHED":
+            for _k in ("L1", "L2", "L3"):
+                if (_lay.get(_k) or {}).get("status") != "present":
+                    r20_ok = False
+                    r20_detail.append(f"{_p['id']}: ESTABLISHED "
+                                      f"with {_k} absent")
+            if ((_lay.get("L6") or {}).get("challenges") or 0) != 0:
+                r20_ok = False
+                r20_detail.append(f"{_p['id']}: ESTABLISHED with "
+                                  "open challenges")
+        if _g == "UNDER_CHALLENGE":
+            if "Under challenge" not in (_p.get("badgeLabels")
+                                         or []):
+                r20_ok = False
+                r20_detail.append(f"{_p['id']}: UNDER_CHALLENGE "
+                                  "not badged")
+            if ((_lay.get("L6") or {}).get("challenges") or 0) < 1:
+                r20_ok = False
+                r20_detail.append(f"{_p['id']}: UNDER_CHALLENGE "
+                                  "with no open challenge")
+    if "Established gate passed" not in html:
+        r20_ok = False
+        r20_detail.append("gate-passed rendering copy absent")
+    if "Under challenge" not in html:
+        r20_ok = False
+        r20_detail.append("UNDER_CHALLENGE rendering copy absent")
+    _bar20 = re.search(r"<b>(\d+)</b> Established Proven Results",
+                       html)
+    if not _bar20 or int(_bar20.group(1)) != \
+            _gate_counts["ESTABLISHED"]:
+        r20_ok = False
+        r20_detail.append("status-bar established count != "
+                          "gate count")
+    # Cycle 20b Q4: the canvas colours by gate. NODES must carry
+    # each theorem's gate (matching the proof record), and the
+    # emitted draw code must branch UNDER_CHALLENGE to amber —
+    # an UNDER_CHALLENGE node must never retain the cyan glow.
+    if isinstance(_nodes20, dict):
+        for _p in proofs:
+            if not isinstance(_p, dict):
+                continue
+            _meta20 = _nodes20.get(_p.get("id")) or {}
+            if _meta20.get("gate") != _p.get("gate"):
+                r20_ok = False
+                r20_detail.append(
+                    f"NODES {_p.get('id')}: gate "
+                    f"{_meta20.get('gate')!r} != proof gate "
+                    f"{_p.get('gate')!r}")
+    else:
+        r20_ok = False
+        r20_detail.append("NODES missing for gate-colour check")
+    for _frag20 in ("gate === 'UNDER_CHALLENGE'", "th.amber",
+                    "Under challenge (not counted as "
+                    "Established)"):
+        if _frag20 not in html:
+            r20_ok = False
+            r20_detail.append(f"amber-state fragment "
+                              f"{_frag20!r} absent")
+    check("R20 Established gate integrity in rendered data",
+          r20_ok, "; ".join(r20_detail[:6])
+          if r20_detail else f"gate counts {_gate_counts}")
+
+    # --- R21: graph structural contract + cones (Cycle 20) ---
+    r21_ok, r21_detail = True, []
+    if not isinstance(_layout20, dict) \
+            or not isinstance(_nodes20, dict):
+        r21_ok = False
+        r21_detail.append("LAYOUT/NODES missing")
+    else:
+        if set(_nodes20) != set(_labels20):
+            r21_ok = False
+            r21_detail.append("NODES set != model node set")
+        for _which in ("desktop", "narrow"):
+            _ln = _layout20.get(_which, {}).get("nodes", {})
+            if set(_ln) != set(_labels20):
+                r21_ok = False
+                r21_detail.append(f"LAYOUT.{_which} node set drift")
+            for _e in _layout20.get(_which, {}).get("edges", []):
+                if _e["from"] not in _ln or _e["to"] not in _ln:
+                    r21_ok = False
+                    r21_detail.append(f"LAYOUT.{_which} edge "
+                                      "endpoint unresolved")
+        # Foundational depths recomputed from model prerequisites.
+        _conc21 = {c["id"] for c in model["concepts"]}
+        _thm21 = {t["id"]: t for t in model["theorems"]}
+        _dep21 = {}
+        def _fdep21(tid, stack=()):
+            if tid in _dep21:
+                return _dep21[tid]
+            if tid in stack:
+                return 1
+            _ps = _thm21[tid].get("prerequisites", [])
+            _d = 1 + max([0 if x in _conc21
+                          else _fdep21(x, stack + (tid,))
+                          for x in _ps], default=0)
+            _dep21[tid] = _d
+            return _d
+        for _t in model["theorems"]:
+            _meta = _nodes20.get(_t["legacy_id"]) or {}
+            if _meta.get("mnId") != _t["id"] \
+                    or _meta.get("field") != _t["field"] \
+                    or _meta.get("depth") != _fdep21(_t["id"]):
+                r21_ok = False
+                r21_detail.append(f"NODES {_t['legacy_id']} "
+                                  "meta drift")
+        # Cones: Python BFS over page EDGES vs Node graph_v2.
+        def _bfs21(start, forward):
+            seen = {start}
+            out = []
+            queue = [start]
+            while queue:
+                cur = queue.pop(0)
+                nxt = [e["to"] if forward else e["from"]
+                       for e in edges
+                       if (e["from"] if forward else e["to"]) == cur]
+                for x in nxt:
+                    if x not in seen:
+                        seen.add(x)
+                        out.append(x)
+                        queue.append(x)
+            return sorted(out)
+        _exp_cones = {nid: {"ancestors": _bfs21(nid, True),
+                            "descendants": _bfs21(nid, False)}
+                      for nid in sorted(_labels20)}
+        import shutil as _sh21
+        import subprocess as _sp21
+        import tempfile as _tf21
+        _node21 = _sh21.which("node")
+        if not _node21:
+            r21_ok = False
+            r21_detail.append("node not on PATH for cones check")
+        else:
+            _js21 = (
+                "const G=require(process.argv[2]);"
+                "const fs=require('fs');"
+                "const edges=JSON.parse(fs.readFileSync("
+                "process.argv[3],'utf8'));"
+                "const ids=JSON.parse(fs.readFileSync("
+                "process.argv[4],'utf8'));"
+                "const out={cones:{},pins:{}};"
+                "ids.forEach(id=>{out.cones[id]=G.cones(id,edges);"
+                "out.pins[id]=G.pinPathLayout(id,edges);});"
+                # Cycle 20b Q5: mirror membership vs visibility.
+                "const posObj={};ids.forEach((id,i)=>{"
+                "posObj[id]={x:i,y:0,kind:'theorem'};});"
+                "const visObj={};ids.forEach((id,i)=>{"
+                "if(i%3!==2)visObj[id]=true;});"
+                "out.mirrors={all:G.mirrorIds(posObj,null),"
+                "filtered:G.mirrorIds(posObj,visObj),"
+                "none:G.mirrorIds(posObj,{})};"
+                "console.log(JSON.stringify(out));")
+            try:
+                with _tf21.TemporaryDirectory() as _td:
+                    _ep = Path(_td) / "edges.json"
+                    _ip = Path(_td) / "ids.json"
+                    _jp = Path(_td) / "cones.js"
+                    _ep.write_text(json.dumps(
+                        [{"from": e["from"], "to": e["to"]}
+                         for e in edges]), encoding="utf-8")
+                    _ip.write_text(json.dumps(
+                        sorted(_labels20)), encoding="utf-8")
+                    _jp.write_text(_js21, encoding="utf-8")
+                    _r21 = _sp21.run(
+                        [_node21, str(_jp),
+                         str(_HERE / "graph_v2.js"), str(_ep),
+                         str(_ip)], capture_output=True, text=True)
+                if _r21.returncode != 0:
+                    r21_ok = False
+                    r21_detail.append("node cones failed: "
+                                      + _r21.stderr[-200:])
+                else:
+                    _got21 = json.loads(_r21.stdout)
+                    for _nid, _exp in _exp_cones.items():
+                        if _got21["cones"].get(_nid) != _exp:
+                            r21_ok = False
+                            r21_detail.append(
+                                f"cones {_nid} drift")
+                        _rows = _got21["pins"].get(_nid) or []
+                        _flat = [x for row in _rows for x in row]
+                        if sorted(_flat) != sorted(
+                                _exp["ancestors"] + [_nid]):
+                            r21_ok = False
+                            r21_detail.append(
+                                f"pin rows {_nid} do not "
+                                "partition its cone")
+                        if not _rows or _nid not in _rows[-1]:
+                            r21_ok = False
+                            r21_detail.append(
+                                f"pin target {_nid} not in "
+                                "last row")
+                    # Cycle 20b Q5: mirrorIds must return exactly
+                    # the visible ids (sorted), so filtered-out
+                    # theorems leave the keyboard tab order.
+                    _sorted21 = sorted(_labels20)
+                    _exp_mirrors = {
+                        "all": _sorted21,
+                        "filtered": [x for i, x in
+                                     enumerate(_sorted21)
+                                     if i % 3 != 2],
+                        "none": [],
+                    }
+                    if _got21.get("mirrors") != _exp_mirrors:
+                        r21_ok = False
+                        r21_detail.append(
+                            "mirrorIds visibility sync drift: "
+                            f"{_got21.get('mirrors')!r}")
+            except (OSError, ValueError) as _e21:
+                r21_ok = False
+                r21_detail.append(f"cones check error: {_e21}")
+    if 'id="graph-svg"' in html:
+        r21_ok = False
+        r21_detail.append("old SVG graph still present")
+    for _frag in ("buildMirror", "graph-mirror-btn", "mirrorIds",
+                  "Object.keys(pos)", 'id="graph-canvas"'):
+        if _frag not in html:
+            r21_ok = False
+            r21_detail.append(f"structural fragment {_frag!r} absent")
+    check("R21 graph structural contract + cones vs Python BFS",
+          r21_ok, "; ".join(r21_detail[:6])
+          if r21_detail else "cones + pin rows match BFS")
+
+    # --- R22: View-in-Lean URLs (Cycle 20, MN-BL-06) ---
+    r22_ok, r22_detail = True, []
+    _REV22 = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+    for _f in model["formal_proofs"]:
+        _gh = (f"https://github.com/leanprover-community/mathlib4/"
+               f"blob/{_REV22}/{_f['mathlib_file']}"
+               f"#L{_f['mathlib_line']}")
+        _docs_path = _f["mathlib_file"][:-5].replace("/", ".") \
+            if _f["mathlib_file"].endswith(".lean") else ""
+        _docs = (f"https://leanprover-community.github.io/"
+                 f"mathlib4_docs/{_docs_path}.html"
+                 f"#{_f['mathlib_declaration']}")
+        if _gh not in html:
+            r22_ok = False
+            r22_detail.append(f"{_f['id']}: GitHub permalink absent")
+        if _docs not in html:
+            r22_ok = False
+            r22_detail.append(f"{_f['id']}: docs link absent")
+        if _f["id"] not in html:
+            r22_ok = False
+            r22_detail.append(f"{_f['id']}: formal id absent")
+    _queue_rows22 = html.count('class="queue-row"')
+    if _queue_rows22 != len(model["formal_proofs"]):
+        r22_ok = False
+        r22_detail.append(f"Lean queue rows {_queue_rows22} != "
+                          f"{len(model['formal_proofs'])} formal")
+    check("R22 View-in-Lean links pinned + Lean Centre queue",
+          r22_ok, "; ".join(r22_detail[:6])
+          if r22_detail else f"{_queue_rows22} queue rows, "
+          "all permalinks pinned")
+
+    # --- R23: query engine (Cycle 20) ---
+    r23_ok, r23_detail = True, []
+    if ('"Not in the current MATHNET graph — MATHNET speaks "'
+            not in html
+            or '"only from verified model records."' not in html):
+        r23_ok = False
+        r23_detail.append("refusal string absent")
+    for _frag in ("Shortest path", "Most foundational",
+                  "Weakest evidence", "Highest-value missing",
+                  "Zero-axiom", "citations"):
+        if _frag not in html:
+            r23_ok = False
+            r23_detail.append(f"query catalogue fragment {_frag!r} "
+                              "absent")
+    try:
+        _tq23 = json.loads((_HERE / "target-queue.json")
+                           .read_text(encoding="utf-8"))
+        _tq_entries23 = (_tq23 if isinstance(_tq23, list)
+                         else _tq23.get("entries", []))
+        for _e in _tq_entries23:
+            _ttl = _e["title"]
+            if _ttl not in html \
+                    and _ttl.replace("&", "&amp;") not in html:
+                r23_ok = False
+                r23_detail.append(f"target queue {_ttl!r} not "
+                                  "embedded")
+    except (OSError, ValueError, KeyError) as _e23:
+        r23_ok = False
+        r23_detail.append(f"target queue unreadable: {_e23}")
+    import shutil as _sh23
+    import subprocess as _sp23
+    _node23 = _sh23.which("node")
+    if not _node23:
+        r23_ok = False
+        r23_detail.append("node not on PATH for Node suites")
+    else:
+        for _test in ("cycle20-work/test_query_engine.js",
+                      "cycle20-work/test_widgets.js",
+                      "cycle20-work/ws-d/test_graph_v2.js"):
+            _tp = _HERE.parent / _test
+            if not _tp.exists():
+                r23_ok = False
+                r23_detail.append(f"node suite {_test} missing")
+                continue
+            _r = _sp23.run([_node23, str(_tp)],
+                           capture_output=True, text=True)
+            if _r.returncode != 0:
+                r23_ok = False
+                r23_detail.append(f"node {_test} failed: "
+                                  f"{(_r.stdout + _r.stderr)[-300:]}")
+    check("R23 query engine catalogue + Node suites + queue embed",
+          r23_ok, "; ".join(r23_detail[:6])
+          if r23_detail else "catalogue + 3 Node suites pass")
+
+    # --- R24: light-mode contrast + toggle (Cycle 20) ---
+    r24_ok, r24_detail = True, []
+    def _lum24(hexc):
+        hexc = hexc.lstrip("#")
+        rgb = [int(hexc[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+        rgb = [c / 12.92 if c <= 0.03928
+               else ((c + 0.055) / 1.055) ** 2.4 for c in rgb]
+        return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]
+    def _ratio24(a, b):
+        la, lb = _lum24(a), _lum24(b)
+        hi, lo = max(la, lb), min(la, lb)
+        return (hi + 0.05) / (lo + 0.05)
+    _lm24 = re.search(r'\[data-theme="light"\]\{(.*?)\}', html,
+                      re.S)
+    if not _lm24:
+        r24_ok = False
+        r24_detail.append("light theme vars absent")
+    else:
+        _vars24 = dict(re.findall(r"(--[\w-]+):\s*(#[0-9A-Fa-f]{6})",
+                                  _lm24.group(1)))
+        _pairs24 = [("--ink", "--bg"), ("--ink-dim", "--bg"),
+                    ("--ink-faint", "--bg"), ("--cyan", "--bg"),
+                    ("--silver", "--bg"), ("--ink", "--panel2"),
+                    ("--teal", "--bg"), ("--ink", "--panel"),
+                    ("--ink-dim", "--panel")]
+        for _fg, _bg in _pairs24:
+            if _fg not in _vars24 or _bg not in _vars24:
+                r24_ok = False
+                r24_detail.append(f"{_fg}/{_bg} missing")
+            elif _ratio24(_vars24[_fg], _vars24[_bg]) < 4.5:
+                r24_ok = False
+                r24_detail.append(
+                    f"{_fg} on {_bg}: "
+                    f"{_ratio24(_vars24[_fg], _vars24[_bg]):.2f} "
+                    "< 4.5")
+        for _fg, _bgc in (("--amber", "#FEF3C7"),
+                          ("--green", "#DCFCE7"),
+                          ("--red", "#FEE2E2")):
+            if _fg in _vars24 and _ratio24(_vars24[_fg], _bgc) < 4.5:
+                r24_ok = False
+                r24_detail.append(f"{_fg} chip contrast < 4.5")
+        if "#F1F5F9" not in html or "#1E293B" not in html:
+            r24_ok = False
+            r24_detail.append("light code colours absent")
+        elif _ratio24("#1E293B", "#F1F5F9") < 4.5:
+            r24_ok = False
+            r24_detail.append("code block contrast < 4.5")
+    for _frag in ('id="theme-toggle"', "mathnet-theme",
+                  "prefers-color-scheme", 'data-theme'):
+        if _frag not in html:
+            r24_ok = False
+            r24_detail.append(f"theme fragment {_frag!r} absent")
+    check("R24 light-mode WCAG AA contrast + toggle persistence",
+          r24_ok, "; ".join(r24_detail[:6])
+          if r24_detail else "all light pairs >= 4.5")
+
 
 except Exception as exc:  # the suite fails with a named check, never crashes
     check("suite_error", False, f"{type(exc).__name__}: {exc}")

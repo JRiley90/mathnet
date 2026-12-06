@@ -66,10 +66,10 @@ def main():
         anchor_cmd += ["--base-model", base_model,
                        "--base-anchor", base_anchor]
     steps = [
-        ("model suite (T1-T14)", [sys.executable, "model/test_model.py"]),
+        ("model suite (T1-T19)", [sys.executable, "model/test_model.py"]),
         ("pipeline unit suite",
          [sys.executable, "lean-test/test_verify_pipeline.py"]),
-        ("generated-HTML suite (R0-R18)",
+        ("generated-HTML suite (R0-R24)",
          [sys.executable, "model/test_prototype.py"]),
         ("committed HTML freshness",
          [sys.executable, "model/check_committed_html.py"]),

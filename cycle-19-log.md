@@ -624,3 +624,138 @@ are read by the generator at build time (step 19).
 - The Lab statement texts quote the paper's own "PROVED"
   part labels; every card carries the standing unrefereed
   qualifier (banner + tag + chips), per spec §1.
+
+## 14. Live-check fix pass (6 Dec 2026, after §13)
+
+The parent's live render inspection of the shipped v19 found two
+real defects. Both fixed on disk; canonical model FROZEN (no
+regeneration — model SHA `d2bb4695a5e3…`, chain 145, unchanged).
+Gemini's four small Cycle 20 hardening items were also applied
+now. New v19: **448,522 bytes, SHA-256
+`2f992547dffb5804145baeeb49dc4be7e65528ad0703d5b09cd1553a80057f92`**
+(was 448,029 bytes, `0673ab4ee14e…`).
+
+### 14.1 Defect 1 — desktop edge labels hidden under node halos
+
+`renderGraph()` appended edge lines + edge-label texts to the
+SVG group before `drawNode()` appended node groups, so node
+halos (r=30) and cores (r=19) painted over labels near their
+target: Cantor's and Binomial's "proved by" showed only "pro",
+Sum's showed "pr … by".
+
+Fix, in `model/build_prototype.py`:
+- **Paint order restructured** (step 20 patches `C19LF-GROUPS`,
+  `C19LF-LINE-GROUP`, `C19LF-LABEL-GROUP`, `C19LF-HIT-GROUP`,
+  `C19LF-NODE-GROUP`, `C19LF-LABEL-PE`): `renderGraph()` now
+  creates three sibling groups appended in order — `gEdges`
+  (visible lines + hit lines, still under nodes), `gNodes`
+  (node groups), `gLabels` (edge-label texts, painted last).
+  The labels' existing dark halo stroke keeps them readable
+  over lines and halo rings. `.edge-label` also gains
+  `pointer-events:none` so labels on top never intercept node
+  hover/click. No generated HTML was hand-edited; the change
+  is emitted by the generator and `node --check` (R11) passes.
+- **Five labels nudged off incident cores** (paint order alone
+  would have left them sitting on the core disc; each new
+  position is the minimal move clearing the inflated box from
+  both incident cores with desktop hard violations still 0):
+  - `c-contra->cantor` (0.96,0,0) → (0.78,34,-18)
+  - `c-induct->binomial` (0.02,-60,52) → (0.0,-62,88)
+  - `c-induct->sum` (0.96,0,-1) → (1.0,0,-25)
+  - `c-prime->fermat` (0.02,-8,-12) → (0.14,-28,-46)
+  - `c-right->angle-sum` (0.76,-1,1) → (0.76,-27,-2)
+  Two further labels cross halo rings only (`c-right->pythagoras`,
+  `euclid-lemma->bezout`) — acceptable by design now that labels
+  paint last with the halo stroke; no label touches a title/sub.
+- **Guards (R13)**: structural paint-order assertions on the
+  emitted JS (group appends in `gEdges < gNodes < gLabels`
+  order; lines/hits routed to `gEdges`, nodes to `gNodes`,
+  labels to `gLabels`; no bare-group appends survive;
+  `stroke-linejoin:round;pointer-events:none` present); the
+  existing label-vs-title/sub intersection assertion retained
+  (count = 0); NEW incident-core clearance — an edge label's
+  inflated box must not intersect either incident node's core
+  (r=19 theorems, concept radius otherwise). Break-proofs
+  `break_livefix_paintorder.py` **6/6**: paint order reverted →
+  FAIL; label routed to bare group → FAIL; label moved onto
+  the Cantor title → FAIL; label restored to the original
+  core-overlap position → FAIL; `pointer-events:none` removed
+  → FAIL; pristine PASS.
+- **Geometry re-verified** (`cycle19-work/geometry.py` +
+  independent check on the shipped EDGES): desktop hard
+  violations **0**, soft line-circle crossings 0,
+  label-vs-title/sub intersections **0**, incident-core
+  inflated hits **0** (22 edge labels × 36 title boxes).
+
+### 14.2 Defect 2 — mobile deep-link cards under the sticky header
+
+At ≤640px the sticky tabs+status block was ~346px tall (tabs
+wrapped to 5 rows, status to 5 lines) while `.lab-card`/`.ai-card`
+`scroll-margin-top` was 210px, so `#lab=`/`#ai=` cards landed
+partly under the bar.
+
+Fix (`model/build_prototype.py`, `_css` 640px block; desktop
+unchanged):
+- Tab list is one horizontally scrollable row at ≤640px:
+  `.tabs-inner{flex-wrap:nowrap;overflow-x:auto;
+  -webkit-overflow-scrolling:touch}`, `.tab{flex:0 0 auto}`.
+- `.lab-card,.ai-card` `scroll-margin-top` 210px → **180px**.
+  Resulting sticky height, CSS-computed: tab row ≈57px
+  (8px padding ×2 + ~41px tab) + status bar ≤111px (10px
+  padding ×2 + up to 5 lines × ~18px) ≈ 168px < 180px.
+- **Guard (R14)**: brace-matched `@media (max-width:640px)`
+  blocks asserted to carry `flex-wrap:nowrap` +
+  `overflow-x:auto` on `.tabs-inner`, `flex:0 0 auto` on
+  `.tab`, and `.lab-card,.ai-card` scroll-margin-top ≥180px;
+  the desktop wrapping `.tabs-inner` rule asserted unchanged.
+  Break-proofs `break_livefix_mobile.py` **5/5**: margin
+  shrunk to 100px → FAIL; tabs wrapping again → FAIL; tab
+  flex removed → FAIL; desktop rule altered → FAIL; pristine
+  PASS.
+
+### 14.3 Gemini hardening items applied now
+
+- **(i) R17 HTML-region segregation** (mirroring R18's
+  `_outside_ai`): `RL-\d{3}` must not appear outside the Lab
+  region; `MN-(THM|PRF|FML|VRF|SRC|DEP|CON)-\d{6}` must not
+  appear inside it. (The script hash regex literal
+  `#lab=(RL-\d{3})` contains no digits, so the plain search
+  needs no script exclusion.) The R17 quarantine tuple also
+  gains the two R2 patterns below.
+- **(ii) R18 digit check → exact token set**:
+  `_kn_tokens = {t.rstrip(".,") for t in
+  re.findall(r"\d[\d,.]*", _kn_text)}`, line digits compared
+  the same way — "12" no longer passes via the sourced token
+  "2012"; trailing sentence punctuation is stripped on both
+  sides so "2012." is the token "2012".
+- **(iii) R2 patterns added**: `Nonlinear\s+Quantum\s+Extensions`
+  and `\bThm\.?\s*8\.7\b` (spelled-out and abbreviated bypasses
+  of the quarantine). Lawful "Jensen's inequality" / "78.7%"
+  content still passes (positive control in the break script).
+- **(iv)** `model/test_prototype.py` module docstring is now a
+  raw string (`r"""..."""`); the SyntaxWarning is gone
+  (verified with `-W error::SyntaxWarning`).
+- Break-proofs: `break_livefix_r17_r2.py` **6/6** (RL leak,
+  MN leak, spelled-out NQE, `Thm 8.7`, `Thm. 8.7` all FAIL;
+  pristine PASS), `break_livefix_r18.py` **4/4** (substring
+  "12" FAIL, unsourced "7" FAIL, exact token "2012" PASS,
+  pristine scratch PASS). The `VERIFY_MAX_AXIOMS` tightening
+  was NOT done here (pipeline change — Cycle 20, as briefed).
+
+### 14.4 Build + honest limits
+
+- Rebuild: generated-HTML suite R0–R18 ALL PASS (R13/R14/R17/
+  R18 carry the new assertions); `run_all_checks.py` (Cycle 18
+  base) **PRE-FLIGHT OK 7/7**. Model file untouched (SHA
+  re-verified after the rebuild); chain still 145.
+- No render test on this VM: the paint-order fix is verified
+  structurally (emitted-code order + geometry metrics), and
+  the sticky-height figure is CSS-computed, not measured in a
+  browser. The parent's live re-inspection (desktop labels,
+  mobile deep links at 390px) is the closing check.
+- Labels crossing halo rings (two edges) remain by design:
+  with labels painted last and halo-stroked, the full text
+  stays readable; the guard forbids title/sub and core contact
+  instead of ring contact.
+- The narrow portrait layout (R16) is untouched and still
+  passes (viewBox 560×1038, crossings 88 = bound).

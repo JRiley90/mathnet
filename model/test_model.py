@@ -109,8 +109,9 @@ fmls, vrfs = index("formal_proofs"), index("verification_runs")
 cons = {c["id"]: c for c in m["concepts"]}
 all_ids = []
 for k in ["theorems", "proofs", "formal_proofs", "verification_runs",
-          "dependencies", "sources", "contributors", "ai_agents", "pathways"]:
-    all_ids += [r["id"] for r in m[k]]
+          "dependencies", "sources", "contributors", "ai_agents", "pathways",
+          "guided_paths"]:
+    all_ids += [r["id"] for r in m.get(k, [])]
 all_ids += list(cons)
 
 # Latest-run result, loaded early: T6b needs it (Cycle 10, Gemini
@@ -310,7 +311,10 @@ _CHAIN_COLLECTIONS = (("theorems", m["theorems"]),
                       ("contributors", m["contributors"]),
                       ("pathways", m["pathways"]),
                       ("concepts", m["concepts"]),
-                      ("ai_agents", m["ai_agents"]))
+                      ("ai_agents", m["ai_agents"]),
+                      # Cycle 20: guided paths are the 11th
+                      # chain collection.
+                      ("guided_paths", m.get("guided_paths", [])))
 manifest = m.get("record_manifest", {})
 for key, coll in _CHAIN_COLLECTIONS:
     man = manifest.get(key, {})
@@ -760,6 +764,197 @@ check("T14 formal_proofs mathlib_declaration == VerifyClassics.lean "
       _lean_decls == _fml_decls and len(_fml_decls) >= 1
       and all(_fml_decls),
       f"lean={_lean_decls} model={_fml_decls}" if not _vc_err else _vc_err)
+
+# ==== Cycle 20 additions (T15-T19) — splice before the final
+# ==== print()/fails block in test_model.py. Also: T10's
+# ==== collection list and MN_COLLECTIONS gain "guided_paths".
+
+# --- T15: challenge_log schema (L6, Cycle 20) ---
+_t15_bad = []
+for _t in m["theorems"]:
+    _cl = _t.get("challenge_log")
+    if not isinstance(_cl, dict):
+        _t15_bad.append(f"{_t['id']}: challenge_log missing")
+        continue
+    if _cl.get("log_status") not in ("open", "closed"):
+        _t15_bad.append(f"{_t['id']}: log_status "
+                        f"{_cl.get('log_status')!r}")
+    for _k in ("independent_human_reviews",
+               "open_critical_challenges"):
+        if not isinstance(_cl.get(_k), int) or _cl.get(_k) < 0:
+            _t15_bad.append(f"{_t['id']}: {_k} not a count")
+    if not isinstance(_cl.get("entries"), list):
+        _t15_bad.append(f"{_t['id']}: entries not a list")
+    # open challenges must be backed by entries on record
+    if (_cl.get("open_critical_challenges") or 0) > 0 and not any(
+            e.get("kind") == "challenge" and e.get("status") == "open"
+            for e in _cl.get("entries", [])):
+        _t15_bad.append(f"{_t['id']}: open challenges claimed with "
+                        "no open challenge entry on record")
+check("T15 challenge_log schema on every theorem (L6)",
+      not _t15_bad, "; ".join(_t15_bad[:6]))
+
+# --- T16: computational_checks consistency (L5, Cycle 20) ---
+# Cycle 20b (Gemini Cycle 20 verdict Q2/Q3): not_applicable is
+# restricted to an explicit justified allowlist, and the comp
+# script's SHA-256 is pinned here as a constant (T12e style), not
+# merely cross-checked between two editable files.
+_L5_NA_ALLOWLIST = {"MN-THM-000013"}
+_COMP_SCRIPT_SHA256_PIN = (
+    "3a79ee5bbe90089134bbda7b3fc18bf8a824df08e5299c07ee953b0a0f0870fe")
+_t16_bad = []
+try:
+    _comp_path = _repo_root / "model" / "comp-checks-run.json"
+    _script_path = _repo_root / "model" / "run_comp_checks.py"
+    _comp = json.loads(_comp_path.read_text(encoding="utf-8"))
+    _run_sha = hashlib.sha256(_comp_path.read_bytes()).hexdigest()
+    _script_sha = hashlib.sha256(_script_path.read_bytes()).hexdigest()
+    if _script_sha != _COMP_SCRIPT_SHA256_PIN:
+        _t16_bad.append("run_comp_checks.py SHA != T16 pin "
+                        "(script changed without re-pinning)")
+    if _comp.get("script_sha256") != _script_sha:
+        _t16_bad.append("run script_sha256 != run_comp_checks.py")
+    for _t in m["theorems"]:
+        _cc = _t.get("computational_checks")
+        if not isinstance(_cc, dict):
+            _t16_bad.append(f"{_t['id']}: computational_checks missing")
+            continue
+        if _cc.get("run_sha256") != _run_sha:
+            _t16_bad.append(f"{_t['id']}: run_sha256 stale")
+        if _cc.get("script_sha256") != _script_sha:
+            _t16_bad.append(f"{_t['id']}: script_sha256 stale")
+        _res = _comp.get("results", {}).get(_t["id"])
+        if _res is None:
+            _t16_bad.append(f"{_t['id']}: no run result")
+            continue
+        if _cc.get("status") != _res.get("status"):
+            _t16_bad.append(f"{_t['id']}: status != run status")
+        if _cc.get("status") == "pass" and not _cc.get("summary"):
+            _t16_bad.append(f"{_t['id']}: pass with no summary")
+        if _cc.get("status") == "not_applicable":
+            if _t["id"] not in _L5_NA_ALLOWLIST:
+                _t16_bad.append(
+                    f"{_t['id']}: not_applicable outside the "
+                    "allowlist {MN-THM-000013} (Q2 guard)")
+            if not (_cc.get("note") or "").strip():
+                _t16_bad.append(f"{_t['id']}: N/A with no note")
+            if not (_cc.get("detail") or "").strip():
+                _t16_bad.append(
+                    f"{_t['id']}: N/A with no justification "
+                    "detail")
+except OSError as _e:
+    _t16_bad.append(f"comp files unreadable: {_e}")
+check("T16 computational_checks pinned to the recorded run (L5)",
+      not _t16_bad, "; ".join(_t16_bad[:6]))
+
+# --- T17: Proof Journey levels 0-2 (Cycle 20) ---
+_t17_bad = []
+for _t in m["theorems"]:
+    _lv = _t.get("levels")
+    if not isinstance(_lv, dict):
+        _t17_bad.append(f"{_t['id']}: levels missing")
+        continue
+    for _k in ("0", "1", "2"):
+        _l = _lv.get(_k)
+        if not isinstance(_l, dict):
+            _t17_bad.append(f"{_t['id']} L{_k}: missing")
+            continue
+        if not _l.get("objectives"):
+            _t17_bad.append(f"{_t['id']} L{_k}: no objectives")
+        _steps = _l.get("steps") or []
+        if len(_steps) < 2:
+            _t17_bad.append(f"{_t['id']} L{_k}: <2 steps")
+        for _s in _steps:
+            if not _s.get("title") or not _s.get("body"):
+                _t17_bad.append(f"{_t['id']} L{_k}: step without "
+                                "title/body")
+                break
+        if not _l.get("provenance"):
+            _t17_bad.append(f"{_t['id']} L{_k}: no provenance")
+    # templated L2 must carry the main proof's step count
+    _l2 = _lv.get("2") or {}
+    if "templated" in (_l2.get("provenance") or "").lower():
+        _main = next((p for p in m["proofs"]
+                      if p["theorem_id"] == _t["id"]
+                      and p["route_class"] == "main"), None)
+        if _main and len(_l2.get("steps") or []) != len(_main["proof"]):
+            _t17_bad.append(f"{_t['id']} L2: templated but step "
+                            "count != main proof")
+check("T17 Proof Journey Levels 0-2 complete + provenance",
+      not _t17_bad, "; ".join(_t17_bad[:6]))
+
+# --- T18: guided_paths schema + reference resolution (Cycle 20) ---
+_t18_bad = []
+_gp = m.get("guided_paths")
+if not isinstance(_gp, list) or not _gp:
+    _t18_bad.append("guided_paths missing/empty")
+else:
+    _node_ids = ({t["legacy_id"] for t in m["theorems"]}
+                 | {t["id"] for t in m["theorems"]}
+                 | {c["id"] for c in m["concepts"]})
+    _prf_ids = {p["id"] for p in m["proofs"]}
+    for _g in _gp:
+        if not re.fullmatch(r"MN-GP-\d{6}", _g.get("id") or ""):
+            _t18_bad.append(f"guided path id malformed: {_g.get('id')}")
+        if not _g.get("steps"):
+            _t18_bad.append(f"{_g.get('id')}: no steps")
+        _all_steps = list(_g.get("steps") or [])
+        for _b in _g.get("branches") or []:
+            _all_steps += _b.get("steps") or []
+        for _s in _all_steps:
+            _node = _s.get("node") or _s.get("node_id") or ""
+            if _node and _node not in _node_ids:
+                _t18_bad.append(f"{_g['id']}: step node {_node!r} "
+                                "does not resolve")
+            _prf = _s.get("proof") or _s.get("proof_id") or ""
+            if _prf and _prf not in _prf_ids:
+                _t18_bad.append(f"{_g['id']}: step proof {_prf!r} "
+                                "does not resolve")
+check("T18 guided_paths resolve to model records",
+      not _t18_bad, "; ".join(_t18_bad[:6]))
+
+# --- T19: target queue disjointness + schema (Cycle 20) ---
+_t19_bad = []
+try:
+    _tq = json.loads((_repo_root / "model" / "target-queue.json")
+                     .read_text(encoding="utf-8"))
+    _entries = (_tq if isinstance(_tq, list)
+                else _tq.get("entries", []) if isinstance(_tq, dict)
+                else [])
+    _admitted = {re.sub(r"\W+", " ", t["title"].lower()).strip()
+                 for t in m["theorems"]}
+    _ranks = sorted(e.get("rank") for e in _entries)
+    if _ranks != list(range(1, len(_entries) + 1)):
+        _t19_bad.append(f"ranks not contiguous: {_ranks}")
+    for _e in _entries:
+        _norm = re.sub(r"\W+", " ",
+                       (_e.get("title") or "").lower()).strip()
+        if _norm in _admitted:
+            _t19_bad.append(f"queue entry {_e.get('title')!r} "
+                            "already admitted")
+        _cd = _e.get("candidate_declaration") or ""
+        _status = _e.get("declaration_status")
+        if _status is None:
+            if "candidate unverified" in _cd:
+                _status = "candidate-unverified"
+            elif "verified at fc4f59e" in _cd:
+                _status = "verified-at-fc4f59e"
+        if _status not in ("verified-at-fc4f59e",
+                           "candidate-unverified"):
+            _t19_bad.append(f"{_e.get('title')}: declaration_status "
+                            f"{_status!r}")
+        if _status == "verified-at-fc4f59e":
+            _has_decl = bool(_e.get("declaration") or _cd)
+            _has_loc = bool(
+                (_e.get("file") and _e.get("line"))
+                or re.search(r"Mathlib/[\w/]+\.lean:\d+", _cd))
+            if not (_has_decl and _has_loc):
+                _t19_bad.append(f"{_e.get('title')}: verified but no "
+                                "declaration/file/line")
+except OSError as _e:
+    _t19_bad.append(f"target-queue.json unreadable: {_e}")
+check("T19 target queue disjoint from admitted theorems",
+      not _t19_bad, "; ".join(_t19_bad[:6]))
 
 print()
 if fails:

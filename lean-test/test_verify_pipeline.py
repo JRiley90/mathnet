@@ -24,6 +24,7 @@ from verify_pipeline import (  # noqa: E402
     TEST_DECLS,
     TEST_EXPECTED_AXIOMS,
     TEST_MAX_AXIOMS,
+    VERIFY_MAX_AXIOMS,
     boundary_from_model,
     classify_result,
     classify_subprocess_exit,
@@ -91,6 +92,17 @@ class TestParseAxioms(unittest.TestCase):
             "Classical.choice, Quot.sound]\n"
             "'add_pow' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
             "'Function.cantor_surjective' does not depend on any axioms\n"
+            # Cycle 20: fixture values for the three Wave 2 Batch 2
+            # declarations — these are the axiom sets actually
+            # observed in the Cycle 20 direct type-check of
+            # VerifyClassics.lean (6 Dec 2026, exit 0), matching
+            # the tightened VERIFY_MAX_AXIOMS bounds.
+            "'Real.not_summable_one_div_natCast' depends on axioms: [propext,\n"
+            "Classical.choice, Quot.sound]\n"
+            "'Real.geom_mean_le_arith_mean2_weighted' depends on axioms: "
+            "[propext, Classical.choice, Quot.sound]\n"
+            "'intermediate_value_Icc' depends on axioms: [propext, "
+            "Classical.choice, Quot.sound]\n"
         )
         result = parse_axioms(out)
         self.assertEqual(set(result), set(EXPECTED_DECLS))
@@ -406,14 +418,79 @@ class TestPerDeclMaxAxiomGate(unittest.TestCase):
             ["Nat.infinite_setOfPred_prime", "Some.New.Decl"])
         self.assertEqual(missing, ["Some.New.Decl"])
         self.assertNotIn("Some.New.Decl", max_map)
+        # Cycle 20: VERIFY_MAX_AXIOMS is an explicit tight-bound
+        # table (observed axiom sets), so the bound is compared
+        # as a set, not against the old derived sorted list.
         self.assertEqual(
-            max_map["Nat.infinite_setOfPred_prime"],
-            sorted(ALLOWED_AXIOMS))
+            set(max_map["Nat.infinite_setOfPred_prime"]),
+            set(ALLOWED_AXIOMS))
 
     def test_known_declarations_all_have_explicit_bounds(self):
         max_map, missing = explicit_max_bounds(EXPECTED_DECLS)
         self.assertEqual(missing, [])
         self.assertEqual(set(max_map), set(EXPECTED_DECLS))
+
+    def test_cycle20_tight_bounds_match_observed_axioms(self):
+        # Cycle 20 tightening (Gemini Cycle 19 verdict hardening
+        # item (iv)): every bound equals the axiom set observed
+        # in the Cycle 20 direct type-check (6 Dec 2026, exit 0).
+        # The two declarations below the full standard set are
+        # the load-bearing cases.
+        self.assertEqual(len(EXPECTED_DECLS), 17)
+        self.assertEqual(
+            VERIFY_MAX_AXIOMS["Function.cantor_surjective"], [])
+        self.assertEqual(
+            set(VERIFY_MAX_AXIOMS["Int.gcd_eq_gcd_ab"]),
+            {"propext", "Quot.sound"})
+        for decl in ("Real.not_summable_one_div_natCast",
+                     "Real.geom_mean_le_arith_mean2_weighted",
+                     "intermediate_value_Icc"):
+            self.assertEqual(set(VERIFY_MAX_AXIOMS[decl]),
+                             set(ALLOWED_AXIOMS))
+        # The observed axiom map itself passes the tightened gate.
+        observed = {decl: list(VERIFY_MAX_AXIOMS[decl])
+                    for decl in EXPECTED_DECLS}
+        ok, violations = test_axioms_within_max(
+            observed, VERIFY_MAX_AXIOMS)
+        self.assertTrue(ok, f"observed axioms violate bounds: {violations}")
+
+    def test_classical_choice_in_cantor_fails_tightened_gate(self):
+        # Injecting Classical.choice into Cantor's (empty) axiom
+        # set must FAIL — under the old derived full-allowed-set
+        # bounds this regression passed silently.
+        observed = {decl: list(VERIFY_MAX_AXIOMS[decl])
+                    for decl in EXPECTED_DECLS}
+        observed["Function.cantor_surjective"] = ["Classical.choice"]
+        ok, violations = test_axioms_within_max(
+            observed, VERIFY_MAX_AXIOMS)
+        self.assertFalse(ok)
+        self.assertEqual(
+            violations,
+            {"Function.cantor_surjective": ["Classical.choice"]})
+
+    def test_classical_choice_in_bezout_fails_tightened_gate(self):
+        # Bézout (Int.gcd_eq_gcd_ab) was observed at
+        # [propext, Quot.sound]; gaining Classical.choice must
+        # FAIL the tightened gate.
+        observed = {decl: list(VERIFY_MAX_AXIOMS[decl])
+                    for decl in EXPECTED_DECLS}
+        observed["Int.gcd_eq_gcd_ab"] = [
+            "propext", "Classical.choice", "Quot.sound"]
+        ok, violations = test_axioms_within_max(
+            observed, VERIFY_MAX_AXIOMS)
+        self.assertFalse(ok)
+        self.assertEqual(
+            violations,
+            {"Int.gcd_eq_gcd_ab": ["Classical.choice"]})
+
+    def test_dropping_an_axiom_still_passes_tightened_gate(self):
+        # The gate is <=, not equality: a future constructive
+        # proof that drops an axiom still passes.
+        observed = {decl: list(VERIFY_MAX_AXIOMS[decl])
+                    for decl in EXPECTED_DECLS}
+        observed["Int.gcd_eq_gcd_ab"] = ["propext"]
+        ok, _ = test_axioms_within_max(observed, VERIFY_MAX_AXIOMS)
+        self.assertTrue(ok)
 
     def test_no_silent_default_max_in_step_4(self):
         # The old VERIFY_MAX_AXIOMS.get(d, sorted(ALLOWED_AXIOMS))

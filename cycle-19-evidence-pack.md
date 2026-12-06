@@ -1,13 +1,13 @@
-# MATHNET — Cycle 19 Evidence Pack (final: core + integration)
+# MATHNET — Cycle 19 Evidence Pack (final, live-fix)
 
-**Date:** 6 Dec 2026. **Workstreams:** CORE (Wave 2 Batch 1 admissions, graph bug fixes, UX bundle, R13/R16 strengthening) + INTEGRATION (repositioning, Research Lab, AI/SI Breakthroughs, Banzai avatar). **Result:** 13 theorems, v19 built on disk, PRE-FLIGHT OK 7/7. **Nothing pushed/deployed** — parent uploads after Gemini's verdict + Jake's deploy yes. This pack replaces the core-only pack Doc (1SK93PNzHJ3cyZZXqspqTFsV27Y_a8WCOP7a4F1HlowY), unseen by Gemini.
+**Date:** 6 Dec 2026. **Workstreams:** CORE (Wave 2 Batch 1 admissions, graph bug fixes, UX bundle, R13/R16 strengthening) + INTEGRATION (repositioning, Research Lab, AI/SI Breakthroughs, Banzai avatar) + LIVE-FIX (the two defects found by the parent's live render inspection of v19 — desktop edge labels under node halos, mobile deep-link cards under the sticky header — plus Gemini's four small hardening items; log §14). **Result:** 13 theorems, v19 rebuilt on disk (448,522 bytes), PRE-FLIGHT OK 7/7, model FROZEN throughout the live-fix (chain 145). **Disk only** — no push/deploy by this pass; the parent re-inspects the render, then uploads/deploys per the loop. This pack replaces the final core+integration pack Doc (16StpLhJoqyquVNf_BxUHkvKu-gM6fUKW3jA3wvoQYoA).
 
 ## 0. Pins
 
 - Model: `model/mathnet-model-v1.json` SHA-256 `d2bb4695a5e33dcd6ae289a0f5f7cc9790013a225339dcddbed13d5791ba6122` (FROZEN in the integration pass — no regeneration)
 - Chain: 145 entries, cumulative `7d0e180b30c7` (Cycle 18 base: 117, `0479abc468f0`)
-- v19: `model/generated-prototype-v19.html` 448029 bytes, SHA-256 `0673ab4ee14e89586aa431d414b16432486e1dbfc09c52474c549332ea08204f` (v18, 165440 bytes, SHA `691beed99417e0864883b6a4950232251dac92029081c7de3f9565c1d43e0d55`, superseded on disk, never uploaded)
-- Generator: `model/build_prototype.py` SHA-256 `8cf2e8a0bfb41a09c66faeba0fdd3e481d202f4f4147f5eaec8cd8fba3f67aa9`; tests: `model/test_prototype.py` SHA-256 `33314b56c81c5d498bc0c1cb8258e35f059cfeb1c94026876c48b804170731d3`
+- v19: `model/generated-prototype-v19.html` 448522 bytes, SHA-256 `2f992547dffb5804145baeeb49dc4be7e65528ad0703d5b09cd1553a80057f92` (v18, 165440 bytes, SHA `691beed99417e0864883b6a4950232251dac92029081c7de3f9565c1d43e0d55`, superseded on disk, never uploaded)
+- Generator: `model/build_prototype.py` SHA-256 `ddc611ad10230d3c452c3ca8f972f73b2003c9869982df533016768ef4dbd818`; tests: `model/test_prototype.py` SHA-256 `7a69c9c8cf6e775f3adee185fe3457cfcffd950e7e41fc99960289b9335a2cf0`
 - Lab data: `model/research-preprints.json` SHA-256 `69b1d29ffd40bff56f73c10e5f9795b9eb7a2574b92609a4019d083674dd6778` (39 items)
 - Breakthroughs data: `model/ai-breakthroughs.json` SHA-256 `134205bbb7e65058068c2db650a2eaa2404e49380da718ba1dc76f18efcf1318` (14 entries)
 - Avatar: `model/assets/banzai-avatar.webp` SHA-256 `e66669d89edca5ccfd59e000d9b294ff54b97622e1b9271db2b931e85a93e918` (320x320, 23982 bytes; embedded once in v19 as a CSS data URI)
@@ -16,7 +16,7 @@
 - Counts: 13 theorems / 22 proofs / 14 formal / 15 runs / 22 deps / 37 sources / 13 contributors
 - Status bar (derived, R12-asserted): 13 Established Proven Results · 0 Conjectures · 0 Open Problems · Average Evidence Depth: 4.1 of 5 layers ((13+13+13+13+1)/13) · Last formal verification: 6 Dec 2026, 1:42pm UTC
 
-## 1. Cycle log (full — core §§1–12, integration §13)
+## 1. Cycle log (full — core §§1–12, integration §13, live-fix §14)
 
 ```markdown
 # MATHNET — Cycle 19 Log
@@ -645,6 +645,141 @@ are read by the generator at build time (step 19).
 - The Lab statement texts quote the paper's own "PROVED"
   part labels; every card carries the standing unrefereed
   qualifier (banner + tag + chips), per spec §1.
+
+## 14. Live-check fix pass (6 Dec 2026, after §13)
+
+The parent's live render inspection of the shipped v19 found two
+real defects. Both fixed on disk; canonical model FROZEN (no
+regeneration — model SHA `d2bb4695a5e3…`, chain 145, unchanged).
+Gemini's four small Cycle 20 hardening items were also applied
+now. New v19: **448,522 bytes, SHA-256
+`2f992547dffb5804145baeeb49dc4be7e65528ad0703d5b09cd1553a80057f92`**
+(was 448,029 bytes, `0673ab4ee14e…`).
+
+### 14.1 Defect 1 — desktop edge labels hidden under node halos
+
+`renderGraph()` appended edge lines + edge-label texts to the
+SVG group before `drawNode()` appended node groups, so node
+halos (r=30) and cores (r=19) painted over labels near their
+target: Cantor's and Binomial's "proved by" showed only "pro",
+Sum's showed "pr … by".
+
+Fix, in `model/build_prototype.py`:
+- **Paint order restructured** (step 20 patches `C19LF-GROUPS`,
+  `C19LF-LINE-GROUP`, `C19LF-LABEL-GROUP`, `C19LF-HIT-GROUP`,
+  `C19LF-NODE-GROUP`, `C19LF-LABEL-PE`): `renderGraph()` now
+  creates three sibling groups appended in order — `gEdges`
+  (visible lines + hit lines, still under nodes), `gNodes`
+  (node groups), `gLabels` (edge-label texts, painted last).
+  The labels' existing dark halo stroke keeps them readable
+  over lines and halo rings. `.edge-label` also gains
+  `pointer-events:none` so labels on top never intercept node
+  hover/click. No generated HTML was hand-edited; the change
+  is emitted by the generator and `node --check` (R11) passes.
+- **Five labels nudged off incident cores** (paint order alone
+  would have left them sitting on the core disc; each new
+  position is the minimal move clearing the inflated box from
+  both incident cores with desktop hard violations still 0):
+  - `c-contra->cantor` (0.96,0,0) → (0.78,34,-18)
+  - `c-induct->binomial` (0.02,-60,52) → (0.0,-62,88)
+  - `c-induct->sum` (0.96,0,-1) → (1.0,0,-25)
+  - `c-prime->fermat` (0.02,-8,-12) → (0.14,-28,-46)
+  - `c-right->angle-sum` (0.76,-1,1) → (0.76,-27,-2)
+  Two further labels cross halo rings only (`c-right->pythagoras`,
+  `euclid-lemma->bezout`) — acceptable by design now that labels
+  paint last with the halo stroke; no label touches a title/sub.
+- **Guards (R13)**: structural paint-order assertions on the
+  emitted JS (group appends in `gEdges < gNodes < gLabels`
+  order; lines/hits routed to `gEdges`, nodes to `gNodes`,
+  labels to `gLabels`; no bare-group appends survive;
+  `stroke-linejoin:round;pointer-events:none` present); the
+  existing label-vs-title/sub intersection assertion retained
+  (count = 0); NEW incident-core clearance — an edge label's
+  inflated box must not intersect either incident node's core
+  (r=19 theorems, concept radius otherwise). Break-proofs
+  `break_livefix_paintorder.py` **6/6**: paint order reverted →
+  FAIL; label routed to bare group → FAIL; label moved onto
+  the Cantor title → FAIL; label restored to the original
+  core-overlap position → FAIL; `pointer-events:none` removed
+  → FAIL; pristine PASS.
+- **Geometry re-verified** (`cycle19-work/geometry.py` +
+  independent check on the shipped EDGES): desktop hard
+  violations **0**, soft line-circle crossings 0,
+  label-vs-title/sub intersections **0**, incident-core
+  inflated hits **0** (22 edge labels × 36 title boxes).
+
+### 14.2 Defect 2 — mobile deep-link cards under the sticky header
+
+At ≤640px the sticky tabs+status block was ~346px tall (tabs
+wrapped to 5 rows, status to 5 lines) while `.lab-card`/`.ai-card`
+`scroll-margin-top` was 210px, so `#lab=`/`#ai=` cards landed
+partly under the bar.
+
+Fix (`model/build_prototype.py`, `_css` 640px block; desktop
+unchanged):
+- Tab list is one horizontally scrollable row at ≤640px:
+  `.tabs-inner{flex-wrap:nowrap;overflow-x:auto;
+  -webkit-overflow-scrolling:touch}`, `.tab{flex:0 0 auto}`.
+- `.lab-card,.ai-card` `scroll-margin-top` 210px → **180px**.
+  Resulting sticky height, CSS-computed: tab row ≈57px
+  (8px padding ×2 + ~41px tab) + status bar ≤111px (10px
+  padding ×2 + up to 5 lines × ~18px) ≈ 168px < 180px.
+- **Guard (R14)**: brace-matched `@media (max-width:640px)`
+  blocks asserted to carry `flex-wrap:nowrap` +
+  `overflow-x:auto` on `.tabs-inner`, `flex:0 0 auto` on
+  `.tab`, and `.lab-card,.ai-card` scroll-margin-top ≥180px;
+  the desktop wrapping `.tabs-inner` rule asserted unchanged.
+  Break-proofs `break_livefix_mobile.py` **5/5**: margin
+  shrunk to 100px → FAIL; tabs wrapping again → FAIL; tab
+  flex removed → FAIL; desktop rule altered → FAIL; pristine
+  PASS.
+
+### 14.3 Gemini hardening items applied now
+
+- **(i) R17 HTML-region segregation** (mirroring R18's
+  `_outside_ai`): `RL-\d{3}` must not appear outside the Lab
+  region; `MN-(THM|PRF|FML|VRF|SRC|DEP|CON)-\d{6}` must not
+  appear inside it. (The script hash regex literal
+  `#lab=(RL-\d{3})` contains no digits, so the plain search
+  needs no script exclusion.) The R17 quarantine tuple also
+  gains the two R2 patterns below.
+- **(ii) R18 digit check → exact token set**:
+  `_kn_tokens = {t.rstrip(".,") for t in
+  re.findall(r"\d[\d,.]*", _kn_text)}`, line digits compared
+  the same way — "12" no longer passes via the sourced token
+  "2012"; trailing sentence punctuation is stripped on both
+  sides so "2012." is the token "2012".
+- **(iii) R2 patterns added**: `Nonlinear\s+Quantum\s+Extensions`
+  and `\bThm\.?\s*8\.7\b` (spelled-out and abbreviated bypasses
+  of the quarantine). Lawful "Jensen's inequality" / "78.7%"
+  content still passes (positive control in the break script).
+- **(iv)** `model/test_prototype.py` module docstring is now a
+  raw string (`r"""..."""`); the SyntaxWarning is gone
+  (verified with `-W error::SyntaxWarning`).
+- Break-proofs: `break_livefix_r17_r2.py` **6/6** (RL leak,
+  MN leak, spelled-out NQE, `Thm 8.7`, `Thm. 8.7` all FAIL;
+  pristine PASS), `break_livefix_r18.py` **4/4** (substring
+  "12" FAIL, unsourced "7" FAIL, exact token "2012" PASS,
+  pristine scratch PASS). The `VERIFY_MAX_AXIOMS` tightening
+  was NOT done here (pipeline change — Cycle 20, as briefed).
+
+### 14.4 Build + honest limits
+
+- Rebuild: generated-HTML suite R0–R18 ALL PASS (R13/R14/R17/
+  R18 carry the new assertions); `run_all_checks.py` (Cycle 18
+  base) **PRE-FLIGHT OK 7/7**. Model file untouched (SHA
+  re-verified after the rebuild); chain still 145.
+- No render test on this VM: the paint-order fix is verified
+  structurally (emitted-code order + geometry metrics), and
+  the sticky-height figure is CSS-computed, not measured in a
+  browser. The parent's live re-inspection (desktop labels,
+  mobile deep links at 390px) is the closing check.
+- Labels crossing halo rings (two edges) remain by design:
+  with labels painted last and halo-stroked, the full text
+  stays readable; the guard forbids title/sub and core contact
+  instead of ring contact.
+- The narrow portrait layout (R16) is untouched and still
+  passes (viewBox 560×1038, crossings 88 = bound).
 ```
 
 ## 2. Core admissions — declarations, sources, records
@@ -2125,7 +2260,7 @@ EDGE_POS + NARROW_EDGE_POS (final, verbatim):
 
 ```python
 EDGE_POS = {
-    ('c-contra', 'cantor'): (0.96, 0, 0),
+    ('c-contra', 'cantor'): (0.78, 34, -18),
     ('c-contra', 'pigeonhole'): (0.45, -1, 1),
     ('c-contra', 'primes'): (0.42, 0, 0),
     ('c-contra', 'sqrt2'): (0.55, 0, -5),
@@ -2134,13 +2269,13 @@ EDGE_POS = {
     ('c-div', 'fta'): (0.77, 2, -2),
     ('c-div', 'primes'): (0.23, 1, 6),
     ('c-div', 'sqrt2'): (0.24, 0, -1),
-    ('c-induct', 'binomial'): (0.02, -60, 52),
+    ('c-induct', 'binomial'): (0.0, -62, 88),
     ('c-induct', 'geom-sum'): (0.76, -1, -2),
-    ('c-induct', 'sum'): (0.96, 0, -1),
-    ('c-prime', 'fermat'): (0.02, -8, -12),
+    ('c-induct', 'sum'): (1.0, 0, -25),
+    ('c-prime', 'fermat'): (0.14, -28, -46),
     ('c-prime', 'fta'): (0.48, 1, -1),
     ('c-prime', 'primes'): (0.59, 2, -1),
-    ('c-right', 'angle-sum'): (0.76, -1, 1),
+    ('c-right', 'angle-sum'): (0.76, -27, -2),
     ('c-right', 'pythagoras'): (0.77, 0, -1),
     ('euclid-lemma', 'bezout'): (0.20, 1, -1),
     ('fermat', 'euclid-lemma'): (0.60, 1, 0),
@@ -2178,9 +2313,9 @@ NARROW_EDGE_POS = {
 }
 ```
 
-## 6. Generator — integration diff (pre-integration → final)
+## 6. Generator — integration + live-fix diff (pre-integration → live-fix final)
 
-Real `diff -u` of `model/build_prototype.py` against the pre-integration snapshot (`cycle19-work/build_prototype.pre-integration.py`, SHA-256 `0ec5fa325f38b77b6c1e3d409a6c967e47e6afe8488176ec2487c3783fc1f377`) — the OUT v19 rename, the docstring bullet, step 19 in full, and the regex-based build prints:
+Real `diff -u` of `model/build_prototype.py` against the pre-integration snapshot (`cycle19-work/build_prototype.pre-integration.py`, SHA-256 `0ec5fa325f38b77b6c1e3d409a6c967e47e6afe8488176ec2487c3783fc1f377`) — the OUT v19 rename, the docstring bullet, step 19 in full, the regex-based build prints, and the live-fix hunks (EDGE_POS nudges, ≤640px CSS, step 20 C19LF patches, the two added `_banned` print patterns; detailed in §15):
 
 ```diff
 --- cycle19-work/build_prototype.pre-integration.py
@@ -2223,7 +2358,34 @@ Real `diff -u` of `model/build_prototype.py` against the pre-integration snapsho
  
  m = json.load(open(MODEL))
  html = open(TEMPLATE).read()
-@@ -1909,12 +1922,582 @@
+@@ -343,7 +356,7 @@
+ # Label positions carried over from the v3 export (tuned by hand there);
+ # keyed by (from, to) in emitted direction.
+ EDGE_POS = {
+-    ('c-contra', 'cantor'): (0.96, 0, 0),
++    ('c-contra', 'cantor'): (0.78, 34, -18),
+     ('c-contra', 'pigeonhole'): (0.45, -1, 1),
+     ('c-contra', 'primes'): (0.42, 0, 0),
+     ('c-contra', 'sqrt2'): (0.55, 0, -5),
+@@ -352,13 +365,13 @@
+     ('c-div', 'fta'): (0.77, 2, -2),
+     ('c-div', 'primes'): (0.23, 1, 6),
+     ('c-div', 'sqrt2'): (0.24, 0, -1),
+-    ('c-induct', 'binomial'): (0.02, -60, 52),
++    ('c-induct', 'binomial'): (0.0, -62, 88),
+     ('c-induct', 'geom-sum'): (0.76, -1, -2),
+-    ('c-induct', 'sum'): (0.96, 0, -1),
+-    ('c-prime', 'fermat'): (0.02, -8, -12),
++    ('c-induct', 'sum'): (1.0, 0, -25),
++    ('c-prime', 'fermat'): (0.14, -28, -46),
+     ('c-prime', 'fta'): (0.48, 1, -1),
+     ('c-prime', 'primes'): (0.59, 2, -1),
+-    ('c-right', 'angle-sum'): (0.76, -1, 1),
++    ('c-right', 'angle-sum'): (0.76, -27, -2),
+     ('c-right', 'pythagoras'): (0.77, 0, -1),
+     ('euclid-lemma', 'bezout'): (0.20, 1, -1),
+     ('fermat', 'euclid-lemma'): (0.60, 1, 0),
+@@ -1909,12 +1922,632 @@
             "applyHash();",
             "C19-HASH-COPY")
  
@@ -2263,8 +2425,15 @@ Real `diff -u` of `model/build_prototype.py` against the pre-integration snapsho
 +_lab = json.load(open(_HERE / "research-preprints.json", encoding="utf-8"))
 +_lab_items = _lab["items"]
 +_ai = json.load(open(_HERE / "ai-breakthroughs.json", encoding="utf-8"))
-+_avatar_b64 = _b64.b64encode(
-+    open(_HERE / "assets" / "banzai-avatar.webp", "rb").read()).decode("ascii")
++_avatar_path = _HERE / "assets" / "banzai-avatar.webp"
++if _avatar_path.exists():
++    _avatar_b64 = _b64.b64encode(_avatar_path.read_bytes()).decode("ascii")
++else:
++    # Repo/CI fallback: the avatar also ships as base64 text so the
++    # repository stays text-only and reproducible anywhere.
++    _avatar_b64 = "".join(
++        (_HERE / "assets" / "banzai-avatar.b64.txt").read_text(
++            encoding="ascii").split())
 +assert len(_lab_items) == 39, f"expected 39 lab items, got {len(_lab_items)}"
 +assert all(i["verification"]["human_refereed"] is False for i in _lab_items), \
 +    "a lab item claims human refereeing — refusing to build"
@@ -2728,12 +2897,14 @@ Real `diff -u` of `model/build_prototype.py` against the pre-integration snapsho
 +  .ai-src-line{font-size:.85rem}
 +  .flash{outline:2px solid var(--cyan);outline-offset:2px}
 +  @media (max-width:640px){
++    .tabs-inner{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}
++    .tab{flex:0 0 auto}
 +    .banzai-row{flex-direction:column}
 +    .speech-bubble::before{left:18px;top:-7px;transform:rotate(135deg)}
 +    .lab-card,.ai-card{padding:16px}
 +    .brand{gap:12px}
 +    .banzai-avatar{width:48px;height:48px}
-+    .lab-card,.ai-card{scroll-margin-top:210px}
++    .lab-card,.ai-card{scroll-margin-top:180px}
 +  }
 +"""
 +patch_once("</style>", _css.replace("__AVATAR_B64__", _avatar_b64) + "</style>",
@@ -2795,6 +2966,45 @@ Real `diff -u` of `model/build_prototype.py` against the pre-integration snapsho
 +    "});",
 +    "C19I-LAB-JS")
 +
++# ---- 20. Cycle 19 live-fix: edge labels paint last ----
++# The v19 live inspection found desktop edge labels hidden under
++# node halos/cores: renderGraph appended edge lines + label texts
++# to the transform group BEFORE drawNode appended the node groups,
++# so halos (r=30) and cores (r=19) painted over labels sitting
++# near their target node (Cantor/Binomial showed only "pro", Sum
++# showed "pr … by"). The renderer now builds three sub-groups —
++# gEdges (lines + hit-lines), gNodes (node groups), gLabels
++# (label texts) — appended in that order, so labels always paint
++# on top; their dark halo stroke keeps them readable over lines
++# and halo rings. Edge LINES stay under the nodes exactly as
++# before, and labels gain pointer-events:none so a click on a
++# label still lands on the hit-line beneath it. R13 asserts the
++# emitted append order structurally plus incident-core clearance
++# for every edge label (five labels were nudged clear of their
++# target cores in EDGE_POS above).
++patch_once("  svg.appendChild(g);\n  var fField",
++           "  svg.appendChild(g);\n"
++           "  var gEdges = document.createElementNS(NS,\"g\"); gEdges.setAttribute(\"class\",\"g-edges\"); g.appendChild(gEdges);\n"
++           "  var gNodes = document.createElementNS(NS,\"g\"); gNodes.setAttribute(\"class\",\"g-nodes\"); g.appendChild(gNodes);\n"
++           "  var gLabels = document.createElementNS(NS,\"g\"); gLabels.setAttribute(\"class\",\"g-labels\"); g.appendChild(gLabels);\n"
++           "  var fField",
++           "C19LF-GROUPS")
++patch_once("    g.appendChild(line);",
++           "    gEdges.appendChild(line);",
++           "C19LF-LINE-GROUP")
++patch_once('    t.textContent = (L.edgePos && NARROW_EDGE_LABEL[e[0]+"->"+e[1]]) || e[2]; g.appendChild(t);',
++           '    t.textContent = (L.edgePos && NARROW_EDGE_LABEL[e[0]+"->"+e[1]]) || e[2]; gLabels.appendChild(t);',
++           "C19LF-LABEL-GROUP")
++patch_once("    g.appendChild(hit);",
++           "    gEdges.appendChild(hit);",
++           "C19LF-HIT-GROUP")
++patch_once("    g.appendChild(grp);",
++           "    gNodes.appendChild(grp);",
++           "C19LF-NODE-GROUP")
++patch_once(".edge-label{font-family:var(--mono);font-size:10.5px;fill:#9db8bf;letter-spacing:.04em;paint-order:stroke;stroke:#020304;stroke-width:4px;stroke-linejoin:round}",
++           ".edge-label{font-family:var(--mono);font-size:10.5px;fill:#9db8bf;letter-spacing:.04em;paint-order:stroke;stroke:#020304;stroke-width:4px;stroke-linejoin:round;pointer-events:none}",
++           "C19LF-LABEL-PE")
++
  open(_HERE / (OUT + ".tmp"), "w").write(html)
  print(f"WROTE {OUT}.tmp ({len(html.encode('utf-8'))} bytes; {len(html)} chars)")
  print("Checks:")
@@ -2802,7 +3012,9 @@ Real `diff -u` of `model/build_prototype.py` against the pre-integration snapsho
  print("  theorem->theorem edge present:", '["sqrt2","pythagoras","depends on"' in html)
 -print("  'NQE' mentions:", html.count("NQE"), "| 'Theorem 8.7' mentions:", html.count("Theorem 8.7"))
 +_banned = {p: len(re.findall(p, html, re.I)) for p in
-+           (r"\bNQE\b", r"Theorem\s+8\.7\b", r"Jensen\s+stability", r"Theorem\s+8\b")}
++           (r"\bNQE\b", r"Theorem\s+8\.7\b", r"Jensen\s+stability",
++            r"Theorem\s+8\b", r"Nonlinear\s+Quantum\s+Extensions",
++            r"\bThm\.?\s*8\.7\b")}
 +print("  quarantine regex counts (must be 0):", _banned)
  print("  back-nav fix present:", "detailOrigin" in html and "Back to Graph" in html)
  print("  detailOrigin occurrences:", html.count("detailOrigin"))
@@ -2832,6 +3044,41 @@ R13 strengthening (glyph boxes, margin, halo assertion):
             _r13_detail.append("edge-label halo CSS missing "
                                "(paint-order:stroke;stroke:#020304;"
                                "stroke-width:4px)")
+        # Cycle 19 live-fix: paint order is structural. The v19
+        # live inspection found edge labels hidden under node
+        # halos/cores because renderGraph appended label texts to
+        # the transform group BEFORE drawNode appended the node
+        # groups. The renderer now appends gEdges (lines +
+        # hit-lines), then gNodes (node groups), then gLabels
+        # (label texts) — labels always paint last, with
+        # pointer-events:none so clicks still land on hit-lines.
+        # Assert the emitted append order and routing, and that
+        # no bare-group append survives.
+        _po = [html.find(f"g.appendChild({_g})")
+               for _g in ("gEdges", "gNodes", "gLabels")]
+        if -1 in _po or _po != sorted(_po):
+            _r13_ok = False
+            _r13_detail.append("paint-order group appends "
+                               f"missing/out of order: {_po}")
+        for _frag in ("gEdges.appendChild(line)",
+                      "gEdges.appendChild(hit)",
+                      "gNodes.appendChild(grp)",
+                      "gLabels.appendChild(t)"):
+            if _frag not in html:
+                _r13_ok = False
+                _r13_detail.append(f"paint-order routing missing: "
+                                   f"{_frag}")
+        for _bad in ("g.appendChild(t)", "g.appendChild(line)",
+                     "g.appendChild(grp)", "g.appendChild(hit)"):
+            if _bad in html:
+                _r13_ok = False
+                _r13_detail.append(f"bare-group append survives: "
+                                   f"{_bad}")
+        if "stroke-linejoin:round;pointer-events:none" not in html:
+            _r13_ok = False
+            _r13_detail.append("edge-label pointer-events:none "
+                               "missing (labels on top would eat "
+                               "edge clicks)")
         _boxes = []  # (kind, id, x0, y0, x1, y1, text)
 ```
 
@@ -2950,14 +3197,21 @@ R14 Cycle 19 fragments + derived buildsOn/usedBy/formal checks: see the R14 bloc
 
 Pipeline unit-test fixture addition (`lean-test/test_verify_pipeline.py`): the three Wave 2 declaration lines added to `test_wrapped_output` (incl. the zero-axiom form for Function.cantor_surjective).
 
-## 8. Tests — integration diff (pre-integration → final)
+## 8. Tests — integration + live-fix diff (pre-integration → live-fix final)
 
-Real `diff -u` of `model/test_prototype.py` against the pre-integration snapshot (SHA-256 `b8b5487f27782fca79111598e16c3cfdedab171f3f85a80cf2bb139b778e9621`) — R2 regex rescope, R12 status-bar/manifesto/avatar assertions, R14 integration fragments, R17 + R18 in full:
+Real `diff -u` of `model/test_prototype.py` against the pre-integration snapshot (SHA-256 `b8b5487f27782fca79111598e16c3cfdedab171f3f85a80cf2bb139b778e9621`) — R2 regex rescope, R12 status-bar/manifesto/avatar assertions, R14 integration fragments, R17 + R18 in full, and the live-fix hunks (raw docstring, R2's two added patterns, R13 paint-order + incident-core assertions, R14 mobile CSS assertions, R17 region segregation, R18 token-set digit check; detailed in §15):
 
 ```diff
 --- cycle19-work/test_prototype.pre-integration.py
 +++ model/test_prototype.py
-@@ -18,8 +18,12 @@
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""MATHNET generated-HTML code/data test suite — MN-BL-02 (Cycle 4, Step 3a).
++r"""MATHNET generated-HTML code/data test suite — MN-BL-02 (Cycle 4, Step 3a).
+ 
+ Checks the GENERATED HTML FILE's data and code presence — it is NOT a
+ browser/rendered-page check: it cannot see 390px layout, scroll
+@@ -18,8 +18,16 @@
  
  Checks (backlog MN-BL-02):
    R1  Theorem count matches the model, with MN- IDs matching the model.
@@ -2965,14 +3219,18 @@ Real `diff -u` of `model/test_prototype.py` against the pre-integration snapshot
 -      (case-insensitive).
 +  R2  0 quarantine matches in the page (case-insensitive):
 +      /\bNQE\b/, /Theorem\s+8\.7\b/, /Jensen\s+stability/,
-+      /Theorem\s+8\b/. Cycle 19 integration: regex-scoped, not
++      /Theorem\s+8\b/, /Nonlinear\s+Quantum\s+Extensions/,
++      /\bThm\.?\s*8\.7\b/. Cycle 19 integration: regex-scoped, not
 +      bare substrings — the Research Lab lawfully contains
 +      classical "Jensen's inequality" and measured values like
 +      "78.7%", which the old substring scan would false-fail.
++      Cycle 19 live-fix (Gemini hardening): the spelled-out
++      "Nonlinear Quantum Extensions" and abbreviated "Thm 8.7"
++      bypasses are banned too.
    R3  Dependency edges: count derived from the model, every endpoint
        resolving to a theorem (legacy id) or concept id; the
        theorem->theorem edge sqrt2 -> pythagoras is present.
-@@ -76,6 +80,12 @@
+@@ -76,6 +84,12 @@
        from the latest run, the run-date ver-box) — the v15 page said
        "Four records" / "four classical theorems" / "the five checks"
        beside a footer claiming 7 theorems and 8 formal proofs.
@@ -2985,7 +3243,7 @@ Real `diff -u` of `model/test_prototype.py` against the pre-integration snapshot
    R13 Graph geometry at default zoom, with a conservative char-width
        estimate (no PIL in the suite): every label box inside the
        900x520 viewBox, no label-box overlap, no label on another
-@@ -97,7 +107,9 @@
+@@ -97,7 +111,9 @@
        1:1 pan, scroll pass-through class, panel scroll-into-view),
        the node tap-target hit circles and the label halo CSS.
        Code/data presence only — the interaction logic is exercised
@@ -2996,7 +3254,7 @@ Real `diff -u` of `model/test_prototype.py` against the pre-integration snapshot
    R15 Field-filter parity (Cycle 18, Gemini Cycle 18 (d)1): every
        PROOFS entry's field equals the model theorem's field AND is
        one of the field-filter <option> values emitted in the page,
-@@ -115,6 +127,27 @@
+@@ -115,6 +131,27 @@
        sizes >=11px titles / >=10px subs+edge at 390px. The Cycle
        18 centred zoom cropped 11 of 15 nodes off a phone screen;
        R16 is the guard that cannot recur silently.
@@ -3024,7 +3282,7 @@ Real `diff -u` of `model/test_prototype.py` against the pre-integration snapshot
    R10 checkTag matches the model (Cycle 10): a PROOFS entry's
        checkTag is "lean" iff its main proof's dimension 3
        ("Formal Lean verification") is "present", else "none" —
-@@ -140,7 +173,7 @@
+@@ -140,7 +177,7 @@
  # root and died with "cannot read html/model". The defaults are now
  # resolved from this file's own location, so the suite works from
  # ANY working directory.
@@ -3033,7 +3291,7 @@ Real `diff -u` of `model/test_prototype.py` against the pre-integration snapshot
  MODEL = sys.argv[2] if len(sys.argv) > 2 else str(_HERE / "mathnet-model-v1.json")
  
  DIM_LABELS = [
-@@ -229,11 +262,17 @@
+@@ -229,11 +266,19 @@
            and sorted(mn_ids) == sorted(model_thm_ids),
            f"{len(proofs)} proofs, mnIds={mn_ids}, model={model_thm_ids}")
  
@@ -3049,14 +3307,16 @@ Real `diff -u` of `model/test_prototype.py` against the pre-integration snapshot
 +    # label, Theorem 8.7 / Theorem 8, and Jensen *stability*.
 +    _banned = {p: len(re.findall(p, html, re.I)) for p in
 +               (r"\bNQE\b", r"Theorem\s+8\.7\b", r"Jensen\s+stability",
-+                r"Theorem\s+8\b")}
++                r"Theorem\s+8\b", r"Nonlinear\s+Quantum\s+Extensions",
++                r"\bThm\.?\s*8\.7\b")}
 +    check("R2 0 quarantine matches (NQE / Theorem 8.7 / Jensen "
-+          "stability / Theorem 8, regex-scoped)",
++          "stability / Theorem 8 / Nonlinear Quantum Extensions / "
++          "Thm 8.7, regex-scoped)",
 +          all(v == 0 for v in _banned.values()), f"counts={_banned}")
  
      # --- R3: edges resolve, count derived from the model ---
      tt_model = [d for d in model["dependencies"]
-@@ -662,9 +701,76 @@
+@@ -662,9 +707,76 @@
      if f"{_nw(_n_thm).capitalize()} records here are established results" not in html:
          r12_ok = False
          r12_detail.append("hero tagline does not carry the model theorem count")
@@ -3135,7 +3395,7 @@ Real `diff -u` of `model/test_prototype.py` against the pre-integration snapshot
      if f"the {_nw(_n_form)} classical theorems" not in html:
          r12_ok = False
          r12_detail.append("Lean section-sub does not carry the formalised-theorem count")
-@@ -720,8 +826,10 @@
+@@ -720,8 +832,10 @@
      except (OSError, ValueError) as _e:
          r12_ok = False
          r12_detail.append(f"latest.json unreadable for run date: {_e}")
@@ -3148,7 +3408,89 @@ Real `diff -u` of `model/test_prototype.py` against the pre-integration snapshot
            r12_ok,
            "; ".join(r12_detail) if r12_detail else
            f"{_n_thm} theorems, {_n_form} formalised, {_n_fml} formal proofs")
-@@ -1079,7 +1187,17 @@
+@@ -793,6 +907,41 @@
+             _r13_detail.append("edge-label halo CSS missing "
+                                "(paint-order:stroke;stroke:#020304;"
+                                "stroke-width:4px)")
++        # Cycle 19 live-fix: paint order is structural. The v19
++        # live inspection found edge labels hidden under node
++        # halos/cores because renderGraph appended label texts to
++        # the transform group BEFORE drawNode appended the node
++        # groups. The renderer now appends gEdges (lines +
++        # hit-lines), then gNodes (node groups), then gLabels
++        # (label texts) — labels always paint last, with
++        # pointer-events:none so clicks still land on hit-lines.
++        # Assert the emitted append order and routing, and that
++        # no bare-group append survives.
++        _po = [html.find(f"g.appendChild({_g})")
++               for _g in ("gEdges", "gNodes", "gLabels")]
++        if -1 in _po or _po != sorted(_po):
++            _r13_ok = False
++            _r13_detail.append("paint-order group appends "
++                               f"missing/out of order: {_po}")
++        for _frag in ("gEdges.appendChild(line)",
++                      "gEdges.appendChild(hit)",
++                      "gNodes.appendChild(grp)",
++                      "gLabels.appendChild(t)"):
++            if _frag not in html:
++                _r13_ok = False
++                _r13_detail.append(f"paint-order routing missing: "
++                                   f"{_frag}")
++        for _bad in ("g.appendChild(t)", "g.appendChild(line)",
++                     "g.appendChild(grp)", "g.appendChild(hit)"):
++            if _bad in html:
++                _r13_ok = False
++                _r13_detail.append(f"bare-group append survives: "
++                                   f"{_bad}")
++        if "stroke-linejoin:round;pointer-events:none" not in html:
++            _r13_ok = False
++            _r13_detail.append("edge-label pointer-events:none "
++                               "missing (labels on top would eat "
++                               "edge clicks)")
+         _boxes = []  # (kind, id, x0, y0, x1, y1, text)
+         _circs = []  # (id, x, y, r)
+         for _p in proofs:
+@@ -888,6 +1037,27 @@
+                 if _box_circle(_ieb, _c):
+                     _r13_ok = False
+                     _r13_detail.append(f"edge label {_e[2]!r} on node {_c[0]} r={_c[3]}")
++            # Cycle 19 live-fix: an edge label must also clear its
++            # OWN endpoints' cores (r=19 theorems / r=11 concepts)
++            # under the same inflated-box test. The check above
++            # excludes incident circles entirely, so labels at
++            # frac 0.96 sat on the target core — invisible while
++            # labels painted before nodes (the v19 live defect),
++            # and a visual collision even with labels painted
++            # last. Halo-ring overlap (r=30) stays lawful: labels
++            # paint last with a dark halo stroke, so glyphs over
++            # the ring remain fully readable. Label-vs-title/sub
++            # intersections are asserted by the _boxes loop above
++            # (every edge label against every node text box).
++            for _c in _circs:
++                if _c[0] not in (_e[0], _e[1]):
++                    continue
++                _core_r = 19 if _c[3] == 30 else _c[3]
++                if _box_circle(_ieb, (_c[0], _c[1], _c[2], _core_r)):
++                    _r13_ok = False
++                    _r13_detail.append(
++                        f"edge label {_e[2]!r} ({_e[0]}->{_e[1]}) "
++                        f"on incident node core {_c[0]} r={_core_r}")
+         # Cycle 18 (i): no two edge-label boxes overlap (the v16 live
+         # check's "uses/uses" stack — R13 never compared edge labels
+         # to each other).
+@@ -963,8 +1133,9 @@
+     check("R13 graph geometry at default zoom (glyph-extent boxes + "
+           "2-unit margin: labels in viewBox, no label overlap, no "
+           "label on node, edge labels clear of nodes, each other "
+-          "and other lines, no non-incident line through a node "
+-          "label, edge-label halo present)",
++          "and other lines, edge labels clear of incident cores, "
++          "no non-incident line through a node label, edge-label "
++          "halo present, labels paint last)",
+           _r13_ok,
+           "; ".join(_r13_detail) if _r13_detail else
+           f"{len(_boxes) if isinstance(_pos, dict) and _pos else 0} label boxes, "
+@@ -1079,7 +1250,17 @@
                    "data-goto",
                    '"buildsOn"',
                    '"usedBy"',
@@ -3167,7 +3509,65 @@ Real `diff -u` of `model/test_prototype.py` against the pre-integration snapshot
          if _frag not in html:
              r14_ok = False
              r14_detail.append(f"missing: {_frag}")
-@@ -1557,6 +1675,319 @@
+@@ -1162,8 +1343,56 @@
+             r14_ok = False
+             r14_detail.append(f"{_p.get('id')}: formal block does "
+                               "not match the model formal proof")
++    # Cycle 19 live-fix (Defect 2): mobile deep-link cards were
++    # hidden under the sticky header. At <=640px the sticky
++    # tabs+status block was ~346px tall (tabs wrapped to 5 rows,
++    # status to 5 lines) while .lab-card/.ai-card
++    # scroll-margin-top was 210px, so #lab=/#ai= cards landed
++    # partly under the bar. The tab list is now one
++    # horizontally scrollable row (sticky block ~168px: tab row
++    # ~57px + status up to ~111px) and scroll-margin-top is
++    # 180px. Assert the <=640px rules structurally and that the
++    # desktop wrapping tab row is untouched.
++    def _media_blocks(_needle):
++        _blocks = []
++        for _m in re.finditer(re.escape(_needle) + r"\{", html):
++            _i = _m.end()
++            _depth = 1
++            while _i < len(html) and _depth:
++                if html[_i] == "{":
++                    _depth += 1
++                elif html[_i] == "}":
++                    _depth -= 1
++                _i += 1
++            _blocks.append(html[_m.end():_i - 1])
++        return _blocks
++    _m640 = _media_blocks("@media (max-width:640px)")
++    _m640_all = "\n".join(_m640)
++    if not re.search(r"\.tabs-inner\{[^}]*flex-wrap:nowrap[^}]*"
++                     r"overflow-x:auto", _m640_all):
++        r14_ok = False
++        r14_detail.append("<=640px .tabs-inner is not a single "
++                          "scrollable row (flex-wrap:nowrap + "
++                          "overflow-x:auto)")
++    if not re.search(r"\.tab\{[^}]*flex:0 0 auto", _m640_all):
++        r14_ok = False
++        r14_detail.append("<=640px .tab flex:0 0 auto missing")
++    _sm = re.search(r"\.lab-card,\.ai-card\{scroll-margin-top:"
++                    r"(\d+)px\}", _m640_all)
++    if not _sm or int(_sm.group(1)) < 180:
++        r14_ok = False
++        r14_detail.append("<=640px .lab-card/.ai-card "
++                          "scroll-margin-top missing or < 180px "
++                          f"(found {_sm.group(1) if _sm else None})")
++    if ".tabs-inner{max-width:1180px;margin:0 auto;padding:8px 20px;" \
++            "display:flex;gap:6px;flex-wrap:wrap}" not in html:
++        r14_ok = False
++        r14_detail.append("desktop .tabs-inner wrapping rule "
++                          "changed (mobile fix must not alter "
++                          "desktop behaviour)")
+     check("R14 graph interactivity present (hover preview data + div, "
+-          "edge source + relationship, drag/highlight handlers)",
++          "edge source + relationship, drag/highlight handlers, "
++          "mobile sticky-header deep-link clearance)",
+           r14_ok,
+           "; ".join(r14_detail) if r14_detail else
+           f"{len(proofs)} PROOFS with proofCount, {len(edges)} EDGES with source + relationship")
+@@ -1557,6 +1786,347 @@
            f"{_nvb.get('h') if isinstance(_nvb, dict) else '?'}, "
            f"line-vs-label crossings {_ncross if isinstance(_npos, dict) and _npos else '?'}"
            f" (bound 88)")
@@ -3217,6 +3617,24 @@ Real `diff -u` of `model/test_prototype.py` against the pre-integration snapshot
 +    if re.search(r"MN-(THM|PRF|FML|VRF|SRC|DEP|CON)-\d{6}", _lab_text):
 +        r17_ok = False
 +        r17_detail.append("lab data references an MN id")
++    # Cycle 19 live-fix (Gemini hardening): HTML-region
++    # segregation mirroring R18's _outside_ai. An RL id leaking
++    # into Universe/Explore/Journey/Lean markup, or an MN id
++    # leaking into the Lab region, must fail here. (The script
++    # hash regex literal "#lab=(RL-\d{3})" cannot match the
++    # digit regex RL-\d{3} — it contains no digits — so the
++    # plain search needs no script exclusion.)
++    _outside_lab = html.replace(_lab_region, "", 1) \
++        if _lab_region else html
++    if re.search(r"RL-\d{3}", _outside_lab):
++        r17_ok = False
++        r17_detail.append("an RL id appears outside the "
++                          "Research Lab view")
++    if re.search(r"MN-(THM|PRF|FML|VRF|SRC|DEP|CON)-\d{6}",
++                 _lab_region):
++        r17_ok = False
++        r17_detail.append("an MN id appears in the Research "
++                          "Lab view")
 +    _lab_ids = [i.get("id") for i in _lab_items]
 +    if len(_lab_ids) != len(set(_lab_ids)) or any(
 +            not re.fullmatch(r"RL-\d{3}", x or "") for x in _lab_ids):
@@ -3245,7 +3663,9 @@ Real `diff -u` of `model/test_prototype.py` against the pre-integration snapshot
 +        r17_ok = False
 +        r17_detail.append("nav label 'Research Lab (Unrefereed)' missing")
 +    for _pat in (r"\bNQE\b", r"Theorem\s+8\.7\b",
-+                 r"Jensen\s+stability", r"Theorem\s+8\b"):
++                 r"Jensen\s+stability", r"Theorem\s+8\b",
++                 r"Nonlinear\s+Quantum\s+Extensions",
++                 r"\bThm\.?\s*8\.7\b"):
 +        if re.search(_pat, _lab_region, re.I) \
 +                or re.search(_pat, _lab_text, re.I):
 +            r17_ok = False
@@ -3406,8 +3826,16 @@ Real `diff -u` of `model/test_prototype.py` against the pre-integration snapshot
 +        _kn_text = " ".join(str(_k.get("label", "")) + " "
 +                            + str(_k.get("value", ""))
 +                            for _k in _e.get("key_numbers") or [])
++        # Cycle 19 live-fix (Gemini hardening): exact-token
++        # match, not substring — "12" must not pass because
++        # key_numbers contains "2012", nor "100" because it
++        # contains "1,000,000". Tokens are compared with
++        # trailing sentence punctuation stripped on both sides
++        # ("2012." at a sentence end is the token "2012").
++        _kn_tokens = {t.rstrip(".,") for t in
++                      re.findall(r"\d[\d,.]*", _kn_text)}
 +        for _num in re.findall(r"\d[\d,.]*", _line):
-+            if _num not in _kn_text:
++            if _num.rstrip(".,") not in _kn_tokens:
 +                r18_ok = False
 +                r18_detail.append(f"{_eid}: banzai_line digit {_num} "
 +                                  "not in key_numbers")
@@ -6993,7 +7421,7 @@ Breakthroughs data (`model/ai-breakthroughs.json`, 14 entries):
 
 Avatar: `model/assets/banzai-avatar.webp` (binary; SHA-256 `e66669d89edca5ccfd59e000d9b294ff54b97622e1b9271db2b931e85a93e918`, 23982 bytes, 320x320, resized from the active avatar file and visually verified by the parent; embedded once in v19 as a CSS data URI — R12 asserts the single embedding).
 
-## 12. Suite outputs (verbatim, fresh) + break-proofs
+## 12. Suite outputs (verbatim, fresh after the live-fix) + break-proofs
 
 **test_model.py:**
 
@@ -7450,13 +7878,11 @@ RESULT: ALL TESTS PASS
 **test_prototype.py (v19):**
 
 ```text
-/home/hatch/workspace/commercial/mathnet/model/test_prototype.py:2: SyntaxWarning: invalid escape sequence '\s'
-  """MATHNET generated-HTML code/data test suite — MN-BL-02 (Cycle 4, Step 3a).
 MATHNET generated-HTML code/data test suite — MN-BL-02 (Cycle 4)
   html=/home/hatch/workspace/commercial/mathnet/model/generated-prototype-v19.html model=/home/hatch/workspace/commercial/mathnet/model/mathnet-model-v1.json
 PASS R0 PROOFS/CONCEPTS/EDGES parse as JSON — proofs=list concepts=list edges=list
 PASS R1 theorem count matches the model, MN- IDs match the model — 13 proofs, mnIds=['MN-THM-000001', 'MN-THM-000002', 'MN-THM-000003', 'MN-THM-000004', 'MN-THM-000005', 'MN-THM-000006', 'MN-THM-000007', 'MN-THM-000008', 'MN-THM-000009', 'MN-THM-000010', 'MN-THM-000011', 'MN-THM-000012', 'MN-THM-000013'], model=['MN-THM-000001', 'MN-THM-000002', 'MN-THM-000003', 'MN-THM-000004', 'MN-THM-000005', 'MN-THM-000006', 'MN-THM-000007', 'MN-THM-000008', 'MN-THM-000009', 'MN-THM-000010', 'MN-THM-000011', 'MN-THM-000012', 'MN-THM-000013']
-PASS R2 0 quarantine matches (NQE / Theorem 8.7 / Jensen stability / Theorem 8, regex-scoped) — counts={'\\bNQE\\b': 0, 'Theorem\\s+8\\.7\\b': 0, 'Jensen\\s+stability': 0, 'Theorem\\s+8\\b': 0}
+PASS R2 0 quarantine matches (NQE / Theorem 8.7 / Jensen stability / Theorem 8 / Nonlinear Quantum Extensions / Thm 8.7, regex-scoped) — counts={'\\bNQE\\b': 0, 'Theorem\\s+8\\.7\\b': 0, 'Jensen\\s+stability': 0, 'Theorem\\s+8\\b': 0, 'Nonlinear\\s+Quantum\\s+Extensions': 0, '\\bThm\\.?\\s*8\\.7\\b': 0}
 PASS R3 edges count matches model, all endpoints resolve — 22 edges in page, 22 in model, unresolved=[]
 PASS R3b theorem->theorem edge sqrt2 -> pythagoras present — model theorem->theorem edges=5
 PASS R4 evidence 5 rows per proof, labels + values match model — 13 proofs x 5 rows, values match model
@@ -7470,8 +7896,8 @@ PASS R9 footer latest Lean re-run matches latest.json exactly (result + run file
 PASS R10 checkTag matches the model (lean iff formal Lean verification present, else none) — 13 proofs, checkTag derived from dim3
 PASS R11 emitted JavaScript parses (node --check on <script> + JSON parse of data blocks) — node --check OK (1 script block(s))
 PASS R12 hero + Lean Centre + status-bar copy derived from the model (counts, evidence depth, last verification, manifesto verbatim, avatar once, VerifyClassics examples, axiom audit, run date) — 13 theorems, 13 formalised, 14 formal proofs
-PASS R13 graph geometry at default zoom (glyph-extent boxes + 2-unit margin: labels in viewBox, no label overlap, no label on node, edge labels clear of nodes, each other and other lines, no non-incident line through a node label, edge-label halo present) — 36 label boxes, 22 edge labels
-PASS R14 graph interactivity present (hover preview data + div, edge source + relationship, drag/highlight handlers) — 13 PROOFS with proofCount, 22 EDGES with source + relationship
+PASS R13 graph geometry at default zoom (glyph-extent boxes + 2-unit margin: labels in viewBox, no label overlap, no label on node, edge labels clear of nodes, each other and other lines, edge labels clear of incident cores, no non-incident line through a node label, edge-label halo present, labels paint last) — 36 label boxes, 22 edge labels
+PASS R14 graph interactivity present (hover preview data + div, edge source + relationship, drag/highlight handlers, mobile sticky-header deep-link clearance) — 13 PROOFS with proofCount, 22 EDGES with source + relationship
 PASS R15 field-filter parity (options derived from the model: set equality, "All areas" first, model == page, both selects agree) — 13 fields, options == model fields ['Number theory', 'Algebra & series', 'Geometry', 'Combinatorics', 'Set theory & logic']
 PASS R16 narrow portrait layout (glyph-extent boxes + 2-unit margin: all nodes + labels in the narrow viewBox, no overlaps, edge labels clear, line-vs-label crossings within bound, no max-height cap, halos present, stage aspect-ratio matches, rendered sizes at 390px) — 18 narrow positions, viewBox 560x1038, line-vs-label crossings 88 (bound 88)
 PASS R17 Research Lab segregation + honesty (disjoint ids, counts exclude preprints, banner verbatim, per-item chips + statements, quarantine regexes, RL-036 failure stated) — 39 preprints, 6 with Lean bundles, 0 human-refereed
@@ -7614,6 +8040,73 @@ PASS  R18 status out of enum: suite rc=1, named=True (looking for 'not in enum')
 
 25/25 break cases behaved
 ALL BREAK-PROOFS PASS
+```
+
+**Break-proofs (live-fix: paint order):**
+
+```text
+PASS  paint order reverted (gLabels before gNodes): suite rc=1, named=True (looking for 'paint-order group appends missing/out of order')
+PASS  label routed to bare group: suite rc=1, named=True (looking for 'bare-group append survives')
+PASS  Cantor label on Cantor title: suite rc=1, named=True (looking for 'overlaps thm-label cantor')
+PASS  Cantor label on Cantor core (original defect): suite rc=1, named=True (looking for 'on incident node core cantor')
+PASS  edge-label pointer-events:none removed: suite rc=1, named=True (looking for 'pointer-events:none missing')
+PASS  pristine v19 passes: rc=0
+
+6/6 break-proofs pass
+```
+
+**Break-proofs (live-fix: mobile):**
+
+```text
+PASS  scroll-margin-top shrunk to 100px: suite rc=1, named=True (looking for 'scroll-margin-top missing or < 180px')
+PASS  mobile tabs wrap again: suite rc=1, named=True (looking for 'not a single scrollable row')
+PASS  .tab flex:0 0 auto removed: suite rc=1, named=True (looking for 'flex:0 0 auto missing')
+PASS  desktop tab row altered: suite rc=1, named=True (looking for 'desktop .tabs-inner wrapping rule changed')
+PASS  pristine v19 passes: rc=0
+
+5/5 break-proofs pass
+```
+
+**Break-proofs (live-fix: R17/R2):**
+
+```text
+PASS  RL id leaked into Explore view: suite rc=1, named=True (looking for 'an RL id appears outside the Research Lab view')
+PASS  MN id leaked into Lab view: suite rc=1, named=True (looking for 'an MN id appears in the Research Lab view')
+PASS  spelled-out NQE injected: suite rc=1, named=True (looking for 'R2 0 quarantine matches')
+PASS  abbreviated Thm 8.7 injected: suite rc=1, named=True (looking for 'R2 0 quarantine matches')
+PASS  abbreviated Thm. 8.7 injected: suite rc=1, named=True (looking for 'R2 0 quarantine matches')
+PASS  pristine v19 passes (lawful Jensen content): rc=0
+
+6/6 break-proofs pass
+```
+
+**Break-proofs (live-fix: R18):**
+
+```text
+PASS  substring digit '12' (of sourced '2012'): suite rc=1, named=True
+PASS  unsourced digit '7': suite rc=1, named=True
+PASS  exact sourced token '2012' (positive control): suite rc=0
+PASS  pristine scratch tree passes: rc=0
+
+4/4 break-proofs pass
+```
+
+**Geometry verification (live-fix):**
+
+```text
+baseline desktop hard: 0 soft: {'line_circle_crossings': 0}
+
+core/halo intersections (incident nodes):
+  c-induct->sum 'proved by' intersects sum r=19 at label centre (774.3,282.6)
+  c-right->pythagoras 'depends on' intersects pythagoras r=30 at label centre (265.2,419.5)
+  euclid-lemma->bezout 'proved by' intersects euclid-lemma r=30 at label centre (715.2,406.6)
+  c-prime->fermat 'depends on' intersects c-prime r=11 at label centre (120.5,98.1)
+  c-right->angle-sum 'uses' intersects angle-sum r=19 at label centre (104.8,413.0)
+  c-induct->binomial 'proved by' intersects binomial r=19 at label centre (695.9,136.2)
+  c-contra->cantor 'proved by' intersects cantor r=19 at label centre (831.2,83.7)
+label-vs-title/sub intersections: 0
+incident-core inflated hits: 0
+edges checked: 22 | title boxes: 36
 ```
 
 **Pre-flight (run_all_checks.py):**
@@ -8139,18 +8632,16 @@ test_line_numbers_preserved (__main__.TestStripComments.test_line_numbers_preser
 test_nested_block_comments (__main__.TestStripComments.test_nested_block_comments) ... ok
 
 ----------------------------------------------------------------------
-Ran 71 tests in 2.025s
+Ran 71 tests in 2.108s
 
 OK
-/home/hatch/workspace/commercial/mathnet/model/test_prototype.py:2: SyntaxWarning: invalid escape sequence '\s'
-  """MATHNET generated-HTML code/data test suite — MN-BL-02 (Cycle 4, Step 3a).
 [PASS] model suite (T1-T14)
 [PASS] pipeline unit suite
 MATHNET generated-HTML code/data test suite — MN-BL-02 (Cycle 4)
   html=/home/hatch/workspace/commercial/mathnet/model/generated-prototype-v19.html model=/home/hatch/workspace/commercial/mathnet/model/mathnet-model-v1.json
 PASS R0 PROOFS/CONCEPTS/EDGES parse as JSON — proofs=list concepts=list edges=list
 PASS R1 theorem count matches the model, MN- IDs match the model — 13 proofs, mnIds=['MN-THM-000001', 'MN-THM-000002', 'MN-THM-000003', 'MN-THM-000004', 'MN-THM-000005', 'MN-THM-000006', 'MN-THM-000007', 'MN-THM-000008', 'MN-THM-000009', 'MN-THM-000010', 'MN-THM-000011', 'MN-THM-000012', 'MN-THM-000013'], model=['MN-THM-000001', 'MN-THM-000002', 'MN-THM-000003', 'MN-THM-000004', 'MN-THM-000005', 'MN-THM-000006', 'MN-THM-000007', 'MN-THM-000008', 'MN-THM-000009', 'MN-THM-000010', 'MN-THM-000011', 'MN-THM-000012', 'MN-THM-000013']
-PASS R2 0 quarantine matches (NQE / Theorem 8.7 / Jensen stability / Theorem 8, regex-scoped) — counts={'\\bNQE\\b': 0, 'Theorem\\s+8\\.7\\b': 0, 'Jensen\\s+stability': 0, 'Theorem\\s+8\\b': 0}
+PASS R2 0 quarantine matches (NQE / Theorem 8.7 / Jensen stability / Theorem 8 / Nonlinear Quantum Extensions / Thm 8.7, regex-scoped) — counts={'\\bNQE\\b': 0, 'Theorem\\s+8\\.7\\b': 0, 'Jensen\\s+stability': 0, 'Theorem\\s+8\\b': 0, 'Nonlinear\\s+Quantum\\s+Extensions': 0, '\\bThm\\.?\\s*8\\.7\\b': 0}
 PASS R3 edges count matches model, all endpoints resolve — 22 edges in page, 22 in model, unresolved=[]
 PASS R3b theorem->theorem edge sqrt2 -> pythagoras present — model theorem->theorem edges=5
 PASS R4 evidence 5 rows per proof, labels + values match model — 13 proofs x 5 rows, values match model
@@ -8164,8 +8655,8 @@ PASS R9 footer latest Lean re-run matches latest.json exactly (result + run file
 PASS R10 checkTag matches the model (lean iff formal Lean verification present, else none) — 13 proofs, checkTag derived from dim3
 PASS R11 emitted JavaScript parses (node --check on <script> + JSON parse of data blocks) — node --check OK (1 script block(s))
 PASS R12 hero + Lean Centre + status-bar copy derived from the model (counts, evidence depth, last verification, manifesto verbatim, avatar once, VerifyClassics examples, axiom audit, run date) — 13 theorems, 13 formalised, 14 formal proofs
-PASS R13 graph geometry at default zoom (glyph-extent boxes + 2-unit margin: labels in viewBox, no label overlap, no label on node, edge labels clear of nodes, each other and other lines, no non-incident line through a node label, edge-label halo present) — 36 label boxes, 22 edge labels
-PASS R14 graph interactivity present (hover preview data + div, edge source + relationship, drag/highlight handlers) — 13 PROOFS with proofCount, 22 EDGES with source + relationship
+PASS R13 graph geometry at default zoom (glyph-extent boxes + 2-unit margin: labels in viewBox, no label overlap, no label on node, edge labels clear of nodes, each other and other lines, edge labels clear of incident cores, no non-incident line through a node label, edge-label halo present, labels paint last) — 36 label boxes, 22 edge labels
+PASS R14 graph interactivity present (hover preview data + div, edge source + relationship, drag/highlight handlers, mobile sticky-header deep-link clearance) — 13 PROOFS with proofCount, 22 EDGES with source + relationship
 PASS R15 field-filter parity (options derived from the model: set equality, "All areas" first, model == page, both selects agree) — 13 fields, options == model fields ['Number theory', 'Algebra & series', 'Geometry', 'Combinatorics', 'Set theory & logic']
 PASS R16 narrow portrait layout (glyph-extent boxes + 2-unit margin: all nodes + labels in the narrow viewBox, no overlaps, edge labels clear, line-vs-label crossings within bound, no max-height cap, halos present, stage aspect-ratio matches, rendered sizes at 390px) — 18 narrow positions, viewBox 560x1038, line-vs-label crossings 88 (bound 88)
 PASS R17 Research Lab segregation + honesty (disjoint ids, counts exclude preprints, banner verbatim, per-item chips + statements, quarantine regexes, RL-036 failure stated) — 39 preprints, 6 with Lean bundles, 0 human-refereed
@@ -8178,7 +8669,7 @@ MATHNET generated-HTML code/data test suite — MN-BL-02 (Cycle 4)
   html=/home/hatch/workspace/commercial/mathnet/model/generated-prototype-v19.html model=/home/hatch/workspace/commercial/mathnet/model/mathnet-model-v1.json
 PASS R0 PROOFS/CONCEPTS/EDGES parse as JSON — proofs=list concepts=list edges=list
 PASS R1 theorem count matches the model, MN- IDs match the model — 13 proofs, mnIds=['MN-THM-000001', 'MN-THM-000002', 'MN-THM-000003', 'MN-THM-000004', 'MN-THM-000005', 'MN-THM-000006', 'MN-THM-000007', 'MN-THM-000008', 'MN-THM-000009', 'MN-THM-000010', 'MN-THM-000011', 'MN-THM-000012', 'MN-THM-000013'], model=['MN-THM-000001', 'MN-THM-000002', 'MN-THM-000003', 'MN-THM-000004', 'MN-THM-000005', 'MN-THM-000006', 'MN-THM-000007', 'MN-THM-000008', 'MN-THM-000009', 'MN-THM-000010', 'MN-THM-000011', 'MN-THM-000012', 'MN-THM-000013']
-PASS R2 0 quarantine matches (NQE / Theorem 8.7 / Jensen stability / Theorem 8, regex-scoped) — counts={'\\bNQE\\b': 0, 'Theorem\\s+8\\.7\\b': 0, 'Jensen\\s+stability': 0, 'Theorem\\s+8\\b': 0}
+PASS R2 0 quarantine matches (NQE / Theorem 8.7 / Jensen stability / Theorem 8 / Nonlinear Quantum Extensions / Thm 8.7, regex-scoped) — counts={'\\bNQE\\b': 0, 'Theorem\\s+8\\.7\\b': 0, 'Jensen\\s+stability': 0, 'Theorem\\s+8\\b': 0, 'Nonlinear\\s+Quantum\\s+Extensions': 0, '\\bThm\\.?\\s*8\\.7\\b': 0}
 PASS R3 edges count matches model, all endpoints resolve — 22 edges in page, 22 in model, unresolved=[]
 PASS R3b theorem->theorem edge sqrt2 -> pythagoras present — model theorem->theorem edges=5
 PASS R4 evidence 5 rows per proof, labels + values match model — 13 proofs x 5 rows, values match model
@@ -8192,8 +8683,8 @@ PASS R9 footer latest Lean re-run matches latest.json exactly (result + run file
 PASS R10 checkTag matches the model (lean iff formal Lean verification present, else none) — 13 proofs, checkTag derived from dim3
 PASS R11 emitted JavaScript parses (node --check on <script> + JSON parse of data blocks) — node --check OK (1 script block(s))
 PASS R12 hero + Lean Centre + status-bar copy derived from the model (counts, evidence depth, last verification, manifesto verbatim, avatar once, VerifyClassics examples, axiom audit, run date) — 13 theorems, 13 formalised, 14 formal proofs
-PASS R13 graph geometry at default zoom (glyph-extent boxes + 2-unit margin: labels in viewBox, no label overlap, no label on node, edge labels clear of nodes, each other and other lines, no non-incident line through a node label, edge-label halo present) — 36 label boxes, 22 edge labels
-PASS R14 graph interactivity present (hover preview data + div, edge source + relationship, drag/highlight handlers) — 13 PROOFS with proofCount, 22 EDGES with source + relationship
+PASS R13 graph geometry at default zoom (glyph-extent boxes + 2-unit margin: labels in viewBox, no label overlap, no label on node, edge labels clear of nodes, each other and other lines, edge labels clear of incident cores, no non-incident line through a node label, edge-label halo present, labels paint last) — 36 label boxes, 22 edge labels
+PASS R14 graph interactivity present (hover preview data + div, edge source + relationship, drag/highlight handlers, mobile sticky-header deep-link clearance) — 13 PROOFS with proofCount, 22 EDGES with source + relationship
 PASS R15 field-filter parity (options derived from the model: set equality, "All areas" first, model == page, both selects agree) — 13 fields, options == model fields ['Number theory', 'Algebra & series', 'Geometry', 'Combinatorics', 'Set theory & logic']
 PASS R16 narrow portrait layout (glyph-extent boxes + 2-unit margin: all nodes + labels in the narrow viewBox, no overlaps, edge labels clear, line-vs-label crossings within bound, no max-height cap, halos present, stage aspect-ratio matches, rendered sizes at 390px) — 18 narrow positions, viewBox 560x1038, line-vs-label crossings 88 (bound 88)
 PASS R17 Research Lab segregation + honesty (disjoint ids, counts exclude preprints, banner verbatim, per-item chips + statements, quarantine regexes, RL-036 failure stated) — 39 preprints, 6 with Lean bundles, 0 human-refereed
@@ -8950,6 +9441,441 @@ console.log(failures === 0 ? 'ALL PASS' : failures + ' FAILURE(S)');
 process.exit(failures === 0 ? 0 : 1);
 ```
 
+Live-fix break scripts (full; outputs above):
+
+```python
+#!/usr/bin/env python3
+"""Cycle 19 live-fix break-proofs, Defect 1 (paint order + label
+geometry): the R13 paint-order structural assertion and the
+incident-core clearance check must FAIL the suite (naming the
+problem) when mutated, and the pristine v19 must PASS.
+
+Mutations (on a copy of the built v19):
+  1. gLabels appended before gNodes (labels under nodes again)
+     -> R13 paint-order FAIL.
+  2. Label text routed back to the bare group
+     (gLabels.appendChild(t) -> g.appendChild(t)) -> R13 FAIL.
+  3. Cantor label moved onto the Cantor title box -> R13 FAIL
+     (label-vs-title intersection).
+  4. Cantor label moved back onto the Cantor core (the original
+     frac 0.96 defect position) -> R13 FAIL (incident core).
+  5. Edge-label pointer-events:none removed -> R13 FAIL.
+Pristine control must PASS.
+"""
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+HTML = ROOT / "model" / "generated-prototype-v19.html"
+WORK = ROOT / "cycle19-work" / "break-mutant.html"
+SUITE = ROOT / "model" / "test_prototype.py"
+
+pristine = HTML.read_text(encoding="utf-8")
+results = []
+
+
+def run_suite(html_path):
+    r = subprocess.run([sys.executable, str(SUITE), str(html_path)],
+                       capture_output=True, text=True,
+                       cwd=str(ROOT / "model"))
+    return r.returncode, r.stdout + r.stderr
+
+
+def case(name, mutate, expect_substr):
+    mutant = mutate(pristine)
+    assert mutant != pristine, f"{name}: mutation did not change the HTML"
+    WORK.write_text(mutant, encoding="utf-8")
+    rc, out = run_suite(WORK)
+    named = expect_substr in out
+    failed = rc != 0 and "FAIL" in out
+    ok = failed and named
+    results.append((name, ok))
+    print(f"{'PASS' if ok else 'FAIL'}  {name}: suite rc={rc}, "
+          f"named={named} (looking for {expect_substr!r})")
+    if not ok:
+        for line in out.splitlines():
+            if "FAIL" in line:
+                print("   ", line[:240])
+
+
+def swap_groups(h):
+    a = '  var gNodes = document.createElementNS(NS,"g"); ' \
+        'gNodes.setAttribute("class","g-nodes"); g.appendChild(gNodes);\n'
+    b = '  var gLabels = document.createElementNS(NS,"g"); ' \
+        'gLabels.setAttribute("class","g-labels"); g.appendChild(gLabels);\n'
+    assert a in h and b in h
+    return h.replace(a + b, b + a)
+
+
+def bare_label(h):
+    assert "gLabels.appendChild(t)" in h
+    return h.replace("gLabels.appendChild(t)", "g.appendChild(t)")
+
+
+def label_on_title(h):
+    # Cantor label centre onto the Cantor title box (839,130):
+    # frac 1.0, ox 0, oy 45 from c-contra (645,53).
+    old = '["c-contra","cantor","proved by",0.78,34,-18,'
+    assert old in h
+    return h.replace(old, '["c-contra","cantor","proved by",1.0,0,45,')
+
+
+def label_on_core(h):
+    # The original defect position: frac 0.96 sits on the core.
+    old = '["c-contra","cantor","proved by",0.78,34,-18,'
+    assert old in h
+    return h.replace(old, '["c-contra","cantor","proved by",0.96,0,0,')
+
+
+def no_pointer_events(h):
+    assert "stroke-linejoin:round;pointer-events:none" in h
+    return h.replace("stroke-linejoin:round;pointer-events:none",
+                     "stroke-linejoin:round")
+
+
+case("paint order reverted (gLabels before gNodes)", swap_groups,
+     "paint-order group appends missing/out of order")
+case("label routed to bare group", bare_label,
+     "bare-group append survives")
+case("Cantor label on Cantor title", label_on_title,
+     "overlaps thm-label cantor")
+case("Cantor label on Cantor core (original defect)", label_on_core,
+     "on incident node core cantor")
+case("edge-label pointer-events:none removed", no_pointer_events,
+     "pointer-events:none missing")
+
+rc, out = run_suite(HTML)
+ok = rc == 0 and "RESULT: ALL CHECKS PASS" in out
+results.append(("pristine v19 passes", ok))
+print(f"{'PASS' if ok else 'FAIL'}  pristine v19 passes: rc={rc}")
+
+bad = [n for n, ok in results if not ok]
+print(f"\n{len(results) - len(bad)}/{len(results)} break-proofs pass")
+sys.exit(1 if bad else 0)
+```
+
+```python
+#!/usr/bin/env python3
+"""Cycle 19 live-fix break-proofs, Defect 2 (mobile sticky-header
+deep-link clearance): the R14 <=640px CSS assertions must FAIL
+the suite (naming the problem) when mutated, and the pristine
+v19 must PASS.
+
+Mutations (on a copy of the built v19):
+  1. scroll-margin-top 180px -> 100px (the defect class: card
+     lands under the ~168px sticky block) -> R14 FAIL.
+  2. tabs flex-wrap:nowrap -> flex-wrap:wrap (tabs wrap to
+     multiple rows again, sticky block grows) -> R14 FAIL.
+  3. .tab flex:0 0 auto removed -> R14 FAIL.
+  4. Desktop .tabs-inner wrapping rule altered (flex-wrap:wrap
+     -> nowrap) -> R14 FAIL (mobile fix must not change desktop).
+Pristine control must PASS.
+"""
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+HTML = ROOT / "model" / "generated-prototype-v19.html"
+WORK = ROOT / "cycle19-work" / "break-mutant.html"
+SUITE = ROOT / "model" / "test_prototype.py"
+
+pristine = HTML.read_text(encoding="utf-8")
+results = []
+
+
+def run_suite(html_path):
+    r = subprocess.run([sys.executable, str(SUITE), str(html_path)],
+                       capture_output=True, text=True,
+                       cwd=str(ROOT / "model"))
+    return r.returncode, r.stdout + r.stderr
+
+
+def case(name, mutate, expect_substr):
+    mutant = mutate(pristine)
+    assert mutant != pristine, f"{name}: mutation did not change the HTML"
+    WORK.write_text(mutant, encoding="utf-8")
+    rc, out = run_suite(WORK)
+    named = expect_substr in out
+    failed = rc != 0 and "FAIL" in out
+    ok = failed and named
+    results.append((name, ok))
+    print(f"{'PASS' if ok else 'FAIL'}  {name}: suite rc={rc}, "
+          f"named={named} (looking for {expect_substr!r})")
+    if not ok:
+        for line in out.splitlines():
+            if "FAIL" in line:
+                print("   ", line[:240])
+
+
+def small_margin(h):
+    assert ".lab-card,.ai-card{scroll-margin-top:180px}" in h
+    return h.replace(".lab-card,.ai-card{scroll-margin-top:180px}",
+                     ".lab-card,.ai-card{scroll-margin-top:100px}")
+
+
+def wrapping_tabs(h):
+    assert ".tabs-inner{flex-wrap:nowrap;overflow-x:auto" in h
+    return h.replace(".tabs-inner{flex-wrap:nowrap;overflow-x:auto",
+                     ".tabs-inner{flex-wrap:wrap;overflow-x:auto")
+
+
+def no_tab_flex(h):
+    assert ".tab{flex:0 0 auto}" in h
+    return h.replace("    .tab{flex:0 0 auto}\n", "")
+
+
+def desktop_changed(h):
+    old = ".tabs-inner{max-width:1180px;margin:0 auto;padding:8px 20px;" \
+          "display:flex;gap:6px;flex-wrap:wrap}"
+    assert old in h
+    return h.replace(old, old.replace("flex-wrap:wrap",
+                                      "flex-wrap:nowrap"))
+
+
+case("scroll-margin-top shrunk to 100px", small_margin,
+     "scroll-margin-top missing or < 180px")
+case("mobile tabs wrap again", wrapping_tabs,
+     "not a single scrollable row")
+case(".tab flex:0 0 auto removed", no_tab_flex,
+     "flex:0 0 auto missing")
+case("desktop tab row altered", desktop_changed,
+     "desktop .tabs-inner wrapping rule changed")
+
+rc, out = run_suite(HTML)
+ok = rc == 0 and "RESULT: ALL CHECKS PASS" in out
+results.append(("pristine v19 passes", ok))
+print(f"{'PASS' if ok else 'FAIL'}  pristine v19 passes: rc={rc}")
+
+bad = [n for n, ok in results if not ok]
+print(f"\n{len(results) - len(bad)}/{len(results)} break-proofs pass")
+sys.exit(1 if bad else 0)
+```
+
+```python
+#!/usr/bin/env python3
+"""Cycle 19 live-fix break-proofs, Gemini hardening (i) R17
+HTML-region segregation + (iii) R2 spelled-out/abbreviated
+bypasses: each guard must FAIL the suite (naming the problem)
+when mutated, and the pristine v19 must PASS.
+
+Mutations (on a copy of the built v19):
+  1. "RL-001" injected into the Explore view -> R17 FAIL
+     (RL id outside the Research Lab view).
+  2. "MN-THM-000001" injected into the Lab view -> R17 FAIL
+     (MN id inside the Research Lab view).
+  3. "Nonlinear Quantum Extensions" injected -> R2 FAIL.
+  4. "Thm 8.7" injected -> R2 FAIL.
+  5. "Thm. 8.7" injected -> R2 FAIL.
+Positive controls: the pristine page lawfully contains
+"Jensen's inequality" and "78.7%" and must still PASS R2
+(asserted in the pristine run).
+"""
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+HTML = ROOT / "model" / "generated-prototype-v19.html"
+WORK = ROOT / "cycle19-work" / "break-mutant.html"
+SUITE = ROOT / "model" / "test_prototype.py"
+
+pristine = HTML.read_text(encoding="utf-8")
+results = []
+
+
+def run_suite(html_path):
+    r = subprocess.run([sys.executable, str(SUITE), str(html_path)],
+                       capture_output=True, text=True,
+                       cwd=str(ROOT / "model"))
+    return r.returncode, r.stdout + r.stderr
+
+
+def case(name, mutate, expect_substr):
+    mutant = mutate(pristine)
+    assert mutant != pristine, f"{name}: mutation did not change the HTML"
+    WORK.write_text(mutant, encoding="utf-8")
+    rc, out = run_suite(WORK)
+    named = expect_substr in out
+    failed = rc != 0 and "FAIL" in out
+    ok = failed and named
+    results.append((name, ok))
+    print(f"{'PASS' if ok else 'FAIL'}  {name}: suite rc={rc}, "
+          f"named={named} (looking for {expect_substr!r})")
+    if not ok:
+        for line in out.splitlines():
+            if "FAIL" in line:
+                print("   ", line[:240])
+
+
+def rl_leak(h):
+    anchor = '<section class="view" id="view-explore"'
+    assert anchor in h
+    return h.replace(anchor, anchor + ' data-leak="RL-001"', 1)
+
+
+def mn_leak(h):
+    anchor = 'id="view-lab"'
+    assert anchor in h
+    return h.replace(anchor, anchor + ' data-leak="MN-THM-000001"', 1)
+
+
+def inject(text):
+    def _m(h):
+        anchor = '<section class="view" id="view-explore"'
+        assert anchor in h
+        return h.replace(anchor, anchor + f' data-x="{text}"', 1)
+    return _m
+
+
+case("RL id leaked into Explore view", rl_leak,
+     "an RL id appears outside the Research Lab view")
+case("MN id leaked into Lab view", mn_leak,
+     "an MN id appears in the Research Lab view")
+case("spelled-out NQE injected", inject("Nonlinear Quantum Extensions"),
+     "R2 0 quarantine matches")
+case("abbreviated Thm 8.7 injected", inject("Thm 8.7"),
+     "R2 0 quarantine matches")
+case("abbreviated Thm. 8.7 injected", inject("Thm. 8.7"),
+     "R2 0 quarantine matches")
+
+# Positive control: lawful Jensen's inequality / 78.7% present.
+assert "Jensen" in pristine and "78.7%" in pristine, \
+    "positive-control content missing from pristine v19"
+rc, out = run_suite(HTML)
+ok = rc == 0 and "RESULT: ALL CHECKS PASS" in out
+results.append(("pristine v19 passes (lawful Jensen content)", ok))
+print(f"{'PASS' if ok else 'FAIL'}  pristine v19 passes "
+      f"(lawful Jensen content): rc={rc}")
+
+bad = [n for n, ok in results if not ok]
+print(f"\n{len(results) - len(bad)}/{len(results)} break-proofs pass")
+sys.exit(1 if bad else 0)
+```
+
+```python
+#!/usr/bin/env python3
+"""Cycle 19 live-fix break-proofs, Gemini hardening (ii) R18
+exact-token digit check: a banzai_line digit must be an exact
+token of key_numbers, not merely a substring.
+
+Cases (scratch model tree + matching HTML bubble mutation, so
+only the digit check can fail):
+  1. AI-004 banzai_line gains "12" — a substring of the sourced
+     token "2012" but not itself a token. The old substring
+     check passed this; the token-set check must FAIL.
+  2. AI-004 banzai_line gains "7" — wholly unsourced -> FAIL.
+  3. Positive control: AI-004 banzai_line gains "2012" — an
+     exact sourced token -> suite still PASSES.
+  4. Pristine scratch tree -> PASS.
+"""
+import json
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+HTML = ROOT / "model" / "generated-prototype-v19.html"
+SCRATCH = ROOT / "cycle19-work" / "break-scratch-livefix"
+SUITE = ROOT / "model" / "test_prototype.py"
+
+pristine = HTML.read_text(encoding="utf-8")
+results = []
+
+
+def run_suite(html_path, model_path):
+    r = subprocess.run([sys.executable, str(SUITE), str(html_path),
+                        str(model_path)],
+                       capture_output=True, text=True,
+                       cwd=str(ROOT / "model"))
+    return r.returncode, r.stdout + r.stderr
+
+
+def make_scratch():
+    if SCRATCH.exists():
+        shutil.rmtree(SCRATCH)
+    (SCRATCH / "model").mkdir(parents=True)
+    (SCRATCH / "lean-test" / "runs").mkdir(parents=True)
+    for name in ("mathnet-model-v1.json", "research-preprints.json",
+                 "ai-breakthroughs.json"):
+        shutil.copy(ROOT / "model" / name, SCRATCH / "model" / name)
+    shutil.copy(ROOT / "lean-test" / "runs" / "latest.json",
+                SCRATCH / "lean-test" / "runs" / "latest.json")
+    # R9 hashes the pipeline files named in the model
+    # environment from disk — copy them so a pristine scratch
+    # tree passes the whole suite.
+    _model = json.loads((ROOT / "model" / "mathnet-model-v1.json")
+                        .read_text(encoding="utf-8"))
+    for _rel in (_model["environment"]["verify_file"],
+                 _model["environment"]["test_file"]):
+        _dst = SCRATCH / _rel
+        _dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(ROOT / _rel, _dst)
+    return SCRATCH / "model" / "mathnet-model-v1.json"
+
+
+def mutate_case(name, new_line, expect_fail, expect_substr=""):
+    model_path = make_scratch()
+    ai_path = SCRATCH / "model" / "ai-breakthroughs.json"
+    ai = json.loads(ai_path.read_text(encoding="utf-8"))
+    entry = next(e for e in ai if e["id"] == "AI-004")
+    old_line = entry["banzai_line"]
+    entry["banzai_line"] = new_line
+    ai_path.write_text(json.dumps(ai, ensure_ascii=False, indent=1),
+                       encoding="utf-8")
+    html = pristine.replace(
+        f'<div class="speech-bubble"><p>{old_line}</p></div>',
+        f'<div class="speech-bubble"><p>{new_line}</p></div>')
+    assert html != pristine, f"{name}: bubble mutation did not apply"
+    html_path = SCRATCH / "mutant.html"
+    html_path.write_text(html, encoding="utf-8")
+    rc, out = run_suite(html_path, model_path)
+    if expect_fail:
+        ok = rc != 0 and expect_substr in out
+    else:
+        ok = rc == 0 and "RESULT: ALL CHECKS PASS" in out
+    results.append((name, ok))
+    print(f"{'PASS' if ok else 'FAIL'}  {name}: suite rc={rc}"
+          + (f", named={expect_substr in out}" if expect_fail else ""))
+    if not ok:
+        for line in out.splitlines():
+            if "FAIL" in line:
+                print("   ", line[:240])
+
+
+_ai = json.loads((ROOT / "model" / "ai-breakthroughs.json")
+                 .read_text(encoding="utf-8"))
+_e4 = next(e for e in _ai if e["id"] == "AI-004")
+_kn = " ".join(str(k.get("label", "")) + " " + str(k.get("value", ""))
+               for k in _e4["key_numbers"])
+_tokens = set(re.findall(r"\d[\d,.]*", _kn))
+assert "2012" in _tokens and "12" not in _tokens and "7" not in _tokens, \
+    f"AI-004 token preconditions unmet: {_tokens}"
+_base = _e4["banzai_line"]
+
+mutate_case("substring digit '12' (of sourced '2012')",
+            _base + " All 12 of them.", True,
+            "banzai_line digit 12 not in key_numbers")
+mutate_case("unsourced digit '7'",
+            _base + " All 7 of them.", True,
+            "banzai_line digit 7 not in key_numbers")
+mutate_case("exact sourced token '2012' (positive control)",
+            _base + " That was 2012.", False)
+
+model_path = make_scratch()
+rc, out = run_suite(HTML, model_path)
+ok = rc == 0 and "RESULT: ALL CHECKS PASS" in out
+results.append(("pristine scratch tree passes", ok))
+print(f"{'PASS' if ok else 'FAIL'}  pristine scratch tree passes: rc={rc}")
+
+bad = [n for n, ok in results if not ok]
+print(f"\n{len(results) - len(bad)}/{len(results)} break-proofs pass")
+sys.exit(1 if bad else 0)
+```
+
 ## 13. Backlog changes
 
 ```markdown
@@ -9044,6 +9970,239 @@ process.exit(failures === 0 ? 0 : 1);
 
 ## 14. Deviations + honest limits
 
-Core: see cycle-19-log.md §9 + §12. Integration: §13.6 — subtitle "human checked" held back (not yet true of MATHNET's curation; human_review_status unreviewed, MN-BL-11 blocked); Evidence Depth L5 mapped to peer-reviewed publication (no computational-instances dimension exists yet; the 6-layer model is Cycle 20); R2 rescoped to regexes (lawful Jensen content in the Lab); no DOM/render test on this VM (live 390px/touch/visual check is the parent's post-upload step); Lab empirical checks transcribed, not re-run; Lab statements quote the paper's own PROVED part labels inside the standing unrefereed qualifier. Nothing pushed/deployed; v19 deploys only on Jake's explicit yes after Gemini's verdict.
+Core: see cycle-19-log.md §9 + §12. Integration: §13.6 — subtitle "human checked" held back (not yet true of MATHNET's curation; human_review_status unreviewed, MN-BL-11 blocked); Evidence Depth L5 mapped to peer-reviewed publication (no computational-instances dimension exists yet; the 6-layer model is Cycle 20); R2 rescoped to regexes (lawful Jensen content in the Lab); no DOM/render test on this VM (live 390px/touch/visual check is the parent's post-upload step); Lab empirical checks transcribed, not re-run; Lab statements quote the paper's own PROVED part labels inside the standing unrefereed qualifier. Live-fix: see log §14.4 — paint-order verified structurally (emitted-code order + geometry metrics), sticky height CSS-computed (~168px < 180px margin), labels over halo rings retained by design with title/sub + core contact forbidden by R13; the parent's live re-inspection closes both defects. Nothing pushed/deployed by this pass.
+
+## 15. Live-fix pass — changed blocks (verbatim)
+
+Defects, fixes, guards and break-proof results are in log §14. The changed code, verbatim from the shipped files:
+
+**Step 20 paint-order patches (`model/build_prototype.py`):**
+
+```python
+# ---- 20. Cycle 19 live-fix: edge labels paint last ----
+# The v19 live inspection found desktop edge labels hidden under
+# node halos/cores: renderGraph appended edge lines + label texts
+# to the transform group BEFORE drawNode appended the node groups,
+# so halos (r=30) and cores (r=19) painted over labels sitting
+# near their target node (Cantor/Binomial showed only "pro", Sum
+# showed "pr … by"). The renderer now builds three sub-groups —
+# gEdges (lines + hit-lines), gNodes (node groups), gLabels
+# (label texts) — appended in that order, so labels always paint
+# on top; their dark halo stroke keeps them readable over lines
+# and halo rings. Edge LINES stay under the nodes exactly as
+# before, and labels gain pointer-events:none so a click on a
+# label still lands on the hit-line beneath it. R13 asserts the
+# emitted append order structurally plus incident-core clearance
+# for every edge label (five labels were nudged clear of their
+# target cores in EDGE_POS above).
+patch_once("  svg.appendChild(g);\n  var fField",
+           "  svg.appendChild(g);\n"
+           "  var gEdges = document.createElementNS(NS,\"g\"); gEdges.setAttribute(\"class\",\"g-edges\"); g.appendChild(gEdges);\n"
+           "  var gNodes = document.createElementNS(NS,\"g\"); gNodes.setAttribute(\"class\",\"g-nodes\"); g.appendChild(gNodes);\n"
+           "  var gLabels = document.createElementNS(NS,\"g\"); gLabels.setAttribute(\"class\",\"g-labels\"); g.appendChild(gLabels);\n"
+           "  var fField",
+           "C19LF-GROUPS")
+patch_once("    g.appendChild(line);",
+           "    gEdges.appendChild(line);",
+           "C19LF-LINE-GROUP")
+patch_once('    t.textContent = (L.edgePos && NARROW_EDGE_LABEL[e[0]+"->"+e[1]]) || e[2]; g.appendChild(t);',
+           '    t.textContent = (L.edgePos && NARROW_EDGE_LABEL[e[0]+"->"+e[1]]) || e[2]; gLabels.appendChild(t);',
+           "C19LF-LABEL-GROUP")
+patch_once("    g.appendChild(hit);",
+           "    gEdges.appendChild(hit);",
+           "C19LF-HIT-GROUP")
+patch_once("    g.appendChild(grp);",
+           "    gNodes.appendChild(grp);",
+           "C19LF-NODE-GROUP")
+patch_once(".edge-label{font-family:var(--mono);font-size:10.5px;fill:#9db8bf;letter-spacing:.04em;paint-order:stroke;stroke:#020304;stroke-width:4px;stroke-linejoin:round}",
+           ".edge-label{font-family:var(--mono);font-size:10.5px;fill:#9db8bf;letter-spacing:.04em;paint-order:stroke;stroke:#020304;stroke-width:4px;stroke-linejoin:round;pointer-events:none}",
+           "C19LF-LABEL-PE")
+```
+
+**Mobile CSS (≤640px block, `model/build_prototype.py` `_css`):**
+
+```css
+    .tabs-inner{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}
+    .tab{flex:0 0 auto}
+    .banzai-row{flex-direction:column}
+    .speech-bubble::before{left:18px;top:-7px;transform:rotate(135deg)}
+    .lab-card,.ai-card{padding:16px}
+    .brand{gap:12px}
+    .banzai-avatar{width:48px;height:48px}
+    .lab-card,.ai-card{scroll-margin-top:180px}
+```
+
+**EDGE_POS nudges (before → after):** `c-contra->cantor` (0.96,0,0) → (0.78,34,-18); `c-induct->binomial` (0.02,-60,52) → (0.0,-62,88); `c-induct->sum` (0.96,0,-1) → (1.0,0,-25); `c-prime->fermat` (0.02,-8,-12) → (0.14,-28,-46); `c-right->angle-sum` (0.76,-1,1) → (0.76,-27,-2). Final EDGE_POS verbatim in §5.
+
+**R13 paint-order structural assertions (`model/test_prototype.py`):**
+
+```python
+        # Cycle 19 live-fix: paint order is structural. The v19
+        # live inspection found edge labels hidden under node
+        # halos/cores because renderGraph appended label texts to
+        # the transform group BEFORE drawNode appended the node
+        # groups. The renderer now appends gEdges (lines +
+        # hit-lines), then gNodes (node groups), then gLabels
+        # (label texts) — labels always paint last, with
+        # pointer-events:none so clicks still land on hit-lines.
+        # Assert the emitted append order and routing, and that
+        # no bare-group append survives.
+        _po = [html.find(f"g.appendChild({_g})")
+               for _g in ("gEdges", "gNodes", "gLabels")]
+        if -1 in _po or _po != sorted(_po):
+            _r13_ok = False
+            _r13_detail.append("paint-order group appends "
+                               f"missing/out of order: {_po}")
+        for _frag in ("gEdges.appendChild(line)",
+                      "gEdges.appendChild(hit)",
+                      "gNodes.appendChild(grp)",
+                      "gLabels.appendChild(t)"):
+            if _frag not in html:
+                _r13_ok = False
+                _r13_detail.append(f"paint-order routing missing: "
+                                   f"{_frag}")
+        for _bad in ("g.appendChild(t)", "g.appendChild(line)",
+                     "g.appendChild(grp)", "g.appendChild(hit)"):
+            if _bad in html:
+                _r13_ok = False
+                _r13_detail.append(f"bare-group append survives: "
+                                   f"{_bad}")
+        if "stroke-linejoin:round;pointer-events:none" not in html:
+            _r13_ok = False
+            _r13_detail.append("edge-label pointer-events:none "
+                               "missing (labels on top would eat "
+                               "edge clicks)")
+```
+
+**R13 incident-core clearance:**
+
+```python
+            # Cycle 19 live-fix: an edge label must also clear its
+            # OWN endpoints' cores (r=19 theorems / r=11 concepts)
+            # under the same inflated-box test. The check above
+            # excludes incident circles entirely, so labels at
+            # frac 0.96 sat on the target core — invisible while
+            # labels painted before nodes (the v19 live defect),
+            # and a visual collision even with labels painted
+            # last. Halo-ring overlap (r=30) stays lawful: labels
+            # paint last with a dark halo stroke, so glyphs over
+            # the ring remain fully readable. Label-vs-title/sub
+            # intersections are asserted by the _boxes loop above
+            # (every edge label against every node text box).
+            for _c in _circs:
+                if _c[0] not in (_e[0], _e[1]):
+                    continue
+                _core_r = 19 if _c[3] == 30 else _c[3]
+                if _box_circle(_ieb, (_c[0], _c[1], _c[2], _core_r)):
+                    _r13_ok = False
+                    _r13_detail.append(
+                        f"edge label {_e[2]!r} ({_e[0]}->{_e[1]}) "
+                        f"on incident node core {_c[0]} r={_core_r}")
+```
+
+**R14 mobile sticky-header assertions:**
+
+```python
+    # Cycle 19 live-fix (Defect 2): mobile deep-link cards were
+    # hidden under the sticky header. At <=640px the sticky
+    # tabs+status block was ~346px tall (tabs wrapped to 5 rows,
+    # status to 5 lines) while .lab-card/.ai-card
+    # scroll-margin-top was 210px, so #lab=/#ai= cards landed
+    # partly under the bar. The tab list is now one
+    # horizontally scrollable row (sticky block ~168px: tab row
+    # ~57px + status up to ~111px) and scroll-margin-top is
+    # 180px. Assert the <=640px rules structurally and that the
+    # desktop wrapping tab row is untouched.
+    def _media_blocks(_needle):
+        _blocks = []
+        for _m in re.finditer(re.escape(_needle) + r"\{", html):
+            _i = _m.end()
+            _depth = 1
+            while _i < len(html) and _depth:
+                if html[_i] == "{":
+                    _depth += 1
+                elif html[_i] == "}":
+                    _depth -= 1
+                _i += 1
+            _blocks.append(html[_m.end():_i - 1])
+        return _blocks
+    _m640 = _media_blocks("@media (max-width:640px)")
+    _m640_all = "\n".join(_m640)
+    if not re.search(r"\.tabs-inner\{[^}]*flex-wrap:nowrap[^}]*"
+                     r"overflow-x:auto", _m640_all):
+        r14_ok = False
+        r14_detail.append("<=640px .tabs-inner is not a single "
+                          "scrollable row (flex-wrap:nowrap + "
+                          "overflow-x:auto)")
+    if not re.search(r"\.tab\{[^}]*flex:0 0 auto", _m640_all):
+        r14_ok = False
+        r14_detail.append("<=640px .tab flex:0 0 auto missing")
+    _sm = re.search(r"\.lab-card,\.ai-card\{scroll-margin-top:"
+                    r"(\d+)px\}", _m640_all)
+    if not _sm or int(_sm.group(1)) < 180:
+        r14_ok = False
+        r14_detail.append("<=640px .lab-card/.ai-card "
+                          "scroll-margin-top missing or < 180px "
+                          f"(found {_sm.group(1) if _sm else None})")
+    if ".tabs-inner{max-width:1180px;margin:0 auto;padding:8px 20px;" \
+            "display:flex;gap:6px;flex-wrap:wrap}" not in html:
+        r14_ok = False
+        r14_detail.append("desktop .tabs-inner wrapping rule "
+                          "changed (mobile fix must not alter "
+                          "desktop behaviour)")
+```
+
+**R17 HTML-region segregation:**
+
+```python
+    # Cycle 19 live-fix (Gemini hardening): HTML-region
+    # segregation mirroring R18's _outside_ai. An RL id leaking
+    # into Universe/Explore/Journey/Lean markup, or an MN id
+    # leaking into the Lab region, must fail here. (The script
+    # hash regex literal "#lab=(RL-\d{3})" cannot match the
+    # digit regex RL-\d{3} — it contains no digits — so the
+    # plain search needs no script exclusion.)
+    _outside_lab = html.replace(_lab_region, "", 1) \
+        if _lab_region else html
+    if re.search(r"RL-\d{3}", _outside_lab):
+        r17_ok = False
+        r17_detail.append("an RL id appears outside the "
+                          "Research Lab view")
+    if re.search(r"MN-(THM|PRF|FML|VRF|SRC|DEP|CON)-\d{6}",
+                 _lab_region):
+        r17_ok = False
+        r17_detail.append("an MN id appears in the Research "
+                          "Lab view")
+```
+
+**R18 exact-token digit check:**
+
+```python
+        # Cycle 19 live-fix (Gemini hardening): exact-token
+        # match, not substring — "12" must not pass because
+        # key_numbers contains "2012", nor "100" because it
+        # contains "1,000,000". Tokens are compared with
+        # trailing sentence punctuation stripped on both sides
+        # ("2012." at a sentence end is the token "2012").
+        _kn_tokens = {t.rstrip(".,") for t in
+                      re.findall(r"\d[\d,.]*", _kn_text)}
+        for _num in re.findall(r"\d[\d,.]*", _line):
+            if _num.rstrip(".,") not in _kn_tokens:
+                r18_ok = False
+                r18_detail.append(f"{_eid}: banzai_line digit {_num} "
+                                  "not in key_numbers")
+```
+
+**R2 added patterns:** `Nonlinear\s+Quantum\s+Extensions` and `\bThm\.?\s*8\.7\b` join the `_banned` tuple (suite + generator print + R17 quarantine tuple); the module docstring is a raw string. See the §8 diff.
+
+**Emitted paint order (from the shipped v19, verbatim):**
+
+```javascript
+  var gEdges = document.createElementNS(NS,"g"); gEdges.setAttribute("class","g-edges"); g.appendChild(gEdges);
+  var gNodes = document.createElementNS(NS,"g"); gNodes.setAttribute("class","g-nodes"); g.appendChild(gNodes);
+  var gLabels = document.createElementNS(NS,"g"); gLabels.setAttribute("class","g-labels"); g.appendChild(gLabels);
+```
+
+**Geometry verification:** desktop hard violations 0, soft line-circle crossings 0, label-vs-title/sub intersections 0, incident-core inflated hits 0 (22 edge labels × 36 title boxes) — output in §12. Analysis scripts: `cycle19-work/livefix_analyze.py`, `livefix_search.py`, `livefix_search2.py`.
 
 --- END OF PACK ---
