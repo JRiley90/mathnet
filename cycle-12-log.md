@@ -494,10 +494,16 @@ GitHub web UI, as in Cycles 8 and 10):
 No step logic changed — the suites are now CWD-independent, so the existing
 repo-root invocations work as written.)
 
-**Commit SHAs:** _to be filled in after the push + live head verification._
-Content commit: _
-Confirmation commit: _
-Workflow commit (web UI, parent): _
+**Commit SHAs (verified live):**
+Content commit: `979f9720c00189f7eca22467f5ff3c03cf3ad7fa` (19 paths, head at push
+time, 6 Dec 2026 00:06:38Z — message "MATHNET Cycle 12: Gemini Cycle 11
+verdict fixes — tombstone-hash pins, T12f byte equality, T6b visits all
+formal proofs, FAIL wording, de-hardcoded counts, CWD-independent suites,
+prototype v12 (MN-BL-13)").
+Confirmation commit: _to be filled in after the confirmation push._
+Workflow commit (web UI, parent): _not yet pushed — see the diff in §10
+above; the parent pushes `.github/workflows/mathnet-ci.yml` via the GitHub
+web UI._
 
 **Note:** `model/generated-prototype-v11.html` is unchanged (SHA
 `5e383c64…`, same as v12) and stays in the repo, consistent with earlier
