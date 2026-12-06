@@ -30,7 +30,22 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 HTML = sys.argv[1] if len(sys.argv) > 1 else "generated-prototype-v12.html"
 
-html_path = HERE / HTML
+# A path given on the command line is taken as given (relative to the
+# caller's working directory, exactly as typed — the workflow passes
+# "model/generated-prototype-v12.html" from the repo root). A bare
+# filename with no directory part falls back to this script's own
+# directory, so a bare `python3 check_committed_html.py` still finds
+# the committed prototype. (Cycle 12 shipped HERE / HTML
+# unconditionally, which doubled the directory — model/model/... —
+# and failed CI run #8 while the local FRESH check, run without the
+# argument, passed.)
+_given = Path(HTML)
+# Resolve to an ABSOLUTE path: the generated suite below is run with
+# cwd=model/, so a relative path would be re-resolved against model/
+# and break (that is what CI run #8 hit inside test_prototype.py even
+# after this script found the file).
+html_path = (_given.resolve() if _given.is_file()
+             else (HERE / HTML).resolve())
 if not html_path.is_file():
     print(f"FAIL committed HTML not found: {html_path}")
     sys.exit(1)
