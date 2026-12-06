@@ -1,0 +1,327 @@
+$ node cycle20-work/test_query_engine.js
+PASS match by legacy id
+PASS match by synonym
+PASS match by title
+PASS match unknown -> null
+PASS explain fta L0 kind
+PASS explain cites record
+PASS explain unauthored level falls back honestly
+PASS path sqrt2->bezout directed exists
+PASS path cites dep records
+PASS path directed-absent but undirected found (via c-contra)
+PASS path truly disconnected stated honestly
+PASS foundational leader is bezout or euclid-lemma
+PASS foundational counts transitive
+PASS weakest first is Cantor (72)
+PASS weakest lists L4 missing
+PASS weakest notes Cantor L5 N/A
+PASS missing lists queue + honesty note
+PASS zero-axiom returns Cantor only
+PASS search diagonal -> cantor first
+PASS search synonym -> primes
+PASS unknown -> refusal
+PASS deterministic output
+PASS citations for: Explain fta at level 0
+PASS citations for: Most foundational results
+PASS citations for: Weakest evidence trails
+PASS citations for: Zero-axiom proofs
+PASS citations for: diagonal
+PASS citations for: path from sqrt2 to bezout
+
+28 PASS, 0 FAIL
+
+[exit 0]
+
+$ node cycle20-work/test_widgets.js
+PASS frac reduces
+PASS frac negative den
+PASS fracAdd
+PASS fracPow
+PASS decimal 1/3
+PASS decimal 2/3 rounds
+PASS decimal 1/2 exact
+PASS decimal 22/7
+PASS decimal carry
+PASS decimal negative
+PASS geom partial == closed form (5 ratios x n=1..20)
+PASS geom S_5 r=1/2 = 31/16
+PASS geom limit r=1/2 = 2
+PASS geom limit r=2/3 = 3
+PASS geom limit r=-1/2 = 2/3
+PASS S_20 < 2 exactly
+PASS cantor anti-diagonal differs (exhaustive 3x3)
+PASS cantor example
+PASS pi(10)=4
+PASS pi(100)=25
+PASS pi(200)=46
+PASS sieve marks 29 prime, 27 not
+PASS sieve 0,1 not prime
+
+23 PASS, 0 FAIL
+
+[exit 0]
+
+$ node cycle20-work/ws-d/test_graph_v2.js
+ok   bezierPoint endpoints and midpoint
+ok   bezierDistance: on-curve ~0, far point large
+ok   easeOutCubic endpoints + monotonic
+ok   pinchView keeps anchored world point under midpoint
+ok   pinchView clamps k to [kMin,kMax]
+ok   clampView pulls an off-stage view back
+ok   previewPlacement: right side when room
+ok   previewPlacement: flips left at right edge, clamps inside
+ok   previewPlacement: bottom clamp + oversized card clamp
+ok   cones(fta): ancestors include euclid-lemma + bezout, not sqrt2
+ok   cones(sqrt2): prereq cone includes fta + pythagoras chain
+ok   cones(bezout): descendants include euclid-lemma, fta, sqrt2, fermat
+ok   pinPathLayout(sqrt2): concepts top, target bottom, chain ordered
+ok   hitTestNode: core hit, touch radius, miss
+ok   hitTestEdge: point on curve hits, far point misses
+ok   computeControl bows away from nearest non-incident node
+     desktop stage 900x1242 fonts {"edge":13,"sub":12.5,"title":16} titlePx@804 14.29 counts {"a_outside":0,"b_overlap":0,"c_core":0,"d_edge_label":0,"e_edge_overlap":0,"f_curve_crossings":0} soft {"curve_vs_core":0,"curve_vs_edge_label":12,"f_segments":0}
+ok   geometry 13 (real Cycle 19 model): desktop hard == 0, titles >= 11px at 804px stage
+     narrow stage 560x1038 counts {"a_outside":0,"b_overlap":0,"c_core":0,"d_edge_label":0,"e_edge_overlap":0,"f_curve_crossings":0} soft {"curve_vs_core":4,"curve_vs_edge_label":13,"f_segments":0}
+ok   geometry 13 narrow: node/edge-label checks clean, crossings reported
+ok   determinism: layout twice -> byte-identical JSON
+     desktop stage 933.5x1322 titlePx@804 13.78 counts {"a_outside":0,"b_overlap":0,"c_core":0,"d_edge_label":0,"e_edge_overlap":0,"f_curve_crossings":0}
+     narrow counts {"a_outside":0,"b_overlap":0,"c_core":0,"d_edge_label":0,"e_edge_overlap":0,"f_curve_crossings":0}
+ok   geometry 16 (synthetic Cycle 20 shape): desktop hard == 0, titles >= 11px at 804px stage
+skip geometry 100 (set MATHNET_GRAPH_TEST=full)
+
+20 passed, 0 failed
+
+[exit 0]
+
+$ node cycle21-work/ws-a/test_partA_query.js
+PASS fixture: FTA has recorded prerequisites
+PASS deps form: What does the Fundamental Theorem of Arithmetic depend on?
+PASS deps form: What does the Fundamental Theorem of Arithmetic depend on
+PASS deps form: what does fta depend on
+PASS deps form: what does FTA rely on?
+PASS deps form: on what does fta depend
+PASS deps form: what fta depends on
+PASS deps form: prerequisites of fta
+PASS deps form: prerequisites for the Fundamental Theorem of Arithmetic
+PASS deps form: what are the prerequisites of fta?
+PASS deps form: dependencies of fta
+PASS deps form: what is fta built on
+PASS deps form: what is the Fundamental Theorem of Arithmetic based on?
+PASS deps form: what does MN-THM-000005 depend on
+PASS deps form: what does unique factorisation depend on
+PASS placeholder example is dependencies, not search/refusal
+PASS placeholder answer links the proof page
+PASS dependents form: what uses fta
+PASS dependents form: what depends on fta
+PASS dependents form: what depends on the Fundamental Theorem of Arithmetic?
+PASS dependents form: which theorems use fta
+PASS dependents form: what is built on fta
+PASS dependents form: what rests on fta
+PASS dependents form: dependents of fta
+PASS dependents form: what uses MN-THM-000005
+PASS dependents of a concept
+PASS no-dependents stated honestly
+PASS unknown deps target -> verbatim refusal
+PASS refusal text unchanged
+PASS refusal lists new catalogue forms
+PASS explain with ? still explains
+PASS foundational with ? still works
+PASS deps answer deterministic
+PASS search: empty query -> []
+PASS search: whitespace -> []
+PASS search: stopwords only -> []
+PASS search 'prime': primes theorem first
+PASS search 'prime': concept c-prime matched by label
+PASS search 'euclid' (person): euclid-lemma best match
+PASS search matches people via author field
+PASS search 'geometry' (field): geometry theorems hit
+PASS search by MN id: cantor first
+PASS search synonym: fta first
+PASS search statement/plain text: pythagoras hit
+PASS search nonsense -> []
+PASS search deterministic
+PASS search scores sorted desc
+
+47 PASS, 0 FAIL
+
+[exit 0]
+
+$ node cycle21-work/ws-a/test_partA_graph.js
+PASS focusHighlight: visible node highlights itself
+PASS focusHighlight: filtered-out node gets no ring
+PASS focusHighlight: unknown id -> null
+PASS focusHighlight: no focus -> null
+PASS focusRingSpec theorem: double ring outside core
+PASS focusRingSpec concept: ring outside concept core
+PASS focusRingSpec: missing coreR falls back
+PASS ensureVisible: centred node -> null
+PASS ensureVisible: edge node -> camera move
+PASS ensureVisible: moved view centres the node
+PASS ensureVisible: zoom preserved on move
+PASS visibleBox all: spans every node + pad
+PASS visibleBox single: node + pad
+PASS visibleBox none visible -> null
+PASS fitViewToBox single node: centred
+PASS fitViewToBox: zoom clamped to kMax
+PASS fitViewToBox: zoom clamped to kMin
+PASS fitViewToBox exact: k=2 centred at origin corner
+PASS refit to subset zooms in vs fit-all
+PASS drawDecision: real size draws
+PASS drawDecision: zero width defers
+PASS drawDecision: zero height defers
+PASS drawDecision: 0x0 defers
+PASS scheduler: first schedule accepted
+PASS scheduler: pending while frame outstanding
+PASS scheduler: second schedule coalesced
+PASS scheduler: exactly one draw after frame
+PASS scheduler: schedule again after frame
+PASS scheduler: second frame draws again
+
+29 PASS, 0 FAIL
+
+[exit 0]
+
+$ node cycle22-work/ws-d/test_polish22_query.js
+PASS fixture: 21 theorems incl. Wilson/CRT/Euler
+PASS fixture: Bézout direct dependents are Euclid/Wilson/CRT/Euler
+PASS live phrasing -> dependents (not search)
+PASS live phrasing names Euclid + Wilson + CRT + Euler
+PASS live phrasing links all four dependents
+PASS live phrasing cites Bézout + dep records
+PASS FTA plural phrasing -> dependents
+PASS FTA plural phrasing includes Irrationality of √2
+PASS plural form: which theorems depend on bezout
+PASS plural form: what theorems depend on bezout
+PASS plural form: which results depend on bezout
+PASS plural form: what results depend on bezout
+PASS plural form: which theorems use bezout
+PASS plural form: which results use bezout
+PASS plural form: what theorems use bezout
+PASS plural form: what results use bezout
+PASS plural form: which theorems rely on bezout
+PASS plural form: what theorems rely on bezout
+PASS singular/legacy form: what depends on bezout
+PASS singular/legacy form: what uses bezout
+PASS singular/legacy form: what theorems depends on bezout
+PASS singular/legacy form: what theorems uses bezout
+PASS singular/legacy form: what is built on bezout
+PASS singular/legacy form: what rests on bezout
+PASS singular/legacy form: dependents of bezout
+PASS singular/legacy form: which results rely on bezout
+PASS no shadowing (dependencies): what does bezout depend on
+PASS no shadowing (dependencies): What does the Fundamental Theorem of Arithmetic depend on?
+PASS no shadowing (dependencies): what does euclid-lemma rely on
+PASS no shadowing (dependencies): what fta depends on
+PASS trailing ! still dispatches to dependents
+PASS gibberish -> refusal
+PASS refusal string byte-identical
+PASS plural form, unknown target -> refusal (not search)
+PASS plural use form, unknown target -> refusal
+PASS live phrasing answer deterministic
+PASS firstVisibleHit exported
+PASS firstVisibleHit: first hit when all visible (map)
+PASS firstVisibleHit: skips hidden first hit
+PASS firstVisibleHit: skips multiple hidden hits
+PASS firstVisibleHit: null when none visible (empty map)
+PASS firstVisibleHit: null when visible set lacks every hit
+PASS firstVisibleHit: null for empty hits
+PASS firstVisibleHit: null for missing hits
+PASS firstVisibleHit: Set visibleIds works
+PASS firstVisibleHit: array visibleIds works
+PASS firstVisibleHit: null visibleIds = unrestricted (first hit)
+PASS firstVisibleHit: returns the hit object itself
+PASS firstVisibleHit: visible concept hit is pickable
+PASS firstVisibleHit: bare string hits tolerated
+PASS integration: 'prime' search returns hits to filter
+PASS integration: first hit filtered out -> second hit picked
+PASS integration: everything filtered out -> null
+PASS integration: all hits visible -> top hit picked
+PASS wiring: Enter uses firstVisibleHit(hits, currentVisibleIds())
+PASS wiring: old focusNode(hits[0].id) gone
+PASS wiring: focus goes to the picked target
+PASS wiring: no visible target -> no focus call (guard return)
+PASS wiring: currentVisibleIds + visibleIdSetFor defined
+PASS wiring: expandFieldsFor typeof-guarded, before focusing
+
+60 PASS, 0 FAIL
+
+[exit 0]
+
+$ node cycle22-work/ws-c/test_clusters.js
+PASS pills: nothing collapsed -> no pills
+PASS pills: null collapsed -> no pills
+PASS pills: one pill for collapsed NT
+PASS pills: count = visible theorems in field (3)
+PASS pills: ids sorted, concepts excluded
+PASS pills: centroid is the mean of member positions
+PASS pills: two collapsed fields -> two pills sorted by field
+PASS pills: concept with field Geometry is NOT in the Geo pill
+PASS pills: filter-hidden theorems leave count + centroid
+PASS pills: collapsed field with zero visible theorems -> no pill
+PASS drawVisible: visible + expanded -> drawn
+PASS drawVisible: visible + collapsed theorem -> hidden
+PASS drawVisible: concept in a collapsed-named field still drawn
+PASS drawVisible: filter-hidden stays hidden when expanded
+PASS drawVisible: unknown id -> false
+PASS drawVisibleSet: NT collapsed leaves Geo + concepts
+PASS drawVisibleSet: default equals all nodes
+PASS mirror: collapsed theorems absent, pill present once
+PASS mirror: concepts unaffected by collapse
+PASS mirror: nothing collapsed == mirrorIds membership
+PASS mirror: filtered mirror keeps pill count honest
+PASS mirrorIds: old signature still filters (regression)
+PASS counter: hidden count = pill counts summed
+PASS counter: summary arithmetic (visible/drawn/hidden)
+PASS counter: filtered summary counts visible only
+PASS fieldList: totals + visible per field, sorted
+PASS toggleCollapsed: adds field, input unmutated
+PASS toggleCollapsed: off removes the field
+PASS expandFields: removes listed fields, input unmutated
+PASS expandFor: hit in collapsed field expands it
+PASS expandFor: hits across fields -> both, sorted
+PASS expandFor: expanded-field hit -> nothing
+PASS expandFor: concept hit never expands
+PASS expandFor: unknown/empty ids ignored
+PASS chainAutoExpand: selected in collapsed field expands
+PASS chainAutoExpand: hover in collapsed field expands
+PASS chainAutoExpand: expanded selection -> no-op
+PASS collapseSideEffects: selection+focus inside clear, hover kept
+PASS collapseSideEffects: outside selection/focus untouched
+PASS pillText: field + count (plural + singular)
+PASS pillAriaLabel: exact accessible name
+PASS pillAriaLabel: singular theorem
+PASS pillRect: centred on centroid, min width honoured
+PASS hitTestPill: centre hits, far point misses
+PASS hitTestPill: nearest pill wins on overlap
+PASS pillFocusHighlight: known field -> pill, else null
+PASS endpoints: plain edge resolves to node positions
+PASS endpoints: collapsed endpoint resolves to pill centre
+PASS endpoints: two collapsed fields -> pill to pill
+PASS endpoints: same-pill edge is internal
+PASS endpoints: unresolvable endpoint -> null
+PASS endpoints: resolution works via pills[].ids without meta
+PASS bundles: Geo->NT collapses to one pill->pill bundle x2
+PASS bundles: internal edges excluded (NT x2 + Geo x1 gone)
+PASS bundles: theorem->concept aggregates to pill->concept
+PASS bundles: nothing collapsed -> every edge plain, count 1
+PASS bundles: filter-hidden edges excluded
+PASS bundles: aggregated control point is finite + clamped
+PASS chainPills: pill touching the chain is flagged
+PASS focus: collapsed node gets no ring (drawn-set composition)
+PASS drawnBox: no collapse == visibleBox
+PASS drawnBox: pill rect extends the box past node centres
+PASS drawnBox: nothing drawn -> null
+PASS defer: drawDecision(0,0) defers
+PASS defer: action queues no frame, marks redraw pending
+PASS defer: zero-size draws queue no rAF frame
+PASS defer: needsRedraw records the debt
+PASS defer: observer reschedule queues exactly one frame
+PASS defer: queued frame runs the draw callback once
+PASS defer: a sized draw clears the redraw debt
+PASS defer: draw() body contains no scheduleDraw() call
+PASS defer: draw() applies drawDeferAction on the defer path
+PASS clusters: draw() paints pills + skips aggregated labels
+PASS api: source exposes the cluster API surface
+
+74 PASS, 0 FAIL
+
+[exit 0]

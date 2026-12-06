@@ -1,0 +1,36 @@
+{
+ "anchor_version": 1,
+ "model_file": "model/mathnet-model-v1.json",
+ "model_sha256": "cd3773bd6ae3ffacd3c673e7e55ed405962ea0e31daeda817e4d7cb554049e3b",
+ "chain_tip_record_id": "MN-GP-000001",
+ "chain_tip_sha256": "cda8452cd2021074b94ff3e6d2d13cfed24222c17c55862958f32b5117a87c6b",
+ "chain_cumulative_sha256": "7991565babdcb15135204491975e3c1279cdd6c422ea0b54ba7371b464ec0918",
+ "chain_length": 237,
+ "manifest_counts": {
+  "theorems": 21,
+  "proofs": 38,
+  "formal_proofs": 23,
+  "verification_runs": 24,
+  "sources": 58,
+  "dependencies": 38,
+  "contributors": 22,
+  "pathways": 4,
+  "concepts": 7,
+  "ai_agents": 1,
+  "guided_paths": 1
+ },
+ "prev_chain_tip_sha256": "cda8452cd2021074b94ff3e6d2d13cfed24222c17c55862958f32b5117a87c6b",
+ "prev_chain_cumulative_sha256": "a8d541dbc14007a87fa50a7fac28cdd6117472eb905b9c92a86284c2af1a44ee",
+ "prev_chain_length": 178,
+ "tombstones_sha256": "3f7472b17ed6b2a126b620f2a385c752c673dcd3884312423954c8d50187b478",
+ "environment_sha256": "1f9a05b3d2614a21b614b9dd57819a8ca31f806f129d8062d31c14c8d890eed9",
+ "tombstone_count": 1,
+ "tombstone_hashes": [
+  "64ef62fe1cc5779b67b9c23605ceb4110d6adcd94ca72f96b8fbb1aaf3366424"
+ ],
+ "prev_tombstones_sha256": "3f7472b17ed6b2a126b620f2a385c752c673dcd3884312423954c8d50187b478",
+ "prev_environment_sha256": "cf5c98803df04d49807d470f6aef3dee2ec8b578d201c3214769691a80ac6775",
+ "anchored_utc": "2026-12-06T19:23:06.796094+00:00",
+ "anchored_by": "MN-AGT-000001",
+ "anchor_reason": "Cycle 21: Wave 3 admissions (Wilson's Theorem, Chinese Remainder Theorem, Euler's Totient Theorem, Rational Root Theorem, Cauchy–Schwarz Inequality) with Lean verification (23 declarations); theorem-to-theorem edges Wilson/CRT/Euler/Rational Root to Bézout, Euclid's lemma and Fermat; new c-inner concept; Level 3/4 pathway steps."
+}

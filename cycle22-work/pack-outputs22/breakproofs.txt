@@ -1,0 +1,12 @@
+PASS T18b motivates removal — exit=1
+PASS R22 core permalink home — exit=1, needle 'FAIL R22' found
+PASS R26 companion flag — exit=1, needle 'FAIL R26' found
+PASS R26 stepper clamp — exit=1, needle 'FAIL R26' found
+PASS R26 cluster expand hook — exit=1, needle 'FAIL R26' found
+PASS R2 quarantine Theorem 8.7 — exit=1, needle 'FAIL R2' found
+PASS R13 paint order marker — exit=1, needle 'FAIL R13' found
+PASS WS-D plural dependents — exit=1
+PASS WS-D Enter visible-only — exit=1
+PASS WS-C defer no-schedule — exit=1
+
+BREAK-PROOFS OK: 10/10
