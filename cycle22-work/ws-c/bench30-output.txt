@@ -1,0 +1,41 @@
+MATHNET Cycle 22 WS-C bench30 — 30-theorem synthetic geometry benchmark (MN-BL-19)
+model: /home/hatch/workspace/commercial/mathnet/model/mathnet-model-v1.json
+real theorems at run time: 26
+base shape: 26 real (Cycle 22 model present) + 4 synthetic
+synthetic theorems added:
+  peano: 'Peano Axioms' field='Set theory & logic' prereq=['well-ordering'] concepts=['c-induct']
+  completeness-reals: 'Completeness of the Reals' field='Analysis' prereq=[] concepts=['c-cont']
+  rank-nullity: 'Rank–Nullity Theorem' field='Algebra & series' prereq=[] concepts=['c-inner']
+  ramsey: "Ramsey's Theorem (Finite)" field='Combinatorics' prereq=['pigeonhole'] concepts=['c-contra']
+synthetic-30 field distribution: {'Number theory': 10, 'Algebra & series': 6, 'Geometry': 2, 'Combinatorics': 2, 'Set theory & logic': 3, 'Analysis': 7}
+synthetic model written: /home/hatch/workspace/commercial/mathnet/cycle22-work/ws-c/synth30-model.json
+--- REAL baseline (26 theorems) ---
+theorems=26 concepts=7 dependencies=52 layout_seconds=11.80
+desktop: stage=991.0x2554 nodes=33 edges=52 fonts={'title': 16.0, 'sub': 12.5, 'edge': 13.0}
+desktop: (a) outside=0 (b) overlap=0 (c) core=0 (d) edge_label=0 (e) edge_overlap=0 (f) curve_crossings=0
+desktop: hard_total=0 hard_a_to_e=0 soft={'f_segments': 0, 'curve_vs_edge_label': 73, 'curve_vs_core': 3}
+desktop: title_px=12.98 (804px stage, font 16.0 * display / 991.0)
+desktop: ASSERT PASS (a)-(e) == 0; (f) recorded = 0
+narrow: stage=560x2163 nodes=33 edges=52 fonts={'title': 18.0, 'sub': 16.5, 'edge': 16.5}
+narrow: (a) outside=0 (b) overlap=0 (c) core=0 (d) edge_label=0 (e) edge_overlap=0 (f) curve_crossings=0
+narrow: hard_total=0 hard_a_to_e=0 soft={'f_segments': 0, 'curve_vs_edge_label': 87, 'curve_vs_core': 6}
+narrow: title_px=11.19 (348px stage at 390px viewport, font 18.0 * display / 560)
+narrow: ASSERT PASS (a)-(e) == 0; (f) recorded = 0
+--- SYNTHETIC 30 (26 real + 4 synthetic) ---
+theorems=30 concepts=7 dependencies=58 layout_seconds=132.05
+desktop: stage=1025.0x1978 nodes=37 edges=58 fonts={'title': 16.0, 'sub': 12.5, 'edge': 13.0}
+desktop: (a) outside=0 (b) overlap=0 (c) core=0 (d) edge_label=0 (e) edge_overlap=0 (f) curve_crossings=0
+desktop: hard_total=0 hard_a_to_e=0 soft={'f_segments': 0, 'curve_vs_edge_label': 71, 'curve_vs_core': 2}
+desktop: title_px=12.55 (804px stage, font 16.0 * display / 1025.0)
+desktop: ASSERT PASS (a)-(e) == 0; (f) recorded = 0
+narrow: stage=560x2336 nodes=37 edges=58 fonts={'title': 18.0, 'sub': 16.5, 'edge': 16.5}
+narrow: (a) outside=0 (b) overlap=0 (c) core=0 (d) edge_label=0 (e) edge_overlap=0 (f) curve_crossings=2
+narrow: hard_total=2 hard_a_to_e=0 soft={'f_segments': 2, 'curve_vs_edge_label': 71, 'curve_vs_core': 12}
+narrow: title_px=11.19 (348px stage at 390px viewport, font 18.0 * display / 560)
+narrow: ASSERT PASS (a)-(e) == 0; (f) recorded = 2
+synthetic-30 foundational depths (synthetics):
+  peano: depth=2
+  completeness-reals: depth=1
+  rank-nullity: depth=1
+  ramsey: depth=2
+RESULT: real_a_to_e_pass=True synthetic30_a_to_e_pass=True
