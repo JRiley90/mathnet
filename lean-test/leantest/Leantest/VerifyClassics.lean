@@ -1,0 +1,82 @@
+-- MATHNET Dimension 3 (strong path): Lean verification of four classical theorems
+-- Project: leantest, Mathlib v4.36.0 (rev fc4f59e577feb1a4956671bc04ac18aaaf8cd842)
+-- Each `example` below is proved by `exact` applied to the exact Mathlib
+-- declaration named in the comment, so the Lean kernel must resolve and
+-- type-check that declaration for the file to compile.
+-- Boundary (recorded 5 Dec 2026, Gemini cross-check): this run type-checks
+-- locally against the Mathlib v4.36.0 pre-built .olean cache (exit 0). It
+-- does NOT recompile Mathlib proofs from source. Axiom cleanliness is
+-- checked below with `#print axioms` (expected: only the standard axioms
+-- propext, Classical.choice, Quot.sound).
+
+-- Narrow imports: only the modules that declare the theorems used
+-- (plus their transitive dependencies). `import Mathlib` was tried first
+-- but loading the whole library's oleans on this VM was too slow
+-- (>14 min, still loading); the verification below is identical in
+-- strength — the kernel still checks each `example` against the exact
+-- Mathlib declaration named in its comment.
+import Mathlib.Data.Nat.PrimeFin
+import Mathlib.NumberTheory.Real.Irrational
+import Mathlib.Algebra.BigOperators.Intervals
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Geometry.Euclidean.Angle.Unoriented.RightAngle
+
+open Finset
+
+/-- 1. Infinitely many primes.
+    Mathlib declaration: `Nat.infinite_setOfPred_prime`
+    Source: Mathlib/Data/Nat/PrimeFin.lean, line 27 (verified 5 Dec 2026
+    against rev fc4f59e; `Nat.infinite_setOf_prime` is a deprecated alias
+    of it, line 30, since 2026-07-09.) -/
+example : { p : ℕ | Nat.Prime p }.Infinite := Nat.infinite_setOfPred_prime
+
+/-- 2. Irrationality of √2.
+    Mathlib declaration: `irrational_sqrt_two`
+    Source: Mathlib/NumberTheory/Real/Irrational.lean, line 139 (verified
+    5 Dec 2026 against rev fc4f59e). -/
+example : Irrational (Real.sqrt 2) := irrational_sqrt_two
+
+/-- 3. Gauss sum, 1 + 2 + ... + n = n * (n + 1) / 2, direct form.
+    Mathlib declaration: `Finset.sum_range_id`
+    Source: Mathlib/Algebra/BigOperators/Intervals.lean, line 185 (verified
+    5 Dec 2026 against rev fc4f59e). Applied at (n + 1) this is exactly
+    ∑ i ∈ range (n+1), i = (n+1) * n / 2.
+    (The doubled form `Finset.sum_range_id_mul_two`, same file line 175,
+    states (∑ i ∈ range n, i) * 2 = n * (n - 1); it is NOT the /2 form.) -/
+example (n : ℕ) : (∑ i ∈ Finset.range (n + 1), i) = (n + 1) * n / 2 :=
+  Finset.sum_range_id (n + 1)
+
+/-- 4a. Pythagoras, geometric iff form: for three points in a real
+    Euclidean affine space, the squared distance from p₁ to p₃ equals the
+    sum of the squared distances p₁–p₂ and p₃–p₂ exactly when the angle
+    at p₂ is a right angle (π/2).
+    Mathlib declaration:
+    `EuclideanGeometry.dist_sq_eq_dist_sq_add_dist_sq_iff_angle_eq_pi_div_two`
+    Source: Mathlib/Geometry/Euclidean/Angle/Unoriented/RightAngle.lean,
+    line 326 (verified 5 Dec 2026 against rev fc4f59e). -/
+example {V P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    [MetricSpace P] [NormedAddTorsor V P] (p₁ p₂ p₃ : P) :
+    dist p₁ p₃ * dist p₁ p₃ = dist p₁ p₂ * dist p₁ p₂ + dist p₃ p₂ * dist p₃ p₂ ↔
+      EuclideanGeometry.angle p₁ p₂ p₃ = Real.pi / 2 :=
+  EuclideanGeometry.dist_sq_eq_dist_sq_add_dist_sq_iff_angle_eq_pi_div_two p₁ p₂ p₃
+
+/-- 4b. Pythagoras, vector inner-product form (one-way): for orthogonal
+    vectors x y, ‖x + y‖² = ‖x‖² + ‖y‖².
+    Mathlib declaration: `norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero`
+    Source: Mathlib/Analysis/InnerProductSpace/Basic.lean, line 579
+    (verified 5 Dec 2026 against rev fc4f59e; doc comment in Mathlib:
+    "Pythagorean theorem, vector inner product form.")
+    (Note: Mathlib states the hypothesis with the scoped notation `⟪x, y⟫`;
+    that notation is scoped to Real/Complex inner-product spaces, so the
+    hypothesis is written here as `inner 𝕜 x y = 0`, the same term.) -/
+example {𝕜 E : Type*} [RCLike 𝕜] [SeminormedAddCommGroup E] [InnerProductSpace 𝕜 E]
+    (x y : E) (h : inner 𝕜 x y = 0) :
+    ‖x + y‖ * ‖x + y‖ = ‖x‖ * ‖x‖ + ‖y‖ * ‖y‖ :=
+  norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero x y h
+
+-- Axiom cleanliness audit (each must report only standard axioms, no sorryAx).
+#print axioms Nat.infinite_setOfPred_prime
+#print axioms irrational_sqrt_two
+#print axioms Finset.sum_range_id
+#print axioms EuclideanGeometry.dist_sq_eq_dist_sq_add_dist_sq_iff_angle_eq_pi_div_two
+#print axioms norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero
