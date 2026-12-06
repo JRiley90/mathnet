@@ -1,0 +1,3668 @@
+#!/usr/bin/env python3
+"""MATHNET Step 1 — build_prototype.py.
+
+Generates the prototype HTML from the relational model
+(mathnet-model-v1.json) using the on-disk export
+(workspace/your_files/mathnet-mathematical-intelligence-network/mathnet-mathematical-intelligence-network.html)
+as the template.
+
+  python3 build_prototype.py
+
+Writes: generated-prototype-v22.html (next to this file; Cycle 22
+adds Path B + Path C admissions, guided paths B/C with stepping,
+field-cluster graph scaling, and the Cycle 21 polish fixes)
+Rules:
+  * The model is the source of truth for PROOFS / CONCEPTS / EDGES / POS /
+    SHORT_LABEL / LEVELS. The template HTML is never hand-edited.
+  * Re-applies the §19.1 (build v4) back-nav fix, which lives in the
+    artifact only — the v3 export does NOT contain it.
+  * Every patch must match exactly once, or the build FAILS.
+  * Cycle 4: the footer surfaces the latest Lean verification re-run
+    from lean-test/runs/latest.json (spec §4.5), and step 13 writes
+    to a temp file first — a failed suite never leaves a broken
+    output on disk as if shipped.
+  * Cycle 6: the latest-run line is load-bearing (spec §3.6/§4.5,
+    error-state policy). If latest.json is missing, malformed or
+    SHA-mismatched the build FAILS LOUDLY and ships nothing. If the
+    latest run is ERROR/FAIL the page renders a prominent top-of-page
+    banner and qualifies the footer verification-runs count, so no
+    per-proof "Formal Lean verification: present" row stands
+    unqualified beside a non-PASS latest run.
+  * Cycle 8: ERROR and FAIL are different policies (spec §3.6/§4.5).
+    ERROR keeps the banner + qualified footer. FAIL REFUSES the build
+    (exit 1, ships nothing) while any formal proof still claims
+    verification_status == "verified" in the model — a FAIL build is
+    only possible once every affected proof has already been flipped
+    to failed, so a refuted proof can never be shipped beside a
+    "verified" label. The FAIL banner (reachable only in that
+    already-flipped state) reads "verification FAILED", not
+    "verification status unconfirmed".
+  * Cycle 10: the FAIL refusal (step 12b) also fires when any
+    proof with a formalisation still shows dimension 3
+    ("Formal Lean verification") as "present" — flipping the
+    formal proof's status alone is not enough; the dimension the
+    page actually displays must be flipped to "absent" with it.
+    And proof_js() derives "checkTag" from dimension 3 ("lean"
+    iff present, else "none") instead of hardcoding "lean", so a
+    flipped proof no longer appears under the page's Lean filter
+    or with a Lean badge.
+  * Cycle 12: all data paths resolve from this file's own location
+    (CWD-independent — CI runs the generator from the repo root,
+    and the bare relative paths used to die there); the footer
+    model counts are derived from the model, never hardcoded, so
+    admitting theorem #5 does not break the build; and the FAIL
+    banner / footer note no longer claim "Formal Lean
+    verification: present" rows exist — in the FAIL state there
+    are none (step 12b refuses to build until every formalised
+    proof's dimension 3 reads "absent"), so the wording now says
+    the rows read "absent".
+  * Cycle 13: the LEVELS visit arrays are derived from the model's
+    pathways (no more hand-edited template for a new theorem), new
+    dependency edges fall back to a centred label position, and the
+    output is v14 (Euclid's lemma admitted — six theorems).
+  * Cycle 15: POS keys are emitted with json.dumps (quoted strings) —
+    the old unquoted emission shipped `euclid-lemma:{...}`, invalid
+    JavaScript that broke the whole app UI in a browser; and the
+    output is v16 (Fermat's Little Theorem admitted — eight theorems).
+  * Cycle 17: touch node drag (touchstart/touchmove/touchend drive the
+    same drag as the mouse path); R12 accepts the zero-axiom phrasing;
+    R14 proofCount is derived from the model; new EDGE_POS entries for
+    the two Wave 1 completion edges; output is v17 (code + test work
+    for Wave 1 completion — the two theorem admissions land once the
+    Lean pipeline re-runs).
+  * Cycle 18: the geometric-series field value is corrected in the
+    MODEL ("Algebra" -> "Algebra & series", Gemini Cycle 18 verdict)
+    and R15 asserts field/filter-option parity so it cannot recur;
+    the hover preview card is clamped inside the graph stage (the
+    v16 live check found it clipped at the left edge); EDGE_POS is
+    retuned so edge labels neither overlap each other nor are
+    crossed by other lines, and node labels gain a paint-order halo
+    so lines no longer strike through them; mobile graph usability
+    (MN-BL-17, all scoped under the 860px breakpoint): larger label
+    fonts + a centred initial zoom (titles >=11px at 390px), pinch
+    zoom, invisible node tap targets, 1:1 pan tracking, page-scroll
+    pass-through at default zoom, and the detail panel scrolls into
+    view on node tap. Output stays v17 (rebuilt, new SHA).
+  * Cycle 18b: the Cycle 18 centred initial zoom made narrow labels
+    readable but silently cropped the graph (11 of 15 nodes
+    off-screen at 390px) and letterboxed inside the 520px stage.
+    Step 17 replaces it with a portrait re-layout under the 860px
+    breakpoint: a narrow viewBox + rule-derived node positions
+    (model/narrow_layout.py — columns by field, rows by level,
+    concepts packed into a top band), tuned narrow edge-label
+    positions, and a stage aspect-ratio matching the narrow
+    viewBox, so at 390px every node is visible at load with
+    titles >=11px and no letterbox. Desktop layout, positions and
+    label sizes are unchanged. R16 verifies the narrow geometry
+    the way R13 verifies desktop. Output stays v17 (rebuilt).
+  * Cycle 19 (Wave 2 Batch 1 + Gemini's Upgrade Blueprint):
+    three admissions (Pigeonhole Principle, Binomial Theorem,
+    Cantor's Theorem -> 13 theorems, 14 formal proofs); the
+    three graph bugs fixed (zoom buttons zoom about the stage
+    centre via pinchView, pinch divide-by-zero guarded, narrow
+    default-zoom page scroll no longer drifts the view); the
+    narrow stage drops max-height:92vh (the page scrolls
+    naturally; R16 asserts the cap is absent); concept packing
+    accounts for sub width; filter/search options are derived
+    from the model's fields (R15 tightened to set equality);
+    UX bundle — clickable Builds-on/Used-by chips + ancestry
+    theorem links, active-chain banner, cursor-centred wheel
+    zoom, Explore counter, MN-BL-08 keyboard navigation
+    (tabindex/role/aria-label, Enter/Space, Escape), URL hash
+    deep-linking (#proof= / #view=), Copy buttons on formal
+    Lean statements + Lean Centre blocks, panel reset on
+    highlight clear, stronger chain edges, wider edge hit
+    lines; R13 strengthened (glyph-extent boxes, 2-unit margin,
+    non-incident line-vs-node-label crossings are hard on
+    desktop and bounded on narrow, halo CSS asserted) with
+    EDGE_POS / NARROW_EDGE_POS retuned to zero hard violations.
+    Output is v18.
+  * Cycle 19 integration (Jake's directives 6 Dec 2026
+    ~12:55pm / ~1:04pm / ~1:05pm / ~1:27pm): extreme-purity
+    repositioning (title "MATHNET — The Mathematical
+    Intelligence Network", subtitle "A living map of only what
+    has been proven.", permanent status bar with derived
+    counts / evidence depth / last-verification timestamp,
+    Jake's manifesto verbatim in Explore); the Research Lab
+    (39 unrefereed preprints from From Grokking to Geometry,
+    quarantined in their own view, R17); AI/SI Breakthroughs
+    (14 sourced milestones, each introduced by a Banzai
+    speech bubble, R18); Banzai's avatar in the header
+    (embedded once as a CSS data URI). The canonical model is
+    untouched — no regeneration. Output is v19.
+"""
+import datetime
+import hashlib
+import json
+import os
+import re
+import sys
+from pathlib import Path
+
+_HERE = Path(__file__).resolve().parent
+# Cycle 12 (CI observation, runs #1–#4): MODEL / TEMPLATE / OUT used
+# to be bare relative paths, so the generator only worked when run
+# from model/. They are now resolved from this file's own location,
+# so the generator works from ANY working directory.
+MODEL = str(_HERE / "mathnet-model-v1.json")
+TEMPLATE = str((_HERE / "../../../your_files/mathnet-mathematical-intelligence-network/mathnet-mathematical-intelligence-network.html").resolve())
+OUT = "generated-prototype-v22.html"
+
+m = json.load(open(MODEL))
+html = open(TEMPLATE).read()
+
+# ---- Cycle 20: six-layer evidence model (Gemini audit Part 2(a)) ----
+if str(_HERE) not in sys.path:
+    sys.path.insert(0, str(_HERE))
+import evidence_layers as _el
+import graph_layout as _graph_layout
+
+_COMP_RUN = json.loads((_HERE / "comp-checks-run.json")
+                       .read_text(encoding="utf-8"))
+_COMP_SCRIPT_SHA = hashlib.sha256(
+    (_HERE / "run_comp_checks.py").read_bytes()).hexdigest()
+assert _COMP_RUN.get("script_sha256") == _COMP_SCRIPT_SHA, (
+    "comp-checks-run.json is stale: its script_sha256 does not "
+    "match model/run_comp_checks.py — re-run the checks")
+_C20_STATS_ALL = _el.collection_stats(m, _COMP_RUN)
+_STATS = _C20_STATS_ALL["per_theorem"]
+_not_est = [tid for tid, s in _STATS.items()
+            if s["gate"] == "NOT_ESTABLISHED"]
+assert not _not_est, (
+    "ESTABLISHED GATE REFUSAL (Cycle 20): theorem(s) "
+    + ", ".join(_not_est)
+    + " fail the L1+L2+L3 gate and must not render as "
+      "Established. Fix the record or withdraw the theorem; "
+      "the build refuses to ship it.")
+_MEAN_DEPTH = _C20_STATS_ALL["mean_depth"]
+_MEAN_STRENGTH = _C20_STATS_ALL["mean_strength"]
+_EST_COUNT = _C20_STATS_ALL["established"]
+_CHALLENGED = sum(1 for s in _STATS.values()
+                  if s["gate"] == "UNDER_CHALLENGE")
+
+_DEPTHS = _el.foundational_depths(m)
+
+_MATHLIB_REV = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+_LEAN_CORE_COMMIT = "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9"
+def _is_lean_core(f):
+    return f.get("declaration_home") == "lean_core"
+def _github_url(f):
+    if _is_lean_core(f):
+        return ("https://github.com/leanprover/lean4/"
+                f"blob/{_LEAN_CORE_COMMIT}/src/{f['mathlib_file']}"
+                f"#L{f['mathlib_line']}")
+    return ("https://github.com/leanprover-community/mathlib4/"
+            f"blob/{_MATHLIB_REV}/{f['mathlib_file']}"
+            f"#L{f['mathlib_line']}")
+def _docs_url(f):
+    _p = f["mathlib_file"][:-5].replace("/", ".")
+    return ("https://leanprover-community.github.io/mathlib4_docs/"
+            f"{_p}.html#{f['mathlib_declaration']}")
+
+# Pilot L3 corrections (WS-C verified against fc4f59e; Gemini's
+# sqrt2 multiplicity claim was false — see cycle-20-log).
+_PILOT_L3 = {
+    "sqrt2": ("<code>irrational_sqrt_two</code> "
+              "(Mathlib/NumberTheory/Real/Irrational.lean:139) is "
+              "proved via <code>Nat.prime_two.irrational_sqrt</code> "
+              "→ <code>irrational_sqrt_natCast_iff</code>: a "
+              "natural number's square root is irrational iff the "
+              "number is not a square, and 2 is not a square. "
+              "(Mathlib also has the more general "
+              "<code>irrational_sqrt_of_multiplicity_odd</code> at "
+              ":91 — the valuation route of Level 2 — but that is "
+              "not the proof of <code>irrational_sqrt_two</code> "
+              "itself.)"),
+    "fta": ("The Mathlib statement has no <code>n ≠ 0</code> "
+            "hypothesis — a list of primes has positive product "
+            "(the empty list has product 1), so it is implied. "
+            "Uniqueness is stated as list permutation "
+            "(<code>l ~ Nat.primeFactorsList n</code>), because "
+            "the canonical factorisation is the sorted list "
+            "(<code>primeFactorsList_sorted</code>, Factors.lean:110)."),
+}
+_PILOT_L3_MISC = {
+    "sqrt2": ("<code>Irrational</code> is a proposition about a "
+              "real number (x ∉ range of the rationals, "
+              "Irrational.lean:34), not a separate type of "
+              "number."),
+    "fta": ("Expecting literal list equality "
+            "(<code>l = n.primeFactorsList</code>): an unsorted "
+            "factorisation refutes it — permutation is the "
+            "correct uniqueness statement."),
+}
+
+def _derive_levels(t, main, fml):
+    """Levels 0-4 for the page: 0-2 from the model record
+    (WS-C authored/templated), 3-4 derived from the formal
+    record (never hand-authored)."""
+    out = {}
+    for k in ("0", "1", "2"):
+        lv = (t.get("levels") or {}).get(k)
+        if lv:
+            out[k] = lv
+    if fml is not None:
+        axioms = fml.get("axioms_used") or []
+        ax_text = (", ".join(f"<code>{a}</code>" for a in axioms)
+                   if axioms else
+                   "<strong>none — zero-axiom (constructive)</strong>")
+        _core = _is_lean_core(fml)
+        _decl_home = "Lean core" if _core else "Mathlib"
+        _decl_loc = (
+            f"(Lean core, toolchain 4.36.0 commit "
+            f"{_LEAN_CORE_COMMIT[:8]}…)" if _core else
+            f"(Mathlib v4.36.0, rev {_MATHLIB_REV[:8]}…)")
+        _boundary = (
+            "Type-checked locally against Lean 4.36.0 core "
+            f"(commit {_LEAN_CORE_COMMIT[:8]}…) with the Mathlib "
+            "v4.36.0 pre-built .olean cache, upstream proofs not "
+            "recompiled from source." if _core else
+            "Type-checked locally against Mathlib v4.36.0 "
+            "pre-built .olean cache, upstream proofs not "
+            "recompiled from source.")
+        l3_steps = [
+            {"title": "The statement in Lean's terms",
+             "body": f"<span class=\"math\">{_esc(t['formal_statement'])}</span>",
+             "why": "The formal statement is what the machine "
+                    "actually checks — compare it with the plain "
+                    "English statement to see the formalisation "
+                    "bridge."},
+            {"title": f"The {_decl_home} declaration",
+             "body": (f"<code>{fml['mathlib_declaration']}</code> "
+                      f"at {fml['mathlib_file']}:{fml['mathlib_line']} "
+                      f"{_decl_loc}. "
+                      "The View-in-Lean links in the Formal tab "
+                      "open the pinned source and the "
+                      "documentation."),
+             "why": f"MATHNET does not re-prove {_decl_home}'s "
+                    "theorems; it verifies that this declaration "
+                    "says what the record claims and type-checks."},
+        ]
+        pilot = _PILOT_L3.get(t["legacy_id"])
+        if pilot:
+            l3_steps.append(
+                {"title": "How Mathlib actually proves it",
+                 "body": pilot,
+                 "why": "Checked against the pinned Mathlib "
+                        "source for this cycle — the record "
+                        "describes the real proof route, not a "
+                        "plausible one."})
+        l3_steps.append(
+            {"title": "The axioms it rests on",
+             "body": f"Axioms used: {ax_text}. No <code>sorry</code>, "
+                     f"no custom axioms. {_boundary}",
+             "why": "The axiom list is the fine print of the "
+                    "verification: standard axioms only, or the "
+                    "record would say so."})
+        out["3"] = {
+            "objectives": [
+                "State the theorem in Lean's exact terms",
+                f"Locate the {_decl_home} declaration and read "
+                "its axiom footprint",
+            ],
+            "steps": l3_steps,
+            "misconceptions": _PILOT_L3_MISC.get(
+                t["legacy_id"],
+                "A Lean proof checks the formal statement, not "
+                "the English one — the bridge between them is "
+                "the formalisation, which is why MATHNET shows "
+                "both side by side."),
+            "provenance": "derived-from-formal-record",
+        }
+        _fml_runs = [v for v in m["verification_runs"]
+                     if v.get("formal_proof_id") == fml["id"]]
+        latest = (_fml_runs[-1] if _fml_runs
+                  else m["verification_runs"][-1])
+        out["4"] = {
+            "objectives": [
+                "Read the Lean code that carries the verification",
+                "Reproduce the check from the repository",
+            ],
+            "steps": [
+                {"title": "The Lean code",
+                 "body": f"<pre class=\"lvl-code\">{_esc(fml['lean_source'])}</pre>",
+                 "why": "This is the exact code the pipeline "
+                        "type-checked — nothing is paraphrased."},
+                {"title": "The axiom check",
+                 "body": (f"<code>#print axioms "
+                          f"{fml['mathlib_declaration']}</code> "
+                          f"reports: {ax_text}."),
+                 "why": "If a hidden assumption crept in, it "
+                        "would show up here."},
+                {"title": "Run it yourself",
+                 "body": ("The example lives in "
+                          "<code>lean-test/leantest/"
+                          "VerifyClassics.lean</code> in the "
+                          "MATHNET repository; "
+                          "<code>lean-test/verify_pipeline.py</code> "
+                          "type-checks it against Mathlib v4.36.0 "
+                          f"and records the run. Latest recorded "
+                          f"run: {latest['id']}, "
+                          f"{latest.get('timestamp', '')}."),
+                 "why": "Verification you cannot re-run is a "
+                        "claim, not a check."},
+            ],
+            "misconceptions": "",
+            "provenance": "derived-from-formal-record",
+        }
+    return out
+
+def _esc(s):
+    return (str(s).replace("&", "&amp;").replace("<", "&lt;")
+            .replace(">", "&gt;"))
+
+# Admission target queue (Cycle 20): loaded once here; the Lean
+# Centre queue table (step 21.8) and the query engine embed
+# (step 21.10) both read _tq_entries.
+_tq_raw = json.loads((_HERE / "target-queue.json")
+                     .read_text(encoding="utf-8"))
+_tq_entries = (_tq_raw if isinstance(_tq_raw, list)
+               else _tq_raw.get("entries", []))
+
+def _tq_decl_text(_e):
+    return (_e.get("declaration") or _e.get("candidate_declaration")
+            or "candidate — declaration not yet verified")
+
+def _tq_unlocks_text(_e):
+    _u = _e.get("unlocks", "")
+    if isinstance(_u, dict):
+        _paths = "; ".join(_u.get("paths", []))
+        _edges = _u.get("edges", "")
+        return " — ".join(x for x in (_paths, _edges) if x)
+    return str(_u)
+
+def _graph_block(layout_js, graph_js):
+    """Cycle 20 graph block: CONCEPTS + LAYOUT + NODES + object
+    EDGES (model direction: dependent -> prerequisite) + POS /
+    SHORT_LABEL compatibility + graph_v2.js + graph_wiring.js.
+    Replaces the whole Cycle 19 SVG graph block (step 21.4)."""
+    _labels = _graph_layout.resolve_labels(m, None)
+    _nodes = {}
+    for _t in m["theorems"]:
+        _lid = _t["legacy_id"]
+        _nodes[_lid] = {"title": _labels[_lid]["title"],
+                        "sub": _labels[_lid]["sub"],
+                        "kind": "theorem", "field": _t["field"],
+                        "depth": _DEPTHS[_t["id"]],
+                        # Cycle 20b Q4: the canvas colours by gate
+                        # (cyan only when ESTABLISHED; amber when
+                        # UNDER_CHALLENGE).
+                        "gate": _STATS[_t["id"]]["gate"],
+                        "mnId": _t["id"]}
+    for _c in m["concepts"]:
+        _nodes[_c["id"]] = {"title": _c["label"],
+                            "sub": _c["sub"], "kind": "concept",
+                            "field": _c["sub"], "depth": 0,
+                            "mnId": _c["id"]}
+    _dep_by_id = {d["id"]: d for d in m["dependencies"]}
+    _src_titles20 = {s["id"]: s["title"] for s in m["sources"]}
+    _edges = []
+    for (_frm, _to, _label, _dep_id) in _graph_layout.model_edges(
+            m, narrow=False):
+        _d = _dep_by_id.get(_dep_id, {})
+        _edges.append({
+            "from": _frm, "to": _to, "label": _label,
+            "relationship": _d.get("relationship", ""),
+            "sourceTitle": _src_titles20.get(
+                _d.get("source", ""), "unknown"),
+            "depId": _dep_id})
+    _layout = json.loads(layout_js)
+    _pos = {_t["legacy_id"]: {
+                "x": _layout["desktop"]["nodes"][_t["legacy_id"]]["x"],
+                "y": _layout["desktop"]["nodes"][_t["legacy_id"]]["y"]}
+            for _t in m["theorems"]}
+    _wiring = (_HERE / "graph_wiring.js").read_text(
+        encoding="utf-8")
+    return ("/* ================= GRAPH ================= */\n"
+            + concepts_js + "\n"
+            + "var LAYOUT = " + layout_js + ";\n"
+            + "var NODES = " + json.dumps(_nodes,
+                                          ensure_ascii=False)
+            + ";\n"
+            + "var EDGES = " + json.dumps(_edges,
+                                          ensure_ascii=False)
+            + ";\n"
+            + "var POS = " + json.dumps(_pos, ensure_ascii=False)
+            + ";\n"
+            + short_js + "\n"
+            + graph_js + "\n"
+            + _wiring + "\n")
+
+
+LEGACY = {}  # MN id -> legacy id (prototype keys)
+for t in m["theorems"]:
+    LEGACY[t["id"]] = t["legacy_id"]
+
+DIM_LABELS = {
+    "established_proof_in_literature": "Established literature proof",
+    "peer_reviewed_publication": "Peer-reviewed publication",
+    "formal_lean_verification": "Formal Lean verification",
+    "independent_reproduction": "Independent reproduction",
+    "ai_contribution": "AI contribution",
+}
+
+
+def proof_js(t):
+    """One prototype PROOFS entry, from the main proof record."""
+    main = next(p for p in m["proofs"] if p["theorem_id"] == t["id"] and p["route_class"] == "main")
+    alts = [p for p in m["proofs"] if p["theorem_id"] == t["id"] and p["route_class"] != "main"]
+    ev = main["evidence"]
+    evidence = [[DIM_LABELS[k], v["value"], v["note"]] for k, v in ev.items()]
+    # Cycle 19: each logical-ancestry entry also carries its target
+    # (legacy id for a theorem, concept id for a concept, else
+    # None) so the detail page can link theorem entries to their
+    # proof pages. Entries naming this theorem itself stay plain
+    # (the renderer decides).
+    logical = [[a["title"], a["kind"], a["desc"],
+                LEGACY.get(a.get("theorem_id")) if a["kind"] == "theorem"
+                else a.get("concept_id")]
+               for a in main["ancestry_logical"]]
+    historical = [[a["when"], a["title"], a["desc"]] for a in main["ancestry_historical"]]
+    alternatives = []
+    for a in alts:
+        anc = " → ".join(x["title"] for x in a["ancestry_logical"])
+        dims = "; ".join(f"{DIM_LABELS[k]}: {v['value']}" for k, v in a["evidence"].items())
+        alternatives.append({
+            "name": a["title"],
+            "desc": a["proof"][0] if a["proof"] else "",
+            "ancestry": anc,
+            "evidenceNote": dims,
+        })
+    ai = main["ai_contribution"]
+    ai_detail = {
+        "discovery": ai["ai_discovery"]["note"],
+        "formalisation": ai["ai_formalisation"]["note"],
+        "verification": ai["ai_verification"]["note"],
+    }
+    contrib = {c["id"]: c["name"] for c in m["contributors"]}
+    src_titles = {s["id"]: s["title"] for s in m["sources"]}
+    # Cycle 10, Gemini Cycle 9 (c) Gap 2: checkTag is derived from
+    # the main proof's dimension 3 ("Formal Lean verification"),
+    # never hardcoded. A proof whose formal verification was
+    # flipped to "absent" (genuine FAIL lifecycle) gets "none", so
+    # it no longer appears under the page's "Has a Lean
+    # formalisation" filter. "ai" is a template value for
+    # AI-verified-only proofs; no model record carries it today.
+    _dim3 = main["evidence"]["formal_lean_verification"]["value"]
+    _check_tag = "lean" if _dim3 == "present" else "none"
+    if isinstance(t["author"], list):
+        author = ", ".join(contrib.get(a, a) for a in t["author"])
+    else:
+        author = "Unknown" if t["author"] == "unknown" else str(t["author"])
+    source = src_titles.get(t["publication_reference"][0], "") if t.get("publication_reference") else ""
+    # Cycle 16 (interactivity): how many proof records this theorem
+    # has — the hover preview shows it. Data-driven from the model:
+    # 1 (the main proof) + every alternative proof record.
+    _proof_count = 1 + len(alts)
+    # Cycle 19 (UX bundle): Builds-on / Used-by chips + the formal
+    # Lean statement block, all derived from the model.
+    # Builds on = this theorem's outgoing dependency edges (theorem
+    # targets clickable, concept targets plain chips); Used by =
+    # theorems with a dependency edge to this one. Relationship
+    # labels use the same wording as the graph edge labels.
+    _rel_label = {"depends_on": "depends on",
+                  "uses_definition": "uses",
+                  "proves_using": "proved by",
+                  "generalises": "generalises",
+                  "specialises": "specialises",
+                  "enables": "enables"}
+    _thm_titles = {x["id"]: x["title"] for x in m["theorems"]}
+    _cpt_labels = {c["id"]: c["label"] for c in m["concepts"]}
+    builds_on = []
+    for d in m["dependencies"]:
+        if d["from_id"] != t["id"]:
+            continue
+        rel = _rel_label.get(d["relationship"], d["relationship"])
+        if d["id"] == "MN-DEP-000005":
+            rel = "modern telling uses"
+        if d["to_kind"] == "theorem":
+            builds_on.append({"id": LEGACY[d["to_id"]],
+                              "title": _thm_titles[d["to_id"]].split(" — ")[0],
+                              "rel": rel, "concept": False})
+        else:
+            builds_on.append({"id": d["to_id"],
+                              "title": _cpt_labels[d["to_id"]],
+                              "rel": rel, "concept": True})
+    used_by = [{"id": LEGACY[d["from_id"]],
+                "title": _thm_titles[d["from_id"]].split(" — ")[0],
+                "rel": _rel_label.get(d["relationship"], d["relationship"]),
+                "concept": False}
+               for d in m["dependencies"]
+               if d["to_id"] == t["id"] and d["from_kind"] == "theorem"]
+    # The main proof's own formalisation field names its formal
+    # proof (Pythagoras has two formal proofs; the main proof's
+    # is MN-FML-000004).
+    _fml = next((f for f in m["formal_proofs"]
+                 if f["id"] == main.get("formalisation")), None)
+    formal = None
+    if _fml is not None:
+        formal = {"leanSource": _fml["lean_source"],
+                  "declaration": _fml["mathlib_declaration"],
+                  "file": _fml["mathlib_file"],
+                  "line": _fml["mathlib_line"],
+                  "home": _fml.get("declaration_home", "mathlib"),
+                  "axioms": _fml.get("axioms_used") or [],
+                  "githubUrl": _github_url(_fml),
+                  "docsUrl": _docs_url(_fml)}
+    # Cycle 20: six-layer evidence + journey + computation.
+    _st = _STATS[t["id"]]
+    _layers_js = {}
+    for _k in ("L1", "L2", "L3", "L4", "L5", "L6"):
+        _L = _st["layers"][_k]
+        _entry = {"status": _L["status"], "note": _L["note"]}
+        if _k == "L1":
+            _entry["parties"] = _L["parties"]
+            _entry["peerReviewed"] = _L["peer_reviewed"]
+        if _k == "L6":
+            _entry["reviews"] = _L["independent_human_reviews"]
+            _entry["challenges"] = _L["open_critical_challenges"]
+        _layers_js[_k] = _entry
+    _gate_reason = _st.get("gate_reason", "")
+    _badges = list(t["badges"])
+    _badge_labels = list(t["badgeLabels"])
+    if _st["gate"] == "UNDER_CHALLENGE":
+        _badges = ["challenge"] + _badges
+        _badge_labels = ["Under challenge"] + _badge_labels
+    _comp_res = _COMP_RUN["results"].get(t["id"], {})
+    _comp_js = {
+        "status": _comp_res.get("status", "absent"),
+        "summary": _comp_res.get("summary", ""),
+        "detail": _comp_res.get("detail", ""),
+        "honesty": _comp_res.get("note", ""),
+        "note": _comp_res.get("note", ""),
+        "scriptShaShort": _COMP_SCRIPT_SHA[:12],
+        "runUtc": _COMP_RUN.get("run_utc", ""),
+    }
+    _vrf_hist = []
+    _fml_id = main.get("formalisation")
+    for _v in m["verification_runs"]:
+        if _v.get("formal_proof_id") == _fml_id:
+            _vrf_hist.append({
+                "id": _v["id"],
+                "result": ("PASS" if _v.get("build_result")
+                           == "success" else _v.get("build_result",
+                                                     "")),
+                "when": (_v.get("timestamp") or "")[:10],
+                "duration": (f"{_v['duration_seconds']}s"
+                             if _v.get("duration_seconds") is not None
+                             else "—"),
+            })
+    _src_by_id = {s["id"]: s for s in m["sources"]}
+    _sources_js = []
+    for s in t["status_sources"]:
+        if s not in _src_by_id:
+            continue
+        _url = _src_by_id[s].get("source_url", "")
+        if isinstance(_url, list):
+            _url = _url[0] if _url else ""
+        _sources_js.append({
+            "id": s, "title": _src_by_id[s]["title"],
+            "party": _src_by_id[s]["source_party"],
+            "url": _url,
+            "peerReviewed": bool(_src_by_id[s].get("peer_reviewed")),
+        })
+    _formal_alt = [{
+        "id": _fa["id"], "leanSource": _fa["lean_source"],
+        "declaration": _fa["mathlib_declaration"],
+        "file": _fa["mathlib_file"], "line": _fa["mathlib_line"],
+        "home": _fa.get("declaration_home", "mathlib"),
+        "companion": bool(_fml is not None
+                          and _fa["lean_source"]
+                          == _fml["lean_source"]),
+        "axioms": _fa.get("axioms_used") or [],
+        "githubUrl": _github_url(_fa),
+        "docsUrl": _docs_url(_fa),
+    } for _fa in m["formal_proofs"]
+        if _fa.get("proof_id") == main["id"]
+        and (_fml is None or _fa["id"] != _fml["id"])]
+    _widget = {"geom-sum": "geom", "cantor": "cantor",
+               "primes": "sieve"}.get(t["legacy_id"])
+    obj = {
+        "id": t["legacy_id"],
+        "mnId": t["id"],
+        "title": t["title"],
+        "proofCount": _proof_count,
+        "field": t["field"],  # display field — must match the filter <option> values exactly ("Number theory", "Geometry", "Algebra & series"); t["discipline"] is the lowercase taxonomy value and would break filtering
+        "level": t["level"],
+        "statement": t["informal_statement"],
+        "plain": t["plain"],
+        "technique": main["technique"],
+        "source": source,
+        "author": author,
+        "when": t["date"],
+        "badges": _badges,
+        "badgeLabels": _badge_labels,
+        "checkTag": _check_tag,
+        "evidence": evidence,
+        "logical": logical,
+        "historical": historical,
+        "alternatives": alternatives,
+        "proofSteps": main["proof"],
+        "mistakes": main["mistakes"],
+        "aiDetail": ai_detail,
+        "buildsOn": builds_on,
+        "usedBy": used_by,
+        "formal": formal,
+        "techniqueBucket": _el.TECHNIQUE_BUCKET[t["legacy_id"]],
+        "foundationalDepth": _DEPTHS[t["id"]],
+        "layers": _layers_js, "strength": _st["strength"],
+        "depth": _st["depth"], "gate": _st["gate"],
+        "gateReason": _gate_reason,
+        "levels": _derive_levels(t, main, _fml),
+        "compCheck": _comp_js, "vrfHistory": _vrf_hist,
+        "sources": _sources_js, "widget": _widget,
+        "formalAlt": _formal_alt,
+    }
+    return "  " + json.dumps(obj, ensure_ascii=False) + ","
+
+
+def _counts_paragraph():
+    """The footer Data model paragraph, with counts derived from the
+    model — never hardcoded (Cycle 12, Gemini Cycle 11 (e)2). The
+    old text said "4 theorems, 12 proof records, 8 dependency edges
+    (1 theorem→theorem), 5 formal proofs, 6 verification runs" in
+    three places; admitting theorem #5 would have broken the build
+    (step 12b asserts the paragraph is present) and the suite (R7
+    already derives its expected counts from the model)."""
+    _tt = len([d for d in m["dependencies"]
+               if d["from_kind"] == "theorem" and d["to_kind"] == "theorem"])
+    return (f"<p>Data model: <strong>mathnet-model-v1.json</strong> — "
+            f"{len(m['theorems'])} theorems, {len(m['proofs'])} proof records, "
+            f"{len(m['dependencies'])} dependency edges ({_tt} theorem→theorem), "
+            f"{len(m['formal_proofs'])} formal proofs, "
+            f"{len(m['verification_runs'])} verification runs. The model is the source "
+            f"of truth; this page is generated from it.</p>")
+
+
+def patch_once(old, new, label):
+    global html
+    n = html.count(old)
+    assert n == 1, f"PATCH FAIL [{label}]: expected exactly 1 match, found {n} for: {old[:80]!r}"
+    html = html.replace(old, new)
+
+
+def patch_once_idempotent(old, new, label):
+    """Apply patch_once, but skip cleanly if the new text is already present
+    (re-running the generator against its own earlier output, e.g. the v5
+    export as template — steps 5/8/9 were already applied there)."""
+    global html
+    if new in html:
+        assert html.count(new) == 1, f"PATCH CHECK [{label}]: new text present {html.count(new)} times, expected 1"
+        print(f"  [skip {label}: already applied]")
+        return
+    patch_once(old, new, label)
+
+
+def patch_block(start_re, end_marker, new_text, label):
+    """Replace from the regex match of start_re up to (not incl.) end_marker."""
+    global html
+    mo = re.search(start_re, html)
+    assert mo, f"PATCH FAIL [{label}]: start pattern not found: {start_re}"
+    end = html.index(end_marker, mo.start())
+    html = html[:mo.start()] + new_text + html[end:]
+
+
+# ---- 1. PROOFS (from the model, main proof + alternatives as records) ----
+proofs_js = "var PROOFS = [\n" + "\n".join(proof_js(t) for t in m["theorems"])[:-1] + "\n];"
+patch_block(r"var PROOFS = \[", "/* ================= GRAPH ================= */", proofs_js + "\n\n", "PROOFS")
+
+# ---- 2. CONCEPTS ----
+concepts_js = "var CONCEPTS = [\n" + ",\n".join(
+    "  " + json.dumps({"id": c["id"], "label": c["label"], "sub": c["sub"], "definition": c.get("definition", ""), "note": c.get("note", ""), "x": c["x"], "y": c["y"]}, ensure_ascii=False)
+    for c in m["concepts"]) + "\n];"
+patch_block(r"var CONCEPTS = \[", "var EDGES =", concepts_js + "\n", "CONCEPTS")
+
+# ---- 3. EDGES ----
+# The model stores dependencies theorem→concept (the theorem depends on the
+# concept). The graph renderer needs edges concept→theorem: concept visibility
+# is computed as EDGES.some(e => e[0]===concept && visible[e[1]]), so a
+# theorem→concept edge would hide the concept node. Flip them on emission.
+# The theorem→theorem edge keeps its direction (sqrt2 depends on pythagoras).
+EDGE_LABEL = {"depends_on": "depends on", "uses_definition": "uses", "proves_using": "proved by"}
+# Label positions carried over from the v3 export (tuned by hand there);
+# keyed by (from, to) in emitted direction.
+EDGE_POS = {
+    ('c-contra', 'cantor'): (0.78, 34, -18),
+    ('c-contra', 'pigeonhole'): (0.45, -1, 1),
+    ('c-contra', 'primes'): (0.42, 0, 0),
+    ('c-contra', 'sqrt2'): (0.55, 0, -5),
+    ('c-div', 'bezout'): (0.49, -1, -1),
+    ('c-div', 'fermat'): (0.30, 0, 0),
+    ('c-div', 'fta'): (0.77, 2, -2),
+    ('c-div', 'primes'): (0.23, 1, 6),
+    ('c-div', 'sqrt2'): (0.24, 0, -1),
+    ('c-induct', 'binomial'): (0.0, -62, 88),
+    ('c-induct', 'geom-sum'): (0.76, -1, -2),
+    ('c-induct', 'sum'): (1.0, 0, -25),
+    ('c-prime', 'fermat'): (0.14, -28, -46),
+    ('c-prime', 'fta'): (0.48, 1, -1),
+    ('c-prime', 'primes'): (0.59, 2, -1),
+    ('c-right', 'angle-sum'): (0.76, -27, -2),
+    ('c-right', 'pythagoras'): (0.77, 0, -1),
+    ('euclid-lemma', 'bezout'): (0.20, 1, -1),
+    ('fermat', 'euclid-lemma'): (0.60, 1, 0),
+    ('fta', 'euclid-lemma'): (0.41, -1, 0),
+    ('sqrt2', 'fta'): (0.62, -12, 4),
+    ('sqrt2', 'pythagoras'): (0.04, -80, 76),
+}
+# Cycle 19 retune (13 theorems; strengthened R13 — glyph-extent
+# boxes, 2-unit margin, non-incident line-vs-node-label crossings
+# hard): positions + EDGE_POS found by annealing to feasibility
+# (cycle19-work/search_desktop2.py) then quality annealing +
+# hard==0 grid polish (search_desktop13.py); zero hard violations
+# and zero line-vs-circle crossings, re-verified at the rounded
+# values above (see cycle-19-log.md §7). The Cycle 18 retune
+# notes below are kept for the record.
+# Cycle 18 retune (v16 live check: edge labels overlapped each other
+# and were crossed by other lines in the crowded centre — the
+# "uses/uses" stack at c-div->fta / c-div->bezout, "modern telling
+# uses" crossed by four c-div fan lines, the sqrt2->fta label
+# crossed by two lines). Positions found by coordinate descent
+# (cycle18-work/search_edge_pos.py) minimising hard violations to
+# zero under BOTH metric sets — desktop R13 char widths and mobile
+# PIL DejaVu sizes rounded up from the Cycle 18 CSS (15/12/13px):
+# no edge-label overlaps, no edge-label crossed by another line, no
+# edge label on a node box/circle, all inside the viewBox (desktop).
+# Verified independently by cycle18-work/analyze_labels.py (0/0
+# under PIL and R13 metrics) and asserted by R13 (Cycle 18 (i)/(ii)).
+# Notable moves: "modern telling uses" frac 0.65 -> 0.3 (up toward
+# c-contra, out of the c-div fan); sqrt2->fta frac 0.85 -> 0.15
+# (label near the sqrt2 end, clear of the fermat->euclid-lemma
+# line); the two c-div "uses" labels separated along their lines.
+# The sqrt2->fta LINE still passes through the bezout circle (the
+# Cycle 16 accepted residual — drawn before the nodes, covered by
+# the circle); its label now sits clear at the sqrt2 end.
+# Cycle 16 (interactivity): each emitted edge also carries its source
+# title (element 6) and its spec §3.2.6 relationship value (element 7),
+# so an edge click can show what the link is and where it comes from.
+# The renderer only indexes e[0..5]; the extra elements are pure
+# additions and change no existing behaviour.
+_src_titles = {s["id"]: s["title"] for s in m["sources"]}
+edge_lines = []
+for d in m["dependencies"]:
+    frm = LEGACY.get(d["from_id"], d["from_id"])
+    to = LEGACY.get(d["to_id"], d["to_id"])
+    if d["from_kind"] == "theorem" and d["to_kind"] == "concept":
+        frm, to = to, frm  # flip so the concept is the edge source
+    # Cycle 15 (own finding, same class as Cycle 13 EDGE_POS): a
+    # future edge with a valid spec §3.2.6 relationship outside this
+    # map (generalises / specialises / enables) would raise KeyError
+    # and break the build on admission. Fall back to the relationship
+    # name itself, which is a readable label.
+    label = EDGE_LABEL.get(d["relationship"], d["relationship"])
+    if d["id"] == "MN-DEP-000005":
+        label = "modern telling uses"  # modern re-dressing, not Euclid's wording
+    # Cycle 13, Gemini Cycle 13 (d)2: a new dependency edge has no
+    # tuned position — .get() falls back to the centred default
+    # (0.5, 0, -10) instead of raising KeyError, so admitting a
+    # theorem can never break the build here.
+    frac, ox, oy = EDGE_POS.get((frm, to), (0.5, 0, -10))
+    _src = _src_titles.get(d.get("source", ""), "unknown")
+    edge_lines.append(f'  ["{frm}","{to}","{label}",{frac},{ox},{oy},'
+                      f'{json.dumps(_src, ensure_ascii=False)},'
+                      f'{json.dumps(d.get("relationship", ""), ensure_ascii=False)}],')
+edges_js = "var EDGES = [\n" + "\n".join(edge_lines)[:-1] + "\n];"
+patch_block(r"var EDGES = \[", "var POS =", edges_js + "\n", "EDGES")
+
+# ---- 4. POS (object form {x,y} — the renderer reads POS[id].x / .y) ----
+# Cycle 15, Gemini Cycle 15 (c) — CRITICAL FIX: the old code emitted
+# unquoted JS object keys (f'{LEGACY[t["id"]]}:{{x:...,y:...}}'), so
+# "euclid-lemma" shipped as euclid-lemma:{x:775,y:430} — invalid
+# JavaScript (a hyphen is subtraction in an unquoted key) and the
+# whole <script> block failed to parse in a browser, breaking the
+# entire app UI. Keys are now emitted with json.dumps, i.e. quoted
+# strings, valid JSON/JS for ANY identifier shape (hyphens included).
+# test_prototype.py R8 now parses POS with extract_js_array (real
+# json.loads) and R11 runs a real JS syntax check, so an unparseable
+# emission can never ship again.
+pos_obj = {LEGACY[t["id"]]: {"x": m["graph_positions"][t["id"]]["x"],
+                             "y": m["graph_positions"][t["id"]]["y"]}
+           for t in m["theorems"]}
+pos_js = "var POS = " + json.dumps(pos_obj, ensure_ascii=False) + ";"
+patch_block(r"var POS = \{", "var SHORT_LABEL", pos_js + "\n", "POS")
+
+# ---- 5. SHORT_LABEL ----
+# The v3 prototype only overrides one graph label (the sum theorem's title is
+# long); the rest fall back to the title. Derive it from the model title.
+short = {}
+for t in m["theorems"]:
+    if ", by " in t["title"]:
+        short[t["legacy_id"]] = t["title"].split(", by ")[0]
+short_js = "var SHORT_LABEL = " + json.dumps(short, ensure_ascii=False) + ";"
+# SHORT_LABEL is a single line — replace that line only (a block patch to the
+# next section header would delete the whole graph-logic section).
+# Idempotent: the v5 export already carries the model-generated form.
+patch_once_idempotent('var SHORT_LABEL = { sum:"Sum of the First n Numbers" };', short_js, "SHORT_LABEL")
+
+# ---- 5b. Cycle 20: Level 4 LEVELS entry (before step 6) ----
+_l4copy = json.loads((_HERE / "level4-copy.json")
+                     .read_text(encoding="utf-8"))
+_l4_entry = (" { n:%d, name:%s, lede:%s,\n"
+             "   skills:%s,\n"
+             "   scaffold:%s,\n"
+             "   visit:%s }" % (
+                 _l4copy["n"],
+                 json.dumps(_l4copy["name"], ensure_ascii=False),
+                 json.dumps(_l4copy["lede"], ensure_ascii=False),
+                 json.dumps(_l4copy["skills"],
+                            ensure_ascii=False),
+                 json.dumps(_l4copy["scaffold"],
+                            ensure_ascii=False),
+                 json.dumps(_l4copy.get("visit", []),
+                            ensure_ascii=False)))
+html, _n4 = re.subn(r"(visit:\[[^\]]*\] \})\n\];",
+                    lambda _mo: _mo.group(1) + ",\n" + _l4_entry
+                    + "\n];", html, count=1)
+assert _n4 == 1, "C20-LEVEL4: LEVELS array end not found"
+
+# ---- 6. LEVELS visit lists: derived from model["pathways"] ----
+# The template's LEVELS entries carry pedagogical copy (name/lede/
+# skills/scaffold) that is NOT in the model — only the visit arrays
+# are derived: pathway.steps (MN-THM ids, in order) -> legacy ids,
+# matched to the LEVELS entry with the same n. Admitting a theorem
+# into a pathway updates the page with no template edit.
+# Cycle 13, Gemini Cycle 13 (d)3: the old step only asserted the
+# legacy ids were present, so a new theorem needed a hand-edited
+# template (the Cycle 12 dummy-5th-theorem break test had to patch
+# the scratch template's visit array by hand). A pathway level with
+# no LEVELS entry in the template fails loudly here — a genuinely
+# new level needs template copy (name/lede/skills/scaffold), which
+# is a template concern, not a silent omission.
+for _pth in sorted(m["pathways"], key=lambda p: p["level"]):
+    _visit = [LEGACY[s] for s in _pth["steps"]]
+    _pat = re.compile(r"(\{ n:%d,.*?visit:)\[[^\]]*\]"
+                       % _pth["level"], re.S)
+    html, _n = _pat.subn(
+        lambda _mo: _mo.group(1) + json.dumps(_visit, ensure_ascii=False,
+                                              separators=(",", ":")),
+        html, count=1)
+    assert _n == 1, (f"LEVELS entry n={_pth['level']} not found exactly "
+                     f"once in the template")
+# Cross-check: every theorem legacy id now appears in some visit array
+# (the R8 suite check asserts the same from the built page).
+for legacy in LEGACY.values():
+    assert f'"{legacy}"' in html, f"LEVELS missing legacy id {legacy}"
+
+# ---- 7. Back-nav fix (§19.1, build v4) ----
+# NOTE: the v3 export on disk ALREADY contains the full fix — the summary's
+# claim that it does not was wrong. Verify it is present; do not re-apply.
+# (openDetail(id, origin), detailOrigin, dynamic backLabel, graph/journey/
+# explore call sites, showView 'graph'→'universe' alias.)
+def assert_present(needle, label):
+    assert needle in html, f"BACK-NAV CHECK FAIL [{label}]: missing from template: {needle[:70]!r}"
+
+
+assert_present("var detailOrigin = 'explore';", "detailOrigin declaration")
+assert_present("function openDetail(id, origin){", "openDetail signature")
+assert_present("detailOrigin = origin || 'explore';", "origin stored")
+assert_present("var backLabel = detailOrigin === 'graph' ? '← Back to Graph' : (detailOrigin === 'journey' ? '← Back to Proof Journey' : '← Back to Explore');", "dynamic back label")
+assert_present("showView(detailOrigin)", "back handler uses detailOrigin")
+assert_present("if (name === 'graph') name = 'universe';", "showView graph alias")
+assert_present("openDetail(p.id, 'explore')", "explore call site")
+assert_present("openDetail(b.getAttribute('data-proof'), 'journey')", "journey call site")
+assert_present("btn.onclick=function(){ openDetail(id, 'graph'); };", "graph call site")
+print("Back-nav fix (§19.1) confirmed present in template — not re-applied.")
+
+# ---- 8. MN- ID display in cards and detail pages ----
+# Idempotent: already applied in the v5 export.
+patch_once_idempotent(
+    "'<p class=\"meta\">'+p.source+'<br>Author: '+p.author+' · '+p.when+'</p>'+",
+    "'<p class=\"meta\">'+p.mnId+' · '+p.source+'<br>Author: '+p.author+' · '+p.when+'</p>'+",
+    "card MN id")
+patch_once_idempotent(
+    "'+p.field+' · Proof Journey Level '+p.level+'</p>'+",
+    "'+p.mnId+' · '+p.field+' · Proof Journey Level '+p.level+'</p>'+",
+    "detail MN id")
+
+# ---- 9. Footer: model provenance note ----
+# Idempotent: already applied in the v5 export.
+patch_once_idempotent(
+    "<p>Access to browse the proven collection is free — <strong>£0</strong>. No paid tier is on sale in this prototype, and no price is quoted anywhere until pricing is properly researched.</p>",
+    "<p>Access to browse the proven collection is free — <strong>£0</strong>. No paid tier is on sale in this prototype, and no price is quoted anywhere until pricing is properly researched.</p>\n    " + _counts_paragraph(),
+    "footer model note")
+
+# ---- 10. Scroll restoration on Back (§19.3 fix, build v6) ----
+# Defect 1 (live v5 click-through, Q3 FAIL): Back from a detail page always
+# returned to the TOP of the list page (Journey Level 3 -> detail -> Back
+# landed at Level 1; same for Graph). Cause: showView() scrolls to top on
+# every non-detail return. Fix per §19.3: record window.scrollY (and the
+# originating Journey level) before openDetail() and restore it on Back.
+# Tab clicks still scroll to top — only the Back button restores position.
+patch_once_idempotent(
+    "var detailOrigin = 'explore';",
+    "var detailOrigin = 'explore';\nvar detailReturnScroll = 0;\nvar detailReturnLevel = null;\nvar backFromDetail = false;",
+    "scroll-restore state vars")
+patch_once_idempotent(
+    "  detailOrigin = origin || 'explore';",
+    "  detailOrigin = origin || 'explore';\n  detailReturnScroll = window.scrollY;",
+    "record scrollY in openDetail")
+patch_once_idempotent(
+    "b.addEventListener('click',function(){ openDetail(b.getAttribute('data-proof'), 'journey'); });",
+    "b.addEventListener('click',function(){ detailReturnLevel = L.n; openDetail(b.getAttribute('data-proof'), 'journey'); });",
+    "record originating Journey level")
+patch_once_idempotent(
+    "document.getElementById('back-btn').addEventListener('click',function(){ showView(detailOrigin); });",
+    "document.getElementById('back-btn').addEventListener('click',function(){ backFromDetail = true; showView(detailOrigin); });",
+    "Back button sets restore flag")
+patch_once_idempotent(
+    '  if (name!=="detail") window.scrollTo({top:0});',
+    '  if (name!=="detail") { if (backFromDetail) { backFromDetail = false; window.scrollTo({top:detailReturnScroll}); } else { window.scrollTo({top:0}); } }',
+    "showView restores scroll on Back only")
+
+# ---- 11. Evidence-cell wrapping at narrow width (§21, build v6) ----
+# Defect 2 (live v5 click-through, Q5): on the Pythagoras detail page at
+# narrow width the "Formal Lean verification" evidence cell was clipped at
+# the right edge — long unbroken Lean identifiers (e.g.
+# EuclideanGeometry.dist_sq_eq_dist_sq_add_dist_sq_iff_angle_eq_pi_div_two,
+# Mathlib/Geometry/Euclidean/Angle/Unoriented/RightAngle.lean:326) ran off
+# the card/viewport. The note cell had no wrapping rule. Fix: long
+# identifiers wrap/break inside the evidence cell. Ancestry timeline
+# untouched (it was fine).
+patch_once_idempotent(
+    "  table.evidence td.note{color:var(--ink-dim)}",
+    "  table.evidence td.note{color:var(--ink-dim);overflow-wrap:anywhere;word-break:break-word}",
+    "evidence note cell wraps long identifiers")
+
+# ---- 12. Lean code-block wrapping at narrow width (§22, build v7) ----
+# Defect (live v6 re-test, 5 Dec 2026): in the Lean Verification Centre the
+# Test.lean <pre> block is cut at the card's right edge at narrow width
+# ("theorem three_dvd_twelve : 3 ∣ 12 := by d…"). Cause: .term pre relied
+# on overflow-x:auto alone — the lines scroll sideways inside the block but
+# the visible text is truncated at the card edge with no wrap, unlike the
+# evidence cell which §21 made wrap. Fix: same pattern as the §21 evidence
+# fix — long lines wrap inside the block at all widths. Applies to every
+# .term pre (Test.lean, terminal transcript, VerifyClassics.lean, axiom
+# audit): the VerifyClassics lines are far longer than Test.lean's, so the
+# same latent cut applies to them at narrow width. overflow-x:auto is kept
+# as a fallback for any single unbreakable token wider than the card.
+patch_once_idempotent(
+    "  .term pre{margin:0;padding:16px;overflow-x:auto;font-family:var(--mono);font-size:.84rem;line-height:1.65;color:#cfe6e9}",
+    "  .term pre{margin:0;padding:16px;overflow-x:auto;font-family:var(--mono);font-size:.84rem;line-height:1.65;color:#cfe6e9;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}",
+    "lean code block wraps at narrow width")
+
+# Post-generation assertions: both v6 fixes must be present in the output.
+for needle, label in [
+    ("detailReturnScroll = window.scrollY;", "scroll recorded in openDetail"),
+    ("detailReturnLevel = L.n;", "originating level recorded"),
+    ("backFromDetail = true; showView(detailOrigin);", "Back sets restore flag"),
+    ("window.scrollTo({top:detailReturnScroll});", "scroll restored on Back"),
+    ("table.evidence td.note{color:var(--ink-dim);overflow-wrap:anywhere;word-break:break-word}", "evidence cell wrap rule"),
+    ("  .term pre{margin:0;padding:16px;overflow-x:auto;font-family:var(--mono);font-size:.84rem;line-height:1.65;color:#cfe6e9;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}", "lean code block wrap rule"),
+]:
+    assert needle in html, f"V6 FIX CHECK FAIL [{label}]: missing from generated output: {needle[:70]!r}"
+print("v6 fixes confirmed in generated output (scroll restoration + evidence wrap).")
+print("v7 fix confirmed in generated output (lean code block wrap).")
+
+# ---- 12b. Footer: latest Lean verification re-run (Cycle 4, spec §4.5;
+#       Cycle 6 error-state policy, spec §3.6/§4.5; Cycle 8 ERROR/FAIL split) ----
+# A page must never show a green "verified" indicator on the strength of
+# a stale successful run while the latest re-run is FAIL or ERROR. The
+# footer therefore surfaces the latest run from
+# lean-test/runs/latest.json (result + run file + run_finished_utc +
+# verify_file_sha256 prefix). The latest-run line is LOAD-BEARING:
+# if latest.json is missing, malformed, or its SHAs do not match the
+# model pins and the Lean files on disk, the build FAILS LOUDLY and
+# ships nothing — a build must never silently carry a stale or
+# unverifiable latest-run line. ERROR and FAIL are DIFFERENT policies
+# (Cycle 8, spec §3.6/§4.5): an ERROR latest run renders a prominent
+# top-of-page banner and qualifies the footer verification-runs count,
+# so the per-proof "Formal Lean verification: present" rows (which
+# record the MN-VRF history) and the footer count do not stand
+# unqualified beside a non-PASS latest run; a FAIL latest run REFUSES
+# the build while any formal proof still claims verification_status ==
+# "verified" in the model — a FAIL build is only possible once every
+# affected proof has already been flipped to failed. Idempotent: any
+# previous latest-run paragraph is removed first, then the current one
+# is inserted after the Data model paragraph. If no run record exists,
+# the build fails (it does not imply a run).
+_latest_path = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                            "..", "lean-test", "runs", "latest.json")
+try:
+    _latest = json.load(open(_latest_path))
+    _res = _latest.get("result")
+    _file = _latest.get("run_file")
+    _when = _latest.get("run_finished_utc", "")
+    _lat_env = _latest.get("environment", {})
+    if _res not in ("PASS", "FAIL", "ERROR"):
+        raise ValueError(f"latest.json result is {_res!r}, not PASS/FAIL/ERROR")
+    if not _file:
+        raise ValueError("latest.json has no run_file")
+    if not _when:
+        raise ValueError("latest.json has no run_finished_utc")
+    # SHA cross-check: latest.json environment SHAs must equal the
+    # model pins AND the Lean files on disk (same rule as T12).
+    _env = m.get("environment", {})
+    for _field, _rel in (("verify_file_sha256", _env.get("verify_file")),
+                         ("test_file_sha256", _env.get("test_file"))):
+        _disk_sha = hashlib.sha256(
+            open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                              "..", _rel), "rb").read()).hexdigest()
+        if not (_lat_env.get(_field) == _env.get(_field) == _disk_sha):
+            raise ValueError(
+                f"latest.json {_field} mismatch: latest="
+                f"{str(_lat_env.get(_field))[:12]} model="
+                f"{str(_env.get(_field))[:12]} disk={_disk_sha[:12]}")
+    try:
+        _date = datetime.datetime.fromisoformat(_when).strftime("%-d %b %Y, %H:%M UTC")
+    except (ValueError, TypeError):
+        raise ValueError(f"latest.json run_finished_utc is not ISO: {_when!r}")
+    _sha_prefix = str(_lat_env.get("verify_file_sha256", ""))[:12]
+    _latest_line = (f"<p>Latest Lean verification re-run: <strong>{_res}</strong> — "
+                    f"{_file} ({_date}; run_finished_utc {_when}; "
+                    f"verify_file_sha256 {_sha_prefix}…). Routine re-runs are "
+                    f"logged in <code>lean-test/runs/</code>; formal MN-VRF "
+                    f"records are minted only for material events (spec §3.6).</p>")
+except (OSError, ValueError) as _exc:
+    print(f"GENERATOR FAIL: latest Lean run line is not verifiable: {_exc}",
+          file=sys.stderr)
+    print("Refusing to ship a build with a stale or unverifiable "
+          "latest-run line (spec §3.6/§4.5, Cycle 6 error-state policy).",
+          file=sys.stderr)
+    sys.exit(1)
+if _res == "FAIL":
+    # Cycle 8 fail-closed build (c): a FAIL latest run is a refutation.
+    # Refuse to ship while ANY formal proof still claims verified —
+    # otherwise the page would show "verified" beside a refuted run.
+    # The operator must flip the affected proof(s) to failed first
+    # (minting an MN-VRF, spec §4.5); only then can a FAIL build
+    # proceed, with the FAIL banner below.
+    # Cycle 10, Gemini Cycle 9 (c) Gap 2: flipping the formal
+    # proof's status alone is NOT enough — the refusal also fires
+    # while any proof WITH a formalisation still shows dimension 3
+    # ("Formal Lean verification") as "present". That dimension is
+    # what the page actually displays per proof; a FAIL build must
+    # never ship a "present" row beside a refuted run. The flip
+    # (status -> failed AND dimension 3 -> absent) is the one
+    # atomic operator step the §4.5 lifecycle requires.
+    _still_verified = [f["id"] for f in m.get("formal_proofs", [])
+                       if f.get("verification_status") == "verified"]
+    _dim3_present = [p["id"] for p in m.get("proofs", [])
+                     if p.get("formalisation")
+                     and p.get("evidence", {}).get(
+                         "formal_lean_verification", {}).get("value")
+                     == "present"]
+    if _still_verified or _dim3_present:
+        print("GENERATOR FAIL: latest Lean run is FAIL but formal "
+              f"proof(s) {_still_verified} still claim verified and/or "
+              f"formalised proof(s) {_dim3_present} still show Formal "
+              "Lean verification as 'present' — refusing to ship a "
+              "refuted proof beside a 'verified' label (spec "
+              "§3.6/§4.5, Cycle 8 fail-closed build, Cycle 10 dim3 "
+              "refinement). Flip the affected proof(s) to failed "
+              "(mint an MN-VRF) AND their dimension 3 to 'absent' "
+              "first.", file=sys.stderr)
+        sys.exit(1)
+html = re.sub(r"\n    <p>Latest Lean verification re-run:.*?</p>", "", html,
+              flags=re.S)
+_data_model_p = _counts_paragraph()
+assert _data_model_p in html, "footer Data model paragraph missing — cannot add latest-run line"
+if _res != "PASS":
+    # Per-result wording (Cycle 8): ERROR is "unconfirmed" (the check
+    # did not complete); FAIL is "FAILED" (the proof is refuted) and is
+    # only reachable here once every affected formal proof has already
+    # been flipped to failed (see the refusal above).
+    # Cycle 12, Gemini Cycle 11 (c) Defect 2: the FAIL banner and
+    # footer note used to say the per-proof "Formal Lean
+    # verification: present" rows record the MN-VRF history — false
+    # in the FAIL state, because step 12b refuses to build until
+    # every formalised proof's dimension 3 reads "absent", so there
+    # ARE no "present" rows on the page. The FAIL wording now says
+    # the rows read "absent". The ERROR wording is unchanged — in
+    # the ERROR state the proofs still claim verified and the
+    # "present" rows really are on the page.
+    _n_vrf = len(m['verification_runs'])
+    if _res == "FAIL":
+        _banner_status = "verification FAILED"
+        _banner_tail = (" The per-proof “Formal Lean verification” rows "
+                        "below now read “absent” — every affected formal "
+                        "proof has already been flipped to failed.")
+        _footer_note = (f" <em>Note: the latest re-run FAILED — the {_n_vrf} "
+                        "verification runs above are the recorded MN-VRF "
+                        "records, not the latest re-run outcome; every "
+                        "affected formal proof has already been flipped "
+                        "to failed, and the per-proof “Formal Lean "
+                        "verification” rows below now read “absent”.</em></p>")
+    else:  # ERROR
+        _banner_status = "verification status unconfirmed"
+        _banner_tail = (" The per-proof “Formal Lean verification: present” "
+                        "rows below record the MN-VRF history, not this "
+                        "latest re-run.")
+        _footer_note = (f" <em>Note: the latest re-run did not pass — the {_n_vrf} "
+                        "verification runs above are the recorded MN-VRF "
+                        "records, not the latest re-run outcome; per-proof "
+                        "“Formal Lean verification: present” rows record "
+                        "that same MN-VRF history.</em></p>")
+    # Qualify the footer count: the verification runs are the
+    # recorded MN-VRF records, not the latest re-run's outcome.
+    _data_model_p = _data_model_p.replace("</p>", _footer_note, 1)
+    _banner = (f'<div id="lean-check-banner" style="background:#8a1f1f;color:#fff;'
+               f'padding:14px 18px;font-weight:bold;font-size:1.05rem;">'
+               f"Latest automated Lean check: <strong>{_res}</strong> ({_when}) "
+               f"— {_banner_status}.{_banner_tail}</div>")
+    assert html.count("<body>") == 1, "expected exactly one <body> tag"
+    html = html.replace("<body>", "<body>\n    " + _banner, 1)
+# Insert the (possibly qualified) Data model paragraph + latest-run line.
+_plain_p = _counts_paragraph()
+assert _plain_p in html, "footer Data model paragraph missing — cannot add latest-run line"
+html = html.replace(_plain_p, _data_model_p + "\n    " + _latest_line, 1)
+
+# Cycle 15 (own finding): the template's footer carries TWO stale
+# hardcoded counts the generator never touched. Step 9 above inserts
+# the derived Data model paragraph after "Access to browse", but the
+# template's ORIGINAL Data model paragraph (still saying "4 theorems,
+# 12 proof records…") stayed in the footer below it — so every shipped
+# build from v8 to v14 showed two contradictory Data model lines.
+# The template also hardcodes the collection size in two more places:
+# the section-sub "Four records: four established proven results"
+# and the footer "Credibility first" sentence ("four established
+# proven results"). Remove the template-original Data model paragraph
+# and derive all three sentences from the model; the shipped page
+# must carry exactly one "Data model:" paragraph (asserted in
+# test_prototype.py R7).
+_STALE_DM = ("<p>Data model: <strong>mathnet-model-v1.json</strong> — "
+             "4 theorems, 12 proof records, 8 dependency edges "
+             "(1 theorem→theorem), 5 formal proofs, 6 verification "
+             "runs. The model is the source of truth; this page is "
+             "generated from it.</p>")
+assert html.count(_STALE_DM) == 1, (
+    "template-original Data model paragraph not found exactly once — "
+    "the template changed; update this removal")
+html = html.replace(_STALE_DM, "", 1)
+_CRED = "Four records: four established proven results"
+assert html.count(_CRED) == 1, (
+    "section-sub collection-size sentence not found exactly once — "
+    "the template changed; update this patch")
+html = html.replace(_CRED,
+                    f"{len(m['theorems'])} records: "
+                    f"{len(m['theorems'])} established proven results", 1)
+_CRED2 = "deliberately small: four established proven results"
+assert html.count(_CRED2) == 1, (
+    "Credibility-first sentence not found exactly once — the template "
+    "changed; update this patch")
+html = html.replace(_CRED2,
+                    f"deliberately small: {len(m['theorems'])} "
+                    f"established proven results", 1)
+assert html.count("Data model:") == 1, (
+    "more than one Data model paragraph remains")
+
+# ---- 14. Hero + Lean Centre: derive stale hardcoded copy from the
+#       model / Lean files (Cycle 16, live-page fixes #1 and #2) ----
+# The template hardcodes the collection size in the hero (tagline +
+# scope-strip pill) and in the Lean Centre (section-sub, replay
+# paragraph, "VerifyClassics.lean — the five checks" headings, "What
+# this means" paragraph, Run-date ver-box, Axiom-audit headings +
+# code). Cycle 15 fixed the footer + two section-subs but MISSED
+# these, so the live v15 page said "Four records" / "4 established
+# proven results" / "four classical theorems" / "the five checks"
+# beside a footer claiming 7 theorems and 8 formal proofs. All of it
+# is now derived: counts from the model, the VerifyClassics examples
+# from the actual Lean file on disk, the axiom audit from the latest
+# run record (_latest, read in step 12b). Nothing here is invented:
+# the per-theorem wording stays exactly what the Lean file says.
+_n_thm = len(m["theorems"])
+_n_formalised = len({p["theorem_id"] for p in m["proofs"]
+                     if p.get("formalisation")})
+_n_formal = len(m["formal_proofs"])
+_NUMWORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five",
+             6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten",
+             11: "eleven", 12: "twelve"}
+
+
+def _nw(n):
+    return _NUMWORDS.get(n, str(n))
+
+
+_lean_ver = _env.get("lean_toolchain", "").split(":v")[-1]
+_mathlib_rev = _env.get("mathlib_rev", "")
+_run_date = datetime.datetime.fromisoformat(_when).strftime("%-d %b %Y")
+# Hero: tagline + scope-strip pill.
+patch_once("Four records here are established results with traceable proofs.",
+           f"{_nw(_n_thm).capitalize()} records here are established "
+           "results with traceable proofs.", "HERO-TAGLINE")
+patch_once("<span><b>4</b>&nbsp; established proven results</span>",
+           f"<span><b>{_n_thm}</b>&nbsp; established proven results</span>",
+           "HERO-PILL")
+# Lean Centre: section-sub + replay paragraph. The replay date is
+# dropped (the footer carries the current run date) and the tense is
+# present — the file is re-run every cycle, so a pinned 5 Dec 2026
+# date was stale the moment Cycle 13 ran.
+patch_once("type-checks the four classical theorems against the Mathlib library.",
+           f"type-checks the {_nw(_n_formalised)} classical theorems "
+           "against the Mathlib library.", "LEAN-SUB")
+patch_once("each of the four results exists as a formalised theorem in Mathlib",
+           f"each of the {_nw(_n_formalised)} results exists as a "
+           "formalised theorem in Mathlib", "LEAN-REPLAY-COUNT")
+patch_once("on 5 Dec 2026 MATHNET's own file VerifyClassics.lean was type-checked "
+           f"locally against the Mathlib v4.36.0 pre-built library (revision "
+           "fc4f59e577feb1a4956671bc04ac18aaaf8cd842), Lean 4.36.0, and it passed "
+           "with exit code 0.",
+           "MATHNET's own file VerifyClassics.lean is type-checked locally "
+           f"against the Mathlib v{_lean_ver} pre-built library (revision "
+           f"{_mathlib_rev}), Lean {_lean_ver}, and it passes with exit "
+           "code 0 — the latest re-run is recorded in the footer below.",
+           "LEAN-REPLAY-DATE")
+patch_once("the four theorems were type-checked locally against Mathlib "
+           "v4.36.0 (fc4f59e) pre-built .olean cache with exit 0 and "
+           "standard axiom closure; upstream proofs not recompiled from source.",
+           f"the {_nw(_n_formalised)} theorems were type-checked locally "
+           f"against Mathlib v{_lean_ver} ({_mathlib_rev[:7]}) pre-built "
+           ".olean cache with exit 0 and standard axiom closure; upstream "
+           "proofs not recompiled from source.", "LEAN-MEANS")
+# Run-date ver-box (the two demonstrations shown are still Test.lean
+# + VerifyClassics.lean; only the date was stale).
+patch_once('<div class="vv">5 Dec 2026 · two runs</div>',
+           f'<div class="vv">{_run_date} · two runs</div>', "LEAN-RUNDATE")
+# VerifyClassics examples, read from the actual Lean file on disk.
+# An example statement is the lines from "example" to the next blank
+# line, joined — the proof term may sit on a continuation line (the
+# sum example ends ":=\\n  Finset.sum_range_id (n + 1)"), so a
+# "stop at :=" rule would truncate it.
+_verify_rel = _env.get("verify_file")
+_verify_disk = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                            "..", _verify_rel)
+_verify_lines = open(_verify_disk).read().splitlines()
+_examples = []
+_cur = None
+for _ln in _verify_lines:
+    if _ln.startswith("example"):
+        _cur = [_ln]
+    elif _cur is not None and _ln.strip() == "":
+        _examples.append(" ".join(" ".join(_cur).split()))
+        _cur = None
+    elif _cur is not None:
+        _cur.append(_ln)
+if _cur is not None:
+    _examples.append(" ".join(" ".join(_cur).split()))
+_axiom_decls = [_ln.split("axioms", 1)[1].strip()
+                for _ln in _verify_lines
+                if _ln.startswith("#print axioms ")]
+_n_checks = len(_axiom_decls)
+assert _n_checks == _n_formal, (
+    f"VerifyClassics.lean has {_n_checks} #print-axioms declarations "
+    f"but the model has {_n_formal} formal proofs — file and model "
+    "disagree (one example may carry two declarations, e.g. the "
+    "Rational Root conjunction)")
+_decl_names = [f["mathlib_declaration"] for f in m["formal_proofs"]]
+for _d in _decl_names:
+    assert any(_d in _ex for _ex in _examples), (
+        f"formal proof declaration {_d} not found in VerifyClassics.lean")
+# Axiom audit, from the latest run record (same source as the footer).
+_axioms = _latest.get("verifyclassics", {}).get("axioms", {})
+assert set(_axioms) == set(_decl_names), (
+    "latest run axiom declarations do not match the model formal proofs")
+# Cycle 17 (Gemini Cycle 17 (e)1): a declaration with no axioms is
+# emitted as "'D' does not depend on any axioms" — the old form
+# "'D' depends on axioms: []" was both ugly and a false-fail for
+# R12's exact-phrase assertion on an axiom-free theorem.
+_axiom_lines = [(f"'{d}' does not depend on any axioms"
+                 if not _axioms[d] else
+                 f"'{d}' depends on axioms: [{', '.join(_axioms[d])}]")
+                for d in _decl_names]
+# Headings (each appears twice: section heading + terminal head).
+assert html.count("VerifyClassics.lean — the five checks") == 2, (
+    "VerifyClassics checks heading not found twice — template changed")
+html = html.replace("VerifyClassics.lean — the five checks",
+                    f"VerifyClassics.lean — the {_nw(_n_checks)} checks")
+assert html.count("Axiom audit — #print axioms, run 5 Dec 2026 ~17:46 UTC, "
+                  "exit code 0") == 2, (
+    "Axiom audit heading not found twice — template changed")
+html = html.replace("Axiom audit — #print axioms, run 5 Dec 2026 ~17:46 UTC, "
+                    "exit code 0",
+                    f"Axiom audit — #print axioms, latest re-run {_run_date}, "
+                    "exit code 0")
+# Code blocks (patch_block replaces from the match up to </pre>).
+patch_block(r"<pre>example : \{ p : ℕ", "</pre>",
+            "<pre>" + "\n".join(_examples), "VERIFYCLASSICS-PRE")
+patch_block(r"<pre>'Nat\.infinite_setOfPred_prime' depends on axioms:",
+            "</pre>", "<pre>" + "\n".join(_axiom_lines), "AXIOM-PRE")
+
+# ---- 15. Graph interactivity (Cycle 16, Jake's ask ~02:03am) ----
+# Node hover preview, dependency-path highlight, edge click, drag
+# nodes. All data-driven from the emitted PROOFS / CONCEPTS / EDGES /
+# POS — the generator only patches the template; no data, copy or
+# spec changes. No sound, no autoplay, nothing moves on its own.
+# CSS: preview card + edge-info panel + invisible edge hit-lines.
+patch_once("  .node.dim{opacity:.18}",
+           "  .node.dim{opacity:.18}\n"
+           "  .edge-hit{stroke:rgba(0,0,0,0);stroke-width:26;pointer-events:stroke;cursor:pointer}\n"
+           "  .edge.chain{stroke:var(--cyan);stroke-width:2.5;opacity:1}\n"
+           "  .edge-label.chain{fill:var(--cyan);font-weight:700}\n"
+           "  #chain-banner{display:flex;align-items:center;gap:12px;margin:10px 0 0;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-size:.92rem}\n"
+           "  #chain-banner .cb-text{flex:1}\n"
+           "  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}\n"
+           "  .chip{font:inherit;font-size:.88rem;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}\n"
+           "  .chip:hover{border-color:var(--cyan)}\n"
+           "  .chip.concept{cursor:default;color:var(--ink-dim)}\n"
+           "  .chip .chip-rel{color:var(--ink-faint);font-size:.78rem;margin-left:6px}\n"
+           "  .tl-link{font:inherit;font-weight:500;background:none;border:none;padding:0;color:var(--cyan);cursor:pointer;text-align:left}\n"
+           "  .tl-link:hover{text-decoration:underline}\n"
+           "  .copy-btn{font:inherit;font-size:.78rem;padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg2);color:var(--ink-dim);cursor:pointer}\n"
+           "  .copy-btn:hover{border-color:var(--cyan);color:var(--ink)}\n"
+           "  .formal-lean{margin:14px 0;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:12px 14px}\n"
+           "  .formal-lean pre{font-family:var(--mono);font-size:.82rem;white-space:pre-wrap;word-break:break-word;margin:8px 0}\n"
+           "  .formal-lean .formal-src{color:var(--ink-faint);font-size:.82rem;margin:4px 0 0}\n"
+           "  .node:focus{outline:none}\n"
+           "  .node:focus-visible circle.core{stroke:#fff;stroke-width:3}\n"
+           "  .node:focus-visible .halo{stroke:var(--cyan);stroke-width:2.5}\n"
+           "  #explore-count{margin:-6px 0 14px}\n"
+           "  #node-preview{position:absolute;z-index:5;width:280px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;box-shadow:0 6px 24px rgba(0,0,0,.45);pointer-events:none}\n"
+           "  #node-preview .npv-title{font-family:var(--serif);font-weight:500;font-size:1rem;line-height:1.25}\n"
+           "  #node-preview .npv-plain{color:var(--ink-dim);font-size:.85rem;margin-top:4px}\n"
+           "  #node-preview .npv-count{color:var(--ink-faint);font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;margin-top:6px}\n"
+           "  #edge-info{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}\n"
+           "  #edge-info .ei-title{font-family:var(--serif);font-size:1rem;line-height:1.3}\n"
+           "  #edge-info .ei-rel,#edge-info .ei-src{color:var(--ink-dim);font-size:.85rem;margin-top:4px}",
+           "INTERACT-CSS")
+# HTML: preview card inside the graph stage; edge-info in the side panel.
+patch_once('          <svg id="graph-svg" viewBox="0 0 900 520" role="img" aria-label="Knowledge graph of proven theorems and the concepts they depend on"></svg>',
+           '          <svg id="graph-svg" viewBox="0 0 900 520" role="img" aria-label="Knowledge graph of proven theorems and the concepts they depend on"></svg>\n'
+           '          <div id="node-preview" class="hidden"><div class="npv-title" id="npv-title"></div><div class="npv-plain" id="npv-plain"></div><div class="npv-count" id="npv-count"></div></div>',
+           "INTERACT-PREVIEW-DIV")
+patch_once('        <button class="btn hidden" id="np-open">Open full proof page →</button>',
+           '        <button class="btn hidden" id="np-open">Open full proof page →</button>\n'
+           '        <div id="edge-info" class="hidden"><div class="ei-title" id="ei-title"></div><div class="ei-rel" id="ei-rel"></div><div class="ei-src" id="ei-src"></div></div>',
+           "INTERACT-EDGE-DIV")
+# Cycle 19: active-chain banner above the graph stage + the
+# Explore "Showing X of Y theorems" counter.
+patch_once('        <div class="graph-stage" id="graph-stage">',
+           '        <div id="chain-banner" class="hidden" role="status"><span class="cb-text" id="chain-banner-text"></span><button class="btn ghost" id="chain-clear">Clear</button></div>\n'
+           '        <div class="graph-stage" id="graph-stage">',
+           "C19-CHAIN-BANNER-DIV")
+patch_once('    <div class="cards" id="cards"></div>',
+           '    <p id="explore-count" class="section-sub" aria-live="polite"></p>\n'
+           '    <div class="cards" id="cards"></div>',
+           "C19-EXPLORE-COUNT-DIV")
+# renderGraph: apply the highlight (chain computed once per render).
+patch_once("  var visible = {};",
+           "  highlightChain = highlightId ? dependencyChain(highlightId) : null;\n"
+           "  var visible = {};", "INTERACT-HIGHLIGHT-CHAIN")
+# Cycle 19: chain edges render stronger (stroke-width 2.5 + bright
+# accent). An edge is a chain edge when its theorem end is in the
+# highlighted chain and its other end is either another chain
+# theorem or a supporting concept.
+patch_once("  EDGES.forEach(function(e){",
+           "  var _chainEdge = function(e){\n"
+           "    if (!highlightChain) return false;\n"
+           "    if (highlightChain.indexOf(e[1]) === -1) return false;\n"
+           "    if (highlightChain.indexOf(e[0]) !== -1) return true;\n"
+           "    for (var i=0;i<CONCEPTS.length;i++) if (CONCEPTS[i].id===e[0]) return true;\n"
+           "    return false;\n"
+           "  };\n"
+           "  EDGES.forEach(function(e){",
+           "C19-CHAIN-EDGE-FN")
+patch_once('    line.setAttribute("class","edge"+((visible[e[0]]&&visible[e[1]])?"":" dim"));',
+           '    line.setAttribute("class","edge"+((visible[e[0]]&&visible[e[1]])?"":" dim")+(_chainEdge(e)?" chain":""));',
+           "C19-CHAIN-EDGE-CLASS")
+patch_once('    t.setAttribute("text-anchor","middle"); t.setAttribute("class","edge-label"+((visible[e[0]]&&visible[e[1]])?"":" dim"));',
+           '    t.setAttribute("text-anchor","middle"); t.setAttribute("class","edge-label"+((visible[e[0]]&&visible[e[1]])?"":" dim")+(_chainEdge(e)?" chain":""));',
+           "C19-CHAIN-LABEL-CLASS")
+patch_once('    if (fCheck!=="all" && p.checkTag!==fCheck) return false;',
+           '    if (fCheck!=="all" && p.checkTag!==fCheck) return false;\n'
+           '    if (highlightChain && highlightChain.indexOf(p.id) === -1) return false;',
+           "INTERACT-PROOFVISIBLE")
+# Edge hit-lines (the visible line is stroke-width 1 — too thin to
+# click reliably). Appended after the label, so a click on the label
+# itself also lands on the hit-line; node groups are drawn after the
+# edges, so a node label on top of a line still wins the click.
+patch_once("    t.textContent=e[2]; g.appendChild(t);",
+           "    t.textContent=e[2]; g.appendChild(t);\n"
+           "    var hit=document.createElementNS(NS,\"line\");\n"
+           "    hit.setAttribute(\"x1\",a.x); hit.setAttribute(\"y1\",a.y);\n"
+           "    hit.setAttribute(\"x2\",b.x); hit.setAttribute(\"y2\",b.y);\n"
+           "    hit.setAttribute(\"class\",\"edge-hit\");\n"
+           "    hit.addEventListener(\"click\",function(ev){ ev.stopPropagation(); showEdgeInfo(e); });\n"
+           "    g.appendChild(hit);",
+           "INTERACT-EDGE-HIT")
+# Node listeners: click becomes the highlight toggle; theorems gain
+# hover preview + drag (mousedown stops propagation so the stage pan
+# never starts on a node drag).
+patch_once('    grp.addEventListener("click",function(ev){ ev.stopPropagation(); if(isTheorem) selectProof(id); });',
+           '    grp.addEventListener("click",function(ev){ ev.stopPropagation(); onNodeClick(id, isTheorem); });\n'
+           '    if (isTheorem){\n'
+           # Cycle 19 (MN-BL-08): keyboard navigation — theorem nodes
+           # are focusable buttons; Enter/Space select + highlight
+           # (same path as a click); focus is tracked so renderGraph
+           # can restore it after the rebuild a selection triggers.
+           '      grp.setAttribute("tabindex","0");\n'
+           '      grp.setAttribute("role","button");\n'
+           '      grp.setAttribute("data-node", id);\n'
+           '      grp.setAttribute("aria-label", label + " \\u2014 " + sub + ". Press Enter to highlight its dependency chain.");\n'
+           '      grp.addEventListener("keydown",function(ev){ if(ev.key==="Enter" || ev.key===" "){ ev.preventDefault(); onNodeClick(id, true); } });\n'
+           '      grp.addEventListener("focus",function(){ _focusedNodeId = id; });\n'
+           '      grp.addEventListener("blur",function(){ if (_focusedNodeId === id) _focusedNodeId = null; });\n'
+           '      grp.addEventListener("mouseenter",function(){ showNodePreview(id, grp); });\n'
+           '      grp.addEventListener("mouseleave",function(){ hideNodePreview(); });\n'
+           '      grp.addEventListener("mousedown",function(ev){ ev.stopPropagation(); startNodeDrag(ev, id); });\n'
+           # Cycle 17: touch node drag — a Touch has clientX/clientY
+           # but no preventDefault, so startNodeDrag guards that call
+           # (see below); the touchstart is non-passive and stops
+           # propagation so the stage pan never starts on a node drag.
+           '      grp.addEventListener("touchstart",function(ev){ if(ev.touches && ev.touches[0]){ ev.stopPropagation(); startNodeDrag(ev.touches[0], id); } },{passive:false});\n'
+           '    }',
+           "INTERACT-NODE-LISTENERS")
+# Stage pan: record the press point so a click after a pan does not
+# clear the highlight (a plain click on empty space does clear it).
+patch_once("  stage.addEventListener('mousedown',function(e){ drag={s:pt(e),v:{x:view.x,y:view.y}}; });",
+           "  stage.addEventListener('mousedown',function(e){ drag={s:pt(e),v:{x:view.x,y:view.y}}; stage._downPt=pt(e); });",
+           "INTERACT-PAN-DOWN")
+patch_once("  stage.addEventListener('touchstart',function(e){ drag={s:pt(e),v:{x:view.x,y:view.y}}; },{passive:true});",
+           "  stage.addEventListener('touchstart',function(e){ drag={s:pt(e),v:{x:view.x,y:view.y}}; stage._downPt=pt(e); },{passive:true});",
+           "INTERACT-PAN-TOUCHSTART")
+patch_once("  window.addEventListener('mouseup',function(){ drag=null; });",
+           "  window.addEventListener('mouseup',function(e){ if(drag && stage._downPt){ var p=pt(e), dx=p.x-stage._downPt.x, dy=p.y-stage._downPt.y; if(dx*dx+dy*dy>25) svg._panned=true; } drag=null; });",
+           "INTERACT-PAN-UP")
+patch_once("  window.addEventListener('touchend',function(){ drag=null; });",
+           "  window.addEventListener('touchend',function(e){ if(drag && stage._downPt && e.changedTouches && e.changedTouches[0]){ var dx=e.changedTouches[0].clientX-stage._downPt.x, dy=e.changedTouches[0].clientY-stage._downPt.y; if(dx*dx+dy*dy>25) svg._panned=true; } drag=null; });",
+           "INTERACT-PAN-TOUCHEND")
+# The interactivity functions themselves, before the first renderGraph() call.
+_INTERACT_JS = '''
+/* ================= GRAPH INTERACTIVITY (Cycle 16; touch drag Cycle 17) ================= */
+/* Hover preview, dependency-path highlight, edge click, drag nodes.
+   All data-driven from the emitted PROOFS / CONCEPTS / EDGES / POS.
+   No sound, no autoplay, nothing moves on its own. */
+var highlightId = null;      /* theorem whose dependency chain is highlighted */
+var highlightChain = null;   /* array of theorem ids in the chain, or null */
+var dragState = null;        /* {id, startX, startY, origX, origY, moved} */
+var suppressClick = false;   /* set when a drag ends, consumed by the next click */
+var _focusedNodeId = null;   /* Cycle 19 (MN-BL-08): keyboard-focused node, for focus restore */
+function dependencyChain(id){
+  var thmIds = {};
+  PROOFS.forEach(function(p){ thmIds[p.id] = true; });
+  var out = {}; out[id] = true;
+  function walk(start, dir){
+    var st = [start];
+    while (st.length){
+      var cur = st.pop();
+      for (var i = 0; i < EDGES.length; i++){
+        var e = EDGES[i], nxt = null;
+        if (dir === 'pre' && e[0] === cur && thmIds[e[1]]) nxt = e[1];
+        if (dir === 'dep' && e[1] === cur && thmIds[e[0]]) nxt = e[0];
+        if (nxt && !out[nxt]){ out[nxt] = true; st.push(nxt); }
+      }
+    }
+  }
+  walk(id, 'pre'); walk(id, 'dep');
+  var arr = []; for (var k in out) arr.push(k); return arr;
+}
+function nodeTitle(id){
+  var t = null;
+  PROOFS.forEach(function(p){ if (p.id === id) t = p.title; });
+  if (t) return t;
+  CONCEPTS.forEach(function(c){ if (c.id === id) t = c.label; });
+  return id;
+}
+function showNodePreview(id, grp){
+  if (dragState) return;
+  var p = null; PROOFS.forEach(function(q){ if (q.id === id) p = q; });
+  if (!p) return;
+  var el = document.getElementById('node-preview');
+  document.getElementById('npv-title').textContent = p.title;
+  document.getElementById('npv-plain').textContent = p.plain;
+  var n = p.proofCount || 1;
+  document.getElementById('npv-count').textContent =
+    n + (n === 1 ? ' proof record' : ' proof records');
+  var r = grp.getBoundingClientRect();
+  var st = document.getElementById('graph-stage').getBoundingClientRect();
+  var left = r.left - st.left + 24, top = r.top - st.top - 8;
+  if (left + 280 > st.width) left = r.left - st.left - 280 - 24;
+  if (top + 130 > st.height) top = st.height - 130;
+  if (top < 0) top = 0;
+  el.style.left = left + 'px'; el.style.top = top + 'px';
+  el.classList.remove('hidden');
+}
+function hideNodePreview(){
+  document.getElementById('node-preview').classList.add('hidden');
+}
+function showEdgeInfo(e){
+  var el = document.getElementById('edge-info');
+  document.getElementById('ei-title').textContent =
+    nodeTitle(e[0]) + ' \\u2014 ' + e[2] + ' \\u2014 ' + nodeTitle(e[1]);
+  document.getElementById('ei-rel').textContent =
+    'Relationship: ' + e[2] + ' (' + (e[7] || e[2]) + ')';
+  document.getElementById('ei-src').textContent =
+    'Source: ' + (e[6] || 'unknown');
+  el.classList.remove('hidden');
+}
+function hideEdgeInfo(){
+  document.getElementById('edge-info').classList.add('hidden');
+}
+/* Cycle 19: clearing the highlight also resets the side panel to
+   its default state (the v17 live test found the last theorem
+   lingering in the panel after a clear). */
+function resetPanel(){
+  selectedId = null;
+  document.getElementById('np-field').textContent = 'Select a node';
+  document.getElementById('np-title').textContent = 'Tap any glowing node';
+  var st = document.getElementById('np-stmt');
+  st.textContent = ''; st.classList.add('hidden');
+  document.getElementById('np-plain').textContent =
+    'The panel will show what the result says in plain English, how strongly it has been checked, and a link through to its full proof page \\u2014 statement, proof, evidence record and ancestry timeline.';
+  document.getElementById('np-badges').innerHTML = '';
+  document.getElementById('np-open').classList.add('hidden');
+}
+function clearHighlight(){
+  highlightId = null; hideEdgeInfo(); resetPanel(); renderGraph();
+}
+/* Cycle 19: the active-chain banner above the stage. */
+function updateChainBanner(){
+  var b = document.getElementById('chain-banner');
+  if (!b) return;
+  if (highlightChain){
+    var n = highlightChain.length;
+    document.getElementById('chain-banner-text').textContent =
+      'Highlighting ' + n + ' linked theorem' + (n === 1 ? '' : 's');
+    b.classList.remove('hidden');
+  } else {
+    b.classList.add('hidden');
+  }
+}
+document.getElementById('chain-clear').addEventListener('click', function(){ clearHighlight(); });
+function onNodeClick(id, isTheorem){
+  if (!isTheorem) return;
+  if (suppressClick){ suppressClick = false; return; }
+  hideNodePreview();
+  /* Cycle 19: clicking the highlighted node again clears the
+     highlight AND resets the panel (a true toggle off). */
+  if (highlightId === id){ clearHighlight(); return; }
+  highlightId = id;
+  hideEdgeInfo();
+  selectProof(id);
+}
+function startNodeDrag(ev, id){
+  var pt0 = POS[id]; if (!pt0) return;
+  dragState = {id: id, startX: ev.clientX, startY: ev.clientY,
+               origX: pt0.x, origY: pt0.y, moved: false};
+  hideNodePreview();
+  /* Cycle 17: a Touch has clientX/clientY but no preventDefault —
+     guard it so a touchstart can hand a Touch straight in. Mouse
+     behaviour is identical (MouseEvent always has preventDefault). */
+  if (ev.preventDefault) ev.preventDefault();
+}
+/* Shared by the mouse and touch paths (Cycle 17): the drag math runs
+   on client coordinates, whatever produced them. */
+function moveNodeDrag(clientX, clientY){
+  if (!dragState) return;
+  var dx = clientX - dragState.startX, dy = clientY - dragState.startY;
+  if (Math.abs(dx) + Math.abs(dy) > 4) dragState.moved = true;
+  if (!dragState.moved) return;
+  /* client px -> graph units: the svg scales 900 viewBox units across
+     its displayed width, and the inner <g> adds the zoom factor. */
+  var ctm = svg.getScreenCTM(), scale = 0;
+  if (ctm && ctm.a) scale = ctm.a * view.k;
+  if (!scale){
+    var r = svg.getBoundingClientRect();
+    if (r.width) scale = (r.width / 900) * view.k;
+  }
+  if (!scale) return;
+  var nx = Math.max(20, Math.min(880, dragState.origX + dx / scale));
+  var ny = Math.max(20, Math.min(500, dragState.origY + dy / scale));
+  POS[dragState.id] = {x: Math.round(nx), y: Math.round(ny)};
+  renderGraph();
+}
+function endNodeDrag(){
+  if (dragState && dragState.moved) suppressClick = true;
+  dragState = null;
+}
+window.addEventListener('mousemove', function(ev){
+  moveNodeDrag(ev.clientX, ev.clientY);
+});
+window.addEventListener('mouseup', function(){
+  endNodeDrag();
+});
+/* Touch drag (Cycle 17): the same node drag on mobile. The touchmove
+   listener is non-passive so it can preventDefault (stop the page
+   scrolling while a node is dragged); the node touchstart stops
+   propagation so the stage pan never starts on a node drag. */
+window.addEventListener('touchmove', function(ev){
+  if (!dragState || !ev.touches || !ev.touches[0]) return;
+  ev.preventDefault();
+  moveNodeDrag(ev.touches[0].clientX, ev.touches[0].clientY);
+}, {passive:false});
+window.addEventListener('touchend', function(){
+  endNodeDrag();
+});
+svg.addEventListener('click', function(ev){
+  if (svg._panned){ svg._panned = false; return; }
+  if (suppressClick){ suppressClick = false; return; }
+  if (ev.target === svg) clearHighlight();
+});
+/* Cycle 19: cursor-centred wheel zoom. The listener sits on the
+   stage element, so it only fires while the pointer is over the
+   graph; the non-passive preventDefault stops the page scrolling
+   while zooming. The zoom anchors on the cursor via pinchView. */
+document.getElementById('graph-stage').addEventListener('wheel', function(ev){
+  ev.preventDefault();
+  var u = svgPoint(ev.clientX, ev.clientY);
+  var f = ev.deltaY < 0 ? 1.1 : 1/1.1;
+  view = pinchView(view, view.k, u, u, f, 0.5, maxZoom());
+  renderGraph();
+}, {passive:false});
+/* Cycle 19 (MN-BL-08): Escape clears the highlight + previews. */
+document.addEventListener('keydown', function(ev){
+  if (ev.key === 'Escape'){ clearHighlight(); hideNodePreview(); }
+});
+'''
+patch_once("renderGraph();\n\n/* ================= EXPLORE CARDS ================= */",
+           _INTERACT_JS + "\nrenderGraph();\n\n/* ================= EXPLORE CARDS ================= */",
+           "INTERACT-JS")
+
+# ---- 16. Cycle 18: preview clamp + label halo + mobile graph (MN-BL-17) ----
+# (a) The v16 live check found the hover preview card clipped at the
+#     graph's left edge: the old placement flipped the card left when
+#     it would overflow the right edge but never clamped the flipped
+#     position, so at narrow widths it ran off-stage. The card width
+#     now shrinks to fit a narrow stage, its real rendered size is
+#     measured, and the pure previewPlacement() clamps it fully
+#     inside the stage on both axes.
+# (b) Node labels gain the same paint-order halo the edge labels
+#     already had, so edge lines no longer strike through node
+#     titles/subs (the live check's third defect); EDGE_POS (step 3)
+#     is retuned so edge labels neither overlap each other nor are
+#     crossed by other lines (R13 now asserts both).
+# (c) MN-BL-17 mobile graph usability, scoped under the existing
+#     860px breakpoint so desktop presentation/behaviour is
+#     unchanged: larger label fonts + a centred initial zoom
+#     (titles >=11px at 390px without zooming), two-finger pinch
+#     zoom about the pinch midpoint, invisible node tap targets
+#     (theorem cores render ~15px at 390px default zoom), 1:1 pan
+#     tracking (client delta divided by the CTM scale — the same
+#     convention moveNodeDrag already used), page-scroll
+#     pass-through at default zoom (touch-action:pan-y, lifted to
+#     none while zoomed via the .graph-zoomed class; node groups
+#     keep touch-action:none so touch node-drag still works), and
+#     the stacked detail panel scrolls into view on node tap.
+#     Honest limit: no DOM interaction test exists on this VM —
+#     previewPlacement/pinchView/svgPointFromRect are pure and
+#     node-tested in cycle18-break-scripts/; the live touch check
+#     is the parent's post-upload step (MN-BL-17 stays "implemented,
+#     live re-verify pending" until then).
+patch_once("  #edge-info .ei-rel,#edge-info .ei-src{color:var(--ink-dim);font-size:.85rem;margin-top:4px}",
+           "  #edge-info .ei-rel,#edge-info .ei-src{color:var(--ink-dim);font-size:.85rem;margin-top:4px}\n"
+           "  .node text{paint-order:stroke;stroke:#020304;stroke-width:3.5px;stroke-linejoin:round}\n"
+           "  .node .hit{fill:rgba(0,0,0,0);pointer-events:all}\n"
+           "  @media (max-width:860px){\n"
+           "    .node text{font-size:15px}\n"
+           "    .node .sub{font-size:12px}\n"
+           "    .edge-label{font-size:13px}\n"
+           "    .graph-stage{touch-action:pan-y}\n"
+           "    .graph-stage.graph-zoomed{touch-action:none}\n"
+           "    .node{touch-action:none}\n"
+           "  }",
+           "C18-CSS")
+# Narrow-width view defaults + pure pinch/point helpers, replacing
+# the fixed initial view. Desktop defaultView() is the exact old
+# {0,0,1}; narrow starts centred at k=1.95 so 15px titles render
+# at ~11px on a 390px phone (15 x 348/900 x 1.95).
+patch_once("var view = {x:0,y:0,k:1};",
+           "/* Cycle 18 (MN-BL-17): narrow-width graph defaults. At 390px the\n"
+           "   900-unit viewBox renders at ~0.39x, so 12.5px node titles land\n"
+           "   at ~5px — present but unreadable. Under the 860px breakpoint\n"
+           "   the CSS raises label sizes (15/12/13px) and the initial view\n"
+           "   starts zoomed to k=1.95 about the graph centre, so titles\n"
+           "   render at ~11px without zooming. Desktop keeps {0,0,1}. */\n"
+           "function narrowGraph(){\n"
+           "  return !!(window.matchMedia && window.matchMedia('(max-width:860px)').matches);\n"
+           "}\n"
+           "function defaultView(){\n"
+           "  if (!narrowGraph()) return {x:0, y:0, k:1};\n"
+           "  var k = 1.95;\n"
+           "  return {x: 450*(1-k), y: 260*(1-k), k: k};\n"
+           "}\n"
+           "function maxZoom(){ return narrowGraph() ? 3.0 : 2.2; }\n"
+           "function ctmScale(){\n"
+           "  var c = svg.getScreenCTM();\n"
+           "  return (c && c.a) ? c.a : 1;\n"
+           "}\n"
+           "/* Client point -> viewBox point from the svg rect and the\n"
+           "   viewBox meet-letterbox maths (pure; svgPoint prefers the\n"
+           "   CTM inverse where available). */\n"
+           "function svgPointFromRect(rect, cx, cy){\n"
+           "  var s = Math.min(rect.width/900, rect.height/520);\n"
+           "  var ox = (rect.width - 900*s)/2, oy = (rect.height - 520*s)/2;\n"
+           "  return {x: (cx - rect.left - ox)/s, y: (cy - rect.top - oy)/s};\n"
+           "}\n"
+           "function svgPoint(cx, cy){\n"
+           "  var c = svg.getScreenCTM();\n"
+           "  if (c && window.DOMPoint){\n"
+           "    var p = new DOMPoint(cx, cy).matrixTransform(c.inverse());\n"
+           "    return {x: p.x, y: p.y};\n"
+           "  }\n"
+           "  return svgPointFromRect(svg.getBoundingClientRect(), cx, cy);\n"
+           "}\n"
+           "/* Pinch zoom (pure): given the view at pinch start (v0,k0), the\n"
+           "   viewBox point under the initial midpoint (u0), the viewBox\n"
+           "   point under the current midpoint (u) and the finger-distance\n"
+           "   ratio, return the new view keeping the anchored content\n"
+           "   point under the moving midpoint. */\n"
+           "function pinchView(v0, k0, u0, u, ratio, kMin, kMax){\n"
+           "  var k = Math.max(kMin, Math.min(kMax, k0*ratio));\n"
+           "  var ax = (u0.x - v0.x)/k0, ay = (u0.y - v0.y)/k0;\n"
+           "  return {x: u.x - k*ax, y: u.y - k*ay, k: k};\n"
+           "}\n"
+           "/* Cycle 19 (Bug 1 fix): the zoom buttons used to scale\n"
+           "   view.k about the viewBox origin (0,0), so the graph\n"
+           "   slid toward the top-left corner. zoomBy routes\n"
+           "   through pinchView centred on the active layout's\n"
+           "   centre, keeping the middle of the graph fixed. */\n"
+           "function zoomBy(f){\n"
+           "  var L = graphLayout();\n"
+           "  var c = {x: L.vbW/2, y: L.vbH/2};\n"
+           "  view = pinchView(view, view.k, c, c, f, 0.5, maxZoom());\n"
+           "  renderGraph();\n"
+           "}\n"
+           "var view = defaultView();\n"
+           "var _wasNarrow = narrowGraph();\n"
+           "window.addEventListener('resize', function(){\n"
+           "  var n = narrowGraph();\n"
+           "  if (n !== _wasNarrow){ _wasNarrow = n; view = defaultView(); renderGraph(); }\n"
+           "});",
+           "C18-VIEW")
+# Zoom buttons: Cycle 19 Bug 1 fix — route through zoomBy
+# (pinchView about the layout centre) instead of scaling view.k
+# about the viewBox origin. Reset returns to the width's default
+# view (desktop {0,0,1} unchanged).
+patch_once("document.getElementById('zoom-in').addEventListener('click',function(){ view.k=Math.min(2.2,view.k*1.2); renderGraph(); });",
+           "document.getElementById('zoom-in').addEventListener('click',function(){ zoomBy(1.2); });",
+           "C19-ZOOM-IN")
+patch_once("document.getElementById('zoom-out').addEventListener('click',function(){ view.k=Math.max(0.5,view.k/1.2); renderGraph(); });",
+           "document.getElementById('zoom-out').addEventListener('click',function(){ zoomBy(1/1.2); });",
+           "C19-ZOOM-OUT")
+patch_once("view={x:0,y:0,k:1}",
+           "view=defaultView()", "C18-ZOOM-RESET")
+# Scroll pass-through state: while zoomed beyond the default the
+# stage locks touch scrolling (CSS .graph-zoomed); at default zoom
+# vertical page scroll passes through (touch-action:pan-y).
+patch_once('  g.setAttribute("transform","translate("+view.x+","+view.y+") scale("+view.k+")");',
+           '  g.setAttribute("transform","translate("+view.x+","+view.y+") scale("+view.k+")");\n'
+           "  document.getElementById('graph-stage').classList.toggle('graph-zoomed', view.k > defaultView().k + 0.01);\n"
+           "  updateChainBanner();",
+           "C18-ZOOMED-CLASS")
+# Cycle 19 (MN-BL-08): renderGraph rebuilds every node group, which
+# drops keyboard focus to <body> after a selection. Restore focus
+# to the node that had it (tracked in _focusedNodeId).
+patch_once("  });\n}\nfunction selectProof(id){",
+           "  });\n"
+           "  if (_focusedNodeId && document.activeElement === document.body){\n"
+           "    var _fe = svg.querySelector('[data-node=\"' + _focusedNodeId + '\"]');\n"
+           "    if (_fe && _fe.focus) _fe.focus({preventScroll:true});\n"
+           "  }\n"
+           "}\nfunction selectProof(id){",
+           "C19-FOCUS-RESTORE")
+# Invisible tap targets: theorem cores render ~15px across at 390px
+# default zoom (concept cores ~9px) — well under the ~44px touch
+# guideline. A transparent r=34 (theorem) / r=26 (concept) circle
+# makes the whole node area tappable; it paints nothing.
+patch_once('    var c=document.createElementNS(NS,"circle");\n'
+           '    c.setAttribute("r",isTheorem?19:11); c.setAttribute("class","core"); grp.appendChild(c);',
+           '    var hit=document.createElementNS(NS,"circle");\n'
+           '    hit.setAttribute("r",isTheorem?34:26); hit.setAttribute("class","hit"); grp.appendChild(hit);\n'
+           '    var c=document.createElementNS(NS,"circle");\n'
+           '    c.setAttribute("r",isTheorem?19:11); c.setAttribute("class","core"); grp.appendChild(c);',
+           "C18-HIT-CIRCLE")
+# Pan: 1:1 tracking (divide the client delta by the CTM scale —
+# the old code added client px straight into viewBox units, so at
+# 390px the graph moved at ~0.39x finger speed; moveNodeDrag
+# already divided, the pan now matches). Touch: two-finger pinch
+# about the midpoint; one-finger pan locks page scroll only while
+# zoomed (at default zoom the CSS pan-y lets the page scroll).
+patch_once("  var stage=document.getElementById('graph-stage'), drag=null;",
+           "  var stage=document.getElementById('graph-stage'), drag=null, pinch=null;\n"
+           "  function midPt(e){ return {x:(e.touches[0].clientX+e.touches[1].clientX)/2, y:(e.touches[0].clientY+e.touches[1].clientY)/2}; }\n"
+           "  function pinchDist(e){ var dx=e.touches[0].clientX-e.touches[1].clientX, dy=e.touches[0].clientY-e.touches[1].clientY; return Math.sqrt(dx*dx+dy*dy); }\n"
+           "  function startPinch(e){ var mp=midPt(e), d0=pinchDist(e); pinch = d0>1 ? {d0:d0, k0:view.k, v0:{x:view.x,y:view.y}, u0:svgPoint(mp.x,mp.y)} : null; drag=null; }",
+           "C18-PINCH-STATE")
+patch_once("  stage.addEventListener('touchstart',function(e){ drag={s:pt(e),v:{x:view.x,y:view.y}}; stage._downPt=pt(e); },{passive:true});",
+           "  stage.addEventListener('touchstart',function(e){ if(e.touches && e.touches.length===2){ startPinch(e); return; } drag={s:pt(e),v:{x:view.x,y:view.y}}; stage._downPt=pt(e); },{passive:true});",
+           "C18-PINCH-START")
+patch_once("  window.addEventListener('mousemove',function(e){ if(!drag) return; var p=pt(e); view.x=drag.v.x+(p.x-drag.s.x); view.y=drag.v.y+(p.y-drag.s.y); renderGraph(); });",
+           "  window.addEventListener('mousemove',function(e){ if(!drag) return; var p=pt(e), s=ctmScale(); view.x=drag.v.x+(p.x-drag.s.x)/s; view.y=drag.v.y+(p.y-drag.s.y)/s; renderGraph(); });",
+           "C18-PAN-1TO1-MOUSE")
+patch_once("  window.addEventListener('touchmove',function(e){ if(!drag) return; var p=pt(e); view.x=drag.v.x+(p.x-drag.s.x); view.y=drag.v.y+(p.y-drag.s.y); renderGraph(); },{passive:true});",
+           "  window.addEventListener('touchmove',function(e){\n"
+           "    if (pinch && pinch.d0>1 && e.touches && e.touches.length===2){\n"
+           "      e.preventDefault();\n"
+           "      var mp=midPt(e), u=svgPoint(mp.x,mp.y);\n"
+           "      view = pinchView(pinch.v0, pinch.k0, pinch.u0, u, pinchDist(e)/pinch.d0, 0.5, maxZoom());\n"
+           "      renderGraph(); return;\n"
+           "    }\n"
+           "    if(!drag) return;\n"
+           "    /* Cycle 19 (Bug 3 fix): at narrow default zoom the page\n"
+           "       scrolls (touch-action:pan-y) — the drag state must\n"
+           "       not also pan the graph, or view.y drifts while the\n"
+           "       page scrolls. Return before touching the view. */\n"
+           "    if (narrowGraph() && view.k <= defaultView().k + 0.01) return;\n"
+           "    if (view.k > defaultView().k + 0.01) e.preventDefault();\n"
+           "    var p=pt(e), s=ctmScale(); view.x=drag.v.x+(p.x-drag.s.x)/s; view.y=drag.v.y+(p.y-drag.s.y)/s; renderGraph();\n"
+           "  },{passive:false});",
+           "C18-PINCH-MOVE")
+patch_once("  window.addEventListener('touchend',function(e){ if(drag && stage._downPt && e.changedTouches && e.changedTouches[0]){ var dx=e.changedTouches[0].clientX-stage._downPt.x, dy=e.changedTouches[0].clientY-stage._downPt.y; if(dx*dx+dy*dy>25) svg._panned=true; } drag=null; });",
+           "  window.addEventListener('touchend',function(e){\n"
+           "    if (pinch){\n"
+           "      if (e.touches && e.touches.length===1){ pinch=null; drag={s:pt(e),v:{x:view.x,y:view.y}}; stage._downPt=pt(e); return; }\n"
+           "      pinch=null; drag=null; return;\n"
+           "    }\n"
+           "    if(drag && stage._downPt && e.changedTouches && e.changedTouches[0]){ var dx=e.changedTouches[0].clientX-stage._downPt.x, dy=e.changedTouches[0].clientY-stage._downPt.y; if(dx*dx+dy*dy>25) svg._panned=true; } drag=null;\n"
+           "  });\n"
+           "  window.addEventListener('touchcancel',function(){ pinch=null; drag=null; });",
+           "C18-PINCH-END")
+# Hover preview: pure clamped placement (see (a) above).
+patch_once("function showNodePreview(id, grp){",
+           "/* Hover-preview placement (pure, Cycle 18): prefer right of\n"
+           "   the node, flip to its left when the card would overflow the\n"
+           "   stage's right edge, then clamp fully inside the stage on\n"
+           "   both axes. r/st are {left, top, width, height} rects (node\n"
+           "   group / stage); cw/ch the card's measured size. Returns\n"
+           "   {left, top} in stage coordinates. */\n"
+           "function previewPlacement(r, st, cw, ch){\n"
+           "  var margin = 8, gap = 14;\n"
+           "  var left = r.left - st.left + r.width + gap;\n"
+           "  if (left + cw > st.width - margin) left = r.left - st.left - cw - gap;\n"
+           "  if (left < margin) left = margin;\n"
+           "  if (left + cw > st.width - margin) left = Math.max(margin, st.width - margin - cw);\n"
+           "  var top = r.top - st.top - 8;\n"
+           "  if (top + ch > st.height - margin) top = st.height - margin - ch;\n"
+           "  if (top < margin) top = margin;\n"
+           "  return {left: left, top: top};\n"
+           "}\n"
+           "function showNodePreview(id, grp){",
+           "C18-PREVIEW-PLACEMENT")
+patch_once("  var r = grp.getBoundingClientRect();\n"
+           "  var st = document.getElementById('graph-stage').getBoundingClientRect();\n"
+           "  var left = r.left - st.left + 24, top = r.top - st.top - 8;\n"
+           "  if (left + 280 > st.width) left = r.left - st.left - 280 - 24;\n"
+           "  if (top + 130 > st.height) top = st.height - 130;\n"
+           "  if (top < 0) top = 0;\n"
+           "  el.style.left = left + 'px'; el.style.top = top + 'px';\n"
+           "  el.classList.remove('hidden');",
+           "  var r = grp.getBoundingClientRect();\n"
+           "  var st = document.getElementById('graph-stage').getBoundingClientRect();\n"
+           "  /* Cycle 18: shrink the card to fit a narrow stage, measure\n"
+           "     its real rendered size, then clamp it fully inside the\n"
+           "     stage (the old flip-without-clamp ran off the left edge\n"
+           "     at narrow widths — v16 live check). */\n"
+           "  el.style.width = Math.min(280, Math.max(160, st.width - 16)) + 'px';\n"
+           "  el.classList.remove('hidden');\n"
+           "  var pl = previewPlacement(r, st, el.offsetWidth, el.offsetHeight);\n"
+           "  el.style.left = pl.left + 'px'; el.style.top = pl.top + 'px';",
+           "C18-PREVIEW-CLAMP")
+# Node tap at narrow widths: scroll the stacked detail panel into
+# view so the tap's result is visible without hunting.
+patch_once("  highlightId = id;\n"
+           "  hideEdgeInfo();\n"
+           "  selectProof(id);",
+           "  highlightId = id;\n"
+           "  hideEdgeInfo();\n"
+           "  selectProof(id);\n"
+           "  /* Cycle 18 (MN-BL-17): at narrow widths the detail panel\n"
+           "     stacks below the graph, so a tap's result can sit\n"
+           "     off-screen — scroll it into view. Desktop (panel beside\n"
+           "     the graph) is untouched. */\n"
+           "  if (narrowGraph()){\n"
+           "    var panel = document.getElementById('node-panel');\n"
+           "    if (panel && panel.scrollIntoView) panel.scrollIntoView({behavior:'smooth', block:'nearest'});\n"
+           "  }",
+           "C18-PANEL-SCROLL")
+
+# ---- 17. Cycle 18b: narrow portrait re-layout (MN-BL-17 follow-up) ----
+# The 390px inspection of the Cycle 18 build found the centred
+# initial zoom (k=1.95) crops the graph: 11 of 15 nodes start
+# off-screen at 390px (including both Cycle 17 theorems) and the
+# ~201px graph band letterboxes inside the fixed 520px stage.
+# Step 17 gives the narrow breakpoint its own portrait layout:
+#   * positions + viewBox computed by model/narrow_layout.py from
+#     the model (columns by field, rows by (level, model order),
+#     concepts packed first-fit into a top band; a field outside
+#     the column map falls to the shorter column, so Wave 2
+#     theorems land by rule, not by a hand-maintained copy);
+#   * NARROW_EDGE_POS tuned by cycle18b-work/
+#     search_narrow_edge_pos.py to zero hard violations under R16
+#     char widths AND PIL DejaVu at rounded-up narrow sizes;
+#   * the stage aspect-ratio is emitted from the same viewBox
+#     numbers, so the stage matches the viewBox at every narrow
+#     width (no letterbox, no crop);
+#   * layoutFor()/graphLayout() select the layout; nodePos,
+#     renderGraph (viewBox + edge labels), svgPointFromRect and
+#     the node drag all read the active layout. Desktop keeps
+#     {0,0,1}, POS/CONCEPTS and the emitted edge positions —
+#     byte-identical behaviour above 860px.
+# The build fails loudly if the narrow node geometry has any hard
+# violation (a future title too wide for its column stops the
+# build instead of shipping a clipped phone graph).
+sys.path.insert(0, str(_HERE))
+import narrow_layout as _NL
+_narrow = _NL.compute_narrow_layout(m, short)
+_narrow_bad = _NL.verify_node_geometry(m, _narrow, short)
+assert not _narrow_bad, "NARROW LAYOUT FAIL: " + "; ".join(_narrow_bad)
+# Tuned by cycle19-work/search_narrow5.py (exhaustive grid
+# coordinate descent under the Cycle 19 strengthened R16 metric:
+# glyph-extent boxes + 2-unit margin; zero hard violations,
+# re-verified at the rounded values below; 13 theorems — see
+# cycle-19-log.md). Keyed by (from, to) in emitted direction,
+# like EDGE_POS; an untuned future edge falls back to (0.5,0,-10)
+# in the renderer and R16 catches a bad fallback on admission.
+NARROW_EDGE_POS = {
+    ('c-contra', 'cantor'): (0.020, -61, -9),  # MN-DEP-000022 'proved by'
+    ('c-contra', 'pigeonhole'): (0.100, -44, -60),  # MN-DEP-000020 'proved by'
+    ('c-contra', 'primes'): (0.800, -64, -16),  # MN-DEP-000005 'modern uses'
+    ('c-contra', 'sqrt2'): (0.660, -52, 44),  # MN-DEP-000004 'proved by'
+    ('c-div', 'bezout'): (0.168, 43, -25),  # MN-DEP-000014 'uses'
+    ('c-div', 'fermat'): (0.670, 1, 1),  # MN-DEP-000017 'uses'
+    ('c-div', 'fta'): (0.879, 13, 10),  # MN-DEP-000010 'uses'
+    ('c-div', 'primes'): (0.165, 0, -12),  # MN-DEP-000002 'uses'
+    ('c-div', 'sqrt2'): (0.560, -72, 64),  # MN-DEP-000003 'uses'
+    ('c-induct', 'binomial'): (0.395, 47, 7),  # MN-DEP-000021 'proved by'
+    ('c-induct', 'geom-sum'): (0.108, 52, -2),  # MN-DEP-000019 'proved by'
+    ('c-induct', 'sum'): (0.020, -1, -30),  # MN-DEP-000006 'proved by'
+    ('c-prime', 'fermat'): (0.040, -60, -24),  # MN-DEP-000016 'depends on'
+    ('c-prime', 'fta'): (0.051, 2, -60),  # MN-DEP-000009 'depends on'
+    ('c-prime', 'primes'): (0.084, 0, -34),  # MN-DEP-000001 'depends on'
+    ('c-right', 'angle-sum'): (0.922, -3, 2),  # MN-DEP-000018 'uses'
+    ('c-right', 'pythagoras'): (0.020, 0, -26),  # MN-DEP-000007 'depends on'
+    ('euclid-lemma', 'bezout'): (0.738, -52, 0),  # MN-DEP-000013 'proved by'
+    ('fermat', 'euclid-lemma'): (0.120, -51, -2),  # MN-DEP-000015 'proved by'
+    ('fta', 'euclid-lemma'): (0.743, -58, 1),  # MN-DEP-000012 'depends on'
+    ('sqrt2', 'fta'): (0.732, -59, 0),  # MN-DEP-000011 'depends on'
+    ('sqrt2', 'pythagoras'): (0.974, 100, 0),  # MN-DEP-000008 'depends on'
+}
+# Narrow label abbreviations (narrow_layout.NARROW_LABEL_OVERRIDES),
+# keyed by emitted edge direction like NARROW_EDGE_POS.
+_narrow_labels = {}
+for _d in m["dependencies"]:
+    if _d["id"] in _NL.NARROW_LABEL_OVERRIDES:
+        _f = LEGACY.get(_d["from_id"], _d["from_id"])
+        _t = LEGACY.get(_d["to_id"], _d["to_id"])
+        if _d["from_kind"] == "theorem" and _d["to_kind"] == "concept":
+            _f, _t = _t, _f
+        _narrow_labels[f"{_f}->{_t}"] = _NL.NARROW_LABEL_OVERRIDES[_d["id"]]
+_narrow_js = (
+    "/* Cycle 18b (MN-BL-17): narrow portrait layout data, computed\n"
+    "   by model/narrow_layout.py from the model (columns by field,\n"
+    "   rows by level + model order, concepts packed into a top\n"
+    "   band). Under the 860px breakpoint the graph uses this\n"
+    "   viewBox + positions so every node is visible at load on a\n"
+    "   phone; desktop keeps POS/CONCEPTS and the 900x520 viewBox.\n"
+    "   NARROW_EDGE_LABEL carries narrow-only label abbreviations\n"
+    "   (full labels stay on desktop). */\n"
+    "var NARROW_VIEWBOX = " + json.dumps(
+        {"w": _narrow["vb_w"], "h": _narrow["vb_h"]}) + ";\n"
+    "var NARROW_POS = " + json.dumps(_narrow["pos"],
+                                     ensure_ascii=False) + ";\n"
+    "var NARROW_EDGE_POS = " + json.dumps(
+        {f"{k[0]}->{k[1]}": list(v)
+         for k, v in NARROW_EDGE_POS.items()},
+        ensure_ascii=False) + ";\n"
+    "var NARROW_EDGE_LABEL = " + json.dumps(_narrow_labels,
+                                            ensure_ascii=False) + ";\n"
+)
+patch_once("var svg = document.getElementById('graph-svg');",
+           _narrow_js + "var svg = document.getElementById('graph-svg');",
+           "C18B-DATA")
+# Layout selection + nodePos consults the active layout. Desktop
+# (L.pos null) falls through to the exact old CONCEPTS/POS logic.
+patch_once("function nodePos(id){\n"
+           "  for (var i=0;i<CONCEPTS.length;i++) if (CONCEPTS[i].id===id) return CONCEPTS[i];\n"
+           "  return POS[id];\n"
+           "}",
+           "/* Cycle 18b: layout selection (pure). Desktop keeps the\n"
+           "   900x520 viewBox, POS/CONCEPTS positions and the emitted\n"
+           "   edge-label positions (e[3..5]); narrow switches to the\n"
+           "   portrait viewBox, NARROW_POS and NARROW_EDGE_POS so\n"
+           "   every node is visible at load on a phone. */\n"
+           "function layoutFor(narrow){\n"
+           "  if (narrow) return {vbW: NARROW_VIEWBOX.w, vbH: NARROW_VIEWBOX.h, pos: NARROW_POS, edgePos: NARROW_EDGE_POS};\n"
+           "  return {vbW: 900, vbH: 520, pos: null, edgePos: null};\n"
+           "}\n"
+           "function graphLayout(){ return layoutFor(narrowGraph()); }\n"
+           "function nodePos(id){\n"
+           "  var L = graphLayout();\n"
+           "  if (L.pos && L.pos[id]) return L.pos[id];\n"
+           "  for (var i=0;i<CONCEPTS.length;i++) if (CONCEPTS[i].id===id) return CONCEPTS[i];\n"
+           "  return POS[id];\n"
+           "}",
+           "C18B-LAYOUT")
+# Default view: fit-all on both layouts (the Cycle 18 centred
+# k=1.95 crop is gone; the narrow viewBox fits the stage exactly).
+patch_once("/* Cycle 18 (MN-BL-17): narrow-width graph defaults. At 390px the\n"
+           "   900-unit viewBox renders at ~0.39x, so 12.5px node titles land\n"
+           "   at ~5px — present but unreadable. Under the 860px breakpoint\n"
+           "   the CSS raises label sizes (15/12/13px) and the initial view\n"
+           "   starts zoomed to k=1.95 about the graph centre, so titles\n"
+           "   render at ~11px without zooming. Desktop keeps {0,0,1}. */",
+           "/* Cycle 18b (MN-BL-17): narrow-width graph defaults. The\n"
+           "   portrait layout (NARROW_POS above) fits its whole\n"
+           "   viewBox at k=1 with titles rendering >=11px at 390px,\n"
+           "   so both layouts start fit-all at {0,0,1}; zoom, pinch\n"
+           "   and pan work from there. */",
+           "C18B-VIEW-COMMENT")
+patch_once("function defaultView(){\n"
+           "  if (!narrowGraph()) return {x:0, y:0, k:1};\n"
+           "  var k = 1.95;\n"
+           "  return {x: 450*(1-k), y: 260*(1-k), k: k};\n"
+           "}",
+           "function defaultView(){\n"
+           "  /* Fit-all on both layouts: desktop 900x520, narrow the\n"
+           "     portrait viewBox (the stage aspect-ratio matches it,\n"
+           "     so nothing is cropped or letterboxed). */\n"
+           "  return {x:0, y:0, k:1};\n"
+           "}",
+           "C18B-DEFAULTVIEW")
+# Client->viewBox mapping reads the active viewBox dimensions
+# (the pure helper keeps its 900x520 default for the desktop
+# contract; svgPoint passes the active layout's dimensions).
+patch_once("function svgPointFromRect(rect, cx, cy){\n"
+           "  var s = Math.min(rect.width/900, rect.height/520);\n"
+           "  var ox = (rect.width - 900*s)/2, oy = (rect.height - 520*s)/2;\n"
+           "  return {x: (cx - rect.left - ox)/s, y: (cy - rect.top - oy)/s};\n"
+           "}",
+           "function svgPointFromRect(rect, cx, cy, vb){\n"
+           "  var W = vb ? vb.w : 900, H = vb ? vb.h : 520;\n"
+           "  var s = Math.min(rect.width/W, rect.height/H);\n"
+           "  var ox = (rect.width - W*s)/2, oy = (rect.height - H*s)/2;\n"
+           "  return {x: (cx - rect.left - ox)/s, y: (cy - rect.top - oy)/s};\n"
+           "}",
+           "C18B-SVGPOINT-RECT")
+patch_once("  return svgPointFromRect(svg.getBoundingClientRect(), cx, cy);",
+           "  var L = graphLayout();\n"
+           "  return svgPointFromRect(svg.getBoundingClientRect(), cx, cy, {w: L.vbW, h: L.vbH});",
+           "C18B-SVGPOINT")
+# renderGraph: set the viewBox from the active layout and place
+# edge labels from the layout's edge positions.
+patch_once("function renderGraph(){\n"
+           "  svg.innerHTML = \"\";",
+           "function renderGraph(){\n"
+           "  var L = graphLayout();\n"
+           "  svg.setAttribute(\"viewBox\", \"0 0 \" + L.vbW + \" \" + L.vbH);\n"
+           "  svg.innerHTML = \"\";",
+           "C18B-RENDER-VIEWBOX")
+patch_once("    var t=document.createElementNS(NS,\"text\");\n"
+           "    var frac=(typeof e[3]===\"number\")?e[3]:0.5, ox=e[4]||0, oy=(typeof e[5]===\"number\")?e[5]:-6;",
+           "    var t=document.createElementNS(NS,\"text\");\n"
+           "    var ep = L.edgePos ? (L.edgePos[e[0]+\"->\"+e[1]] || [0.5,0,-10]) : [e[3],e[4],e[5]];\n"
+           "    var frac=(typeof ep[0]===\"number\")?ep[0]:0.5, ox=ep[1]||0, oy=(typeof ep[2]===\"number\")?ep[2]:-6;",
+           "C18B-RENDER-EDGEPOS")
+# Narrow label abbreviations: the portrait layout cannot place the
+# 201-unit "modern telling uses" label anywhere near its line
+# (search-proven), so narrow draws the shorthand from
+# NARROW_EDGE_LABEL; desktop keeps the full e[2] text.
+patch_once("    t.textContent=e[2]; g.appendChild(t);",
+           "    t.textContent = (L.edgePos && NARROW_EDGE_LABEL[e[0]+\"->\"+e[1]]) || e[2]; g.appendChild(t);",
+           "C18B-RENDER-LABEL")
+# Node drag: read/write the active layout's positions, clamp to
+# the active viewBox (desktop: POS, [20,880]x[20,500] — identical
+# to the old hardcoded bounds).
+patch_once("  var pt0 = POS[id]; if (!pt0) return;",
+           "  var pt0 = nodePos(id); if (!pt0) return;",
+           "C18B-DRAG-READ")
+patch_once("  /* client px -> graph units: the svg scales 900 viewBox units across\n"
+           "     its displayed width, and the inner <g> adds the zoom factor. */\n"
+           "  var ctm = svg.getScreenCTM(), scale = 0;\n"
+           "  if (ctm && ctm.a) scale = ctm.a * view.k;\n"
+           "  if (!scale){\n"
+           "    var r = svg.getBoundingClientRect();\n"
+           "    if (r.width) scale = (r.width / 900) * view.k;\n"
+           "  }\n"
+           "  if (!scale) return;\n"
+           "  var nx = Math.max(20, Math.min(880, dragState.origX + dx / scale));\n"
+           "  var ny = Math.max(20, Math.min(500, dragState.origY + dy / scale));\n"
+           "  POS[dragState.id] = {x: Math.round(nx), y: Math.round(ny)};",
+           "  /* client px -> graph units: the svg scales the active\n"
+           "     viewBox units across its displayed width, and the\n"
+           "     inner <g> adds the zoom factor. */\n"
+           "  var ctm = svg.getScreenCTM(), scale = 0;\n"
+           "  if (ctm && ctm.a) scale = ctm.a * view.k;\n"
+           "  if (!scale){\n"
+           "    var r = svg.getBoundingClientRect();\n"
+           "    if (r.width) scale = (r.width / graphLayout().vbW) * view.k;\n"
+           "  }\n"
+           "  if (!scale) return;\n"
+           "  var L = graphLayout();\n"
+           "  var nx = Math.max(20, Math.min(L.vbW - 20, dragState.origX + dx / scale));\n"
+           "  var ny = Math.max(20, Math.min(L.vbH - 20, dragState.origY + dy / scale));\n"
+           "  (L.pos || POS)[dragState.id] = {x: Math.round(nx), y: Math.round(ny)};",
+           "C18B-DRAG-WRITE")
+# CSS: narrow label sizes for the portrait scale (titles render
+# 18 x 348/560 = 11.19px at 390px; subs/edge 16.5 -> 10.25px)
+# and a stage aspect-ratio matching the narrow viewBox (emitted
+# from the same numbers, so the stage can never letterbox the
+# portrait graph inside the old fixed 520px height).
+patch_once("  @media (max-width:860px){\n"
+           "    .node text{font-size:15px}\n"
+           "    .node .sub{font-size:12px}\n"
+           "    .edge-label{font-size:13px}\n"
+           "    .graph-stage{touch-action:pan-y}",
+           "  @media (max-width:860px){\n"
+           # Cycle 19: the narrow node-text halo widens to 5px
+           # (renders ~3.1px at 390px) — straight portrait edges
+           # from lower rows must pass upper label zones, and the
+           # halo masks the glyphs where a line crosses behind a
+           # title (R16 bounds the crossing count; Cycle 20's
+           # elbow routing is the structural cure).
+           "    .node text{font-size:18px;stroke-width:5px}\n"
+           "    .node .sub{font-size:16.5px}\n"
+           "    .edge-label{font-size:16.5px}\n"
+           # Cycle 19: max-height:92vh dropped — the portrait
+           # stage takes its full aspect-ratio height and the
+           # page scrolls naturally (R16 asserts the cap is
+           # absent so the rendered-size maths stays honest).
+           f"    .graph-stage{{height:auto;aspect-ratio:{_narrow['vb_w']}/{_narrow['vb_h']}}}\n"
+           "    .graph-stage{touch-action:pan-y}",
+           "C18B-CSS")
+
+# ---- 18. Cycle 19: dynamic options, UX bundle (Gemini's Upgrade
+# Blueprint + the v17 live-test polish) ----
+# (a) Filter/search <option> lists derived from the model's
+#     distinct field values, first-appearance order, "All areas"
+#     first. The template hardcodes three options; admitting a
+#     theorem in a new field (Combinatorics, Set theory & logic)
+#     would otherwise leave it unfilterable. R15 asserts set
+#     equality between the emitted options and the model fields.
+_fields = []
+for _t in m["theorems"]:
+    if _t["field"] not in _fields:
+        _fields.append(_t["field"])
+_opts = ['<option value="all">All areas</option>'] + [
+    f'<option value="{f.replace("&", "&amp;")}">'
+    f'{f.replace("&", "&amp;")}</option>' for f in _fields]
+patch_block(r'<select id="filter-field"[^>]*>', "</select>",
+            '<select id="filter-field" aria-label="Filter by area of maths">\n'
+            + "\n".join("            " + o for o in _opts) + "\n          ",
+            "C19-FILTER-OPTIONS")
+patch_block(r'<select id="search-field"[^>]*>', "</select>",
+            '<select id="search-field" aria-label="Filter by area">\n'
+            + "\n".join("        " + o for o in _opts) + "\n      ",
+            "C19-SEARCH-OPTIONS")
+# (b) Explore counter: "Showing X of Y theorems", updated with
+#     every filter/search change (renderCards runs on both).
+patch_once("  document.getElementById('cards-empty').classList.toggle('hidden', n>0);",
+           "  document.getElementById('cards-empty').classList.toggle('hidden', n>0);\n"
+           "  document.getElementById('explore-count').textContent =\n"
+           "    'Showing ' + n + ' of ' + PROOFS.length + ' theorems';",
+           "C19-EXPLORE-COUNT")
+# (c) Detail pages: Builds-on / Used-by chips (theorem chips
+#     navigate, concept chips are plain), the formal Lean
+#     statement block with a Copy button, and clickable theorem
+#     links inside the logical ancestry. Chip/ancestry navigation
+#     keeps the original detailOrigin (Back returns to the graph /
+#     Explore / Journey, not to the previous theorem) and does
+#     not overwrite the recorded return scroll.
+patch_once("var detailReturnScroll = 0;",
+           "var detailReturnScroll = 0;\nvar keepReturnScroll = false;",
+           "C19-KEEP-SCROLL-VAR")
+patch_once("  detailReturnScroll = window.scrollY;",
+           "  if (!keepReturnScroll) detailReturnScroll = window.scrollY; keepReturnScroll = false;",
+           "C19-KEEP-SCROLL")
+patch_once('  var logical = p.logical.map(function(s){\n'
+           '    return \'<li class="\'+(s[1]==="concept"?"concept":"")+\'"><div class="tl-title">\'+s[0]+\'</div><div class="tl-desc">\'+s[2]+\'</div></li>\';\n'
+           '  }).join("");',
+           '  var logical = p.logical.map(function(s){\n'
+           '    var title = s[0];\n'
+           '    if (s[1]==="theorem" && s[3] && s[3]!==p.id) title = \'<button class="tl-link" data-goto="\'+s[3]+\'">\'+s[0]+\'</button>\';\n'
+           '    return \'<li class="\'+(s[1]==="concept"?"concept":"")+\'"><div class="tl-title">\'+title+\'</div><div class="tl-desc">\'+s[2]+\'</div></li>\';\n'
+           '  }).join("");',
+           "C19-ANCESTRY-LINKS")
+patch_once('  var excluded = "";',
+           '  var excluded = "";\n'
+           '  function chipHTML(c){\n'
+           '    var inner = c.title + \'<span class="chip-rel">\'+c.rel+\'</span>\';\n'
+           '    return c.concept ? \'<span class="chip concept">\'+inner+\'</span>\'\n'
+           '                     : \'<button class="chip" data-goto="\'+c.id+\'">\'+inner+\'</button>\';\n'
+           '  }\n'
+           '  var buildsOnHTML = p.buildsOn.length ?\n'
+           '    \'<h3 class="block">Builds on</h3><div class="chips">\'+p.buildsOn.map(chipHTML).join("")+\'</div>\' : "";\n'
+           '  var usedByHTML = p.usedBy.length ?\n'
+           '    \'<h3 class="block">Used by</h3><div class="chips">\'+p.usedBy.map(chipHTML).join("")+\'</div>\' : "";\n'
+           '  var formalHTML = p.formal ?\n'
+           '    \'<div class="formal-lean"><span class="flabel">Formal statement (Lean / Mathlib)</span>\'+\n'
+           '    \'<pre>\'+escHTML(p.formal.leanSource)+\'</pre>\'+\n'
+           '    \'<button class="copy-btn" id="copy-formal">Copy Lean statement</button>\'+\n'
+           '    \'<p class="formal-src">Mathlib declaration <code>\'+p.formal.declaration+\'</code> \\u00b7 \'+p.formal.file+\':\'+p.formal.line+\'</p></div>\' : "";',
+           "C19-DETAIL-CHIPS")
+patch_once("    '<div class=\"formal\"><span class=\"flabel\">The statement</span>'+p.statement+'</div>'+",
+           "    '<div class=\"formal\"><span class=\"flabel\">The statement</span>'+p.statement+'</div>'+\n"
+           "    formalHTML + buildsOnHTML + usedByHTML +",
+           "C19-DETAIL-INSERT")
+patch_once("  document.getElementById('back-btn').addEventListener('click',function(){ backFromDetail = true; showView(detailOrigin); });",
+           "  document.getElementById('back-btn').addEventListener('click',function(){ backFromDetail = true; showView(detailOrigin); });\n"
+           "  document.getElementById('view-detail').querySelectorAll('[data-goto]').forEach(function(b){\n"
+           "    b.addEventListener('click',function(){ keepReturnScroll = true; openDetail(b.getAttribute('data-goto'), detailOrigin); });\n"
+           "  });\n"
+           "  var cf = document.getElementById('copy-formal');\n"
+           "  if (cf) cf.addEventListener('click',function(){ copyText(p.formal.leanSource, cf); });",
+           "C19-DETAIL-WIRING")
+# (d) URL hash deep-linking: #proof=<legacyId> opens a proof
+#     page, #view=universe|explore|journey|lean opens a tab.
+#     Navigation updates the hash via history.replaceState (no
+#     history entries, no scroll jumps); unknown hashes fall
+#     back to the home (universe) view. (e) Copy buttons:
+#     navigator.clipboard with a textarea fallback and brief
+#     "Copied" feedback; every Lean Centre .term block gains
+#     one. escHTML guards model text inserted into innerHTML
+#     (the pigeonhole Lean source contains a "<").
+patch_once("  if (name!==\"detail\") { if (backFromDetail) { backFromDetail = false; window.scrollTo({top:detailReturnScroll}); } else { window.scrollTo({top:0}); } }",
+           "  if (name!==\"detail\") setHash('#view=' + name);\n"
+           "  if (name!==\"detail\") { if (backFromDetail) { backFromDetail = false; window.scrollTo({top:detailReturnScroll}); } else { window.scrollTo({top:0}); } }",
+           "C19-HASH-SHOWVIEW")
+patch_once("  showView('detail');\n  window.scrollTo({top:0});",
+           "  showView('detail');\n  setHash('#proof=' + id);\n  window.scrollTo({top:0});",
+           "C19-HASH-DETAIL")
+patch_once("document.querySelectorAll('.tab').forEach(function(t){\n"
+           "  t.addEventListener('click',function(){ showView(t.getAttribute('data-view')); });\n"
+           "});",
+           "document.querySelectorAll('.tab').forEach(function(t){\n"
+           "  t.addEventListener('click',function(){ showView(t.getAttribute('data-view')); });\n"
+           "});\n"
+           "\n/* ================= CYCLE 19: HASH DEEP-LINKING + COPY ================= */\n"
+           "function escHTML(s){\n"
+           "  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');\n"
+           "}\n"
+           "/* Pure hash parser: #proof=<legacyId> -> a proof page;\n"
+           "   #view=<tab> -> a tab; anything else -> null (home). */\n"
+           "function parseHash(h){\n"
+           "  if (!h || h === '#') return null;\n"
+           "  var m = /^#proof=([a-z0-9-]+)$/.exec(h);\n"
+           "  if (m) return {view:'detail', proof:m[1]};\n"
+           "  m = /^#view=(universe|explore|journey|lean)$/.exec(h);\n"
+           "  if (m) return {view:m[1], proof:null};\n"
+           "  return null;\n"
+           "}\n"
+           "function setHash(h){\n"
+           "  try { history.replaceState(null, '', h); } catch (e) {}\n"
+           "}\n"
+           "function applyHash(){\n"
+           "  var r = parseHash(location.hash);\n"
+           "  if (!r){ showView('universe'); return; }\n"
+           "  if (r.view === 'detail'){\n"
+           "    var known = false;\n"
+           "    PROOFS.forEach(function(p){ if (p.id === r.proof) known = true; });\n"
+           "    if (known){ openDetail(r.proof, 'explore'); return; }\n"
+           "    showView('universe'); return;\n"
+           "  }\n"
+           "  showView(r.view);\n"
+           "}\n"
+           "window.addEventListener('hashchange', applyHash);\n"
+           "function copyText(text, btn){\n"
+           "  function done(){\n"
+           "    if (!btn) return;\n"
+           "    var old = btn.textContent;\n"
+           "    btn.textContent = 'Copied';\n"
+           "    setTimeout(function(){ btn.textContent = old; }, 1600);\n"
+           "  }\n"
+           "  function fallback(){\n"
+           "    var ta = document.createElement('textarea');\n"
+           "    ta.value = text;\n"
+           "    ta.style.position = 'fixed'; ta.style.opacity = '0';\n"
+           "    document.body.appendChild(ta);\n"
+           "    ta.select();\n"
+           "    try { document.execCommand('copy'); } catch (e) {}\n"
+           "    document.body.removeChild(ta);\n"
+           "    done();\n"
+           "  }\n"
+           "  if (navigator.clipboard && navigator.clipboard.writeText){\n"
+           "    navigator.clipboard.writeText(text).then(done, fallback);\n"
+           "  } else { fallback(); }\n"
+           "}\n"
+           "document.querySelectorAll('.term').forEach(function(term){\n"
+           "  var pre = term.querySelector('pre');\n"
+           "  var head = term.querySelector('.term-head');\n"
+           "  if (!pre || !head) return;\n"
+           "  var btn = document.createElement('button');\n"
+           "  btn.className = 'copy-btn';\n"
+           "  btn.textContent = 'Copy';\n"
+           "  btn.addEventListener('click', function(){ copyText(pre.textContent, btn); });\n"
+           "  head.appendChild(btn);\n"
+           "});\n"
+           "applyHash();",
+           "C19-HASH-COPY")
+
+# ---- 19. Cycle 19 integration: positioning, Research Lab,
+#       AI/SI Breakthroughs, Banzai avatar (Jake's directives
+#       6 Dec 2026 ~12:55pm + ~1:04pm + ~1:05pm + ~1:27pm) ----
+# Three prepared additions are integrated here, all read at build
+# time from their own files — the canonical model is untouched
+# (no regeneration, no chain changes):
+#   * model/research-preprints.json + model/research-lab-lean/
+#     (39 unrefereed preprints, quarantined in their own view;
+#     R17 guards the segregation, incl. the regex quarantine —
+#     "Jensen's inequality" is classical content and stays);
+#   * model/ai-breakthroughs.json (14 documented milestones,
+#     each introduced by a Banzai speech bubble; R18 guards);
+#   * model/assets/banzai-avatar.webp (Jake's Banzai — the
+#     super-realistic version, no ring, not the cartoon),
+#     embedded ONCE as a CSS data URI and reused by class.
+# Positioning (Jake ~1:27pm): title "MATHNET — The Mathematical
+# Intelligence Network", subtitle "A living map of only what
+# has been proven." (Jake's "and human checked" is held back:
+# no independent human referee has checked MATHNET's curation
+# yet — human_review_status is "unreviewed" — so the claim
+# would be false today; the status bar + manifesto carry the
+# checking honestly, and R12 asserts the derived numbers).
+# The permanent status bar lives inside the sticky nav so it
+# shows on every view. Average Evidence Depth maps the current
+# five evidence dimensions to layers (documented in the cycle
+# log): L1 literature proof, L2 structured proof present
+# (main proof record carries a structured step list), L3 Lean
+# verified, L4 independent reproduction, L5 peer-reviewed
+# publication (the model has no computational-instances
+# dimension yet; labelling peer review "computational" would
+# be false — the 6-layer model is Cycle 20 scope).
+import base64 as _b64
+
+_lab = json.load(open(_HERE / "research-preprints.json", encoding="utf-8"))
+_lab_items = _lab["items"]
+_ai = json.load(open(_HERE / "ai-breakthroughs.json", encoding="utf-8"))
+_avatar_path = _HERE / "assets" / "banzai-avatar.webp"
+if _avatar_path.exists():
+    _avatar_b64 = _b64.b64encode(_avatar_path.read_bytes()).decode("ascii")
+else:
+    # Repo/CI fallback: the avatar also ships as base64 text so the
+    # repository stays text-only and reproducible anywhere.
+    _avatar_b64 = "".join(
+        (_HERE / "assets" / "banzai-avatar.b64.txt").read_text(
+            encoding="ascii").split())
+assert len(_lab_items) == 39, f"expected 39 lab items, got {len(_lab_items)}"
+assert all(i["verification"]["human_refereed"] is False for i in _lab_items), \
+    "a lab item claims human refereeing — refusing to build"
+assert len(_ai) == 14 and all(e.get("banzai_line") for e in _ai), \
+    "ai-breakthroughs.json incomplete — refusing to build"
+
+
+def _esc(s):
+    return (str(s).replace("&", "&amp;").replace("<", "&lt;")
+            .replace(">", "&gt;").replace('"', "&quot;"))
+
+
+def _paras(s):
+    return "".join(f"<p>{_esc(p)}</p>"
+                   for p in str(s).split("\n\n") if p.strip())
+
+
+# --- status-bar derivations (R12 recomputes these) ---
+def _layers(t):
+    main = next(p for p in m["proofs"]
+                if p["theorem_id"] == t["id"] and p["route_class"] == "main")
+    ev = main["evidence"]
+    return [
+        ev["established_proof_in_literature"]["value"] == "present",
+        len(main.get("proof") or []) >= 2,
+        ev["formal_lean_verification"]["value"] == "present",
+        ev["independent_reproduction"]["value"] == "present",
+        ev["peer_reviewed_publication"]["value"] == "present",
+    ]
+
+
+_depth = sum(sum(_layers(t)) for t in m["theorems"]) / len(m["theorems"])
+_last_vrf = max(datetime.datetime.fromisoformat(
+    v["timestamp"].replace("Z", "+00:00")) for v in m["verification_runs"])
+_last_vrf_s = (f"{_last_vrf:%-d %b %Y}, "
+               f"{_last_vrf:%-I}:{_last_vrf:%M}"
+               f"{'am' if _last_vrf.hour < 12 else 'pm'} UTC")
+_status_bar = (
+    '<div class="status-bar" role="status" aria-label="Collection status">'
+    '<div class="status-inner">'
+    f'<span><b>{_n_thm}</b> Established Proven Results</span>'
+    '<span><b>0</b> Conjectures</span>'
+    '<span><b>0</b> Open Problems</span>'
+    f'<span>Average Evidence Depth: <b>{_depth:.1f} of 5 layers</b></span>'
+    f'<span>Last formal verification: <b>{_last_vrf_s}</b></span>'
+    '</div></div>')
+
+# --- header: avatar + title + subtitle ---
+patch_once(
+    '    <p class="wordmark">Mathnet · Stage 2 Working Prototype</p>\n'
+    '    <h1 class="title">The Mathematical <span class="net">Intelligence Network</span></h1>',
+    '    <div class="brand"><span class="banzai-avatar" role="img" '
+    'aria-label="Banzai, the MATHNET mascot"></span><div>'
+    '<h1 class="title">MATHNET</h1>'
+    '<p class="subtitle">The Mathematical Intelligence Network</p>'
+    '</div></div>',
+    "C19I-BRAND")
+patch_once("A living map of <strong>proven</strong> mathematics.",
+           "A living map of only what has been proven.",
+           "C19I-TAGLINE")
+# The hero scope-strip is replaced by the permanent status bar
+# (one set of numbers, derived once — hero and bar cannot drift).
+patch_once(
+    '    <div class="scope-strip" aria-label="Collection scope">\n'
+    f'      <span><b>{_n_thm}</b>&nbsp; established proven results</span>\n'
+    '      <span><b>0</b>&nbsp; conjectures</span>\n'
+    '      <span><b>0</b>&nbsp; open problems</span>\n'
+    '      <span><b>5</b>&nbsp; evidence checks per proof</span>\n'
+    '      <span class="warn"><b>Proposed frameworks stay proposed</b></span>\n'
+    '    </div>\n',
+    "", "C19I-SCOPE-STRIP-REMOVE")
+patch_once(
+    "  .scope-strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}\n"
+    "  .scope-strip span{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--silver);background:rgba(255,255,255,.02)}\n"
+    "  .scope-strip span b{color:var(--cyan);font-weight:600}\n"
+    "  .scope-strip span.warn b{color:var(--amber)}\n",
+    "", "C19I-SCOPE-CSS-REMOVE")
+# --- nav: two new tabs + the permanent status bar ---
+patch_once(
+    '    <button class="tab" role="tab" aria-selected="false" data-view="lean">Lean Verification Centre</button>\n'
+    '  </div>\n</nav>',
+    '    <button class="tab" role="tab" aria-selected="false" data-view="lean">Lean Verification Centre</button>\n'
+    '    <button class="tab" role="tab" aria-selected="false" data-view="lab">Research Lab (Unrefereed)</button>\n'
+    '    <button class="tab" role="tab" aria-selected="false" data-view="ai">AI/SI Breakthroughs</button>\n'
+    '  </div>\n'
+    + _status_bar + '\n</nav>',
+    "C19I-NAV-STATUS")
+# --- manifesto (Jake's exact text) in the Explore view ---
+_manifesto = (
+    '<div class="manifesto"><h3 class="block">The MATHNET standard</h3>'
+    '<p>We do not host conjectures. We do not host open problems. '
+    'We do not host results that are ‘almost proven’ or ‘accepted by experts’. '
+    'Every node here has a complete, inspectable evidence trail. '
+    'Proposed frameworks stay proposed until they earn the right to glow.</p></div>\n    ')
+patch_once('    <div class="search-row">',
+           _manifesto + '<div class="search-row">', "C19I-MANIFESTO")
+
+# --- Research Lab rendering ---
+_LEAN_DIR = _HERE / "research-lab-lean"
+_lean_files = {p.name: p.read_text(encoding="utf-8")
+               for p in sorted(_LEAN_DIR.glob("*.lean"))}
+_lean_decls = {}
+for _fn, _txt in _lean_files.items():
+    _lean_decls[_fn] = re.findall(r"^(?:theorem|lemma|def)\s+(\S+)",
+                                  _txt, re.M)
+_LAB_DOC = ("https://docs.google.com/document/d/"
+            "1_-K9cD3la-YI4AsjpRJNCY1PCZZMEXmqMXDkr-aH9vs/edit")
+_LAB_BANNER = ("AUTHOR'S RESEARCH PREPRINTS — NOT HUMAN-REFEREED. "
+               "These results are from Jake Riley's working manuscript "
+               "'From Grokking to Geometry'. They are strictly separated "
+               "from MATHNET's established classical collection and have "
+               "NOT undergone independent human peer review. They are "
+               "published here so anyone can check them.")
+_LAB_FILES = {
+    "RL-010": ["grokking_geometry_proofs.lean"],
+    "RL-034": ["grokking_geometry_proofs.lean"],
+    "RL-036": ["grokking_geometry_proofs.lean",
+               "grokking_geometry_proofs.REPAIRED.lean"],
+    "RL-037": ["grokking_geometry_proofs.lean",
+               "mathlib_suite_329_330.lean"],
+    "RL-038": ["grokking_geometry_proofs.lean",
+               "mathlib_suite_329_330.lean"],
+    "RL-039": ["theorem331_proofs.lean"],
+}
+_LAB_CORE_IDS = {"RL-010", "RL-034", "RL-037", "RL-038"}
+
+
+def _lab_lean_chip(item):
+    b = item["verification"]["lean_bundle"]
+    if b == "compiled":
+        return ("Compiled" if item["id"] == "RL-039"
+                else "Compiled — algebraic core")
+    if b == "present_not_compiled":
+        return "Present — does not compile as published"
+    return "None"
+
+
+def _lab_empirical_chip(text):
+    t = str(text or "")
+    head = t[:80]
+    if t.startswith("No dedicated check"):
+        return "No dedicated check"
+    if "FALSIFIED" in t:
+        return "Falsified in part"
+    if "falsifier TRIGGERED" in t:
+        return "Refined — falsifier triggered"
+    if "(OPEN)" in t:
+        return "Open in part"
+    if "REFINED" in head:
+        return "Refined"
+    if "CONFIRMED" in head:
+        return "Confirmed"
+    if "MEASURED" in head or t.startswith("Measured"):
+        return "Measured"
+    if "verified" in t[:160]:
+        return "Confirmed"
+    return "See detail"
+
+
+def _lab_part(item):
+    mo = re.search(r"(\d+)\.", item["paper_ref"])
+    return mo.group(1) if mo else "?"
+
+
+def _lab_card(item):
+    v = item["verification"]
+    files = _LAB_FILES.get(item["id"], [])
+    _file_tokens = {"grokking_geometry_proofs.lean":
+                    "grokking_geometry_proofs.lean",
+                    "grokking_geometry_proofs.REPAIRED.lean":
+                    "grokking_geometry_proofs.lean",
+                    "mathlib_suite_329_330.lean": "Mathlib suite",
+                    "theorem331_proofs.lean": "theorem331_proofs.lean"}
+    for fn in files:
+        assert _file_tokens[fn] in (v["lean_details"] or ""), \
+            f"{item['id']}: lean file {fn} not mentioned in lean_details"
+    lean_chip = _lab_lean_chip(item)
+    lean_cls = ("lean-ok" if lean_chip.startswith("Compiled")
+                else "lean-bad" if lean_chip.startswith("Present") else "")
+    emp_chip = _lab_empirical_chip(v["empirical_checks"])
+    out = [f'<article class="lab-card" id="lab-{item["id"]}" '
+           f'data-part="{_lab_part(item)}" data-lean="{v["lean_bundle"]}">']
+    out.append(f'<div class="lab-head"><span class="lab-ref">'
+               f'{_esc(item["paper_ref"])}</span>'
+               f'<span class="lab-tag">Research Lab · Unrefereed</span></div>')
+    out.append(f'<h3>{_esc(item["title"])}</h3>')
+    out.append(f'<p class="lab-plain">{_esc(item["statement_plain"])}</p>')
+    out.append('<div class="lab-chips">'
+               '<span class="lchip">Hand proof in manuscript</span>'
+               f'<span class="lchip {lean_cls}">Lean bundle: {lean_chip}</span>'
+               f'<span class="lchip">Empirical checks: {emp_chip}</span>'
+               '<span class="lchip review">Human peer review: None yet</span>'
+               '</div>')
+    out.append(f'<h4>Statement</h4><p class="lab-stmt">'
+               f'{_esc(item["statement"])}</p>')
+    out.append(f'<h4>How the paper proves it</h4>{_paras(item["proof_summary"])}')
+    if v.get("empirical_checks"):
+        out.append(f'<h4>What the paper\'s checks found</h4>'
+                   f'{_paras(v["empirical_checks"])}')
+    if item.get("notes"):
+        out.append(f'<h4>Caveats &amp; part statuses</h4>{_paras(item["notes"])}')
+    if files:
+        out.append(f'<h4>Lean bundle</h4>{_paras(v["lean_details"])}')
+        for fn in files:
+            pre_id = f'lean-{item["id"]}-{fn}'
+            out.append(
+                f'<details class="lab-lean"><summary>View Lean code — '
+                f'{_esc(fn)}</summary><pre id="{pre_id}">'
+                f'{_esc(_lean_files[fn])}</pre>'
+                f'<button class="copy-btn" data-copy="{pre_id}">'
+                f'Copy Lean code</button></details>')
+    check = [f'<li><strong>Paper:</strong> {_esc(item["paper_location"])} in '
+             f'<a href="{_LAB_DOC}">From Grokking to Geometry</a> — the '
+             f'statement, proof and checks are in that section.</li>']
+    for fn in files:
+        decls = [d for d in _lean_decls.get(fn, [])
+                 if d in (v["lean_details"] or "")]
+        extra = (" (needs a Mathlib checkout; the identities were verified "
+                 "symbolically, not type-checked)"
+                 if fn == "mathlib_suite_329_330.lean"
+                 else " (Lean 4.36.0, no Mathlib needed)")
+        check.append(f'<li><strong>Lean:</strong> <code>{_esc(fn)}</code> — '
+                     f'run <code>lean {_esc(fn)}</code>{extra}.'
+                     + (f' Declarations: {", ".join(decls)}.' if decls else "")
+                     + '</li>')
+    if item["id"] == "RL-036":
+        check.append('<li><strong>Known failure:</strong> as published, '
+                     '<code>grokking_geometry_proofs.lean</code> fails on '
+                     '<code>ridge_whitening_numerator</code> (one missing '
+                     'rewrite); the repaired file above compiles.</li>')
+    check.append('<li><strong>Empirical checks:</strong> the paper\'s checks '
+                 'are read-only analyses of saved Experiment 1 checkpoints '
+                 '(split seed 123) named in the paper; the checkpoints are '
+                 'not bundled in this app.</li>')
+    if "falsifier" in ((v.get("empirical_checks") or "")
+                       + (item.get("notes") or "")):
+        check.append('<li><strong>Falsifiers:</strong> the paper states its '
+                     'falsifiers in advance — see "What the paper\'s checks '
+                     'found" above.</li>')
+    out.append('<div class="lab-check"><h4>How to check this</h4><ul>'
+               + "".join(check) + '</ul></div>')
+    out.append(f'<p class="lab-src">Source: {_esc(item["paper_location"])} — '
+               f'<a href="{_LAB_DOC}">From Grokking to Geometry</a> · '
+               f'<a href="#lab={item["id"]}">Link to this item</a></p>')
+    out.append('</article>')
+    return "".join(out)
+
+
+_n_lab_lean = sum(1 for i in _lab_items
+                  if i["verification"]["lean_bundle"] != "none")
+_lab_parts = sorted({_lab_part(i) for i in _lab_items})
+_lab_html = (
+    '<section class="view" id="view-lab" aria-label="Research Lab (Unrefereed)">\n'
+    '    <h2 class="section">Research Lab (Unrefereed)</h2>\n'
+    f'    <div class="lab-banner" role="note" aria-label="Research Lab status"><strong>{_esc(_LAB_BANNER.split(". ")[0])}.</strong> '
+    f'{_esc(". ".join(_LAB_BANNER.split(". ")[1:]))}</div>\n'
+    '    <p class="section-sub">This is Jake Riley\'s own research: results '
+    'proved in his working manuscript <em>From Grokking to Geometry</em>, '
+    'published here so anyone can check them. Nothing in this tab has been '
+    'through independent human peer review, and nothing here is part of '
+    'MATHNET\'s established collection of classical proofs — the two are kept '
+    'completely separate. Each card states exactly what checking its result '
+    'has had, including the parts that did not survive checking.</p>\n'
+    f'    <div class="lab-strip"><span><b>{len(_lab_items)}</b> preprints</span>'
+    f'<span><b>{_n_lab_lean}</b> with Lean bundles</span>'
+    '<span><b>0</b> human-refereed</span></div>\n'
+    '    <div class="lab-filters">'
+    '<select id="lab-filter-part" aria-label="Filter by paper section">'
+    '<option value="all">All sections</option>'
+    + "".join(f'<option value="{p}">Section {p}</option>' for p in _lab_parts)
+    + '</select>'
+    '<select id="lab-filter-lean" aria-label="Filter by Lean bundle status">'
+    '<option value="all">Any Lean status</option>'
+    '<option value="compiled">Lean bundle compiled</option>'
+    '<option value="present_not_compiled">Lean bundle does not compile</option>'
+    '<option value="none">No Lean bundle</option></select></div>\n'
+    '    <p id="lab-count" class="section-sub" aria-live="polite"></p>\n'
+    + "\n".join(_lab_card(i) for i in _lab_items)
+    + '\n    <p class="lab-foot">Every item above is unrefereed author work '
+    f'from <a href="{_LAB_DOC}">From Grokking to Geometry</a>. If you find a '
+    'gap, that is the Lab working as intended — the paper records its own '
+    'falsified sub-claims the same way.</p>\n  </section>\n\n  ')
+
+# --- AI/SI Breakthroughs rendering ---
+_AI_INTRO = (
+    "<strong>AI/SI Breakthroughs — documented milestones, not proofs.</strong> "
+    "This section records turning points in artificial intelligence: what "
+    "happened, who did it, and the sources that document it. These are "
+    "historical and scientific milestones, not mathematical proofs, and "
+    "MATHNET does not verify them the way it verifies proofs. Every entry "
+    "names its primary source and an independent corroborating source, and "
+    "states plainly whether the work was peer-reviewed, a preprint, an "
+    "industry report, or a competition result. Where a famous claim is "
+    "contested or was later qualified, the entry says so. MATHNET's proof "
+    "collection — the theorems checked in Lean — is separate, and nothing "
+    "here affects it. Banzai introduces each breakthrough in his own words; "
+    "the facts sit below his speech bubble, with their sources.")
+_AI_STATUS_LABEL = {"peer-reviewed": "Peer-reviewed", "preprint": "Preprint",
+                    "industry report": "Industry report",
+                    "competition result": "Competition result"}
+
+
+def _ai_src_tag(ref):
+    if ref == "primary_source":
+        return "primary source"
+    if ref == "corroborating_source":
+        return "corroborating source"
+    mo = re.fullmatch(r"additional_sources\[(\d+)\]", ref or "")
+    return f"further source {int(mo.group(1)) + 1}" if mo else "source"
+
+
+def _ai_src_anchor(eid, ref):
+    if ref == "primary_source":
+        return f"ai-src-{eid}-primary"
+    if ref == "corroborating_source":
+        return f"ai-src-{eid}-corroborating"
+    mo = re.fullmatch(r"additional_sources\[(\d+)\]", ref or "")
+    return f"ai-src-{eid}-addl-{mo.group(1)}" if mo else f"ai-src-{eid}-primary"
+
+
+def _ai_card(e):
+    eid = e["id"]
+    people = e["people"]
+    if len(people) > 8:
+        people_html = (", ".join(_esc(p) for p in people[:6])
+                       + f' <details class="ai-people-more"><summary>and '
+                       f'{len(people) - 6} others</summary>'
+                       + ", ".join(_esc(p) for p in people[6:]) + '</details>')
+    else:
+        people_html = ", ".join(_esc(p) for p in people)
+    nums = "".join(
+        f'<li><span class="ai-num-label">{_esc(k["label"])}</span>'
+        f'<b>{_esc(k["value"])}</b>'
+        f'<a href="#{_ai_src_anchor(eid, k["source_ref"])}">'
+        f'Source: {_ai_src_tag(k["source_ref"])}</a></li>'
+        for k in e["key_numbers"])
+    ps, cs = e["primary_source"], e["corroborating_source"]
+    sources = (
+        f'<p id="ai-src-{eid}-primary"><strong>Primary source:</strong> '
+        f'<a href="{_esc(ps["url"])}">{_esc(ps["title"])}</a> — '
+        f'{_esc(ps["authors"])}, {_esc(ps["venue"])}, {ps["year"]}.</p>'
+        f'<p id="ai-src-{eid}-corroborating"><strong>Corroborating '
+        f'source:</strong> <a href="{_esc(cs["url"])}">{_esc(cs["title"])}</a>'
+        f' — {_esc(cs["publisher"])}.</p>')
+    for j, a in enumerate(e.get("additional_sources") or []):
+        sources += (f'<p id="ai-src-{eid}-addl-{j}"><strong>Further '
+                    f'source:</strong> <a href="{_esc(a["url"])}">'
+                    f'{_esc(a["title"])}</a> — {_esc(a["publisher"])}.</p>')
+    caveats = (f'<div class="ai-caveats"><strong>Worth knowing.</strong> '
+               f'{_esc(e["caveats"])}</div>' if e.get("caveats") else "")
+    return (
+        f'<article class="ai-card" id="ai-{eid}">'
+        f'<div class="ai-year">{e["year"]}</div>'
+        f'<h3>{e["year"]} — {_esc(e["title"])}</h3>'
+        '<div class="banzai-row"><span class="banzai-avatar" role="img" '
+        'aria-label="Banzai, the MATHNET mascot"></span>'
+        f'<div class="speech-bubble"><p>{_esc(e["banzai_line"])}</p></div></div>'
+        f'<p class="ai-people">{people_html} · {_esc(e["organisation"])}</p>'
+        f'<p>{_esc(e["what_happened"])}</p>'
+        f'<p><strong>Why it matters.</strong> {_esc(e["why_it_matters"])}</p>'
+        f'<ul class="ai-numbers">{nums}</ul>'
+        f'<span class="ai-status st-{e["status"].replace(" ", "-")}">'
+        f'{_AI_STATUS_LABEL[e["status"]]}</span>'
+        + caveats
+        + f'<div class="ai-sources">{sources}</div>'
+        + f'<p class="ai-src-line"><a href="#ai={eid}">Link to this '
+        'breakthrough</a></p></article>')
+
+
+_ai_html = (
+    '<section class="view" id="view-ai" aria-label="AI/SI Breakthroughs">\n'
+    '    <div class="ai-head"><span class="banzai-avatar" role="img" '
+    'aria-label="Banzai, the MATHNET mascot"></span>'
+    '<h2 class="section">AI/SI Breakthroughs</h2></div>\n'
+    f'    <p class="section-sub">{_AI_INTRO}</p>\n'
+    '    <div class="ai-legend"><strong>Status labels:</strong> '
+    '<span class="ai-status st-peer-reviewed">Peer-reviewed</span> documented '
+    'in a paper that passed peer review · '
+    '<span class="ai-status st-preprint">Preprint</span> public manuscript, '
+    'not peer-reviewed at the cited venue · '
+    '<span class="ai-status st-industry-report">Industry report</span> a '
+    'company or lab report without journal or conference peer review · '
+    '<span class="ai-status st-competition-result">Competition result</span> '
+    'the outcome of an organised benchmark, match, or blind assessment.</div>\n'
+    '    <div class="ai-timeline">\n'
+    + "\n".join(_ai_card(e) for e in _ai)
+    + '\n    </div>\n'
+    '    <p class="lab-foot">Entries are added only with a primary source '
+    'and an independent corroborating source — the same bar every card above '
+    'meets.</p>\n  </section>\n\n  ')
+
+patch_once("  <footer>", _lab_html + _ai_html + "  <footer>",
+           "C19I-SECTIONS")
+
+# --- CSS for the integration ---
+_css = """
+  /* ---------- Cycle 19 integration ---------- */
+  .brand{display:flex;align-items:center;gap:16px}
+  .banzai-avatar{display:inline-block;width:56px;height:56px;border-radius:12px;border:1px solid var(--line);background-image:url("data:image/webp;base64,__AVATAR_B64__");background-size:cover;background-position:center;flex:none}
+  .brand .subtitle{font-family:var(--serif);color:var(--cyan);font-size:1.15rem;margin:2px 0 0}
+  .status-bar{border-top:1px solid var(--line-soft)}
+  .status-inner{max-width:1180px;margin:0 auto;padding:7px 20px;display:flex;flex-wrap:wrap;gap:4px 18px;font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--silver)}
+  .status-inner b{color:var(--cyan);font-weight:600}
+  .manifesto{border:1px solid var(--cyan-dim);border-radius:14px;padding:6px 20px 18px;margin:0 0 22px;background:rgba(56,225,232,.04)}
+  .manifesto p{font-family:var(--serif);font-size:1.08rem;color:var(--ink);margin:0}
+  .lab-banner{border:1px solid #5c4d21;background:rgba(232,196,118,.07);border-radius:12px;padding:14px 16px;color:var(--ink);margin:0 0 16px}
+  .lab-strip{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+  .lab-strip span{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid #5c4d21;border-radius:999px;padding:7px 12px;color:var(--amber);background:rgba(232,196,118,.04)}
+  .lab-strip span b{color:var(--ink)}
+  .lab-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+  .lab-filters select{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:.88rem;min-height:2.5rem}
+  .lab-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin:0 0 14px}
+  .lab-head{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}
+  .lab-ref{font-family:var(--mono);color:var(--amber);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase}
+  .lab-tag{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid #5c4d21;border-radius:999px;padding:5px 9px;color:var(--amber)}
+  .lab-card h3{font-family:var(--serif);font-weight:500;font-size:1.3rem;margin:6px 0;line-height:1.25}
+  .lab-plain{color:var(--ink-dim);margin:0}
+  .lab-chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+  .lchip{font-family:var(--mono);font-size:.68rem;letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:5px 9px;color:var(--silver)}
+  .lchip.review{border-color:#5e3d3d;color:var(--red)}
+  .lchip.lean-ok{border-color:var(--cyan-dim);color:var(--cyan)}
+  .lchip.lean-bad{border-color:#5c4d21;color:var(--amber)}
+  .lab-card h4{font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);margin:16px 0 6px}
+  .lab-card p{color:var(--ink-dim);margin:0 0 8px;overflow-wrap:anywhere}
+  .lab-card,.ai-card{scroll-margin-top:130px}
+  .lab-stmt{font-family:var(--serif);color:var(--ink) !important;white-space:pre-wrap}
+  .lab-lean{margin:8px 0}
+  .lab-lean summary{cursor:pointer;color:var(--cyan);font-size:.9rem;padding:6px 0}
+  .lab-lean pre{background:#020304;border:1px solid var(--line);border-radius:10px;padding:12px;font-family:var(--mono);font-size:.8rem;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;overflow-x:auto}
+  .lab-check{background:var(--panel2);border:1px solid var(--line-soft);border-radius:10px;padding:4px 14px 12px;margin-top:14px}
+  .lab-check ul{margin:0;padding-left:18px;color:var(--ink-dim)}
+  .lab-src{font-size:.85rem;color:var(--ink-faint)}
+  .lab-foot{color:var(--ink-faint);font-size:.9rem;margin-top:20px}
+  .ai-head{display:flex;align-items:center;gap:14px}
+  .ai-head .banzai-avatar{width:48px;height:48px}
+  .ai-legend{color:var(--ink-dim);font-size:.9rem;margin:0 0 18px;line-height:2}
+  .ai-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin:0 0 14px}
+  .ai-year{font-family:var(--mono);color:var(--cyan);letter-spacing:.14em;font-size:.8rem}
+  .ai-card h3{font-family:var(--serif);font-weight:500;font-size:1.3rem;margin:4px 0 0;line-height:1.25}
+  .ai-card p{color:var(--ink-dim);margin:0 0 8px;overflow-wrap:anywhere}
+  .ai-sources a,.lab-src a{overflow-wrap:anywhere}
+  .banzai-row{display:flex;gap:12px;align-items:flex-start;margin:12px 0}
+  .banzai-row .banzai-avatar{width:48px;height:48px}
+  .speech-bubble{position:relative;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;max-width:560px}
+  .speech-bubble::before{content:"";position:absolute;left:-7px;top:16px;width:12px;height:12px;background:var(--panel2);border-left:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg)}
+  .speech-bubble p{margin:0;font-family:var(--serif);font-style:italic;color:var(--ink)}
+  .ai-people{color:var(--silver)}
+  .ai-people-more{display:inline}
+  .ai-people-more summary{display:inline;cursor:pointer;color:var(--cyan)}
+  .ai-numbers{list-style:none;padding:0;margin:10px 0}
+  .ai-numbers li{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;border-bottom:1px solid var(--line-soft);padding:6px 0;color:var(--ink-dim)}
+  .ai-numbers b{color:var(--ink)}
+  .ai-numbers a{font-size:.82rem}
+  .ai-status{display:inline-block;font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:5px 9px;color:var(--silver);margin:4px 0}
+  .ai-status.st-peer-reviewed{border-color:#2c5c43;color:var(--green)}
+  .ai-status.st-preprint{border-color:#5c4d21;color:var(--amber)}
+  .ai-status.st-competition-result{border-color:var(--cyan-dim);color:var(--cyan)}
+  .ai-caveats{border:1px solid #5c4d21;background:rgba(232,196,118,.05);border-radius:10px;padding:10px 12px;color:var(--ink-dim);margin:8px 0}
+  .ai-sources{font-size:.88rem;color:var(--ink-faint);margin-top:8px}
+  .ai-sources p{margin:0 0 4px}
+  .ai-src-line{font-size:.85rem}
+  .flash{outline:2px solid var(--cyan);outline-offset:2px}
+  @media (max-width:640px){
+    .tabs-inner{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}
+    .tab{flex:0 0 auto}
+    .banzai-row{flex-direction:column}
+    .speech-bubble::before{left:18px;top:-7px;transform:rotate(135deg)}
+    .lab-card,.ai-card{padding:16px}
+    .brand{gap:12px}
+    .banzai-avatar{width:48px;height:48px}
+    .lab-card,.ai-card{scroll-margin-top:180px}
+  }
+"""
+patch_once("</style>", _css.replace("__AVATAR_B64__", _avatar_b64) + "</style>",
+           "C19I-CSS")
+
+# --- JS: hash scheme extension + lab filters + copy wiring ---
+patch_once(
+    "  m = /^#view=(universe|explore|journey|lean)$/.exec(h);\n"
+    "  if (m) return {view:m[1], proof:null};",
+    "  m = /^#view=(universe|explore|journey|lean|lab|ai)$/.exec(h);\n"
+    "  if (m) return {view:m[1], proof:null};\n"
+    "  m = /^#lab=(RL-\\d{3})$/.exec(h);\n"
+    "  if (m) return {view:'lab', proof:null, item:'lab-' + m[1], hash:'#lab=' + m[1]};\n"
+    "  m = /^#ai=(AI-\\d{3})$/.exec(h);\n"
+    "  if (m) return {view:'ai', proof:null, item:'ai-' + m[1], hash:'#ai=' + m[1]};",
+    "C19I-HASH-PARSE")
+patch_once(
+    "  showView(r.view);\n}\nwindow.addEventListener('hashchange', applyHash);",
+    "  showView(r.view);\n"
+    "  if (r.item){\n"
+    "    var el = document.getElementById(r.item);\n"
+    "    if (el){ el.scrollIntoView(); el.classList.add('flash');\n"
+    "      setTimeout(function(){ el.classList.remove('flash'); }, 1800);\n"
+    "      setHash(r.hash); }\n"
+    "  }\n"
+    "}\nwindow.addEventListener('hashchange', applyHash);",
+    "C19I-HASH-APPLY")
+patch_once(
+    "    t.setAttribute('aria-selected', t.getAttribute('data-view')===name ? 'true':'false');",
+    "    t.setAttribute('aria-selected', t.getAttribute('data-view')===name ? 'true':'false');\n"
+    "    if (t.getAttribute('data-view')===name) t.setAttribute('aria-current','page'); else t.removeAttribute('aria-current');",
+    "C19I-ARIA-CURRENT")
+patch_once(
+    "applyHash();",
+    "applyHash();\n"
+    "\n/* ================= CYCLE 19 INTEGRATION: LAB FILTERS + COPY ================= */\n"
+    "function labFilter(){\n"
+    "  var part = document.getElementById('lab-filter-part').value;\n"
+    "  var lean = document.getElementById('lab-filter-lean').value;\n"
+    "  var shown = 0;\n"
+    "  document.querySelectorAll('.lab-card').forEach(function(c){\n"
+    "    var ok = (part === 'all' || c.getAttribute('data-part') === part) &&\n"
+    "             (lean === 'all' || c.getAttribute('data-lean') === lean);\n"
+    "    c.classList.toggle('hidden', !ok);\n"
+    "    if (ok) shown++;\n"
+    "  });\n"
+    "  document.getElementById('lab-count').textContent =\n"
+    "    'Showing ' + shown + ' of ' +\n"
+    "    document.querySelectorAll('.lab-card').length + ' preprints';\n"
+    "}\n"
+    "document.getElementById('lab-filter-part').addEventListener('change', labFilter);\n"
+    "document.getElementById('lab-filter-lean').addEventListener('change', labFilter);\n"
+    "labFilter();\n"
+    "document.querySelectorAll('[data-copy]').forEach(function(b){\n"
+    "  b.addEventListener('click', function(){\n"
+    "    var el = document.getElementById(b.getAttribute('data-copy'));\n"
+    "    if (el) copyText(el.textContent, b);\n"
+    "  });\n"
+    "});",
+    "C19I-LAB-JS")
+
+# ---- 20. Cycle 19 live-fix: edge labels paint last ----
+# The v19 live inspection found desktop edge labels hidden under
+# node halos/cores: renderGraph appended edge lines + label texts
+# to the transform group BEFORE drawNode appended the node groups,
+# so halos (r=30) and cores (r=19) painted over labels sitting
+# near their target node (Cantor/Binomial showed only "pro", Sum
+# showed "pr … by"). The renderer now builds three sub-groups —
+# gEdges (lines + hit-lines), gNodes (node groups), gLabels
+# (label texts) — appended in that order, so labels always paint
+# on top; their dark halo stroke keeps them readable over lines
+# and halo rings. Edge LINES stay under the nodes exactly as
+# before, and labels gain pointer-events:none so a click on a
+# label still lands on the hit-line beneath it. R13 asserts the
+# emitted append order structurally plus incident-core clearance
+# for every edge label (five labels were nudged clear of their
+# target cores in EDGE_POS above).
+patch_once("  svg.appendChild(g);\n  var fField",
+           "  svg.appendChild(g);\n"
+           "  var gEdges = document.createElementNS(NS,\"g\"); gEdges.setAttribute(\"class\",\"g-edges\"); g.appendChild(gEdges);\n"
+           "  var gNodes = document.createElementNS(NS,\"g\"); gNodes.setAttribute(\"class\",\"g-nodes\"); g.appendChild(gNodes);\n"
+           "  var gLabels = document.createElementNS(NS,\"g\"); gLabels.setAttribute(\"class\",\"g-labels\"); g.appendChild(gLabels);\n"
+           "  var fField",
+           "C19LF-GROUPS")
+patch_once("    g.appendChild(line);",
+           "    gEdges.appendChild(line);",
+           "C19LF-LINE-GROUP")
+patch_once('    t.textContent = (L.edgePos && NARROW_EDGE_LABEL[e[0]+"->"+e[1]]) || e[2]; g.appendChild(t);',
+           '    t.textContent = (L.edgePos && NARROW_EDGE_LABEL[e[0]+"->"+e[1]]) || e[2]; gLabels.appendChild(t);',
+           "C19LF-LABEL-GROUP")
+patch_once("    g.appendChild(hit);",
+           "    gEdges.appendChild(hit);",
+           "C19LF-HIT-GROUP")
+patch_once("    g.appendChild(grp);",
+           "    gNodes.appendChild(grp);",
+           "C19LF-NODE-GROUP")
+patch_once(".edge-label{font-family:var(--mono);font-size:10.5px;fill:#9db8bf;letter-spacing:.04em;paint-order:stroke;stroke:#020304;stroke-width:4px;stroke-linejoin:round}",
+           ".edge-label{font-family:var(--mono);font-size:10.5px;fill:#9db8bf;letter-spacing:.04em;paint-order:stroke;stroke:#020304;stroke-width:4px;stroke-linejoin:round;pointer-events:none}",
+           "C19LF-LABEL-PE")
+
+# ---- 21. Cycle 20: six-layer app (Gemini audit Part 2) ----
+# 21.1 CSS + theme
+_c20_css = (_HERE / "cycle20.css").read_text(encoding="utf-8")
+patch_once("</style>", _c20_css + "\n</style>", "C20-CSS")
+_c22_stepper_css = (
+    ".path-stepper{display:flex;gap:10px;align-items:center;"
+    "flex-wrap:wrap;margin:12px 0}"
+    ".path-step-status{font-family:var(--mono);color:var(--ink-dim)}"
+    ".path-steps li.path-step-current{outline:3px solid var(--cyan);"
+    "outline-offset:4px;border-radius:10px;background:var(--panel2)}"
+    ".path-motivates{font-style:italic}")
+patch_once("</style>", _c22_stepper_css + "\n</style>",
+           "C22-STEPPER-CSS")
+patch_once('<meta name="color-scheme" content="dark" />',
+           '<meta name="color-scheme" content="dark light" />\n'
+           '<script>(function(){try{var t=localStorage.getItem('
+           '"mathnet-theme");if(t!=="light"&&t!=="dark"){'
+           't=(window.matchMedia&&window.matchMedia('
+           '"(prefers-color-scheme: light)").matches)?"light":'
+           '"dark";}document.documentElement.setAttribute('
+           '"data-theme",t);}catch(e){}})();</script>',
+           "C20-THEME-INIT")
+
+# 21.2 Status bar: six-layer derivation.
+_status20 = (
+    f'<div class="status-bar"><div class="status-inner">'
+    f'<span><b>{_EST_COUNT}</b> Established Proven Results</span>'
+    + (f'<span><b>{_CHALLENGED}</b> Under Challenge</span>'
+       if _CHALLENGED else '')
+    + f'<span><b>0</b> Conjectures</span>'
+    f'<span><b>0</b> Open Problems</span>'
+    f'<span>Average Evidence Depth: <b>{_MEAN_DEPTH:.1f} of 6 '
+    f'layers</b></span>'
+    f'<span>Mean Strength: <b>{_MEAN_STRENGTH}/100</b></span>'
+    f'<span>Last formal verification: <b>'
+    f'{_last_vrf_s}</b></span>'
+    f'</div></div>')
+html = re.sub(r'<div class="status-bar".*?</div></div>',
+              lambda _mm: _status20, html, count=1, flags=re.S)
+assert _status20 in html, "C20-STATUS: replacement failed"
+# (_last_vrf_text: the Cycle 19 derivation variable — reuse it.)
+
+# 21.3 Universe toolbar + stage + legend + labels section.
+_fields_order = []
+for _t in m["theorems"]:
+    if _t["field"] not in _fields_order:
+        _fields_order.append(_t["field"])
+_field_opts = "".join(
+    f'<option value="{_f}">{_f.replace("&", "&amp;")}</option>'
+    for _f in _fields_order)
+_buckets_present = []
+for _t in m["theorems"]:
+    _b = _el.TECHNIQUE_BUCKET[_t["legacy_id"]]
+    if _b not in _buckets_present:
+        _buckets_present.append(_b)
+_bucket_opts = "".join(f'<option value="{_b}">{_b}</option>'
+                       for _b in _buckets_present)
+_toolbar20 = (
+    '<div class="graph-toolbar">\n'
+    '          <span class="graph-search">'
+    '<input type="search" id="graph-search" '
+    'placeholder="Search theorems, people, ideas…" '
+    'aria-label="Search the graph" /></span>\n'
+    f'          <select id="filter-field" aria-label="Filter by '
+    f'area of maths">\n            <option value="all">All '
+    f'areas</option>\n            {_field_opts}\n          </select>\n'
+    f'          <select id="filter-technique" aria-label="Filter '
+    f'by proof technique">\n            <option value="all">Any '
+    f'technique</option>\n            {_bucket_opts}\n          '
+    f'</select>\n'
+    '          <select id="filter-strength" aria-label="Filter '
+    'by evidence strength">\n'
+    '            <option value="all">Any evidence strength</option>\n'
+    '            <option value="ge60">Strength ≥ 60</option>\n'
+    '            <option value="ge75">Strength ≥ 75</option>\n'
+    '            <option value="ge90">Strength ≥ 90</option>\n'
+    '            <option value="hasl5">Has computational checks '
+    '(L5)</option>\n'
+    '            <option value="hasl4">Has independent '
+    're-verification (L4)</option>\n'
+    '          </select>\n'
+    '          <select id="filter-formal" aria-label="Filter by '
+    'formalisation status">\n'
+    '            <option value="all">Any formalisation '
+    'status</option>\n'
+    '            <option value="lean">Lean verified</option>\n'
+    '            <option value="zeroaxiom">Zero-axiom '
+    'constructive</option>\n'
+    '            <option value="queued">Formalisation '
+    'queued</option>\n'
+    '          </select>\n'
+    '          <select id="filter-depth" aria-label="Filter by '
+    'foundational depth">\n'
+    '            <option value="all">Any foundational '
+    'depth</option>\n'
+    '            <option value="d1">Depth 1</option>\n'
+    '            <option value="d2">Depth 2</option>\n'
+    '            <option value="d3p">Depth 3+</option>\n'
+    '          </select>\n'
+    '          <button id="zoom-in" aria-label="Zoom in">'
+    '+ Zoom</button>\n'
+    '          <button id="zoom-out" aria-label="Zoom out">'
+    '− Zoom</button>\n'
+    '          <button id="zoom-reset">Reset view</button>\n'
+    '          <button id="pin-tree" disabled>Pin proof '
+    'tree</button>\n'
+    '          <span class="graph-count" id="graph-count" '
+    'aria-live="polite"></span>\n'
+    '        </div>\n        ')
+patch_block(r'<div class="graph-toolbar">',
+            '<div id="chain-banner"',
+            _toolbar20, "C20-TOOLBAR")
+patch_once('<svg id="graph-svg" viewBox="0 0 900 520" role="img" '
+           'aria-label="Knowledge graph of proven theorems and '
+           'the concepts they depend on"></svg>',
+           '<canvas id="graph-canvas" role="img" '
+           'aria-label="Knowledge graph of proven theorems and '
+           'the concepts they depend on"></canvas>\n'
+           '          <div id="graph-mirror" class="sr-only" '
+           'role="list" aria-label="Graph nodes (keyboard '
+           'accessible list)"></div>',
+           "C20-STAGE")
+patch_once('<div id="node-preview" class="hidden">',
+           '<div id="graph-preview" class="hidden">',
+           "C20-PREVIEW-ID")
+patch_once('        <div class="graph-legend">\n'
+           '          <span><i style="background:var(--cyan)"></i>'
+           'Established proven result</span>\n'
+           '          <span><i style="background:var(--silver)">'
+           '</i>Supporting idea / definition</span>\n'
+           '          <span>Line label = the real relationship'
+           '</span>\n        </div>',
+           '        <div class="pin-path" id="pin-path"></div>\n'
+           '        <div class="graph-legend">\n'
+           '          <span><i style="background:var(--cyan)"></i>'
+           'Established proven result</span>\n'
+           '          <span><i style="background:var(--amber)"></i>'
+           'Under challenge (not counted as Established)</span>\n'
+           '          <span><i style="background:var(--silver)">'
+           '</i>Supporting idea / definition</span>\n'
+           '          <span class="legend-cone-prereq">Bright '
+           'cone = prerequisites (what it rests on)</span>\n'
+           '          <span class="legend-cone-dep">Pale cone = '
+           'dependents (what rests on it)</span>\n'
+           '          <span>Edge labels appear on hover, when a '
+           'chain is highlighted, or when zoomed in</span>\n'
+           '        </div>',
+           "C20-LEGEND")
+patch_block(r'<aside class="side-panel" id="node-panel"',
+            '</aside>',
+            '<aside class="side-panel" id="node-panel" '
+            'aria-live="polite">\n'
+            '        <div id="inspector"></div>\n'
+            '        <div id="edge-info" class="hidden">'
+            '<div class="ei-title" id="ei-title"></div>'
+            '<div class="ei-rel" id="ei-rel"></div>'
+            '<div class="ei-src" id="ei-src"></div></div>\n'
+            '      ',
+            "C20-PANEL")
+# "How to read the checking labels" — six-layer copy, numbers
+# derived from _STATS (R19 recomputes).
+_l4_empty = sum(1 for s in _STATS.values()
+                if s["layers"]["L4"]["status"] != "present")
+_strengths = sorted({s["strength"] for s in _STATS.values()})
+_labels20 = (
+    '<h3 class="block">How to read the checking labels</h3>\n'
+    '    <div class="grid-2">\n'
+    '      <div class="prose">\n'
+    '        <p><strong>Proved is not one single thing.</strong> '
+    'Every result here carries <strong>six separate evidence '
+    'layers</strong>, never merged into one green tick: '
+    '<strong>L1</strong> a classical proof in the literature '
+    '(at least two independent sources), <strong>L2</strong> a '
+    'structured modern proof you can read step by step, '
+    '<strong>L3</strong> machine verification in Lean, '
+    '<strong>L4</strong> independent re-verification by someone '
+    'else, <strong>L5</strong> computational checks on concrete '
+    'instances, and <strong>L6</strong> an open challenge log '
+    'where anyone can dispute the proof. A theorem only glows '
+    'as Established when L1, L2 and L3 are all present and no '
+    'critical challenge is open.</p>\n'
+    '      </div>\n'
+    '      <div class="prose">\n'
+    f'        <p><strong>The gaps are shown, not hidden.</strong> '
+    f'Right now every theorem scores '
+    f'{" or ".join(str(s) for s in _strengths)} out of 100, and '
+    f'L4 is empty for {_l4_empty} of {len(_STATS)} theorems: '
+    f'nobody independent has re-verified this collection yet. '
+    f'That is exactly why the subtitle does not yet say “human '
+    f'checked” — and why every proof page carries an '
+    f'“Offer independent verification” button. AI help is '
+    f'scored separately too: discovering, formalising and '
+    f'verifying are three different achievements, and MATHNET '
+    f'never presents one as another.</p>\n'
+    '      </div>\n'
+    '    </div>\n'
+    '    <div class="ask-box" id="ask-box">\n'
+    '      <h3 class="block" style="margin-top:0">Ask MATHNET</h3>\n'
+    '      <p class="prose">Answers are computed from the '
+    'recorded graph only — no generation, no guessing. Every '
+    'answer names the records it came from.</p>\n'
+    '      <div class="ask-row">\n'
+    '        <input type="text" id="ask-input" '
+    'placeholder="e.g. What does the Fundamental Theorem of '
+    'Arithmetic depend on?" aria-label="Ask MATHNET a question '
+    'about the recorded graph" />\n'
+    '        <button class="btn" id="ask-btn">Ask</button>\n'
+    '      </div>\n'
+    '      <div class="ask-examples">\n'
+    '        <button data-ask-example="Explain Cantor\'s '
+    'Theorem at level 1">Explain Cantor\'s Theorem at level 1'
+    '</button>\n'
+    '        <button data-ask-example="Shortest path from '
+    'Pythagoras to the Fundamental Theorem of Arithmetic">'
+    'Shortest path: Pythagoras → FTA</button>\n'
+    '        <button data-ask-example="What does the '
+    'Fundamental Theorem of Arithmetic depend on?">What does '
+    'FTA depend on?</button>\n'
+    '        <button data-ask-example="Which theorems are '
+    'most foundational?">Most foundational?</button>\n'
+    '        <button data-ask-example="Which theorems have '
+    'the weakest evidence?">Weakest evidence?</button>\n'
+    '        <button data-ask-example="Which theorems are '
+    'zero-axiom?">Zero-axiom proofs?</button>\n'
+    '        <button data-ask-example="What are the '
+    'highest-value missing theorems?">Highest-value missing '
+    'theorems?</button>\n'
+    '      </div>\n'
+    '      <div class="ask-answer" id="ask-answer" '
+    'aria-live="polite"></div>\n'
+    '    </div>\n  ')
+patch_block(r'<h3 class="block">How to read the checking labels</h3>',
+            '</section>',
+            _labels20, "C20-LABELS")
+
+# 21.4 Graph JS replacement.
+_layout = _graph_layout.compute_layout(m)
+_layout_js = json.dumps(_layout, ensure_ascii=False)
+_graph_js = (_HERE / "graph_v2.js").read_text(encoding="utf-8")
+patch_block(r"/\* =+ GRAPH =+ \*/",
+            "/* ================= EXPLORE CARDS ================= */",
+            _graph_block(_layout_js, _graph_js) + "\n\n",
+            "C20-GRAPH")
+
+# 21.5 Detail replacement + widgets.
+_widgets_js = (_HERE / "widgets.js").read_text(encoding="utf-8")
+_detail_js = (_HERE / "detail_v20.js").read_text(encoding="utf-8")
+patch_block(r"function openDetail\(id, origin\)\{",
+            "/* ================= JOURNEY ================= */",
+            _widgets_js + "\n" + _detail_js + "\n\n",
+            "C20-DETAIL")
+
+# 21.6 Explore card strength line.
+patch_once("'<p class=\"meta\">'+p.mnId+' · '+p.source+'<br>Author: '+p.author+' · '+p.when+'</p>'+",
+           "'<p class=\"meta\">'+p.mnId+' · '+p.source+'<br>Author: '+p.author+' · '+p.when+'<br>Evidence Strength '+p.strength+'/100 · Layer Depth '+p.depth+' of 6</p>'+",
+           "C20-EXPLORE-STRENGTH")
+
+# 21.7 Journey: Level 4 entry + guided paths.
+# (The n=4 LEVELS entry was inserted at step 5b,
+# before the step-6 visit derivation.)
+patch_once("Proof Journey — Levels 1 to 3",
+           "Proof Journey — Levels 0 to 4", "C20-JOURNEY-H")
+def _path_step_html(_s, _i):
+    _node = _s.get("node", "")
+    _thm = next((t for t in m["theorems"]
+                 if t["id"] == _node or t["legacy_id"] == _node),
+                None)
+    _cpt = next((c for c in m["concepts"] if c["id"] == _node),
+                None)
+    if _thm is not None:
+        _head = (f'<button class="tl-link" data-path-goto="'
+                 f'{_thm["legacy_id"]}">'
+                 f'{_esc(_thm["title"].split(" — ")[0])}</button>')
+    elif _cpt is not None:
+        _head = (f'<strong>{_esc(_cpt["label"])}</strong> '
+                 f'<span class="src-party">({_esc(_cpt["sub"])})'
+                 f'</span>')
+    else:
+        _head = f'<strong>{_esc(_node)}</strong>'
+    _prf = _s.get("proof", "")
+    _prf_txt = (f' <span class="src-party">via {_prf}</span>'
+                if _prf else "")
+    _link_txt = (' <span class="src-party path-motivates">'
+                 'motivating link (not a dependency edge)</span>'
+                 if _s.get("link") == "motivates" else "")
+    return (f'<li class="path-step" data-step-index="{_i}">'
+            f'<span class="path-num">{_i + 1}</span>'
+            f'<div class="path-step-body">{_head}{_prf_txt}'
+            f'{_link_txt}'
+            f'<p>{_esc(_s.get("note", ""))}</p></div></li>')
+_gp_html = ['<h3 class="block">Guided paths</h3>']
+for _g in m.get("guided_paths", []):
+    _gp_html.append(
+        f'<div class="guided-path" id="path-{_g["id"]}" '
+        f'data-step-count="{len(_g["steps"])}">'
+        f'<p class="field">{_g["id"]} · guided path</p>'
+        f'<h3>{_esc(_g["title"])}</h3>'
+        f'<p class="prose">{_esc(_g["lede"])}</p>'
+        f'<div class="path-stepper" data-path-stepper="'
+        f'path-{_g["id"]}">'
+        '<button class="btn ghost small" data-path-step="-1" '
+        'disabled>Previous step</button>'
+        f'<span class="path-step-status" aria-live="polite">'
+        f'Step 1 of {len(_g["steps"])}</span>'
+        '<button class="btn ghost small" data-path-step="1">'
+        'Next step</button></div>'
+        '<ol class="path-steps" data-path-steps>'
+        + "".join(_path_step_html(_s, _i)
+                  for _i, _s in enumerate(_g["steps"]))
+        + '</ol>')
+    for _b in _g.get("branches", []):
+        _gp_html.append(
+            f'<div class="path-branch">'
+            f'<h4 class="sub-block">{_esc(_b["title"])}</h4>'
+            f'<p class="prose">{_esc(_b["note"])}</p>'
+            '<ol class="path-steps">'
+            + "".join(_path_step_html(_s, _i)
+                      for _i, _s in enumerate(_b["steps"]))
+            + '</ol></div>')
+    _gp_html.append(
+        f'<p class="prose">{_esc(_g["closing"])}</p></div>')
+patch_once('<div id="levels"></div>',
+           '<div id="levels"></div>\n    ' + "\n    ".join(_gp_html),
+           "C20-GUIDED-PATHS")
+
+# 21.8 Lean Centre queue (appended to view-lean).
+_queue_rows = []
+for _t in m["theorems"]:
+    _main_t = next(p for p in m["proofs"]
+                   if p["theorem_id"] == _t["id"]
+                   and p["route_class"] == "main")
+    _fs = [_f for _f in m["formal_proofs"]
+           if _f.get("proof_id") == _main_t["id"]]
+    if not _fs:
+        _f0 = next((f for f in m["formal_proofs"]
+                    if f["id"] == _main_t.get("formalisation")),
+                   None)
+        _fs = [_f0] if _f0 is not None else []
+    if not _fs:
+        _queue_rows.append(
+            f'<tr class="queue-row"><td>{_esc(_t["title"].split(" — ")[0])}</td>'
+            f'<td colspan="4">Formalisation queued</td></tr>')
+        continue
+    for _f in _fs:
+        _ax = _f.get("axioms_used") or []
+        _ax_txt = (", ".join(_ax) if _ax else "none (zero-axiom)")
+        _state = ("Zero-axiom constructive" if not _ax
+                  else "Lean verified")
+        _runs = [v for v in m["verification_runs"]
+                 if v.get("formal_proof_id") == _f["id"]]
+        _latest = _runs[-1] if _runs else None
+        _run_txt = (f'{_latest["id"]} · '
+                    f'{(_latest.get("timestamp") or "")[:10]}'
+                    if _latest else "no run on record")
+        _queue_rows.append(
+            f'<tr class="queue-row"><td><button class="tl-link" '
+            f'data-queue-goto="{_t["legacy_id"]}">'
+            f'{_esc(_t["title"].split(" — ")[0])}</button></td>'
+            f'<td><code>{_esc(_f["mathlib_declaration"])}</code><br>'
+            f'<span class="src-party">'
+            f'{"Lean core · " if _is_lean_core(_f) else ""}'
+            f'{_esc(_f["id"])} · '
+            f'{_esc(_f["mathlib_file"])}:{_f["mathlib_line"]}'
+            f'</span></td>'
+            f'<td>{_esc(_ax_txt)}</td><td>{_esc(_run_txt)}</td>'
+            f'<td>{_state}<br><a href="{_github_url(_f)}" '
+            f'target="_blank" rel="noopener">View in Lean</a> · '
+            f'<a href="{_docs_url(_f)}" target="_blank" '
+            f'rel="noopener">Docs</a></td></tr>')
+_tq_rows = "".join(
+    f'<tr><td>{_e["rank"]}</td><td>{_esc(_e["title"])}</td>'
+    f'<td>{_esc(_tq_decl_text(_e))}</td>'
+    f'<td>{_esc(_tq_unlocks_text(_e))}</td></tr>'
+    for _e in _tq_entries)
+_queue_html = (
+    '<h3 class="block">Formalisation queue — every theorem, '
+    'its declaration, its latest run</h3>'
+    '<div class="prose" style="max-width:760px"><p>One row per '
+    'theorem in the collection. “View in Lean” opens the exact '
+    'declaration at the pinned revision MATHNET verified '
+    'against (Mathlib fc4f59e…; Lean core declarations at '
+    'toolchain commit 611c117b…); “Docs” opens its '
+    'documentation page.</p></div>'
+    '<table class="queue-table"><thead><tr><th>Theorem</th>'
+    '<th>Declaration</th><th>Axioms</th>'
+    '<th>Latest run</th><th>State</th></tr></thead><tbody>'
+    + "".join(_queue_rows) + '</tbody></table>'
+    '<h3 class="block">Admission queue — highest-value missing '
+    'theorems</h3>'
+    '<div class="prose" style="max-width:760px"><p>The ranked '
+    'queue of theorems MATHNET does not yet host, ordered by '
+    'what each would unlock. Nothing here is claimed as '
+    'proven by MATHNET until it passes the full admission '
+    'checklist.</p></div>'
+    '<table class="queue-table"><thead><tr><th>#</th>'
+    '<th>Theorem</th><th>Candidate declaration</th>'
+    '<th>Unlocks</th></tr></thead><tbody>'
+    + _tq_rows + '</tbody></table>')
+patch_once('<h3 class="block">What a Lean tick does — and '
+           'doesn\'t — mean</h3>',
+           _queue_html + '\n    <h3 class="block">What a Lean '
+           'tick does — and doesn\'t — mean</h3>',
+           "C20-LEAN-QUEUE")
+
+# 21.9 Contribute view + nav tab + hash regex.
+patch_once("#view=(universe|explore|journey|lean|lab|ai)",
+           "#view=(universe|explore|journey|lean|lab|ai|contribute)",
+           "C20-HASH-CONTRIBUTE")
+# Nav tab (anchor: the AI tab button added in Cycle 19):
+patch_once('<button class="tab" role="tab" aria-selected="false" '
+           'data-view="ai">AI/SI Breakthroughs</button>',
+           '<button class="tab" role="tab" aria-selected="false" '
+           'data-view="ai">AI/SI Breakthroughs</button>\n'
+           '    <button class="tab" role="tab" '
+           'aria-selected="false" data-view="contribute">'
+           'Contribute</button>',
+           "C20-NAV-CONTRIBUTE")
+patch_once("Proof Journey · Levels 1–3",
+           "Proof Journey · Levels 0–4", "C20-NAV-JOURNEY")
+# Section HTML (built from WS-C contribution-copy.md content;
+# standards paragraph verbatim; 4 templates with data-copy;
+# pipeline states; honest channel note). Anchored before the
+# DETAIL view section.
+def _contrib_card(_cid, _title, _desc, _template):
+    return (f'<div class="contrib-card" id="contrib-{_cid}">'
+            f'<h3>{_title}</h3><p>{_desc}</p>'
+            f'<pre id="tmpl-{_cid}">{_esc(_template)}</pre>'
+            f'<button class="copy-btn" data-copy="tmpl-{_cid}">'
+            f'Copy template</button></div>')
+_contribute_html = (
+    '<!-- ============ CONTRIBUTE ============ -->\n'
+    '  <section class="view" id="view-contribute" '
+    'aria-label="Contribute to MATHNET">\n'
+    '    <h2 class="section">Contribute</h2>\n'
+    '    <p class="section-sub">MATHNET Contribution '
+    'Standards — High Bar, Public Trail.</p>\n'
+    '    <div class="prose" style="max-width:760px"><p>Anyone '
+    'may propose a theorem, submit an alternative proof, '
+    'challenge an existing proof, or offer independent '
+    're-verification. Every submission is evaluated against '
+    'the same non-negotiable bar: (1) ≥2 independent, '
+    'live-verifiable literature sources; (2) honest historical '
+    'attribution (or “unknown” plainly); (3) a machine-checked '
+    'formal proof in Lean 4 / Mathlib (or Isabelle/Coq) with '
+    'zero sorryAx and standard axioms only; and (4) complete '
+    'disclosure of any AI involvement. Conjectures, open '
+    'problems, and unrefereed personal preprints do not enter '
+    'the Established collection.</p></div>\n'
+    '    <h3 class="block">Four ways to contribute</h3>\n'
+    '    <div class="contrib-grid">\n'
+    + _contrib_card(
+        "propose", "Propose a theorem",
+        "A new established result for the collection, with its "
+        "sources and formalisation identified.",
+        "MATHNET — Propose Theorem\n"
+        "Statement:\n"
+        "Independent source 1 (URL):\n"
+        "Independent source 2 (URL):\n"
+        "Mathlib declaration + commit:\n"
+        "Proposed dependencies (MN-THM / concept ids):\n"
+        "Historical attribution (or \"unknown\"):\n"
+        "AI involvement disclosure:\n")
+    + _contrib_card(
+        "alt", "Submit an alternative proof",
+        "A genuinely distinct route to a theorem already in "
+        "the collection. Alternatives keep their own ancestry "
+        "and evidence.",
+        "MATHNET — Submit Alternative Proof\n"
+        "Target theorem (MN-THM id):\n"
+        "What makes this route distinct:\n"
+        "Literature source (URL):\n"
+        "Step-by-step outline:\n"
+        "AI involvement disclosure:\n")
+    + _contrib_card(
+        "challenge", "Challenge a proof",
+        "A specific logical gap or counterexample, pinned to "
+        "an exact step. A filed challenge moves the theorem "
+        "to amber UNDER CHALLENGE until resolved.",
+        "MATHNET — Challenge a Proof\n"
+        "Target (MN-THM / MN-PRF id):\n"
+        "Exact step or line challenged:\n"
+        "The specific logical gap or counterexample:\n"
+        "AI involvement disclosure:\n")
+    + _contrib_card(
+        "verify", "Offer independent verification",
+        "The collection's biggest open gap: L4 is empty for "
+        "every theorem. An independent re-run or a second "
+        "proof assistant fills it.",
+        "MATHNET — Offer Independent Verification\n"
+        "Target formal proof (MN-FML id):\n"
+        "Verifier identity:\n"
+        "Toolchain / second proof assistant used:\n"
+        "Machine log or file (attach):\n"
+        "AI involvement disclosure:\n")
+    + '    </div>\n'
+    '    <h3 class="block">How a submission travels</h3>\n'
+    '    <ul class="pipeline-states">\n'
+    '      <li><b>PROPOSED</b> — Initial submission logged; '
+    'never shown in Established counts or the cyan graph.</li>\n'
+    '      <li><b>UNDER_REVIEW</b> — Sources and statement '
+    'checked against the Two-Source Rule and scope rules.</li>\n'
+    '      <li><b>EVIDENCE_BUILDING</b> — Lean 4 formalisation '
+    '(L3), computational checks (L5), and ancestry wiring in '
+    'progress.</li>\n'
+    '      <li><b>ESTABLISHED</b> — Generator-enforced gate '
+    'passed (L1 + L2 + L3 green, open_critical_challenges == '
+    '0); earns the cyan glow.</li>\n'
+    '      <li class="amber-state"><b>UNDER_CHALLENGE</b> — '
+    'Open critical challenge filed in L6; theorem shifts to '
+    'amber warning state until resolved.</li>\n'
+    '      <li><b>REJECTED</b> — Fails the bar; reason '
+    'recorded permanently (no silent deletion).</li>\n'
+    '    </ul>\n'
+    '    <div class="prose" style="max-width:760px"><p>'
+    '<strong>Submitting today:</strong> copy a template above '
+    'and fill it in. MATHNET’s public submission channel '
+    'opens with its public repository — until then nothing is '
+    'lost by preparing your submission now, and every '
+    'submission is judged against the standards above '
+    'whenever it arrives.</p></div>\n'
+    '  </section>\n\n  ')
+patch_once('<!-- ============ DETAIL ============ -->',
+           _contribute_html + '\n  <!-- ============ DETAIL '
+           '============ -->',
+           "C20-CONTRIBUTE-VIEW")
+# 21.10 Query engine embed + theme toggle wiring.
+_theme_js = (
+    "(function(){var b=document.getElementById('theme-toggle');"
+    "if(!b)return;function label(){b.textContent="
+    "document.documentElement.getAttribute('data-theme')"
+    "==='light'?'Dark mode':'Light mode';}label();"
+    "b.addEventListener('click',function(){var cur="
+    "document.documentElement.getAttribute('data-theme')"
+    "==='light'?'dark':'light';"
+    "document.documentElement.setAttribute('data-theme',cur);"
+    "try{localStorage.setItem('mathnet-theme',cur);}catch(e){}"
+    "label();if(window.MathnetGraph)MathnetGraph.redraw();});})();")
+_query_js = (_HERE / "query_engine.js").read_text(encoding="utf-8")
+_query_ui = (_HERE / "query_ui.js").read_text(encoding="utf-8")
+# _tq_entries was loaded in the Cycle 20 header (PART 1).
+patch_once("labFilter();",
+           "labFilter();\nvar TARGET_QUEUE = "
+           + json.dumps(_tq_entries, ensure_ascii=False)
+           + ";\n" + _query_js + "\n" + _query_ui + "\n"
+           + _theme_js,
+           "C20-QUERY-EMBED")
+# Guided-path + queue button wiring (data-path-goto /
+# data-queue-goto → openDetail with the right origin):
+patch_once("labFilter();\nvar TARGET_QUEUE",
+           "document.querySelectorAll('[data-path-goto]')"
+           ".forEach(function(b){b.addEventListener('click',"
+           "function(){openDetail(b.getAttribute("
+           "'data-path-goto'),'journey');});});\n"
+           "document.querySelectorAll('[data-queue-goto]')"
+           ".forEach(function(b){b.addEventListener('click',"
+           "function(){openDetail(b.getAttribute("
+           "'data-queue-goto'),'lean');});});\n"
+           "/* C22-PATH-STEPPER-PURE-START */\n"
+           "function pathStepNext(current, dir, count){\n"
+           "  if (!count || count < 1) return 0;\n"
+           "  var next = current + dir;\n"
+           "  if (next < 0) return 0;\n"
+           "  if (next > count - 1) return count - 1;\n"
+           "  return next;\n"
+           "}\n"
+           "function pathStepLabel(current, count){\n"
+           "  if (!count || count < 1) return 'Step 0 of 0';\n"
+           "  return 'Step ' + (current + 1) + ' of ' + count;\n"
+           "}\n"
+           "/* C22-PATH-STEPPER-PURE-END */\n"
+           "function initPathSteppers(){\n"
+           "  document.querySelectorAll('.guided-path[data-step-count]')"
+           ".forEach(function(path){\n"
+           "    var steps = path.querySelectorAll('[data-path-steps] > li');\n"
+           "    var prev = path.querySelector('[data-path-step=\"-1\"]');\n"
+           "    var next = path.querySelector('[data-path-step=\"1\"]');\n"
+           "    var status = path.querySelector('.path-step-status');\n"
+           "    var current = 0;\n"
+           "    function render(scroll){\n"
+           "      steps.forEach(function(li, i){\n"
+           "        li.classList.toggle('path-step-current', i === current);\n"
+           "      });\n"
+           "      if (status) status.textContent = "
+           "pathStepLabel(current, steps.length);\n"
+           "      if (prev) prev.disabled = current <= 0;\n"
+           "      if (next) next.disabled = current >= steps.length - 1;\n"
+           "      if (scroll && steps[current]) "
+           "steps[current].scrollIntoView({block:'nearest'});\n"
+           "    }\n"
+           "    if (prev) prev.addEventListener('click', function(){\n"
+           "      current = pathStepNext(current, -1, steps.length); "
+           "render(true); });\n"
+           "    if (next) next.addEventListener('click', function(){\n"
+           "      current = pathStepNext(current, 1, steps.length); "
+           "render(true); });\n"
+           "    render(false);\n"
+           "  });\n"
+           "}\n"
+           "initPathSteppers();\n"
+           "labFilter();\nvar TARGET_QUEUE",
+           "C20-PATH-QUEUE-WIRING")
+
+# 21.1b Theme toggle button in the header.
+patch_once('<p class="subtitle">The Mathematical Intelligence '
+           'Network</p></div></div>',
+           '<p class="subtitle">The Mathematical Intelligence '
+           'Network</p></div><button class="theme-toggle" '
+           'id="theme-toggle" aria-label="Toggle light/dark '
+           'theme">Light mode</button></div>',
+           "C20-THEME-BUTTON")
+
+# ---- 22. Cycle 21 Part A: deep links + journey copy ----
+# 22.1 Hash scheme: #proof= accepts the legacy slug AND the
+# MN-THM id (any case); #lab=/#ai= ids normalise case. The pure
+# parser/resolver/serializers sit between C21-HASH-PURE markers
+# so R25 can extract and Node-test the shipped code itself.
+# Navigation still updates the hash via history.replaceState
+# (setHash); graph selection does so in graph_wiring.js.
+patch_once(
+    "/* Pure hash parser: #proof=<legacyId> -> a proof page;\n"
+    "   #view=<tab> -> a tab; anything else -> null (home). */\n"
+    "function parseHash(h){\n"
+    "  if (!h || h === '#') return null;\n"
+    "  var m = /^#proof=([a-z0-9-]+)$/.exec(h);\n"
+    "  if (m) return {view:'detail', proof:m[1]};\n"
+    "  m = /^#view=(universe|explore|journey|lean|lab|ai|contribute)$/.exec(h);\n"
+    "  if (m) return {view:m[1], proof:null};\n"
+    "  m = /^#lab=(RL-\\d{3})$/.exec(h);\n"
+    "  if (m) return {view:'lab', proof:null, item:'lab-' + m[1], hash:'#lab=' + m[1]};\n"
+    "  m = /^#ai=(AI-\\d{3})$/.exec(h);\n"
+    "  if (m) return {view:'ai', proof:null, item:'ai-' + m[1], hash:'#ai=' + m[1]};\n"
+    "  return null;\n"
+    "}",
+    "/* C21-HASH-PURE-START */\n"
+    "/* Pure hash parser (Cycle 21): #proof=<slug> or an\n"
+    "   MN-THM id -> a proof page; #view=<tab> -> a tab;\n"
+    "   #lab=<item> / #ai=<item> -> a view + item; anything\n"
+    "   else -> null (home). Ids are case-insensitive and\n"
+    "   normalised. (Item ids stay out of this comment: R17/\n"
+    "   R18 segregation scans the whole page.) */\n"
+    "function parseHash(h){\n"
+    "  if (!h || h === '#') return null;\n"
+    "  var m = /^#proof=([a-z0-9-]+)$/i.exec(h);\n"
+    "  if (m) return {view:'detail', proofRef:m[1]};\n"
+    "  m = /^#view=(universe|explore|journey|lean|lab|ai|contribute)$/i.exec(h);\n"
+    "  if (m) return {view:m[1].toLowerCase(), proof:null};\n"
+    "  m = /^#lab=(RL-\\d{3})$/i.exec(h);\n"
+    "  if (m){ var rl = m[1].toUpperCase();\n"
+    "    return {view:'lab', proof:null, item:'lab-' + rl, hash:'#lab=' + rl}; }\n"
+    "  m = /^#ai=(AI-\\d{3})$/i.exec(h);\n"
+    "  if (m){ var ai = m[1].toUpperCase();\n"
+    "    return {view:'ai', proof:null, item:'ai-' + ai, hash:'#ai=' + ai}; }\n"
+    "  return null;\n"
+    "}\n"
+    "/* Resolve a #proof= reference (legacy slug or MN-THM id,\n"
+    "   any case) to the legacy proof id, or null. */\n"
+    "function resolveProofRef(ref, proofs){\n"
+    "  if (!ref) return null;\n"
+    "  var r = String(ref).toLowerCase();\n"
+    "  for (var i = 0; i < proofs.length; i++){\n"
+    "    if (proofs[i].id.toLowerCase() === r) return proofs[i].id;\n"
+    "    if (proofs[i].mnId && proofs[i].mnId.toLowerCase() === r)\n"
+    "      return proofs[i].id;\n"
+    "  }\n"
+    "  return null;\n"
+    "}\n"
+    "function hashForProof(id){ return '#proof=' + id; }\n"
+    "function hashForView(name){ return '#view=' + name; }\n"
+    "function hashForItem(kind, id){ return '#' + kind + '=' + id; }\n"
+    "/* C21-HASH-PURE-END */",
+    "C21-HASH-PARSE")
+patch_once(
+    "  if (r.view === 'detail'){\n"
+    "    var known = false;\n"
+    "    PROOFS.forEach(function(p){ if (p.id === r.proof) known = true; });\n"
+    "    if (known){ openDetail(r.proof, 'explore'); return; }\n"
+    "    showView('universe'); return;\n"
+    "  }",
+    "  if (r.view === 'detail'){\n"
+    "    var pid = resolveProofRef(r.proofRef, PROOFS);\n"
+    "    if (pid){ openDetail(pid, 'explore'); return; }\n"
+    "    showView('universe'); return;\n"
+    "  }",
+    "C21-HASH-APPLY")
+# 22.2 Journey copy: the five-level per-proof journey is
+# Levels 0-4; the maturity ladder keeps its accurate 1-4 label.
+patch_once("Maths maturity isn't one score.",
+           "Every proof page climbs five levels, 0 to 4 — "
+           "from intuition to Lean code. The maturity ladder "
+           "on this page has four stages, 1 to 4. Maths "
+           "maturity isn't one score.",
+           "C21-LADDER-COPY")
+patch_once('<div id="levels"></div>',
+           '<h3 class="block">Maturity ladder — Levels 1 to 4</h3>\n'
+           '    <div id="levels"></div>',
+           "C21-LADDER-HEADING")
+
+open(_HERE / (OUT + ".tmp"), "w").write(html)
+print(f"WROTE {OUT}.tmp ({len(html.encode('utf-8'))} bytes; {len(html)} chars)")
+print("Checks:")
+print("  MN ids present:", sum(1 for t in m['theorems'] if t['id'] in html), f"/ {len(m['theorems'])}")
+print("  theorem->theorem edge present:", '"from": "sqrt2", "to": "pythagoras"' in html)
+_banned = {p: len(re.findall(p, html, re.I)) for p in
+           (r"\bNQE\b", r"Theorem\s+8\.7\b", r"Jensen\s+stability",
+            r"Theorem\s+8(?![.\d])", r"Nonlinear\s+Quantum\s+Extensions",
+            r"\bThm\.?\s*8\.7\b")}
+print("  quarantine regex counts (must be 0):", _banned)
+print("  back-nav fix present:", "detailOrigin" in html and "Back to Graph" in html)
+print("  detailOrigin occurrences:", html.count("detailOrigin"))
+
+# ---- 13. Generated-HTML test suite (MN-BL-02, Cycle 4) ----
+# A generator regression in the HTML users actually see must fail the
+# build, not ship silently. Run test_prototype.py on the just-written
+# TEMP output; only on PASS is it moved into place as the shipped
+# output. A failure leaves the previous shipped output untouched and
+# removes the broken temp file — a broken build never sits on disk
+# as if shipped. (CI / pre-commit wiring is a future item, MN-BL-13,
+# not claimed done.)
+import subprocess as _subprocess
+# Cycle 12: run the suite from this file's directory, so the
+# generator works from ANY working directory (CI runs it from the
+# repo root, where a bare "test_prototype.py" would not resolve).
+_suite = _subprocess.run([sys.executable, "test_prototype.py", OUT + ".tmp"],
+                         capture_output=True, text=True, cwd=str(_HERE))
+print(_suite.stdout, end="")
+if _suite.returncode != 0:
+    print(_suite.stderr, end="", file=sys.stderr)
+    try:
+        os.remove(_HERE / (OUT + ".tmp"))
+    except OSError:
+        pass
+    print("GENERATOR FAIL: generated-HTML test suite (MN-BL-02) failed — broken output NOT shipped; previous output untouched.")
+    sys.exit(1)
+os.replace(_HERE / (OUT + ".tmp"), _HERE / OUT)
+print(f"SHIPPED {OUT}")
+print("Generated-HTML test suite (MN-BL-02) PASS on generated output.")
