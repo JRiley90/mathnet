@@ -179,3 +179,50 @@ plain-words confirmation from Jake (recorded as pending in audit §20).
   only; the workflow file update (v14→v15 refs) is a pending upload,
   recorded in cycle-15-log.md — it is NOT yet pushed, and no CI run
   exists for this cycle yet.
+
+## Cycle 16 (6 Dec 2026) — Fermat's Little Theorem + live-page fixes + interactivity
+- **Fermat's Little Theorem (MN-THM-000008):** `ZMod.pow_card_sub_one_eq_one`
+  (Mathlib/FieldTheory/Finite/Basic.lean:579), pipeline PASS (26 checks),
+  MN-VRF-000010 minted. Counts now: 8 theorems, 16 proofs,
+  9 formal proofs, 10 verification runs, 17 dependencies (5 theorem→theorem),
+  26 sources, 9 contributors. Chain 92 -> 104.
+  (Pre-upload fix per Gemini Cycle 17 verdict, 6 Dec 2026 ~02:47am:
+  MN-CON-000009 deduplicated to MN-CON-000003 — 8 contributors,
+  chain 92 -> 103, test_model 313 PASS.)
+- **Live-page fixes (the v15 page said "Four records" / "four classical
+  theorems" / "the five checks" beside a 7-theorem footer):** the hero
+  tagline + pill and the whole Lean Centre (section-sub, replay paragraph,
+  "VerifyClassics.lean — the N checks" headings, "What this means",
+  Run-date ver-box, Axiom-audit headings + code) are now derived in the
+  generator — counts from the model, the VerifyClassics examples from the
+  Lean file on disk, the axiom audit from the latest run record. New R12
+  asserts it (old v15 fails R12).
+- **Graph re-spaced:** the v15 layout had the sqrt2 label + sub sitting
+  on the bezout node circle (2 label problems) and 3 edge-label problems.
+  New layout (rows 170/300/430, 8 theorems) + 6 EDGE_POS retunes/new
+  entries. Verified 0 label problems and 0 edge-label overlaps with
+  real font metrics (cycle16-work/verify_layout.py) and by new R13
+  (conservative char-width estimates, no PIL). Known accepted residual:
+  the sqrt2->fta line still passes through the bezout circle — the line
+  is drawn before the nodes, so the circle covers it.
+- **Interactivity (Jake's ask):** node hover preview (name, plain-English
+  summary, proof-record count from a new `proofCount` on PROOFS), click
+  highlights the full dependency chain (prerequisites + dependents,
+  transitive, via a standalone `dependencyChain` function) and dims the
+  rest, edge click shows the relationship + source (EDGES entries now
+  carry source title + relationship value as elements 6/7), theorem
+  nodes draggable (layout holds until reload). New R14 asserts the
+  data/handlers are present; cycle16-break-scripts/break_interactivity.py
+  runs the emitted dependencyChain in node against the real emitted
+  EDGES/PROOFS data (6 chains exact). No headless browser exists on
+  this VM, so no DOM interaction test was possible — recorded honestly.
+- **Gemini Cycle 16 verdict notes (Step 1):** T13f validates
+  `relationship` on theorem→theorem edges only — recorded as new
+  backlog item MN-BL-16 (todo), not silently expanded. R11's
+  node-absent fallback is documented honestly in the code (acceptable,
+  no change).
+- **No-upload rule (Jake, 6 Dec 2026 ~01:25am):** NOTHING is pushed
+  until Gemini has verified the evidence pack. Cycle 16 is on disk
+  only; the workflow file update (v15→v16 refs) is a pending upload,
+  recorded in cycle-16-log.md — it is NOT yet pushed, and no CI run
+  exists for this cycle yet.

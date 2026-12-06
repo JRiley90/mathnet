@@ -74,6 +74,7 @@ class TestParseAxioms(unittest.TestCase):
             "'Nat.Prime.dvd_mul' depends on axioms: [propext, Classical.choice,\n"
             "Quot.sound]\n"
             "'Int.gcd_eq_gcd_ab' depends on axioms: [propext, Quot.sound]\n"
+            "'ZMod.pow_card_sub_one_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
         )
         result = parse_axioms(out)
         self.assertEqual(set(result), set(EXPECTED_DECLS))

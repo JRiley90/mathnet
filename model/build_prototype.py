@@ -8,7 +8,7 @@ as the template.
 
   python3 build_prototype.py
 
-Writes: generated-prototype-v15.html (next to this file)
+Writes: generated-prototype-v16.html (next to this file)
 Rules:
   * The model is the source of truth for PROOFS / CONCEPTS / EDGES / POS /
     SHORT_LABEL / LEVELS. The template HTML is never hand-edited.
@@ -61,7 +61,7 @@ Rules:
   * Cycle 15: POS keys are emitted with json.dumps (quoted strings) —
     the old unquoted emission shipped `euclid-lemma:{...}`, invalid
     JavaScript that broke the whole app UI in a browser; and the
-    output is v15 (Bézout's Identity admitted — seven theorems).
+    output is v16 (Fermat's Little Theorem admitted — eight theorems).
 """
 import datetime
 import hashlib
@@ -78,7 +78,7 @@ _HERE = Path(__file__).resolve().parent
 # so the generator works from ANY working directory.
 MODEL = str(_HERE / "mathnet-model-v1.json")
 TEMPLATE = str((_HERE / "../../../your_files/mathnet-mathematical-intelligence-network/mathnet-mathematical-intelligence-network.html").resolve())
-OUT = "generated-prototype-v15.html"
+OUT = "generated-prototype-v16.html"
 
 m = json.load(open(MODEL))
 html = open(TEMPLATE).read()
@@ -136,10 +136,15 @@ def proof_js(t):
     else:
         author = "Unknown" if t["author"] == "unknown" else str(t["author"])
     source = src_titles.get(t["publication_reference"][0], "") if t.get("publication_reference") else ""
+    # Cycle 16 (interactivity): how many proof records this theorem
+    # has — the hover preview shows it. Data-driven from the model:
+    # 1 (the main proof) + every alternative proof record.
+    _proof_count = 1 + len(alts)
     obj = {
         "id": t["legacy_id"],
         "mnId": t["id"],
         "title": t["title"],
+        "proofCount": _proof_count,
         "field": t["field"],  # display field — must match the filter <option> values exactly ("Number theory", "Geometry", "Algebra & series"); t["discipline"] is the lowercase taxonomy value and would break filtering
         "level": t["level"],
         "statement": t["informal_statement"],
@@ -231,12 +236,27 @@ EDGE_POS = {
     ("c-prime", "primes"): (0.5, -4, -10),
     ("c-div", "primes"): (0.45, -32, -6),
     ("c-div", "sqrt2"): (0.62, 34, -8),
-    ("c-contra", "sqrt2"): (0.5, 46, -4),
-    ("c-contra", "primes"): (0.40, 0, -14),
+    ("c-contra", "sqrt2"): (0.7, 46, -4),  # Cycle 16: retuned — was
+    # (0.5, 46, -4); label sat on the primes node in the new layout
+    ("c-contra", "primes"): (0.65, 0, -14),  # Cycle 16: retuned —
+    # was (0.40, 0, -14); label sat on the primes node
     ("c-induct", "sum"): (0.5, 40, -6),
     ("c-right", "pythagoras"): (0.5, 20, -10),
     ("sqrt2", "pythagoras"): (0.5, 0, -12),
+    # Cycle 16: four new tuned entries — each was on the (0.5, 0, -10)
+    # default and its label sat on the bezout node/label in the new
+    # layout. Verified 0 problems by the edge-label checker.
+    ("c-div", "fta"): (0.35, 0, -10),
+    ("sqrt2", "fta"): (0.85, 0, -10),
+    ("euclid-lemma", "bezout"): (0.35, 0, -10),
+    ("fermat", "euclid-lemma"): (0.75, 0, -10),
 }
+# Cycle 16 (interactivity): each emitted edge also carries its source
+# title (element 6) and its spec §3.2.6 relationship value (element 7),
+# so an edge click can show what the link is and where it comes from.
+# The renderer only indexes e[0..5]; the extra elements are pure
+# additions and change no existing behaviour.
+_src_titles = {s["id"]: s["title"] for s in m["sources"]}
 edge_lines = []
 for d in m["dependencies"]:
     frm = LEGACY.get(d["from_id"], d["from_id"])
@@ -256,7 +276,10 @@ for d in m["dependencies"]:
     # (0.5, 0, -10) instead of raising KeyError, so admitting a
     # theorem can never break the build here.
     frac, ox, oy = EDGE_POS.get((frm, to), (0.5, 0, -10))
-    edge_lines.append(f'  ["{frm}","{to}","{label}",{frac},{ox},{oy}],')
+    _src = _src_titles.get(d.get("source", ""), "unknown")
+    edge_lines.append(f'  ["{frm}","{to}","{label}",{frac},{ox},{oy},'
+                      f'{json.dumps(_src, ensure_ascii=False)},'
+                      f'{json.dumps(d.get("relationship", ""), ensure_ascii=False)}],')
 edges_js = "var EDGES = [\n" + "\n".join(edge_lines)[:-1] + "\n];"
 patch_block(r"var EDGES = \[", "var POS =", edges_js + "\n", "EDGES")
 
@@ -619,6 +642,320 @@ html = html.replace(_CRED2,
                     f"established proven results", 1)
 assert html.count("Data model:") == 1, (
     "more than one Data model paragraph remains")
+
+# ---- 14. Hero + Lean Centre: derive stale hardcoded copy from the
+#       model / Lean files (Cycle 16, live-page fixes #1 and #2) ----
+# The template hardcodes the collection size in the hero (tagline +
+# scope-strip pill) and in the Lean Centre (section-sub, replay
+# paragraph, "VerifyClassics.lean — the five checks" headings, "What
+# this means" paragraph, Run-date ver-box, Axiom-audit headings +
+# code). Cycle 15 fixed the footer + two section-subs but MISSED
+# these, so the live v15 page said "Four records" / "4 established
+# proven results" / "four classical theorems" / "the five checks"
+# beside a footer claiming 7 theorems and 8 formal proofs. All of it
+# is now derived: counts from the model, the VerifyClassics examples
+# from the actual Lean file on disk, the axiom audit from the latest
+# run record (_latest, read in step 12b). Nothing here is invented:
+# the per-theorem wording stays exactly what the Lean file says.
+_n_thm = len(m["theorems"])
+_n_formalised = len({p["theorem_id"] for p in m["proofs"]
+                     if p.get("formalisation")})
+_n_formal = len(m["formal_proofs"])
+_NUMWORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five",
+             6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten",
+             11: "eleven", 12: "twelve"}
+
+
+def _nw(n):
+    return _NUMWORDS.get(n, str(n))
+
+
+_lean_ver = _env.get("lean_toolchain", "").split(":v")[-1]
+_mathlib_rev = _env.get("mathlib_rev", "")
+_run_date = datetime.datetime.fromisoformat(_when).strftime("%-d %b %Y")
+# Hero: tagline + scope-strip pill.
+patch_once("Four records here are established results with traceable proofs.",
+           f"{_nw(_n_thm).capitalize()} records here are established "
+           "results with traceable proofs.", "HERO-TAGLINE")
+patch_once("<span><b>4</b>&nbsp; established proven results</span>",
+           f"<span><b>{_n_thm}</b>&nbsp; established proven results</span>",
+           "HERO-PILL")
+# Lean Centre: section-sub + replay paragraph. The replay date is
+# dropped (the footer carries the current run date) and the tense is
+# present — the file is re-run every cycle, so a pinned 5 Dec 2026
+# date was stale the moment Cycle 13 ran.
+patch_once("type-checks the four classical theorems against the Mathlib library.",
+           f"type-checks the {_nw(_n_formalised)} classical theorems "
+           "against the Mathlib library.", "LEAN-SUB")
+patch_once("each of the four results exists as a formalised theorem in Mathlib",
+           f"each of the {_nw(_n_formalised)} results exists as a "
+           "formalised theorem in Mathlib", "LEAN-REPLAY-COUNT")
+patch_once("on 5 Dec 2026 MATHNET's own file VerifyClassics.lean was type-checked "
+           f"locally against the Mathlib v4.36.0 pre-built library (revision "
+           "fc4f59e577feb1a4956671bc04ac18aaaf8cd842), Lean 4.36.0, and it passed "
+           "with exit code 0.",
+           "MATHNET's own file VerifyClassics.lean is type-checked locally "
+           f"against the Mathlib v{_lean_ver} pre-built library (revision "
+           f"{_mathlib_rev}), Lean {_lean_ver}, and it passes with exit "
+           "code 0 — the latest re-run is recorded in the footer below.",
+           "LEAN-REPLAY-DATE")
+patch_once("the four theorems were type-checked locally against Mathlib "
+           "v4.36.0 (fc4f59e) pre-built .olean cache with exit 0 and "
+           "standard axiom closure; upstream proofs not recompiled from source.",
+           f"the {_nw(_n_formalised)} theorems were type-checked locally "
+           f"against Mathlib v{_lean_ver} ({_mathlib_rev[:7]}) pre-built "
+           ".olean cache with exit 0 and standard axiom closure; upstream "
+           "proofs not recompiled from source.", "LEAN-MEANS")
+# Run-date ver-box (the two demonstrations shown are still Test.lean
+# + VerifyClassics.lean; only the date was stale).
+patch_once('<div class="vv">5 Dec 2026 · two runs</div>',
+           f'<div class="vv">{_run_date} · two runs</div>', "LEAN-RUNDATE")
+# VerifyClassics examples, read from the actual Lean file on disk.
+# An example statement is the lines from "example" to the next blank
+# line, joined — the proof term may sit on a continuation line (the
+# sum example ends ":=\\n  Finset.sum_range_id (n + 1)"), so a
+# "stop at :=" rule would truncate it.
+_verify_rel = _env.get("verify_file")
+_verify_disk = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                            "..", _verify_rel)
+_verify_lines = open(_verify_disk).read().splitlines()
+_examples = []
+_cur = None
+for _ln in _verify_lines:
+    if _ln.startswith("example"):
+        _cur = [_ln]
+    elif _cur is not None and _ln.strip() == "":
+        _examples.append(" ".join(" ".join(_cur).split()))
+        _cur = None
+    elif _cur is not None:
+        _cur.append(_ln)
+if _cur is not None:
+    _examples.append(" ".join(" ".join(_cur).split()))
+_n_checks = len(_examples)
+assert _n_checks == _n_formal, (
+    f"VerifyClassics.lean has {_n_checks} examples but the model has "
+    f"{_n_formal} formal proofs — file and model disagree")
+_decl_names = [f["mathlib_declaration"] for f in m["formal_proofs"]]
+for _d in _decl_names:
+    assert any(_d in _ex for _ex in _examples), (
+        f"formal proof declaration {_d} not found in VerifyClassics.lean")
+# Axiom audit, from the latest run record (same source as the footer).
+_axioms = _latest.get("verifyclassics", {}).get("axioms", {})
+assert set(_axioms) == set(_decl_names), (
+    "latest run axiom declarations do not match the model formal proofs")
+_axiom_lines = [f"'{d}' depends on axioms: [{', '.join(_axioms[d])}]"
+                for d in _decl_names]
+# Headings (each appears twice: section heading + terminal head).
+assert html.count("VerifyClassics.lean — the five checks") == 2, (
+    "VerifyClassics checks heading not found twice — template changed")
+html = html.replace("VerifyClassics.lean — the five checks",
+                    f"VerifyClassics.lean — the {_nw(_n_checks)} checks")
+assert html.count("Axiom audit — #print axioms, run 5 Dec 2026 ~17:46 UTC, "
+                  "exit code 0") == 2, (
+    "Axiom audit heading not found twice — template changed")
+html = html.replace("Axiom audit — #print axioms, run 5 Dec 2026 ~17:46 UTC, "
+                    "exit code 0",
+                    f"Axiom audit — #print axioms, latest re-run {_run_date}, "
+                    "exit code 0")
+# Code blocks (patch_block replaces from the match up to </pre>).
+patch_block(r"<pre>example : \{ p : ℕ", "</pre>",
+            "<pre>" + "\n".join(_examples), "VERIFYCLASSICS-PRE")
+patch_block(r"<pre>'Nat\.infinite_setOfPred_prime' depends on axioms:",
+            "</pre>", "<pre>" + "\n".join(_axiom_lines), "AXIOM-PRE")
+
+# ---- 15. Graph interactivity (Cycle 16, Jake's ask ~02:03am) ----
+# Node hover preview, dependency-path highlight, edge click, drag
+# nodes. All data-driven from the emitted PROOFS / CONCEPTS / EDGES /
+# POS — the generator only patches the template; no data, copy or
+# spec changes. No sound, no autoplay, nothing moves on its own.
+# CSS: preview card + edge-info panel + invisible edge hit-lines.
+patch_once("  .node.dim{opacity:.18}",
+           "  .node.dim{opacity:.18}\n"
+           "  .edge-hit{stroke:rgba(0,0,0,0);stroke-width:14;pointer-events:stroke;cursor:pointer}\n"
+           "  #node-preview{position:absolute;z-index:5;width:280px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;box-shadow:0 6px 24px rgba(0,0,0,.45);pointer-events:none}\n"
+           "  #node-preview .npv-title{font-family:var(--serif);font-weight:500;font-size:1rem;line-height:1.25}\n"
+           "  #node-preview .npv-plain{color:var(--ink-dim);font-size:.85rem;margin-top:4px}\n"
+           "  #node-preview .npv-count{color:var(--ink-faint);font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;margin-top:6px}\n"
+           "  #edge-info{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}\n"
+           "  #edge-info .ei-title{font-family:var(--serif);font-size:1rem;line-height:1.3}\n"
+           "  #edge-info .ei-rel,#edge-info .ei-src{color:var(--ink-dim);font-size:.85rem;margin-top:4px}",
+           "INTERACT-CSS")
+# HTML: preview card inside the graph stage; edge-info in the side panel.
+patch_once('          <svg id="graph-svg" viewBox="0 0 900 520" role="img" aria-label="Knowledge graph of proven theorems and the concepts they depend on"></svg>',
+           '          <svg id="graph-svg" viewBox="0 0 900 520" role="img" aria-label="Knowledge graph of proven theorems and the concepts they depend on"></svg>\n'
+           '          <div id="node-preview" class="hidden"><div class="npv-title" id="npv-title"></div><div class="npv-plain" id="npv-plain"></div><div class="npv-count" id="npv-count"></div></div>',
+           "INTERACT-PREVIEW-DIV")
+patch_once('        <button class="btn hidden" id="np-open">Open full proof page →</button>',
+           '        <button class="btn hidden" id="np-open">Open full proof page →</button>\n'
+           '        <div id="edge-info" class="hidden"><div class="ei-title" id="ei-title"></div><div class="ei-rel" id="ei-rel"></div><div class="ei-src" id="ei-src"></div></div>',
+           "INTERACT-EDGE-DIV")
+# renderGraph: apply the highlight (chain computed once per render).
+patch_once("  var visible = {};",
+           "  highlightChain = highlightId ? dependencyChain(highlightId) : null;\n"
+           "  var visible = {};", "INTERACT-HIGHLIGHT-CHAIN")
+patch_once('    if (fCheck!=="all" && p.checkTag!==fCheck) return false;',
+           '    if (fCheck!=="all" && p.checkTag!==fCheck) return false;\n'
+           '    if (highlightChain && highlightChain.indexOf(p.id) === -1) return false;',
+           "INTERACT-PROOFVISIBLE")
+# Edge hit-lines (the visible line is stroke-width 1 — too thin to
+# click reliably). Appended after the label, so a click on the label
+# itself also lands on the hit-line; node groups are drawn after the
+# edges, so a node label on top of a line still wins the click.
+patch_once("    t.textContent=e[2]; g.appendChild(t);",
+           "    t.textContent=e[2]; g.appendChild(t);\n"
+           "    var hit=document.createElementNS(NS,\"line\");\n"
+           "    hit.setAttribute(\"x1\",a.x); hit.setAttribute(\"y1\",a.y);\n"
+           "    hit.setAttribute(\"x2\",b.x); hit.setAttribute(\"y2\",b.y);\n"
+           "    hit.setAttribute(\"class\",\"edge-hit\");\n"
+           "    hit.addEventListener(\"click\",function(ev){ ev.stopPropagation(); showEdgeInfo(e); });\n"
+           "    g.appendChild(hit);",
+           "INTERACT-EDGE-HIT")
+# Node listeners: click becomes the highlight toggle; theorems gain
+# hover preview + drag (mousedown stops propagation so the stage pan
+# never starts on a node drag).
+patch_once('    grp.addEventListener("click",function(ev){ ev.stopPropagation(); if(isTheorem) selectProof(id); });',
+           '    grp.addEventListener("click",function(ev){ ev.stopPropagation(); onNodeClick(id, isTheorem); });\n'
+           '    if (isTheorem){\n'
+           '      grp.addEventListener("mouseenter",function(){ showNodePreview(id, grp); });\n'
+           '      grp.addEventListener("mouseleave",function(){ hideNodePreview(); });\n'
+           '      grp.addEventListener("mousedown",function(ev){ ev.stopPropagation(); startNodeDrag(ev, id); });\n'
+           '    }',
+           "INTERACT-NODE-LISTENERS")
+# Stage pan: record the press point so a click after a pan does not
+# clear the highlight (a plain click on empty space does clear it).
+patch_once("  stage.addEventListener('mousedown',function(e){ drag={s:pt(e),v:{x:view.x,y:view.y}}; });",
+           "  stage.addEventListener('mousedown',function(e){ drag={s:pt(e),v:{x:view.x,y:view.y}}; stage._downPt=pt(e); });",
+           "INTERACT-PAN-DOWN")
+patch_once("  stage.addEventListener('touchstart',function(e){ drag={s:pt(e),v:{x:view.x,y:view.y}}; },{passive:true});",
+           "  stage.addEventListener('touchstart',function(e){ drag={s:pt(e),v:{x:view.x,y:view.y}}; stage._downPt=pt(e); },{passive:true});",
+           "INTERACT-PAN-TOUCHSTART")
+patch_once("  window.addEventListener('mouseup',function(){ drag=null; });",
+           "  window.addEventListener('mouseup',function(e){ if(drag && stage._downPt){ var p=pt(e), dx=p.x-stage._downPt.x, dy=p.y-stage._downPt.y; if(dx*dx+dy*dy>25) svg._panned=true; } drag=null; });",
+           "INTERACT-PAN-UP")
+patch_once("  window.addEventListener('touchend',function(){ drag=null; });",
+           "  window.addEventListener('touchend',function(e){ if(drag && stage._downPt && e.changedTouches && e.changedTouches[0]){ var dx=e.changedTouches[0].clientX-stage._downPt.x, dy=e.changedTouches[0].clientY-stage._downPt.y; if(dx*dx+dy*dy>25) svg._panned=true; } drag=null; });",
+           "INTERACT-PAN-TOUCHEND")
+# The interactivity functions themselves, before the first renderGraph() call.
+_INTERACT_JS = '''
+/* ================= GRAPH INTERACTIVITY (Cycle 16) ================= */
+/* Hover preview, dependency-path highlight, edge click, drag nodes.
+   All data-driven from the emitted PROOFS / CONCEPTS / EDGES / POS.
+   No sound, no autoplay, nothing moves on its own. */
+var highlightId = null;      /* theorem whose dependency chain is highlighted */
+var highlightChain = null;   /* array of theorem ids in the chain, or null */
+var dragState = null;        /* {id, startX, startY, origX, origY, moved} */
+var suppressClick = false;   /* set when a drag ends, consumed by the next click */
+function dependencyChain(id){
+  var thmIds = {};
+  PROOFS.forEach(function(p){ thmIds[p.id] = true; });
+  var out = {}; out[id] = true;
+  function walk(start, dir){
+    var st = [start];
+    while (st.length){
+      var cur = st.pop();
+      for (var i = 0; i < EDGES.length; i++){
+        var e = EDGES[i], nxt = null;
+        if (dir === 'pre' && e[0] === cur && thmIds[e[1]]) nxt = e[1];
+        if (dir === 'dep' && e[1] === cur && thmIds[e[0]]) nxt = e[0];
+        if (nxt && !out[nxt]){ out[nxt] = true; st.push(nxt); }
+      }
+    }
+  }
+  walk(id, 'pre'); walk(id, 'dep');
+  var arr = []; for (var k in out) arr.push(k); return arr;
+}
+function nodeTitle(id){
+  var t = null;
+  PROOFS.forEach(function(p){ if (p.id === id) t = p.title; });
+  if (t) return t;
+  CONCEPTS.forEach(function(c){ if (c.id === id) t = c.label; });
+  return id;
+}
+function showNodePreview(id, grp){
+  if (dragState) return;
+  var p = null; PROOFS.forEach(function(q){ if (q.id === id) p = q; });
+  if (!p) return;
+  var el = document.getElementById('node-preview');
+  document.getElementById('npv-title').textContent = p.title;
+  document.getElementById('npv-plain').textContent = p.plain;
+  var n = p.proofCount || 1;
+  document.getElementById('npv-count').textContent =
+    n + (n === 1 ? ' proof record' : ' proof records');
+  var r = grp.getBoundingClientRect();
+  var st = document.getElementById('graph-stage').getBoundingClientRect();
+  var left = r.left - st.left + 24, top = r.top - st.top - 8;
+  if (left + 280 > st.width) left = r.left - st.left - 280 - 24;
+  if (top + 130 > st.height) top = st.height - 130;
+  if (top < 0) top = 0;
+  el.style.left = left + 'px'; el.style.top = top + 'px';
+  el.classList.remove('hidden');
+}
+function hideNodePreview(){
+  document.getElementById('node-preview').classList.add('hidden');
+}
+function showEdgeInfo(e){
+  var el = document.getElementById('edge-info');
+  document.getElementById('ei-title').textContent =
+    nodeTitle(e[0]) + ' \\u2014 ' + e[2] + ' \\u2014 ' + nodeTitle(e[1]);
+  document.getElementById('ei-rel').textContent =
+    'Relationship: ' + e[2] + ' (' + (e[7] || e[2]) + ')';
+  document.getElementById('ei-src').textContent =
+    'Source: ' + (e[6] || 'unknown');
+  el.classList.remove('hidden');
+}
+function hideEdgeInfo(){
+  document.getElementById('edge-info').classList.add('hidden');
+}
+function clearHighlight(){
+  highlightId = null; hideEdgeInfo(); renderGraph();
+}
+function onNodeClick(id, isTheorem){
+  if (!isTheorem) return;
+  if (suppressClick){ suppressClick = false; return; }
+  hideNodePreview();
+  highlightId = (highlightId === id) ? null : id;
+  hideEdgeInfo();
+  selectProof(id);
+}
+function startNodeDrag(ev, id){
+  var pt0 = POS[id]; if (!pt0) return;
+  dragState = {id: id, startX: ev.clientX, startY: ev.clientY,
+               origX: pt0.x, origY: pt0.y, moved: false};
+  hideNodePreview();
+  ev.preventDefault();
+}
+window.addEventListener('mousemove', function(ev){
+  if (!dragState) return;
+  var dx = ev.clientX - dragState.startX, dy = ev.clientY - dragState.startY;
+  if (Math.abs(dx) + Math.abs(dy) > 4) dragState.moved = true;
+  if (!dragState.moved) return;
+  /* client px -> graph units: the svg scales 900 viewBox units across
+     its displayed width, and the inner <g> adds the zoom factor. */
+  var ctm = svg.getScreenCTM(), scale = 0;
+  if (ctm && ctm.a) scale = ctm.a * view.k;
+  if (!scale){
+    var r = svg.getBoundingClientRect();
+    if (r.width) scale = (r.width / 900) * view.k;
+  }
+  if (!scale) return;
+  var nx = Math.max(20, Math.min(880, dragState.origX + dx / scale));
+  var ny = Math.max(20, Math.min(500, dragState.origY + dy / scale));
+  POS[dragState.id] = {x: Math.round(nx), y: Math.round(ny)};
+  renderGraph();
+});
+window.addEventListener('mouseup', function(){
+  if (dragState && dragState.moved) suppressClick = true;
+  dragState = null;
+});
+svg.addEventListener('click', function(ev){
+  if (svg._panned){ svg._panned = false; return; }
+  if (suppressClick){ suppressClick = false; return; }
+  if (ev.target === svg) clearHighlight();
+});
+'''
+patch_once("renderGraph();\n\n/* ================= EXPLORE CARDS ================= */",
+           _INTERACT_JS + "\nrenderGraph();\n\n/* ================= EXPLORE CARDS ================= */",
+           "INTERACT-JS")
 
 open(_HERE / (OUT + ".tmp"), "w").write(html)
 print(f"WROTE {OUT}.tmp ({len(html.encode('utf-8'))} bytes; {len(html)} chars)")

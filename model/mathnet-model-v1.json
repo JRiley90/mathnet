@@ -5,14 +5,14 @@
  "created": "2026-12-05",
  "created_by": "Muse (Banzai) — MATHNET Step 1, Gemini Brief 002 top-ranked next step",
  "spec": "workspace/commercial/mathnet/02-technical-specification.md (FROZEN 5 Dec 2026, §3.1–§3.2). This file is the single source of truth for the prototype's collection data. The prototype HTML is generated from this model by build_prototype.py; do not hand-edit the prototype data after this.",
- "scope_note": "Proven, checkable world proofs only. Seven classical theorems. NQE Theorem 8.7 is NOT in this model (pulled out by Jake, 5 Dec 2026, awaiting human review). No conjecture, open problem or unproven claim is content here.",
+ "scope_note": "Proven, checkable world proofs only. Eight classical theorems. NQE Theorem 8.7 is NOT in this model (pulled out by Jake, 5 Dec 2026, awaiting human review). No conjecture, open problem or unproven claim is content here.",
  "environment": {
   "lean_toolchain": "4.36.0",
   "lake": "5.0.0",
   "mathlib_version": "v4.36.0",
   "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
   "verify_file": "lean-test/leantest/Leantest/VerifyClassics.lean",
-  "verify_file_sha256": "976d2c9c27959f5206672653b511c920b36f74e50cae7f34fb6bb90822f6b2b9",
+  "verify_file_sha256": "faa1d8386c586427c9b9666b87f60744d43327e5fc4e3804783da64d676f0605",
   "test_file_sha256": "6aba60dad63505614c2eb0abfdb2f24d1fb4f2edda94a11206a6536cb3c71e9a",
   "verification_boundary": "Type-checked locally against Mathlib v4.36.0 (fc4f59e) pre-built .olean cache with exit 0 and standard axiom closure (propext, Classical.choice, Quot.sound); upstream proofs not recompiled from source.",
   "test_file": "lean-test/Test.lean"
@@ -232,7 +232,8 @@
     "MN-THM-000004",
     "MN-THM-000005",
     "MN-THM-000006",
-    "MN-THM-000007"
+    "MN-THM-000007",
+    "MN-THM-000008"
    ],
    "source_type": "repo",
    "revision_history": [
@@ -262,6 +263,13 @@
      "date": "2026-12-06",
      "by": "MN-AGT-000001",
      "reason": "Cycle 15: Gemini Cycle 15 verdict fixes (VRF-000008 log 23->24 checks) + Bézout's Identity admitted as theorem #7 (MN-THM-000007) with MN-VRF-000009 minted from pipeline PASS run run-20261206T013649514264Z.json",
+     "changes": "Changed field(s): supports_theorems"
+    },
+    {
+     "version": 5,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 16: Fermat's Little Theorem admitted as theorem #8 (MN-THM-000008) with MN-VRF-000010 minted from pipeline PASS run run-20261206T021246938187Z.json; pre-upload fix per Gemini Cycle 17 verdict: duplicate Euler contributor record deduplicated - Leonhard Euler reuses the existing contributor record",
      "changes": "Changed field(s): supports_theorems"
     }
    ]
@@ -682,6 +690,89 @@
      "changes": "Created."
     }
    ]
+  },
+  {
+   "id": "MN-SRC-000024",
+   "type": "other",
+   "title": "ProofWiki — Fermat's Little Theorem",
+   "authors": [
+    "unknown"
+   ],
+   "publication_reference": "ProofWiki, 'Fermat's Little Theorem' — theorem verbatim (n^(p−1) ≡ 1 mod p for prime p ∤ n), five proofs: permutation/product, Euler's theorem, group theory (Lagrange), induction (binomial theorem), group action (Burnside's lemma); Corollary 1: n^p ≡ n (mod p).",
+   "source_url": "https://proofwiki.org/wiki/Fermat%27s_Little_Theorem",
+   "date": "unknown",
+   "peer_reviewed": "no",
+   "source_party": "ProofWiki community",
+   "verified_live": "2026-12-06 (ProofWiki page fetched live: Fermat's Little Theorem, theorem verbatim, five proofs listed, corollaries)",
+   "supports_theorems": [
+    "MN-THM-000008"
+   ],
+   "source_type": "wiki",
+   "note": "Secondary exposition, not the primary text — used as the independent-reproduction evidence for Fermat's little theorem, never as the primary source for its PROVED status.",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 16: admitted with Fermat's Little Theorem (MN-THM-000008) — independent modern exposition with five distinct proofs of the same theorem.",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-SRC-000025",
+   "type": "other",
+   "title": "Wikipedia — Fermat's little theorem",
+   "authors": [
+    "unknown"
+   ],
+   "publication_reference": "Wikipedia, 'Fermat's little theorem' — statement verbatim (a^p − a is a multiple of p for prime p and any integer a); history: Fermat's letter of 18 Oct 1640 to Frénicle de Bessy; Euler first published proof 1736, 'Theorematum Quorundam ad Numeros Primos Spectantium Demonstratio', Commentarii Academiae Scientiarum Imperialis Petropolitanae 8: 141–146; Leibniz had virtually the same proof in an unpublished manuscript from before 1683.",
+   "source_url": "https://en.wikipedia.org/wiki/Fermat%27s_little_theorem",
+   "date": "unknown",
+   "peer_reviewed": "no",
+   "source_party": "Wikipedia community",
+   "verified_live": "2026-12-06 (Wikipedia page fetched live: Fermat's little theorem, statement verbatim, history, Euler 1736 citation)",
+   "supports_theorems": [
+    "MN-THM-000008"
+   ],
+   "source_type": "wiki",
+   "note": "Secondary exposition, not the primary text — used only as a second independent source for the statement and history, never as the primary source for its PROVED status.",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 16: admitted with Fermat's Little Theorem (MN-THM-000008) — second independent source for the statement, history and the Euler 1736 citation.",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-SRC-000026",
+   "type": "other",
+   "title": "Keith Conrad (University of Connecticut) — Fermat's Little Theorem",
+   "authors": [
+    "unknown"
+   ],
+   "publication_reference": "Keith Conrad, 'Fermat's Little Theorem' (UConn undergraduate number theory notes) — Theorem 1.2 (Fermat): for prime p and every integer a ≢ 0 mod p, a^(p−1) ≡ 1 mod p; the Ivory (1806) permutation proof; Euler's 1736 induction proof described (first published proof); earliest printed use of the name 'Fermat's little theorem' in 1913 (Hensel).",
+   "source_url": "https://kconrad.math.uconn.edu/blurbs/ugradnumthy/fermatlittletheorem.pdf",
+   "date": "unknown",
+   "peer_reviewed": "no",
+   "source_party": "Keith Conrad, University of Connecticut (course material)",
+   "verified_live": "2026-12-06 (Conrad's Fermat's Little Theorem notes fetched live: Theorem 1.2 verbatim, Ivory permutation proof, Euler 1736 induction proof)",
+   "supports_theorems": [
+    "MN-THM-000008"
+   ],
+   "source_type": "course_notes",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 16: admitted with Fermat's Little Theorem (MN-THM-000008) — university course text with the statement and a complete proof.",
+     "changes": "Created."
+    }
+   ]
   }
  ],
  "contributors": [
@@ -810,6 +901,24 @@
      "changes": "Created."
     }
    ]
+  },
+  {
+   "id": "MN-CON-000008",
+   "name": "Pierre de Fermat",
+   "role": [
+    "author"
+   ],
+   "affiliation": "France, 1607–1665",
+   "source_url": "https://en.wikipedia.org/wiki/Fermat%27s_little_theorem",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 16: admitted with Fermat's Little Theorem (MN-THM-000008) — stated it in a letter to Frénicle de Bessy, 18 Oct 1640, without proof.",
+     "changes": "Created."
+    }
+   ]
   }
  ],
  "ai_agents": [
@@ -860,7 +969,7 @@
    "label": "Divisibility & parity",
    "sub": "definitions",
    "definition": "What it means for one number to divide another exactly; even and odd.",
-   "x": 300,
+   "x": 450,
    "y": 55,
    "note": "Definition node — see c-prime note.",
    "revision_history": [
@@ -870,6 +979,13 @@
      "by": "MN-AGT-000001",
      "reason": "Initial entry in the relational model (Step 1, 5 Dec 2026); revision_history v1 added Cycle 8 (5 Dec 2026) to bring this record under spec §3.1 — no content change.",
      "changes": "Added revision_history v1 (no content change)."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 16: Fermat's Little Theorem admitted as theorem #8 (MN-THM-000008) with MN-VRF-000010 minted from pipeline PASS run run-20261206T021246938187Z.json; pre-upload fix per Gemini Cycle 17 verdict: duplicate Euler contributor record deduplicated - Leonhard Euler reuses the existing contributor record",
+     "changes": "Changed field(s): x"
     }
    ]
   },
@@ -878,7 +994,7 @@
    "label": "Proof by contradiction",
    "sub": "method",
    "definition": "Assume the claim is false and show the assumption destroys itself.",
-   "x": 545,
+   "x": 650,
    "y": 55,
    "note": "Method node — see c-prime note.",
    "revision_history": [
@@ -888,6 +1004,13 @@
      "by": "MN-AGT-000001",
      "reason": "Initial entry in the relational model (Step 1, 5 Dec 2026); revision_history v1 added Cycle 8 (5 Dec 2026) to bring this record under spec §3.1 — no content change.",
      "changes": "Added revision_history v1 (no content change)."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 16: Fermat's Little Theorem admitted as theorem #8 (MN-THM-000008) with MN-VRF-000010 minted from pipeline PASS run run-20261206T021246938187Z.json; pre-upload fix per Gemini Cycle 17 verdict: duplicate Euler contributor record deduplicated - Leonhard Euler reuses the existing contributor record",
+     "changes": "Changed field(s): x"
     }
    ]
   },
@@ -931,15 +1054,15 @@
  "graph_positions": {
   "MN-THM-000001": {
    "x": 290,
-   "y": 225
+   "y": 170
   },
   "MN-THM-000002": {
    "x": 545,
-   "y": 225
+   "y": 170
   },
   "MN-THM-000003": {
    "x": 775,
-   "y": 265
+   "y": 300
   },
   "MN-THM-000004": {
    "x": 290,
@@ -955,7 +1078,11 @@
   },
   "MN-THM-000007": {
    "x": 545,
-   "y": 265
+   "y": 300
+  },
+  "MN-THM-000008": {
+   "x": 290,
+   "y": 300
   }
  },
  "theorems": [
@@ -1418,7 +1545,8 @@
     "MN-THM-000007"
    ],
    "dependents": [
-    "MN-THM-000005"
+    "MN-THM-000005",
+    "MN-THM-000008"
    ],
    "field": "Number theory",
    "technique_main": "Case argument via relative primality (VII.29) and least ratios (VII.20–21)",
@@ -1445,6 +1573,13 @@
      "by": "MN-AGT-000001",
      "reason": "Cycle 15: Gemini Cycle 15 verdict fixes (VRF-000008 log 23->24 checks) + Bézout's Identity admitted as theorem #7 (MN-THM-000007) with MN-VRF-000009 minted from pipeline PASS run run-20261206T013649514264Z.json",
      "changes": "Changed field(s): prerequisites"
+    },
+    {
+     "version": 3,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 16: Fermat's Little Theorem admitted as theorem #8 (MN-THM-000008) with MN-VRF-000010 minted from pipeline PASS run run-20261206T021246938187Z.json; pre-upload fix per Gemini Cycle 17 verdict: duplicate Euler contributor record deduplicated - Leonhard Euler reuses the existing contributor record",
+     "changes": "Changed field(s): dependents"
     }
    ]
   },
@@ -1519,6 +1654,81 @@
      "date": "2026-12-06",
      "by": "MN-AGT-000001",
      "reason": "Cycle 15: admitted (Wave 1, Bézout's Identity third, per Jake's Growth Directive) — the identity behind the Bézout proof of Euclid's lemma (MN-THM-000006 depends on it, MN-DEP-000013).",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-THM-000008",
+   "legacy_id": "fermat",
+   "discipline": "number theory",
+   "title": "Fermat's Little Theorem",
+   "informal_statement": "For any prime p and any integer a not divisible by p, a^(p−1) ≡ 1 (mod p) — raising a to the power p−1 and dividing by p always leaves remainder 1.",
+   "plain": "Take 7 and 2. 2^6 = 64, and 64 divided by 7 leaves remainder 1 (63 is 9 × 7). It works for every prime and every number the prime doesn't divide: raise the number to one less than the prime, and the remainder is always 1. It's the reason the Fermat primality test works — and why, if the remainder ISN'T 1, the number definitely isn't prime.",
+   "formal_statement": "∀ (p : ℕ) [Fact p.Prime] {a : ZMod p}, a ≠ 0 → a ^ (p - 1) = 1",
+   "definitions": [
+    {
+     "term": "prime number",
+     "definition": "A whole number greater than 1 whose only divisors are 1 and itself.",
+     "source_id": "MN-SRC-000026"
+    },
+    {
+     "term": "congruence modulo p",
+     "definition": "Two numbers leave the same remainder when divided by p — written a ≡ b (mod p).",
+     "source_id": "MN-SRC-000024"
+    }
+   ],
+   "assumptions": [],
+   "difficulty": "intermediate",
+   "level": 3,
+   "author": [
+    "MN-CON-000008",
+    "MN-CON-000003"
+   ],
+   "author_note": "Pierre de Fermat stated it in a letter to Frénicle de Bessy, 18 Oct 1640, without proof; Leonhard Euler gave the first published proof in 1736 (Theorematum Quorundam ad Numeros Primos Spectantium Demonstratio, Commentarii Academiae Scientiarum Imperialis Petropolitanae 8, pp. 141–146). Leibniz had virtually the same proof in an unpublished manuscript from before 1683.",
+   "date": "1640 / 1736",
+   "publication_reference": [
+    "MN-SRC-000024",
+    "MN-SRC-000025",
+    "MN-SRC-000026"
+   ],
+   "source_url": [
+    "https://proofwiki.org/wiki/Fermat%27s_Little_Theorem",
+    "https://en.wikipedia.org/wiki/Fermat%27s_little_theorem",
+    "https://kconrad.math.uconn.edu/blurbs/ugradnumthy/fermatlittletheorem.pdf"
+   ],
+   "formalisation_status": "formalised_and_verified",
+   "verification_status": "verified",
+   "human_review_status": "unreviewed",
+   "status": "PROVED",
+   "status_sources": [
+    "MN-SRC-000024",
+    "MN-SRC-000025",
+    "MN-SRC-000026",
+    "MN-SRC-000008"
+   ],
+   "status_sources_note": "PROVED rests on a university course text with a complete proof (Keith Conrad, UConn, Theorem 1.2 + the Ivory 1806 permutation proof) plus two independent modern expositions (ProofWiki, five proofs; Wikipedia, with the Euler 1736 citation) and the Mathlib formalisation — four sources from four distinct parties. The Two-Person, Two-Source Rule needs two; this record has four.",
+   "prerequisites": [
+    "MN-THM-000006"
+   ],
+   "dependents": [],
+   "field": "Number theory",
+   "technique_main": "Permutation of residues (multiplying 1..p−1 by a shuffles them)",
+   "badges": [
+    "human",
+    "repro"
+   ],
+   "badgeLabels": [
+    "Human-discovered",
+    "Independently reproduced"
+   ],
+   "checkTag": "lean",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 16: admitted (Wave 1, Fermat's Little Theorem fourth, per Jake's Growth Directive) — the permutation proof uses Euclid's lemma (MN-THM-000006 is its prerequisite, MN-DEP-000015).",
      "changes": "Created."
     }
    ]
@@ -3396,6 +3606,149 @@
      "changes": "Created."
     }
    ]
+  },
+  {
+   "id": "MN-PRF-000016",
+   "theorem_id": "MN-THM-000008",
+   "title": "The permutation proof — the main proof",
+   "route_class": "main",
+   "proof": [
+    "<strong>Take a prime p and a number a that p does not divide — say p = 7 and a = 2.</strong> Look at the numbers 1, 2, 3, 4, 5, 6 (everything below 7), and multiply each by 2, taking remainders mod 7: you get 2, 4, 6, 1, 3, 5 — the same six numbers, just shuffled.",
+    "<strong>They must be a shuffle.</strong> If two of them agreed mod 7, say 2x ≡ 2y, then 7 would divide 2(x−y) — and since 7 is prime and does not divide 2, Euclid's lemma forces 7 to divide (x−y), so x = y. None of them is 0 mod 7 either, for the same reason.",
+    "<strong>Multiply both lists together:</strong> 1 × 2 × 3 × 4 × 5 × 6 ≡ 2^6 × (1 × 2 × 3 × 4 × 5 × 6) mod 7. The product 6! is not divisible by 7, so it can be cancelled from both sides — leaving 2^6 ≡ 1 mod 7. And 64 = 9 × 7 + 1, so it checks out.",
+    "<strong>The same argument works for any prime p and any a not divisible by p:</strong> multiplying the residues 1..p−1 by a shuffles them, the products match, cancelling (p−1)! leaves a^(p−1) ≡ 1 mod p. ∎"
+   ],
+   "mistakes": "The classic slip is thinking the theorem says a^p ≡ 1 — it says a^(p−1) ≡ 1 (and a^p ≡ a). Another is forgetting the condition: if p divides a, then a^(p−1) ≡ 0, not 1. And the cancellation step only works because (p−1)! shares no factor with p — cancelling a factor the prime divides would be invalid.",
+   "technique": "permutation / counting",
+   "author": [
+    "MN-CON-000008",
+    "MN-CON-000003"
+   ],
+   "author_note": "Fermat stated the theorem in 1640 without proof; Euler gave the first published proof in 1736 (an induction on a). The permutation proof is the standard textbook route (Conrad's notes, Theorem 1.2, after Ivory 1806; ProofWiki Proof 1).",
+   "date": "1640 / 1736",
+   "publication_reference": [
+    "MN-SRC-000026"
+   ],
+   "source_url": [
+    "https://kconrad.math.uconn.edu/blurbs/ugradnumthy/fermatlittletheorem.pdf"
+   ],
+   "formalisation": "MN-FML-000009",
+   "verification_status": "verified",
+   "human_review_status": "unreviewed",
+   "status": "PROVED",
+   "evidence": {
+    "established_proof_in_literature": {
+     "value": "present",
+     "evidence_ref": "MN-SRC-000026",
+     "note": "Keith Conrad (UConn), 'Fermat's Little Theorem', Theorem 1.2 — Fermat's little theorem stated verbatim and proved by the Ivory (1806) permutation argument, with Euler's 1736 induction proof described."
+    },
+    "peer_reviewed_publication": {
+     "value": "absent",
+     "evidence_ref": null,
+     "note": "A textbook result taught in university courses and reference works, not a journal article — there is no single peer-reviewed journal publication to cite. Its authority is the literature record itself."
+    },
+    "formal_lean_verification": {
+     "value": "present",
+     "evidence_ref": "MN-VRF-000010",
+     "note": "Formalised in Mathlib as ZMod.pow_card_sub_one_eq_one (Mathlib/FieldTheory/Finite/Basic.lean:579, doc comment '**Fermat's Little Theorem**'). Local MATHNET replay: VerifyClassics.lean type-checked it against the Mathlib v4.36.0 pre-built cache, exit 0, standard axioms only (propext, Classical.choice, Quot.sound); upstream proofs not recompiled from source. Separate from the core-Lean demonstration run shown in the Lean Centre."
+    },
+    "independent_reproduction": {
+     "value": "present",
+     "evidence_ref": "MN-SRC-000024",
+     "note": "ProofWiki's Fermat's Little Theorem gives five different proofs of the same theorem — permutation/product, Euler's theorem, group theory (Lagrange), induction (binomial theorem), group action (Burnside's lemma) — several of them different routes from Conrad's permutation proof."
+    },
+    "ai_contribution": {
+     "value": "absent",
+     "evidence_ref": null,
+     "note": "None in the discovery — this is a 17th/18th century result. AI formalisation of a classic like this would be translation work, not a new discovery, and none is claimed here."
+    }
+   },
+   "ai_contribution": {
+    "ai_discovery": {
+     "value": "none",
+     "agent_id": null,
+     "evidence_ref": null,
+     "note": "Absent — human discovery, 1640 / 1736."
+    },
+    "ai_formalisation": {
+     "value": "none",
+     "agent_id": null,
+     "evidence_ref": null,
+     "note": "Formalised versions exist in Lean/Mathlib — translation of an existing result, not a new discovery."
+    },
+    "ai_verification": {
+     "value": "evidenced",
+     "agent_id": "MN-AGT-000001",
+     "evidence_ref": "MN-VRF-000010",
+     "note": "The local MATHNET Lean replay (VerifyClassics.lean, 6 Dec 2026) was executed by a Muse AI subagent (Banzai) — an AI-run check of existing Mathlib formalisations, not an AI discovery and not an independent human review."
+    }
+   },
+   "ancestry_logical": [
+    {
+     "title": "Definition — divisibility",
+     "kind": "concept",
+     "concept_id": "c-div",
+     "desc": "What it means for one number to divide another exactly, with nothing left over."
+    },
+    {
+     "title": "Definition — prime number",
+     "kind": "concept",
+     "concept_id": "c-prime",
+     "desc": "A whole number greater than 1 whose only divisors are 1 and itself."
+    },
+    {
+     "title": "Residues mod p",
+     "kind": "text",
+     "desc": "The numbers 1..p−1, each standing for its remainder when divided by p."
+    },
+    {
+     "title": "Multiplying by a shuffles the residues",
+     "kind": "text",
+     "desc": "If 2x ≡ 2y mod 7 then 7 divides 2(x−y); Euclid's lemma (p ∤ 2) forces 7 to divide (x−y), so x = y. The multiplied residues are all different — a shuffle, not a repeat."
+    },
+    {
+     "title": "Multiply the two lists and cancel",
+     "kind": "text",
+     "desc": "Both lists have the same product, so (p−1)! ≡ a^(p−1) × (p−1)! mod p; (p−1)! shares no factor with p, so it cancels, leaving a^(p−1) ≡ 1."
+    },
+    {
+     "title": "Theorem — Fermat's little theorem",
+     "kind": "theorem",
+     "theorem_id": "MN-THM-000008",
+     "desc": "The conclusion: for prime p and a not divisible by p, a^(p−1) ≡ 1 (mod p)."
+    }
+   ],
+   "ancestry_historical": [
+    {
+     "when": "1640",
+     "title": "Fermat states it",
+     "desc": "Pierre de Fermat writes to Frénicle de Bessy (18 Oct 1640) that p divides a^(p−1) − 1 whenever p is prime and a is coprime to p — and says he has a proof, but sends none. No proof from Fermat survives."
+    },
+    {
+     "when": "1736",
+     "title": "Euler's first published proof",
+     "desc": "Leonhard Euler publishes the first proof, by induction on a, in 'Theorematum Quorundam ad Numeros Primos Spectantium Demonstratio' (Commentarii 8, pp. 141–146). Leibniz had virtually the same proof in an unpublished manuscript from before 1683."
+    },
+    {
+     "when": "1768",
+     "title": "Lagrange's alternative proof",
+     "desc": "Joseph-Louis Lagrange gives an alternative proof — the group-theoretic route that later becomes the standard one (the non-zero residues form a group of order p−1; Lagrange's theorem does the work)."
+    },
+    {
+     "when": "Modern era",
+     "title": "The primality test",
+     "desc": "Fermat's little theorem becomes the basis of the Fermat primality test — if a^(p−1) ≢ 1 mod p, the number is definitely composite — and a cornerstone of elementary number theory."
+    }
+   ],
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 16: admitted with Fermat's Little Theorem (MN-THM-000008) — permutation proof, the main proof.",
+     "changes": "Created."
+    }
+   ]
   }
  ],
  "formal_proofs": [
@@ -3692,6 +4045,44 @@
      "date": "2026-12-06",
      "by": "MN-AGT-000001",
      "reason": "Cycle 15: admitted with Bézout's Identity (MN-THM-000007) — exact application of Int.gcd_eq_gcd_ab.",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-FML-000009",
+   "proof_id": "MN-PRF-000016",
+   "lean_source": "example (p : ℕ) [Fact p.Prime] (a : ZMod p) (ha : a ≠ 0) : a ^ (p - 1) = 1 := ZMod.pow_card_sub_one_eq_one ha",
+   "mathlib_declaration": "ZMod.pow_card_sub_one_eq_one",
+   "mathlib_file": "Mathlib/FieldTheory/Finite/Basic.lean",
+   "mathlib_line": 579,
+   "mathlib_line_note": "The doc comment directly above it reads '**Fermat's Little Theorem**'. The companion ZMod.pow_card, same file line 556, is the corollary form x^p = x ('A variation on Fermat's little theorem') — NOT the declaration used; and FiniteField.pow_card_sub_one_eq_one, same file line 218, is the general finite-field version, not the ZMod statement.",
+   "lean_version": "4.36.0",
+   "mathlib_version": "v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)",
+   "dependencies": [
+    "Mathlib v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)"
+   ],
+   "verification_logs": [
+    "MN-VRF-000010"
+   ],
+   "verification_status": "verified",
+   "axioms_used": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "author": [
+    "MN-AGT-000001"
+   ],
+   "author_note": "Formalisation written by a Muse AI subagent (Banzai) as an exact application of the named Mathlib declaration — translation of an existing result, not a discovery.",
+   "date": "2026-12-06",
+   "status": "FORMALLY VERIFIED",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 16: admitted with Fermat's Little Theorem (MN-THM-000008) — exact application of ZMod.pow_card_sub_one_eq_one.",
      "changes": "Created."
     }
    ]
@@ -4001,6 +4392,39 @@
      "date": "2026-12-06",
      "by": "MN-AGT-000001",
      "reason": "Cycle 15: minted from the pipeline PASS run run-20261206T013649514264Z.json — the material event that admitted Bézout's Identity (MN-THM-000007). Manual operator mint: the pipeline never mints and never edits the model (Cycle 6 structural gap, recorded honestly).",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-VRF-000010",
+   "formal_proof_id": "MN-FML-000009",
+   "formal_proof_version": 1,
+   "environment": {
+    "lean_toolchain": "4.36.0",
+    "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "manifest": "VerifyClassics.lean, SHA-256 faa1d8386c586427c9b9666b87f60744d43327e5fc4e3804783da64d676f0605",
+    "worker": "local MATHNET replay, Muse AI subagent (Banzai)"
+   },
+   "build_result": "success",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "assumptions": [],
+   "log": "Cycle 16 pipeline run run-20261206T021246938187Z.json (SHA-256 12753283bbd7…): PASS, 26 checks, 0 failures. VerifyClassics.lean exit 0 in 104.2s; all nine declarations type-checked against the Mathlib v4.36.0 pre-built cache, including the new ZMod.pow_card_sub_one_eq_one (Fermat's little theorem) with axioms [propext, Classical.choice, Quot.sound] only. Upstream proofs not recompiled from source. Run record in lean-test/runs/run-20261206T021246938187Z.json (+ latest.json, byte-identical).",
+   "log_hash": "not recorded as a separate hash — see lean-test/runs/run-20261206T021246938187Z.json",
+   "timestamp": "2026-12-06T02:12:46.938060+00:00",
+   "worker_id": "muse-subagent-banzai",
+   "duration_seconds": 104.2,
+   "status": "FORMALLY VERIFIED",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 16: minted from the pipeline PASS run run-20261206T021246938187Z.json — the material event that admitted Fermat's Little Theorem (MN-THM-000008). Manual operator mint: the pipeline never mints and never edits the model (Cycle 6 structural gap, recorded honestly).",
      "changes": "Created."
     }
    ]
@@ -4327,6 +4751,78 @@
      "changes": "Created."
     }
    ]
+  },
+  {
+   "id": "MN-DEP-000015",
+   "from_id": "MN-THM-000008",
+   "from_kind": "theorem",
+   "to_id": "MN-THM-000006",
+   "to_kind": "theorem",
+   "relationship": "proves_using",
+   "date_established": "unknown",
+   "author": "unknown",
+   "source": "MN-SRC-000026",
+   "confidence": "traced",
+   "notes": "THEOREM-TO-THEOREM EDGE (fifth in the graph). The permutation proof of Fermat's little theorem uses Euclid's lemma: if p | a(x−y) and p ∤ a, then p | (x−y) — that is the step that makes the multiplied residues all different (Conrad, Theorem 1.2 proof; ProofWiki Proof 1). Fermat's little theorem therefore depends on Euclid's lemma — from_id is the dependent, to_id the prerequisite, same convention as MN-DEP-000013.",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 16: admitted with Fermat's Little Theorem (MN-THM-000008) — the permutation proof uses Euclid's lemma.",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-DEP-000016",
+   "from_id": "MN-THM-000008",
+   "from_kind": "theorem",
+   "to_id": "c-prime",
+   "to_kind": "concept",
+   "relationship": "depends_on",
+   "date_established": "1640",
+   "author": [
+    "MN-CON-000008",
+    "MN-CON-000003"
+   ],
+   "source": "MN-SRC-000025",
+   "confidence": "traced",
+   "notes": "Fermat's little theorem is a statement about primes: p must be prime, or the conclusion fails. Same pattern as MN-DEP-000001 / MN-DEP-000009 (theorem -> c-prime).",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 16: admitted with Fermat's Little Theorem (MN-THM-000008).",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-DEP-000017",
+   "from_id": "MN-THM-000008",
+   "from_kind": "theorem",
+   "to_id": "c-div",
+   "to_kind": "concept",
+   "relationship": "uses_definition",
+   "date_established": "1640",
+   "author": [
+    "MN-CON-000008",
+    "MN-CON-000003"
+   ],
+   "source": "MN-SRC-000026",
+   "confidence": "traced",
+   "notes": "Fermat's little theorem is stated as a congruence: a^(p−1) ≡ 1 (mod p) means p divides a^(p−1) − 1. Same pattern as MN-DEP-000002 / MN-DEP-000003 / MN-DEP-000010 / MN-DEP-000014 (theorem -> c-div).",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 16: admitted with Fermat's Little Theorem (MN-THM-000008).",
+     "changes": "Created."
+    }
+   ]
   }
  ],
  "pathways": [
@@ -4388,6 +4884,7 @@
     "MN-THM-000002",
     "MN-THM-000007",
     "MN-THM-000006",
+    "MN-THM-000008",
     "MN-THM-000005",
     "MN-THM-000003"
    ],
@@ -4426,15 +4923,22 @@
      "by": "MN-AGT-000001",
      "reason": "Cycle 15: Gemini Cycle 15 verdict fixes (VRF-000008 log 23->24 checks) + Bézout's Identity admitted as theorem #7 (MN-THM-000007) with MN-VRF-000009 minted from pipeline PASS run run-20261206T013649514264Z.json",
      "changes": "Changed field(s): steps"
+    },
+    {
+     "version": 5,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 16: Fermat's Little Theorem admitted as theorem #8 (MN-THM-000008) with MN-VRF-000010 minted from pipeline PASS run run-20261206T021246938187Z.json; pre-upload fix per Gemini Cycle 17 verdict: duplicate Euler contributor record deduplicated - Leonhard Euler reuses the existing contributor record",
+     "changes": "Changed field(s): steps"
     }
    ]
   }
  ],
  "record_manifest": {
   "theorems": {
-   "count": 7,
+   "count": 8,
    "first_id": "MN-THM-000001",
-   "last_id": "MN-THM-000007",
+   "last_id": "MN-THM-000008",
    "ids": [
     "MN-THM-000001",
     "MN-THM-000002",
@@ -4442,14 +4946,15 @@
     "MN-THM-000004",
     "MN-THM-000005",
     "MN-THM-000006",
-    "MN-THM-000007"
+    "MN-THM-000007",
+    "MN-THM-000008"
    ],
    "contiguous_from_1": true
   },
   "proofs": {
-   "count": 15,
+   "count": 16,
    "first_id": "MN-PRF-000001",
-   "last_id": "MN-PRF-000015",
+   "last_id": "MN-PRF-000016",
    "ids": [
     "MN-PRF-000001",
     "MN-PRF-000002",
@@ -4465,14 +4970,15 @@
     "MN-PRF-000012",
     "MN-PRF-000013",
     "MN-PRF-000014",
-    "MN-PRF-000015"
+    "MN-PRF-000015",
+    "MN-PRF-000016"
    ],
    "contiguous_from_1": true
   },
   "formal_proofs": {
-   "count": 8,
+   "count": 9,
    "first_id": "MN-FML-000001",
-   "last_id": "MN-FML-000008",
+   "last_id": "MN-FML-000009",
    "ids": [
     "MN-FML-000001",
     "MN-FML-000002",
@@ -4481,14 +4987,15 @@
     "MN-FML-000005",
     "MN-FML-000006",
     "MN-FML-000007",
-    "MN-FML-000008"
+    "MN-FML-000008",
+    "MN-FML-000009"
    ],
    "contiguous_from_1": true
   },
   "verification_runs": {
-   "count": 9,
+   "count": 10,
    "first_id": "MN-VRF-000001",
-   "last_id": "MN-VRF-000009",
+   "last_id": "MN-VRF-000010",
    "ids": [
     "MN-VRF-000001",
     "MN-VRF-000002",
@@ -4498,14 +5005,15 @@
     "MN-VRF-000006",
     "MN-VRF-000007",
     "MN-VRF-000008",
-    "MN-VRF-000009"
+    "MN-VRF-000009",
+    "MN-VRF-000010"
    ],
    "contiguous_from_1": true
   },
   "sources": {
-   "count": 23,
+   "count": 26,
    "first_id": "MN-SRC-000001",
-   "last_id": "MN-SRC-000023",
+   "last_id": "MN-SRC-000026",
    "ids": [
     "MN-SRC-000001",
     "MN-SRC-000002",
@@ -4529,14 +5037,17 @@
     "MN-SRC-000020",
     "MN-SRC-000021",
     "MN-SRC-000022",
-    "MN-SRC-000023"
+    "MN-SRC-000023",
+    "MN-SRC-000024",
+    "MN-SRC-000025",
+    "MN-SRC-000026"
    ],
    "contiguous_from_1": true
   },
   "dependencies": {
-   "count": 14,
+   "count": 17,
    "first_id": "MN-DEP-000001",
-   "last_id": "MN-DEP-000014",
+   "last_id": "MN-DEP-000017",
    "ids": [
     "MN-DEP-000001",
     "MN-DEP-000002",
@@ -4551,14 +5062,17 @@
     "MN-DEP-000011",
     "MN-DEP-000012",
     "MN-DEP-000013",
-    "MN-DEP-000014"
+    "MN-DEP-000014",
+    "MN-DEP-000015",
+    "MN-DEP-000016",
+    "MN-DEP-000017"
    ],
    "contiguous_from_1": true
   },
   "contributors": {
-   "count": 7,
+   "count": 8,
    "first_id": "MN-CON-000001",
-   "last_id": "MN-CON-000007",
+   "last_id": "MN-CON-000008",
    "ids": [
     "MN-CON-000001",
     "MN-CON-000002",
@@ -4566,7 +5080,8 @@
     "MN-CON-000004",
     "MN-CON-000005",
     "MN-CON-000006",
-    "MN-CON-000007"
+    "MN-CON-000007",
+    "MN-CON-000008"
    ],
    "contiguous_from_1": true
   },
@@ -4647,20 +5162,26 @@
   },
   {
    "record_id": "MN-THM-000006",
-   "version": 2,
+   "version": 3,
    "prev_revision_sha256": "c9b03e241cc170bd1a0a6c968ca3c197198e8fffa41a63d1d106099c483054f8",
-   "record_sha256": "9396fa1aa88d4263be87e56e539dcd2820f61f1e497e1ca1a2daa24222321238"
+   "record_sha256": "233ae09db1ed32c76a2d9ba8846c5946ecfffae41861ff4e49fa3b6f983b19f0"
   },
   {
    "record_id": "MN-THM-000007",
    "version": 1,
-   "prev_revision_sha256": "9396fa1aa88d4263be87e56e539dcd2820f61f1e497e1ca1a2daa24222321238",
+   "prev_revision_sha256": "233ae09db1ed32c76a2d9ba8846c5946ecfffae41861ff4e49fa3b6f983b19f0",
    "record_sha256": "7e70cd41a877fd31e58e259fbabd58f3d5aae7600cb8d64a7a9425aecd951ca2"
+  },
+  {
+   "record_id": "MN-THM-000008",
+   "version": 1,
+   "prev_revision_sha256": "7e70cd41a877fd31e58e259fbabd58f3d5aae7600cb8d64a7a9425aecd951ca2",
+   "record_sha256": "91f36c0c292b0b8aba7f5af5e7e6c48ba68a9a4af2e6aaed5d26f5283fd9c7b0"
   },
   {
    "record_id": "MN-PRF-000001",
    "version": 1,
-   "prev_revision_sha256": "7e70cd41a877fd31e58e259fbabd58f3d5aae7600cb8d64a7a9425aecd951ca2",
+   "prev_revision_sha256": "91f36c0c292b0b8aba7f5af5e7e6c48ba68a9a4af2e6aaed5d26f5283fd9c7b0",
    "record_sha256": "8e61b22ee23239a3d2644dd065d378429f4523ec3c90068fbd9b9b1d1ddd962f"
   },
   {
@@ -4748,9 +5269,15 @@
    "record_sha256": "a5b56b259c61173957dca10a7fd7c375c3d02eafc5d2ef5c946df070d2370cea"
   },
   {
-   "record_id": "MN-FML-000001",
+   "record_id": "MN-PRF-000016",
    "version": 1,
    "prev_revision_sha256": "a5b56b259c61173957dca10a7fd7c375c3d02eafc5d2ef5c946df070d2370cea",
+   "record_sha256": "890587ba5640f12fb6e01f3175a2ea8df09e657b5f41367be50b657d61e17267"
+  },
+  {
+   "record_id": "MN-FML-000001",
+   "version": 1,
+   "prev_revision_sha256": "890587ba5640f12fb6e01f3175a2ea8df09e657b5f41367be50b657d61e17267",
    "record_sha256": "e057ac3e583860de1c42f21367c005fbc2031f183bf73efc4ce1ef4f43d0dc7b"
   },
   {
@@ -4796,9 +5323,15 @@
    "record_sha256": "188accfc54bfc3e224b3b0f8974abab6ab49ab1a1099cb37586a1007b5f22ba3"
   },
   {
-   "record_id": "MN-VRF-000001",
+   "record_id": "MN-FML-000009",
    "version": 1,
    "prev_revision_sha256": "188accfc54bfc3e224b3b0f8974abab6ab49ab1a1099cb37586a1007b5f22ba3",
+   "record_sha256": "d7edaa0f85d465cc97cece32a582459c358c7d53f05885ee5fa42fa72a7e5977"
+  },
+  {
+   "record_id": "MN-VRF-000001",
+   "version": 1,
+   "prev_revision_sha256": "d7edaa0f85d465cc97cece32a582459c358c7d53f05885ee5fa42fa72a7e5977",
    "record_sha256": "95e9881e981e7ba36414fac7813290e574853fe2c2d1a64c1c2572d47cd77fd7"
   },
   {
@@ -4850,9 +5383,15 @@
    "record_sha256": "f83262abbb50dacc741fe6f643204e8fb38acb29c77f67d9c85e295fd091400a"
   },
   {
-   "record_id": "MN-SRC-000001",
+   "record_id": "MN-VRF-000010",
    "version": 1,
    "prev_revision_sha256": "f83262abbb50dacc741fe6f643204e8fb38acb29c77f67d9c85e295fd091400a",
+   "record_sha256": "b8ed31f29ca1e05b82256973377c3868b5473403c002edff2edcb6afaf47cd2b"
+  },
+  {
+   "record_id": "MN-SRC-000001",
+   "version": 1,
+   "prev_revision_sha256": "b8ed31f29ca1e05b82256973377c3868b5473403c002edff2edcb6afaf47cd2b",
    "record_sha256": "1573097c592c4a1d080aa71d4086293ddc1e8e0f38258e1e9c9696bbfa5feac1"
   },
   {
@@ -4893,14 +5432,14 @@
   },
   {
    "record_id": "MN-SRC-000008",
-   "version": 4,
+   "version": 5,
    "prev_revision_sha256": "13231b6c1c9d8b6f4a547cb9b4b2ae3bad025adb586a38b891f12f2b9f6ddb77",
-   "record_sha256": "3fdad560a8f57271b6fe5fa698ded2b160893b443760dfb657c47570525aef9f"
+   "record_sha256": "dbada4383f5458c132147f701384d627840a58e5bfb4e1c6c4690d43ea502697"
   },
   {
    "record_id": "MN-SRC-000009",
    "version": 1,
-   "prev_revision_sha256": "3fdad560a8f57271b6fe5fa698ded2b160893b443760dfb657c47570525aef9f",
+   "prev_revision_sha256": "dbada4383f5458c132147f701384d627840a58e5bfb4e1c6c4690d43ea502697",
    "record_sha256": "3581bf76dbf3b3e9aec031ad84c925e725e31078914bc3c6345eb277022cb4bd"
   },
   {
@@ -4988,9 +5527,27 @@
    "record_sha256": "f63f5abd2dfa6e19c12fc46c629b4c752ac001dc0d216077154c39a6c6f285d4"
   },
   {
-   "record_id": "MN-DEP-000001",
+   "record_id": "MN-SRC-000024",
    "version": 1,
    "prev_revision_sha256": "f63f5abd2dfa6e19c12fc46c629b4c752ac001dc0d216077154c39a6c6f285d4",
+   "record_sha256": "f9f7a5242748b698ef7fcf346c7082cfd4e61117ebb586d4d85a6859c881719f"
+  },
+  {
+   "record_id": "MN-SRC-000025",
+   "version": 1,
+   "prev_revision_sha256": "f9f7a5242748b698ef7fcf346c7082cfd4e61117ebb586d4d85a6859c881719f",
+   "record_sha256": "056821fd969beb69b5e2b0ffa5ad42a1627e23291ee8caecf60e4c1a50c5622e"
+  },
+  {
+   "record_id": "MN-SRC-000026",
+   "version": 1,
+   "prev_revision_sha256": "056821fd969beb69b5e2b0ffa5ad42a1627e23291ee8caecf60e4c1a50c5622e",
+   "record_sha256": "a16a24937e8505d363798a50d88bf10cff6ad7019b2d4d0c77789fa2a68e1db8"
+  },
+  {
+   "record_id": "MN-DEP-000001",
+   "version": 1,
+   "prev_revision_sha256": "a16a24937e8505d363798a50d88bf10cff6ad7019b2d4d0c77789fa2a68e1db8",
    "record_sha256": "f4a77e158d3508d1ed1d3d8a9c2541d83df7185c34a5054a815ab335ce7ebf7f"
   },
   {
@@ -5072,9 +5629,27 @@
    "record_sha256": "e160484369f92a5b504b64bf20801ef14c626e65eaa12da31100620e76ee53c3"
   },
   {
-   "record_id": "MN-CON-000001",
+   "record_id": "MN-DEP-000015",
    "version": 1,
    "prev_revision_sha256": "e160484369f92a5b504b64bf20801ef14c626e65eaa12da31100620e76ee53c3",
+   "record_sha256": "7d9394343fa9f603e0583a29bbf5d2454347a4961ea70aea39c909fad8e3254c"
+  },
+  {
+   "record_id": "MN-DEP-000016",
+   "version": 1,
+   "prev_revision_sha256": "7d9394343fa9f603e0583a29bbf5d2454347a4961ea70aea39c909fad8e3254c",
+   "record_sha256": "d33befb4129066c417cbc38021c5f8f1b80d40c45ea98d2077af429e550fd4a7"
+  },
+  {
+   "record_id": "MN-DEP-000017",
+   "version": 1,
+   "prev_revision_sha256": "d33befb4129066c417cbc38021c5f8f1b80d40c45ea98d2077af429e550fd4a7",
+   "record_sha256": "c7f8ddfb728f17dee0af6069980d2cfd3576913de80d5b8c7c219618ffd94ccb"
+  },
+  {
+   "record_id": "MN-CON-000001",
+   "version": 1,
+   "prev_revision_sha256": "c7f8ddfb728f17dee0af6069980d2cfd3576913de80d5b8c7c219618ffd94ccb",
    "record_sha256": "81afe4aa9891bfe42ba83df16c48b5ee3611ff1cb50c7c8a7b7e8a97e415c79b"
   },
   {
@@ -5114,9 +5689,15 @@
    "record_sha256": "6e4a0dfef7b60725ef4efcacac3a091f6b16fcbd6bcd4fa19e7d209cce967050"
   },
   {
-   "record_id": "MN-PTH-000001",
+   "record_id": "MN-CON-000008",
    "version": 1,
    "prev_revision_sha256": "6e4a0dfef7b60725ef4efcacac3a091f6b16fcbd6bcd4fa19e7d209cce967050",
+   "record_sha256": "c4cafabfbba598f3ff2f2d0b0e02f97bc6085c83d52dfc4f6ba97414229544f6"
+  },
+  {
+   "record_id": "MN-PTH-000001",
+   "version": 1,
+   "prev_revision_sha256": "c4cafabfbba598f3ff2f2d0b0e02f97bc6085c83d52dfc4f6ba97414229544f6",
    "record_sha256": "2f6c86cf469f0608b2a5bb37f42c22e97506d0abb0e471e3735454eb1413c99a"
   },
   {
@@ -5127,32 +5708,32 @@
   },
   {
    "record_id": "MN-PTH-000003",
-   "version": 4,
+   "version": 5,
    "prev_revision_sha256": "1c43d7a65d31d75c097ff8b347ed0be93574bd87ff7d61078bd88b34b7c958e0",
-   "record_sha256": "6469b195aa0cfe7670608f55f36840e595337283c8d12127fc42819906bed148"
+   "record_sha256": "cbe5813fa9945986daef75af836ab5294f96462f19d9f9d96118d92a43925ac8"
   },
   {
    "record_id": "c-prime",
    "version": 1,
-   "prev_revision_sha256": "6469b195aa0cfe7670608f55f36840e595337283c8d12127fc42819906bed148",
+   "prev_revision_sha256": "cbe5813fa9945986daef75af836ab5294f96462f19d9f9d96118d92a43925ac8",
    "record_sha256": "360ee331a2f6ae048c26addc23403c1d97c2804153df00e9376d24a4a78bca00"
   },
   {
    "record_id": "c-div",
-   "version": 1,
+   "version": 2,
    "prev_revision_sha256": "360ee331a2f6ae048c26addc23403c1d97c2804153df00e9376d24a4a78bca00",
-   "record_sha256": "2c1a20454fb8b19dcfade47674d14e52b9088190953b9f28f0d3c0039f53cfe0"
+   "record_sha256": "65f584f923c97e5ba1f619b1f71ee4b7ce971a4698d405d0ac338f1c1755e935"
   },
   {
    "record_id": "c-contra",
-   "version": 1,
-   "prev_revision_sha256": "2c1a20454fb8b19dcfade47674d14e52b9088190953b9f28f0d3c0039f53cfe0",
-   "record_sha256": "17192f6a9aa7dff95620e20c8363c306f99ef117143f89133cf80cb89c1e9431"
+   "version": 2,
+   "prev_revision_sha256": "65f584f923c97e5ba1f619b1f71ee4b7ce971a4698d405d0ac338f1c1755e935",
+   "record_sha256": "a65c5df3e0fb7390c5d9d8af4cb58c23ab1f6514d4407913ee219d0bee75548e"
   },
   {
    "record_id": "c-induct",
    "version": 1,
-   "prev_revision_sha256": "17192f6a9aa7dff95620e20c8363c306f99ef117143f89133cf80cb89c1e9431",
+   "prev_revision_sha256": "a65c5df3e0fb7390c5d9d8af4cb58c23ab1f6514d4407913ee219d0bee75548e",
    "record_sha256": "016a2e84abc7bf7192c67214ba6e28f907100e9f66a6f0fc26e3d2868289c2c4"
   },
   {

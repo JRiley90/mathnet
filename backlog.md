@@ -349,6 +349,12 @@ logs use the v2.0 labels; nothing in this backlog certifies itself.)
   "Modern era — Bézout's identity proof" is now backed by a theorem
   record instead of a text note. Book VI similarity theory is still
   the only open half of this item.
+  **Cycle 16 (6 Dec 2026): Fermat's Little Theorem CLOSED** (admitted
+  as MN-THM-000008; the distinctness step in its permutation proof
+  uses Euclid's lemma, now the traced theorem→theorem edge
+  MN-DEP-000015, fermat -> euclid-lemma, relationship
+  "proves_using"). Book VI similarity theory is still the only open
+  half of this item.
 - **Problem:** Two dependencies are flagged in the model but are NOT
   records: unique factorisation (used by MN-PRF-000006, √2) and Book VI
   similarity theory (used by MN-PRF-000012, Pythagoras). The ancestry
@@ -411,6 +417,17 @@ logs use the v2.0 labels; nothing in this backlog certifies itself.)
   MN-VRF-000009 minted. Same honest limit: human_review_status
   "unreviewed". Next Wave 1 candidate per the Cycle 9 list:
   Fermat's Little Theorem (#4).
+- **Cycle 16 update (6 Dec 2026):** Wave 1 continues — Fermat's
+  Little Theorem admitted as theorem #8 (MN-THM-000008) via the same
+  Checklist: 4 independent source parties verified live (ProofWiki
+  Fermat's Little Theorem, Wikipedia Fermat's little theorem,
+  Keith Conrad (UConn) Theorem 1.2, Mathlib
+  ZMod.pow_card_sub_one_eq_one, FieldTheory/Finite/Basic.lean:579,
+  pinned rev fc4f59e), Lean pipeline PASS (26 checks),
+  MN-VRF-000010 minted. Same honest limit: human_review_status
+  "unreviewed". Next Wave 1 candidate per the Cycle 9 list: see the
+  shared Doc (Cycle 9 verdict's candidate list) — read it back
+  before Cycle 17.
 - **(Previous status, kept for the record:** deferred — Gemini Brief
   002 challenge: pipeline/tests first (MN-BL-01/02), then growth)
 - **Problem:** 4 theorems is small next to ProofWiki's thousands; but
@@ -578,6 +595,20 @@ logs use the v2.0 labels; nothing in this backlog certifies itself.)
   (MN-THM-000005 dependents=[]) and a spurious prerequisite both
   FAIL T13f naming the drifted theorem. test_model.py now 249 PASS,
   0 FAIL.
+- **Cycle 15 update (6 Dec 2026):** T13f strengthened (Gemini Cycle
+  15 verdict (b)) — covers ALL valid spec §3.2.6 theorem→theorem
+  relationships (not just depends_on) and rejects cycles (incl.
+  self-loops) and duplicate (from_id, to_id) edges. test_model.py
+  now 282 PASS, 0 FAIL.
+- **Cycle 16 update (6 Dec 2026):** test_model.py now 313 PASS,
+  0 FAIL (T13f = 16 checks for 8 theorems: prerequisites +
+  dependents each). (314 at build time; pre-upload fix per Gemini
+  Cycle 17 verdict dropped the duplicate MN-CON-000009 — exactly one
+  fewer PASS line, the removed contributor's per-record T10c line.)
+  No T13f change this cycle — the Fermat
+  admission passed it as written (MN-DEP-000015 fermat ->
+  euclid-lemma, proves_using, is covered by the Cycle 15
+  strengthening).
 - **Problem:** Gemini Cycle 5 challenge: T1–T8 left blind spots —
   a wrong-party source, a silently dropped revision/proof, a bad
   publication reference, or a format-only SHA could all pass.
@@ -648,3 +679,25 @@ logs use the v2.0 labels; nothing in this backlog certifies itself.)
   public launch, premature while the repo is private and Jake is the
   only editor. Revisit with any public-launch decision (Jake's approval
   required).
+
+## MN-BL-16 — Extend T13f relationship validation to theorem→concept edges
+- **Status:** todo (recorded Cycle 16, 6 Dec 2026 — Gemini Cycle 16
+  verdict non-blocking note 1, verified on disk in Cycle 16 Step 1)
+- **Problem:** T13f validates the `relationship` value on
+  theorem→theorem edges only (model/test_model.py: the `_tt` list is
+  kind-filtered to theorem→theorem, `_TT_RELATIONSHIPS` =
+  depends_on / generalises / specialises / uses_definition /
+  proves_using / enables). Theorem→concept edges DO carry
+  relationships (10 edges in the Cycle 16 model: depends_on,
+  proves_using, uses_definition) and nothing validates those values
+  against spec §3.2.6. A typo'd relationship on a theorem→concept
+  edge (e.g. "depend_on") would pass the whole suite today.
+- **Decision (Cycle 16):** NOT in Cycle 16 scope — recorded as a
+  backlog item, not silently expanded. The Fermat admission and the
+  live-page/interactivity fixes were the cycle; this is a small,
+  well-bounded test hardening for a later cycle.
+- **Proposed improvement:** extend the T13f relationship check (or
+  add T13g) to assert every theorem→concept MN-DEP edge's
+  `relationship` is in `_TT_RELATIONSHIPS`, and prove it with a
+  deliberate-break test (a typo'd relationship must FAIL naming the
+  edge). **Effort:** low. **Risk:** low — tests only.

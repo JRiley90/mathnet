@@ -7,7 +7,7 @@ restoration behaviour, or how the page renders (that is MN-BL-03,
 blocked — it needs a browser task). R5/R6/R6b are code-presence
 checks, honestly labelled as such. Run against a generated prototype:
 
-  python3 test_prototype.py [generated-prototype-v15.html] [mathnet-model-v1.json]
+  python3 test_prototype.py [generated-prototype-v16.html] [mathnet-model-v1.json]
 
 Exit 0 only if every check passes; exit 1 otherwise, with the failing
 check named. No model file, prototype HTML or GitHub state is changed
@@ -69,6 +69,22 @@ Checks (backlog MN-BL-02):
       is missing, malformed or SHA-mismatched, R9 FAILS (the
       generator refuses to ship in that case — see
       build_prototype.py step 12b).
+  R12 Hero + Lean Centre copy derived from the model (counts, the
+      VerifyClassics examples from the Lean file, the axiom audit
+      from the latest run, the run-date ver-box) — the v15 page said
+      "Four records" / "four classical theorems" / "the five checks"
+      beside a footer claiming 7 theorems and 8 formal proofs.
+  R13 Graph geometry at default zoom, with a conservative char-width
+      estimate (no PIL in the suite): every label box inside the
+      900x520 viewBox, no label-box overlap, no label on another
+      node's circle, every edge label inside the viewBox and clear of
+      node labels/circles. (Edge-line crossings are not asserted:
+      the one remaining crossing is a known accepted residual.)
+  R14 Graph interactivity present: hover-preview data (proofCount)
+      + div, edge source + relationship on every EDGES entry,
+      drag/highlight handlers. Code/data presence only — the
+      interaction logic is exercised by the node test in
+      cycle16-break-scripts/break_interactivity.py.
   R10 checkTag matches the model (Cycle 10): a PROOFS entry's
       checkTag is "lean" iff its main proof's dimension 3
       ("Formal Lean verification") is "present", else "none" —
@@ -94,7 +110,7 @@ _HERE = Path(__file__).resolve().parent
 # root and died with "cannot read html/model". The defaults are now
 # resolved from this file's own location, so the suite works from
 # ANY working directory.
-HTML = sys.argv[1] if len(sys.argv) > 1 else str(_HERE / "generated-prototype-v15.html")
+HTML = sys.argv[1] if len(sys.argv) > 1 else str(_HERE / "generated-prototype-v16.html")
 MODEL = sys.argv[2] if len(sys.argv) > 2 else str(_HERE / "mathnet-model-v1.json")
 
 DIM_LABELS = [
@@ -590,6 +606,270 @@ try:
           "+ JSON parse of data blocks)",
           r11_ok and len(_script_ms) >= 1,
           "; ".join(r11_detail) if r11_detail else "no script block found")
+
+    # --- R12: hero + Lean Centre copy derived from the model (Cycle 16,
+    #       live-page fixes #1 and #2) ---
+    # v15 shipped a hero saying "Four records" / "4 established proven
+    # results" and a Lean Centre saying "the four classical theorems" /
+    # "the five checks" beside a footer claiming 7 theorems and 8
+    # formal proofs. The generator now derives all of it: hero counts
+    # from len(theorems), Lean Centre counts from the formalised
+    # theorems / formal proofs, the VerifyClassics examples from the
+    # Lean file, the axiom audit from the latest run record. Assert the
+    # derived strings are present and the four known-stale strings are
+    # gone; the old v15 HTML fails this check.
+    import datetime as _dt
+    _NUMWORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five",
+                 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten",
+                 11: "eleven", 12: "twelve"}
+    _nw = lambda n: _NUMWORDS.get(n, str(n))
+    _n_thm = len(model["theorems"])
+    _n_form = len({p["theorem_id"] for p in model["proofs"]
+                   if p.get("formalisation")})
+    _n_fml = len(model["formal_proofs"])
+    r12_detail = []
+    r12_ok = True
+    if f"{_nw(_n_thm).capitalize()} records here are established results" not in html:
+        r12_ok = False
+        r12_detail.append("hero tagline does not carry the model theorem count")
+    if f"<b>{_n_thm}</b>&nbsp; established proven results" not in html:
+        r12_ok = False
+        r12_detail.append("hero pill does not carry the model theorem count")
+    if f"the {_nw(_n_form)} classical theorems" not in html:
+        r12_ok = False
+        r12_detail.append("Lean section-sub does not carry the formalised-theorem count")
+    if f"VerifyClassics.lean — the {_nw(_n_fml)} checks" not in html:
+        r12_ok = False
+        r12_detail.append("VerifyClassics heading does not carry the formal-proof count")
+    for _stale in ("four classical theorems", "the five checks",
+                   "four results exists", "four theorems were type-checked",
+                   "Four records here are established results",
+                   "<b>4</b>&nbsp; established proven results"):
+        if _stale in html:
+            r12_ok = False
+            r12_detail.append(f"stale copy still present: {_stale!r}")
+    # The VerifyClassics <pre> must show every formal proof's
+    # declaration, and the axiom audit <pre> every declaration's axiom
+    # line — both derived from the Lean file / latest run, not from a
+    # stale 5-example excerpt.
+    _vc_m = re.search(r"VerifyClassics\.lean — the .*? checks</span></div>\s*<pre>(.*?)</pre>",
+                      html, re.S)
+    _ax_m = re.search(r"Axiom audit — #print axioms.*?</span></div>\s*<pre>(.*?)</pre>",
+                      html, re.S)
+    _decls = [f["mathlib_declaration"] for f in model["formal_proofs"]]
+    if not _vc_m:
+        r12_ok = False
+        r12_detail.append("VerifyClassics code block not found")
+    else:
+        for _d in _decls:
+            if _d not in _vc_m.group(1):
+                r12_ok = False
+                r12_detail.append(f"VerifyClassics block missing declaration {_d}")
+    if not _ax_m:
+        r12_ok = False
+        r12_detail.append("axiom audit block not found")
+    else:
+        for _d in _decls:
+            if f"'{_d}' depends on axioms:" not in _ax_m.group(1):
+                r12_ok = False
+                r12_detail.append(f"axiom audit missing declaration {_d}")
+    # Run-date ver-box carries the latest run's date (same source as R9).
+    try:
+        _latest12 = json.loads(latest_path.read_text(encoding="utf-8"))
+        _run_date12 = _dt.datetime.fromisoformat(
+            _latest12.get("run_finished_utc", "")).strftime("%-d %b %Y")
+        if f"{_run_date12} · two runs" not in html:
+            r12_ok = False
+            r12_detail.append(f"Run-date ver-box does not say {_run_date12}")
+    except (OSError, ValueError) as _e:
+        r12_ok = False
+        r12_detail.append(f"latest.json unreadable for run date: {_e}")
+    check("R12 hero + Lean Centre copy derived from the model "
+          "(counts, VerifyClassics examples, axiom audit, run date)",
+          r12_ok,
+          "; ".join(r12_detail) if r12_detail else
+          f"{_n_thm} theorems, {_n_form} formalised, {_n_fml} formal proofs")
+
+    # --- R13: graph geometry at default zoom (Cycle 16, live-page
+    #       fix #3) ---
+    # The v15 layout had the sqrt2 label + sub sitting on the bezout
+    # node circle. The suite cannot use PIL (CI runs on ubuntu-latest
+    # with no font files guaranteed), so widths are estimated with
+    # font-realistic margins: 7.0px/char for 12.5px proportional sans
+    # (the widest label measures 6.74px/char in DejaVu Sans 13px);
+    # 6.1px/char for 10px mono and 6.7px/char for 10.5px mono —
+    # monospace advance is 0.6em by definition (DejaVu Sans Mono
+    # measures 6.02px at 10px, 6.62px at 11px). (The first R13 draft
+    # used 6.5px/char for both mono sizes and false-positived on a
+    # 0.75 x 0.5px corner graze between the euclid-lemma->bezout
+    # "proved by" label and the sum sub — the PIL checker measures a
+    # real 2.6px gap there.) The offline checker (cycle16-work/
+    # verify_layout.py) measured the same layout with real DejaVu
+    # metrics and found 0 problems. Assert: every label box inside
+    # the 900x520 viewBox, no two label boxes from different nodes
+    # overlap, no label box on another node's circle, every edge label
+    # inside the viewBox and clear of node labels/circles. Edge-line
+    # crossings are NOT asserted here: the one remaining crossing
+    # (sqrt2->fta through bezout) is a known accepted residual — the
+    # line is drawn before the nodes, so the bezout circle covers it.
+    _pos = extract_js_array(html, "POS")
+    _short = extract_js_array(html, "SHORT_LABEL") or {}
+    _r13_detail = []
+    _r13_ok = True
+    if not isinstance(_pos, dict) or not _pos:
+        _r13_ok = False
+        _r13_detail.append("POS block missing or not a dict")
+    else:
+        _W_LBL, _W_SUB, _W_EDGE = 7.0, 6.1, 6.7
+        _boxes = []  # (kind, id, x0, y0, x1, y1, text)
+        _circs = []  # (id, x, y, r)
+        for _p in proofs:
+            if not isinstance(_p, dict):
+                continue
+            _pid = _p["id"]
+            _pt = _pos.get(_pid)
+            if _pt is None:
+                _r13_ok = False
+                _r13_detail.append(f"POS missing theorem {_pid}")
+                continue
+            _lab = _short.get(_pid) or _p["title"].split(" — ")[0]
+            _lw = len(_lab) * _W_LBL
+            _boxes.append(("thm-label", _pid, _pt["x"] - _lw / 2, _pt["y"] + 41,
+                           _pt["x"] + _lw / 2, _pt["y"] + 55, _lab))
+            _sw = len(_p.get("field", "")) * _W_SUB
+            _boxes.append(("thm-sub", _pid, _pt["x"] - _sw / 2, _pt["y"] + 57,
+                           _pt["x"] + _sw / 2, _pt["y"] + 69, _p.get("field", "")))
+            _circs.append((_pid, _pt["x"], _pt["y"], 30))
+        for _c in concepts:
+            if not isinstance(_c, dict):
+                continue
+            _lw = len(_c.get("label", "")) * _W_LBL
+            _boxes.append(("cpt-label", _c["id"], _c["x"] - _lw / 2, _c["y"] + 23,
+                           _c["x"] + _lw / 2, _c["y"] + 37, _c.get("label", "")))
+            _sw = len(_c.get("sub", "")) * _W_SUB
+            _boxes.append(("cpt-sub", _c["id"], _c["x"] - _sw / 2, _c["y"] + 38,
+                           _c["x"] + _sw / 2, _c["y"] + 50, _c.get("sub", "")))
+            _circs.append((_c["id"], _c["x"], _c["y"], 11))
+        for _b in _boxes:
+            if _b[2] < 0 or _b[4] > 900 or _b[3] < 0 or _b[5] > 520:
+                _r13_ok = False
+                _r13_detail.append(f"label out of viewBox: {_b[0]} {_b[1]} {_b[6]!r} "
+                                   f"x[{_b[2]:.0f},{_b[4]:.0f}] y[{_b[3]:.0f},{_b[5]:.0f}]")
+        for _i in range(len(_boxes)):
+            for _j in range(_i + 1, len(_boxes)):
+                _a, _b = _boxes[_i], _boxes[_j]
+                if _a[1] == _b[1]:
+                    continue
+                if _a[2] < _b[4] and _b[2] < _a[4] and _a[3] < _b[5] and _b[3] < _a[5]:
+                    _r13_ok = False
+                    _r13_detail.append(f"label overlap: {_a[0]} {_a[1]} {_a[6]!r} vs "
+                                       f"{_b[0]} {_b[1]} {_b[6]!r}")
+        def _box_circle(_b, _c):
+            _cx = max(_b[2], min(_c[1], _b[4]))
+            _cy = max(_b[3], min(_c[2], _b[5]))
+            return (_cx - _c[1]) ** 2 + (_cy - _c[2]) ** 2 < _c[3] ** 2
+        for _b in _boxes:
+            for _c in _circs:
+                if _c[0] == _b[1]:
+                    continue
+                if _box_circle(_b, _c):
+                    _r13_ok = False
+                    _r13_detail.append(f"label on node: {_b[0]} {_b[1]} {_b[6]!r} "
+                                       f"overlaps node {_c[0]} r={_c[3]}")
+        # Edge labels: position from POS + e[3..5] with the renderer's
+        # defaults (frac 0.5, ox 0, oy -6); label text is e[2].
+        def _node_xy(_eid):
+            for _c in concepts:
+                if isinstance(_c, dict) and _c["id"] == _eid:
+                    return _c["x"], _c["y"]
+            _pt = _pos.get(_eid)
+            return (_pt["x"], _pt["y"]) if _pt else None
+        for _e in edges:
+            if not isinstance(_e, list) or len(_e) < 6:
+                continue
+            _a_xy = _node_xy(_e[0])
+            _b_xy = _node_xy(_e[1])
+            if _a_xy is None or _b_xy is None:
+                continue
+            _frac = _e[3] if isinstance(_e[3], (int, float)) else 0.5
+            _ox = _e[4] or 0
+            _oy = _e[5] if isinstance(_e[5], (int, float)) else -6
+            _lx = _a_xy[0] + (_b_xy[0] - _a_xy[0]) * _frac + _ox
+            _ly = _a_xy[1] + (_b_xy[1] - _a_xy[1]) * _frac + _oy
+            _lw = len(str(_e[2])) * _W_EDGE
+            _eb = (_lx - _lw / 2, _ly - 6, _lx + _lw / 2, _ly + 6)
+            if _eb[0] < 0 or _eb[2] > 900 or _eb[1] < 0 or _eb[3] > 520:
+                _r13_ok = False
+                _r13_detail.append(f"edge label out of viewBox: {_e[2]!r} at ({_lx:.0f},{_ly:.0f})")
+            for _b in _boxes:
+                if _eb[0] < _b[4] and _b[2] < _eb[2] and _eb[1] < _b[5] and _b[3] < _eb[3]:
+                    _r13_ok = False
+                    _r13_detail.append(f"edge label {_e[2]!r} overlaps {_b[0]} {_b[1]} {_b[6]!r}")
+            for _c in _circs:
+                if _c[0] in (_e[0], _e[1]):
+                    continue
+                if _box_circle((None, None, _eb[0], _eb[1], _eb[2], _eb[3], None), _c):
+                    _r13_ok = False
+                    _r13_detail.append(f"edge label {_e[2]!r} on node {_c[0]} r={_c[3]}")
+    check("R13 graph geometry at default zoom (labels in viewBox, no "
+          "label overlap, no label on node, edge labels clear)",
+          _r13_ok,
+          "; ".join(_r13_detail) if _r13_detail else
+          f"{len(_boxes) if isinstance(_pos, dict) and _pos else 0} label boxes, "
+          f"{len(edges) if isinstance(edges, list) else 0} edge labels")
+
+    # --- R14: graph interactivity present (Cycle 16, Jake's ask) ---
+    # The old v15 HTML has none of these features, so it fails R14:
+    # hover preview data + div, edge relationship labels + sources,
+    # drag/highlight handlers. This is a code/data-presence check, not
+    # a DOM interaction test — no headless browser exists on the
+    # build VM, so the interaction logic itself is exercised by the
+    # node test in cycle16-break-scripts/break_interactivity.py,
+    # which runs the emitted dependencyChain against the real emitted
+    # EDGES/PROOFS data.
+    _TT_RELS = {"depends_on", "uses_definition", "proves_using",
+                "generalises", "specialises", "enables"}
+    r14_detail = []
+    r14_ok = True
+    for _frag in ('id="node-preview"', 'id="npv-title"', 'id="npv-plain"',
+                  'id="npv-count"', 'id="edge-info"', 'id="ei-title"',
+                  'id="ei-rel"', 'id="ei-src"',
+                  "function dependencyChain", "function showNodePreview",
+                  "function showEdgeInfo", "function startNodeDrag",
+                  "function onNodeClick", "function clearHighlight",
+                  "function hideNodePreview", "function hideEdgeInfo",
+                  "edge-hit", "getScreenCTM", "suppressClick",
+                  "mouseenter", "highlightChain"):
+        if _frag not in html:
+            r14_ok = False
+            r14_detail.append(f"missing: {_frag}")
+    for _p in proofs:
+        if not isinstance(_p, dict):
+            continue
+        _pc = _p.get("proofCount")
+        if not isinstance(_pc, int) or _pc < 1:
+            r14_ok = False
+            r14_detail.append(f"{_p.get('id')}: proofCount missing or < 1")
+    _pyth = [p for p in proofs if isinstance(p, dict) and p.get("id") == "pythagoras"]
+    if _pyth and _pyth[0].get("proofCount") != 3:
+        r14_ok = False
+        r14_detail.append(f"pythagoras proofCount={_pyth[0].get('proofCount')!r}, expected 3")
+    for _e in edges:
+        if not isinstance(_e, list) or len(_e) != 8:
+            r14_ok = False
+            r14_detail.append(f"edge {_e} does not carry source + relationship (8 elements)")
+            continue
+        if not _e[6]:
+            r14_ok = False
+            r14_detail.append(f"edge {_e[0]}->{_e[1]}: source title empty")
+        if _e[7] not in _TT_RELS:
+            r14_ok = False
+            r14_detail.append(f"edge {_e[0]}->{_e[1]}: relationship {_e[7]!r} not in §3.2.6 set")
+    check("R14 graph interactivity present (hover preview data + div, "
+          "edge source + relationship, drag/highlight handlers)",
+          r14_ok,
+          "; ".join(r14_detail) if r14_detail else
+          f"{len(proofs)} PROOFS with proofCount, {len(edges)} EDGES with source + relationship")
 except Exception as exc:  # the suite fails with a named check, never crashes
     check("suite_error", False, f"{type(exc).__name__}: {exc}")
 
