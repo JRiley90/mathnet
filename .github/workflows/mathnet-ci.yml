@@ -1,4 +1,6 @@
-# MATHNET CI gate (Cycle 8, backlog MN-BL-13; Cycle 10 hardening).
+# MATHNET CI gate (Cycle 8, backlog MN-BL-13; Cycle 10 hardening;
+# Cycle 12: suites are CWD-independent and the committed prototype
+# is v12).
 #
 # Runs on every push and every pull request:
 #   1. test_model.py            — model integrity (T1–T14), incl. the
@@ -66,10 +68,10 @@ jobs:
         run: python3 lean-test/test_verify_pipeline.py
 
       - name: Generated-HTML suite (R0–R10)
-        run: python3 model/test_prototype.py model/generated-prototype-v11.html
+        run: python3 model/test_prototype.py model/generated-prototype-v12.html
 
       - name: Committed HTML freshness
-        run: python3 model/check_committed_html.py model/generated-prototype-v11.html
+        run: python3 model/check_committed_html.py model/generated-prototype-v12.html
 
       - name: Anchor history (previous commit)
         env:
