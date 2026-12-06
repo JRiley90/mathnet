@@ -101,22 +101,28 @@ function formalHTML(p) {
   if (!p.formal) return '<p class="empty-note">No formal proof ' +
     'is on record for this theorem yet.</p>';
   var f = p.formal;
+  var core = f.home === 'lean_core';
+  var homeLabel = core ? 'Lean core' : 'Mathlib';
+  var boundary = core
+    ? 'Type-checked locally against Lean 4.36.0 core ' +
+      '(commit 611c117b…) with the Mathlib v4.36.0 pre-built ' +
+      '.olean cache, upstream proofs not recompiled from source.'
+    : 'Type-checked locally against Mathlib v4.36.0 pre-built ' +
+      '.olean cache, upstream proofs not recompiled from source.';
   var axioms = f.axioms.length
     ? f.axioms.map(function (a) { return '<code>' + escHTML(a) + '</code>'; }).join(", ")
     : '<strong>none — zero-axiom (constructive)</strong>';
   return '<div class="formal-lean"><span class="flabel">Formal statement (Lean / Mathlib)</span>' +
     '<pre id="formal-src-' + p.id + '">' + escHTML(f.leanSource) + '</pre>' +
     '<button class="copy-btn" data-copy-src="' + p.id + '">Copy Lean statement</button>' +
-    '<p class="formal-src">Mathlib declaration <code>' + escHTML(f.declaration) +
+    '<p class="formal-src">' + homeLabel + ' declaration <code>' + escHTML(f.declaration) +
     '</code> · ' + escHTML(f.file) + ':' + f.line + '</p>' +
     '<p class="formal-src">Axioms used: ' + axioms + '</p>' +
     '<p class="formal-links">' +
     '<a href="' + f.githubUrl + '" target="_blank" rel="noopener">View in Lean (pinned source)</a> · ' +
-    '<a href="' + f.docsUrl + '" target="_blank" rel="noopener">Mathlib documentation</a> · ' +
+    '<a href="' + f.docsUrl + '" target="_blank" rel="noopener">' + homeLabel + ' documentation</a> · ' +
     '<button class="tl-link" data-goto-view="lean">Lean Centre entry</button></p>' +
-    '<p class="formal-boundary">Type-checked locally against Mathlib ' +
-    'v4.36.0 pre-built .olean cache, upstream proofs not recompiled ' +
-    'from source.</p></div>' + formalAltHTML(p);
+    '<p class="formal-boundary">' + boundary + '</p></div>' + formalAltHTML(p);
 }
 
 function formalAltHTML(p) {
@@ -125,11 +131,15 @@ function formalAltHTML(p) {
       ? a.axioms.map(function (x) {
           return '<code>' + escHTML(x) + '</code>'; }).join(", ")
       : '<strong>none — zero-axiom (constructive)</strong>';
+    var homeLabel = a.home === 'lean_core' ? 'Lean core' : 'Mathlib';
+    var label = a.companion
+      ? 'Companion declaration in the same formalisation'
+      : 'Alternative formalisation of the same proof';
     return '<div class="formal-lean alt-formal">' +
-      '<span class="flabel">Alternative formalisation of the ' +
-      'same proof (' + escHTML(a.id) + ')</span>' +
+      '<span class="flabel">' + label +
+      ' (' + escHTML(a.id) + ')</span>' +
       '<pre>' + escHTML(a.leanSource) + '</pre>' +
-      '<p class="formal-src">Mathlib declaration <code>' +
+      '<p class="formal-src">' + homeLabel + ' declaration <code>' +
       escHTML(a.declaration) + '</code> · ' + escHTML(a.file) +
       ':' + a.line + '</p>' +
       '<p class="formal-src">Axioms used: ' + ax + '</p>' +
@@ -137,7 +147,7 @@ function formalAltHTML(p) {
       '<a href="' + a.githubUrl + '" target="_blank" ' +
       'rel="noopener">View in Lean (pinned source)</a> · ' +
       '<a href="' + a.docsUrl + '" target="_blank" ' +
-      'rel="noopener">Mathlib documentation</a></p></div>';
+      'rel="noopener">' + homeLabel + ' documentation</a></p></div>';
   }).join("");
 }
 

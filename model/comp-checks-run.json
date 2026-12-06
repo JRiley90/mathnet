@@ -1,7 +1,7 @@
 {
   "script": "model/run_comp_checks.py",
-  "script_sha256": "39c7a760965e6ee0616eaef4cbd72ae96fb1f6ccf65f8431680687e445198581",
-  "run_utc": "2026-12-06T19:11:49Z",
+  "script_sha256": "e108ce653a59f3aba6886373f9336d5fc4cd7622d862b3e5834058145ad974cb",
+  "run_utc": "2026-12-06T19:57:00Z",
   "python_version": "3.12.3",
   "results": {
     "MN-THM-000001": {
@@ -129,6 +129,36 @@
       "summary": "For thousands of pairs of small integer vectors, the squared dot product never exceeded the product of the squared lengths, with equality exactly when one vector is a multiple of the other.",
       "detail": "Exact integer arithmetic on 5,884,851 ordered pairs of vectors of lengths 2-4 with entries in -3..3: (sum u_i v_i)^2 <= (sum u_i^2)(sum v_i^2) verified for every pair; the gap verified to equal Lagrange's identity (1/2) sum_{i,j} (u_i v_j - u_j v_i)^2 exactly; equality held on exactly the 12,531 linearly dependent pairs (including zero-vector and negative-multiple cases) and was strict on the other 5,872,320. Rational instances: u=(1/2,-3/4,2), v=(2,1/3,-1) gives (u.v)^2 < |u|^2|v|^2 strictly; v=-3u gives equality — both checked exactly with Fractions.",
       "note": "Exact arithmetic (integers/fractions, no rounding). Tested the squared finite-sum form (sum u_i v_i)^2 <= (sum u_i^2)(sum v_i^2), equivalent to |<u,v>| <= ||u|| ||v|| for the dot product since both sides are non-negative; the general inner-product statement rests on L1-L3. Finite instance test — not a proof."
+    },
+    "MN-THM-000022": {
+      "status": "pass",
+      "summary": "For each test predicate (squares beating a bound, remainder classes, primality) and for 200 deterministic finite sets, the least witness found by search always satisfied the predicate with every smaller number failing it.",
+      "detail": "Bounded-search least witnesses verified exactly (witness satisfies the predicate; every smaller n fails it) for 17 decidable predicates: n*n > 0: least witness 1; n*n > 1: least witness 2; n*n > 2: least witness 2; n*n > 5: least witness 3; n*n > 10: least witness 4; n*n > 50: least witness 8; n*n > 100: least witness 11; n*n > 500: least witness 23; n*n > 999: least witness 32; n*n > 1000: least witness 32; n*n > 10000: least witness 101; n % 7 == 3: least witness 3; n prime (trial division): least witness 2; n prime and n > 100: least witness 101; n*n % 100 == 36: least witness 6; n % 13 == 5 and n*n > 200: least witness 18; n % 11 == 0 and n > 0: least witness 11. Set form: 200 deterministic pseudo-random finite subsets of 0..59 (fixed-seed LCG) given as characteristic predicates — least element exists, equals the set minimum, and is <= every member. Discrimination control: the everywhere-false predicate and n<0 correctly have no least witness — non-emptiness is essential.",
+      "note": "Exact arithmetic (integers, no rounding). Least witnesses verified for decidable predicates and deterministic finite sets on bounded ranges; the principle itself (every non-empty set of naturals) is not finitely testable. Instance test — not a proof."
+    },
+    "MN-THM-000023": {
+      "status": "pass",
+      "summary": "For every m up to 600 and every divisor n up to 60, the quotient and remainder always rebuild m exactly with the remainder smaller than the divisor — and no other pair does.",
+      "detail": "Exhaustive exact-integer check on 36,060 (m,n) pairs (0<=m<=600, 1<=n<=60): m == n*q + r and r < n for q=m//n, r=m%n. Uniqueness verified in the window q' in q-2..q+2 (174,810 window pairs; r' = r + n*(q-q') exactly, so q'<=q-1 forces r'>=n and q'>=q+1 forces r'<0), plus a full scan of every q' in 0..m+1 for 3,630 smaller pairs. Discrimination control: with r<=n instead of r<n uniqueness correctly fails (m=12, n=3: both (4,0) and (3,3) satisfy the equation) — the strict bound is essential.",
+      "note": "Exact arithmetic (integers, no rounding). Exhaustive over 0<=m<=600, 1<=n<=60 with window and full-scan uniqueness checks. Finite-range instance test — it tests examples, it does not prove the theorem."
+    },
+    "MN-THM-000024": {
+      "status": "pass",
+      "summary": "Bisection with exact fractions bracketed the least upper bound of {x : x² < 2} to within 2/2⁴⁰, with the lower end always inside the set and the upper end always a true upper bound; the set {1 − 1/n} has least upper bound exactly 1, and finite sets have sup equal to their max.",
+      "detail": "S1={x>=0 : x*x<2}: 40 exact bisection steps on [0,2] maintaining lo*lo<2<=hi*hi and hi-lo=2/2^k exactly at every step (lo increased on 22 steps); final bracket width 2/2^40. lo is not an upper bound: the explicit rational y=lo+(2-lo*lo)/(2*hi+2) satisfies y>lo and y*y<2 exactly. hi is an upper bound: verified on 10,050 sampled rationals p/q (x*x<2 forces x<=hi; x>hi forces x*x>=2 by exact monotonicity of squaring). Companion {x>=0 : x*x<4} (sup=2): same bisection brackets 2 with lo*lo<4 strict throughout — the <= invariant is caught here, where bisection hits the boundary point 2 (2*2=4 is not < 4). S2={1-1/n}: 1 is an upper bound (1-1/n<1 exactly, n=1..1000) and 1-1/N is not (witness n=N+1), N=1..100; leastness verified on sampled rationals u<1. S3: 4 finite sets, sup==max exactly (max is a member, an upper bound, and any smaller candidate is beaten by max itself).",
+      "note": "Exact rational arithmetic (Fractions, no rounding). Bisection brackets suprema on instances ({x*x<2}, {x*x<4}, {1-1/n}, finite sets) with exact width and bound properties; completeness itself (every non-empty bounded-above set of reals) is not finitely testable. Instance test — not a proof."
+    },
+    "MN-THM-000025": {
+      "status": "pass",
+      "summary": "For every test rational — negatives, fractions, million-scale values, integers — floor(x)+1 was always the least integer strictly above x, and 1/n could always be made smaller than any given epsilon.",
+      "detail": "Exact Fraction arithmetic on 841 rationals (p/q grid, integers, 10^6-scale values, k-1/2^k and k+1/2^k forms for k=0..30): n=floor(x)+1 (exact floor via numerator//denominator) satisfies x<n and n-1<=x (minimality), and the natural-number witness max(0, floor(x)+1) is the least natural exceeding x. Epsilon form: 450 cases (eps=1/k for k=1..50, least n=k+1 with 1/n<eps verified exactly, plus general rational eps). Multiplicative form: 16 (x,y) pairs with n*x>y minimal. Discrimination control: n=floor(x) correctly fails for integer x (x<n is false when n=x).",
+      "note": "Exact rational arithmetic (Fractions, no rounding). Least-integer and epsilon forms verified on a wide rational grid including 10^6-scale values; the property for all reals rests on L1-L3. Finite instance test — not a proof."
+    },
+    "MN-THM-000026": {
+      "status": "pass",
+      "summary": "Extracted convergent and monotone subsequences from bounded example sequences with exact fractions: the even terms of (−1)ⁿ + 1/(n+1) close in on 1 with an exact 1/(2k+1) error, the peak argument produced monotone subsequences from two test sequences, and 1 − 1/(n+1) climbs to its least upper bound 1.",
+      "detail": "(a) x_n=(-1)^n+1/(n+1), n=0..99: |x_n|<=2 exactly; even subsequence |x_{2k}-1|==1/(2k+1) exactly with tail bounds |x_{2k}-1|<=1/(2K+1) for k>=K verified exactly; odd subsequence |x_{2k+1}+1|==1/(2k+2). (b) Peak-argument extraction (peaks form a non-increasing subsequence; the greedy smallest-larger walk from a non-peak forms a strictly increasing one), indices strictly increasing and values monotone verified exactly: seq1 ((7n)%11)/3 - 1/(n+1): 4 peaks (non-increasing subsequence), greedy strictly-increasing subsequence of length 20, all terms within [-1, 1907/573]; seq2 fixed-seed pseudo-random: 10 peaks (non-increasing subsequence), greedy strictly-increasing subsequence of length 9, all terms within [-999/200, 5]. (c) x_n=1-1/(n+1): strictly increasing, bounded by 1, |x_n-1|==1/(n+1) exactly; sup=1 instance property (1 an upper bound; 1-1/N beaten by x_N); eps-tail thresholds verified for eps=1/k, k=1..50.",
+      "note": "Exact rational arithmetic (Fractions, no rounding). Finite computation exercises the peak-argument extraction algorithm and exact convergence bounds on instances; it does not verify the infinitary statement (every bounded sequence has a convergent subsequence), which rests on L1-L3. Instance test — not a proof."
     }
   }
 }

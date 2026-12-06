@@ -177,7 +177,7 @@ _HERE = Path(__file__).resolve().parent
 # root and died with "cannot read html/model". The defaults are now
 # resolved from this file's own location, so the suite works from
 # ANY working directory.
-HTML = sys.argv[1] if len(sys.argv) > 1 else str(_HERE / "generated-prototype-v21.html")
+HTML = sys.argv[1] if len(sys.argv) > 1 else str(_HERE / "generated-prototype-v22.html")
 MODEL = sys.argv[2] if len(sys.argv) > 2 else str(_HERE / "mathnet-model-v1.json")
 
 DIM_LABELS = [
@@ -296,14 +296,25 @@ try:
     # lawfully contains classical "Jensen's inequality" and
     # measured values like "78.7%"; the banned things are the NQE
     # label, Theorem 8.7 / Theorem 8, and Jensen *stability*.
+    # Cycle 22: the bare-8 pattern carries a (?![.\d]) guard so
+    # decimal-numbered textbook theorems (Dumas "Theorem 8.3",
+    # the completeness source) are not false positives; 8.7
+    # stays banned by its own pattern and bare "Theorem 8" by
+    # this one (self-tested below).
     _banned = {p: len(re.findall(p, html, re.I)) for p in
                (r"\bNQE\b", r"Theorem\s+8\.7\b", r"Jensen\s+stability",
-                r"Theorem\s+8\b", r"Nonlinear\s+Quantum\s+Extensions",
+                r"Theorem\s+8(?![.\d])", r"Nonlinear\s+Quantum\s+Extensions",
                 r"\bThm\.?\s*8\.7\b")}
+    _r2_self = (
+        bool(re.search(r"Theorem\s+8(?![.\d])", "Theorem 8", re.I))
+        and bool(re.search(r"Theorem\s+8\.7\b", "Theorem 8.7", re.I))
+        and not re.search(r"Theorem\s+8(?![.\d])", "Theorem 8.3",
+                          re.I))
     check("R2 0 quarantine matches (NQE / Theorem 8.7 / Jensen "
           "stability / Theorem 8 / Nonlinear Quantum Extensions / "
           "Thm 8.7, regex-scoped)",
-          all(v == 0 for v in _banned.values()), f"counts={_banned}")
+          all(v == 0 for v in _banned.values()) and _r2_self,
+          f"counts={_banned} self_test={_r2_self}")
 
     # --- R3: edges resolve, count derived from the model ---
     tt_model = [d for d in model["dependencies"]
@@ -1115,10 +1126,12 @@ try:
             r13_ok = False
             r13_detail.append(f"desktop title {_title_px:.1f}px "
                               "at 804px stage < 11px")
-    _paint = [html.find("/* 1. edges */"),
+    _paint = [html.find("/* 1. edges (bundles:"),
               html.find("/* 2. node halos"),
               html.find("/* 3. node labels"),
-              html.find("/* 4. edge labels LAST")]
+              html.find("/* 3b. cluster pills"),
+              html.find("/* 4. edge labels LAST"),
+              html.find("/* 5. keyboard focus ring")]
     if not (_paint[0] != -1 and _paint == sorted(_paint)):
         r13_ok = False
         r13_detail.append(f"canvas paint order wrong: {_paint}")
@@ -1394,7 +1407,7 @@ try:
         r17_ok = False
         r17_detail.append("nav label 'Research Lab (Unrefereed)' missing")
     for _pat in (r"\bNQE\b", r"Theorem\s+8\.7\b",
-                 r"Jensen\s+stability", r"Theorem\s+8\b",
+                 r"Jensen\s+stability", r"Theorem\s+8(?![.\d])",
                  r"Nonlinear\s+Quantum\s+Extensions",
                  r"\bThm\.?\s*8\.7\b"):
         if re.search(_pat, _lab_region, re.I) \
@@ -2045,10 +2058,22 @@ try:
     # --- R22: View-in-Lean URLs (Cycle 20, MN-BL-06) ---
     r22_ok, r22_detail = True, []
     _REV22 = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+    _CORE22 = "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9"
     for _f in model["formal_proofs"]:
-        _gh = (f"https://github.com/leanprover-community/mathlib4/"
-               f"blob/{_REV22}/{_f['mathlib_file']}"
-               f"#L{_f['mathlib_line']}")
+        if _f.get("declaration_home") == "lean_core":
+            _gh = ("https://github.com/leanprover/lean4/blob/"
+                   f"{_CORE22}/src/{_f['mathlib_file']}"
+                   f"#L{_f['mathlib_line']}")
+        elif _f.get("declaration_home") in (None, "mathlib"):
+            _gh = (f"https://github.com/leanprover-community/mathlib4/"
+                   f"blob/{_REV22}/{_f['mathlib_file']}"
+                   f"#L{_f['mathlib_line']}")
+        else:
+            r22_ok = False
+            r22_detail.append(
+                f"{_f['id']}: declaration_home "
+                f"{_f.get('declaration_home')!r} not allowed")
+            continue
         _docs_path = _f["mathlib_file"][:-5].replace("/", ".") \
             if _f["mathlib_file"].endswith(".lean") else ""
         _docs = (f"https://leanprover-community.github.io/"
@@ -2115,12 +2140,16 @@ try:
         r23_ok = False
         r23_detail.append("node not on PATH for Node suites")
     else:
-        for _test in ("cycle20-work/test_query_engine.js",
-                      "cycle20-work/test_widgets.js",
-                      "cycle20-work/ws-d/test_graph_v2.js",
-                      # Cycle 21 Part A suites.
-                      "cycle21-work/ws-a/test_partA_query.js",
-                      "cycle21-work/ws-a/test_partA_graph.js"):
+        _node_suites23 = (
+            "cycle20-work/test_query_engine.js",
+            "cycle20-work/test_widgets.js",
+            "cycle20-work/ws-d/test_graph_v2.js",
+            # Cycle 21 Part A suites.
+            "cycle21-work/ws-a/test_partA_query.js",
+            "cycle21-work/ws-a/test_partA_graph.js",
+            # Cycle 22 polish suite (plural dependents + Enter).
+            "cycle22-work/ws-d/test_polish22_query.js")
+        for _test in _node_suites23:
             _tp = _HERE.parent / _test
             if not _tp.exists():
                 r23_ok = False
@@ -2134,7 +2163,7 @@ try:
                                   f"{(_r.stdout + _r.stderr)[-300:]}")
     check("R23 query engine catalogue + Node suites + queue embed",
           r23_ok, "; ".join(r23_detail[:6])
-          if r23_detail else "catalogue + 5 Node suites pass")
+          if r23_detail else "catalogue + 6 Node suites pass")
 
     # --- R24: light-mode contrast + toggle (Cycle 20) ---
     r24_ok, r24_detail = True, []
@@ -2475,6 +2504,192 @@ try:
           r25_ok, "; ".join(r25_detail[:6])
           if r25_detail else "focus/search/refit/hash/"
           "evidence/redraw/copy guards pass")
+
+    # --- R26: Cycle 22 paths/clusters/polish bundle ---
+    r26_ok, r26_detail = True, []
+    def _need26(frag, label):
+        if frag not in html:
+            r26_detail.append(f"{label}: {frag!r} absent")
+    _gp26 = model.get("guided_paths", [])
+    _gp_ids26 = {g.get("id") for g in _gp26}
+    for _gid, _title in (
+            ("MN-GP-000002", "From Peano Axioms to FTA"),
+            ("MN-GP-000003", "Building the Real Numbers")):
+        if _gid not in _gp_ids26:
+            r26_detail.append(f"guided path {_gid} missing")
+        _need26(_title, f"guided path {_gid} title")
+    if html.count('<button class="btn ghost small" '
+                  'data-path-step="-1"') != len(_gp26):
+        r26_detail.append("stepper previous-button count != paths")
+    if html.count('<button class="btn ghost small" '
+                  'data-path-step="1"') != len(_gp26):
+        r26_detail.append("stepper next-button count != paths")
+    if html.count('<ol class="path-steps" data-path-steps>') \
+            != len(_gp26):
+        r26_detail.append("stepper step-list count != paths")
+    _motivates26 = 0
+    for _g in _gp26:
+        _steps26 = list(_g.get("steps") or [])
+        for _b in _g.get("branches") or []:
+            _steps26 += _b.get("steps") or []
+        _motivates26 += sum(1 for _s in _steps26
+                            if _s.get("link") == "motivates")
+    if html.count("motivating link (not a dependency edge)") \
+            != _motivates26:
+        r26_detail.append("motivates rendering count mismatch")
+    for _frag, _label in (
+            ("C22-PATH-STEPPER-PURE-START", "stepper pure"),
+            ("function pathStepNext", "stepper next"),
+            ("function pathStepLabel", "stepper label"),
+            ("initPathSteppers", "stepper init"),
+            ("Companion declaration in the same formalisation",
+             "companion label"),
+            ("Alternative formalisation of the same proof",
+             "alternative label"),
+            ("Lean core declaration", "core declaration label"),
+            ("clusterPills", "cluster pills"),
+            ("mirrorEntries", "cluster mirror"),
+            ("setFieldCollapsed", "cluster setter"),
+            ("expandFieldsFor", "cluster search expand"),
+            ("clusterHiddenCount", "cluster counter"),
+            ("clusterSummary", "cluster counter summary"),
+            ("graph-clusters", "cluster chips container"),
+            ("drawDeferAction", "defer action"),
+            ("schedule: false", "defer schedules no frame"),
+            ("firstVisibleHit", "visible Enter hit"),
+            ("currentVisibleIds", "visible Enter set")):
+        _need26(_frag, _label)
+    # Companion flags in PROOFS data must match the model exactly.
+    _fml_by_id26 = {f["id"]: f for f in model["formal_proofs"]}
+    _alt_total26 = 0
+    _companion_total26 = 0
+    for _t in model["theorems"]:
+        _main26 = next(p for p in model["proofs"]
+                       if p["theorem_id"] == _t["id"]
+                       and p["route_class"] == "main")
+        _primary26 = _fml_by_id26.get(_main26.get("formalisation"))
+        for _f in model["formal_proofs"]:
+            if _f.get("proof_id") == _main26["id"] and (
+                    _primary26 is None
+                    or _f["id"] != _primary26["id"]):
+                _alt_total26 += 1
+                if _primary26 is not None and \
+                        _f["lean_source"] == _primary26["lean_source"]:
+                    _companion_total26 += 1
+    if html.count('"companion": true') != _companion_total26:
+        r26_detail.append("companion true count mismatch")
+    if html.count('"companion": false') != \
+            _alt_total26 - _companion_total26:
+        r26_detail.append("companion false count mismatch")
+    _core_ids26 = {f["id"] for f in model["formal_proofs"]
+                   if f.get("declaration_home") == "lean_core"}
+    if _core_ids26 != {"MN-FML-000026", "MN-FML-000027"}:
+        r26_detail.append(f"core FML set {_core_ids26!r}")
+    # Stepper pure logic, extracted from the shipped HTML.
+    import shutil as _sh26
+    import subprocess as _sp26
+    import tempfile as _tf26
+    _sm26 = re.search(r"/\* C22-PATH-STEPPER-PURE-START \*/(.*?)"
+                      r"/\* C22-PATH-STEPPER-PURE-END \*/", html,
+                      re.S)
+    _node26 = _sh26.which("node")
+    if not _sm26:
+        r26_detail.append("stepper pure block not extractable")
+    elif not _node26:
+        r26_detail.append("node not on PATH for R26")
+    else:
+        _js26 = (_sm26.group(1) + "\n"
+                 "const out={};\n"
+                 "out.mid=pathStepNext(1,1,4);\n"
+                 "out.end=pathStepNext(3,1,4);\n"
+                 "out.start=pathStepNext(0,-1,4);\n"
+                 "out.empty=pathStepNext(0,1,0);\n"
+                 "out.label=pathStepLabel(2,5);\n"
+                 "out.emptyLabel=pathStepLabel(0,0);\n"
+                 "console.log(JSON.stringify(out));\n")
+        try:
+            with _tf26.TemporaryDirectory() as _td26:
+                _jp26 = Path(_td26) / "stepper.js"
+                _jp26.write_text(_js26, encoding="utf-8")
+                _r26 = _sp26.run([_node26, str(_jp26)],
+                                 capture_output=True, text=True)
+            if _r26.returncode != 0:
+                r26_detail.append("stepper node run failed: "
+                                  + _r26.stderr[-200:])
+            else:
+                _got26 = json.loads(_r26.stdout)
+                _exp26 = {"mid": 2, "end": 3, "start": 0,
+                          "empty": 0, "label": "Step 3 of 5",
+                          "emptyLabel": "Step 0 of 0"}
+                if _got26 != _exp26:
+                    r26_detail.append(
+                        f"stepper transitions {_got26!r}")
+        except (OSError, ValueError) as _e26:
+            r26_detail.append(f"stepper check error: {_e26}")
+        _cluster_test26 = (_HERE.parent / "cycle22-work" / "ws-c"
+                           / "test_clusters.js")
+        if not _cluster_test26.exists():
+            r26_detail.append("cluster Node suite missing")
+        else:
+            _rc26 = _sp26.run([_node26, str(_cluster_test26)],
+                              capture_output=True, text=True)
+            if _rc26.returncode != 0:
+                r26_detail.append(
+                    "cluster Node suite failed: "
+                    + (_rc26.stdout + _rc26.stderr)[-300:])
+    # Synthetic 30-theorem geometry: a-e must stay clean; f is
+    # reported honestly in the success detail.
+    _synth_f26 = {}
+    try:
+        if str(_HERE) not in sys.path:
+            sys.path.insert(0, str(_HERE))
+        import copy as _copy26
+        import graph_layout as _gl26
+        _synth26 = _copy26.deepcopy(model)
+        _sources26 = [_synth26["theorems"][-1],
+                      _synth26["theorems"][0],
+                      _synth26["theorems"][len(_synth26["theorems"]) // 2],
+                      _synth26["theorems"][3]]
+        for _i26, _src26 in enumerate(_sources26):
+            _clone26 = _copy26.deepcopy(_src26)
+            _clone26["id"] = f"MN-THM-90000{_i26 + 1}"
+            _clone26["legacy_id"] = f"synthetic-{_i26 + 1}"
+            _clone26["title"] = (
+                f"Synthetic Benchmark {_i26 + 1} — "
+                + _src26["title"].split(" — ")[0])
+            _clone26["prerequisites"] = [_src26["id"]]
+            _clone26["dependents"] = []
+            _synth26["theorems"].append(_clone26)
+            _synth26["dependencies"].append({
+                "id": f"MN-DEP-90000{_i26 + 1}",
+                "from_id": _clone26["id"],
+                "to_id": _src26["id"],
+                "from_kind": "theorem", "to_kind": "theorem",
+                "relationship": "depends_on",
+                "source": "MN-SRC-000008"})
+        if len(_synth26["theorems"]) != 30:
+            r26_detail.append("synthetic model is not 30 theorems")
+        _labels26 = _gl26.resolve_labels(_synth26, None)
+        _layout26 = _gl26.compute_layout(_synth26, _labels26)
+        for _which26 in ("desktop", "narrow"):
+            _rep26 = _gl26.verify_geometry(
+                _layout26[_which26], _labels26)
+            _ae26 = (_rep26["hard"]
+                     - _rep26["counts"]["f_curve_crossings"])
+            _synth_f26[_which26] = _rep26["counts"][
+                "f_curve_crossings"]
+            if _ae26 != 0:
+                r26_detail.append(
+                    f"synthetic30 {_which26} a-e={_ae26}")
+    except Exception as _e26:  # named failure, never a crash
+        r26_detail.append(f"synthetic30 error: {_e26}")
+    if r26_detail:
+        r26_ok = False
+    check("R26 Cycle 22 paths/clusters/polish bundle",
+          r26_ok, "; ".join(r26_detail[:6])
+          if r26_detail else
+          f"stepper+clusters+companion pass; synthetic30 f="
+          f"{_synth_f26}")
 
 
 except Exception as exc:  # the suite fails with a named check, never crashes

@@ -400,7 +400,18 @@ logs use the v2.0 labels; nothing in this backlog certifies itself.)
   the dependency or the explicit gap note — never neither.
 
 ## MN-BL-08 — Accessibility audit (Gemini Brief 002, Step 3b)
-- **Status:** in progress — Cycle 19 implements graph keyboard
+- **Status:** done (Cycle 22) — the v21 live interaction test
+  (6 Dec 2026 ~7:45pm) verified the keyboard walk in the real
+  browser: mirror-button focus shows the visible chip + canvas
+  double ring, Enter opens the focused theorem, Escape clears
+  selection/highlight, search live-filters and Enter selects,
+  and the canvas/mirror stay in sync. R24 computes light-mode
+  contrast >= 4.5 and R25 guards the focus/search/refit wiring.
+  Screen-reader limit, stated plainly: no NVDA/JAWS/VoiceOver
+  pass was run; the sr-only mirror/aria contract is code- and
+  Node-verified (R21/R25), not assistive-technology verified.
+  Reopen if a full screen-reader audit is required.
+  Previous status kept for the record: Cycle 19 implements graph keyboard
   navigation (theorem nodes: `tabindex="0"`, `role="button"`,
   `aria-label`; Enter/Space select + highlight; Escape clears
   highlight + previews; `:focus-visible` styling; focus restored
@@ -859,15 +870,15 @@ logs use the v2.0 labels; nothing in this backlog certifies itself.)
   only). **Risk:** low — scoped to narrow widths, desktop preserved.
 
 ## MN-BL-18 — 100+ proofs expansion roadmap (Jake, 6 Dec 2026)
-- **Status:** in progress — 21 theorems after Cycle 21
-  (Wave 2 complete at 16 in Cycle 20; Wave 3 complete at 21:
-  Wilson, CRT, Euler totient, Rational Root, Cauchy–Schwarz,
-  each via the full Admission Checklist + Lean PASS 40 checks).
-  Jake's directive 6 Dec ~12:55pm: grow MATHNET to 100+ proofs
-  at the same bar. Next candidates (target-queue.json ranks
-  1–7): Well-Ordering + Division Algorithm (Guided Path B),
-  Completeness + Archimedean + Bolzano–Weierstrass (Path C),
-  Irrationality of √p, Euclid VI.31 (candidate unverified).
+- **Status:** in progress — 26 theorems after Cycle 22
+  (Path B: Well-Ordering, Division Algorithm; Path C:
+  Completeness, Archimedean Property, Bolzano–Weierstrass —
+  each via the full Admission Checklist + Lean PASS 47 checks,
+  30 declarations incl. two Lean core declarations). Wave 3
+  complete at 21 in Cycle 21. Jake's directive 6 Dec ~12:55pm:
+  grow MATHNET to 100+ proofs at the same bar. Next candidates
+  (target-queue.json): 1 Irrationality of √p, 2 Euclid VI.31
+  (candidate unverified).
 - **Problem:** 13 theorems is a strong start, not a library.
   Growth must not lower the bar: every admission keeps ≥2
   independent literature parties live-verified, the Mathlib
@@ -911,7 +922,18 @@ logs use the v2.0 labels; nothing in this backlog certifies itself.)
   fixes 3–4). Synthetic-100 crossings residue (405) unchanged;
   next architectural step past ~25–30 nodes: field-cluster
   collapse/expand + routed inter-cluster bundles. See
-  cycle-20-log.md §11 and cycle-21-log.md.
+  cycle-20-log.md §11 and cycle-21-log.md. Cycle 22: field-
+  cluster collapse/expand shipped (collapse a field into one
+  pill "N theorems"; mirror lists drawn nodes + pill buttons;
+  search auto-expands hit clusters; counter reports hidden-in-
+  clusters; default all expanded). Geometry at shipped 26:
+  hard violations 0 on desktop AND narrow incl. (f)=0
+  (R13/R16 + bench30 real baseline). Synthetic-30 (26 real +
+  4 synthetic, bench30.py): (a)–(e) 0 both layouts; (f)
+  desktop 0, narrow 2 — first non-zero narrow crossings at
+  30; clusters are the mitigation path, routed inter-cluster
+  bundles + the synthetic-100 (f)=405 residue keep this item
+  in progress. See cycle-22-log.md.
 - **Problem:** the desktop graph is a hand-searched 900×520
   packing; at 13 theorems the strengthened R13 metric (glyph
   boxes + margin + non-incident line crossings) already needs

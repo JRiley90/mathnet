@@ -801,7 +801,7 @@ check("T15 challenge_log schema on every theorem (L6)",
 # merely cross-checked between two editable files.
 _L5_NA_ALLOWLIST = {"MN-THM-000013"}
 _COMP_SCRIPT_SHA256_PIN = (
-    "39c7a760965e6ee0616eaef4cbd72ae96fb1f6ccf65f8431680687e445198581")
+    "e108ce653a59f3aba6886373f9336d5fc4cd7622d862b3e5834058145ad974cb")
 _t16_bad = []
 try:
     _comp_path = _repo_root / "model" / "comp-checks-run.json"
@@ -912,6 +912,55 @@ else:
                                 "does not resolve")
 check("T18 guided_paths resolve to model records",
       not _t18_bad, "; ".join(_t18_bad[:6]))
+
+# --- T18b: guided-path adjacency honesty (Cycle 22) ---
+# Adjacent theorem steps in a guided path must be joined by a real
+# theorem->theorem dependency edge (later -> earlier), unless the
+# later step is explicitly marked link="motivates" with an
+# explanatory note. Narrative motivation must never masquerade as
+# a dependency edge.
+_t18b_bad = []
+if isinstance(_gp, list):
+    _thm_id_by_node = {}
+    for _t in m["theorems"]:
+        _thm_id_by_node[_t["id"]] = _t["id"]
+        _thm_id_by_node[_t["legacy_id"]] = _t["id"]
+    _tt_edges = {(d["from_id"], d["to_id"])
+                 for d in m["dependencies"]
+                 if d.get("from_kind") == "theorem"
+                 and d.get("to_kind") == "theorem"}
+    def _check_path_steps(_gid, _label, _steps):
+        _prev_thm = None
+        for _s in _steps or []:
+            _node = _s.get("node") or _s.get("node_id") or ""
+            _link = _s.get("link")
+            if _link not in (None, "motivates"):
+                _t18b_bad.append(
+                    f"{_gid} {_label}: link {_link!r} not allowed")
+            if _link == "motivates" and not (
+                    _s.get("note") or "").strip():
+                _t18b_bad.append(
+                    f"{_gid} {_label}: motivates step {_node!r} "
+                    "has no explanatory note")
+            _thm = _thm_id_by_node.get(_node)
+            if _thm is None:
+                _prev_thm = None
+                continue
+            if _prev_thm is not None:
+                if (_thm, _prev_thm) not in _tt_edges \
+                        and _link != "motivates":
+                    _t18b_bad.append(
+                        f"{_gid} {_label}: adjacent theorems "
+                        f"{_prev_thm} -> {_thm} have no "
+                        "dependency edge and no motivates marker")
+            _prev_thm = _thm
+    for _g in _gp:
+        _check_path_steps(_g.get("id"), "steps", _g.get("steps"))
+        for _b in _g.get("branches") or []:
+            _check_path_steps(_g.get("id"), "branch",
+                              _b.get("steps"))
+check("T18b guided-path adjacency is edge-backed or motivates",
+      not _t18b_bad, "; ".join(_t18b_bad[:6]))
 
 # --- T19: target queue disjointness + schema (Cycle 20) ---
 _t19_bad = []

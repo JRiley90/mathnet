@@ -21,7 +21,9 @@
  *      built on" (Cycle 21: the Ask-box placeholder example
  *      previously fell through to search)
  *   9. Dependents: "What uses <theorem>?" / "what depends
- *      on <theorem>" / "dependents of <theorem>"
+ *      on <theorem>" / "dependents of <theorem>" /
+ *      "which theorems depend on <theorem>" (Cycle 22:
+ *      plural subjects + rely forms)
  *
  * Pure functions only — the generator wires the DOM. Node tests:
  * cycle20-work/test_query_engine.js.
@@ -671,6 +673,34 @@ function searchTheorems(data, raw) {
   return out;
 }
 
+/* --- First visible search hit (Cycle 22) ---
+ * Enter in the graph search box focuses the best hit that
+ * is actually visible under the current filters + search,
+ * never a filtered-out node. Pure: hits are searchTheorems
+ * results ({id, ...}); visibleIds may be an id->true map
+ * (the graph_wiring set), a Set, or an array of ids. A
+ * null/undefined visibleIds means "no restriction
+ * recorded" and counts every hit as visible (mirrors
+ * graph_v2's focusHighlight null convention). Returns the
+ * hit object, or null when there is no visible hit. */
+function firstVisibleHit(hits, visibleIds) {
+  if (!hits || !hits.length) return null;
+  function isVisible(id) {
+    if (visibleIds == null) return true;
+    if (typeof visibleIds.has === "function")
+      return visibleIds.has(id);
+    if (Array.isArray(visibleIds))
+      return visibleIds.indexOf(id) !== -1;
+    return !!visibleIds[id];
+  }
+  for (var i = 0; i < hits.length; i++) {
+    var hit = hits[i];
+    var id = hit && typeof hit === "object" ? hit.id : hit;
+    if (id != null && isVisible(id)) return hit;
+  }
+  return null;
+}
+
 /* --- Dispatcher --- */
 function answerQuery(data, raw) {
   /* Trailing sentence punctuation is not part of any catalogue
@@ -700,11 +730,16 @@ function answerQuery(data, raw) {
       (m = /^what does (.+?) need$/.exec(q))) {
     return qDeps(data, m[1]) || refusal();
   }
-  /* Dependents: what uses / rests on X. */
-  if ((m = /^what (?:theorems |results )?depends on (.+)$/
+  /* Dependents: what uses / rests on X. Cycle 22: plural
+   * subjects take the base verb ("which theorems depend
+   * on X", "what results use X") and rely forms count too.
+   * The dependencies branch above runs first and has a
+   * different shape ("what does X depend on"), so these
+   * forms cannot shadow it. */
+  if ((m = /^(?:what|which) (?:theorems |results )?(?:depend(?:s)?|rely|relies) on (.+)$/
         .exec(q)) ||
-      (m = /^what (?:theorems |results )?uses (.+)$/.exec(q)) ||
-      (m = /^which (?:theorems|results) use (.+)$/.exec(q)) ||
+      (m = /^(?:what|which) (?:theorems |results )?(?:use|uses) (.+)$/
+        .exec(q)) ||
       (m = /^what (?:is built|rests) on (.+)$/.exec(q)) ||
       (m = /^(?:the )?dependents of (.+)$/.exec(q))) {
     return qDependents(data, m[1]) || refusal();
@@ -743,6 +778,7 @@ if (typeof module !== "undefined" && module.exports) {
     qZeroAxiom: qZeroAxiom, qSearch: qSearch,
     qDeps: qDeps, qDependents: qDependents,
     matchNode: matchNode, searchTheorems: searchTheorems,
+    firstVisibleHit: firstVisibleHit,
     REFUSAL: REFUSAL, CATALOGUE: CATALOGUE, SYNONYMS: SYNONYMS
   };
 }

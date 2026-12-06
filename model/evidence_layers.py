@@ -110,6 +110,11 @@ TECHNIQUE_BUCKET = {
     "euler": "Modular / Algebraic",         # unit-group permutation
     "rational-root": "Modular / Algebraic", # divisibility of coefficients
     "cauchy-schwarz": "Direct / Constructive",  # discriminant argument
+    "well-ordering": "Induction",            # induction gives least witness
+    "division-algorithm": "Direct / Constructive",  # least remainder
+    "completeness": "Direct / Constructive",  # cut/Cauchy construction
+    "archimedean": "Contradiction",          # supremum argument
+    "bolzano-weierstrass": "Direct / Constructive",  # bisection
 }
 
 

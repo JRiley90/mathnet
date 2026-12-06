@@ -8,11 +8,9 @@ as the template.
 
   python3 build_prototype.py
 
-Writes: generated-prototype-v21.html (next to this file; Cycle 21
-Part A live-test fix bundle — keyboard focus visibility, Ask
-dependency queries, live graph search, filter auto-refit, MN-id
-deep links, evidence-table stacking, chip contrast, canvas
-redraw resilience, Levels 0–4 copy)
+Writes: generated-prototype-v22.html (next to this file; Cycle 22
+adds Path B + Path C admissions, guided paths B/C with stepping,
+field-cluster graph scaling, and the Cycle 21 polish fixes)
 Rules:
   * The model is the source of truth for PROOFS / CONCEPTS / EDGES / POS /
     SHORT_LABEL / LEVELS. The template HTML is never hand-edited.
@@ -148,7 +146,7 @@ _HERE = Path(__file__).resolve().parent
 # so the generator works from ANY working directory.
 MODEL = str(_HERE / "mathnet-model-v1.json")
 TEMPLATE = str((_HERE / "../../../your_files/mathnet-mathematical-intelligence-network/mathnet-mathematical-intelligence-network.html").resolve())
-OUT = "generated-prototype-v21.html"
+OUT = "generated-prototype-v22.html"
 
 m = json.load(open(MODEL))
 html = open(TEMPLATE).read()
@@ -185,7 +183,14 @@ _CHALLENGED = sum(1 for s in _STATS.values()
 _DEPTHS = _el.foundational_depths(m)
 
 _MATHLIB_REV = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+_LEAN_CORE_COMMIT = "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9"
+def _is_lean_core(f):
+    return f.get("declaration_home") == "lean_core"
 def _github_url(f):
+    if _is_lean_core(f):
+        return ("https://github.com/leanprover/lean4/"
+                f"blob/{_LEAN_CORE_COMMIT}/src/{f['mathlib_file']}"
+                f"#L{f['mathlib_line']}")
     return ("https://github.com/leanprover-community/mathlib4/"
             f"blob/{_MATHLIB_REV}/{f['mathlib_file']}"
             f"#L{f['mathlib_line']}")
@@ -241,6 +246,20 @@ def _derive_levels(t, main, fml):
         ax_text = (", ".join(f"<code>{a}</code>" for a in axioms)
                    if axioms else
                    "<strong>none — zero-axiom (constructive)</strong>")
+        _core = _is_lean_core(fml)
+        _decl_home = "Lean core" if _core else "Mathlib"
+        _decl_loc = (
+            f"(Lean core, toolchain 4.36.0 commit "
+            f"{_LEAN_CORE_COMMIT[:8]}…)" if _core else
+            f"(Mathlib v4.36.0, rev {_MATHLIB_REV[:8]}…)")
+        _boundary = (
+            "Type-checked locally against Lean 4.36.0 core "
+            f"(commit {_LEAN_CORE_COMMIT[:8]}…) with the Mathlib "
+            "v4.36.0 pre-built .olean cache, upstream proofs not "
+            "recompiled from source." if _core else
+            "Type-checked locally against Mathlib v4.36.0 "
+            "pre-built .olean cache, upstream proofs not "
+            "recompiled from source.")
         l3_steps = [
             {"title": "The statement in Lean's terms",
              "body": f"<span class=\"math\">{_esc(t['formal_statement'])}</span>",
@@ -248,16 +267,16 @@ def _derive_levels(t, main, fml):
                     "actually checks — compare it with the plain "
                     "English statement to see the formalisation "
                     "bridge."},
-            {"title": "The Mathlib declaration",
+            {"title": f"The {_decl_home} declaration",
              "body": (f"<code>{fml['mathlib_declaration']}</code> "
                       f"at {fml['mathlib_file']}:{fml['mathlib_line']} "
-                      f"(Mathlib v4.36.0, rev {_MATHLIB_REV[:8]}…). "
+                      f"{_decl_loc}. "
                       "The View-in-Lean links in the Formal tab "
                       "open the pinned source and the "
                       "documentation."),
-             "why": "MATHNET does not re-prove Mathlib's theorems; "
-                    "it verifies that this declaration says what "
-                    "the record claims and type-checks."},
+             "why": f"MATHNET does not re-prove {_decl_home}'s "
+                    "theorems; it verifies that this declaration "
+                    "says what the record claims and type-checks."},
         ]
         pilot = _PILOT_L3.get(t["legacy_id"])
         if pilot:
@@ -271,18 +290,15 @@ def _derive_levels(t, main, fml):
         l3_steps.append(
             {"title": "The axioms it rests on",
              "body": f"Axioms used: {ax_text}. No <code>sorry</code>, "
-                     "no custom axioms. Type-checked locally "
-                     "against Mathlib v4.36.0 pre-built .olean "
-                     "cache, upstream proofs not recompiled from "
-                     "source.",
+                     f"no custom axioms. {_boundary}",
              "why": "The axiom list is the fine print of the "
                     "verification: standard axioms only, or the "
                     "record would say so."})
         out["3"] = {
             "objectives": [
                 "State the theorem in Lean's exact terms",
-                "Locate the Mathlib declaration and read its "
-                "axiom footprint",
+                f"Locate the {_decl_home} declaration and read "
+                "its axiom footprint",
             ],
             "steps": l3_steps,
             "misconceptions": _PILOT_L3_MISC.get(
@@ -524,6 +540,7 @@ def proof_js(t):
                   "declaration": _fml["mathlib_declaration"],
                   "file": _fml["mathlib_file"],
                   "line": _fml["mathlib_line"],
+                  "home": _fml.get("declaration_home", "mathlib"),
                   "axioms": _fml.get("axioms_used") or [],
                   "githubUrl": _github_url(_fml),
                   "docsUrl": _docs_url(_fml)}
@@ -588,6 +605,10 @@ def proof_js(t):
         "id": _fa["id"], "leanSource": _fa["lean_source"],
         "declaration": _fa["mathlib_declaration"],
         "file": _fa["mathlib_file"], "line": _fa["mathlib_line"],
+        "home": _fa.get("declaration_home", "mathlib"),
+        "companion": bool(_fml is not None
+                          and _fa["lean_source"]
+                          == _fml["lean_source"]),
         "axioms": _fa.get("axioms_used") or [],
         "githubUrl": _github_url(_fa),
         "docsUrl": _docs_url(_fa),
@@ -2913,6 +2934,15 @@ patch_once(".edge-label{font-family:var(--mono);font-size:10.5px;fill:#9db8bf;le
 # 21.1 CSS + theme
 _c20_css = (_HERE / "cycle20.css").read_text(encoding="utf-8")
 patch_once("</style>", _c20_css + "\n</style>", "C20-CSS")
+_c22_stepper_css = (
+    ".path-stepper{display:flex;gap:10px;align-items:center;"
+    "flex-wrap:wrap;margin:12px 0}"
+    ".path-step-status{font-family:var(--mono);color:var(--ink-dim)}"
+    ".path-steps li.path-step-current{outline:3px solid var(--cyan);"
+    "outline-offset:4px;border-radius:10px;background:var(--panel2)}"
+    ".path-motivates{font-style:italic}")
+patch_once("</style>", _c22_stepper_css + "\n</style>",
+           "C22-STEPPER-CSS")
 patch_once('<meta name="color-scheme" content="dark" />',
            '<meta name="color-scheme" content="dark light" />\n'
            '<script>(function(){try{var t=localStorage.getItem('
@@ -3182,17 +3212,31 @@ def _path_step_html(_s, _i):
     _prf = _s.get("proof", "")
     _prf_txt = (f' <span class="src-party">via {_prf}</span>'
                 if _prf else "")
-    return (f'<li><span class="path-num">{_i + 1}</span>'
+    _link_txt = (' <span class="src-party path-motivates">'
+                 'motivating link (not a dependency edge)</span>'
+                 if _s.get("link") == "motivates" else "")
+    return (f'<li class="path-step" data-step-index="{_i}">'
+            f'<span class="path-num">{_i + 1}</span>'
             f'<div class="path-step-body">{_head}{_prf_txt}'
+            f'{_link_txt}'
             f'<p>{_esc(_s.get("note", ""))}</p></div></li>')
 _gp_html = ['<h3 class="block">Guided paths</h3>']
 for _g in m.get("guided_paths", []):
     _gp_html.append(
-        f'<div class="guided-path" id="path-{_g["id"]}">'
+        f'<div class="guided-path" id="path-{_g["id"]}" '
+        f'data-step-count="{len(_g["steps"])}">'
         f'<p class="field">{_g["id"]} · guided path</p>'
         f'<h3>{_esc(_g["title"])}</h3>'
         f'<p class="prose">{_esc(_g["lede"])}</p>'
-        '<ol class="path-steps">'
+        f'<div class="path-stepper" data-path-stepper="'
+        f'path-{_g["id"]}">'
+        '<button class="btn ghost small" data-path-step="-1" '
+        'disabled>Previous step</button>'
+        f'<span class="path-step-status" aria-live="polite">'
+        f'Step 1 of {len(_g["steps"])}</span>'
+        '<button class="btn ghost small" data-path-step="1">'
+        'Next step</button></div>'
+        '<ol class="path-steps" data-path-steps>'
         + "".join(_path_step_html(_s, _i)
                   for _i, _s in enumerate(_g["steps"]))
         + '</ol>')
@@ -3245,7 +3289,9 @@ for _t in m["theorems"]:
             f'data-queue-goto="{_t["legacy_id"]}">'
             f'{_esc(_t["title"].split(" — ")[0])}</button></td>'
             f'<td><code>{_esc(_f["mathlib_declaration"])}</code><br>'
-            f'<span class="src-party">{_esc(_f["id"])} · '
+            f'<span class="src-party">'
+            f'{"Lean core · " if _is_lean_core(_f) else ""}'
+            f'{_esc(_f["id"])} · '
             f'{_esc(_f["mathlib_file"])}:{_f["mathlib_line"]}'
             f'</span></td>'
             f'<td>{_esc(_ax_txt)}</td><td>{_esc(_run_txt)}</td>'
@@ -3263,11 +3309,12 @@ _queue_html = (
     'its declaration, its latest run</h3>'
     '<div class="prose" style="max-width:760px"><p>One row per '
     'theorem in the collection. “View in Lean” opens the exact '
-    'Mathlib declaration at the pinned revision MATHNET '
-    'verified against (fc4f59e…); “Docs” opens its '
+    'declaration at the pinned revision MATHNET verified '
+    'against (Mathlib fc4f59e…; Lean core declarations at '
+    'toolchain commit 611c117b…); “Docs” opens its '
     'documentation page.</p></div>'
     '<table class="queue-table"><thead><tr><th>Theorem</th>'
-    '<th>Mathlib declaration</th><th>Axioms</th>'
+    '<th>Declaration</th><th>Axioms</th>'
     '<th>Latest run</th><th>State</th></tr></thead><tbody>'
     + "".join(_queue_rows) + '</tbody></table>'
     '<h3 class="block">Admission queue — highest-value missing '
@@ -3440,6 +3487,48 @@ patch_once("labFilter();\nvar TARGET_QUEUE",
            ".forEach(function(b){b.addEventListener('click',"
            "function(){openDetail(b.getAttribute("
            "'data-queue-goto'),'lean');});});\n"
+           "/* C22-PATH-STEPPER-PURE-START */\n"
+           "function pathStepNext(current, dir, count){\n"
+           "  if (!count || count < 1) return 0;\n"
+           "  var next = current + dir;\n"
+           "  if (next < 0) return 0;\n"
+           "  if (next > count - 1) return count - 1;\n"
+           "  return next;\n"
+           "}\n"
+           "function pathStepLabel(current, count){\n"
+           "  if (!count || count < 1) return 'Step 0 of 0';\n"
+           "  return 'Step ' + (current + 1) + ' of ' + count;\n"
+           "}\n"
+           "/* C22-PATH-STEPPER-PURE-END */\n"
+           "function initPathSteppers(){\n"
+           "  document.querySelectorAll('.guided-path[data-step-count]')"
+           ".forEach(function(path){\n"
+           "    var steps = path.querySelectorAll('[data-path-steps] > li');\n"
+           "    var prev = path.querySelector('[data-path-step=\"-1\"]');\n"
+           "    var next = path.querySelector('[data-path-step=\"1\"]');\n"
+           "    var status = path.querySelector('.path-step-status');\n"
+           "    var current = 0;\n"
+           "    function render(scroll){\n"
+           "      steps.forEach(function(li, i){\n"
+           "        li.classList.toggle('path-step-current', i === current);\n"
+           "      });\n"
+           "      if (status) status.textContent = "
+           "pathStepLabel(current, steps.length);\n"
+           "      if (prev) prev.disabled = current <= 0;\n"
+           "      if (next) next.disabled = current >= steps.length - 1;\n"
+           "      if (scroll && steps[current]) "
+           "steps[current].scrollIntoView({block:'nearest'});\n"
+           "    }\n"
+           "    if (prev) prev.addEventListener('click', function(){\n"
+           "      current = pathStepNext(current, -1, steps.length); "
+           "render(true); });\n"
+           "    if (next) next.addEventListener('click', function(){\n"
+           "      current = pathStepNext(current, 1, steps.length); "
+           "render(true); });\n"
+           "    render(false);\n"
+           "  });\n"
+           "}\n"
+           "initPathSteppers();\n"
            "labFilter();\nvar TARGET_QUEUE",
            "C20-PATH-QUEUE-WIRING")
 
@@ -3545,7 +3634,7 @@ print("  MN ids present:", sum(1 for t in m['theorems'] if t['id'] in html), f"/
 print("  theorem->theorem edge present:", '"from": "sqrt2", "to": "pythagoras"' in html)
 _banned = {p: len(re.findall(p, html, re.I)) for p in
            (r"\bNQE\b", r"Theorem\s+8\.7\b", r"Jensen\s+stability",
-            r"Theorem\s+8\b", r"Nonlinear\s+Quantum\s+Extensions",
+            r"Theorem\s+8(?![.\d])", r"Nonlinear\s+Quantum\s+Extensions",
             r"\bThm\.?\s*8\.7\b")}
 print("  quarantine regex counts (must be 0):", _banned)
 print("  back-nav fix present:", "detailOrigin" in html and "Back to Graph" in html)

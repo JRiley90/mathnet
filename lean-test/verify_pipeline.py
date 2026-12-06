@@ -1,9 +1,39 @@
 #!/usr/bin/env python3
-"""MATHNET Cycle 21 — Automated Lean verification pipeline (Step 2, v6).
+"""MATHNET Cycle 22 — Automated Lean verification pipeline (Step 2, v6).
 
 Re-runs the Lean verification that underpins MATHNET Dimension 3 and
 records the run as a machine-readable log, so "Formally Verified" is
 never a hand-typed claim again.
+
+Cycle 22 changes (Path B & Path C admissions, implemented 6 Dec 2026):
+  - EXPECTED_DECLS gains the seven Cycle 22 declarations
+    Nat.find_spec and Nat.find_min' (Well-Ordering Principle,
+    two declarations — membership and minimality),
+    Nat.div_add_mod and Nat.mod_lt (Division Algorithm, two
+    Lean core declarations — existence and the remainder bound),
+    Real.exists_isLUB (Completeness), exists_nat_gt
+    (Archimedean Property) and tendsto_subseq_of_bounded
+    (Bolzano–Weierstrass): 30 declarations.
+  - VERIFY_MAX_AXIOMS gains explicit per-declaration bounds for
+    the seven new declarations, each the axiom set actually
+    observed in the Cycle 22 direct type-check of
+    VerifyClassics.lean (6 Dec 2026, exit 0; output in
+    cycle22-work/ws-b/direct-lean-run.txt): Nat.find_spec,
+    Nat.find_min' and Nat.mod_lt depend on NO axioms,
+    Nat.div_add_mod on [propext] only, and Real.exists_isLUB,
+    exists_nat_gt and tendsto_subseq_of_bounded on the full
+    standard set. The zero-axiom bounds are genuinely gated —
+    Classical.choice creep into any of the three fails
+    (unit-tested in test_verify_pipeline.py).
+  - parse_axioms() primed-name fix: Nat.find_min' is the first
+    declaration whose name contains a prime, which Lean prints
+    as 'Nat.find_min'' — the old [^']+ name pattern could not
+    match it and the declaration was silently dropped from the
+    parse (reported missing). The name pattern now allows
+    prime-separated identifier segments
+    ([\\w.]+(?:'[\\w.]*)*) without ever crossing whitespace, so
+    a primed name parses exactly and no match can swallow a
+    neighbouring declaration's report.
 
 Cycle 21 changes (Wave 3 admissions, implemented 6 Dec 2026):
   - EXPECTED_DECLS gains the six Wave 3 declarations
@@ -258,6 +288,22 @@ EXPECTED_DECLS = [
     "num_dvd_of_is_root",
     "den_dvd_of_is_root",
     "abs_real_inner_le_norm",
+    # Cycle 22: Path B & Path C admissions (Well-Ordering
+    # Principle, Division Algorithm, Completeness of the
+    # Reals, Archimedean Property, Bolzano–Weierstrass
+    # Theorem — declarations grepped at fc4f59e / Lean core
+    # 4.36.0, examples + #print axioms in
+    # VerifyClassics.lean). Well-Ordering and the Division
+    # Algorithm each carry two declarations (membership +
+    # minimality; existence + remainder bound — the latter
+    # two are Lean core, Init, not Mathlib).
+    "Nat.find_spec",
+    "Nat.find_min'",
+    "Nat.div_add_mod",
+    "Nat.mod_lt",
+    "Real.exists_isLUB",
+    "exists_nat_gt",
+    "tendsto_subseq_of_bounded",
 ]
 TEST_DECLS = [
     "two_plus_two",
@@ -373,6 +419,29 @@ VERIFY_MAX_AXIOMS = {
         ["propext", "Classical.choice", "Quot.sound"],
     "abs_real_inner_le_norm":
         ["propext", "Classical.choice", "Quot.sound"],
+    # Cycle 22 (Path B & Path C): bounds are the axiom sets
+    # observed in the Cycle 22 direct type-check (6 Dec 2026,
+    # exit 0; cycle22-work/ws-b/direct-lean-run.txt and
+    # axioms-observed.json). Nat.find_spec, Nat.find_min' and
+    # Nat.mod_lt depend on NO axioms (the well-ordering
+    # construction and the core remainder bound are
+    # constructive); Nat.div_add_mod depends on [propext]
+    # only; the three real-analysis declarations use the full
+    # standard set.
+    "Nat.find_spec":
+        [],
+    "Nat.find_min'":
+        [],
+    "Nat.div_add_mod":
+        ["propext"],
+    "Nat.mod_lt":
+        [],
+    "Real.exists_isLUB":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "exists_nat_gt":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "tendsto_subseq_of_bounded":
+        ["propext", "Classical.choice", "Quot.sound"],
 }
 
 ELAN_BIN = Path.home() / ".elan" / "bin"
@@ -461,6 +530,14 @@ def parse_axioms(stdout, stderr="", expected=EXPECTED_DECLS,
       'Decl' does not depend on any axioms   -> []
     Long lines may wrap mid-list: the output is whitespace-normalised
     before parsing, so wrapping cannot split a declaration's list.
+
+    Cycle 22: declaration names may contain primes (Nat.find_min'
+    is printed as 'Nat.find_min''). The name pattern therefore
+    allows prime-separated identifier segments
+    ([\\w.]+(?:'[\\w.]*)*) — it matches a primed name exactly,
+    including a trailing prime, while never crossing whitespace,
+    so one declaration's report can never swallow a neighbour's.
+    The previous [^']+ pattern silently dropped primed names.
     """
     if stderr:
         m = re.search(r"\bsorry\b", stderr, re.IGNORECASE)
@@ -472,8 +549,8 @@ def parse_axioms(stdout, stderr="", expected=EXPECTED_DECLS,
     flat = re.sub(r"\s+", " ", stdout or "")
     axioms = {}
     for pattern, is_zero in (
-        (r"'([^']+)' depends on axioms: \[([^\]]*)\]", False),
-        (r"'([^']+)' does not depend on any axioms", True),
+        (r"'([\w.]+(?:'[\w.]*)*)' depends on axioms: \[([^\]]*)\]", False),
+        (r"'([\w.]+(?:'[\w.]*)*)' does not depend on any axioms", True),
     ):
         for m in re.finditer(pattern, flat):
             decl = m.group(1)
@@ -823,7 +900,7 @@ def main():
         infra_failures.append(name)
         print(f"  ERROR {name} {detail}")
 
-    print("MATHNET Lean verification pipeline — Cycle 21 (Step 2, v6)")
+    print("MATHNET Lean verification pipeline — Cycle 22 (Step 2, v6)")
     started = datetime.now(timezone.utc).isoformat()
 
     # Defaults so a startup failure still produces a complete record.

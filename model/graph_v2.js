@@ -19,10 +19,19 @@
                #zoom-in / #zoom-out / #zoom-reset (wired if present)
 
    Draw order (Cycle 19 live-fix lesson): edges -> node halos/cores
-   -> node labels -> edge labels (topmost, with halo) -> focus ring.
-   Edge labels show only on hover, on an active chain, or at
-   zoom >= 1.35x fit-all. Colours come from CSS vars read at draw
-   time, so a theme toggle only needs redraw().
+   -> node labels -> cluster pills -> edge labels (topmost, with
+   halo) -> focus ring. Edge labels show only on hover, on an
+   active chain, or at zoom >= 1.35x fit-all. Colours come from
+   CSS vars read at draw time, so a theme toggle only needs
+   redraw().
+
+   Cycle 22 (MN-BL-19): field-cluster collapse/expand. A collapsed
+   field's visible theorems hide behind one pill at their centroid;
+   incident edges aggregate to the pill centre (alpha 0.35, no
+   labels); the mirror lists drawn nodes + pill buttons; legend
+   chips (#graph-clusters, created by JS after the stage) toggle
+   fields; selection/search auto-expand via expandFieldsFor().
+   Default all-expanded: painting is unchanged until a collapse.
    ===================================================================== */
 (function(){
 'use strict';
@@ -239,6 +248,17 @@ function drawDecision(w, h){
   return (w > 0 && h > 0) ? 'draw' : 'defer';
 }
 
+/* Defer-path action (Cycle 22, Gemini catch #1): a deferred draw
+   must NOT queue another animation frame — while the stage stays
+   zero-size (hidden tab / display:none view) that spins rAF
+   forever. The draw is only marked pending; the ResizeObserver,
+   IntersectionObserver and visibilitychange handlers already
+   reschedule as soon as the stage can paint again. Pure so the
+   Node suite can prove no frame is queued from the defer path. */
+function drawDeferAction(){
+  return { schedule: false, needsRedraw: true };
+}
+
 /* Coalescing redraw scheduler: any number of schedule() calls
    before the frame fires produce exactly one draw. The frame
    callback is injected so Node can test the coalescing. */
@@ -253,6 +273,327 @@ function makeRedrawScheduler(requestFrame){
     },
     pending: function(){ return pending; }
   };
+}
+
+/* ---------------- field-cluster collapse (Cycle 22, MN-BL-19) ----
+   A collapsed field hides its visible theorem nodes behind one
+   pill at their centroid; concepts never collapse. State is a
+   plain {field: true} map (absent/false = expanded; the default
+   {} changes nothing). Every function here is pure: pos is
+   id -> {x, y, kind}, nodesMeta is id -> {kind, field, ...}
+   (the generator's NODES; concepts carry field = sub, so the
+   theorem test is on kind, never on field presence),
+   visibleSet is null (all visible) or id -> true. */
+
+function nodeKindOf(id, pos, nodesMeta){
+  var meta = (nodesMeta && nodesMeta[id]) || {};
+  if (meta.kind) return meta.kind;
+  return (pos && pos[id] && pos[id].kind) || null;
+}
+function fieldOfNode(id, nodesMeta){
+  var meta = (nodesMeta && nodesMeta[id]) || {};
+  return meta.field || null;
+}
+function _clusterVisible(id, visibleSet){
+  return !visibleSet || !!visibleSet[id];
+}
+function _isCollapsedTheorem(id, pos, nodesMeta, collapsedFields){
+  if (!collapsedFields) return false;
+  if (nodeKindOf(id, pos, nodesMeta) !== 'theorem') return false;
+  var f = fieldOfNode(id, nodesMeta);
+  return !!(f && collapsedFields[f]);
+}
+
+/* A node is drawn iff it passes the filter/search visibility
+   AND is not a theorem inside a collapsed field. */
+function nodeDrawVisible(id, pos, nodesMeta, visibleSet, collapsedFields){
+  if (!pos || !pos[id]) return false;
+  if (!_clusterVisible(id, visibleSet)) return false;
+  return !_isCollapsedTheorem(id, pos, nodesMeta, collapsedFields);
+}
+function drawVisibleSet(pos, nodesMeta, visibleSet, collapsedFields){
+  var out = {};
+  Object.keys(pos || {}).forEach(function(id){
+    if (nodeDrawVisible(id, pos, nodesMeta, visibleSet, collapsedFields))
+      out[id] = true;
+  });
+  return out;
+}
+
+/* One pill per collapsed field that has at least one visible
+   theorem: centroid of those theorems, their sorted ids, and
+   the visible count. Sorted by field name for determinism. */
+function clusterPills(pos, nodesMeta, visibleSet, collapsedFields){
+  var byField = {};
+  Object.keys(pos || {}).sort().forEach(function(id){
+    if (!_clusterVisible(id, visibleSet)) return;
+    if (!_isCollapsedTheorem(id, pos, nodesMeta, collapsedFields)) return;
+    var f = fieldOfNode(id, nodesMeta);
+    if (!byField[f]) byField[f] = [];
+    byField[f].push(id);
+  });
+  return Object.keys(byField).sort().map(function(f){
+    var ids = byField[f];
+    var sx = 0, sy = 0;
+    ids.forEach(function(id){ sx += pos[id].x; sy += pos[id].y; });
+    return { field: f, x: sx / ids.length, y: sy / ids.length,
+             count: ids.length, ids: ids.slice() };
+  });
+}
+
+/* Mirror membership with clusters (Cycle 22): the sr-only mirror
+   lists exactly what is drawn — drawn nodes sorted by id, then
+   one pill entry per collapsed field sorted by field. With
+   nothing collapsed this is exactly mirrorIds(). mirrorIds()
+   itself keeps its old signature for existing callers/tests. */
+function mirrorEntries(pos, nodesMeta, visibleSet, collapsedFields){
+  var entries = Object.keys(pos || {}).sort().filter(function(id){
+    return nodeDrawVisible(id, pos, nodesMeta, visibleSet, collapsedFields);
+  }).map(function(id){ return { kind: 'node', id: id }; });
+  clusterPills(pos, nodesMeta, visibleSet, collapsedFields)
+    .forEach(function(p){
+      entries.push({ kind: 'pill', field: p.field, count: p.count });
+    });
+  return entries;
+}
+
+/* Counter honesty: visible theorems hidden inside collapsed
+   clusters, and the full visible/drawn arithmetic the wiring
+   needs for "Showing X of N theorems (Y in collapsed
+   clusters)" (X = drawnTheorems). */
+function clusterHiddenCount(pos, nodesMeta, visibleSet, collapsedFields){
+  var n = 0;
+  clusterPills(pos, nodesMeta, visibleSet, collapsedFields)
+    .forEach(function(p){ n += p.count; });
+  return n;
+}
+function clusterSummary(pos, nodesMeta, visibleSet, collapsedFields){
+  var visibleTheorems = 0, drawnTheorems = 0;
+  var visibleNodes = 0, drawnNodes = 0;
+  Object.keys(pos || {}).forEach(function(id){
+    if (!_clusterVisible(id, visibleSet)) return;
+    visibleNodes++;
+    var drawn = nodeDrawVisible(id, pos, nodesMeta, visibleSet,
+                                collapsedFields);
+    if (drawn) drawnNodes++;
+    if (nodeKindOf(id, pos, nodesMeta) === 'theorem'){
+      visibleTheorems++;
+      if (drawn) drawnTheorems++;
+    }
+  });
+  return { visibleTheorems: visibleTheorems,
+           drawnTheorems: drawnTheorems,
+           hiddenInClusters: visibleTheorems - drawnTheorems,
+           visibleNodes: visibleNodes, drawnNodes: drawnNodes };
+}
+
+/* Fields present among the theorems, with total and currently
+   visible counts — the legend-chip data. Sorted by field. */
+function fieldList(pos, nodesMeta, visibleSet){
+  var byField = {};
+  Object.keys(pos || {}).sort().forEach(function(id){
+    if (nodeKindOf(id, pos, nodesMeta) !== 'theorem') return;
+    var f = fieldOfNode(id, nodesMeta);
+    if (!f) return;
+    if (!byField[f]) byField[f] = { field: f, total: 0, visible: 0 };
+    byField[f].total++;
+    if (_clusterVisible(id, visibleSet)) byField[f].visible++;
+  });
+  return Object.keys(byField).sort().map(function(f){ return byField[f]; });
+}
+
+/* Immutable collapse-state transitions (inputs never mutated). */
+function toggleCollapsed(collapsedFields, field, on){
+  var out = {};
+  Object.keys(collapsedFields || {}).forEach(function(f){
+    if (collapsedFields[f]) out[f] = true;
+  });
+  if (on) out[field] = true; else delete out[field];
+  return out;
+}
+function expandFields(collapsedFields, fields){
+  var out = toggleCollapsed(collapsedFields, null, false);
+  (fields || []).forEach(function(f){ delete out[f]; });
+  return out;
+}
+
+/* Collapsed fields that contain any of `ids` (theorems only) —
+   the search/selection auto-expand decision. Sorted, deduped. */
+function fieldsToExpandFor(ids, nodesMeta, collapsedFields){
+  var found = {};
+  (ids || []).forEach(function(id){
+    if (!id || !collapsedFields) return;
+    var meta = (nodesMeta && nodesMeta[id]) || {};
+    if (meta.kind && meta.kind !== 'theorem') return;
+    var f = fieldOfNode(id, nodesMeta);
+    if (f && collapsedFields[f]) found[f] = true;
+  });
+  return Object.keys(found).sort();
+}
+/* Chain auto-expand: the selected/hover node must never be
+   invisible, so its field expands. (Cone members in other
+   collapsed fields stay collapsed; their pills highlight.) */
+function chainAutoExpand(selectedId, hoverId, nodesMeta, collapsedFields){
+  return fieldsToExpandFor([selectedId, hoverId], nodesMeta,
+                           collapsedFields);
+}
+/* Collapsing a field that holds the selection/hover/focus
+   clears that state instead of leaving it invisible. */
+function collapseSideEffects(field, selectedId, hoverId, focusId,
+                             nodesMeta){
+  function inside(id){
+    return !!id && fieldOfNode(id, nodesMeta) === field &&
+      (!nodesMeta[id] || !nodesMeta[id].kind ||
+       nodesMeta[id].kind === 'theorem');
+  }
+  return { clearSelection: inside(selectedId),
+           clearHover: inside(hoverId),
+           clearFocus: inside(focusId) };
+}
+
+/* Pill text + accessible name. */
+function pillText(field, count){
+  return field + ' · ' + count + (count === 1 ? ' theorem' : ' theorems');
+}
+function pillAriaLabel(field, count){
+  return 'Field cluster: ' + field + ', ' + count +
+    (count === 1 ? ' theorem' : ' theorems') +
+    ' collapsed. Press Enter to expand.';
+}
+/* Pill geometry (world units): a stadium centred on the pill
+   centroid, wide enough for the pill text at `fontPx` (the
+   layout title font) with padding; the canvas draws exactly
+   this rect, so hit-testing and painting cannot disagree. */
+function pillRect(pill, fontPx){
+  var fp = fontPx || 16;
+  var w = Math.max(120, pillText(pill.field, pill.count).length *
+                   fp * 0.62 + 32);
+  var h = fp * 2;
+  return { x0: pill.x - w / 2, y0: pill.y - h / 2,
+           x1: pill.x + w / 2, y1: pill.y + h / 2,
+           w: w, h: h, cx: pill.x, cy: pill.y };
+}
+function hitTestPill(pills, pt, k, fontPx){
+  var inflate = Math.max(3, 8 / (k || 1));
+  var best = null, bestD = Infinity;
+  (pills || []).forEach(function(p){
+    var r = pillRect(p, fontPx);
+    if (pt.x < r.x0 - inflate || pt.x > r.x1 + inflate ||
+        pt.y < r.y0 - inflate || pt.y > r.y1 + inflate) return;
+    var d = Math.hypot(pt.x - p.x, pt.y - p.y);
+    if (d < bestD){ bestD = d; best = p; }
+  });
+  return best;
+}
+function pillFocusHighlight(field, pills){
+  if (!field) return null;
+  var found = null;
+  (pills || []).forEach(function(p){ if (p.field === field) found = p; });
+  return found;
+}
+
+/* Resolve an edge's drawn endpoints: a collapsed theorem
+   endpoint resolves to its pill centre (aggregated); an edge
+   with both ends in the same pill is internal (not drawn).
+   Resolution goes through pills[].ids, with a nodesMeta field
+   fallback. Null when an endpoint cannot be resolved. */
+function edgeEndpoints(e, pos, pills, collapsedFields, nodesMeta){
+  var pillById = {}, pillByField = {};
+  (pills || []).forEach(function(p){
+    pillByField[p.field] = p;
+    (p.ids || []).forEach(function(id){ pillById[id] = p; });
+  });
+  function resolve(id){
+    if (pillById[id]) return { pill: pillById[id] };
+    if (nodesMeta && collapsedFields){
+      var f = fieldOfNode(id, nodesMeta);
+      if (f && collapsedFields[f] && pillByField[f] &&
+          nodeKindOf(id, pos, nodesMeta) === 'theorem')
+        return { pill: pillByField[f] };
+    }
+    if (pos && pos[id]) return { node: pos[id] };
+    return null;
+  }
+  var a = resolve(e.from), b = resolve(e.to);
+  if (!a || !b) return null;
+  function pt(r){ return r.pill ? { x: r.pill.x, y: r.pill.y }
+                                : { x: r.node.x, y: r.node.y }; }
+  function key(r, id){ return r.pill ? 'pill:' + r.pill.field : id; }
+  var fromKey = key(a, e.from), toKey = key(b, e.to);
+  var aggregated = !!(a.pill || b.pill);
+  return { from: pt(a), to: pt(b), fromKey: fromKey, toKey: toKey,
+           aggregated: aggregated,
+           internal: aggregated && fromKey === toKey };
+}
+
+/* Drawn edge bundles: visible edges grouped by resolved
+   endpoint pair, so N theorem edges between two collapsed
+   fields draw as one pill->pill bundle (count = N, refs keep
+   the original edges for chain tests). Internal edges (both
+   ends in one pill) and filter-hidden edges are excluded.
+   Sorted by (fromKey, toKey). */
+function aggregatedEdges(edges, pos, nodesMeta, visibleSet,
+                         collapsedFields){
+  var pills = clusterPills(pos, nodesMeta, visibleSet, collapsedFields);
+  var byKey = {};
+  (edges || []).forEach(function(e){
+    if (!_clusterVisible(e.from, visibleSet) ||
+        !_clusterVisible(e.to, visibleSet)) return;
+    var ep = edgeEndpoints(e, pos, pills, collapsedFields, nodesMeta);
+    if (!ep || ep.internal) return;
+    var k = ep.fromKey + '\n' + ep.toKey;
+    if (!byKey[k]){
+      byKey[k] = { fromKey: ep.fromKey, toKey: ep.toKey,
+                   from: ep.from, to: ep.to,
+                   aggregated: ep.aggregated, count: 0, refs: [] };
+    }
+    byKey[k].count++;
+    byKey[k].refs.push(e);
+  });
+  return Object.keys(byKey).sort().map(function(k){ return byKey[k]; });
+}
+
+/* Fields whose pill contains at least one chain member
+   (selected + cones), for pill chain-highlighting. */
+function chainPillFields(pills, chainIdSet){
+  if (!chainIdSet) return [];
+  var out = [];
+  (pills || []).forEach(function(p){
+    var hit = (p.ids || []).some(function(id){ return !!chainIdSet[id]; });
+    if (hit) out.push(p.field);
+  });
+  return out.sort();
+}
+
+/* Bounding box of everything drawn (drawn node centres + pill
+   rects), expanded by `pad`. With nothing collapsed this is
+   exactly visibleBox(). Null when nothing is drawn. */
+function drawnBox(pos, nodesMeta, visibleSet, collapsedFields, pad,
+                  fontPx){
+  var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  var any = false;
+  Object.keys(pos || {}).forEach(function(id){
+    if (!nodeDrawVisible(id, pos, nodesMeta, visibleSet, collapsedFields))
+      return;
+    any = true;
+    var n = pos[id];
+    if (n.x < minX) minX = n.x;
+    if (n.y < minY) minY = n.y;
+    if (n.x > maxX) maxX = n.x;
+    if (n.y > maxY) maxY = n.y;
+  });
+  clusterPills(pos, nodesMeta, visibleSet, collapsedFields)
+    .forEach(function(p){
+      var r = pillRect(p, fontPx);
+      any = true;
+      if (r.x0 < minX) minX = r.x0;
+      if (r.y0 < minY) minY = r.y0;
+      if (r.x1 > maxX) maxX = r.x1;
+      if (r.y1 > maxY) maxY = r.y1;
+    });
+  if (!any) return null;
+  return { minX: minX - pad, minY: minY - pad,
+           maxX: maxX + pad, maxY: maxY + pad };
 }
 
 /* Hit tests. nodes: id -> {x, y, kind}; core radii per layout. */
@@ -311,7 +652,22 @@ var PURE = { bezierPoint: bezierPoint, bezierDistance: bezierDistance,
   focusHighlight: focusHighlight,
   ensureVisibleView: ensureVisibleView, visibleBox: visibleBox,
   fitViewToBox: fitViewToBox, drawDecision: drawDecision,
-  makeRedrawScheduler: makeRedrawScheduler };
+  makeRedrawScheduler: makeRedrawScheduler,
+  drawDeferAction: drawDeferAction,
+  nodeKindOf: nodeKindOf, fieldOfNode: fieldOfNode,
+  nodeDrawVisible: nodeDrawVisible, drawVisibleSet: drawVisibleSet,
+  clusterPills: clusterPills, mirrorEntries: mirrorEntries,
+  clusterHiddenCount: clusterHiddenCount,
+  clusterSummary: clusterSummary, fieldList: fieldList,
+  toggleCollapsed: toggleCollapsed, expandFields: expandFields,
+  fieldsToExpandFor: fieldsToExpandFor,
+  chainAutoExpand: chainAutoExpand,
+  collapseSideEffects: collapseSideEffects,
+  pillText: pillText, pillAriaLabel: pillAriaLabel,
+  pillRect: pillRect, hitTestPill: hitTestPill,
+  pillFocusHighlight: pillFocusHighlight,
+  edgeEndpoints: edgeEndpoints, aggregatedEdges: aggregatedEdges,
+  chainPillFields: chainPillFields, drawnBox: drawnBox };
 if (typeof module !== 'undefined' && module.exports){
   module.exports = PURE;
   return; /* Node: pure functions only, no DOM wiring */
@@ -331,6 +687,13 @@ var pos = {};            /* runtime node positions (draggable copy) */
 var edgeGeom = {};       /* "from->to" -> {cx, cy, label_x, label_y, label} */
 var selectedId = null, hoverId = null, hoverEdge = null, focusId = null;
 var visibleSet = null;   /* null = all visible */
+/* Cycle 22 field clusters (MN-BL-19): {field: true} = collapsed.
+   Default {} = all expanded, so geometry/behaviour at the
+   current theorem count is unchanged until a user collapses. */
+var collapsedFields = {};
+var hoverPillField = null, focusPillField = null;
+var clustersEl = null, chipBtns = {};
+var pendingChipFocus = null, pendingFocusField = null;
 var anim = null;
 var needsRedraw = false; /* a draw was deferred (zero-size stage) */
 var pendingLayout = false; /* loadLayout deferred until stage sized */
@@ -391,6 +754,7 @@ function loadLayout(){
   });
   view = fitView();
   buildMirror();
+  buildClusterChips();
   draw();
 }
 
@@ -409,6 +773,38 @@ function theme(){
 
 function nodeVisible(id){ return !visibleSet || !!visibleSet[id]; }
 function edgeVisible(e){ return nodeVisible(e.from) && nodeVisible(e.to); }
+/* Cluster-aware drawn state (Cycle 22). nodeVisible stays the
+   filter/search test; nodeDrawn additionally hides collapsed
+   theorems behind their pill. */
+function nodeDrawn(id){
+  return nodeDrawVisible(id, pos, NODES, visibleSet, collapsedFields);
+}
+function currentPills(){
+  return clusterPills(pos, NODES, visibleSet, collapsedFields);
+}
+function currentDrawnSet(){
+  return drawVisibleSet(pos, NODES, visibleSet, collapsedFields);
+}
+function clusterHiddenCountNow(){
+  return clusterHiddenCount(pos, NODES, visibleSet, collapsedFields);
+}
+function clusterSummaryNow(){
+  return clusterSummary(pos, NODES, visibleSet, collapsedFields);
+}
+function roundRectPath(c, x, y, w, h, r){
+  r = Math.min(r, w / 2, h / 2);
+  c.beginPath();
+  c.moveTo(x + r, y);
+  c.lineTo(x + w - r, y);
+  c.arcTo(x + w, y, x + w, y + r, r);
+  c.lineTo(x + w, y + h - r);
+  c.arcTo(x + w, y + h, x + w - r, y + h, r);
+  c.lineTo(x + r, y + h);
+  c.arcTo(x, y + h, x, y + h - r, r);
+  c.lineTo(x, y + r);
+  c.arcTo(x, y, x + r, y, r);
+  c.closePath();
+}
 
 function chainSets(){
   if (!selectedId) return null;
@@ -435,10 +831,13 @@ function draw(){
   var rect = stageRect();
   if (drawDecision(rect.w, rect.h) === 'defer'){
     /* Zero-size stage: painting now would leave a blank or
-       stretched canvas. Defer; the ResizeObserver / rAF
-       scheduler redraws as soon as the stage has size. */
-    needsRedraw = true;
-    scheduleDraw();
+       stretched canvas. Defer WITHOUT queueing another frame
+       (Cycle 22, Gemini catch #1: re-scheduling here spins rAF
+       for as long as the stage stays zero-size). The
+       ResizeObserver, IntersectionObserver and
+       visibilitychange handlers already reschedule the moment
+       the stage can paint again; needsRedraw records the debt. */
+    needsRedraw = drawDeferAction().needsRedraw;
     return;
   }
   needsRedraw = false;
@@ -461,27 +860,73 @@ function draw(){
   var fonts = layout.fonts;
   var coreR = layout.core_r;
 
-  /* 1. edges */
-  EDGES.forEach(function(e){
-    if (!edgeVisible(e)) return;
-    var g = edgeGeom[e.from + '->' + e.to];
-    var a = pos[e.from], b = pos[e.to];
-    if (!g || !a || !b) return;
-    var inChain = edgeInChain(e, sets);
+  /* Cycle 22 clusters: pills, the drawn set, and edge bundles
+     (aggregated edges resolve to pill centres). With nothing
+     collapsed, bundles are exactly the visible edges and the
+     drawn set is the visible set, so painting is unchanged. */
+  var pills = currentPills();
+  var drawnSet = currentDrawnSet();
+  var bundles = aggregatedEdges(EDGES, pos, NODES, visibleSet,
+                                collapsedFields);
+  var aggKeys = {};
+  bundles.forEach(function(b){
+    if (b.aggregated) b.refs.forEach(function(e){
+      aggKeys[e.from + '->' + e.to] = true;
+    });
+  });
+  var chainIds = null, chainPills = {};
+  if (sets){
+    chainIds = {};
+    chainIds[selectedId] = true;
+    Object.keys(sets.anc).forEach(function(n){ chainIds[n] = true; });
+    Object.keys(sets.desc).forEach(function(n){ chainIds[n] = true; });
+    chainPillFields(pills, chainIds).forEach(function(f){
+      chainPills[f] = true;
+    });
+  }
+  /* Obstacles for aggregated-edge routing: drawn nodes + pills. */
+  var obstacles = {};
+  Object.keys(drawnSet).forEach(function(id){ obstacles[id] = pos[id]; });
+  pills.forEach(function(p){
+    obstacles['pill:' + p.field] = { x: p.x, y: p.y };
+  });
+
+  /* 1. edges (bundles: plain edges keep their routed geometry;
+     aggregated bundles draw pill-centre to endpoint at alpha
+     0.35 with no labels — chain state brightens/dims them). */
+  bundles.forEach(function(b){
+    var inChain = !!sets && b.refs.some(function(e){
+      return edgeInChain(e, sets);
+    });
     var dim = sets && !inChain;
+    var ctrl;
+    if (!b.aggregated){
+      var g = edgeGeom[b.refs[0].from + '->' + b.refs[0].to];
+      if (!g) return;
+      ctrl = { x: g.cx, y: g.cy };
+    } else {
+      var incident = {};
+      incident[b.fromKey] = true;
+      incident[b.toKey] = true;
+      ctrl = computeControl(b.from, b.to, obstacles, incident);
+    }
     ctx.beginPath();
-    ctx.moveTo(a.x, a.y);
-    ctx.quadraticCurveTo(g.cx, g.cy, b.x, b.y);
+    ctx.moveTo(b.from.x, b.from.y);
+    ctx.quadraticCurveTo(ctrl.x, ctrl.y, b.to.x, b.to.y);
     ctx.strokeStyle = inChain ? th.cyan : th.line;
-    ctx.globalAlpha = dim ? 0.18 : (inChain ? 0.95 : 0.55);
-    ctx.lineWidth = (inChain ? 2.2 : 1.3) / view.k * fitK;
+    ctx.globalAlpha = b.aggregated
+      ? (sets ? (inChain ? 0.9 : 0.15) : 0.35)
+      : (dim ? 0.18 : (inChain ? 0.95 : 0.55));
+    ctx.lineWidth = (inChain ? 2.2 : (b.aggregated ? 1.6 : 1.3)) /
+      view.k * fitK;
     ctx.stroke();
     ctx.globalAlpha = 1;
   });
 
-  /* 2. node halos + cores */
+  /* 2. node halos + cores (drawn nodes only: collapsed
+     theorems are represented by their pill, step 3b) */
   Object.keys(pos).sort().forEach(function(id){
-    if (!nodeVisible(id)) return;
+    if (!drawnSet[id]) return;
     var n = pos[id];
     var isThm = n.kind === 'theorem';
     var r = coreR[n.kind] || 19;
@@ -525,7 +970,7 @@ function draw(){
   /* 3. node labels (title + sub under the node; halo masks curves) */
   ctx.textAlign = 'center';
   Object.keys(pos).sort().forEach(function(id){
-    if (!nodeVisible(id)) return;
+    if (!drawnSet[id]) return;
     var n = pos[id], meta = NODES[id] || {};
     var isThm = n.kind === 'theorem';
     var sets2 = sets;
@@ -533,7 +978,7 @@ function draw(){
     ctx.globalAlpha = dim ? 0.3 : 1;
     var titleY = n.y + (isThm ? 48 : 30);
     var subY = n.y + (isThm ? 63 : 44);
-    var isFocus = id === focusHighlight(focusId, pos, visibleSet);
+    var isFocus = id === focusHighlight(focusId, pos, drawnSet);
     ctx.font = (isFocus ? 'bold ' : '') + fonts.title + 'px sans-serif';
     ctx.lineWidth = 4 / view.k * fitK;
     ctx.strokeStyle = th.bg;
@@ -547,11 +992,38 @@ function draw(){
     ctx.globalAlpha = 1;
   });
 
-  /* 4. edge labels LAST (never hidden under halos), with halo */
+  /* 3b. cluster pills (Cycle 22): stadium at the field
+     centroid, silver/ink styling, ink text on the stage
+     background; chain-touched pills take the cyan ring,
+     chain-dimmed pills fade with their cone. The fill masks
+     curves passing behind the pill. */
+  pills.forEach(function(p){
+    var r = pillRect(p, fonts.title);
+    var dimPill = sets && !chainPills[p.field];
+    ctx.globalAlpha = dimPill ? 0.3 : 1;
+    roundRectPath(ctx, r.x0, r.y0, r.w, r.h, r.h / 2);
+    ctx.fillStyle = th.bg;
+    ctx.fill();
+    var hot = hoverPillField === p.field || focusPillField === p.field;
+    ctx.strokeStyle = (hot || (sets && chainPills[p.field]))
+      ? th.cyan : th.silver;
+    ctx.lineWidth = (hot ? 2.4 : 1.8) / view.k * fitK;
+    ctx.stroke();
+    ctx.font = 'bold ' + fonts.title + 'px sans-serif';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = th.ink;
+    ctx.fillText(pillText(p.field, p.count), p.x, p.y + 1);
+    ctx.textBaseline = 'alphabetic';
+    ctx.globalAlpha = 1;
+  });
+
+  /* 4. edge labels LAST (never hidden under halos), with halo.
+     Aggregated edges never carry labels (Cycle 22). */
   if (labelsVisible()){
     ctx.font = fonts.edge + 'px monospace';
     EDGES.forEach(function(e){
       if (!edgeVisible(e)) return;
+      if (aggKeys[e.from + '->' + e.to]) return;
       var g = edgeGeom[e.from + '->' + e.to];
       if (!g) return;
       var show = view.k >= fitK * 1.35 ||
@@ -570,7 +1042,7 @@ function draw(){
   /* 5. keyboard focus ring (Cycle 21): double ring — outer
      solid ink, inner accent — plus a focus halo, so the
      focused node is unmistakable in both themes. */
-  var focusNodeId = focusHighlight(focusId, pos, visibleSet);
+  var focusNodeId = focusHighlight(focusId, pos, drawnSet);
   if (focusNodeId){
     var fn = pos[focusNodeId];
     var spec = focusRingSpec(fn.kind, coreR);
@@ -588,6 +1060,30 @@ function draw(){
     ctx.beginPath(); ctx.arc(fn.x, fn.y, spec.innerR, 0, Math.PI * 2);
     ctx.strokeStyle = th.cyan;
     ctx.lineWidth = lw;
+    ctx.stroke();
+  }
+  /* 5b. pill focus ring (Cycle 22): the same double-ring
+     language as node focus, as rounded rects around the pill. */
+  var focusPill = pillFocusHighlight(focusPillField, pills);
+  if (focusPill){
+    var pr = pillRect(focusPill, fonts.title);
+    var plw = 2.4 / view.k * fitK;
+    roundRectPath(ctx, pr.x0 - 11, pr.y0 - 11, pr.w + 22, pr.h + 22,
+                  (pr.h + 22) / 2);
+    ctx.strokeStyle = th.cyan;
+    ctx.globalAlpha = 0.35;
+    ctx.lineWidth = 7 / view.k * fitK;
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+    roundRectPath(ctx, pr.x0 - 6, pr.y0 - 6, pr.w + 12, pr.h + 12,
+                  (pr.h + 12) / 2);
+    ctx.strokeStyle = th.ink;
+    ctx.lineWidth = plw;
+    ctx.stroke();
+    roundRectPath(ctx, pr.x0 - 2, pr.y0 - 2, pr.w + 4, pr.h + 4,
+                  (pr.h + 4) / 2);
+    ctx.strokeStyle = th.cyan;
+    ctx.lineWidth = plw;
     ctx.stroke();
   }
   stage.classList.toggle('graph-zoomed', view.k > fitK * 1.01);
@@ -619,6 +1115,7 @@ function zoomBy(f){
 }
 function resetView(){ animateTo(fitView()); }
 function focusNode(id){
+  expandFieldsFor([id]); /* never focus an invisible node */
   var n = pos[id];
   if (!n) return;
   var s = stageSize();
@@ -629,6 +1126,10 @@ function focusNode(id){
   selectNode(id);
 }
 function selectNode(id){
+  /* Cycle 22 chain auto-expand (chainAutoExpand decision): a
+     selection inside a collapsed field expands that field
+     first — the selection must never be invisible. */
+  expandFieldsFor([id]);
   selectedId = id;
   draw();
   cb.selectNode(id);
@@ -646,9 +1147,14 @@ function clearSelection(){
 function fitToVisibleView(){
   var s = stageSize();
   var total = Object.keys(pos).length;
-  var visCount = mirrorIds(pos, visibleSet).length;
-  if (!visibleSet || visCount === total) return fitView();
-  var box = visibleBox(pos, visibleSet, 70);
+  /* Cycle 22: fit what is DRAWN (drawn nodes + pill rects).
+     With nothing collapsed drawnBox === visibleBox and the
+     drawn count is the visible count, so this is the Cycle 21
+     behaviour unchanged. */
+  var drawnCount = Object.keys(currentDrawnSet()).length;
+  if (drawnCount === total) return fitView();
+  var box = drawnBox(pos, NODES, visibleSet, collapsedFields, 70,
+                     layout ? layout.fonts.title : 16);
   if (!box) return fitView();
   return clampView(fitViewToBox(box, s.w, s.h, kMin(), kMax()),
                    layout, s.w, s.h);
@@ -658,6 +1164,7 @@ function applyVisibility(ids){
   if (!ids){ visibleSet = null; }
   else { visibleSet = {}; ids.forEach(function(id){ visibleSet[id] = true; }); }
   buildMirror();
+  buildClusterChips(); /* chip visible-counts follow filters */
   /* Every filter/search change refits the camera to what is
      now visible; Reset view returns to fit-all. */
   if (layout && drawDecision(stageRect().w, stageRect().h) === 'draw')
@@ -666,34 +1173,196 @@ function applyVisibility(ids){
 }
 function setVisible(ids){ applyVisibility(ids); }
 
-/* ---------------- accessibility mirror (MN-BL-08) ---------------- */
+/* ---------------- field clusters (Cycle 22, MN-BL-19) ---------- */
+function hidePreviewCard(){
+  if (previewEl) previewEl.classList.add('hidden');
+  cb.hover(null, null);
+}
+function setFieldCollapsed(field, on){
+  collapsedFields = toggleCollapsed(collapsedFields, field, on);
+  var mustClear = false;
+  if (on){
+    /* Selection/hover/focus inside the collapsing field clear
+       rather than going invisible behind the pill. */
+    var fx = collapseSideEffects(field, selectedId, hoverId,
+                                 focusId, NODES);
+    if (fx.clearHover){ hoverId = null; hoverEdge = null;
+                         hidePreviewCard(); }
+    if (fx.clearFocus) focusId = null;
+    if (hoverPillField === field) hoverPillField = null;
+    mustClear = fx.clearSelection;
+  } else {
+    if (focusPillField === field) focusPillField = null;
+    if (hoverPillField === field) hoverPillField = null;
+  }
+  buildMirror();
+  buildClusterChips();
+  if (mustClear) clearSelection(); else draw();
+  return !!collapsedFields[field];
+}
+function toggleField(field){
+  return setFieldCollapsed(field, !collapsedFields[field]);
+}
+function getCollapsedFields(){
+  var out = {};
+  Object.keys(collapsedFields).forEach(function(f){
+    if (collapsedFields[f]) out[f] = true;
+  });
+  return out;
+}
+/* Expand every collapsed field containing any of `ids`.
+   Search wiring (WS-D/coordinator): after computing search
+   hits, call MathnetGraph.expandFieldsFor(hitIds) so a hit
+   inside a collapsed field becomes visible. Returns the
+   fields expanded ([] when nothing changed). */
+function expandFieldsFor(ids){
+  var fields = fieldsToExpandFor(ids || [], NODES, collapsedFields);
+  if (!fields.length) return fields;
+  collapsedFields = expandFields(collapsedFields, fields);
+  fields.forEach(function(f){
+    if (focusPillField === f) focusPillField = null;
+    if (hoverPillField === f) hoverPillField = null;
+  });
+  buildMirror();
+  buildClusterChips();
+  draw();
+  return fields;
+}
+
+/* Legend chips: one toggle button per field. The generator
+   emits no cluster container, so graph_v2.js creates
+   #graph-clusters once and inserts it directly after the
+   stage element (an in-stage overlay would cover canvas
+   nodes and intercept drags). Styling: cycle20.css
+   .graph-clusters / .cluster-chip. */
+function ensureClustersEl(){
+  if (clustersEl) return clustersEl;
+  clustersEl = document.getElementById('graph-clusters');
+  if (!clustersEl){
+    clustersEl = document.createElement('div');
+    clustersEl.id = 'graph-clusters';
+    clustersEl.className = 'graph-clusters';
+    clustersEl.setAttribute('role', 'group');
+    clustersEl.setAttribute('aria-label', 'Field clusters');
+    if (stage && stage.parentNode)
+      stage.parentNode.insertBefore(clustersEl, stage.nextSibling);
+    else if (stage) stage.appendChild(clustersEl);
+  }
+  return clustersEl;
+}
+function buildClusterChips(){
+  var el = ensureClustersEl();
+  if (!el || !layout) return;
+  el.innerHTML = '';
+  chipBtns = {};
+  var lab = document.createElement('span');
+  lab.className = 'graph-clusters-label';
+  lab.textContent = 'Field clusters:';
+  el.appendChild(lab);
+  fieldList(pos, NODES, visibleSet).forEach(function(f){
+    var on = !!collapsedFields[f.field];
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'cluster-chip';
+    btn.setAttribute('data-field', f.field);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.setAttribute('aria-label',
+      (on ? 'Expand ' : 'Collapse ') + f.field + ' cluster, ' +
+      f.visible + ' of ' + f.total + ' theorems visible');
+    var name = document.createElement('span');
+    name.className = 'cluster-chip-name';
+    name.textContent = f.field + ' · ' + f.visible;
+    var st = document.createElement('span');
+    st.className = 'cluster-chip-state';
+    st.textContent = on ? 'collapsed' : 'expanded';
+    btn.appendChild(name);
+    btn.appendChild(document.createTextNode(' '));
+    btn.appendChild(st);
+    btn.addEventListener('click', function(){
+      pendingChipFocus = f.field; /* focus survives the rebuild */
+      toggleField(f.field);
+    });
+    chipBtns[f.field] = btn;
+    el.appendChild(btn);
+  });
+  if (pendingChipFocus){
+    var b = chipBtns[pendingChipFocus];
+    pendingChipFocus = null;
+    if (b) b.focus();
+  }
+}
+
+/* ---------------- accessibility mirror (MN-BL-08) ----------------
+   Cycle 22: membership comes from mirrorEntries() — drawn
+   nodes plus one pill button per collapsed field — so the
+   tab order always matches what is painted. */
 function buildMirror(){
   if (!mirrorEl) return;
   mirrorEl.innerHTML = '';
-  mirrorIds(pos, visibleSet).forEach(function(id){
-    var meta = NODES[id] || {};
-    var btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'graph-mirror-btn';
-    btn.setAttribute('data-node', id);
-    var kindWord = pos[id].kind === 'theorem' ? 'Theorem' : 'Concept';
-    btn.setAttribute('aria-label',
-      kindWord + ': ' + (meta.title || id) + '. ' +
-      (meta.field || meta.sub || '') + '. Press Enter to inspect.');
-    btn.textContent = meta.title || id;
-    btn.addEventListener('focus', function(){
-      focusId = id;
-      /* Keyboard users must SEE the focused node: ring it, and
-         bring it on-stage first if the camera left it outside. */
-      var s = stageSize();
-      var target = (layout && pos[id])
-        ? ensureVisibleView(view, s.w, s.h, pos[id], layout) : null;
-      if (target) animateTo(target); else draw();
+  var firstBtnByField = {};
+  mirrorEntries(pos, NODES, visibleSet, collapsedFields)
+    .forEach(function(en){
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      if (en.kind === 'pill'){
+        btn.className = 'graph-mirror-btn graph-mirror-pill';
+        btn.setAttribute('data-field', en.field);
+        btn.setAttribute('aria-label',
+          pillAriaLabel(en.field, en.count));
+        btn.textContent = pillText(en.field, en.count);
+        btn.addEventListener('focus', function(){
+          focusPillField = en.field;
+          focusId = null;
+          var pill = pillFocusHighlight(en.field, currentPills());
+          var s = stageSize();
+          var target = (layout && pill)
+            ? ensureVisibleView(view, s.w, s.h,
+                                { x: pill.x, y: pill.y }, layout)
+            : null;
+          if (target) animateTo(target); else draw();
+        });
+        btn.addEventListener('blur', function(){
+          if (focusPillField === en.field){
+            focusPillField = null; draw();
+          }
+        });
+        btn.addEventListener('click', function(){
+          pendingFocusField = en.field; /* land on a revealed node */
+          toggleField(en.field);
+        });
+        mirrorEl.appendChild(btn);
+        return;
+      }
+      var id = en.id;
+      var meta = NODES[id] || {};
+      btn.className = 'graph-mirror-btn';
+      btn.setAttribute('data-node', id);
+      var kindWord = pos[id].kind === 'theorem' ? 'Theorem' : 'Concept';
+      btn.setAttribute('aria-label',
+        kindWord + ': ' + (meta.title || id) + '. ' +
+        (meta.field || meta.sub || '') + '. Press Enter to inspect.');
+      btn.textContent = meta.title || id;
+      btn.addEventListener('focus', function(){
+        focusId = id;
+        focusPillField = null;
+        /* Keyboard users must SEE the focused node: ring it, and
+           bring it on-stage first if the camera left it outside. */
+        var s = stageSize();
+        var target = (layout && pos[id])
+          ? ensureVisibleView(view, s.w, s.h, pos[id], layout) : null;
+        if (target) animateTo(target); else draw();
+      });
+      btn.addEventListener('blur', function(){ if (focusId === id){ focusId = null; draw(); } });
+      btn.addEventListener('click', function(){ selectNode(id); });
+      mirrorEl.appendChild(btn);
+      var f = fieldOfNode(id, NODES);
+      if (f && !firstBtnByField[f]) firstBtnByField[f] = btn;
     });
-    btn.addEventListener('blur', function(){ if (focusId === id){ focusId = null; draw(); } });
-    btn.addEventListener('click', function(){ selectNode(id); });
-    mirrorEl.appendChild(btn);
-  });
+  if (pendingFocusField){
+    var targetBtn = firstBtnByField[pendingFocusField];
+    pendingFocusField = null;
+    if (targetBtn) targetBtn.focus();
+  }
 }
 
 /* ---------------- Pin-a-Path ---------------- */
@@ -748,15 +1417,26 @@ function pointerPos(e){
 function initPointer(){
   var pointers = {};       /* pointerId -> stage px */
   var dragNode = null, dragMoved = 0, dragStart = null, nodeStart = null;
+  var pillDown = null;     /* field whose pill the press started on */
   var panStart = null, viewStart = null;
   var pinch = null;        /* {d0, k0, v0, u0} */
   var suppressClick = false;
 
   function visibleEdges(){
-    return EDGES.filter(edgeVisible).map(function(e){
-      var g = edgeGeom[e.from + '->' + e.to];
-      return { from: e.from, to: e.to, cx: g.cx, cy: g.cy, ref: e };
-    });
+    /* Hit-testable edges: plain (non-aggregated) bundles only.
+       An aggregated bundle stands for several relationships,
+       so it is not selectable as a single edge. */
+    var out = [];
+    aggregatedEdges(EDGES, pos, NODES, visibleSet, collapsedFields)
+      .forEach(function(b){
+        if (b.aggregated) return;
+        b.refs.forEach(function(e){
+          var g = edgeGeom[e.from + '->' + e.to];
+          if (g) out.push({ from: e.from, to: e.to,
+                            cx: g.cx, cy: g.cy, ref: e });
+        });
+      });
+    return out;
   }
   function refreshEdgeGeom(id){
     EDGES.forEach(function(e){
@@ -803,19 +1483,27 @@ function initPointer(){
       return;
     }
     var w = toWorld(pt.x, pt.y);
-    var hit = hitTestNode(visiblePos(), w, view.k, layout.core_r);
+    var hit = hitTestNode(drawnPos(), w, view.k, layout.core_r);
     dragStart = pt; dragMoved = 0; suppressClick = false;
+    pillDown = null;
     if (hit){
       dragNode = hit;
       nodeStart = { x: pos[hit].x, y: pos[hit].y };
     } else {
+      /* Pill press: pan tracking still applies, so a drag pans
+         and only a clean click toggles the field. */
+      var pillHit = hitTestPill(currentPills(), w, view.k,
+                                layout.fonts.title);
+      if (pillHit) pillDown = pillHit.field;
       panStart = pt;
       viewStart = { x: view.x, y: view.y, k: view.k };
     }
   });
-  function visiblePos(){
+  function drawnPos(){
+    /* Hit-testing sees drawn nodes only: a collapsed theorem
+       can never be grabbed, hovered or selected. */
     var out = {};
-    Object.keys(pos).forEach(function(id){ if (nodeVisible(id)) out[id] = pos[id]; });
+    Object.keys(pos).forEach(function(id){ if (nodeDrawn(id)) out[id] = pos[id]; });
     return out;
   }
   canvas.addEventListener('pointermove', function(e){
@@ -854,14 +1542,21 @@ function initPointer(){
     /* hover (mouse only: no buttons pressed) */
     if (e.pointerType === 'mouse' && e.buttons === 0){
       var w = toWorld(pt.x, pt.y);
-      var hit = hitTestNode(visiblePos(), w, view.k, layout.core_r);
-      var eHit = hit ? null : hitTestEdge(visibleEdges(), pos, w, view.k);
+      var hit = hitTestNode(drawnPos(), w, view.k, layout.core_r);
+      var pillHit = hit ? null
+        : hitTestPill(currentPills(), w, view.k, layout.fonts.title);
+      var eHit = (hit || pillHit) ? null
+        : hitTestEdge(visibleEdges(), pos, w, view.k);
       var newHover = hit || null;
       var newEdge = eHit ? eHit.ref : null;
-      if (newHover !== hoverId || newEdge !== hoverEdge){
+      var newPill = pillHit ? pillHit.field : null;
+      if (newHover !== hoverId || newEdge !== hoverEdge ||
+          newPill !== hoverPillField){
         hoverId = newHover; hoverEdge = newEdge;
+        hoverPillField = newPill;
         if (hoverId) showPreview(hoverId, pt); else hidePreview();
-        canvas.style.cursor = (hoverId || hoverEdge) ? 'pointer' : 'grab';
+        canvas.style.cursor = (hoverId || hoverEdge || hoverPillField)
+          ? 'pointer' : 'grab';
         draw();
       }
     }
@@ -881,19 +1576,28 @@ function initPointer(){
       if (!suppressClick){
         var pt = pointerPos(e);
         var w = toWorld(pt.x, pt.y);
-        var eHit = hitTestEdge(visibleEdges(), pos, w, view.k);
-        if (eHit){ selectedId = null; draw(); cb.selectEdge(eHit.ref); }
-        else clearSelection();
+        var pillUp = pillDown
+          ? hitTestPill(currentPills(), w, view.k, layout.fonts.title)
+          : null;
+        if (pillUp && pillUp.field === pillDown){
+          toggleField(pillDown); /* clean pill click expands */
+        } else {
+          var eHit = hitTestEdge(visibleEdges(), pos, w, view.k);
+          if (eHit){ selectedId = null; draw(); cb.selectEdge(eHit.ref); }
+          else clearSelection();
+        }
       }
+      pillDown = null;
     }
   }
   canvas.addEventListener('pointerup', endPointer);
   canvas.addEventListener('pointercancel', function(e){
     delete pointers[e.pointerId];
-    pinch = null; dragNode = null; panStart = null;
+    pinch = null; dragNode = null; panStart = null; pillDown = null;
   });
   canvas.addEventListener('pointerleave', function(){
-    hoverId = null; hoverEdge = null; hidePreview(); draw();
+    hoverId = null; hoverEdge = null; hoverPillField = null;
+    hidePreview(); draw();
   });
   canvas.addEventListener('wheel', function(e){
     e.preventDefault();
@@ -970,6 +1674,12 @@ window.MathnetGraph = { init: init, redraw: draw, zoomBy: zoomBy,
   applyVisibility: applyVisibility, setVisible: setVisible,
   pinPath: pinPath, closePinPath: closePinPath, cones: cones,
   selectNode: selectNode, clearSelection: clearSelection,
+  /* Cycle 22 field clusters (MN-BL-19) */
+  setFieldCollapsed: setFieldCollapsed, toggleField: toggleField,
+  getCollapsedFields: getCollapsedFields,
+  expandFieldsFor: expandFieldsFor,
+  clusterHiddenCount: clusterHiddenCountNow,
+  clusterSummary: clusterSummaryNow,
   pure: PURE };
 if (document.readyState === 'loading'){
   document.addEventListener('DOMContentLoaded', init);

@@ -1,6 +1,8 @@
--- MATHNET Dimension 3 (strong path): Lean verification of twenty-one classical theorems
--- (Cycle 21, Wave 3: Wilson, Chinese Remainder, Euler totient, Rational Root,
--- Cauchy–Schwarz added 6 Dec 2026.)
+-- MATHNET Dimension 3 (strong path): Lean verification of twenty-six classical theorems
+-- (Cycle 22: Well-Ordering Principle, Division Algorithm, Completeness of
+-- the Reals, Archimedean Property and Bolzano–Weierstrass added 6 Dec 2026;
+-- Cycle 21, Wave 3: Wilson, Chinese Remainder, Euler totient, Rational Root,
+-- Cauchy–Schwarz.)
 -- Project: leantest, Mathlib v4.36.0 (rev fc4f59e577feb1a4956671bc04ac18aaaf8cd842)
 -- Each `example` below is proved by `exact` applied to the exact Mathlib
 -- declaration named in the comment, so the Lean kernel must resolve and
@@ -38,6 +40,9 @@ import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.NumberTheory.Wilson
 import Mathlib.Data.ZMod.Basic
 import Mathlib.RingTheory.Polynomial.RationalRoot
+import Mathlib.Data.Nat.Find
+import Mathlib.Algebra.Order.Archimedean.Real.Basic
+import Mathlib.Topology.MetricSpace.Sequences
 
 open Finset
 
@@ -387,6 +392,117 @@ example {F : Type*} [SeminormedAddCommGroup F] [InnerProductSpace ℝ F]
     |inner ℝ x y| ≤ ‖x‖ * ‖y‖ :=
   abs_real_inner_le_norm x y
 
+/- Well-Ordering Principle (MN-THM-000022): every non-empty set of
+    natural numbers has a least element — an element a of the set
+    with a ≤ x for every x in the set.
+    Mathlib declarations: `Nat.find_spec` and `Nat.find_min'`
+    Source: Mathlib/Data/Nat/Find.lean, lines 70 and 78 (verified
+    6 Dec 2026 against rev fc4f59e; `Nat.find` itself is the
+    protected def at line 67, built from `Nat.findX` by
+    well-founded recursion in the same file). Two declarations
+    carry this theorem because the statement needs both halves:
+    `Nat.find_spec` gives membership of the least element and
+    `Nat.find_min'` gives minimality. The generic core principle
+    `WellFounded.has_min` is NOT the declaration used — the
+    `Nat.find` form is Mathlib's binding of well-ordering to ℕ.
+    (`Nat.find` needs a DecidablePred instance for membership in
+    s, supplied by `classical`, and an existence proof, which is
+    exactly `s.Nonempty`.) -/
+example {s : Set ℕ} (hs : s.Nonempty) :
+    ∃ a ∈ s, ∀ x ∈ s, a ≤ x := by
+  classical
+  exact ⟨Nat.find hs, Nat.find_spec hs, fun x hx => Nat.find_min' hs hx⟩
+
+/- Division Algorithm (MN-THM-000023): for naturals m n with
+    0 < n there are unique q r with m = n * q + r and r < n —
+    existence and uniqueness of quotient and remainder.
+    Lean core declarations: `Nat.div_add_mod` and `Nat.mod_lt`
+    Source: Lean core Init/Data/Nat/Div/Basic.lean, line 241
+    (`Nat.div_add_mod : n * (m / n) + m % n = m`) and
+    Init/Prelude.lean, line 2418 (`Nat.mod_lt`), verified
+    6 Dec 2026 against the Lean 4.36.0 toolchain. There is no
+    Mathlib declaration stating the ℕ division algorithm as
+    existence-plus-uniqueness (and no EuclideanDomain ℕ instance
+    to route through), so the example assembles it from the two
+    core declarations, with uniqueness proved from the core
+    auxiliaries `Nat.div_eq_of_lt_le`
+    (Init/Data/Nat/Div/Basic.lean, line 365), `Nat.mul_add_mod`
+    (Init/Data/Nat/Lemmas.lean, line 1597) and `Nat.mod_eq_of_lt`
+    (Init/Data/Nat/Div/Basic.lean, line 186): any competing pair
+    (q', r') has m / n = q' by `Nat.div_eq_of_lt_le`, and then
+    m % n = (n * q' + r') % n = r' % n = r' by `Nat.mul_add_mod`
+    and `Nat.mod_eq_of_lt`. -/
+example (m n : ℕ) (hn : 0 < n) :
+    ∃ q r : ℕ, m = n * q + r ∧ r < n ∧
+      ∀ q' r' : ℕ, m = n * q' + r' → r' < n → q' = q ∧ r' = r := by
+  refine ⟨m / n, m % n, (Nat.div_add_mod m n).symm, Nat.mod_lt m hn, ?_⟩
+  intro q' r' h hr'
+  have hq : m / n = q' := by
+    apply Nat.div_eq_of_lt_le
+    · rw [h, Nat.mul_comm q' n]; exact Nat.le_add_right _ _
+    · rw [h, Nat.add_mul, Nat.one_mul, Nat.mul_comm q' n]
+      exact Nat.add_lt_add_left hr' _
+  have hr : m % n = r' := by
+    conv_lhs => rw [h]
+    rw [Nat.mul_add_mod, Nat.mod_eq_of_lt hr']
+  exact ⟨hq.symm, hr.symm⟩
+
+/- Completeness of the Reals, least-upper-bound form
+    (MN-THM-000024): every non-empty set of reals that is bounded
+    above has a least upper bound.
+    Mathlib declaration: `Real.exists_isLUB`
+    Source: Mathlib/Algebra/Order/Archimedean/Real/Basic.lean,
+    line 54 (verified 6 Dec 2026 against rev fc4f59e; statement:
+    ∃ x, IsLUB s x given s.Nonempty and BddAbove s). This is the
+    completeness fact from which ℝ's conditionally complete
+    linear order instance is built in the same file. NOT
+    `IsCompact.exists_isLUB` (Mathlib/Topology/Order/Compact.lean
+    — the compact-set form). -/
+example {s : Set ℝ} (hs : s.Nonempty) (hb : BddAbove s) :
+    ∃ x, IsLUB s x :=
+  Real.exists_isLUB hs hb
+
+/- Archimedean Property (MN-THM-000025): for every real x there
+    is a natural number n with x < n — the naturals are unbounded
+    in ℝ.
+    Mathlib declaration: `exists_nat_gt`
+    Source: Mathlib/Algebra/Order/Archimedean/Defs.lean, line 76
+    (verified 6 Dec 2026 against rev fc4f59e; the declaration
+    sits in the StrictOrderedSemiring section with variables
+    [Semiring R] [PartialOrder R] [IsStrictOrderedRing R]
+    [Archimedean R], and the example instantiates it at R = ℝ,
+    whose Archimedean instance is `Real.instArchimedean`,
+    Mathlib/Algebra/Order/Archimedean/Real/Basic.lean, line 30).
+    The companion `exists_nat_ge` (same file, line 67, the
+    x ≤ n form) is NOT the declaration used — the strict form
+    is the classical statement. -/
+example (x : ℝ) : ∃ n : ℕ, x < n :=
+  exists_nat_gt x
+
+/- Bolzano–Weierstrass Theorem (MN-THM-000026): every bounded
+    sequence of reals has a convergent subsequence — a point a in
+    the closure of the bounding set and a strictly monotone
+    φ : ℕ → ℕ with x ∘ φ tending to a.
+    Mathlib declaration: `tendsto_subseq_of_bounded`
+    Source: Mathlib/Topology/MetricSpace/Sequences.lean, line 39
+    (verified 6 Dec 2026 against rev fc4f59e; doc comment: "A
+    version of **Bolzano-Weierstrass**: in a proper metric space
+    (e.g. ℝ^n), every bounded sequence has a converging
+    subsequence."). The declaration's variables are
+    [PseudoMetricSpace X] [ProperSpace X]; the example
+    instantiates X = ℝ. The companion
+    `tendsto_subseq_of_frequently_bounded` (same file, line 30 —
+    the frequently-in-a-bounded-set form, from which Mathlib
+    derives the bounded form) is NOT the declaration used.
+    (Mathlib states boundedness with `Bornology.IsBounded` open
+    and the limit with 𝓝 notation; both are written out here —
+    `Bornology.IsBounded` and `nhds` are the same terms.) -/
+example {s : Set ℝ} (hs : Bornology.IsBounded s)
+    {x : ℕ → ℝ} (hx : ∀ n, x n ∈ s) :
+    ∃ a ∈ closure s, ∃ φ : ℕ → ℕ, StrictMono φ ∧
+      Filter.Tendsto (x ∘ φ) Filter.atTop (nhds a) :=
+  tendsto_subseq_of_bounded hs hx
+
 -- Axiom cleanliness audit (each must report only standard axioms, no sorryAx).
 #print axioms Nat.infinite_setOfPred_prime
 #print axioms irrational_sqrt_two
@@ -411,3 +527,10 @@ example {F : Type*} [SeminormedAddCommGroup F] [InnerProductSpace ℝ F]
 #print axioms num_dvd_of_is_root
 #print axioms den_dvd_of_is_root
 #print axioms abs_real_inner_le_norm
+#print axioms Nat.find_spec
+#print axioms Nat.find_min'
+#print axioms Nat.div_add_mod
+#print axioms Nat.mod_lt
+#print axioms Real.exists_isLUB
+#print axioms exists_nat_gt
+#print axioms tendsto_subseq_of_bounded

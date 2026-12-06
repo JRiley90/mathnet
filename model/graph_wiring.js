@@ -3,7 +3,7 @@
  * chain banner and edge panel. Globals from the generator:
  * PROOFS, CONCEPTS, EDGES (objects, model direction),
  * LAYOUT, NODES; from detail_v20.js: renderInspector;
- * from query_engine.js: searchTheorems. */
+ * from query_engine.js: searchTheorems, firstVisibleHit. */
 "use strict";
 
 var selectedId = null;
@@ -187,27 +187,58 @@ function searchedTheorems(filterVis) {
   });
 }
 
-function applyFilters() {
-  var vis = searchedTheorems(visibleTheorems());
-  var ids = vis.map(function (p) { return p.id; });
+/* Visible node id set for a visible-theorem list: those
+ * theorems, the concepts they use, and direct concept hits
+ * (which stay visible even if no visible theorem uses
+ * them) — the exact set applyFilters passes to
+ * applyVisibility. */
+function visibleIdSetFor(vis) {
   var set = {};
-  ids.forEach(function (id) { set[id] = true; });
+  vis.forEach(function (p) { set[p.id] = true; });
   EDGES.forEach(function (e) {
     if (set[e.from] && conceptById(e.to)) set[e.to] = true;
   });
-  /* Direct concept hits stay visible even if no visible
-   * theorem uses them. */
   if (_searchHits) _searchHits.forEach(function (h) {
     if (h.kind === 'concept') set[h.id] = true;
   });
+  return set;
+}
+
+/* Current visible node ids under filters + active search
+ * (Cycle 22: the Enter handler focuses the first hit in
+ * this set, via firstVisibleHit in query_engine.js). */
+function currentVisibleIds() {
+  return visibleIdSetFor(searchedTheorems(visibleTheorems()));
+}
+
+function applyFilters() {
+  var vis = searchedTheorems(visibleTheorems());
+  var set = visibleIdSetFor(vis);
+  /* Cycle 22 (MN-BL-19): a search hit inside a collapsed field
+   * cluster auto-expands that cluster, so matches are never
+   * hidden by collapse state. Guarded — absent is safe. */
+  if (_searchHits && window.MathnetGraph &&
+      typeof MathnetGraph.expandFieldsFor === 'function')
+    MathnetGraph.expandFieldsFor(_searchHits.map(function (h) {
+      return h.id;
+    }));
   if (window.MathnetGraph)
     MathnetGraph.applyVisibility(Object.keys(set));
   var count = document.getElementById('graph-count');
-  if (count)
-    count.textContent = 'Showing ' + vis.length + ' of ' +
+  if (count) {
+    var drawn = vis.length, hidden = 0;
+    if (window.MathnetGraph &&
+        typeof MathnetGraph.clusterSummary === 'function') {
+      var s = MathnetGraph.clusterSummary();
+      drawn = s.drawnTheorems;
+      hidden = s.hiddenInClusters;
+    }
+    count.textContent = 'Showing ' + drawn + ' of ' +
       PROOFS.length + ' theorems' +
+      (hidden ? ' (' + hidden + ' in collapsed clusters)' : '') +
       (_searchHits
         ? ' matching “' + _searchQuery + '”' : '');
+  }
 }
 
 ['filter-field', 'filter-technique', 'filter-strength',
@@ -229,9 +260,21 @@ if (_searchEl) {
   });
   _searchEl.addEventListener('keydown', function (e) {
     if (e.key !== 'Enter') return;
+    if (!window.MathnetGraph) return;
     var hits = searchTheorems(searchData(), _searchEl.value);
-    if (hits.length && window.MathnetGraph)
-      MathnetGraph.focusNode(hits[0].id);
+    /* Cycle 22: focus the first hit visible under the
+     * current filters + search; if none is visible, do
+     * nothing rather than jumping to a hidden node. */
+    var target = firstVisibleHit(hits, currentVisibleIds());
+    if (!target) return;
+    /* Auto-expand hook (WS-C): open any collapsed field
+     * clusters holding hits before focusing, when the
+     * graph provides it. Guarded — absent is safe. */
+    if (typeof MathnetGraph.expandFieldsFor === 'function')
+      MathnetGraph.expandFieldsFor(hits.map(function (h) {
+        return h.id;
+      }));
+    MathnetGraph.focusNode(target.id || target);
   });
 }
 

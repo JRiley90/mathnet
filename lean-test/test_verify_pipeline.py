@@ -120,6 +120,23 @@ class TestParseAxioms(unittest.TestCase):
             "Classical.choice, Quot.sound]\n"
             "'abs_real_inner_le_norm' depends on axioms: [propext, "
             "Classical.choice, Quot.sound]\n"
+            # Cycle 22: fixture values for the seven Path B/C
+            # declarations — the axiom sets actually observed
+            # in the Cycle 22 direct type-check of
+            # VerifyClassics.lean (6 Dec 2026, exit 0),
+            # matching the explicit VERIFY_MAX_AXIOMS bounds.
+            # Nat.find_min' exercises the primed-name parse:
+            # Lean prints it as 'Nat.find_min''.
+            "'Nat.find_spec' does not depend on any axioms\n"
+            "'Nat.find_min'' does not depend on any axioms\n"
+            "'Nat.div_add_mod' depends on axioms: [propext]\n"
+            "'Nat.mod_lt' does not depend on any axioms\n"
+            "'Real.exists_isLUB' depends on axioms: [propext,\n"
+            "Classical.choice, Quot.sound]\n"
+            "'exists_nat_gt' depends on axioms: [propext, "
+            "Classical.choice, Quot.sound]\n"
+            "'tendsto_subseq_of_bounded' depends on axioms: "
+            "[propext,\nClassical.choice, Quot.sound]\n"
         )
         result = parse_axioms(out)
         self.assertEqual(set(result), set(EXPECTED_DECLS))
@@ -453,7 +470,7 @@ class TestPerDeclMaxAxiomGate(unittest.TestCase):
         # in the Cycle 20 direct type-check (6 Dec 2026, exit 0).
         # The two declarations below the full standard set are
         # the load-bearing cases.
-        self.assertEqual(len(EXPECTED_DECLS), 23)
+        self.assertEqual(len(EXPECTED_DECLS), 30)
         self.assertEqual(
             VERIFY_MAX_AXIOMS["Function.cantor_surjective"], [])
         self.assertEqual(
@@ -546,6 +563,118 @@ class TestPerDeclMaxAxiomGate(unittest.TestCase):
             self.assertNotIn("ZMod.chineseRemainder", max_map)
         finally:
             VERIFY_MAX_AXIOMS["ZMod.chineseRemainder"] = saved
+
+    def test_cycle22_bounds_match_observed_axioms(self):
+        # Cycle 22 (Path B & Path C): the seven new
+        # declarations carry explicit bounds equal to the
+        # axiom sets observed in the Cycle 22 direct
+        # type-check (6 Dec 2026, exit 0;
+        # cycle22-work/ws-b/direct-lean-run.txt).
+        cycle22 = ("Nat.find_spec", "Nat.find_min'",
+                   "Nat.div_add_mod", "Nat.mod_lt",
+                   "Real.exists_isLUB", "exists_nat_gt",
+                   "tendsto_subseq_of_bounded")
+        for decl in cycle22:
+            self.assertIn(decl, EXPECTED_DECLS)
+        # Zero-axiom declarations: well-ordering (both
+        # halves) and the core remainder bound.
+        for decl in ("Nat.find_spec", "Nat.find_min'",
+                     "Nat.mod_lt"):
+            self.assertEqual(VERIFY_MAX_AXIOMS[decl], [],
+                             f"{decl}: bound != observed []")
+        self.assertEqual(VERIFY_MAX_AXIOMS["Nat.div_add_mod"],
+                         ["propext"])
+        for decl in ("Real.exists_isLUB", "exists_nat_gt",
+                     "tendsto_subseq_of_bounded"):
+            self.assertEqual(set(VERIFY_MAX_AXIOMS[decl]),
+                             set(ALLOWED_AXIOMS),
+                             f"{decl}: bound != observed full set")
+        # The observed map (bounds themselves) passes the gate.
+        observed = {decl: list(VERIFY_MAX_AXIOMS[decl])
+                    for decl in EXPECTED_DECLS}
+        ok, violations = test_axioms_within_max(
+            observed, VERIFY_MAX_AXIOMS)
+        self.assertTrue(ok, f"observed axioms violate bounds: {violations}")
+
+    def test_classical_choice_in_find_spec_fails_tightened_gate(self):
+        # Nat.find_spec was observed with NO axioms;
+        # Classical.choice creep must FAIL — under a derived
+        # full-allowed-set bound this regression would pass
+        # silently.
+        observed = {decl: list(VERIFY_MAX_AXIOMS[decl])
+                    for decl in EXPECTED_DECLS}
+        observed["Nat.find_spec"] = ["Classical.choice"]
+        ok, violations = test_axioms_within_max(
+            observed, VERIFY_MAX_AXIOMS)
+        self.assertFalse(ok)
+        self.assertEqual(
+            violations,
+            {"Nat.find_spec": ["Classical.choice"]})
+
+    def test_classical_choice_in_mod_lt_fails_tightened_gate(self):
+        # Nat.mod_lt (Lean core) was observed with NO axioms;
+        # Classical.choice creep must FAIL.
+        observed = {decl: list(VERIFY_MAX_AXIOMS[decl])
+                    for decl in EXPECTED_DECLS}
+        observed["Nat.mod_lt"] = ["Classical.choice"]
+        ok, violations = test_axioms_within_max(
+            observed, VERIFY_MAX_AXIOMS)
+        self.assertFalse(ok)
+        self.assertEqual(
+            violations,
+            {"Nat.mod_lt": ["Classical.choice"]})
+
+    def test_axiom_creep_into_find_min_and_div_add_mod_fails(self):
+        # Nat.find_min' bound is [] (any axiom is creep);
+        # Nat.div_add_mod bound is [propext] (Classical.choice
+        # or Quot.sound creep fails, propext itself passes).
+        observed = {decl: list(VERIFY_MAX_AXIOMS[decl])
+                    for decl in EXPECTED_DECLS}
+        observed["Nat.find_min'"] = ["propext"]
+        ok, violations = test_axioms_within_max(
+            observed, VERIFY_MAX_AXIOMS)
+        self.assertFalse(ok)
+        self.assertEqual(violations,
+                         {"Nat.find_min'": ["propext"]})
+        observed = {decl: list(VERIFY_MAX_AXIOMS[decl])
+                    for decl in EXPECTED_DECLS}
+        observed["Nat.div_add_mod"] = [
+            "propext", "Classical.choice"]
+        ok, violations = test_axioms_within_max(
+            observed, VERIFY_MAX_AXIOMS)
+        self.assertFalse(ok)
+        self.assertEqual(
+            violations,
+            {"Nat.div_add_mod": ["Classical.choice"]})
+
+    def test_primed_declaration_name_parses(self):
+        # Cycle 22 parse fix: Lean prints the primed name as
+        # 'Nat.find_min'' — the parser must recover the exact
+        # declaration name Nat.find_min' (the old [^']+
+        # pattern silently dropped it, reported missing).
+        ax_map = {decl: list(VERIFY_MAX_AXIOMS[decl])
+                  for decl in EXPECTED_DECLS}
+        out = full_output(
+            {d: (ax if ax else None) for d, ax in ax_map.items()})
+        self.assertIn("'Nat.find_min'' does not depend", out)
+        result = parse_axioms(out)
+        self.assertEqual(set(result), set(EXPECTED_DECLS))
+        self.assertEqual(result["Nat.find_min'"], [])
+        self.assertEqual(result["Nat.find_spec"], [])
+        self.assertEqual(result["Nat.mod_lt"], [])
+        self.assertEqual(result["Nat.div_add_mod"], ["propext"])
+
+    def test_cycle22_missing_bound_is_reported_not_defaulted(self):
+        # Removing a Cycle 22 bound entry must surface the
+        # declaration as missing — never a silent full-set
+        # default (mirrors the Wave 3 control).
+        saved = VERIFY_MAX_AXIOMS.pop("Nat.find_spec")
+        try:
+            max_map, missing = explicit_max_bounds(EXPECTED_DECLS)
+            self.assertEqual(missing, ["Nat.find_spec"])
+            self.assertNotIn("Nat.find_spec", max_map)
+        finally:
+            VERIFY_MAX_AXIOMS["Nat.find_spec"] = saved
 
     def test_dropping_an_axiom_still_passes_tightened_gate(self):
         # The gate is <=, not equality: a future constructive

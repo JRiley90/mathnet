@@ -78,6 +78,27 @@
 #graph-preview .npv-count{color:var(--ink-faint);font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;margin-top:6px}
 .legend-cone-prereq{color:var(--cyan)}
 .legend-cone-dep{color:var(--silver)}
+/* ---------- field clusters (Cycle 22, MN-BL-19) ----------
+   #graph-clusters is created by graph_v2.js directly after the
+   stage (the generator emits no container for it). The canvas
+   pill itself is painted, not DOM; these rules cover the legend
+   chips and the mirror pill button's focus state. Text contrast
+   (WCAG, computed): chip name ink on panel2 15.69:1 dark /
+   15.29:1 light; chip state ink-dim on panel2 9.11 / 8.88;
+   pressed chip ink on bg2 17.03 / 15.29; hover cyan on panel2
+   11.21 / 4.62; label teal on bg 10.84 / 5.06; canvas pill ink
+   on stage-bg 18.02 / 15.69. All text >= 4.5:1 in both themes. */
+.graph-clusters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 4px}
+.graph-clusters-label{font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--teal)}
+.cluster-chip{display:inline-flex;gap:6px;align-items:center;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.85rem;min-height:2.5rem;cursor:pointer}
+.cluster-chip:hover{border-color:var(--cyan-dim);color:var(--cyan)}
+.cluster-chip[aria-pressed="true"]{background:var(--bg2);border-color:var(--silver);color:var(--ink);font-weight:600}
+.cluster-chip:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.cluster-chip-state{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-dim)}
+/* Mirror pill buttons share .graph-mirror-btn's hidden-until-
+   focus behaviour; the pill variant takes a silver border so a
+   focused cluster reads differently from a focused node. */
+.graph-mirror-pill:focus-visible{border-color:var(--silver)}
 
 /* ---------- inspector ---------- */
 .insp-tabs{display:flex;gap:4px;flex-wrap:wrap;margin:12px 0 10px;border-bottom:1px solid var(--line-soft);padding-bottom:8px}

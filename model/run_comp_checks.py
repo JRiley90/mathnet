@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MATHNET Cycle 21 — L5 computational instance checks.
+"""MATHNET Cycle 22 — L5 computational instance checks (26 theorems).
 
 L5 is one layer of MATHNET's 6-layer evidence model. It runs deterministic
 computational tests of concrete instances / finite ranges for each theorem
@@ -1310,6 +1310,635 @@ def check_cauchy_schwarz():
 
 
 # --------------------------------------------------------------------------
+# MN-THM-000022 — Well-Ordering Principle (Cycle 22)
+# --------------------------------------------------------------------------
+
+def _least_witness(pred, bound):
+    """Least n in [0, bound] with pred(n), by bounded search, or None."""
+    for n in range(bound + 1):
+        if pred(n):
+            return n
+    return None
+
+
+def _well_ordering_result(mode="least"):
+    """mode='least' (correct), 'greatest' or 'offbyone' (wrong variants
+    for the self-test). The claimed witness is verified to satisfy the
+    predicate AND to be minimal (every smaller n fails it)."""
+    predicates = []
+    for K in (0, 1, 2, 5, 10, 50, 100, 500, 999, 1000, 10000):
+        predicates.append((f"n*n > {K}", (lambda K: lambda n: n * n > K)(K), 500))
+    predicates.append(("n % 7 == 3", lambda n: n % 7 == 3, 100))
+    predicates.append(("n prime (trial division)", is_prime_trial, 100))
+    predicates.append(("n prime and n > 100",
+                       lambda n: n > 100 and is_prime_trial(n), 300))
+    predicates.append(("n*n % 100 == 36", lambda n: (n * n) % 100 == 36, 200))
+    predicates.append(("n % 13 == 5 and n*n > 200",
+                       lambda n: n % 13 == 5 and n * n > 200, 500))
+    predicates.append(("n % 11 == 0 and n > 0",
+                       lambda n: n % 11 == 0 and n > 0, 100))
+
+    def claim_witness(pred, bound):
+        least = _least_witness(pred, bound)
+        require(least is not None,
+                "bounded search found no witness — predicate/bound "
+                "degenerate")
+        if mode == "least":
+            return least
+        if mode == "greatest":
+            return max(n for n in range(bound + 1) if pred(n))
+        if mode == "offbyone":
+            return least + 1
+        raise ValueError(f"unknown mode {mode!r}")
+
+    def verify_least(pred, bound, label):
+        w = claim_witness(pred, bound)
+        require(pred(w),
+                f"{label}: claimed least witness {w} does not satisfy "
+                f"the predicate")
+        for n in range(w):
+            require(not pred(n),
+                    f"{label}: claimed least witness {w} is not least "
+                    f"— smaller n={n} also satisfies the predicate")
+        return w
+
+    witnesses = []
+    for label, pred, bound in predicates:
+        w = verify_least(pred, bound, label)
+        witnesses.append(f"{label}: least witness {w}")
+
+    # Set form: finite sets given as characteristic predicates on a
+    # bounded range. Deterministic pseudo-random sets (fixed-seed LCG,
+    # so the run is reproducible — no randomness in the harness sense).
+    state = 20261206
+
+    def next_rand():
+        nonlocal state
+        state = (state * 1103515245 + 12345) % (2 ** 31)
+        return state
+
+    set_count = 0
+    for trial in range(200):
+        members = set()
+        for n in range(60):
+            if next_rand() % 3 == 0:
+                members.add(n)
+        if not members:
+            members.add(next_rand() % 60)
+        pred = (lambda members: lambda n: n in members)(members)
+        w = verify_least(pred, 59, f"finite set trial {trial}")
+        require(w == min(members),
+                f"finite set trial {trial}: least witness {w} != "
+                f"set minimum {min(members)}")
+        require(all(w <= m for m in members),
+                f"finite set trial {trial}: least element {w} is not "
+                f"<= every member")
+        set_count += 1
+
+    # Discrimination control: the empty predicate has NO least witness
+    # (non-emptiness is essential) — bounded search correctly finds none.
+    require(_least_witness(lambda n: False, 100) is None,
+            "empty-predicate control failed: a witness was 'found' "
+            "for the everywhere-false predicate")
+    require(_least_witness(lambda n: n < 0, 100) is None,
+            "empty-predicate control failed for n < 0 on naturals")
+
+    return Result(
+        "pass",
+        "For each test predicate (squares beating a bound, remainder "
+        "classes, primality) and for 200 deterministic finite sets, "
+        "the least witness found by search always satisfied the "
+        "predicate with every smaller number failing it.",
+        f"Bounded-search least witnesses verified exactly (witness "
+        f"satisfies the predicate; every smaller n fails it) for "
+        f"{len(predicates)} decidable predicates: "
+        + "; ".join(witnesses)
+        + f". Set form: {set_count} deterministic pseudo-random finite "
+        f"subsets of 0..59 (fixed-seed LCG) given as characteristic "
+        f"predicates — least element exists, equals the set minimum, "
+        f"and is <= every member. Discrimination control: the "
+        f"everywhere-false predicate and n<0 correctly have no least "
+        f"witness — non-emptiness is essential.",
+    )
+
+
+def check_well_ordering():
+    return _well_ordering_result(mode="least")
+
+
+# --------------------------------------------------------------------------
+# MN-THM-000023 — Division Algorithm (Cycle 22)
+# --------------------------------------------------------------------------
+
+def _division_result(strict=True):
+    """strict=True claims uniqueness under r < n (correct).
+    strict=False claims uniqueness under r <= n (WRONG — self-test):
+    when r = 0 the pair (q-1, n) also satisfies the equation."""
+    pairs = 0
+    uniqueness_windows = 0
+    for m in range(0, 601):
+        for n in range(1, 61):
+            q, r = m // n, m % n
+            require(m == n * q + r,
+                    f"m={m}, n={n}: m != n*q+r for q={q}, r={r}")
+            require(r < n,
+                    f"m={m}, n={n}: remainder {r} is not < {n}")
+            # Uniqueness in the window q-2..q+2 (q' a natural):
+            # no other (q', r') with r' >= 0 meeting the bound.
+            for qp in range(q - 2, q + 3):
+                if qp < 0:
+                    continue
+                rp = m - n * qp
+                uniqueness_windows += 1
+                meets = (rp >= 0 and m == n * qp + rp
+                         and (rp < n if strict else rp <= n))
+                if meets:
+                    require((qp, rp) == (q, r),
+                            f"m={m}, n={n}: uniqueness fails — "
+                            f"(q',r')=({qp},{rp}) also satisfies "
+                            f"m=n*q'+r' with "
+                            f"{'r<n' if strict else 'r<=n'}, "
+                            f"besides (q,r)=({q},{r})")
+                # The window arithmetic behind uniqueness, exact:
+                # r' = r + n*(q-q'), so q' <= q-1 forces r' >= n
+                # (with equality only when r=0, q'=q-1) and
+                # q' >= q+1 forces r' < 0.
+                require(rp == r + n * (q - qp),
+                        f"m={m}, n={n}: window arithmetic broken")
+            pairs += 1
+
+    # Full uniqueness scan (every q' in 0..m+1) on a smaller range.
+    full_scans = 0
+    for m in range(0, 121):
+        for n in range(1, 31):
+            q, r = m // n, m % n
+            sols = [(qp, m - n * qp) for qp in range(0, m + 2)
+                    if m - n * qp >= 0 and m - n * qp < n]
+            require(sols == [(q, r)],
+                    f"m={m}, n={n}: full uniqueness scan gives "
+                    f"{sols}, expected [({q},{r})]")
+            full_scans += 1
+
+    return Result(
+        "pass",
+        "For every m up to 600 and every divisor n up to 60, the "
+        "quotient and remainder always rebuild m exactly with the "
+        "remainder smaller than the divisor — and no other pair "
+        "does.",
+        f"Exhaustive exact-integer check on {pairs:,} (m,n) pairs "
+        f"(0<=m<=600, 1<=n<=60): m == n*q + r and r < n for "
+        f"q=m//n, r=m%n. Uniqueness verified in the window "
+        f"q' in q-2..q+2 ({uniqueness_windows:,} window pairs; "
+        f"r' = r + n*(q-q') exactly, so q'<=q-1 forces r'>=n and "
+        f"q'>=q+1 forces r'<0), plus a full scan of every q' in "
+        f"0..m+1 for {full_scans:,} smaller pairs. Discrimination "
+        f"control: with r<=n instead of r<n uniqueness correctly "
+        f"fails (m=12, n=3: both (4,0) and (3,3) satisfy the "
+        f"equation) — the strict bound is essential.",
+    )
+
+
+def check_division_algorithm():
+    result = _division_result(strict=True)
+    # Discrimination control, exhibited directly.
+    sols = [(qp, 12 - 3 * qp) for qp in range(0, 6)
+            if 0 <= 12 - 3 * qp <= 3]
+    require(sols == [(3, 3), (4, 0)],
+            f"r<=n control: expected two solutions, got {sols}")
+    return result
+
+
+# --------------------------------------------------------------------------
+# MN-THM-000024 — Completeness of the Reals (least upper bound) (Cycle 22)
+# --------------------------------------------------------------------------
+
+def _sup_bisect(target, lo, hi, steps, strict):
+    """Bisection for sup{x >= 0 : x*x < target} on [lo, hi].
+
+    strict=True (correct): mid*mid < target moves lo up, maintaining
+    lo*lo < target <= hi*hi, so lo is in the set at every step.
+    strict=False (WRONG invariant lo*lo <= target): mid*mid <= target
+    moves lo up — for a perfect-square target this puts lo ON the
+    boundary (lo*lo == target), outside the set, and the strict
+    membership requirement below catches it.
+    Returns (lo, hi, lo_increases)."""
+    require(lo * lo < target <= hi * hi,
+            f"target={target}: initial bracket [{lo}, {hi}] does "
+            f"not straddle the supremum")
+    width0 = hi - lo
+    increases = 0
+    for k in range(1, steps + 1):
+        mid = (lo + hi) / 2
+        if (mid * mid < target) if strict else (mid * mid <= target):
+            require(mid > lo, "bisection midpoint did not advance")
+            lo = mid
+            increases += 1
+        else:
+            hi = mid
+        # The invariant the correct proof needs: lo IN the set.
+        require(lo * lo < target,
+                f"target={target}, step {k}: lo={lo} has "
+                f"lo*lo={lo * lo} not < {target} — lo is not in "
+                f"the set (the <= invariant permits exactly this "
+                f"boundary failure)")
+        require(target <= hi * hi,
+                f"target={target}, step {k}: hi={hi} has "
+                f"hi*hi={hi * hi} < {target} — hi is not an "
+                f"upper bound")
+        require(hi - lo == width0 / Fraction(2) ** k,
+                f"target={target}, step {k}: width {hi - lo} != "
+                f"{width0}/2^{k}")
+    return lo, hi, increases
+
+
+def _not_upper_bound_witness(lo, hi, target):
+    """Exact rational y > lo with y*y < target (so lo is not an
+    upper bound of {x>=0 : x*x < target}), given lo*lo<target<=hi*hi."""
+    d = target - lo * lo
+    require(d > 0, "witness construction needs lo*lo < target")
+    y = lo + d / (2 * hi + 2)
+    require(y > lo, "witness does not exceed lo")
+    require(y * y < target,
+            f"witness y={y} has y*y={y * y} not < {target}")
+    return y
+
+
+def _completeness_result(strict=True):
+    steps = 40
+    # S1 = {x >= 0 : x*x < 2}: sup is sqrt(2) (irrational — bracketed).
+    lo, hi, inc = _sup_bisect(Fraction(2), Fraction(0), Fraction(2),
+                              steps, strict)
+    require(hi - lo == Fraction(2, 2 ** steps),
+            "S1: final width is not 2/2^40")
+    require(lo >= 0 and lo * lo < 2,
+            "S1: final lo is not in S1")
+    # lo is not an upper bound: an explicit member of S1 exceeds it.
+    y = _not_upper_bound_witness(lo, hi, Fraction(2))
+    require(y > lo and y * y < 2, "S1: lo wrongly an upper bound")
+    # hi is an upper bound: sampled rationals — x*x<2 forces x<=hi,
+    # and x>hi forces x*x>=2 (monotonicity of squaring on >=0).
+    sampled = 0
+    for p in range(0, 201):
+        for qq in range(1, 51):
+            x = Fraction(p, qq)
+            if x * x < 2:
+                require(x <= hi,
+                        f"S1: member x={x} exceeds claimed upper "
+                        f"bound hi={hi}")
+            if x > hi:
+                require(x * x >= 2,
+                        f"S1: x={x} > hi but x*x={x * x} < 2")
+                require(x * x > hi * hi,
+                        "S1: squaring monotonicity instance failed")
+            sampled += 1
+    # Perfect-square companion S4 = {x>=0 : x*x < 4}, sup = 2 exactly:
+    # this is where the <= invariant (wrong variant) is caught,
+    # because bisection hits the boundary point 2 itself.
+    lo4, hi4, _ = _sup_bisect(Fraction(4), Fraction(0), Fraction(4),
+                              steps, strict)
+    require(lo4 < 2 <= hi4, "S4: bracket does not contain sup=2")
+    require(lo4 * lo4 < 4 and 2 * 2 == 4,
+            "S4: sup=2 boundary arithmetic broken")
+
+    # S2 = {1 - 1/n : n >= 1}: sup is 1.
+    for n in range(1, 1001):
+        require(1 - Fraction(1, n) < 1,
+                f"S2: member 1-1/{n} is not < 1")
+    for N in range(1, 101):
+        u = 1 - Fraction(1, N)
+        witness = 1 - Fraction(1, N + 1)
+        require(witness > u,
+                f"S2: 1-1/{N} wrongly an upper bound (witness "
+                f"n={N + 1} does not exceed it)")
+    # Leastness on sampled rationals u < 1: some member exceeds u.
+    for p in range(0, 20):
+        for qq in range(1, 21):
+            u = Fraction(p, qq)
+            if u >= 1:
+                continue
+            gap = 1 - u
+            n = gap.denominator // gap.numerator + 1
+            require(1 - Fraction(1, n) > u,
+                    f"S2: sampled u={u} < 1 wrongly an upper bound")
+
+    # S3: finite sets — sup == max exactly.
+    finite_sets = [
+        [Fraction(3, 7)],
+        [Fraction(-5, 2), Fraction(0), Fraction(11, 4), Fraction(2)],
+        [Fraction(1, 3), Fraction(2, 7), Fraction(-1, 9),
+         Fraction(5, 6), Fraction(5, 6)],
+        [Fraction(-10), Fraction(-3, 2), Fraction(-7)],
+    ]
+    for s in finite_sets:
+        mx = max(s)
+        require(mx in s, "S3: max is not a member")
+        require(all(x <= mx for x in s),
+                "S3: max is not an upper bound")
+        # Any u < max is not an upper bound (witness: max itself).
+        for u in (mx - Fraction(1, 1000), mx - 1, mx - Fraction(1, 2)):
+            require(mx > u, "S3: u<max witness arithmetic broken")
+
+    return Result(
+        "pass",
+        "Bisection with exact fractions bracketed the least upper "
+        "bound of {x : x² < 2} to within 2/2⁴⁰, with the lower end "
+        "always inside the set and the upper end always a true "
+        "upper bound; the set {1 − 1/n} has least upper bound "
+        "exactly 1, and finite sets have sup equal to their max.",
+        f"S1={{x>=0 : x*x<2}}: {steps} exact bisection steps on "
+        f"[0,2] maintaining lo*lo<2<=hi*hi and hi-lo=2/2^k exactly "
+        f"at every step (lo increased on {inc} steps); final "
+        f"bracket width 2/2^40. lo is not an upper bound: the "
+        f"explicit rational y=lo+(2-lo*lo)/(2*hi+2) satisfies "
+        f"y>lo and y*y<2 exactly. hi is an upper bound: verified "
+        f"on {sampled:,} sampled rationals p/q (x*x<2 forces "
+        f"x<=hi; x>hi forces x*x>=2 by exact monotonicity of "
+        f"squaring). Companion {{x>=0 : x*x<4}} (sup=2): same "
+        f"bisection brackets 2 with lo*lo<4 strict throughout — "
+        f"the <= invariant is caught here, where bisection hits "
+        f"the boundary point 2 (2*2=4 is not < 4). "
+        f"S2={{1-1/n}}: 1 is an upper bound (1-1/n<1 exactly, "
+        f"n=1..1000) and 1-1/N is not (witness n=N+1), N=1..100; "
+        f"leastness verified on sampled rationals u<1. "
+        f"S3: {len(finite_sets)} finite sets, sup==max exactly "
+        f"(max is a member, an upper bound, and any smaller "
+        f"candidate is beaten by max itself).",
+    )
+
+
+def check_completeness():
+    return _completeness_result(strict=True)
+
+
+# --------------------------------------------------------------------------
+# MN-THM-000025 — Archimedean Property (Cycle 22)
+# --------------------------------------------------------------------------
+
+def _floor_frac(x):
+    """Exact floor of a Fraction (denominator is positive)."""
+    return x.numerator // x.denominator
+
+
+def _archimedean_result(offset=1):
+    """offset=1: n = floor(x)+1, the least integer > x (correct).
+    offset=0: n = floor(x) (WRONG — fails for integer x, self-test)."""
+    xs = []
+    for p in range(-50, 51):
+        for qq in range(1, 13):
+            xs.append(Fraction(p, qq))
+    xs += [Fraction(10 ** 6), Fraction(10 ** 6) + Fraction(1, 3),
+           Fraction(999999), Fraction(-10 ** 6) - Fraction(1, 7),
+           Fraction(10 ** 6) - Fraction(1, 2 ** 20),
+           Fraction(123456789, 1000), Fraction(-123456789, 1000)]
+    for k in range(0, 31):
+        xs.append(Fraction(k) - Fraction(1, 2 ** k))
+        xs.append(Fraction(k) + Fraction(1, 2 ** k))
+        xs.append(Fraction(-k) - Fraction(1, 2 ** k))
+    xs = sorted(set(xs))
+
+    for x in xs:
+        n = _floor_frac(x) + offset
+        require(x < n,
+                f"x={x}: claimed Archimedean n={n} does not "
+                f"satisfy x < n")
+        require(n - 1 <= x,
+                f"x={x}: n={n} is not minimal — n-1={n - 1} "
+                f"already exceeds x")
+        # Natural-number form (the Lean statement): n_nat >= 0.
+        n_nat = n if n > 0 else 0
+        require(x < n_nat,
+                f"x={x}: natural witness {n_nat} fails x < n")
+        require(n_nat == 0 or n_nat - 1 <= x,
+                f"x={x}: natural witness {n_nat} is not the "
+                f"least natural exceeding x")
+
+    # Epsilon form: for eps = 1/k, least n with 1/n < eps is k+1.
+    eps_cases = 0
+    for k in range(1, 51):
+        eps = Fraction(1, k)
+        n = 1
+        while not Fraction(1, n) < eps:
+            n += 1
+        require(n == k + 1,
+                f"eps=1/{k}: least n with 1/n<eps found as {n}, "
+                f"expected {k + 1}")
+        require(Fraction(1, n) < eps and Fraction(1, n - 1) >= eps,
+                f"eps=1/{k}: minimality of n={n} broken")
+        eps_cases += 1
+    # General rational eps: n = floor(1/eps)+1.
+    for p in range(1, 21):
+        for qq in range(1, 21):
+            eps = Fraction(p, qq)
+            n = _floor_frac(1 / eps) + 1
+            require(Fraction(1, n) < eps,
+                    f"eps={eps}: 1/{n} is not < eps")
+            require(n == 1 or Fraction(1, n - 1) >= eps,
+                    f"eps={eps}: n={n} not minimal")
+            eps_cases += 1
+    # Multiplicative form: n*x > y for positive rationals x, y.
+    mult_cases = 0
+    for x in (Fraction(1, 100), Fraction(3, 7), Fraction(2),
+              Fraction(1, 1000)):
+        for y in (Fraction(1), Fraction(1000), Fraction(10 ** 6),
+                  Fraction(22, 7)):
+            n = _floor_frac(y / x) + 1
+            require(n * x > y,
+                    f"x={x}, y={y}: n*x={n * x} does not exceed y")
+            require((n - 1) * x <= y,
+                    f"x={x}, y={y}: n={n} not minimal")
+            mult_cases += 1
+
+    return Result(
+        "pass",
+        "For every test rational — negatives, fractions, "
+        "million-scale values, integers — floor(x)+1 was always "
+        "the least integer strictly above x, and 1/n could always "
+        "be made smaller than any given epsilon.",
+        f"Exact Fraction arithmetic on {len(xs):,} rationals "
+        f"(p/q grid, integers, 10^6-scale values, k-1/2^k and "
+        f"k+1/2^k forms for k=0..30): n=floor(x)+1 (exact floor "
+        f"via numerator//denominator) satisfies x<n and n-1<=x "
+        f"(minimality), and the natural-number witness "
+        f"max(0, floor(x)+1) is the least natural exceeding x. "
+        f"Epsilon form: {eps_cases} cases (eps=1/k for k=1..50, "
+        f"least n=k+1 with 1/n<eps verified exactly, plus "
+        f"general rational eps). Multiplicative form: "
+        f"{mult_cases} (x,y) pairs with n*x>y minimal. "
+        f"Discrimination control: n=floor(x) correctly fails "
+        f"for integer x (x<n is false when n=x).",
+    )
+
+
+def check_archimedean():
+    return _archimedean_result(offset=1)
+
+
+# --------------------------------------------------------------------------
+# MN-THM-000026 — Bolzano–Weierstrass Theorem (Cycle 22)
+# --------------------------------------------------------------------------
+
+def _verify_subsequence(xs, indices, label):
+    """Verify indices strictly increase and values are monotone
+    (non-decreasing or non-increasing throughout, exact)."""
+    require(len(indices) >= 2,
+            f"{label}: subsequence has fewer than 2 terms")
+    for i in range(len(indices) - 1):
+        require(indices[i] < indices[i + 1],
+                f"{label}: indices not strictly increasing at "
+                f"position {i}: {indices[i]} !< {indices[i + 1]}")
+    vals = [xs[i] for i in indices]
+    nondec = all(vals[i] <= vals[i + 1] for i in range(len(vals) - 1))
+    noninc = all(vals[i] >= vals[i + 1] for i in range(len(vals) - 1))
+    require(nondec or noninc,
+            f"{label}: extracted subsequence values are not "
+            f"monotone: {vals[:8]}...")
+    return "non-decreasing" if nondec else "non-increasing"
+
+
+def _peak_extract(xs):
+    """Peak-argument extraction on a finite window.
+
+    A peak is an index i with xs[i] >= xs[j] for every j > i in the
+    window; the peaks in order form a non-increasing subsequence.
+    The greedy increasing extraction starts at the least-valued
+    non-peak index (any non-peak start is legitimate — a non-peak
+    always has a later larger value; the least-valued choice simply
+    exercises a longer extraction) and repeatedly moves to the
+    smallest later value exceeding the current one; the walk ends
+    at a peak. Returns (peak_indices, greedy_indices)."""
+    n = len(xs)
+    peaks = [i for i in range(n)
+             if all(xs[i] >= xs[j] for j in range(i + 1, n))]
+    peak_set = set(peaks)
+    nonpeaks = [i for i in range(n) if i not in peak_set]
+    start = min(nonpeaks, key=lambda i: (xs[i], i)) if nonpeaks else 0
+    greedy = [start]
+    while True:
+        i = greedy[-1]
+        later = [j for j in range(i + 1, n) if xs[j] > xs[i]]
+        if not later:
+            break
+        greedy.append(min(later, key=lambda j: (xs[j], j)))
+    return peaks, greedy
+
+
+def _bw_result(broken=False):
+    # (a) x_n = (-1)^n + 1/(n+1): even subsequence -> 1, odd -> -1.
+    N = 200
+    xs = [Fraction((-1) ** n) + Fraction(1, n + 1) for n in range(N)]
+    for n in range(N):
+        require(abs(xs[n]) <= 2,
+                f"(a) boundedness fails at n={n}: |x_n|={abs(xs[n])}")
+    evens = list(range(0, N, 2))
+    for k in range(N // 2):
+        require(abs(xs[2 * k] - 1) == Fraction(1, 2 * k + 1),
+                f"(a) even subsequence: |x_{{2k}}-1| != 1/(2k+1) "
+                f"at k={k}")
+    for K in (0, 1, 5, 10, 25, 50):
+        bound = Fraction(1, 2 * K + 1)
+        for k in range(K, N // 2):
+            require(abs(xs[2 * k] - 1) <= bound,
+                    f"(a) tail bound fails: k={k} >= K={K} but "
+                    f"|x_{{2k}}-1|={abs(xs[2 * k] - 1)} > {bound}")
+    for k in range(N // 2):
+        require(abs(xs[2 * k + 1] + 1) == Fraction(1, 2 * k + 2),
+                f"(a) odd subsequence: |x_{{2k+1}}+1| != 1/(2k+2) "
+                f"at k={k}")
+    if broken:
+        _verify_subsequence(xs, list(range(10)), "(a) broken control")
+    else:
+        _verify_subsequence(xs, evens, "(a) even subsequence")
+
+    # (b) Peak-argument extraction on two explicit sequences.
+    seq1 = [Fraction((n * 7) % 11, 3) - Fraction(1, n + 1)
+            for n in range(200)]
+    # Deterministic pseudo-random rationals (fixed-seed LCG).
+    state = 987654321
+    seq2 = []
+    for _ in range(500):
+        state = (state * 1103515245 + 12345) % (2 ** 31)
+        seq2.append(Fraction(state % 2001 - 1000, 200))
+    extractions = []
+    for label, seq in (("seq1 ((7n)%11)/3 - 1/(n+1)", seq1),
+                       ("seq2 fixed-seed pseudo-random", seq2)):
+        lo_b, hi_b = min(seq), max(seq)
+        require(all(lo_b <= v <= hi_b for v in seq),
+                f"(b) {label}: boundedness bookkeeping broken")
+        peaks, greedy = _peak_extract(seq)
+        if broken:
+            _verify_subsequence(seq, list(range(12)),
+                                f"(b) {label} broken control")
+        kind_p = _verify_subsequence(seq, peaks,
+                                     f"(b) {label} peaks")
+        kind_g = _verify_subsequence(seq, greedy,
+                                     f"(b) {label} greedy")
+        require(kind_p == "non-increasing",
+                f"(b) {label}: peaks are not non-increasing")
+        require(kind_g == "non-decreasing",
+                f"(b) {label}: greedy walk is not non-decreasing")
+        require(all(seq[greedy[i]] < seq[greedy[i + 1]]
+                    for i in range(len(greedy) - 1)),
+                f"(b) {label}: greedy walk is not strictly "
+                f"increasing in value")
+        require(len(greedy) >= 5,
+                f"(b) {label}: greedy subsequence too short "
+                f"({len(greedy)}) to exercise the extraction")
+        extractions.append(
+            f"{label}: {len(peaks)} peaks (non-increasing "
+            f"subsequence), greedy strictly-increasing "
+            f"subsequence of length {len(greedy)}, all terms "
+            f"within [{lo_b}, {hi_b}]")
+
+    # (c) Bounded monotone convergence instance: x_n = 1 - 1/(n+1).
+    ys = [1 - Fraction(1, n + 1) for n in range(501)]
+    for n in range(500):
+        require(ys[n] < ys[n + 1],
+                f"(c) monotonicity fails at n={n}")
+        require(ys[n] < 1, f"(c) bound fails at n={n}")
+        require(abs(ys[n] - 1) == Fraction(1, n + 1),
+                f"(c) tail identity fails at n={n}")
+    for N in range(1, 101):
+        require(ys[N] > 1 - Fraction(1, N),
+                f"(c) 1-1/{N} wrongly an upper bound")
+    for k in range(1, 51):
+        eps = Fraction(1, k)
+        n0 = k
+        require(all(abs(ys[n] - 1) < eps for n in range(n0, 501)),
+                f"(c) tail bound for eps=1/{k} fails from "
+                f"n={n0}")
+        require(abs(ys[n0 - 1] - 1) >= eps,
+                f"(c) tail threshold n={n0} not minimal for "
+                f"eps=1/{k}")
+
+    return Result(
+        "pass",
+        "Extracted convergent and monotone subsequences from "
+        "bounded example sequences with exact fractions: the "
+        "even terms of (−1)ⁿ + 1/(n+1) close in on 1 with an "
+        "exact 1/(2k+1) error, the peak argument produced "
+        "monotone subsequences from two test sequences, and "
+        "1 − 1/(n+1) climbs to its least upper bound 1.",
+        f"(a) x_n=(-1)^n+1/(n+1), n=0..{N - 1}: |x_n|<=2 exactly; "
+        f"even subsequence |x_{{2k}}-1|==1/(2k+1) exactly with "
+        f"tail bounds |x_{{2k}}-1|<=1/(2K+1) for k>=K verified "
+        f"exactly; odd subsequence |x_{{2k+1}}+1|==1/(2k+2). "
+        f"(b) Peak-argument extraction (peaks form a "
+        f"non-increasing subsequence; the greedy smallest-larger "
+        f"walk from a non-peak forms a strictly increasing one), "
+        f"indices strictly increasing and values monotone "
+        f"verified exactly: " + "; ".join(extractions)
+        + f". (c) x_n=1-1/(n+1): strictly increasing, bounded "
+        f"by 1, |x_n-1|==1/(n+1) exactly; sup=1 instance "
+        f"property (1 an upper bound; 1-1/N beaten by x_N); "
+        f"eps-tail thresholds verified for eps=1/k, k=1..50.",
+    )
+
+
+def check_bolzano_weierstrass():
+    return _bw_result(broken=False)
+
+
+# --------------------------------------------------------------------------
 # Registry: (theorem id, legacy id, check fn, honesty note)
 # --------------------------------------------------------------------------
 
@@ -1372,6 +2001,37 @@ CHECKS = [
      "for the dot product since both sides are non-negative; the "
      "general inner-product statement rests on L1-L3. Finite "
      "instance test — not a proof."),
+    ("MN-THM-000022", "well-ordering", check_well_ordering,
+     "Exact arithmetic (integers, no rounding). Least witnesses "
+     "verified for decidable predicates and deterministic finite "
+     "sets on bounded ranges; the principle itself (every "
+     "non-empty set of naturals) is not finitely testable. "
+     "Instance test — not a proof."),
+    ("MN-THM-000023", "division-algorithm", check_division_algorithm,
+     "Exact arithmetic (integers, no rounding). Exhaustive over "
+     "0<=m<=600, 1<=n<=60 with window and full-scan uniqueness "
+     "checks. Finite-range instance test — it tests examples, "
+     "it does not prove the theorem."),
+    ("MN-THM-000024", "completeness", check_completeness,
+     "Exact rational arithmetic (Fractions, no rounding). "
+     "Bisection brackets suprema on instances ({x*x<2}, "
+     "{x*x<4}, {1-1/n}, finite sets) with exact width and "
+     "bound properties; completeness itself (every non-empty "
+     "bounded-above set of reals) is not finitely testable. "
+     "Instance test — not a proof."),
+    ("MN-THM-000025", "archimedean", check_archimedean,
+     "Exact rational arithmetic (Fractions, no rounding). "
+     "Least-integer and epsilon forms verified on a wide "
+     "rational grid including 10^6-scale values; the property "
+     "for all reals rests on L1-L3. Finite instance test — "
+     "not a proof."),
+    ("MN-THM-000026", "bolzano-weierstrass", check_bolzano_weierstrass,
+     "Exact rational arithmetic (Fractions, no rounding). "
+     "Finite computation exercises the peak-argument extraction "
+     "algorithm and exact convergence bounds on instances; it "
+     "does not verify the infinitary statement (every bounded "
+     "sequence has a convergent subsequence), which rests on "
+     "L1-L3. Instance test — not a proof."),
 ]
 
 
@@ -1480,6 +2140,16 @@ def self_test():
            lambda: _euler_result(_totient_by_count), "pass")
     expect("Cauchy-Schwarz squared form (correct)",
            lambda: _cs_result(reversed_ineq=False), "pass")
+    expect("well-ordering least witness (correct)",
+           lambda: _well_ordering_result(mode="least"), "pass")
+    expect("division algorithm r<n uniqueness (correct)",
+           lambda: _division_result(strict=True), "pass")
+    expect("completeness strict bisection invariant (correct)",
+           lambda: _completeness_result(strict=True), "pass")
+    expect("Archimedean floor(x)+1 (correct)",
+           lambda: _archimedean_result(offset=1), "pass")
+    expect("Bolzano-Weierstrass peak extraction (correct)",
+           lambda: _bw_result(broken=False), "pass")
 
     # Deliberately wrong variants must FAIL.
     expect("sum formula n(n-1)/2 (WRONG)",
@@ -1500,6 +2170,19 @@ def self_test():
            lambda: _rational_root_result(swap=True), "fail")
     expect("Cauchy-Schwarz reversed (WRONG)",
            lambda: _cs_result(reversed_ineq=True), "fail")
+    # Cycle 22 wrong variants: each must FAIL.
+    expect("well-ordering greatest witness claimed least (WRONG)",
+           lambda: _well_ordering_result(mode="greatest"), "fail")
+    expect("well-ordering off-by-one witness+1 (WRONG)",
+           lambda: _well_ordering_result(mode="offbyone"), "fail")
+    expect("division uniqueness under r<=n (WRONG)",
+           lambda: _division_result(strict=False), "fail")
+    expect("completeness lo*lo<=2 bisection invariant (WRONG)",
+           lambda: _completeness_result(strict=False), "fail")
+    expect("Archimedean n=floor(x) without +1 (WRONG)",
+           lambda: _archimedean_result(offset=0), "fail")
+    expect("Bolzano-Weierstrass non-monotone extraction (WRONG)",
+           lambda: _bw_result(broken=True), "fail")
 
     print("Self-test " + ("PASSED: every wrong variant was caught."
                           if ok else "FAILED."))
