@@ -1,6 +1,8 @@
--- MATHNET Dimension 3 (strong path): Lean verification of twenty-six classical theorems
--- (Cycle 22: Well-Ordering Principle, Division Algorithm, Completeness of
--- the Reals, Archimedean Property and Bolzano–Weierstrass added 6 Dec 2026;
+-- MATHNET Dimension 3 (strong path): Lean verification of thirty-one classical theorems
+-- (Cycle 23: Irrationality of √p, Rolle's Theorem, Mean Value Theorem,
+-- Squeeze Theorem and Extreme Value Theorem added 6 Dec 2026;
+-- Cycle 22: Well-Ordering Principle, Division Algorithm, Completeness of
+-- the Reals, Archimedean Property and Bolzano–Weierstrass;
 -- Cycle 21, Wave 3: Wilson, Chinese Remainder, Euler totient, Rational Root,
 -- Cauchy–Schwarz.)
 -- Project: leantest, Mathlib v4.36.0 (rev fc4f59e577feb1a4956671bc04ac18aaaf8cd842)
@@ -43,6 +45,10 @@ import Mathlib.RingTheory.Polynomial.RationalRoot
 import Mathlib.Data.Nat.Find
 import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Topology.MetricSpace.Sequences
+import Mathlib.Analysis.Calculus.LocalExtr.Rolle
+import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import Mathlib.Topology.Order.Basic
+import Mathlib.Topology.Order.Compact
 
 open Finset
 
@@ -503,6 +509,93 @@ example {s : Set ℝ} (hs : Bornology.IsBounded s)
       Filter.Tendsto (x ∘ φ) Filter.atTop (nhds a) :=
   tendsto_subseq_of_bounded hs hx
 
+/- Irrationality of √p for Prime p (MN-THM-000027, MN-FML-000031 primary): If p is a prime number, then √p is irrational: there are no integers a, b with b ≠ 0 and √p = a/b.
+    Mathlib declaration: `Nat.Prime.irrational_sqrt`
+    Source: Mathlib/NumberTheory/Real/Irrational.lean, line 135
+    (verified 6 Dec 2026 against rev fc4f59e). Statement at line 135: theorem Nat.Prime.irrational_sqrt {p : ℕ} (hp : Nat.Prime p) : Irrational (√p) := irrational_sqrt_natCast_iff.mpr hp.not_isSquare. In the example, √p elaborates as Real.sqrt (p : ℝ) (the natural p cast to ℝ), matching the theorem's formal statement. Mathlib's proof is the IsSquare face of the parity fact: a prime is not a square (hp.not_isSquare), and a natural with irrational square root is ex -/
+example {p : ℕ} (hp : Nat.Prime p) : Irrational (√p) := hp.irrational_sqrt
+
+/- Irrationality of √p for Prime p (MN-THM-000027, MN-FML-000032 companion): If p is a prime number, then √p is irrational: there are no integers a, b with b ≠ 0 and √p = a/b.
+    Mathlib declaration: `irrational_sqrt_natCast_iff`
+    Source: Mathlib/NumberTheory/Real/Irrational.lean, line 127
+    (verified 6 Dec 2026 against rev fc4f59e). Companion declaration in the same formalisation. Statement at line 127: theorem irrational_sqrt_natCast_iff : Irrational (√n) ↔ ¬IsSquare n. The example is the reverse direction: any non-square natural has irrational square root. The prime case (MN-FML-000031) follows because a prime is not a square; the iff is the exact boundary of the valuation-parity phenomenon (√n is rational precisely when every prime valuation  -/
+example {n : ℕ} (hn : ¬IsSquare n) : Irrational (√n) := irrational_sqrt_natCast_iff.mpr hn
+
+/- Rolle's Theorem (MN-THM-000028, MN-FML-000033 primary): If f is continuous on the closed interval [a, b], differentiable on the open interval (a, b), and f(a) = f(b), then there is a point c ∈ (a, b) with f′(c) = 0.
+    Mathlib declaration: `exists_hasDerivAt_eq_zero`
+    Source: Mathlib/Analysis/Calculus/LocalExtr/Rolle.lean, line 54
+    (verified 6 Dec 2026 against rev fc4f59e). Statement at line 54: theorem exists_hasDerivAt_eq_zero (hab : a < b) (hfc : ContinuousOn f (Icc a b)) (hfI : f a = f b) (hff' : ∀ x ∈ Ioo a b, HasDerivAt f (f' x) x) : ∃ c ∈ Ioo a b, f' c = 0. This is the classical-matching primary formalisation: the HasDerivAt hypothesis is exactly differentiability on (a, b) with derivative f'. Mathlib proves it via exists_isLocalExtr_Ioo; that lemma's proof spends isCompact_Icc.e -/
+example {f f' : ℝ → ℝ} {a b : ℝ} (hab : a < b) (hfc : ContinuousOn f (Set.Icc a b))
+    (hfI : f a = f b) (hff' : ∀ x ∈ Set.Ioo a b, HasDerivAt f (f' x) x) :
+    ∃ c ∈ Set.Ioo a b, f' c = 0 :=
+  exists_hasDerivAt_eq_zero hab hfc hfI hff'
+
+/- Rolle's Theorem (MN-THM-000028, MN-FML-000034 companion): If f is continuous on the closed interval [a, b], differentiable on the open interval (a, b), and f(a) = f(b), then there is a point c ∈ (a, b) with f′(c) = 0.
+    Mathlib declaration: `exists_deriv_eq_zero`
+    Source: Mathlib/Analysis/Calculus/LocalExtr/Rolle.lean, line 61
+    (verified 6 Dec 2026 against rev fc4f59e). Companion declaration in the same formalisation. Statement at line 61: theorem exists_deriv_eq_zero (hab : a < b) (hfc : ContinuousOn f (Icc a b)) (hfI : f a = f b) : ∃ c ∈ Ioo a b, deriv f c = 0. HONESTY NOTE: this deriv version does NOT assume differentiability on (a, b). Mathlib's deriv is defined to be 0 at points where f is not differentiable (a junk value), so in the non-differentiable edge case the conclusion  -/
+example {f : ℝ → ℝ} {a b : ℝ} (hab : a < b) (hfc : ContinuousOn f (Set.Icc a b))
+    (hfI : f a = f b) : ∃ c ∈ Set.Ioo a b, deriv f c = 0 :=
+  exists_deriv_eq_zero hab hfc hfI
+
+/- Mean Value Theorem (MN-THM-000029, MN-FML-000035 primary): If f is continuous on the closed interval [a, b] and differentiable on the open interval (a, b), then there is a point c ∈ (a, b) with f′(c) = (f(b) − f(a))/(b − a): somewhere insi
+    Mathlib declaration: `exists_hasDerivAt_eq_slope`
+    Source: Mathlib/Analysis/Calculus/Deriv/MeanValue.lean, line 124
+    (verified 6 Dec 2026 against rev fc4f59e). Statement at line 124: theorem exists_hasDerivAt_eq_slope (hab : a < b) (hfc : ContinuousOn f (Icc a b)) (hff' : ∀ x ∈ Ioo a b, HasDerivAt f (f' x) x) : ∃ c ∈ Ioo a b, f' c = (f b - f a) / (b - a), with f and f' explicit in the application. This HasDerivAt version matches the classical hypotheses exactly and is the primary formalisation. Mathlib derives it from Cauchy's ratio form, proved via exists_hasDerivAt_eq_zer -/
+example {f f' : ℝ → ℝ} {a b : ℝ} (hab : a < b) (hfc : ContinuousOn f (Set.Icc a b))
+    (hff' : ∀ x ∈ Set.Ioo a b, HasDerivAt f (f' x) x) :
+    ∃ c ∈ Set.Ioo a b, f' c = (f b - f a) / (b - a) :=
+  exists_hasDerivAt_eq_slope f f' hab hfc hff'
+
+/- Mean Value Theorem (MN-THM-000029, MN-FML-000036 companion): If f is continuous on the closed interval [a, b] and differentiable on the open interval (a, b), then there is a point c ∈ (a, b) with f′(c) = (f(b) − f(a))/(b − a): somewhere insi
+    Mathlib declaration: `exists_deriv_eq_slope`
+    Source: Mathlib/Analysis/Calculus/Deriv/MeanValue.lean, line 154
+    (verified 6 Dec 2026 against rev fc4f59e). Companion declaration in the same formalisation. Statement at line 154: theorem exists_deriv_eq_slope (hab : a < b) (hfc : ContinuousOn f (Icc a b)) (hfd : DifferentiableOn ℝ f (Ioo a b)) : ∃ c ∈ Ioo a b, deriv f c = (f b - f a) / (b - a). Unlike Rolle's deriv companion (MN-FML-000034), this deriv version still assumes DifferentiableOn on (a, b), so deriv f c is the genuine derivative at the conclusion point; it is c -/
+example {f : ℝ → ℝ} {a b : ℝ} (hab : a < b) (hfc : ContinuousOn f (Set.Icc a b))
+    (hfd : DifferentiableOn ℝ f (Set.Ioo a b)) :
+    ∃ c ∈ Set.Ioo a b, deriv f c = (f b - f a) / (b - a) :=
+  exists_deriv_eq_slope f hab hfc hfd
+
+/- Squeeze Theorem (MN-THM-000030, MN-FML-000037 primary): If g ≤ f ≤ h (for all n, in the sequence form) and both g and h converge to the same limit L, then f converges to L. The same holds for function limits: g(x) ≤ f(x) ≤ h(x) near a w
+    Mathlib declaration: `tendsto_of_tendsto_of_tendsto_of_le_of_le`
+    Source: Mathlib/Topology/Order/Basic.lean, line 231
+    (verified 6 Dec 2026 against rev fc4f59e). Statement at line 231: theorem tendsto_of_tendsto_of_tendsto_of_le_of_le (hg : Tendsto g b (𝓝 a)) (hh : Tendsto h b (𝓝 a)) (hgf : g ≤ f) (hfh : f ≤ h) : Tendsto f b (𝓝 a), alias Filter.Tendsto.squeeze (line 238). Argument order is hg hh hgf hfh, lower bound g ≤ f before upper bound f ≤ h. The recorded example is the sequence instance (b = atTop on ℕ): the everywhere inequalities ∀ n, g n ≤ f n elaborate against g ≤ f -/
+example {f g h : ℕ → ℝ} {L : ℝ} (hg : Filter.Tendsto g Filter.atTop (nhds L))
+    (hh : Filter.Tendsto h Filter.atTop (nhds L)) (hgf : ∀ n, g n ≤ f n)
+    (hfh : ∀ n, f n ≤ h n) :
+    Filter.Tendsto f Filter.atTop (nhds L) :=
+  tendsto_of_tendsto_of_tendsto_of_le_of_le hg hh hgf hfh
+
+/- Squeeze Theorem (MN-THM-000030, MN-FML-000038 companion): If g ≤ f ≤ h (for all n, in the sequence form) and both g and h converge to the same limit L, then f converges to L. The same holds for function limits: g(x) ≤ f(x) ≤ h(x) near a w
+    Mathlib declaration: `tendsto_of_tendsto_of_tendsto_of_le_of_le'`
+    Source: Mathlib/Topology/Order/Basic.lean, line 220
+    (verified 6 Dec 2026 against rev fc4f59e). Companion declaration in the same formalisation. Statement at line 220: theorem tendsto_of_tendsto_of_tendsto_of_le_of_le' with eventually inequalities (∀ᶠ x in b, g x ≤ f x) and (∀ᶠ x in b, f x ≤ h x), alias Filter.Tendsto.squeeze' (line 226). The example is the sequence instance: the trapping inequalities need hold only eventually (for all large n), which is the form most applications use. The everywhere version (M -/
+example {f g h : ℕ → ℝ} {L : ℝ} (hg : Filter.Tendsto g Filter.atTop (nhds L))
+    (hh : Filter.Tendsto h Filter.atTop (nhds L)) (hgf : ∀ᶠ n in Filter.atTop, g n ≤ f n)
+    (hfh : ∀ᶠ n in Filter.atTop, f n ≤ h n) :
+    Filter.Tendsto f Filter.atTop (nhds L) :=
+  tendsto_of_tendsto_of_tendsto_of_le_of_le' hg hh hgf hfh
+
+/- Extreme Value Theorem (MN-THM-000031, MN-FML-000039 primary): If f is continuous on the closed and bounded interval [a, b], then f attains a maximum and a minimum on [a, b]: there are points c, d ∈ [a, b] with f(d) ≤ f(x) ≤ f(c) for all x ∈ [
+    Mathlib declaration: `IsCompact.exists_isMaxOn`
+    Source: Mathlib/Topology/Order/Compact.lean, line 273
+    (verified 6 Dec 2026 against rev fc4f59e). Statement at line 273: theorem IsCompact.exists_isMaxOn (hs : IsCompact s) (ne_s : s.Nonempty) (hf : ContinuousOn f s) : ∃ x ∈ s, IsMaxOn f s x. The recorded example proves the full EVT conjunction (maximum ∧ minimum) for f on Set.Icc a b at once, via isCompact_Icc and Set.nonempty_Icc.2 hab; this record carries the conjunction so the derived Level 4 shows the whole statement, and MN-PRF-000057 points here. Mathlib's -/
+example {f : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b) (hf : ContinuousOn f (Set.Icc a b)) :
+    (∃ x ∈ Set.Icc a b, IsMaxOn f (Set.Icc a b) x) ∧
+    (∃ x ∈ Set.Icc a b, IsMinOn f (Set.Icc a b) x) :=
+  ⟨isCompact_Icc.exists_isMaxOn (Set.nonempty_Icc.2 hab) hf,
+   isCompact_Icc.exists_isMinOn (Set.nonempty_Icc.2 hab) hf⟩
+
+/- Extreme Value Theorem (MN-THM-000031, MN-FML-000040 companion): If f is continuous on the closed and bounded interval [a, b], then f attains a maximum and a minimum on [a, b]: there are points c, d ∈ [a, b] with f(d) ≤ f(x) ≤ f(c) for all x ∈ [
+    Mathlib declaration: `IsCompact.exists_isMinOn`
+    Source: Mathlib/Topology/Order/Compact.lean, line 255
+    (verified 6 Dec 2026 against rev fc4f59e). Companion declaration in the same formalisation. Statement at line 255: theorem IsCompact.exists_isMinOn (hs : IsCompact s) (ne_s : s.Nonempty) (hf : ContinuousOn f s) : ∃ x ∈ s, IsMinOn f s x. Same conjunction lean_source as MN-FML-000039 (Cycle 22 companion pattern): the example proves maximum and minimum together on Set.Icc a b. In Mathlib this minimum declaration is the primitive one — the maximum version is prov -/
+example {f : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b) (hf : ContinuousOn f (Set.Icc a b)) :
+    (∃ x ∈ Set.Icc a b, IsMaxOn f (Set.Icc a b) x) ∧
+    (∃ x ∈ Set.Icc a b, IsMinOn f (Set.Icc a b) x) :=
+  ⟨isCompact_Icc.exists_isMaxOn (Set.nonempty_Icc.2 hab) hf,
+   isCompact_Icc.exists_isMinOn (Set.nonempty_Icc.2 hab) hf⟩
+
 -- Axiom cleanliness audit (each must report only standard axioms, no sorryAx).
 #print axioms Nat.infinite_setOfPred_prime
 #print axioms irrational_sqrt_two
@@ -534,3 +627,13 @@ example {s : Set ℝ} (hs : Bornology.IsBounded s)
 #print axioms Real.exists_isLUB
 #print axioms exists_nat_gt
 #print axioms tendsto_subseq_of_bounded
+#print axioms Nat.Prime.irrational_sqrt
+#print axioms irrational_sqrt_natCast_iff
+#print axioms exists_hasDerivAt_eq_zero
+#print axioms exists_deriv_eq_zero
+#print axioms exists_hasDerivAt_eq_slope
+#print axioms exists_deriv_eq_slope
+#print axioms tendsto_of_tendsto_of_tendsto_of_le_of_le
+#print axioms tendsto_of_tendsto_of_tendsto_of_le_of_le'
+#print axioms IsCompact.exists_isMaxOn
+#print axioms IsCompact.exists_isMinOn
