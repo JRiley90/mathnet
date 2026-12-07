@@ -333,3 +333,23 @@ table.evidence th:nth-child(3),table.evidence td.note{width:50%}
 .learn-layers td:first-child{font-family:var(--mono);font-size:.8rem;color:var(--teal)}
 .learn-tabs td:first-child{font-weight:600;color:var(--ink)}
 .learn-terms td:first-child{font-weight:600;color:var(--ink)}
+
+/* ---------- Cycle 24 Inc 1: copyright footer & contribute CTA ---------- */
+/* Contrast (WCAG AA, computed from shipped theme vars; R24
+ * covers these pairs): .footer-legal / .contribute-terms text
+ * ink-dim on bg 10.23 dark / 9.53 light and on panel 9.57 /
+ * 10.31; strong ink on panel 16.48 / 17.74; .btn text cyan on
+ * its rgba(56,225,232,.08) background composited over panel
+ * 10.16 dark / 5.14 light (hover .14: 8.86 / 4.97). All
+ * text >= 4.5:1 in both themes. */
+.footer-legal{margin-top:14px;padding-top:12px;border-top:1px solid var(--line-soft);font-size:.84rem;line-height:1.55;color:var(--ink-dim)}
+.footer-legal p{margin:0 0 6px}
+.footer-legal p:last-child{margin-bottom:0}
+.footer-legal strong{color:var(--ink)}
+.contribute-submit-box{margin:16px 0 20px;padding:16px 18px;border:1px solid var(--line);border-left:4px solid var(--cyan);border-radius:12px;background:var(--panel)}
+.contribute-submit-box .sub-block{margin-top:0}
+.contribute-cta-row{margin:12px 0 14px}
+.contribute-form-btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:600;min-height:2.5rem}
+.contribute-terms{margin:0;padding-left:20px;color:var(--ink-dim);font-size:.9rem;line-height:1.55}
+.contribute-terms li{margin:0 0 8px}
+.contribute-terms strong{color:var(--ink)}

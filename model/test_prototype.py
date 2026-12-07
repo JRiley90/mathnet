@@ -186,6 +186,13 @@ Checks (backlog MN-BL-02):
       attestation tree (example, unconfirmed) cannot flip
       L4; L4 is absent in the shipped page; the replay
       script exists and WS-F's break-tests pass.
+  R29 Copyright/licence footer + Contribute form (Cycle 24
+      Inc 1): the footer carries the verbatim copyright,
+      free-viewing, no-copying and public-mathematics
+      clauses; #view-contribute links the exact public
+      submission form with the full-bar / proven-only /
+      credit / no-ownership-transfer terms; zero affirmative
+      "human checked" claims anywhere on the page.
   R10 checkTag matches the model (Cycle 10): a PROOFS entry's
       checkTag is "lean" iff its main proof's dimension 3
       ("Formal Lean verification") is "present", else "none" —
@@ -211,7 +218,7 @@ _HERE = Path(__file__).resolve().parent
 # root and died with "cannot read html/model". The defaults are now
 # resolved from this file's own location, so the suite works from
 # ANY working directory.
-HTML = sys.argv[1] if len(sys.argv) > 1 else str(_HERE / "generated-prototype-v23.html")
+HTML = sys.argv[1] if len(sys.argv) > 1 else str(_HERE / "generated-prototype-v24.html")
 MODEL = sys.argv[2] if len(sys.argv) > 2 else str(_HERE / "mathnet-model-v1.json")
 
 DIM_LABELS = [
@@ -2505,6 +2512,36 @@ try:
                                else _draw, _lvars24),
                            [_lpanel, _lpanel2, _lbg]):
                 r24_ok = False
+        # Cycle 24 Inc 1: .btn pair (the Contribute form CTA
+        # reuses .btn; .contribute-form-btn adds no colour
+        # override). Text is var(--cyan); background is the
+        # shipped rgba(56,225,232,.08) literal (hover .14),
+        # composited over the surface beneath — panel inside
+        # the submit box, page bg elsewhere. Both themes.
+        _btn_draw24 = _rule_color24(r"\.btn")
+        _btn_bg_ok24 = bool(re.search(
+            r"\.btn\{[^}]*?background:\s*"
+            r"rgba\(56,225,232,\.08\)", html))
+        if not _btn_bg_ok24:
+            r24_ok = False
+            r24_detail.append(
+                ".btn rgba background literal absent — "
+                "contrast pair unresolvable")
+        else:
+            for _alpha24, _atag24 in ((0.08, "base"),
+                                      (0.14, "hover")):
+                if not _pair24(
+                        f".btn {_atag24} dark",
+                        _resolve24(_btn_draw24, _dvars24),
+                        [_comp24("#38E1E8", _alpha24, _dpanel),
+                         _comp24("#38E1E8", _alpha24, _dbg)]):
+                    r24_ok = False
+                if not _pair24(
+                        f".btn {_atag24} light",
+                        _resolve24(_btn_draw24, _lvars24),
+                        [_comp24("#38E1E8", _alpha24, _lpanel),
+                         _comp24("#38E1E8", _alpha24, _lbg)]):
+                    r24_ok = False
     check("R24 light-mode WCAG AA contrast + toggle persistence",
           r24_ok, "; ".join(r24_detail[:6])
           if r24_detail else "all light pairs >= 4.5")
@@ -3446,6 +3483,78 @@ try:
           f"{len(_l4_on28)} community-certified landmark(s) "
           f"(absent for all other theorems), replay script + "
           f"break-tests pass")
+
+    # --- R29: Copyright/licence footer & Contribute form (Cycle 24 Inc 1) ---
+    # Guards: (1) verbatim copyright/licence notice + public-mathematics
+    # disclaimer inside <footer>; (2) exact Google Form URL + full-bar /
+    # proven-only / credit / no-ownership-transfer terms inside
+    # #view-contribute; (3) zero affirmative "human checked" claims in
+    # either region (or anywhere outside the honest negation).
+    r29_detail = []
+    _FORM_URL_29 = (
+        "https://docs.google.com/forms/d/e/"
+        "1FAIpQLScKvrLTCSO4Kquv_W-2bvOw7Z4BHNOQ4mrLXteFJCG-DqnbpA/viewform"
+    )
+    _footer_m29 = re.search(r"<footer\b[^>]*>(.*?)</footer>", html, re.S | re.I)
+    _footer_html29 = _footer_m29.group(1) if _footer_m29 else ""
+    if not _footer_html29:
+        r29_detail.append("<footer> section absent")
+    else:
+        for _needle, _label in (
+            ("&copy; 2026 Jake Riley. All rights reserved.",
+             "copyright line"),
+            ("Viewing and learning are free",
+             "free viewing/learning clause"),
+            ("without prior written permission from Jake Riley is prohibited",
+             "no-copying/redistribution clause"),
+            ("does not claim ownership of the underlying mathematical theorems",
+             "public-mathematics disclaimer"),
+        ):
+            if _needle not in _footer_html29:
+                r29_detail.append(f"footer missing {_label}")
+
+    _contrib_m29 = re.search(
+        r'id="view-contribute"[^>]*>(.*?)</section>', html, re.S | re.I
+    )
+    _contrib_html29 = _contrib_m29.group(1) if _contrib_m29 else ""
+    if not _contrib_html29:
+        r29_detail.append("view-contribute section absent")
+    else:
+        if f'href="{_FORM_URL_29}"' not in _contrib_html29:
+            r29_detail.append("Contribute section missing exact submission form href")
+        for _needle, _label in (
+            ("Full-bar verification", "full-bar verification clause"),
+            ("Only genuinely proven, checkable mathematics is admitted",
+             "proven-only admission clause"),
+            ("credited by name", "credit-by-name clause"),
+            ("transfers no ownership", "no-ownership-transfer clause"),
+        ):
+            if _needle not in _contrib_html29:
+                r29_detail.append(f"Contribute section missing {_label}")
+
+    # Truth bar: zero affirmative "human checked" claims in footer,
+    # Contribute, or anywhere in the shipped page (only negated mentions
+    # such as "not ... human checked" / "never ... human checked" allowed).
+    for _region_name, _region_html in (
+        ("footer", _footer_html29),
+        ("view-contribute", _contrib_html29),
+        ("full-page", html),
+    ):
+        for _hm29 in re.finditer(r"human[\s-]+checked", _region_html, re.I):
+            _pre29 = _region_html[max(0, _hm29.start() - 100):_hm29.start()].lower()
+            if not any(tok in _pre29 for tok in ("not", "never", "no ", "neither", "withheld", "without")):
+                r29_detail.append(
+                    f"affirmative 'human checked' claim found in {_region_name}"
+                )
+                break
+
+    check(
+        "R29 copyright/licence footer + Contribute form + truth bar (Cycle 24 Inc 1)",
+        not r29_detail,
+        "; ".join(r29_detail[:6]) if r29_detail else
+        "footer copyright/public-math notice verbatim, Contribute form URL + "
+        "terms present, zero affirmative 'human checked' claims",
+    )
 
 
 except Exception as exc:  # the suite fails with a named check, never crashes

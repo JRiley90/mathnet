@@ -8,11 +8,10 @@ as the template.
 
   python3 build_prototype.py
 
-Writes: generated-prototype-v23.html (next to this file; Cycle 23
-adds the square root of prime + Wave 4 analysis admissions, the
-dependency knockout simulator, the proof route comparator, the
-turnkey independent replay attestation rule, collapse-all /
-expand-all, and the Beginner's Guide Learn section)
+Writes: generated-prototype-v24.html (next to this file; Cycle 24
+Increment 1 adds the copyright/licence footer and the public
+proof submission channel — generator + CSS + test-guard only,
+model and chain untouched)
 Rules:
   * The model is the source of truth for PROOFS / CONCEPTS / EDGES / POS /
     SHORT_LABEL / LEVELS. The template HTML is never hand-edited.
@@ -148,7 +147,7 @@ _HERE = Path(__file__).resolve().parent
 # so the generator works from ANY working directory.
 MODEL = str(_HERE / "mathnet-model-v1.json")
 TEMPLATE = str((_HERE / "../../../your_files/mathnet-mathematical-intelligence-network/mathnet-mathematical-intelligence-network.html").resolve())
-OUT = "generated-prototype-v23.html"
+OUT = "generated-prototype-v24.html"
 
 m = json.load(open(MODEL))
 html = open(TEMPLATE).read()
@@ -1215,6 +1214,54 @@ if _res != "PASS":
 _plain_p = _counts_paragraph()
 assert _plain_p in html, "footer Data model paragraph missing — cannot add latest-run line"
 html = html.replace(_plain_p, _data_model_p + "\n    " + _latest_line, 1)
+
+# ---- 12c. Footer: copyright / licence notice (Cycle 24 Inc 1) ----
+# Jake's ownership directive (7 Dec 2026): MATHNET is his
+# property; viewing and learning are free, copying / duplicating
+# / modifying / redistributing / commercial reuse of the
+# compilation, evidence records, text, visualisations or
+# software needs his prior written permission. The notice
+# disclaims ownership of the underlying theorems themselves
+# (public mathematics) and leaves third-party libraries under
+# their own licences. Inserted inside <footer> immediately
+# after the derived Data model paragraph; that paragraph is
+# never altered or duplicated (R7 asserts count == 1, R29
+# guards this block verbatim).
+_FOOTER_LEGAL = (
+    '<div class="footer-legal" aria-label="Copyright and licence">\n'
+    '      <p class="footer-copyright"><strong>&copy; 2026 Jake '
+    'Riley. All rights reserved.</strong> The MATHNET name, site '
+    'design, software, original prose, structured proof '
+    'presentations, evidence records, and curated compilation '
+    'are the exclusive property of Jake Riley.</p>\n'
+    '      <p class="footer-licence"><strong>Viewing and '
+    'learning are free</strong> for personal, non-commercial '
+    'study. Copying, scraping, duplicating, modifying, '
+    'redistributing, mirroring, or commercially reusing '
+    'MATHNET&rsquo;s compilation, evidence records, text, '
+    'visualisations, or software without prior written '
+    'permission from Jake Riley is prohibited.</p>\n'
+    '      <p class="footer-public-math"><strong>Public '
+    'mathematics notice:</strong> This licence applies strictly '
+    'to MATHNET&rsquo;s original presentation, software, and '
+    'curated compilation. MATHNET does not claim ownership of '
+    'the underlying mathematical theorems, definitions, or '
+    'historical proofs themselves, which are public mathematics '
+    'belonging to no one. Referenced third-party libraries '
+    '(including Lean 4 and Mathlib) remain under their own '
+    'respective licences.</p>\n'
+    '    </div>')
+assert html.count(_data_model_p) == 1, (
+    "footer Data model paragraph not found exactly once — "
+    "cannot insert the copyright/licence notice")
+html = html.replace(_data_model_p,
+                    _data_model_p + "\n    " + _FOOTER_LEGAL, 1)
+# (The template's stale original Data model paragraph is
+# removed by the Cycle 15 block below, which then asserts
+# exactly one "Data model:" remains; R7 guards the shipped
+# page. Here we only pin that the legal block landed once.)
+assert html.count('class="footer-legal"') == 1, (
+    "copyright/licence block not present exactly once")
 
 # Cycle 15 (own finding): the template's footer carries TWO stale
 # hardcoded counts the generator never touched. Step 9 above inserts
@@ -3465,6 +3512,55 @@ _contribute_html = (
     'disclosure of any AI involvement. Conjectures, open '
     'problems, and unrefereed personal preprints do not enter '
     'the Established collection.</p></div>\n'
+    # Cycle 24 Inc 1: public submission channel (Jake, 7 Dec
+    # 2026). Anyone may view MATHNET and submit; admission
+    # stays behind the full verification bar. The form URL is
+    # the live Google Form created for MATHNET submissions.
+    '    <div class="contribute-submit-box" '
+    'id="contribute-submit">\n'
+    '      <h3 class="sub-block">Submit a Proof, Challenge, '
+    'or Independent Verification</h3>\n'
+    '      <p>Anyone may view MATHNET and submit a new '
+    'theorem, an alternative proof route, a challenge '
+    'pointing out a specific logical gap, or an independent '
+    'verification replay using the public submission form '
+    'below.</p>\n'
+    '      <p class="contribute-cta-row">\n'
+    '        <a class="btn contribute-form-btn" '
+    'href="https://docs.google.com/forms/d/e/'
+    '1FAIpQLScKvrLTCSO4Kquv_W-2bvOw7Z4BHNOQ4mrLXteFJCG-DqnbpA/'
+    'viewform" target="_blank" rel="noopener noreferrer">'
+    'Submit a proof or challenge &rarr;</a>\n'
+    '      </p>\n'
+    '      <ul class="contribute-terms">\n'
+    '        <li><strong>Full-bar verification:</strong> '
+    'Every submission is verified against MATHNET&rsquo;s '
+    'full admission bar before admission &mdash; independent '
+    'sources are checked live, the proof is read for logical '
+    'gaps, and a Lean 4 type-check is run where possible '
+    '(with standard axioms only and zero <code>sorry</code> '
+    'placeholders).</li>\n'
+    '        <li><strong>Proven results only:</strong> Only '
+    'genuinely proven, checkable mathematics is admitted to '
+    'the Established collection. Conjectures, open problems, '
+    'unverified drafts, and incomplete sketches are never '
+    'admitted as Established.</li>\n'
+    '        <li><strong>Credit by name:</strong> Accepted '
+    'contributors are credited by name on the theorem or '
+    'proof record (or listed as &ldquo;anonymous&rdquo; if '
+    'requested). Historical theorem attribution always stays '
+    'with the original mathematical authors.</li>\n'
+    '        <li><strong>Ownership &amp; submission '
+    'terms:</strong> Submitting a proof, challenge, or '
+    'verification record transfers no ownership, equity, or '
+    'editorial control of MATHNET, its codebase, or its '
+    'curated collection &mdash; MATHNET remains the sole '
+    'property of Jake Riley. By submitting, you confirm you '
+    'have the right to share your text and grant Jake Riley '
+    'non-exclusive permission to verify, record, and publish '
+    'your contribution on MATHNET with attribution.</li>\n'
+    '      </ul>\n'
+    '    </div>\n'
     '    <h3 class="block">Four ways to contribute</h3>\n'
     '    <div class="contrib-grid">\n'
     + _contrib_card(
@@ -3502,9 +3598,11 @@ _contribute_html = (
         "AI involvement disclosure:\n")
     + _contrib_card(
         "verify", "Offer independent verification",
-        "The collection's biggest open gap: L4 is empty for "
-        "every theorem. An independent re-run or a second "
-        "proof assistant fills it.",
+        "The collection's biggest open gap: L4 is still "
+        "empty for every locally verified theorem — only the "
+        "community-certified landmarks carry independent "
+        "machine re-verification. An independent re-run or a "
+        "second proof assistant fills it.",
         "MATHNET — Offer Independent Verification\n"
         "Target formal proof (MN-FML id):\n"
         "Verifier identity:\n"
@@ -3531,10 +3629,10 @@ _contribute_html = (
     'recorded permanently (no silent deletion).</li>\n'
     '    </ul>\n'
     '    <div class="prose" style="max-width:760px"><p>'
-    '<strong>Submitting today:</strong> copy a template above '
-    'and fill it in. MATHNET’s public submission channel '
-    'opens with its public repository — until then nothing is '
-    'lost by preparing your submission now, and every '
+    '<strong>Submitting today:</strong> use the public '
+    'submission form at the top of this section. The '
+    'templates above remain as preparation aids — fill one '
+    'in first, then paste it into the form. Every '
     'submission is judged against the standards above '
     'whenever it arrives.</p></div>\n'
     '  </section>\n\n  ')

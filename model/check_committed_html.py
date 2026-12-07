@@ -7,6 +7,8 @@ the dim3 lawfulness of a FAIL banner. Cycle 12: default output is
 v12. Cycle 14: default output is v14 (Euclid's lemma admitted).
 Cycle 17: default output is v17 (Wave 1 completion code + test work;
 the two theorem admissions land once the Lean pipeline re-runs).
+Cycle 24: default output is v24 (copyright/licence footer +
+public proof submission channel; model untouched).
 
 Checks that the COMMITTED generated prototype HTML on disk is fresh:
 its footer latest-Lean-run line matches lean-test/runs/latest.json
@@ -31,7 +33,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-HTML = sys.argv[1] if len(sys.argv) > 1 else "generated-prototype-v23.html"
+HTML = sys.argv[1] if len(sys.argv) > 1 else "generated-prototype-v24.html"
 
 # A path given on the command line is taken as given (relative to the
 # caller's working directory, exactly as typed — the workflow passes

@@ -1,0 +1,9 @@
+R29-1 (strip public-mathematics disclaimer phrase from footer): CAUGHT (suite exit 1)
+    FAIL R29 copyright/licence footer + Contribute form + truth bar (Cycle 24 Inc 1) — footer missing public-mathematics disclaimer
+R29-2 (mutate one character of the Google Form URL): CAUGHT (suite exit 1)
+    FAIL R29 copyright/licence footer + Contribute form + truth bar (Cycle 24 Inc 1) — Contribute section missing exact submission form href
+R29-3 (insert affirmative 'human checked' claim into Contribute): CAUGHT (suite exit 1)
+    FAIL R29 copyright/licence footer + Contribute form + truth bar (Cycle 24 Inc 1) — affirmative 'human checked' claim found in view-contribute; affirmative 'human checked' claim found in full-page
+R29-4 (strip no-ownership-transfer clause from Contribute): CAUGHT (suite exit 1)
+    FAIL R29 copyright/licence footer + Contribute form + truth bar (Cycle 24 Inc 1) — Contribute section missing no-ownership-transfer clause
+BREAK-PROOFS: 4/4 caught
