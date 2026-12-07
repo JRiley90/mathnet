@@ -103,12 +103,41 @@ function formalHTML(p) {
   var f = p.formal;
   var core = f.home === 'lean_core';
   var homeLabel = core ? 'Lean core' : 'Mathlib';
-  var boundary = core
+  var community = f.basis === 'community_certification';
+  var boundary = community
+    ? 'Community-certified formal proof: MATHNET did not ' +
+      'type-check this proof locally. It was verified by the ' +
+      'parties named below (export-format compilation checked ' +
+      'by multiple independent kernels, standard axioms only, ' +
+      'against Mathlib\'s vetted statement). The statement ' +
+      'declaration linked here is Mathlib\'s; the proof itself ' +
+      'lives in the external repository linked below.'
+    : core
     ? 'Type-checked locally against Lean 4.36.0 core ' +
       '(commit 611c117b…) with the Mathlib v4.36.0 pre-built ' +
       '.olean cache, upstream proofs not recompiled from source.'
     : 'Type-checked locally against Mathlib v4.36.0 pre-built ' +
       '.olean cache, upstream proofs not recompiled from source.';
+  var certHTML = '';
+  if (community && f.certification) {
+    var c = f.certification;
+    certHTML = '<div class="formal-cert"><span class="flabel">' +
+      'Community certification</span><ul>' +
+      '<li>Certifying parties: ' +
+      escHTML((c.parties || []).join('; ')) + '</li>' +
+      '<li>Certified: ' + escHTML(c.certified_on || '') + '</li>' +
+      '<li>Kernel checks: ' +
+      escHTML((c.kernels || []).join('; ')) + '</li>' +
+      '<li>Statement comparator check (proved statement = ' +
+      'Mathlib\'s vetted statement): ' +
+      (c.comparator_statement_check ? 'yes' : 'no') + '</li>' +
+      (f.externalProofUrl
+        ? '<li>External proof repository: <a href="' +
+          f.externalProofUrl + '" target="_blank" ' +
+          'rel="noopener">' + escHTML(f.externalProofUrl) +
+          '</a></li>' : '') +
+      '</ul></div>';
+  }
   var axioms = f.axioms.length
     ? f.axioms.map(function (a) { return '<code>' + escHTML(a) + '</code>'; }).join(", ")
     : '<strong>none — zero-axiom (constructive)</strong>';
@@ -120,9 +149,12 @@ function formalHTML(p) {
     '<p class="formal-src">Axioms used: ' + axioms + '</p>' +
     '<p class="formal-links">' +
     '<a href="' + f.githubUrl + '" target="_blank" rel="noopener">View in Lean (pinned source)</a> · ' +
-    '<a href="' + f.docsUrl + '" target="_blank" rel="noopener">' + homeLabel + ' documentation (online)</a> · ' +
+    (f.docsUrl
+      ? '<a href="' + f.docsUrl + '" target="_blank" rel="noopener">' + homeLabel + ' documentation (online)</a> · '
+      : 'statement held in Mathlib\u2019s Wanted list \u2014 no documentation page exists for Wanted statements · ') +
     '<button class="tl-link" data-goto-view="lean">Lean Centre entry</button></p>' +
-    '<p class="formal-boundary">' + boundary + '</p></div>' + formalAltHTML(p);
+    '<p class="formal-boundary">' + boundary + '</p>' + certHTML +
+    '</div>' + formalAltHTML(p);
 }
 
 function formalAltHTML(p) {
@@ -197,7 +229,195 @@ function journeyHTML(p, state) {
     (state.stepMode ? ' checked' : '') +
     '> Step-by-step (reveal one step at a time)</label></div>' +
     '<div class="journey-body">' +
-    levelHTML(p, state.level, state.stepMode, state.revealed) + '</div>';
+    levelHTML(p, state.level, state.stepMode, state.revealed) + '</div>' +
+    renderRouteCompareHTML(p);
+}
+
+/* ---------- Cycle 23 (WS-D): side-by-side proof route
+ * comparator. Consumes p.routes (see
+ * cycle23-work/ws-d/data-contract.md). Every route keeps its
+ * own badge, ancestry and evidence; a route is badged
+ * "Lean verified" only when route.verified === true (the
+ * generator derives that from the model: proof
+ * verification_status "verified" AND a formalisation whose
+ * own verification_status is "verified"). Literature routes
+ * are labelled as not separately formalised — never merged
+ * into the main route's verification. ---------- */
+function routesForCompare(p) {
+  if (!p || !Array.isArray(p.routes)) return [];
+  var clean = p.routes.filter(function (r) {
+    return r && typeof r === "object" &&
+      typeof r.title === "string" && r.title.length > 0 &&
+      Array.isArray(r.steps);
+  }).map(function (r) {
+    return {
+      proofId: typeof r.proofId === "string" ? r.proofId : "",
+      title: r.title,
+      routeClass: typeof r.routeClass === "string" ? r.routeClass : "",
+      technique: typeof r.technique === "string" ? r.technique : "",
+      author: (typeof r.author === "string" && r.author) ? r.author : "Unknown",
+      date: typeof r.date === "string" ? r.date : "",
+      verified: r.verified === true,
+      steps: r.steps.filter(function (s) { return typeof s === "string"; }),
+      mistakes: typeof r.mistakes === "string" ? r.mistakes : "",
+      ancestry: Array.isArray(r.ancestry)
+        ? r.ancestry.filter(function (s) { return typeof s === "string"; })
+        : [],
+      formalId: (typeof r.formalId === "string" && r.formalId) ? r.formalId : null,
+      evidenceNote: typeof r.evidenceNote === "string" ? r.evidenceNote : ""
+    };
+  });
+  /* Main route first, stable for the rest (the generator emits
+   * model order with main first; this keeps the invariant even
+   * if a future emitter forgets). */
+  var mains = clean.filter(function (r) { return r.routeClass === "main"; });
+  var rest = clean.filter(function (r) { return r.routeClass !== "main"; });
+  return mains.concat(rest);
+}
+
+function routeBadgeHTML(route) {
+  if (route && route.verified === true)
+    return '<span class="route-badge verified">Lean verified</span>';
+  return '<span class="route-badge literature">Literature route · not separately formalised</span>';
+}
+
+var ROUTE_CLASS_LABELS = {
+  main: "Main route",
+  independent_route: "Independent route",
+  variant: "Variant route"
+};
+
+function renderRouteCardHTML(route, sideLabel) {
+  var r = route || {};
+  var steps = (Array.isArray(r.steps) ? r.steps : []).map(function (s) {
+    /* Steps are authored markup from the model (<strong>,
+     * <span class='math'>) — rendered raw, exactly as
+     * levelHTML renders s.body for the main proof. */
+    return '<li>' + s + '</li>';
+  }).join("");
+  var meta = escHTML(r.author || "Unknown") +
+    (r.date ? ' · ' + escHTML(r.date) : '');
+  var classLabel = ROUTE_CLASS_LABELS[r.routeClass] || "";
+  return '<article class="route-card">' +
+    (sideLabel ? '<p class="rc-side">' + escHTML(sideLabel) + '</p>' : '') +
+    '<h4>' + escHTML(r.title || "") + '</h4>' +
+    '<p class="rc-badge-row">' + routeBadgeHTML(r) +
+    (classLabel ? ' <span class="rc-class">' + classLabel + '</span>' : '') +
+    '</p>' +
+    '<p class="rc-meta">' + meta + '</p>' +
+    (r.technique
+      ? '<p class="rc-technique">Technique: ' + escHTML(r.technique) + '</p>'
+      : '') +
+    '<ol class="proof-steps rc-steps">' + steps + '</ol>' +
+    (r.mistakes
+      ? '<div class="callout rc-mistakes"><strong>Common mistake:</strong> ' +
+        escHTML(r.mistakes) + '</div>'
+      : '') +
+    (r.ancestry && r.ancestry.length
+      ? '<p class="rc-ancestry">Its own ancestry: ' +
+        r.ancestry.map(function (a) { return escHTML(a); }).join(" → ") +
+        '</p>'
+      : '') +
+    (r.evidenceNote
+      ? '<p class="rc-evidence">Its own evidence: ' +
+        escHTML(r.evidenceNote) + '</p>'
+      : '') +
+    (r.formalId
+      ? '<p class="rc-formal">Formalised as <code>' +
+        escHTML(r.formalId) + '</code> — see Formal tab</p>'
+      : '') +
+    '</article>';
+}
+
+function defaultRouteSelection(routes) {
+  var right = 1;
+  for (var i = 0; i < routes.length; i++) {
+    if (routes[i].routeClass === "independent_route") { right = i; break; }
+  }
+  return { left: 0, right: right };
+}
+
+/* Pure selection transition: picking the route already shown
+ * on the other side swaps the two sides instead of showing
+ * the same route twice. */
+function nextRouteSelection(sel, side, idx) {
+  var cur = { left: sel.left, right: sel.right };
+  if (typeof idx !== "number" || !isFinite(idx) || idx < 0 ||
+      Math.floor(idx) !== idx) return cur;
+  if (side === "left") {
+    if (idx === cur.right) return { left: idx, right: cur.left };
+    return { left: idx, right: cur.right };
+  }
+  if (side === "right") {
+    if (idx === cur.left) return { left: cur.right, right: idx };
+    return { left: cur.left, right: idx };
+  }
+  return cur;
+}
+
+function renderRouteCompareHTML(p) {
+  var routes = routesForCompare(p);
+  if (routes.length < 2) return "";
+  var sel = defaultRouteSelection(routes);
+  function options(selected) {
+    return routes.map(function (r, i) {
+      return '<option value="' + i + '"' +
+        (i === selected ? ' selected' : '') + '>' +
+        escHTML(r.title) + '</option>';
+    }).join("");
+  }
+  return '<section class="route-compare" ' +
+    'aria-label="Compare proof routes side by side">' +
+    '<h4 class="sub-block">Compare proof routes side by side</h4>' +
+    '<p class="rc-intro">This theorem has ' + routes.length +
+    ' recorded proof routes. Each keeps its own ancestry and ' +
+    'evidence; only a route marked “Lean verified” has a ' +
+    'checked Lean formalisation on record.</p>' +
+    '<div class="rc-controls">' +
+    '<label class="rc-control">Left route ' +
+    '<select class="rc-select" data-rc-select="left" ' +
+    'aria-label="Left proof route">' + options(sel.left) +
+    '</select></label>' +
+    '<label class="rc-control">Right route ' +
+    '<select class="rc-select" data-rc-select="right" ' +
+    'aria-label="Right proof route">' + options(sel.right) +
+    '</select></label></div>' +
+    '<div class="rc-grid" data-rc-grid aria-live="polite">' +
+    renderRouteCardHTML(routes[sel.left], "Left route") +
+    renderRouteCardHTML(routes[sel.right], "Right route") +
+    '</div></section>';
+}
+
+function wireRouteCompare(container, p) {
+  if (!container || !container.querySelectorAll) return;
+  var routes = routesForCompare(p);
+  if (routes.length < 2) return;
+  var selects = container.querySelectorAll('[data-rc-select]');
+  var grid = container.querySelector('[data-rc-grid]');
+  if (!selects.length || !grid) return;
+  var sel = defaultRouteSelection(routes);
+  selects.forEach(function (s) {
+    var v = parseInt(s.value, 10);
+    if (s.getAttribute('data-rc-select') === "left" && isFinite(v)) sel.left = v;
+    if (s.getAttribute('data-rc-select') === "right" && isFinite(v)) sel.right = v;
+  });
+  function paint() {
+    selects.forEach(function (s) {
+      s.value = String(s.getAttribute('data-rc-select') === "left"
+        ? sel.left : sel.right);
+    });
+    grid.innerHTML =
+      renderRouteCardHTML(routes[sel.left], "Left route") +
+      renderRouteCardHTML(routes[sel.right], "Right route");
+  }
+  selects.forEach(function (s) {
+    s.addEventListener('change', function () {
+      sel = nextRouteSelection(sel,
+        s.getAttribute('data-rc-select'), parseInt(s.value, 10));
+      paint();
+    });
+  });
+  paint();
 }
 
 function chipHTML(c) {
@@ -228,7 +448,9 @@ function ancestryHTML(p) {
       ? '<h4 class="sub-block">Used by</h4><div class="chips">' +
         p.usedBy.map(chipHTML).join("") + '</div>' : '') +
     '<p><button class="btn ghost small" data-pin-path="' + p.id +
-    '">Pin proof tree</button></p>' +
+    '">Pin proof tree</button> ' +
+    '<button class="btn ghost small knockout-btn" data-knockout="' +
+    p.id + '">Simulate removal (what breaks?)</button></p>' +
     '<div class="timeline"><h4>Logical dependency order</h4>' +
     '<p class="t-sub">What this proof rests on, in the order the ' +
     'argument needs it.</p><ul class="tl-list">' + logical +
@@ -318,14 +540,33 @@ function inspectorHTML(p, state) {
     '<div class="insp-body">' + body + '</div>' +
     '<div class="spacer"></div>' +
     '<button class="btn" data-open-detail="' + p.id +
-    '">Open full proof page →</button>';
+    '">Open full proof page →</button> ' +
+    '<button class="btn ghost knockout-btn" data-knockout="' +
+    p.id + '">Simulate removal (what breaks?)</button>';
 }
 
-function detailHTML(p, state) {
-  var backLabel = detailOrigin === 'graph' ? '← Back to Graph'
-    : (detailOrigin === 'journey' ? '← Back to Proof Journey'
-      : '← Back to Explore');
-  var alts = p.alternatives.length ? p.alternatives.map(function (a) {
+/* Alternative proofs on the detail page. With p.routes
+ * (Cycle 23) each non-main route renders as a full route
+ * card — every recorded step, its own ancestry and its own
+ * evidence note. Without p.routes (older generated data) the
+ * legacy p.alternatives cards render unchanged. */
+function detailAltHTML(p) {
+  var routes = routesForCompare(p);
+  if (routes.length) {
+    var nonMain = routes.filter(function (r) {
+      return r.routeClass !== "main";
+    });
+    if (nonMain.length)
+      return nonMain.map(function (r) {
+        return renderRouteCardHTML(r);
+      }).join("");
+    return '<div class="empty-note">No alternative proof is ' +
+      'recorded for this result in this collection. That is shown ' +
+      'honestly rather than filled in — if a traceable alternative ' +
+      'is added later, it will get its own ancestry and evidence, ' +
+      'like the others.</div>';
+  }
+  return (p.alternatives || []).length ? p.alternatives.map(function (a) {
     return '<div class="alt-card"><h4>' + escHTML(a.name) + '</h4><p>' +
       escHTML(a.desc) + '</p>' +
       '<h3 class="block" style="margin:12px 0 6px">Its own ancestry — logical order</h3>' +
@@ -337,6 +578,13 @@ function detailHTML(p, state) {
     'honestly rather than filled in — if a traceable alternative ' +
     'is added later, it will get its own ancestry and evidence, ' +
     'like the others.</div>';
+}
+
+function detailHTML(p, state) {
+  var backLabel = detailOrigin === 'graph' ? '← Back to Graph'
+    : (detailOrigin === 'journey' ? '← Back to Proof Journey'
+      : '← Back to Explore');
+  var alts = detailAltHTML(p);
   var widget = p.widget
     ? '<h3 class="block">Try it — interactive check</h3>' +
       '<div class="widget" id="widget-' + p.widget + '"></div>'
@@ -420,6 +668,17 @@ function wireCommon(container, p) {
       if (stage) stage.scrollIntoView({ block: 'center' });
     });
   });
+  container.querySelectorAll('[data-knockout]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      showView('universe');
+      if (window.MathnetGraph &&
+          typeof MathnetGraph.setKnockout === "function")
+        MathnetGraph.setKnockout(
+          b.getAttribute('data-knockout') || p.id);
+      var stage = document.getElementById('graph-stage');
+      if (stage) stage.scrollIntoView({ block: 'center' });
+    });
+  });
   container.querySelectorAll('[data-goto-view]').forEach(function (b) {
     b.addEventListener('click', function () {
       showView(b.getAttribute('data-goto-view'));
@@ -461,6 +720,7 @@ function renderInspector(p) {
   wireJourney(panel, p, inspectorState, function () {
     renderInspector(p);
   });
+  wireRouteCompare(panel, p);
   wireCommon(panel, p);
 }
 
@@ -480,6 +740,7 @@ function openDetail(id, origin) {
     document.getElementById('back-btn').addEventListener('click',
       function () { backFromDetail = true; showView(detailOrigin); });
     wireJourney(view, p, detailState, render);
+    wireRouteCompare(view, p);
     wireCommon(view, p);
     if (p.widget) mountWidget(p.widget);
   }
@@ -597,6 +858,14 @@ if (typeof module !== "undefined" && module.exports) {
     ancestryHTML: ancestryHTML, historyHTML: historyHTML,
     computationHTML: computationHTML, plainHTML: plainHTML,
     inspectorHTML: inspectorHTML, detailHTML: detailHTML,
-    strengthBar: strengthBar, LAYER_META: LAYER_META
+    strengthBar: strengthBar, LAYER_META: LAYER_META,
+    routeBadgeHTML: routeBadgeHTML,
+    renderRouteCardHTML: renderRouteCardHTML,
+    renderRouteCompareHTML: renderRouteCompareHTML,
+    nextRouteSelection: nextRouteSelection,
+    routesForCompare: routesForCompare,
+    defaultRouteSelection: defaultRouteSelection,
+    detailAltHTML: detailAltHTML,
+    wireRouteCompare: wireRouteCompare
   };
 }

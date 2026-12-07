@@ -1,0 +1,43 @@
+PASS  1a loader reads shipped dir (ATT-EXAMPLE only) — loaded=['ATT-EXAMPLE.json']
+PASS  1b example attestation -> L4 absent for all 26 — present=0
+PASS  1c stats identical to pre-change baseline
+PASS  1d absent note names script + unconfirmed blocker
+PASS  2a confirmed PASS covering all -> L4 present 26/26 — present=26
+PASS  2b primes strength +20 exactly, depth +1 — 75->95, 5->6
+PASS  2c Cantor renormalised: depth 4->5, strength 72->94 — depth=5 strength=94
+PASS  2d established count unchanged (L4 not in gate)
+PASS  2e mean strength 95, mean depth 155/26 — 95, 5.961538461538462
+PASS  2f present note names verifier, file, confirmer; via set
+PASS  3 SHA mismatch -> absent all
+PASS  3b note explains SHA mismatch
+PASS  4 result FAIL -> absent all
+PASS  5a confirmed=true without confirmed_by -> absent
+PASS  5b note says confirmation incomplete
+PASS  5c confirmed=true without confirmed_at -> absent
+PASS  6a missing declaration -> that theorem absent, 25 present — present=25
+PASS  6b note names uncovered declaration
+PASS  7a sorryAx -> primes absent, 25 present — present=25
+PASS  7b non-standard axiom -> absent with reason
+PASS  7c zero-axiom declaration still qualifies
+PASS  8 malformed JSON raises ValueError — ATT-BROKEN.json: malformed attestation JSON (Expecting property name enclosed in
+PASS  8b collection_stats(dir) propagates raise
+PASS  9 unknown schema_version raises — ATT-TEST.json: unknown attestation schema_version 2 (this build unders
+PASS  10 missing required field raises — ATT-TEST.json: attestation missing required field 'result'
+PASS  11a axioms not a dict raises — ATT-TEST.json: axioms must be an object mapping declaration names to a
+PASS  11b axioms value not a list raises — ATT-TEST.json: axioms['irrational_sqrt_two'] must be a list of axiom n
+PASS  11c confirmed flag not bool raises — ATT-TEST.json: independent_party_confirmed must be true or false, got 
+PASS  11d unknown attestation_type raises — ATT-TEST.json: unknown attestation_type 'something_else' (expected 'in
+PASS  12 non-ATT files ignored, ATT-*.json loaded
+PASS  13 missing directory -> [] (no raise)
+PASS  14 declarations_checked inconsistent -> absent
+PASS  15 Mathlib rev mismatch -> absent
+PASS  16a legacy present without named party -> absent
+PASS  16b legacy present with named party -> present
+PASS  16c legacy present with blank note -> absent
+PASS  17a unconfirmed + confirmed -> present via confirmed
+PASS  17b two qualifying -> latest timestamp carries note
+PASS  18 Path dir param threads through collection_stats — present=26
+PASS  19 real attestations dir untouched by break-tests — ['ATT-EXAMPLE.json', 'README.md']
+
+40/40 cases pass
+ALL BREAK-TESTS PASS

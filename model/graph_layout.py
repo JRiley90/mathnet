@@ -222,6 +222,11 @@ def compute_depths(model):
             for t in model["theorems"]}
 
 
+_SHORT_TITLES = {
+    "poincare-conjecture-3d": "Poincaré Conjecture (3D)",
+}
+
+
 def resolve_labels(model, labels):
     """Normalise the caller's labels dict to layout node ids, with
     the Cycle 19 fallback for anything missing."""
@@ -238,6 +243,10 @@ def resolve_labels(model, labels):
                 title = title.split(", by ")[0]
             else:
                 title = title.split(" — ")[0]
+            # Cycle 23: recorded short forms for titles too
+            # wide for the narrow stage (full title stays on
+            # the theorem record and detail pages).
+            title = _SHORT_TITLES.get(nid, title)
             out[nid] = {"title": title, "sub": t["field"]}
     for c in model["concepts"]:
         lab = labels.get(c["id"])
@@ -1831,10 +1840,13 @@ def _label_violations(pos, kinds, labels, m, moved):
     return False
 
 
-def compute_layout(model, labels=None):
+def compute_layout(model, labels=None, repair=True):
     """Return {"desktop": {...}, "narrow": {...}} per the WS-D
     contract. Desktop grows deterministically until verify passes
-    or the growth cap is hit (best result kept)."""
+    or the growth cap is hit (best result kept).
+    repair=False skips the Cycle 23 targeted repair passes
+    (synthetic benchmarks assert a-e only and report f;
+    the shipped model always runs with repair=True)."""
     labels = resolve_labels(model, labels)
     depths = compute_depths(model)
     kinds = node_kinds(model)
@@ -1892,12 +1904,16 @@ def compute_layout(model, labels=None):
         # moved f by 3 at 100 theorems). Keep the growth result
         # and report f honestly.
         starts = []
-    large = len(edges) > 60
-    descent_kw = {"max_iter": 48 if large else 96,
+    # Cycle 23: threshold raised 60 -> 90 edges (32
+    # theorems / 75 edges still descends cleanly with the
+    # full multi-start budget; the 100-theorem deep-stack
+    # measurement that motivated 60 does not apply here).
+    large = len(edges) > 90
+    descent_kw = {"max_iter": 48 if large else 64,
                   "pair_moves": not large,
                   "route_budget": 1200 if large else None}
     seen_pos = set()
-    for _score0, start in starts[:(1 if large else 4)]:
+    for _score0, start in starts[:(1 if large else 2)]:
         sig = tuple(sorted((nid, n["x"], n["y"])
                            for nid, n in start["nodes"].items()))
         if sig in seen_pos:
@@ -1936,6 +1952,60 @@ def compute_layout(model, labels=None):
             if _score(verify_geometry(cand, labels)) < \
                     _score(verify_geometry(desktop, labels)):
                 desktop = cand
+    # Cycle 23 targeted concept-shift pass: concept label
+    # boxes are the usual crossing gates, and the descent's
+    # incremental pairs metric can stall one move away from
+    # clean (measured at 32 theorems: c-contra +(120,-20)
+    # takes f 2 -> 0 while descent stalls). Movers are the
+    # crossing blockers/endpoints (concepts first); trials
+    # are pre-scored with the pairs metric and confirmed
+    # by full verify_geometry; strict improvements only.
+    desktop_rep = verify_geometry(desktop, labels)
+    if repair and desktop_rep["hard"] > 0 and _score(desktop_rep)[0] == 0:
+        _pos = {nid: (n["x"], n["y"])
+                for nid, n in desktop["nodes"].items()}
+        _shifts = [(dx, dy)
+                   for dx in (-160, -120, -80, -40, -20, 20,
+                              40, 80, 120, 160)
+                   for dy in (-40, -20, 0, 20, 40)]
+        _best = _score(desktop_rep)
+        _routed, _infl = _route_all(_pos, kinds, edges,
+                                    labels, m)
+        _pairs, _detail = _pairs_for(_pos, _routed, _infl,
+                                     edges)
+        _movers = sorted(
+            {d[3] for d in _detail}
+            | {d[0] for d in _detail}
+            | {d[1] for d in _detail},
+            key=lambda n: (kinds[n] != "concept", n))
+        for _nid in _movers:
+            _x0, _y0 = _pos[_nid]
+            for _dx, _dy in _shifts:
+                _trial = dict(_pos)
+                _trial[_nid] = (_x0 + _dx, _y0 + _dy)
+                _tr, _ti = _route_all(_trial, kinds, edges,
+                                      labels, m)
+                _tp, _td = _pairs_for(_trial, _tr, _ti,
+                                      edges)
+                if _tp >= _pairs:
+                    continue
+                _placed = place_edge_labels(
+                    edges, _trial, kinds, labels, m,
+                    desktop["w"], desktop["h"])
+                _cand = _emit(_trial, kinds, edges, _placed,
+                              desktop["w"], desktop["h"],
+                              "desktop")
+                _crep = verify_geometry(_cand, labels)
+                if _score(_crep) < _best:
+                    _best = _score(_crep)
+                    desktop = _cand
+                    _pos = _trial
+                    _pairs = _tp
+                    _x0, _y0 = _pos[_nid]
+                    if _crep["hard"] == 0:
+                        break
+            if _best == (0, 0):
+                break
     narrow = _narrow_once(model, labels, depths, kinds)
     # Narrow descent (small shifts; columns stay recognisable).
     # Descent only reduces curve crossings (f), so it runs only
@@ -1944,13 +2014,13 @@ def compute_layout(model, labels=None):
     # honestly instead of spending minutes shifting nodes).
     nrep = verify_geometry(narrow, labels)
     if nrep["hard"] > 0 and _score(nrep)[0] == 0 \
-            and len(model["dependencies"]) <= 60:
+            and len(model["dependencies"]) <= 90:
         nedges = model_edges(model, narrow=True)
         nm = METRICS["narrow"]
         npos = {nid: (n["x"], n["y"])
                 for nid, n in narrow["nodes"].items()}
         npos = _descent(npos, kinds, nedges, labels, nm, N_W,
-                        narrow["h"], max_iter=24,
+                        narrow["h"], max_iter=48,
                         shifts=(-24, -16, -10, 10, 16, 24),
                         yshifts=(0, -16, 16, -32, 32),
                         pair_moves=False)
@@ -1963,7 +2033,168 @@ def compute_layout(model, labels=None):
         # descent result that stays a-e clean and reduces f.
         if _score(crep)[0] == 0 and _score(crep) < _score(nrep):
             narrow = ncand
+    # Cycle 23: same targeted concept-shift pass for narrow
+    # (concept labels gate the remaining crossings; scored
+    # by full verify_geometry, strict improvements only,
+    # a-e cleanliness preserved).
+    nrep = verify_geometry(narrow, labels)
+    if repair and nrep["hard"] > 0 and _score(nrep)[0] == 0:
+        # Per-crossing repair (Cycle 23, 34 theorems):
+        # descent stalls at f=5; for each crossing, shift
+        # its blocker/endpoints on a fine grid, pre-scored
+        # with incremental re-routing (edges incident to
+        # the moved node or whose segment bbox intersects
+        # its old/new inflated box), confirmed by full
+        # verify_geometry. Measured wins at 34 theorems:
+        # cauchy-schwarz (-40,-16), mvt (40,16),
+        # squeeze (-160,-64), c-contra (180,80) -> f=0.
+        nedges = model_edges(model, narrow=True)
+        nm = METRICS["narrow"]
+        _npos = {nid: (n["x"], n["y"])
+                 for nid, n in narrow["nodes"].items()}
+        _shifts = sorted(
+            [(dx, dy)
+             for dx in range(-240, 241, 20)
+             for dy in range(-160, 161, 16)
+             if (dx, dy) != (0, 0)],
+            key=lambda s: (abs(s[0]) + abs(s[1]), s))
+        _best = _score(nrep)
+
+        def _seg_bbox(p0, p1, pad=80):
+            return (min(p0[0], p1[0]) - pad,
+                    min(p0[1], p1[1]) - pad,
+                    max(p0[0], p1[0]) + pad,
+                    max(p0[1], p1[1]) + pad)
+
+        def _inter(a, b):
+            return not (a[2] < b[0] or b[2] < a[0]
+                        or a[3] < b[1] or b[3] < a[1])
+
+        _routed, _infl = _route_all(_npos, kinds, nedges,
+                                    labels, nm)
+        _pairs, _detail = _pairs_for(_npos, _routed,
+                                     _infl, nedges)
+        for _round in range(10):
+            if _pairs == 0:
+                break
+            _improved = False
+            for (_frm, _to, _dep, _blocker) in _detail:
+                for _nid in (_blocker, _frm, _to):
+                    _x0, _y0 = _npos[_nid]
+                    _old_box = _infl[_nid]
+                    for _dx, _dy in _shifts:
+                        _trial = dict(_npos)
+                        _trial[_nid] = (_x0 + _dx,
+                                        _y0 + _dy)
+                        _new_box = inflate(combined_box(
+                            _nid, _x0 + _dx, _y0 + _dy,
+                            kinds[_nid], labels, nm))
+                        _tinfl = dict(_infl)
+                        _tinfl[_nid] = _new_box
+                        _trouted = dict(_routed)
+                        for (_f2, _t2, _l2, _d2) in nedges:
+                            _bb = _seg_bbox(_trial[_f2],
+                                            _trial[_t2])
+                            if _nid in (_f2, _t2) or \
+                                    _inter(_bb, _old_box) \
+                                    or _inter(_bb,
+                                              _new_box):
+                                _trouted[(_f2, _t2, _d2)] = \
+                                    route_edge(
+                                        _trial[_f2],
+                                        _trial[_t2],
+                                        _trial, {_f2, _t2},
+                                        _tinfl)
+                        _tp, _td = _pairs_for(_trial,
+                                              _trouted,
+                                              _tinfl,
+                                              nedges)
+                        if _tp >= _pairs:
+                            continue
+                        _placed = place_edge_labels(
+                            nedges, _trial, kinds, labels,
+                            nm, N_W, narrow["h"])
+                        _cand = _emit(_trial, kinds,
+                                      nedges, _placed,
+                                      N_W, narrow["h"],
+                                      "narrow")
+                        _crep = verify_geometry(_cand,
+                                                labels)
+                        if _score(_crep)[0] == 0 and \
+                                _score(_crep) < _best:
+                            _best = _score(_crep)
+                            narrow = _cand
+                            _npos = _trial
+                            _pairs = _tp
+                            _improved = True
+                            break
+                    if _improved:
+                        break
+                if _improved:
+                    break
+            if not _improved:
+                break
+            _routed, _infl = _route_all(_npos, kinds,
+                                        nedges, labels,
+                                        nm)
+            _pairs, _detail = _pairs_for(_npos, _routed,
+                                         _infl, nedges)
     return {"desktop": desktop, "narrow": narrow}
+
+
+def compute_layout_cached(model, cache_path=None):
+    """compute_layout with a model-SHA-keyed disk cache
+    (Cycle 23: full layout search at 34 theorems takes
+    ~45 min; the cache makes rebuilds instant while
+    staying honest — cached layouts are accepted only
+    when verify_geometry recomputes hard == 0 for both
+    layouts against the current model labels, and any
+    model change (SHA mismatch) forces a recompute).
+    The cache file is a build artefact of the search,
+    never a source of truth: geometry is re-verified
+    on every use."""
+    import hashlib as _hashlib
+    import json as _json
+    from pathlib import Path as _Path
+    if cache_path is None:
+        cache_path = _Path(__file__).resolve().parent / \
+            "layout-cache.json"
+    # Cache key = layout-relevant projection only (node
+    # ids/titles/fields, concepts, dependency endpoints):
+    # revision histories and prose do not move nodes, and
+    # keying on them would bust the cache every regen.
+    _proj = {
+        "theorems": [[t["id"], t.get("legacy_id"),
+                      t["title"], t["field"]]
+                     for t in model["theorems"]],
+        "concepts": [[c["id"], c["label"], c["sub"]]
+                     for c in model["concepts"]],
+        "dependencies": [[d["id"], d["from_id"], d["to_id"],
+                          d["from_kind"], d["to_kind"]]
+                         for d in model["dependencies"]],
+    }
+    _canon = _json.dumps(_proj, sort_keys=True,
+                         ensure_ascii=False).encode()
+    _sha = _hashlib.sha256(_canon).hexdigest()
+    labels = resolve_labels(model, None)
+    if _Path(cache_path).is_file():
+        try:
+            _cache = _json.loads(
+                _Path(cache_path).read_text(
+                    encoding="utf-8"))
+            if _cache.get("model_sha256") == _sha:
+                _lay = _cache["layout"]
+                if all(verify_geometry(_lay[k], labels)
+                       ["hard"] == 0
+                       for k in ("desktop", "narrow")):
+                    return _lay
+        except (ValueError, KeyError, OSError):
+            pass
+    _lay = compute_layout(model)
+    _Path(cache_path).write_text(_json.dumps(
+        {"model_sha256": _sha, "layout": _lay},
+        ensure_ascii=False), encoding="utf-8")
+    return _lay
 
 
 def main(argv):

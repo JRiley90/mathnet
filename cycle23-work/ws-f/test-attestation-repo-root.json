@@ -1,0 +1,219 @@
+{
+ "schema_version": 1,
+ "attestation_type": "independent_lean_replay",
+ "verifier_identity": "cycle23-test-run (Muse, not independent)",
+ "independent_party_confirmed": false,
+ "timestamp_utc": "2026-12-07T05:30:00Z",
+ "git_commit": "no-git",
+ "model_sha256": "f5afd4c042d3c2da6e6500544ec5125dd8f72a3437d74434ffe7a3afdfceae54",
+ "verify_file_sha256": "ed19bbec104eb35ca1dc4e6620ffffedf8dd6b97312e1dba4028913309b49036",
+ "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+ "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+ "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+ "declarations_checked": 40,
+ "axioms": {
+  "Nat.infinite_setOfPred_prime": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "irrational_sqrt_two": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Finset.sum_range_id": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "EuclideanGeometry.dist_sq_eq_dist_sq_add_dist_sq_iff_angle_eq_pi_div_two": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Nat.primeFactorsList_unique": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Nat.Prime.dvd_mul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Int.gcd_eq_gcd_ab": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ZMod.pow_card_sub_one_eq_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "EuclideanGeometry.angle_add_angle_add_angle_eq_pi": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "geom_sum_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Fintype.exists_ne_map_eq_of_card_lt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "add_pow": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Function.cantor_surjective": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Real.not_summable_one_div_natCast": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Real.geom_mean_le_arith_mean2_weighted": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "intermediate_value_Icc": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Nat.prime_iff_fac_equiv_neg_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ZMod.chineseRemainder": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Nat.ModEq.pow_totient": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "num_dvd_of_is_root": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "den_dvd_of_is_root": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "abs_real_inner_le_norm": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Nat.find_spec": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Nat.find_min'": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Nat.div_add_mod": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Nat.mod_lt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Real.exists_isLUB": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "exists_nat_gt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "tendsto_subseq_of_bounded": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Nat.Prime.irrational_sqrt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "irrational_sqrt_natCast_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "exists_hasDerivAt_eq_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "exists_deriv_eq_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "exists_hasDerivAt_eq_slope": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "exists_deriv_eq_slope": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "tendsto_of_tendsto_of_tendsto_of_le_of_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "tendsto_of_tendsto_of_tendsto_of_le_of_le'": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "IsCompact.exists_isMaxOn": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "IsCompact.exists_isMinOn": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "result": "PASS",
+ "duration_seconds": 23.7,
+ "error_excerpt": null
+}

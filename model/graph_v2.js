@@ -32,6 +32,13 @@
    chips (#graph-clusters, created by JS after the stage) toggle
    fields; selection/search auto-expand via expandFieldsFor().
    Default all-expanded: painting is unchanged until a collapse.
+
+   Cycle 23: dependency knockout simulator (blastRadius over
+   recorded dependents; banner + controls JS-created after
+   the stage; knockout painting takes precedence over chain
+   dimming; first Escape exits the simulation) and
+   Collapse all / Expand all cluster buttons
+   (setAllFieldsCollapsed, one clusterChange notification).
    ===================================================================== */
 (function(){
 'use strict';
@@ -417,6 +424,26 @@ function expandFields(collapsedFields, fields){
   return out;
 }
 
+/* Collapse-all / expand-all transitions (Cycle 23, Build E):
+   collapseAllFields maps every field to collapsed; the
+   all-collapsed / none-collapsed summary drives the two
+   buttons' disabled states. Pure, inputs never mutated. */
+function collapseAllFields(fields){
+  var out = {};
+  (fields || []).forEach(function(f){ if (f) out[f] = true; });
+  return out;
+}
+function allCollapsedState(fields, collapsedFields){
+  var list = fields || [];
+  var collapsed = 0;
+  list.forEach(function(f){
+    if (collapsedFields && collapsedFields[f]) collapsed++;
+  });
+  return { total: list.length, collapsed: collapsed,
+           allCollapsed: list.length > 0 && collapsed === list.length,
+           noneCollapsed: collapsed === 0 };
+}
+
 /* Collapsed fields that contain any of `ids` (theorems only) —
    the search/selection auto-expand decision. Sorted, deduped. */
 function fieldsToExpandFor(ids, nodesMeta, collapsedFields){
@@ -596,6 +623,99 @@ function drawnBox(pos, nodesMeta, visibleSet, collapsedFields, pad,
            maxX: maxX + pad, maxY: maxY + pad };
 }
 
+/* ---------------- dependency knockout (Cycle 23, Build 1) -----
+   "What rests on this, in the recorded graph?" blastRadius()
+   BFSes DEPENDENTS of the root (edges reversed: e.from depends
+   on e.to, so dependents of X are edges with to === X). The
+   BFS traverses every node (theorems and concepts alike, so a
+   chain theorem -> concept -> theorem is still followed), but
+   only THEOREMS count as affected: a concept is a definition,
+   not a proof that rests on the root. Root may be a theorem
+   or a concept. Unknown root -> null. Output is deterministic
+   (sorted ids, sorted fields). survivingCount excludes the
+   root itself when the root is a theorem. The simulation is
+   about MATHNET's recorded proof chains only: an affected
+   theorem is one whose recorded proof route passes through
+   the root — never a claim about the theorem's truth. */
+function blastRadius(rootId, edges, nodesMeta){
+  if (!rootId || !nodesMeta || !nodesMeta[rootId]) return null;
+  var dependents = {};
+  (edges || []).forEach(function(e){
+    if (!dependents[e.to]) dependents[e.to] = [];
+    dependents[e.to].push(e.from);
+  });
+  var dist = {};
+  dist[rootId] = 0;
+  var queue = [rootId];
+  while (queue.length){
+    var cur = queue.shift();
+    var next = (dependents[cur] || []).slice().sort();
+    for (var i = 0; i < next.length; i++){
+      if (dist[next[i]] === undefined){
+        dist[next[i]] = dist[cur] + 1;
+        queue.push(next[i]);
+      }
+    }
+  }
+  var direct = [], indirect = [], affectedSet = {};
+  var fieldSet = {}, totalTheorems = 0;
+  Object.keys(nodesMeta).forEach(function(id){
+    if (nodesMeta[id] && nodesMeta[id].kind === 'theorem')
+      totalTheorems++;
+  });
+  Object.keys(dist).sort().forEach(function(id){
+    if (id === rootId) return;
+    var meta = nodesMeta[id] || {};
+    if (meta.kind !== 'theorem') return; /* concepts: traversed, not counted */
+    affectedSet[id] = dist[id];
+    if (dist[id] === 1) direct.push(id); else indirect.push(id);
+    var f = fieldOfNode(id, nodesMeta);
+    if (f) fieldSet[f] = true;
+  });
+  var rootKind = (nodesMeta[rootId] || {}).kind || null;
+  var affectedCount = direct.length + indirect.length;
+  return { root: rootId, rootKind: rootKind,
+           direct: direct, indirect: indirect,
+           affectedSet: affectedSet,
+           affectedCount: affectedCount,
+           directCount: direct.length,
+           indirectCount: indirect.length,
+           survivingCount: totalTheorems - affectedCount -
+             (rootKind === 'theorem' ? 1 : 0),
+           affectedFields: Object.keys(fieldSet).sort() };
+}
+
+/* Knockout painting classes (pure; draw() and the Node suite
+   share these decisions so painting cannot drift from tests).
+   Node: 'root' | 'affected' (theorem in the blast radius) |
+   'concept' (a concept other than the root — concepts are
+   prerequisites, never affected) | 'survivor' (theorem
+   outside the radius). nodesMeta is optional; without it a
+   non-affected non-root node reads 'survivor' (kind unknown).
+   With no active simulation (br null) every node is
+   'survivor'/'concept' by kind and painting is unchanged. */
+function knockoutNodeClass(id, br, rootId, nodesMeta){
+  if (br && id === rootId) return 'root';
+  if (br && br.affectedSet && br.affectedSet[id] !== undefined)
+    return 'affected';
+  var kind = nodesMeta && nodesMeta[id] ? nodesMeta[id].kind : null;
+  return kind === 'concept' ? 'concept' : 'survivor';
+}
+/* Edge: 'affected' when both endpoints sit inside
+   affected+root (the recorded chain through the root);
+   'dim' when the edge leaves that set toward an unaffected
+   prerequisite (drawn, but muted); 'normal' otherwise. */
+function knockoutEdgeClass(edge, br){
+  if (!br || !edge) return 'normal';
+  function inside(id){
+    return id === br.root ||
+      (br.affectedSet && br.affectedSet[id] !== undefined);
+  }
+  if (inside(edge.from) && inside(edge.to)) return 'affected';
+  if (inside(edge.from)) return 'dim';
+  return 'normal';
+}
+
 /* Hit tests. nodes: id -> {x, y, kind}; core radii per layout. */
 function hitTestNode(nodes, pt, k, coreR){
   var best = null, bestD = Infinity;
@@ -660,6 +780,11 @@ var PURE = { bezierPoint: bezierPoint, bezierDistance: bezierDistance,
   clusterHiddenCount: clusterHiddenCount,
   clusterSummary: clusterSummary, fieldList: fieldList,
   toggleCollapsed: toggleCollapsed, expandFields: expandFields,
+  collapseAllFields: collapseAllFields,
+  allCollapsedState: allCollapsedState,
+  blastRadius: blastRadius,
+  knockoutNodeClass: knockoutNodeClass,
+  knockoutEdgeClass: knockoutEdgeClass,
   fieldsToExpandFor: fieldsToExpandFor,
   chainAutoExpand: chainAutoExpand,
   collapseSideEffects: collapseSideEffects,
@@ -700,7 +825,18 @@ var visibleSet = null;   /* null = all visible */
    current theorem count is unchanged until a user collapses. */
 var collapsedFields = {};
 var hoverPillField = null, focusPillField = null;
-var clustersEl = null, chipBtns = {};
+var clustersEl = null, chipBtns = {}, allBtns = {};
+/* Cycle 23 dependency knockout: the simulated-removed node
+   and its blast radius (null = no simulation). Knockout is
+   independent of the selection cone: selecting another node
+   while a simulation runs changes the inspector only. When
+   both are active, knockout painting wins for node/edge
+   alphas and edge dashing (see draw()); the chain cone keeps
+   its colour tint on descendants. */
+var knockoutId = null, knockoutBR = null;
+var knockoutControlsEl = null, knockoutBannerEl = null;
+var knockoutSimBtn = null, knockoutHintEl = null;
+var knockoutBannerTextEl = null, knockoutExitBtn = null;
 var pendingChipFocus = null, pendingFocusField = null;
 var anim = null;
 var needsRedraw = false; /* a draw was deferred (zero-size stage) */
@@ -763,6 +899,7 @@ function loadLayout(){
   view = fitView();
   buildMirror();
   buildClusterChips();
+  updateKnockoutUI(); /* controls/banner exist from first paint */
   draw();
   /* Cycle 22 live-fix: the layout just became real (pos is
      populated), so the drawn counts changed — refresh the
@@ -779,6 +916,7 @@ function theme(){
   }
   return { cyan: v('--cyan', '#22d3ee'), silver: v('--silver', '#c0c8d4'),
            amber: v('--amber', '#e8c476'),
+           red: v('--red', '#e88a8a'),
            ink: v('--ink', '#e8edf4'), bg: v('--stage-bg', '#0b1220'),
            line: v('--line', '#3a4a63'), desc: v('--desc', '#7fb2e5'),
            muted: v('--muted', '#8fa3bf') };
@@ -913,12 +1051,29 @@ function draw(){
 
   /* 1. edges (bundles: plain edges keep their routed geometry;
      aggregated bundles draw pill-centre to endpoint at alpha
-     0.35 with no labels — chain state brightens/dims them). */
+     0.35 with no labels — chain state brightens/dims them).
+     Cycle 23 knockout precedence: while a simulation runs,
+     edge painting is knockout-driven and chain dimming is
+     suppressed — affected-chain edges (both endpoints inside
+     affected+root, per knockoutEdgeClass over the bundle's
+     refs, so aggregated bundles light up when any ref is on
+     the recorded chain) paint dashed amber; edges leaving
+     the set toward unaffected prerequisites paint dimmed;
+     all other edges paint at standard alpha. */
   bundles.forEach(function(b){
     var inChain = !!sets && b.refs.some(function(e){
       return edgeInChain(e, sets);
     });
     var dim = sets && !inChain;
+    var koClass = null;
+    if (knockoutBR){
+      koClass = 'normal';
+      b.refs.forEach(function(e){
+        var c = knockoutEdgeClass(e, knockoutBR);
+        if (c === 'affected') koClass = 'affected';
+        else if (c === 'dim' && koClass === 'normal') koClass = 'dim';
+      });
+    }
     var ctrl;
     if (!b.aggregated){
       var g = edgeGeom[b.refs[0].from + '->' + b.refs[0].to];
@@ -933,18 +1088,55 @@ function draw(){
     ctx.beginPath();
     ctx.moveTo(b.from.x, b.from.y);
     ctx.quadraticCurveTo(ctrl.x, ctrl.y, b.to.x, b.to.y);
-    ctx.strokeStyle = inChain ? th.cyan : th.line;
-    ctx.globalAlpha = b.aggregated
-      ? (sets ? (inChain ? 0.9 : 0.15) : 0.35)
-      : (dim ? 0.18 : (inChain ? 0.95 : 0.55));
-    ctx.lineWidth = (inChain ? 2.2 : (b.aggregated ? 1.6 : 1.3)) /
-      view.k * fitK;
+    if (koClass === 'affected'){
+      ctx.strokeStyle = th.amber;
+      ctx.globalAlpha = 0.95;
+      ctx.lineWidth = 2.2 / view.k * fitK;
+      ctx.setLineDash([7 / view.k * fitK, 5 / view.k * fitK]);
+    } else if (koClass === 'dim'){
+      ctx.strokeStyle = th.line;
+      ctx.globalAlpha = 0.3;
+      ctx.lineWidth = (b.aggregated ? 1.6 : 1.3) / view.k * fitK;
+    } else if (koClass === 'normal'){
+      ctx.strokeStyle = th.line;
+      ctx.globalAlpha = b.aggregated ? 0.35 : 0.55;
+      ctx.lineWidth = (b.aggregated ? 1.6 : 1.3) / view.k * fitK;
+    } else {
+      ctx.strokeStyle = inChain ? th.cyan : th.line;
+      ctx.globalAlpha = b.aggregated
+        ? (sets ? (inChain ? 0.9 : 0.15) : 0.35)
+        : (dim ? 0.18 : (inChain ? 0.95 : 0.55));
+      ctx.lineWidth = (inChain ? 2.2 : (b.aggregated ? 1.6 : 1.3)) /
+        view.k * fitK;
+    }
     ctx.stroke();
+    ctx.setLineDash([]);
     ctx.globalAlpha = 1;
   });
 
+  /* Cycle 23 knockout concept rule: a concept that is a
+     direct prerequisite of the root or of an affected theorem
+     stays at full strength (it is part of the recorded chain
+     being examined); other concepts dim with the survivors. */
+  var koConceptKeep = {};
+  if (knockoutBR){
+    EDGES.forEach(function(e){
+      if (knockoutEdgeClass(e, knockoutBR) !== 'normal')
+        koConceptKeep[e.to] = true;
+    });
+  }
+  function koNodeAlpha(id, koClass){
+    if (koClass === 'root' || koClass === 'affected') return 1;
+    if (koClass === 'concept') return koConceptKeep[id] ? 1 : 0.65;
+    return 0.65; /* survivor */
+  }
+
   /* 2. node halos + cores (drawn nodes only: collapsed
-     theorems are represented by their pill, step 3b) */
+     theorems are represented by their pill, step 3b).
+     Knockout precedence: while a simulation runs, node alpha
+     is knockout-driven (root/affected 1, survivors 0.65 —
+     never the chain's 0.25) and the descendant colour tint
+     is suppressed so amber affected marking cannot clash. */
   Object.keys(pos).sort().forEach(function(id){
     if (!drawnSet[id]) return;
     var n = pos[id];
@@ -952,21 +1144,25 @@ function draw(){
     var r = coreR[n.kind] || 19;
     var inAnc = sets && sets.anc[id], inDesc = sets && sets.desc[id];
     var dim = sets && id !== selectedId && !inAnc && !inDesc;
-    ctx.globalAlpha = dim ? 0.25 : 1;
+    var koClass = knockoutBR
+      ? knockoutNodeClass(id, knockoutBR, knockoutId, NODES) : null;
+    var baseAlpha = koClass ? koNodeAlpha(id, koClass)
+                            : (dim ? 0.25 : 1);
+    ctx.globalAlpha = baseAlpha;
     if (isThm){
       /* Cycle 20b Q4: cyan is the Established glow. An
          UNDER_CHALLENGE theorem renders amber — halo, ring and
          core — and never cyan. */
       var challenged = (NODES[id] || {}).gate === 'UNDER_CHALLENGE';
       var nodeCol = challenged ? th.amber :
-        (inDesc ? th.desc : th.cyan);
+        (!koClass && inDesc ? th.desc : th.cyan);
       var grad = ctx.createRadialGradient(n.x, n.y, r * 0.4, n.x, n.y, 30);
       grad.addColorStop(0, nodeCol);
       grad.addColorStop(1, 'transparent');
       ctx.globalAlpha *= 0.35;
       ctx.fillStyle = grad;
       ctx.beginPath(); ctx.arc(n.x, n.y, 30, 0, Math.PI * 2); ctx.fill();
-      ctx.globalAlpha = dim ? 0.25 : 1;
+      ctx.globalAlpha = baseAlpha;
       ctx.beginPath(); ctx.arc(n.x, n.y, r, 0, Math.PI * 2);
       ctx.fillStyle = th.bg; ctx.fill();
       ctx.strokeStyle = id === selectedId ? th.ink : nodeCol;
@@ -984,6 +1180,29 @@ function draw(){
       ctx.lineWidth = 1.6 / view.k * fitK;
       ctx.stroke();
     }
+    /* Knockout marking (Cycle 23): the root takes a dashed
+       red ring (theorem circle and concept diamond alike);
+       an affected theorem takes a solid amber ring plus an
+       amber-tinted core. Marking never claims the theorem
+       itself is in doubt — it marks recorded dependence. */
+    if (koClass === 'root'){
+      ctx.globalAlpha = 1;
+      ctx.beginPath(); ctx.arc(n.x, n.y, r + 7, 0, Math.PI * 2);
+      ctx.strokeStyle = th.red;
+      ctx.lineWidth = 2.4 / view.k * fitK;
+      ctx.setLineDash([6 / view.k * fitK, 4 / view.k * fitK]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    } else if (koClass === 'affected'){
+      ctx.globalAlpha = 1;
+      ctx.beginPath(); ctx.arc(n.x, n.y, r + 5, 0, Math.PI * 2);
+      ctx.strokeStyle = th.amber;
+      ctx.lineWidth = 2.2 / view.k * fitK;
+      ctx.stroke();
+      ctx.globalAlpha = 0.55;
+      ctx.beginPath(); ctx.arc(n.x, n.y, r * 0.62, 0, Math.PI * 2);
+      ctx.fillStyle = th.amber; ctx.fill();
+    }
     ctx.globalAlpha = 1;
   });
 
@@ -995,7 +1214,12 @@ function draw(){
     var isThm = n.kind === 'theorem';
     var sets2 = sets;
     var dim = sets2 && id !== selectedId && !sets2.anc[id] && !sets2.desc[id];
-    ctx.globalAlpha = dim ? 0.3 : 1;
+    /* Knockout precedence (Cycle 23): survivor labels sit at
+       0.65, root/affected labels at full strength. */
+    ctx.globalAlpha = knockoutBR
+      ? koNodeAlpha(id, knockoutNodeClass(id, knockoutBR,
+                                          knockoutId, NODES))
+      : (dim ? 0.3 : 1);
     var titleY = n.y + (isThm ? 48 : 30);
     var subY = n.y + (isThm ? 63 : 44);
     var isFocus = id === focusHighlight(focusId, pos, drawnSet);
@@ -1020,13 +1244,23 @@ function draw(){
   pills.forEach(function(p){
     var r = pillRect(p, fonts.title);
     var dimPill = sets && !chainPills[p.field];
-    ctx.globalAlpha = dimPill ? 0.3 : 1;
+    /* Knockout (Cycle 23): a pill holding affected theorems
+       (possible only if the user re-collapses a field during
+       a simulation — setKnockout auto-expands affected
+       fields) takes the amber ring at full strength; other
+       pills dim with the survivors at 0.65. */
+    var pillAffected = !!knockoutBR && (p.ids || []).some(function(id){
+      return knockoutBR.affectedSet[id] !== undefined ||
+        id === knockoutId;
+    });
+    ctx.globalAlpha = knockoutBR ? (pillAffected ? 1 : 0.65)
+                                 : (dimPill ? 0.3 : 1);
     roundRectPath(ctx, r.x0, r.y0, r.w, r.h, r.h / 2);
     ctx.fillStyle = th.bg;
     ctx.fill();
     var hot = hoverPillField === p.field || focusPillField === p.field;
-    ctx.strokeStyle = (hot || (sets && chainPills[p.field]))
-      ? th.cyan : th.silver;
+    ctx.strokeStyle = pillAffected ? th.amber :
+      ((hot || (sets && chainPills[p.field])) ? th.cyan : th.silver);
     ctx.lineWidth = (hot ? 2.4 : 1.8) / view.k * fitK;
     ctx.stroke();
     ctx.font = 'bold ' + fonts.title + 'px sans-serif';
@@ -1152,11 +1386,13 @@ function selectNode(id){
   expandFieldsFor([id]);
   selectedId = id;
   draw();
+  updateKnockoutUI(); /* Simulate button follows the selection */
   cb.selectNode(id);
 }
 function clearSelection(){
   selectedId = null; hoverEdge = null;
   draw();
+  updateKnockoutUI();
   cb.clear();
 }
 
@@ -1256,6 +1492,200 @@ function expandFieldsFor(ids){
   return fields;
 }
 
+/* ---------------- dependency knockout (Cycle 23, Build 1) -----
+   setKnockout(id) simulates removing a node from the recorded
+   graph: it computes the blast radius, auto-expands every
+   field holding the root or an affected theorem (so nothing
+   affected hides behind a pill), selects the root so the
+   inspector and banner agree, and shows the banner. The
+   simulation is independent of selection afterwards:
+   clicking another node changes the inspector only and the
+   knockout stays until Exit/Escape. Escape exits the
+   simulation first; only a second Escape clears selection
+   (existing behaviour preserved — see initPointer). The
+   inspector's "Simulate removal" button (WS-D) calls
+   MathnetGraph.setKnockout(id) directly. */
+function setKnockout(id){
+  var br = blastRadius(id, EDGES, NODES);
+  if (!br) return null;
+  knockoutId = id;
+  knockoutBR = br;
+  expandFieldsFor([id].concat(br.direct, br.indirect));
+  selectNode(id); /* inspector shows the root; draw paints knockout */
+  buildMirror();  /* affected suffixes in mirror labels */
+  updateKnockoutUI();
+  scheduleDraw();
+  return br;
+}
+function clearKnockout(){
+  if (!knockoutId) return false;
+  knockoutId = null;
+  knockoutBR = null;
+  buildMirror();
+  updateKnockoutUI();
+  scheduleDraw();
+  return true;
+}
+function getKnockout(){
+  return knockoutBR; /* {root, direct, indirect, ...} or null */
+}
+
+/* Knockout DOM: #knockout-controls and #knockout-banner are
+   created by JS after the stage (like #graph-clusters; the
+   generator emits no containers). The banner is role=status
+   so screen readers announce the simulation result. */
+function ensureKnockoutEls(){
+  if (!knockoutControlsEl){
+    knockoutControlsEl = document.getElementById('knockout-controls');
+    if (!knockoutControlsEl){
+      knockoutControlsEl = document.createElement('div');
+      knockoutControlsEl.id = 'knockout-controls';
+      knockoutControlsEl.className = 'knockout-controls';
+      knockoutControlsEl.setAttribute('role', 'group');
+      knockoutControlsEl.setAttribute('aria-label',
+        'Dependency knockout simulation');
+      var lab = document.createElement('span');
+      lab.className = 'knockout-controls-label';
+      lab.textContent = 'Dependency knockout:';
+      knockoutControlsEl.appendChild(lab);
+      knockoutSimBtn = document.createElement('button');
+      knockoutSimBtn.type = 'button';
+      knockoutSimBtn.className = 'knockout-btn';
+      knockoutSimBtn.textContent = 'Simulate removal';
+      knockoutSimBtn.setAttribute('aria-pressed', 'false');
+      knockoutSimBtn.addEventListener('click', function(){
+        if (knockoutId && (!selectedId || selectedId === knockoutId)){
+          clearKnockout();
+        } else if (selectedId){
+          setKnockout(selectedId);
+        }
+      });
+      knockoutControlsEl.appendChild(knockoutSimBtn);
+      knockoutHintEl = document.createElement('span');
+      knockoutHintEl.className = 'knockout-hint';
+      knockoutControlsEl.appendChild(knockoutHintEl);
+    }
+  }
+  if (!knockoutBannerEl){
+    knockoutBannerEl = document.getElementById('knockout-banner');
+    if (!knockoutBannerEl){
+      knockoutBannerEl = document.createElement('div');
+      knockoutBannerEl.id = 'knockout-banner';
+      knockoutBannerEl.className = 'knockout-banner';
+      knockoutBannerEl.setAttribute('role', 'status');
+      knockoutBannerEl.setAttribute('aria-live', 'polite');
+      var head = document.createElement('span');
+      head.className = 'knockout-banner-head';
+      head.textContent = 'Dependency knockout — recorded-graph impact';
+      knockoutBannerEl.appendChild(head);
+      knockoutBannerTextEl = document.createElement('span');
+      knockoutBannerTextEl.className = 'knockout-banner-text';
+      knockoutBannerEl.appendChild(knockoutBannerTextEl);
+      knockoutExitBtn = document.createElement('button');
+      knockoutExitBtn.type = 'button';
+      knockoutExitBtn.className = 'knockout-btn knockout-exit';
+      knockoutExitBtn.textContent = 'Exit simulation';
+      knockoutExitBtn.addEventListener('click', function(){
+        clearKnockout();
+        if (knockoutSimBtn) knockoutSimBtn.focus();
+      });
+      knockoutBannerEl.appendChild(knockoutExitBtn);
+    }
+  }
+  /* Re-attach after the clusters bar when detached (same
+     pre-init guard as ensureClustersEl). */
+  if (stage && stage.parentNode){
+    var anchor = (clustersEl && clustersEl.isConnected)
+      ? clustersEl : stage;
+    if (!knockoutControlsEl.isConnected)
+      anchor.parentNode.insertBefore(knockoutControlsEl,
+                                     anchor.nextSibling);
+    if (!knockoutBannerEl.isConnected)
+      knockoutControlsEl.parentNode.insertBefore(knockoutBannerEl,
+        knockoutControlsEl.nextSibling);
+  }
+}
+function updateKnockoutUI(){
+  ensureKnockoutEls();
+  if (!knockoutControlsEl) return;
+  var rootSelected = !!knockoutId && selectedId === knockoutId;
+  if (knockoutSimBtn){
+    knockoutSimBtn.disabled = !selectedId && !knockoutId;
+    knockoutSimBtn.textContent = rootSelected
+      ? 'Exit simulation' : 'Simulate removal';
+    knockoutSimBtn.setAttribute('aria-pressed',
+      knockoutId ? 'true' : 'false');
+    knockoutSimBtn.setAttribute('aria-label', rootSelected
+      ? 'Exit the knockout simulation'
+      : 'Simulate removal of the selected node from the recorded graph');
+  }
+  if (knockoutHintEl){
+    knockoutHintEl.textContent = knockoutId
+      ? 'Simulating removal of ' +
+        ((NODES[knockoutId] || {}).title || knockoutId) +
+        (rootSelected ? '' : ' — select it again to exit, or ' +
+          'select another node and simulate its removal instead.')
+      : (selectedId ? '' : 'Select a node first.');
+  }
+  if (knockoutBannerEl && knockoutBannerTextEl){
+    if (knockoutBR){
+      var br = knockoutBR;
+      var title = (NODES[br.root] || {}).title || br.root;
+      knockoutBannerTextEl.textContent =
+        'Knockout simulation — ' + title +
+        ": in MATHNET's recorded proofs, " + br.affectedCount +
+        ' theorem(s) depend on it (' + br.directCount +
+        ' direct, ' + br.indirectCount + ' indirect); ' +
+        br.survivingCount +
+        ' other theorems remain unaffected. ' +
+        'Independent proof routes outside the recorded chain may still exist.';
+      knockoutBannerEl.hidden = false;
+    } else {
+      knockoutBannerTextEl.textContent = '';
+      knockoutBannerEl.hidden = true;
+    }
+  }
+}
+
+/* Collapse all / expand all (Cycle 23, Build E): one state
+   transition for every field, reusing the per-field
+   collapseSideEffects decisions (selection/hover/focus inside
+   a collapsing field clear rather than going invisible), one
+   mirror+chips rebuild, one draw, and exactly one
+   cb.clusterChange() notification. */
+function setAllFieldsCollapsed(on){
+  var fields = fieldList(pos, NODES, visibleSet).map(function(f){
+    return f.field;
+  });
+  var mustClear = false;
+  if (on){
+    collapsedFields = collapseAllFields(fields);
+    fields.forEach(function(field){
+      var fx = collapseSideEffects(field, selectedId, hoverId,
+                                   focusId, NODES);
+      if (fx.clearHover){ hoverId = null; hoverEdge = null;
+                           hidePreviewCard(); }
+      if (fx.clearFocus) focusId = null;
+      if (fx.clearSelection) mustClear = true;
+    });
+    hoverPillField = null;
+  } else {
+    collapsedFields = {};
+    focusPillField = null;
+    hoverPillField = null;
+  }
+  buildMirror();
+  buildClusterChips();
+  if (mustClear) clearSelection(); else draw();
+  updateKnockoutUI();
+  /* Cycle 23 (Build E): collapse-all/expand-all changes the
+     drawn counts, so the counter refreshes through the same
+     single path. This is the fifth cb.clusterChange() call
+     site (coordinator re-pins the R27 count to 5). */
+  cb.clusterChange();
+  return getCollapsedFields();
+}
+
 /* Legend chips: one toggle button per field. The generator
    emits no cluster container, so graph_v2.js creates
    #graph-clusters once and inserts it directly after the
@@ -1319,10 +1749,45 @@ function buildClusterChips(){
     chipBtns[f.field] = btn;
     el.appendChild(btn);
   });
+  /* Collapse all / expand all (Cycle 23, Build E): one
+     transition for every field. Disabled when the state is
+     already reached; focus survives the rebuild via the
+     pendingChipFocus ids 'collapse-all'/'expand-all' — after
+     a collapse-all the Collapse button disables itself, so
+     focus lands on its sibling instead of being lost. */
+  var fieldsNow = fieldList(pos, NODES, visibleSet).map(function(f){
+    return f.field;
+  });
+  var allState = allCollapsedState(fieldsNow, collapsedFields);
+  allBtns = {};
+  [['collapse-all', 'Collapse all', true, allState.allCollapsed],
+   ['expand-all', 'Expand all', false, allState.noneCollapsed]
+  ].forEach(function(spec){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'cluster-chip cluster-all';
+    b.setAttribute('data-all', spec[2] ? 'collapse' : 'expand');
+    b.setAttribute('aria-label',
+      (spec[2] ? 'Collapse all field clusters'
+               : 'Expand all field clusters'));
+    b.textContent = spec[1];
+    b.disabled = spec[3];
+    b.addEventListener('click', function(){
+      pendingChipFocus = spec[0];
+      setAllFieldsCollapsed(spec[2]);
+    });
+    allBtns[spec[0]] = b;
+    el.appendChild(b);
+  });
   if (pendingChipFocus){
-    var b = chipBtns[pendingChipFocus];
+    var pending = pendingChipFocus;
     pendingChipFocus = null;
-    if (b) b.focus();
+    var target = chipBtns[pending] || allBtns[pending];
+    if (target && target.disabled){
+      target = pending === 'collapse-all'
+        ? allBtns['expand-all'] : allBtns['collapse-all'];
+    }
+    if (target && !target.disabled) target.focus();
   }
 }
 
@@ -1372,9 +1837,20 @@ function buildMirror(){
       btn.className = 'graph-mirror-btn';
       btn.setAttribute('data-node', id);
       var kindWord = pos[id].kind === 'theorem' ? 'Theorem' : 'Concept';
+      /* Knockout (Cycle 23): the mirror announces simulation
+         state — affected theorems carry the suffix, the root
+         is named as the simulated removal. */
+      var koSuffix = '';
+      if (knockoutBR){
+        if (id === knockoutId)
+          koSuffix = ' (knockout simulation root)';
+        else if (knockoutBR.affectedSet[id] !== undefined)
+          koSuffix = ' (affected by knockout simulation)';
+      }
       btn.setAttribute('aria-label',
         kindWord + ': ' + (meta.title || id) + '. ' +
-        (meta.field || meta.sub || '') + '. Press Enter to inspect.');
+        (meta.field || meta.sub || '') + koSuffix +
+        '. Press Enter to inspect.');
       btn.textContent = meta.title || id;
       btn.addEventListener('focus', function(){
         focusId = id;
@@ -1617,7 +2093,8 @@ function initPointer(){
           toggleField(pillDown); /* clean pill click expands */
         } else {
           var eHit = hitTestEdge(visibleEdges(), pos, w, view.k);
-          if (eHit){ selectedId = null; draw(); cb.selectEdge(eHit.ref); }
+          if (eHit){ selectedId = null; draw(); updateKnockoutUI();
+                     cb.selectEdge(eHit.ref); }
           else clearSelection();
         }
       }
@@ -1641,11 +2118,22 @@ function initPointer(){
                      layout, stageSize().w, stageSize().h);
     draw();
   }, { passive: false });
+  /* Escape semantics (Cycle 23): the first Escape exits an
+     active knockout simulation; only with no simulation
+     running does Escape clear the selection (the pre-existing
+     behaviour, preserved). The canvas handler stops
+     propagation when it consumes the key for the knockout,
+     so the document handler cannot also clear the selection
+     on the same press. */
   canvas.addEventListener('keydown', function(e){
-    if (e.key === 'Escape') clearSelection();
+    if (e.key !== 'Escape') return;
+    if (clearKnockout()){ e.stopPropagation(); return; }
+    clearSelection();
   });
   document.addEventListener('keydown', function(e){
-    if (e.key === 'Escape' && (selectedId || hoverEdge)) clearSelection();
+    if (e.key !== 'Escape') return;
+    if (clearKnockout()) return;
+    if (selectedId || hoverEdge) clearSelection();
   });
 }
 
@@ -1712,6 +2200,15 @@ window.MathnetGraph = { init: init, redraw: draw, zoomBy: zoomBy,
   setFieldCollapsed: setFieldCollapsed, toggleField: toggleField,
   getCollapsedFields: getCollapsedFields,
   expandFieldsFor: expandFieldsFor,
+  /* Cycle 23: collapse-all/expand-all + dependency knockout.
+     The inspector's "Simulate removal" button calls
+     setKnockout(id); getKnockout() returns the blast radius
+     object ({root, direct, indirect, affectedSet,
+     affectedCount, directCount, indirectCount,
+     survivingCount, affectedFields, rootKind}) or null. */
+  setAllFieldsCollapsed: setAllFieldsCollapsed,
+  setKnockout: setKnockout, clearKnockout: clearKnockout,
+  getKnockout: getKnockout,
   clusterHiddenCount: clusterHiddenCountNow,
   clusterSummary: clusterSummaryNow,
   pure: PURE };

@@ -1,0 +1,51 @@
+/* MATHNET Cycle 23 (WS-D) — proof route comparator + knockout
+ * button. Coordinator: merge into model/cycle20.css (WS-C owns
+ * that file this cycle; WS-D did not edit it).
+ *
+ * Contrast (WCAG AA, computed from the shipped theme vars;
+ * coordinator extends R24 to cover these pairs):
+ *   .route-badge.verified  dark  #7fe0b2 on #0c1214 = 11.87:1
+ *                          light #166534 on #FFFFFF =  7.13:1
+ *   .route-badge.literature dark  #a9bcc0 on #0c1214 =  9.57:1
+ *                          light #374151 on #FFFFFF = 10.31:1
+ *   .rc-side (teal)        dark  #2dd4bf on #0c1214 = 10.14:1
+ *                          light #0F766E on #FFFFFF =  5.47:1
+ *   .rc-select text        dark  #e9f1f2 on #10181b = 15.69:1
+ *                          light #111827 on #F0EEE8 = 15.29:1
+ *   card body (ink-dim)    dark  #a9bcc0 on #10181b =  9.11:1
+ *                          light #374151 on #F0EEE8 =  8.88:1
+ * Route badges deliberately avoid the .badge.human/.machine/
+ * .repro classes: those encode AI-contribution semantics
+ * (HUMAN-DISCOVERED etc.), not per-route verification. */
+
+/* ---------- route comparator ---------- */
+.route-compare{margin-top:18px;border-top:1px solid var(--line-soft);padding-top:6px}
+.rc-intro{color:var(--ink-dim);font-size:.92rem;margin:0 0 12px;max-width:760px}
+.rc-controls{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 14px}
+.rc-control{display:flex;flex-direction:column;gap:5px;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-dim)}
+.rc-select{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:.92rem;min-height:2.5rem;max-width:100%}
+.rc-select:focus-visible,.knockout-btn:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.rc-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+@media (max-width:760px){.rc-grid{grid-template-columns:1fr}}
+/* The inspector side panel is ~320px wide: stack the cards
+ * there regardless of viewport width. */
+.side-panel .rc-grid{grid-template-columns:1fr}
+.route-card{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--panel);min-width:0}
+.route-card h4{font-family:var(--serif);font-weight:500;font-size:1.12rem;margin:0 0 8px;color:var(--ink)}
+.rc-side{font-family:var(--mono);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);margin:0 0 6px}
+.rc-badge-row{margin:0 0 8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.route-badge{font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;padding:5px 9px;border-radius:999px;border:1px solid var(--line);color:var(--ink-dim)}
+.route-badge.verified{color:var(--green);border-color:var(--green)}
+.route-badge.literature{color:var(--ink-dim);border-color:var(--line)}
+.rc-class{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint)}
+.rc-meta{color:var(--ink-dim);font-size:.9rem;margin:0 0 4px}
+.rc-technique{color:var(--ink-dim);font-size:.9rem;margin:0 0 10px}
+.rc-steps{margin:0 0 4px}
+.rc-mistakes{margin-top:12px}
+.rc-ancestry{color:var(--ink-dim);font-size:.88rem;margin:12px 0 0;overflow-wrap:anywhere}
+.rc-evidence{color:var(--ink-dim);font-size:.88rem;margin:6px 0 0}
+.rc-formal{color:var(--ink-dim);font-size:.88rem;margin:6px 0 0}
+.rc-formal code{color:var(--ink)}
+
+/* ---------- knockout button ---------- */
+.knockout-btn{margin-left:8px}

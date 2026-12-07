@@ -8,9 +8,11 @@ as the template.
 
   python3 build_prototype.py
 
-Writes: generated-prototype-v22.html (next to this file; Cycle 22
-adds Path B + Path C admissions, guided paths B/C with stepping,
-field-cluster graph scaling, and the Cycle 21 polish fixes)
+Writes: generated-prototype-v23.html (next to this file; Cycle 23
+adds the square root of prime + Wave 4 analysis admissions, the
+dependency knockout simulator, the proof route comparator, the
+turnkey independent replay attestation rule, collapse-all /
+expand-all, and the Beginner's Guide Learn section)
 Rules:
   * The model is the source of truth for PROOFS / CONCEPTS / EDGES / POS /
     SHORT_LABEL / LEVELS. The template HTML is never hand-edited.
@@ -146,7 +148,7 @@ _HERE = Path(__file__).resolve().parent
 # so the generator works from ANY working directory.
 MODEL = str(_HERE / "mathnet-model-v1.json")
 TEMPLATE = str((_HERE / "../../../your_files/mathnet-mathematical-intelligence-network/mathnet-mathematical-intelligence-network.html").resolve())
-OUT = "generated-prototype-v22.html"
+OUT = "generated-prototype-v23.html"
 
 m = json.load(open(MODEL))
 html = open(TEMPLATE).read()
@@ -156,6 +158,7 @@ if str(_HERE) not in sys.path:
     sys.path.insert(0, str(_HERE))
 import evidence_layers as _el
 import graph_layout as _graph_layout
+import learn_guide as _lg  # Cycle 23: Beginner's Guide content
 
 _COMP_RUN = json.loads((_HERE / "comp-checks-run.json")
                        .read_text(encoding="utf-8"))
@@ -195,6 +198,11 @@ def _github_url(f):
             f"blob/{_MATHLIB_REV}/{f['mathlib_file']}"
             f"#L{f['mathlib_line']}")
 def _docs_url(f):
+    if f.get("declaration_home") == "mathlib_wanted":
+        # Mathlib's Wanted/ statements (proof_wanted targets)
+        # have no doc-gen4 page; the pinned GitHub permalink
+        # is the only honest link (Cycle 23, Poincaré).
+        return None
     # doc-gen4 serves module pages at SLASH paths for both
     # Mathlib and Init (Lean core) modules — verified live
     # 6 Dec 2026 (Cycle 22 live-fix): the dot form
@@ -485,6 +493,46 @@ def proof_js(t):
         "verification": ai["ai_verification"]["note"],
     }
     contrib = {c["id"]: c["name"] for c in m["contributors"]}
+    # Cycle 23 (WS-D contract): full route records for the
+    # side-by-side comparator — one entry per proof record,
+    # main first then model order. "verified" requires BOTH
+    # the proof record and its formalisation record to be
+    # verified; steps are the model's authored proof[] steps.
+    _fml_by_id = {f["id"]: f for f in m["formal_proofs"]}
+    _records = [r for r in m["proofs"]
+                if r["theorem_id"] == t["id"]]
+    _records.sort(key=lambda r: 0 if r["route_class"] == "main"
+                  else 1)
+    _routes = []
+    for _r in _records:
+        _rf = _fml_by_id.get(_r.get("formalisation"))
+        _rverified = (
+            _r.get("verification_status") == "verified"
+            and _rf is not None
+            and _rf.get("verification_status") == "verified")
+        if isinstance(_r["author"], list):
+            _rauthor = ", ".join(
+                contrib.get(a, a) for a in _r["author"])
+        else:
+            _rauthor = ("Unknown" if _r["author"] == "unknown"
+                        else str(_r["author"]))
+        _routes.append({
+            "proofId": _r["id"],
+            "title": _r["title"],
+            "routeClass": _r["route_class"],
+            "technique": _r["technique"],
+            "author": _rauthor,
+            "date": _r["date"],
+            "verified": _rverified,
+            "steps": _r["proof"],
+            "mistakes": _r["mistakes"] or "",
+            "ancestry": [a["title"]
+                         for a in _r["ancestry_logical"]],
+            "formalId": _r["formalisation"] or None,
+            "evidenceNote": "; ".join(
+                f"{DIM_LABELS[k]}: {v['value']}"
+                for k, v in _r["evidence"].items()),
+        })
     src_titles = {s["id"]: s["title"] for s in m["sources"]}
     # Cycle 10, Gemini Cycle 9 (c) Gap 2: checkTag is derived from
     # the main proof's dimension 3 ("Formal Lean verification"),
@@ -553,7 +601,12 @@ def proof_js(t):
                   "home": _fml.get("declaration_home", "mathlib"),
                   "axioms": _fml.get("axioms_used") or [],
                   "githubUrl": _github_url(_fml),
-                  "docsUrl": _docs_url(_fml)}
+                  "docsUrl": _docs_url(_fml),
+                  "basis": _fml.get("verification_basis",
+                                    "local_pipeline"),
+                  "certification": _fml.get("certification"),
+                  "externalProofUrl": _fml.get(
+                      "external_proof_url")}
     # Cycle 20: six-layer evidence + journey + computation.
     _st = _STATS[t["id"]]
     _layers_js = {}
@@ -647,6 +700,7 @@ def proof_js(t):
         "logical": logical,
         "historical": historical,
         "alternatives": alternatives,
+        "routes": _routes,
         "proofSteps": main["proof"],
         "mistakes": main["mistakes"],
         "aiDetail": ai_detail,
@@ -838,11 +892,17 @@ short = {}
 for t in m["theorems"]:
     if ", by " in t["title"]:
         short[t["legacy_id"]] = t["title"].split(", by ")[0]
+# Cycle 23: recorded short forms for titles too wide for
+# the narrow stage (full title stays on the record).
+short["poincare-conjecture-3d"] = "Poincaré Conjecture (3D)"
 short_js = "var SHORT_LABEL = " + json.dumps(short, ensure_ascii=False) + ";"
 # SHORT_LABEL is a single line — replace that line only (a block patch to the
 # next section header would delete the whole graph-logic section).
-# Idempotent: the v5 export already carries the model-generated form.
-patch_once_idempotent('var SHORT_LABEL = { sum:"Sum of the First n Numbers" };', short_js, "SHORT_LABEL")
+# Cycle 23: the short map can grow (Poincaré), so replace the
+# whole line by regex rather than the v3 template literal.
+_m_short = re.search(r"var SHORT_LABEL = \{[^}]*\};", html)
+assert _m_short, "PATCH FAIL [SHORT_LABEL]: line not found"
+html = html[:_m_short.start()] + short_js + html[_m_short.end():]
 
 # ---- 5b. Cycle 20: Level 4 LEVELS entry (before step 6) ----
 _l4copy = json.loads((_HERE / "level4-copy.json")
@@ -1287,14 +1347,25 @@ _axiom_decls = [_ln.split("axioms", 1)[1].strip()
                 for _ln in _verify_lines
                 if _ln.startswith("#print axioms ")]
 _n_checks = len(_axiom_decls)
-assert _n_checks == _n_formal, (
+# Cycle 23: community-certified formal proofs (RH) are not
+# in VerifyClassics.lean — the local file covers local-basis
+# formal proofs only (T14/T20 guard the partition).
+_local_formal = [f for f in m["formal_proofs"]
+                 if f.get("verification_basis")
+                 != "community_certification"]
+assert _n_checks == len(_local_formal), (
     f"VerifyClassics.lean has {_n_checks} #print-axioms declarations "
-    f"but the model has {_n_formal} formal proofs — file and model "
-    "disagree (one example may carry two declarations, e.g. the "
-    "Rational Root conjunction)")
-_decl_names = [f["mathlib_declaration"] for f in m["formal_proofs"]]
+    f"but the model has {len(_local_formal)} local formal proofs — "
+    "file and model disagree (one example may carry two "
+    "declarations, e.g. the Rational Root conjunction)")
+_decl_names = [f["mathlib_declaration"] for f in _local_formal]
 for _d in _decl_names:
-    assert any(_d in _ex for _ex in _examples), (
+    # Dot notation (hp.irrational_sqrt for
+    # Nat.Prime.irrational_sqrt) resolves to the same
+    # declaration — the kernel type-check is the authority;
+    # accept the dotted suffix form.
+    _suffix = "." + _d.rsplit(".", 1)[-1]
+    assert any(_d in _ex or _suffix in _ex for _ex in _examples), (
         f"formal proof declaration {_d} not found in VerifyClassics.lean")
 # Axiom audit, from the latest run record (same source as the footer).
 _axioms = _latest.get("verifyclassics", {}).get("axioms", {})
@@ -3176,7 +3247,7 @@ patch_block(r'<h3 class="block">How to read the checking labels</h3>',
             _labels20, "C20-LABELS")
 
 # 21.4 Graph JS replacement.
-_layout = _graph_layout.compute_layout(m)
+_layout = _graph_layout.compute_layout_cached(m)
 _layout_js = json.dumps(_layout, ensure_ascii=False)
 _graph_js = (_HERE / "graph_v2.js").read_text(encoding="utf-8")
 patch_block(r"/\* =+ GRAPH =+ \*/",
@@ -3286,7 +3357,11 @@ for _t in m["theorems"]:
     for _f in _fs:
         _ax = _f.get("axioms_used") or []
         _ax_txt = (", ".join(_ax) if _ax else "none (zero-axiom)")
-        _state = ("Zero-axiom constructive" if not _ax
+        _state = ("Community-certified (not type-checked "
+                  "locally — see record)"
+                  if _f.get("verification_basis")
+                  == "community_certification"
+                  else "Zero-axiom constructive" if not _ax
                   else "Lean verified")
         _runs = [v for v in m["verification_runs"]
                  if v.get("formal_proof_id") == _f["id"]]
@@ -3638,6 +3713,80 @@ patch_once('<div id="levels"></div>',
            '<h3 class="block">Maturity ladder — Levels 1 to 4</h3>\n'
            '    <div id="levels"></div>',
            "C21-LADDER-HEADING")
+
+# 23.1 Learn — the Beginner's Guide (Cycle 23). Content and
+# rendering live in learn_guide.py (WS-E verified every claim
+# against the model/app; R28c guards symbol coverage, theorem
+# links and the truth bar). The section sits after Journey;
+# theorem buttons carry data-learn-goto="<MN-THM id>" and are
+# wired to openDetail with origin 'learn'.
+patch_once("m = /^#view=(universe|explore|journey|lean|lab|ai|contribute)$/i.exec(h);",
+           "m = /^#view=(universe|explore|journey|learn|lean|lab|ai|contribute)$/i.exec(h);",
+           "C23-HASH-LEARN")
+patch_once('data-view="journey">Proof Journey · Levels 0–4</button>',
+           'data-view="journey">Proof Journey · Levels 0–4</button>\n'
+           '    <button class="tab" role="tab" '
+           'aria-selected="false" data-view="learn">Learn</button>',
+           "C23-NAV-LEARN")
+_learn_stats = {
+    "theorem_count": len(m["theorems"]),
+    "established_count": _EST_COUNT,
+    "l4_present": sum(
+        1 for _s23 in _STATS.values()
+        if _s23["layers"]["L4"]["status"] == "present"),
+    "l4_absent": sum(
+        1 for _s23 in _STATS.values()
+        if _s23["layers"]["L4"]["status"] != "present"),
+    "lab_count": len(_lab_items),
+    "guided_path_count": len(m["guided_paths"]),
+    "mean_depth": _MEAN_DEPTH,
+    "mean_strength": _MEAN_STRENGTH,
+}
+_learn_html = _lg.render_learn_html(None, _learn_stats)
+patch_once("<!-- ============ LEAN ============ -->",
+           "<!-- ============ LEARN ============ -->\n"
+           '  <section class="view" id="view-learn" '
+           'aria-label="Learn — the Beginner\'s Guide">\n'
+           + _learn_html
+           + "\n  </section>\n"
+           "  <!-- ============ LEAN ============ -->",
+           "C23-LEARN-SECTION")
+patch_once("  var backLabel = detailOrigin === 'graph' ? '← Back to Graph'\n"
+           "    : (detailOrigin === 'journey' ? '← Back to Proof Journey'\n"
+           "      : '← Back to Explore');",
+           "  var backLabel = detailOrigin === 'graph' ? '← Back to Graph'\n"
+           "    : (detailOrigin === 'journey' ? '← Back to Proof Journey'\n"
+           "      : (detailOrigin === 'learn' ? '← Back to Learn'\n"
+           "        : (detailOrigin === 'lean' ? '← Back to Lean Verification Centre'\n"
+           "          : '← Back to Explore')));",
+           "C23-BACK-LABELS")
+patch_once("/* ================= CYCLE 19 INTEGRATION: LAB FILTERS + COPY ================= */",
+           "/* ================= CYCLE 23: LEARN WIRING ================= */\n"
+           "document.querySelectorAll('[data-learn-goto]').forEach(function(b){\n"
+           "  b.addEventListener('click', function(){\n"
+           "    var ref = b.getAttribute('data-learn-goto');\n"
+           "    var pid = resolveProofRef(ref, PROOFS);\n"
+           "    if (pid) openDetail(pid, 'learn');\n"
+           "  });\n"
+           "});\n"
+           "document.querySelectorAll('[data-learn-view]').forEach(function(b){\n"
+           "  b.addEventListener('click', function(){\n"
+           "    showView(b.getAttribute('data-learn-view'));\n"
+           "  });\n"
+           "});\n"
+           "/* In-page Learn contents anchors must not hit the\n"
+           "   hash router (parseHash would fall back to the\n"
+           "   Universe view): intercept and scroll locally. */\n"
+           "document.querySelectorAll('.learn-nav a[href^=\"#learn-\"]').forEach(function(a){\n"
+           "  a.addEventListener('click', function(ev){\n"
+           "    ev.preventDefault();\n"
+           "    var el = document.getElementById(a.getAttribute('href').slice(1));\n"
+           "    if (el){ el.scrollIntoView(); el.setAttribute('tabindex','-1'); el.focus({preventScroll:true}); }\n"
+           "  });\n"
+           "});\n"
+           "\n"
+           "/* ================= CYCLE 19 INTEGRATION: LAB FILTERS + COPY ================= */",
+           "C23-LEARN-WIRING")
 
 open(_HERE / (OUT + ".tmp"), "w").write(html)
 print(f"WROTE {OUT}.tmp ({len(html.encode('utf-8'))} bytes; {len(html)} chars)")

@@ -1,7 +1,7 @@
 {
   "script": "model/run_comp_checks.py",
-  "script_sha256": "e108ce653a59f3aba6886373f9336d5fc4cd7622d862b3e5834058145ad974cb",
-  "run_utc": "2026-12-06T19:57:00Z",
+  "script_sha256": "f711df2b817cab0b0c95c4d45274cf63919b6de64bd45a3a7a720880ea6d13c3",
+  "run_utc": "2026-12-06T22:55:58Z",
   "python_version": "3.12.3",
   "results": {
     "MN-THM-000001": {
@@ -159,6 +159,54 @@
       "summary": "Extracted convergent and monotone subsequences from bounded example sequences with exact fractions: the even terms of (−1)ⁿ + 1/(n+1) close in on 1 with an exact 1/(2k+1) error, the peak argument produced monotone subsequences from two test sequences, and 1 − 1/(n+1) climbs to its least upper bound 1.",
       "detail": "(a) x_n=(-1)^n+1/(n+1), n=0..99: |x_n|<=2 exactly; even subsequence |x_{2k}-1|==1/(2k+1) exactly with tail bounds |x_{2k}-1|<=1/(2K+1) for k>=K verified exactly; odd subsequence |x_{2k+1}+1|==1/(2k+2). (b) Peak-argument extraction (peaks form a non-increasing subsequence; the greedy smallest-larger walk from a non-peak forms a strictly increasing one), indices strictly increasing and values monotone verified exactly: seq1 ((7n)%11)/3 - 1/(n+1): 4 peaks (non-increasing subsequence), greedy strictly-increasing subsequence of length 20, all terms within [-1, 1907/573]; seq2 fixed-seed pseudo-random: 10 peaks (non-increasing subsequence), greedy strictly-increasing subsequence of length 9, all terms within [-999/200, 5]. (c) x_n=1-1/(n+1): strictly increasing, bounded by 1, |x_n-1|==1/(n+1) exactly; sup=1 instance property (1 an upper bound; 1-1/N beaten by x_N); eps-tail thresholds verified for eps=1/k, k=1..50.",
       "note": "Exact rational arithmetic (Fractions, no rounding). Finite computation exercises the peak-argument extraction algorithm and exact convergence bounds on instances; it does not verify the infinitary statement (every bounded sequence has a convergent subsequence), which rests on L1-L3. Instance test — not a proof."
+    },
+    "MN-THM-000027": {
+      "status": "pass",
+      "summary": "For each of the primes 2, 3, 5, 7, 11 and 13, checked every denominator up to 2,000: no fraction with that denominator squares to the prime.",
+      "detail": "Exact-integer search: for p in [2, 3, 5, 7, 11, 13] (each verified prime by trial division) and every b in 1..2000, p*b^2 is not a perfect square (math.isqrt exact test; 12,000 (p,b) pairs), so no a/b with b <= 2000 satisfies a^2 = p*b^2. Independent cross-check by the direct a-loop for b <= 50 (19,211 (a,b) pairs): a^2 != p*b^2 throughout. Control: 4*1^2 = 2^2 is correctly recognised as a square, so the test discriminates.",
+      "note": "Exact arithmetic (integers, no rounding). Irrationality itself is not finitely testable; L5 verifies exhaustively that no fraction with denominator <= 2,000 squares to any of the primes 2, 3, 5, 7, 11, 13, by two independent exact methods. Instance test — not a proof."
+    },
+    "MN-THM-000028": {
+      "status": "pass",
+      "summary": "On f(x) = x² − 3x + 2 over [1, 2] both endpoints are 0 and the derivative 2x − 3 is exactly 0 at c = 3/2, strictly inside the interval; a cubic instance g(x) = x³ − 3x on [−1, 2] has its interior stationary point at c = 1.",
+      "detail": "Exact Fractions throughout. f(1)=f(2)=0 exactly; derivative formula certified by the exact expansion f(x+h)-f(x) = h(2x-3) + h^2 on a rational grid (x=k/7, four h values), so 2x-3 is the exact linear coefficient. c=3/2: 1<3/2<2 and 2*(3/2)-3=0 exactly, f(3/2)=-1/4; f' strictly increasing on the grid (exact slope 2), so c is unique. Second instance g(x)=x^3-3x on [-1,2]: g(-1)=g(2)=2, exact expansion with g'(x)=3x^2-3, interior root c=1 (g'(1)=0); the other root c=-1 is the endpoint and is correctly excluded. Control: f'(4/3)=-1/3 != 0, so a wrong claimed root fails.",
+      "note": "Exact rational arithmetic (Fractions, no rounding). Stationary points verified exactly on polynomial instances with derivative formulas certified by exact h-expansions; the theorem for all differentiable functions rests on L1-L3 (extreme values + Fermat's interior-extremum argument). Finite instance test — not a proof."
+    },
+    "MN-THM-000029": {
+      "status": "pass",
+      "summary": "Three exact instances: x² on [1, 3] has slope 4 matched by derivative 2c at c = 2; x² on [−1, 2] has slope 1 matched at c = 1/2; x³ − 3x on [−1, 2] has slope 0 matched at c = 1.",
+      "detail": "Exact Fractions throughout; derivative formulas certified by exact h-expansions on a rational grid as in the Rolle check. f(x)=x^2 on [1,3]: slope=(9-1)/(3-1)=4, c=2, f'(c)=4 exactly; f(x)=x^2 on [-1,2]: slope=(4-1)/(2--1)=1, c=1/2, f'(c)=1 exactly; f(x)=x^3-3x on [-1,2]: slope=(2-2)/(2--1)=0, c=1, f'(c)=0 exactly. Control: claiming c=5/2 on the first instance gives 2c=5 != 4 and fails.",
+      "note": "Exact rational arithmetic (Fractions, no rounding). Slope-equality points verified exactly on polynomial instances; the theorem for all continuous/differentiable functions rests on L1-L3 via Rolle's theorem. Finite instance test — not a proof."
+    },
+    "MN-THM-000030": {
+      "status": "pass",
+      "summary": "With gₙ = 1 − 1/n, hₙ = 1 + 1/n and fₙ = (n² + n + 1)/(n² + 2n), the squeeze gₙ ≤ fₙ ≤ hₙ held exactly for every n up to 500 and |fₙ − 1| = (n−1)/(n(n+2)) ≤ 1/n, so fₙ is forced to 1 with the outer sequences.",
+      "detail": "Exact Fractions for n=1..500: g_n<=f_n<=h_n exactly; |g_n-1|=|h_n-1|=1/n exactly; |f_n-1|=(n-1)/(n(n+2))<=1/n exactly. Tail form verified: for eps=1/k (k=1..50), |f_n-1|<eps for every n>=k up to 500. Controls: 1+2/n exceeds h_n by exactly 1/n (the wrong variant fails the upper bound); at n=2 the squeeze is strict (1/2 < 7/8 < 3/2). Note: the candidate f_n=(n^2+3)/(n^2+2n) sometimes suggested for this instance violates g_n<=f_n for n>=6 (at n=10, f_n=103/120 < g_n=9/10) and was rejected by this exact check in favour of the f_n above.",
+      "note": "Exact rational arithmetic (Fractions, no rounding). Squeeze inequalities and exact tail bounds verified for n=1..500 on one sequence triple; convergence for all sequences rests on L1-L3. Finite instance test — not a proof."
+    },
+    "MN-THM-000031": {
+      "status": "pass",
+      "summary": "f(x) = x² − 4x + 3 on [0, 5] attains its minimum −1 at x = 2 and its maximum 8 at the endpoint x = 5, certified by the exact factorisations f(x) + 1 = (x − 2)² and 8 − f(x) = (5 − x)(x + 1).",
+      "detail": "Exact Fractions. Completing the square: f(x)=(x-2)^2-1 identically (verified on the tenths grid 0..5 and by coefficient expansion), so f(x)>=-1 everywhere with equality only at x=2, f(2)=-1. Maximum: 8-f(x)=(5-x)(x+1)>=0 exactly on [0,5] (factor signs verified on a finer grid with outside controls), equality only at x=5, f(5)=8; f(0)=3. Grid minimiser/maximiser unique. Controls: claiming minimum -2 fails attainment (f(2)=-1); claiming maximum 3 fails since f(5)=8.",
+      "note": "Exact rational arithmetic (Fractions, no rounding). Extrema on one polynomial instance certified by exact factorisations whose sign arguments cover the whole interval; attainment for all continuous functions on compact sets rests on L1-L3 (completeness). Finite instance test — not a proof."
+    },
+    "MN-THM-000032": {
+      "status": "not_applicable",
+      "summary": "Not applicable — the Riemann Hypothesis quantifies over all nontrivial zeros of ζ in ℂ, so no finite computation can instance-check it. Coverage comes from L1 (literature), L2 (architecture of the formal proof), L3 (community-certified formal proof) and L4 (independent machine re-verification).",
+      "detail": "RH quantifies universally over all nontrivial zeros of ζ in ℂ. No exact finite instance procedure exists: zero locations are not exactly decidable quantities, numerical zero verification is interval arithmetic rather than exact arithmetic, and verifying finitely many zeros verifies a different (finite) statement. Finite checks of equivalent statements (Robin's inequality instances, Schoenfeld's bound at sampled x) instance those theorems, not RH's statement, and are recorded under those theorems when admitted. Coverage is L1 + L2 (architecture) + L3 (community certification) + L4 (machine re-verification).",
+      "note": "Not applicable in principle: universal statement over infinitely many complex zeros with no exact finite instance test (cf. Cantor MN-THM-000013). Allowlisted for MN-THM-000032 in T16/R19 and evidence_layers.py."
+    },
+    "MN-THM-000033": {
+      "status": "pass",
+      "summary": "Exact bounded searches: no solutions for n=3 (c≤100), n=4 (c≤50), n=5 (c≤30); near miss 6³+8³=728 vs 9³=729; n=2 witnesses mark the boundary.",
+      "detail": "Exact integer arithmetic. Exhaustive searches with 1≤a≤b<c: n=3, c≤100 — no solutions; n=4, c≤50 — no solutions; n=5, c≤30 — no solutions. Near miss: 6³+8³=728, 9³=729 (difference 1). Wrong-variant exclusions: 3³+4³=91≠125=5³; no solution with n≥3 and a,b,c≤10 (inside the n=3 search). Boundary witnesses (n=2 has solutions): (3,4,5), (6,8,10), (5,12,13), (9,12,15), (8,15,17). Modular instance facts: cubes mod 9 ∈ {0,1,8}; fourth powers mod 16 ∈ {0,1}. Contrast: 1729 = 1³+12³ = 9³+10³. Instances only, never the universal statement.",
+      "note": "Exact integer arithmetic (no rounding). Bounded exhaustive searches (n=3 c≤100, n=4 c≤50, n=5 c≤30) plus near-miss, boundary-witness and modular instance facts; the theorem for all n≥3 rests on L1-L3 (Wiles; community-certified formalisation). Finite instance test — not a proof."
+    },
+    "MN-THM-000034": {
+      "status": "not_applicable",
+      "summary": "Not applicable — the statement quantifies over arbitrary closed simply connected 3-manifolds, so no finite computation can instance-check it. Coverage comes from L1 (Perelman; Kleiner–Lott; Morgan–Tian), L2 (structured Ricci-flow proof), L3 (community-certified formal proofs) and L4 (independent machine re-verification).",
+      "detail": "The statement quantifies over arbitrary closed simply connected 3-manifolds. No exact finite instance procedure decides homeomorphism to S³ for arbitrary manifolds in MATHNET's comp-check sense; checking finitely many triangulations verifies a different (finite) statement. Finite object checks (triangulated S³ homology, Poincaré homology sphere group, Ricci flow on round S³) instance specific finite complexes, not the universal claim.",
+      "note": "Not applicable in principle: universal statement over arbitrary closed simply connected 3-manifolds with no exact finite instance test in MATHNET's comp-check sense (cf. Cantor MN-THM-000013). Allowlisted for MN-THM-000034 in T16/R19 and evidence_layers.py."
     }
   }
 }

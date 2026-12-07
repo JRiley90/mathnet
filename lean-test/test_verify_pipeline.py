@@ -137,6 +137,38 @@ class TestParseAxioms(unittest.TestCase):
             "Classical.choice, Quot.sound]\n"
             "'tendsto_subseq_of_bounded' depends on axioms: "
             "[propext,\nClassical.choice, Quot.sound]\n"
+            # Cycle 23: fixture values for the ten Wave 4
+            # declarations — the axiom sets observed in
+            # the Cycle 23 direct type-check (6 Dec 2026,
+            # exit 0; cycle23-work/coordinator/
+            # direct-lean-run23.txt): all ten depend on
+            # exactly the full standard set, matching the
+            # explicit VERIFY_MAX_AXIOMS bounds
+            # (parser-fixture convention as above; the
+            # production gate is the <= rule).
+            "'Nat.Prime.irrational_sqrt' depends on axioms: "
+            "[propext, Classical.choice, Quot.sound]\n"
+            "'irrational_sqrt_natCast_iff' depends on "
+            "axioms: [propext, Classical.choice, "
+            "Quot.sound]\n"
+            "'exists_hasDerivAt_eq_zero' depends on axioms: "
+            "[propext,\nClassical.choice, Quot.sound]\n"
+            "'exists_deriv_eq_zero' depends on axioms: "
+            "[propext, Classical.choice, Quot.sound]\n"
+            "'exists_hasDerivAt_eq_slope' depends on axioms: "
+            "[propext,\nClassical.choice, Quot.sound]\n"
+            "'exists_deriv_eq_slope' depends on axioms: "
+            "[propext, Classical.choice, Quot.sound]\n"
+            "'tendsto_of_tendsto_of_tendsto_of_le_of_le' "
+            "depends on axioms: [propext,\nClassical.choice, "
+            "Quot.sound]\n"
+            "'tendsto_of_tendsto_of_tendsto_of_le_of_le'' "
+            "depends on axioms: [propext, Classical.choice, "
+            "Quot.sound]\n"
+            "'IsCompact.exists_isMaxOn' depends on axioms: "
+            "[propext, Classical.choice, Quot.sound]\n"
+            "'IsCompact.exists_isMinOn' depends on axioms: "
+            "[propext,\nClassical.choice, Quot.sound]\n"
         )
         result = parse_axioms(out)
         self.assertEqual(set(result), set(EXPECTED_DECLS))
@@ -470,7 +502,7 @@ class TestPerDeclMaxAxiomGate(unittest.TestCase):
         # in the Cycle 20 direct type-check (6 Dec 2026, exit 0).
         # The two declarations below the full standard set are
         # the load-bearing cases.
-        self.assertEqual(len(EXPECTED_DECLS), 30)
+        self.assertEqual(len(EXPECTED_DECLS), 40)
         self.assertEqual(
             VERIFY_MAX_AXIOMS["Function.cantor_surjective"], [])
         self.assertEqual(
@@ -675,6 +707,69 @@ class TestPerDeclMaxAxiomGate(unittest.TestCase):
             self.assertNotIn("Nat.find_spec", max_map)
         finally:
             VERIFY_MAX_AXIOMS["Nat.find_spec"] = saved
+
+    def test_cycle23_bounds_match_observed_axioms(self):
+        # Cycle 23 (Wave 4 analysis): the ten new
+        # declarations carry explicit bounds equal to the
+        # axiom sets observed in the Cycle 23 direct
+        # type-check (6 Dec 2026, exit 0;
+        # cycle23-work/coordinator/direct-lean-run23.txt):
+        # all ten observed at exactly the full standard
+        # set [propext, Classical.choice, Quot.sound], so
+        # no sub-full-set creep test is needed (the
+        # sorryAx/missing-bound control below covers the
+        # full-set creep case).
+        cycle23 = ("Nat.Prime.irrational_sqrt",
+                   "irrational_sqrt_natCast_iff",
+                   "exists_hasDerivAt_eq_zero",
+                   "exists_deriv_eq_zero",
+                   "exists_hasDerivAt_eq_slope",
+                   "exists_deriv_eq_slope",
+                   "tendsto_of_tendsto_of_tendsto_of_le_of_le",
+                   "tendsto_of_tendsto_of_tendsto_of_le_of_le'",
+                   "IsCompact.exists_isMaxOn",
+                   "IsCompact.exists_isMinOn")
+        for decl in cycle23:
+            self.assertIn(decl, EXPECTED_DECLS)
+            self.assertEqual(set(VERIFY_MAX_AXIOMS[decl]),
+                             set(ALLOWED_AXIOMS),
+                             f"{decl}: bound != observed full set")
+        # The observed map (bounds themselves) passes the gate.
+        observed = {decl: list(VERIFY_MAX_AXIOMS[decl])
+                    for decl in EXPECTED_DECLS}
+        ok, violations = test_axioms_within_max(
+            observed, VERIFY_MAX_AXIOMS)
+        self.assertTrue(ok, f"observed axioms violate bounds: {violations}")
+
+    def test_cycle23_axiom_creep_fails_tightened_gate(self):
+        # Creep control for a Cycle 23 bound: because the
+        # bound is the full standard set, creep means an
+        # axiom OUTSIDE the allowed set — parse_axioms
+        # rejects it before the gate (sorryAx / custom
+        # axioms), and a removed bound entry must be
+        # reported missing by explicit_max_bounds (no
+        # silent full-set default). Mirrors the Wave 3
+        # control. If any Cycle 23 declaration is observed
+        # below the full set, add a Classical.choice
+        # creep test for it here.
+        ax_map = {decl: ["propext", "Classical.choice", "Quot.sound"]
+                  for decl in EXPECTED_DECLS}
+        ax_map["exists_hasDerivAt_eq_zero"] = ["propext", "sorryAx"]
+        with self.assertRaises(ValueError):
+            parse_axioms(full_output(ax_map))
+        saved = VERIFY_MAX_AXIOMS.pop(
+            "tendsto_of_tendsto_of_tendsto_of_le_of_le")
+        try:
+            max_map, missing = explicit_max_bounds(EXPECTED_DECLS)
+            self.assertEqual(
+                missing,
+                ["tendsto_of_tendsto_of_tendsto_of_le_of_le"])
+            self.assertNotIn(
+                "tendsto_of_tendsto_of_tendsto_of_le_of_le",
+                max_map)
+        finally:
+            VERIFY_MAX_AXIOMS[
+                "tendsto_of_tendsto_of_tendsto_of_le_of_le"] = saved
 
     def test_dropping_an_axiom_still_passes_tightened_gate(self):
         # The gate is <=, not equality: a future constructive

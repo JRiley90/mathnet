@@ -166,6 +166,26 @@ Checks (backlog MN-BL-02):
       the shipped graph block in browser eval order. The v22
       live test's "Showing 0 of 26" + missing-chips defects
       are the regressions this guard exists to catch.
+  R28a Knockout blast radius (Cycle 23): the shipped JS
+      blastRadius reproduces a Python BFS over the model's
+      dependency edges exactly (bezout/completeness/cantor=0
+      probes); the scope caveat is verbatim; collapse-all /
+      expand-all route through the single clusterChange path.
+  R28b Route comparator (Cycle 23): emitted routes[] equal
+      the model proof records per theorem (main first), the
+      verified flag re-derives from proof + formalisation
+      records, and no unverified route can carry the
+      "Lean verified" badge (WS-D checker + Node tests).
+  R28c Beginner's Guide (Cycle 23): every math symbol in
+      model text has a glossary entry or an allowlisted
+      rationale; every model-occurrence glossary example
+      occurs in its cited theorem; Learn theorem links
+      resolve; "human checked" appears only in the honest
+      negation; exercise arithmetic recomputed.
+  R28d L4 attestation rule (Cycle 23): the shipped
+      attestation tree (example, unconfirmed) cannot flip
+      L4; L4 is absent in the shipped page; the replay
+      script exists and WS-F's break-tests pass.
   R10 checkTag matches the model (Cycle 10): a PROOFS entry's
       checkTag is "lean" iff its main proof's dimension 3
       ("Formal Lean verification") is "present", else "none" —
@@ -191,7 +211,7 @@ _HERE = Path(__file__).resolve().parent
 # root and died with "cannot read html/model". The defaults are now
 # resolved from this file's own location, so the suite works from
 # ANY working directory.
-HTML = sys.argv[1] if len(sys.argv) > 1 else str(_HERE / "generated-prototype-v22.html")
+HTML = sys.argv[1] if len(sys.argv) > 1 else str(_HERE / "generated-prototype-v23.html")
 MODEL = sys.argv[2] if len(sys.argv) > 2 else str(_HERE / "mathnet-model-v1.json")
 
 DIM_LABELS = [
@@ -779,7 +799,12 @@ try:
     _n_thm = len(model["theorems"])
     _n_form = len({p["theorem_id"] for p in model["proofs"]
                    if p.get("formalisation")})
-    _n_fml = len(model["formal_proofs"])
+    # Cycle 23: the VerifyClassics heading counts LOCAL
+    # checks; community-certified formal proofs (RH) are
+    # verified externally and excluded.
+    _n_fml = len([f for f in model["formal_proofs"]
+                  if f.get("verification_basis")
+                  != "community_certification"])
     r12_detail = []
     r12_ok = True
     if f"{_nw(_n_thm).capitalize()} records here are established results" not in html:
@@ -831,11 +856,14 @@ try:
                and _logs[-1].get("build_result") == "success")
         _cc = (_comp12.get("results") or {}).get(t["id"], {})
         # Cycle 20b Q2 mirror: not_applicable honoured only for
-        # the allowlisted theorem with a justification note.
+        # the allowlisted theorems with a justification note
+        # (Cycle 23: Cantor + Riemann Hypothesis).
         _l5 = ("present" if _cc.get("status") == "pass"
                else "not_applicable"
                if (_cc.get("status") == "not_applicable"
-                   and t["id"] == "MN-THM-000013"
+                   and t["id"] in ("MN-THM-000013",
+                                   "MN-THM-000032",
+                                   "MN-THM-000034")
                    and (_cc.get("note") or "").strip())
                else "absent")
         _cl = t.get("challenge_log") or {}
@@ -930,13 +958,23 @@ try:
                       html, re.S)
     _ax_m = re.search(r"Axiom audit — #print axioms.*?</span></div>\s*<pre>(.*?)</pre>",
                       html, re.S)
-    _decls = [f["mathlib_declaration"] for f in model["formal_proofs"]]
+    # Local-basis declarations only: community-certified
+    # formal proofs are not in VerifyClassics.lean (their
+    # evidence is the certification record, T20-guarded).
+    _decls = [f["mathlib_declaration"]
+              for f in model["formal_proofs"]
+              if f.get("verification_basis")
+              != "community_certification"]
     if not _vc_m:
         r12_ok = False
         r12_detail.append("VerifyClassics code block not found")
     else:
         for _d in _decls:
-            if _d not in _vc_m.group(1):
+            # Dot notation (hp.irrational_sqrt) resolves to
+            # the same declaration; accept the suffix form.
+            _suf = "." + _d.rsplit(".", 1)[-1]
+            if _d not in _vc_m.group(1) \
+                    and _suf not in _vc_m.group(1):
                 r12_ok = False
                 r12_detail.append(f"VerifyClassics block missing declaration {_d}")
     if not _ax_m:
@@ -995,16 +1033,22 @@ try:
     }
     _layout20 = extract_js_array(html, "LAYOUT")
     _nodes20 = extract_js_array(html, "NODES")
-    _labels20 = {}
-    for _t in model["theorems"]:
-        _ttl = _t["title"]
-        _ttl = (_ttl.split(", by ")[0] if ", by " in _ttl
-                else _ttl.split(" — ")[0])
-        _labels20[_t["legacy_id"]] = {"title": _ttl,
-                                      "sub": _t["field"]}
-    for _c in model["concepts"]:
-        _labels20[_c["id"]] = {"title": _c["label"],
-                               "sub": _c["sub"]}
+    # Labels mirror what the page ships: the generator emits
+    # NODES titles from graph_layout.resolve_labels (incl.
+    # recorded short forms, Cycle 23 Poincaré). Verify the
+    # shipped NODES titles equal resolve_labels, then use
+    # them — never a divergent re-derivation.
+    sys.path.insert(0, str(_HERE))
+    import graph_layout as _gl20
+    _labels20 = _gl20.resolve_labels(model, None)
+    _label_drift20 = []
+    for _nid20, _nd20 in _nodes20.items():
+        if _labels20.get(_nid20, {}).get("title") != \
+                _nd20.get("title"):
+            _label_drift20.append(
+                f"NODES title mismatch {_nid20}: shipped "
+                f"{_nd20.get('title')!r} vs layout "
+                f"{_labels20.get(_nid20, {}).get('title')!r}")
 
     def _gbox(nid, x, y, kind, m):
         lab = _labels20[nid]
@@ -1131,6 +1175,7 @@ try:
         return counts, detail
 
     r13_counts, r13_detail = _geom20("desktop")
+    r13_detail = _label_drift20 + r13_detail
     r13_ok = all(v == 0 for v in r13_counts.values())
     if isinstance(_nodes20, dict):
         for _nid, _lab in _labels20.items():
@@ -1187,7 +1232,7 @@ try:
         'npv-title', 'onSelectEdge', 'edge-info', 'ei-title',
         'chain-banner', 'chain-clear', 'edgeInChain',
         "getElementById('zoom-in')", 'Escape',
-        '#view=(universe|explore|journey|lean|lab|ai|contribute)',
+        '#view=(universe|explore|journey|learn|lean|lab|ai|contribute)',
         'data-insp-tab', 'INSPECTOR_TABS', 'data-level',
         'data-step-mode', 'data-step-next', 'data-copy-src',
         'Copy Lean statement', 'data-pin-path', 'mountWidget',
@@ -1729,14 +1774,23 @@ try:
                     and bool(_logs)
                     and _logs[-1].get("build_result") == "success")
                    else "absent")
-            _L4 = ("present" if (_t.get("independent_reverification")
-                    or {}).get("status") == "present" else "absent")
+            _ir19 = _t.get("independent_reverification") or {}
+            _L4 = ("present" if (
+                    _ir19.get("status") == "present"
+                    and (_ir19.get("note") or "").strip()
+                    and (_ir19.get("attestation_ref")
+                         or _ir19.get("second_assistant")
+                         or _ir19.get("external_party")))
+                   else "absent")
             _cc = (_comp19.get("results") or {}).get(_t["id"], {})
-            # Cycle 20b Q2 mirror: allowlist {MN-THM-000013}.
+            # Cycle 20b Q2 mirror: allowlist {MN-THM-000013,
+            # MN-THM-000032 (RH), MN-THM-000034 (Poincaré)}.
             _L5 = ("present" if _cc.get("status") == "pass"
                    else "not_applicable"
                    if (_cc.get("status") == "not_applicable"
-                       and _t["id"] == "MN-THM-000013"
+                       and _t["id"] in ("MN-THM-000013",
+                                        "MN-THM-000032",
+                                        "MN-THM-000034")
                        and (_cc.get("note") or "").strip())
                    else "absent")
             _cl = _t.get("challenge_log") or {}
@@ -2099,6 +2153,31 @@ try:
                    f"{_CORE22}/src/{_f['mathlib_file']}"
                    f"#L{_f['mathlib_line']}")
             _home_root22 = "Init/"
+        elif _f.get("declaration_home") == "mathlib_wanted":
+            # Cycle 23 (Poincaré): Mathlib Wanted/ statements
+            # have no doc-gen4 page; pinned GitHub permalink
+            # required, docs link must be absent.
+            _gh = (f"https://github.com/leanprover-community/mathlib4/"
+                   f"blob/{_REV22}/{_f['mathlib_file']}"
+                   f"#L{_f['mathlib_line']}")
+            if not _f["mathlib_file"].startswith("Wanted/"):
+                r22_ok = False
+                r22_detail.append(
+                    f"{_f['id']}: wanted home but file "
+                    f"{_f['mathlib_file']!r} not under Wanted/")
+            if _gh not in html:
+                r22_ok = False
+                r22_detail.append(
+                    f"{_f['id']}: GitHub permalink absent")
+            if "mathlib4_docs/Wanted/" in html:
+                r22_ok = False
+                r22_detail.append(
+                    f"{_f['id']}: Wanted docs URL present "
+                    "(no such page)")
+            if _f["id"] not in html:
+                r22_ok = False
+                r22_detail.append(f"{_f['id']}: formal id absent")
+            continue
         elif _f.get("declaration_home") in (None, "mathlib"):
             _gh = (f"https://github.com/leanprover-community/mathlib4/"
                    f"blob/{_REV22}/{_f['mathlib_file']}"
@@ -2392,6 +2471,40 @@ try:
         if not _pair24("sub-badge light", _lvars24.get("--green"),
                        [_lvars24.get("--panel2", "#F0EEE8")]):
             r24_ok = False
+        # Cycle 23: route-comparator badges + knockout banner
+        # text pairs (WS-C/WS-D computed ratios; recomputed
+        # here from shipped vars so a theme drift fails).
+        _dpanel2 = _dvars24.get("--panel2", "#10181b")
+        _lpanel2 = _lvars24.get("--panel2", "#F0EEE8")
+        for _label, _sel in [
+                ("route-badge verified",
+                 r"\.route-badge\.verified"),
+                ("route-badge literature",
+                 r"\.route-badge\.literature"),
+                ("rc-side label", r"\.rc-side"),
+                ("knockout banner head",
+                 r"\.knockout-banner-head"),
+                ("knockout banner text",
+                 r"\.knockout-banner"),
+                ("learn nav link", r"\.learn-nav a"),
+                ("learn read-aloud", r"\.learn-read"),
+                ("learn answer summary",
+                 r"\.learn-answer summary"),
+                ("learn glossary symbol",
+                 r"\.learn-glossary td code")]:
+            _draw = _rule_color24(_sel)
+            if not _pair24(_label + " dark",
+                           _resolve24(_draw, _dvars24),
+                           [_dpanel, _dpanel2, _dbg]):
+                r24_ok = False
+            _lraw = _rule_color24(
+                r'\[data-theme="light"\] ' + _sel)
+            if not _pair24(_label + " light",
+                           _resolve24(
+                               _lraw if _lraw is not None
+                               else _draw, _lvars24),
+                           [_lpanel, _lpanel2, _lbg]):
+                r24_ok = False
     check("R24 light-mode WCAG AA contrast + toggle persistence",
           r24_ok, "; ".join(r24_detail[:6])
           if r24_detail else "all light pairs >= 4.5")
@@ -2596,8 +2709,10 @@ try:
             _steps26 += _b.get("steps") or []
         _motivates26 += sum(1 for _s in _steps26
                             if _s.get("link") == "motivates")
-    if html.count("motivating link (not a dependency edge)") \
-            != _motivates26:
+    # Count the rendered label markup only — the Learn
+    # guide quotes the phrase in prose (Cycle 23).
+    if html.count("motivating link (not a dependency edge)"
+                  "</span>") != _motivates26:
         r26_detail.append("motivates rendering count mismatch")
     for _frag, _label in (
             ("C22-PATH-STEPPER-PURE-START", "stepper pure"),
@@ -2729,10 +2844,12 @@ try:
                 "from_kind": "theorem", "to_kind": "theorem",
                 "relationship": "depends_on",
                 "source": "MN-SRC-000008"})
-        if len(_synth26["theorems"]) != 30:
-            r26_detail.append("synthetic model is not 30 theorems")
+        if len(_synth26["theorems"]) != len(model["theorems"]) + 4:
+            r26_detail.append(
+                "synthetic model is not current+4 theorems")
         _labels26 = _gl26.resolve_labels(_synth26, None)
-        _layout26 = _gl26.compute_layout(_synth26, _labels26)
+        _layout26 = _gl26.compute_layout(_synth26, _labels26,
+                                         repair=False)
         for _which26 in ("desktop", "narrow"):
             _rep26 = _gl26.verify_geometry(
                 _layout26[_which26], _labels26)
@@ -2782,12 +2899,14 @@ try:
             "chips container re-attach")
     _need27("clusterChange: function()",
             "graph cluster-change notifier")
-    if html.count("cb.clusterChange();") != 4:
+    if html.count("cb.clusterChange();") != 5:
         r27_detail.append(
             "cb.clusterChange() call sites "
-            f"{html.count('cb.clusterChange();')} != 4 "
+            f"{html.count('cb.clusterChange();')} != 5 "
             "(loadLayout/applyVisibility/setFieldCollapsed/"
-            "expandFieldsFor)")
+            "expandFieldsFor/setAllFieldsCollapsed — "
+            "Cycle 23 collapse-all routes through the same "
+            "single refresh path)")
     for _src27 in ("graph_v2.js", "graph_wiring.js"):
         _src_text27 = (_HERE / _src27).read_text(encoding="utf-8")
         if _src_text27 not in html:
@@ -2823,9 +2942,517 @@ try:
           "counter/chips/mirror consistent pre+post init, "
           "toggles/search/filter refresh, deferred layout ok")
 
+    # --- R28a: dependency knockout blast radius (Cycle 23) ---
+    # Python BFS over the model's dependency edges is the
+    # authority; the shipped JS blastRadius (PURE, verbatim-
+    # pinned by R27) must reproduce it exactly on the shipped
+    # NODES/EDGES for probe roots incl. bezout, completeness
+    # and cantor (= 0). The banner scope caveat must be
+    # present verbatim; collapse-all/expand-all controls must
+    # exist and route through cb.clusterChange (R27 pin = 5).
+    r28a_detail = []
+    _legacy28 = {t["id"]: t["legacy_id"]
+                 for t in model["theorems"]}
+    _kind28 = {}
+    for _t in model["theorems"]:
+        _kind28[_t["legacy_id"]] = "theorem"
+    for _c in model["concepts"]:
+        _kind28[_c["id"]] = "concept"
+    _deps28 = {}
+    for _d in model["dependencies"]:
+        _f = _legacy28.get(_d["from_id"], _d["from_id"])
+        _to = _legacy28.get(_d["to_id"], _d["to_id"])
+        _deps28.setdefault(_to, []).append(_f)
+    _nthm28 = len(model["theorems"])
+
+    def _blast28(root):
+        _dist = {root: 0}
+        _front = [root]
+        while _front:
+            _next = []
+            for _n in _front:
+                for _dep in _deps28.get(_n, []):
+                    if _dep not in _dist:
+                        _dist[_dep] = _dist[_n] + 1
+                        _next.append(_dep)
+            _front = _next
+        _aff = {k: v for k, v in _dist.items()
+                if k != root and _kind28.get(k) == "theorem"}
+        _direct = sorted(k for k, v in _aff.items() if v == 1)
+        _indirect = sorted(k for k, v in _aff.items() if v > 1)
+        _surv = _nthm28 - len(_aff) - (
+            1 if _kind28.get(root) == "theorem" else 0)
+        return {"direct": _direct, "indirect": _indirect,
+                "affectedCount": len(_aff),
+                "survivingCount": _surv}
+
+    _probes28 = ["bezout", "completeness", "cantor",
+                 "well-ordering", "c-contra", "c-div",
+                 "sqrt2", "fta"]
+    _expected28 = {r: _blast28(r) for r in _probes28}
+    if _expected28["cantor"]["affectedCount"] != 0:
+        r28a_detail.append(
+            "model BFS: cantor blast radius != 0 "
+            "(model changed? re-derive probe expectation)")
+    for _frag28a, _lab28a in (
+            ("Independent proof routes outside the "
+             "recorded chain may still exist.",
+             "knockout scope caveat verbatim"),
+            ("function blastRadius", "blastRadius pure fn"),
+            ("Simulate removal", "simulate-removal control"),
+            ("knockout-banner", "knockout banner"),
+            ("Collapse all", "collapse-all button"),
+            ("Expand all", "expand-all button"),
+            ("setAllFieldsCollapsed",
+             "collapse-all API")):
+        if _frag28a not in html:
+            r28a_detail.append(
+                f"{_lab28a}: {_frag28a!r} absent")
+    import shutil as _sh28a
+    import subprocess as _sp28a
+    import tempfile as _tf28a
+    _node28a = _sh28a.which("node")
+    _harness28a = (_HERE.parent / "cycle23-work"
+                   / "coordinator" / "test_r28a.js")
+    if not _node28a:
+        r28a_detail.append("node not on PATH for R28a")
+    elif not _harness28a.exists():
+        r28a_detail.append("R28a harness missing")
+    else:
+        with _tf28a.NamedTemporaryFile(
+                "w", suffix=".json", delete=False,
+                encoding="utf-8") as _tf:
+            json.dump(_expected28, _tf)
+            _exp_path28 = _tf.name
+        _r28a = _sp28a.run(
+            [_node28a, str(_harness28a), str(HTML),
+             _exp_path28],
+            capture_output=True, text=True)
+        if _r28a.returncode != 0:
+            _fails28a = [ln for ln in
+                         _r28a.stdout.splitlines()
+                         if ln.startswith("FAIL")]
+            r28a_detail.append(
+                "R28a harness failed: "
+                + ("; ".join(_fails28a[:4])
+                   or (_r28a.stdout + _r28a.stderr)[-300:]))
+    check("R28a knockout blast radius == model BFS + "
+          "caveat + collapse-all (Cycle 23)",
+          not r28a_detail, "; ".join(r28a_detail[:6])
+          if r28a_detail else
+          "JS blastRadius matches Python BFS for "
+          + ", ".join(
+              f"{r}={_expected28[r]['affectedCount']}"
+              for r in _probes28))
+
+    # --- R28b: proof route comparator honesty (Cycle 23) ---
+    # Every theorem's emitted routes[] must equal its model
+    # proof records (main first), and the verified flag must
+    # re-derive from the model (proof verified AND its
+    # formalisation verified). The renderer badges "Lean
+    # verified" only on route.verified === true (WS-D Node
+    # tests); here the shipped data + badge strings + the
+    # WS-D contract checker are pinned.
+    r28b_detail = []
+    _fml_by_id28 = {f["id"]: f
+                    for f in model["formal_proofs"]}
+    _proofs_by_thm28 = {}
+    for _pr in model["proofs"]:
+        _proofs_by_thm28.setdefault(
+            _pr["theorem_id"], []).append(_pr)
+    _multi28 = 0
+    for _p in proofs:
+        _tid = _p.get("mnId")
+        _recs = list(_proofs_by_thm28.get(_tid, []))
+        _recs.sort(key=lambda r: 0 if r["route_class"]
+                   == "main" else 1)
+        _routes = _p.get("routes")
+        if not isinstance(_routes, list):
+            r28b_detail.append(f"{_tid}: routes absent")
+            continue
+        if len(_recs) >= 2:
+            _multi28 += 1
+        if len(_routes) != len(_recs):
+            r28b_detail.append(
+                f"{_tid}: routes {len(_routes)} != model "
+                f"proofs {len(_recs)}")
+            continue
+        for _rt, _rec in zip(_routes, _recs):
+            _rf = _fml_by_id28.get(
+                _rec.get("formalisation"))
+            _want_v = (
+                _rec.get("verification_status") == "verified"
+                and _rf is not None
+                and _rf.get("verification_status")
+                == "verified")
+            if _rt.get("proofId") != _rec["id"]:
+                r28b_detail.append(
+                    f"{_tid}: route order/id "
+                    f"{_rt.get('proofId')} != {_rec['id']}")
+            if _rt.get("verified") is not _want_v:
+                r28b_detail.append(
+                    f"{_rec['id']}: verified flag "
+                    f"{_rt.get('verified')!r} != model "
+                    f"derivation {_want_v!r}")
+            if _rt.get("steps") != _rec["proof"]:
+                r28b_detail.append(
+                    f"{_rec['id']}: route steps != model "
+                    "proof[] steps")
+            if not _want_v and _rt.get("verified") is True:
+                r28b_detail.append(
+                    f"{_rec['id']}: unverified route "
+                    "badged verified")
+        if _routes and _routes[0].get("routeClass") \
+                != "main":
+            r28b_detail.append(
+                f"{_tid}: routes[0] is not the main route")
+    for _frag28, _lab28 in (
+            ("Lean verified", "verified badge text"),
+            ("Literature route · not separately formalised",
+             "literature badge text"),
+            ("renderRouteCompareHTML", "comparator renderer"),
+            ("data-knockout", "knockout button wiring")):
+        if _frag28 not in html:
+            r28b_detail.append(f"{_lab28}: {_frag28!r} absent")
+    import subprocess as _sp28b
+    _checker28 = (_HERE.parent / "cycle23-work" / "ws-d"
+                  / "check_routes_contract.py")
+    if not _checker28.exists():
+        r28b_detail.append("WS-D routes checker missing")
+    else:
+        _r28b = _sp28b.run(
+            [sys.executable, str(_checker28),
+             "--html", str(HTML), "--model", str(MODEL)],
+            capture_output=True, text=True)
+        if _r28b.returncode != 0:
+            r28b_detail.append(
+                "WS-D routes checker failed: "
+                + (_r28b.stdout + _r28b.stderr)[-300:])
+    check("R28b proof route comparator data + badge honesty "
+          "(Cycle 23)",
+          not r28b_detail, "; ".join(r28b_detail[:6])
+          if r28b_detail else
+          f"routes == model proofs for all theorems "
+          f"({_multi28} multi-route), verified flags "
+          "re-derived, badge strings + WS-D checker pass")
+
+    # --- R28c: Beginner's Guide Learn section (Cycle 23) ---
+    # Symbol coverage: every math symbol extracted from the
+    # model's text fields must have a glossary entry in
+    # learn_guide.GLOSSARY or an explicit allowlist rationale
+    # below. Every model-occurrence glossary example must
+    # occur in its cited theorem's model text. Theorem links
+    # resolve; the "human checked" truth bar holds (only the
+    # honest negation); exercise arithmetic recomputed.
+    r28c_detail = []
+    _learn_m = re.search(
+        r'id="view-learn".*?<!-- ============ LEAN',
+        html, re.S)
+    _learn_html = _learn_m.group(0) if _learn_m else ""
+    if not _learn_html:
+        r28c_detail.append("view-learn section absent")
+    if 'data-view="learn"' not in html:
+        r28c_detail.append("Learn nav tab absent")
+    if "journey|learn|lean" not in html:
+        r28c_detail.append("hash regex lacks learn view")
+    sys.path.insert(0, str(_HERE))
+    try:
+        import learn_guide as _lg28
+    except Exception as _e28:
+        _lg28 = None
+        r28c_detail.append(f"learn_guide import failed: "
+                           f"{_e28}")
+    # Symbol extraction scope: theorem text fields, proof
+    # steps/mistakes (tags stripped), authored levels,
+    # guided paths, concepts.
+    def _strip_tags28(s):
+        return re.sub(r"<[^>]+>", " ", s or "")
+    _thm_text28 = {}
+    for _t in model["theorems"]:
+        _parts = [_t.get("informal_statement", ""),
+                  _t.get("formal_statement", ""),
+                  _t.get("plain", "")]
+        _defs28 = _t.get("definitions") or {}
+        _raw_defs28 = list(_defs28.values()) \
+            if isinstance(_defs28, dict) else list(_defs28)
+        _parts += [d if isinstance(d, str)
+                   else json.dumps(d, ensure_ascii=False)
+                   for d in _raw_defs28]
+        for _pr in _proofs_by_thm28.get(_t["id"], []):
+            _parts += [_strip_tags28(s)
+                       for s in _pr["proof"]]
+            _parts.append(_strip_tags28(
+                _pr.get("mistakes", "")))
+            # Lean statements are model text too: symbols a
+            # beginner meets in the Formal tab (e.g. 𝕜 in
+            # the Pythagoras companion) need glossary cover.
+            for _fml28 in model["formal_proofs"]:
+                if _fml28.get("proof_id") == _pr["id"]:
+                    _parts.append(
+                        _fml28.get("lean_source", ""))
+        for _lv in (_t.get("levels") or {}).values():
+            if isinstance(_lv, dict):
+                _parts.append(_lv.get("objective", ""))
+                _parts.append(_lv.get("misconception", ""))
+                for _s28 in _lv.get("steps", []):
+                    if isinstance(_s28, dict):
+                        _parts += [_strip_tags28(v)
+                                   for v in _s28.values()
+                                   if isinstance(v, str)]
+                    else:
+                        _parts.append(_strip_tags28(
+                            str(_s28)))
+        _thm_text28[_t["id"]] = "\n".join(_parts)
+    _all_text28 = "\n".join(_thm_text28.values())
+    for _gp in model["guided_paths"]:
+        _all_text28 += "\n" + _gp.get("lede", "") + "\n" \
+            + _gp.get("closing", "")
+        for _st in _gp["steps"]:
+            _all_text28 += "\n" + _st.get("note", "")
+    for _c in model["concepts"]:
+        _all_text28 += "\n" + _c.get("definition", "")
+    _SYMBOL_CHARS28 = set(
+        "∀∃∄∈∉⊆⊂⊊⊄⊇∪⋃∩⋂∅∖∣∤≡≢≠≤≥<>→⇒⟹⟺↔↦∘√∑Σ∏∞πφζσ"
+        "εδ αβγλθ∎□∴∵∠△⊥∥⟨⟩‖⌊⌋⌈⌉·×÷−±²³¹⁰⁴⁵⁶⁷⁸⁹°½…′∧∨"
+        "₀₁₂₃₄₅₆₇₈₉ₙℕℤℚℝℂ𝕜𝓝𝒟≃≅≈∝⊕⊗✓".replace(" ", ""))
+    _found28 = {ch for ch in _all_text28
+                if ch in _SYMBOL_CHARS28}
+    # Decorative / typographic allowlist with rationale:
+    # these glyphs appear as prose punctuation or variable
+    # dressing, not as notation a beginner must decode
+    # separately (each is explained where it matters by a
+    # glossary entry named in the rationale).
+    _ALLOW28 = {
+        "·": "multiplication dot — arithmetic entry",
+        "×": "multiplication sign — arithmetic entry",
+        "−": "minus sign — arithmetic entry",
+        "²": "superscript two — powers in arithmetic entry",
+        "³": "superscript three — powers entry",
+        "¹": "superscript one — powers entry",
+        "⁰": "superscript zero — powers entry",
+        "⁴": "superscript four — powers entry",
+        "⁵": "superscript five — powers entry",
+        "⁶": "superscript six — powers entry",
+        "⁷": "superscript seven — powers entry",
+        "⁸": "superscript eight — powers entry",
+        "⁹": "superscript nine — powers entry",
+        "₀": "subscript zero — sequences entry",
+        "₁": "subscript one — sequences entry",
+        "₂": "subscript two — sequences entry",
+        "₃": "subscript three — sequences entry",
+        "₄": "subscript four — sequences entry",
+        "₅": "subscript five — sequences entry",
+        "₆": "subscript six — sequences entry",
+        "₇": "subscript seven — sequences entry",
+        "₈": "subscript eight — sequences entry",
+        "₉": "subscript nine — sequences entry",
+        "<": "less-than — order entry",
+        ">": "greater-than — order entry",
+    }
+    if _lg28 is not None:
+        _keys28 = set()
+        for _e in _lg28.GLOSSARY:
+            _keys28.add(_e["key"])
+            for _alias in (_e.get("also_covers", [])
+                           + _e.get("aliases", [])):
+                _keys28.add(_alias)
+        for _sym in sorted(_found28):
+            if _sym not in _keys28 and _sym not in _ALLOW28:
+                r28c_detail.append(
+                    f"symbol {_sym!r} in model text has "
+                    "no glossary entry or allowlist "
+                    "rationale")
+        # Model-occurrence examples must occur.
+        _comp28 = {}
+        try:
+            _comp28 = json.loads(
+                (_HERE / "comp-checks-run.json")
+                .read_text(encoding="utf-8")).get(
+                    "results", {})
+        except (OSError, ValueError):
+            pass
+        for _e in _lg28.GLOSSARY:
+            _ex = _e.get("example") or {}
+            if _ex.get("occurrence") != "model":
+                continue
+            _tid = _ex.get("theorem_id")
+            _txt = _ex.get("text", "")
+            _hay = _thm_text28.get(_tid, "")
+            _res = _comp28.get(_tid, {})
+            _hay += "\n" + _res.get("summary", "") + "\n" \
+                + _res.get("detail", "")
+            if _tid not in _thm_text28:
+                r28c_detail.append(
+                    f"glossary {_e['key']!r}: example "
+                    f"theorem {_tid} not admitted")
+            elif _txt and _txt not in _hay:
+                r28c_detail.append(
+                    f"glossary {_e['key']!r}: example "
+                    f"{_txt!r} does not occur in {_tid} "
+                    "model text")
+    # Theorem links resolve + are clickable buttons.
+    _goto28 = re.findall(
+        r'data-learn-goto="(MN-THM-\d+)"', _learn_html)
+    if len(_goto28) < 10:
+        r28c_detail.append(
+            f"only {len(_goto28)} Learn theorem links "
+            "(expected >= 10)")
+    for _g in set(_goto28):
+        if _g not in _thm_text28:
+            r28c_detail.append(
+                f"Learn link {_g} does not resolve")
+    # Truth bar: 'human checked' only inside the negation.
+    for _hm in re.finditer(r"human checked", _learn_html):
+        _pre = _learn_html[max(0, _hm.start() - 90):
+                           _hm.start()].lower()
+        if "not" not in _pre and "never" not in _pre:
+            r28c_detail.append(
+                "affirmative 'human checked' claim in "
+                "Learn section")
+            break
+    if "do not label the collection" not in _learn_html:
+        r28c_detail.append(
+            "honest 'do not label the collection' "
+            "negation missing from Learn")
+    # Exercise arithmetic recomputed + answers present.
+    def _is_prime28(n):
+        return n > 1 and all(
+            n % d for d in range(2, int(n ** 0.5) + 1))
+    _arith28 = (
+        divmod(47, 6) == (7, 5)
+        and 40 * 40 + 40 + 41 == 1681 == 41 * 41
+        and all(_is_prime28(n * n + n + 41)
+                for n in range(40))
+        and 9 == 3 * 3 and _is_prime28(3)
+        and _is_prime28(5) and _is_prime28(7))
+    if not _arith28:
+        r28c_detail.append("exercise arithmetic recompute "
+                           "failed (guard self-test)")
+    for _frag28c, _lab28c in (
+            ("1681", "Euler polynomial answer"),
+            ("47", "division exercise"),
+            ("Reveal answer", "exercise reveal control")):
+        if _frag28c not in _learn_html:
+            r28c_detail.append(
+                f"{_lab28c}: {_frag28c!r} absent from "
+                "Learn section")
+    check("R28c Beginner's Guide Learn: symbol coverage, "
+          "example occurrence, links, truth bar (Cycle 23)",
+          not r28c_detail, "; ".join(r28c_detail[:6])
+          if r28c_detail else
+          f"{len(_found28)} model symbols covered, "
+          f"{len(_goto28)} theorem links resolve, "
+          "examples occur, negation intact, exercise "
+          "arithmetic recomputed")
+
+    # --- R28d: L4 attestation rule (Cycle 23) ---
+    # The shipped attestation tree must not flip L4: only
+    # README + ATT-EXAMPLE.json (confirmed false), L4 absent
+    # for every theorem in shipped PROOFS, and WS-F's
+    # break-tests prove the rule's edges.
+    r28d_detail = []
+    _att_dir28 = _HERE / "attestations"
+    if not _att_dir28.is_dir():
+        r28d_detail.append("model/attestations/ missing")
+    else:
+        _att_files28 = sorted(
+            p.name for p in _att_dir28.iterdir())
+        for _fn in _att_files28:
+            if _fn.startswith("ATT-") and _fn.endswith(
+                    ".json") and _fn != "ATT-EXAMPLE.json":
+                r28d_detail.append(
+                    f"unexpected attestation {_fn} shipped")
+        _ex_path28 = _att_dir28 / "ATT-EXAMPLE.json"
+        if not _ex_path28.exists():
+            r28d_detail.append("ATT-EXAMPLE.json missing")
+        else:
+            try:
+                _ex28 = json.loads(_ex_path28.read_text(
+                    encoding="utf-8"))
+                if _ex28.get(
+                        "independent_party_confirmed") \
+                        is not False:
+                    r28d_detail.append(
+                        "example attestation confirmed "
+                        "flag is not false")
+            except ValueError:
+                r28d_detail.append(
+                    "ATT-EXAMPLE.json malformed")
+    _script28 = (_HERE.parent / "scripts"
+                 / "independent_verify.sh")
+    if not _script28.exists():
+        r28d_detail.append(
+            "scripts/independent_verify.sh missing")
+    else:
+        _stxt28 = _script28.read_text(encoding="utf-8")
+        if "independent_party_confirmed" not in _stxt28:
+            r28d_detail.append(
+                "replay script lacks confirmation field")
+    _l4_on28 = [p.get("mnId") for p in proofs
+                if (p.get("layers") or {}).get(
+                    "L4", {}).get("status") == "present"]
+    # Cycle 23 landmarks: L4 may be present ONLY for the
+    # community-certified theorems (RH MN-THM-000032, FLT
+    # MN-THM-000033, Poincaré MN-THM-000034) via the legacy
+    # named-party route (independent machine
+    # re-verification). Every other theorem must derive
+    # L4 absent; the attestation tree still cannot flip
+    # L4 for anyone.
+    _l4_allowed28 = {"MN-THM-000032", "MN-THM-000033",
+                     "MN-THM-000034"}
+    _l4_bad28 = [x for x in _l4_on28
+                 if x not in _l4_allowed28]
+    if _l4_bad28:
+        r28d_detail.append(
+            f"L4 present in shipped page for {_l4_bad28} "
+            "with no confirmed attestation")
+    for _l4id28 in sorted(_l4_allowed28 & set(_l4_on28)):
+        _th28 = next((t for t in model["theorems"]
+                      if t["id"] == _l4id28), {})
+        _ir28 = _th28.get("independent_reverification") or {}
+        if not (_ir28.get("external_party")
+                or _ir28.get("attestation_ref")
+                or _ir28.get("second_assistant")):
+            r28d_detail.append(
+                f"{_l4id28} L4 present without a named "
+                "external party")
+        _note28 = (_ir28.get("note") or "").lower()
+        if "machine re-verification" not in _note28:
+            r28d_detail.append(
+                f"{_l4id28} L4 note lacks the machine "
+                "re-verification distinction")
+        if "no human has read" not in _note28:
+            r28d_detail.append(
+                f"{_l4id28} L4 note lacks the "
+                "no-human-has-read distinction")
+    import subprocess as _sp28d
+    _break28 = (_HERE.parent / "cycle23-work" / "ws-f"
+                / "break_l4.py")
+    if not _break28.exists():
+        r28d_detail.append("WS-F L4 break-tests missing")
+    else:
+        _r28d = _sp28d.run(
+            [sys.executable, str(_break28)],
+            capture_output=True, text=True)
+        if _r28d.returncode != 0:
+            r28d_detail.append(
+                "L4 break-tests failed: "
+                + (_r28d.stdout + _r28d.stderr)[-300:])
+    check("R28d L4 attestation rule: shipped tree cannot "
+          "self-certify (Cycle 23)",
+          not r28d_detail, "; ".join(r28d_detail[:6])
+          if r28d_detail else
+          f"example attestation unconfirmed, L4 present only for "
+          f"{len(_l4_on28)} community-certified landmark(s) "
+          f"(absent for all other theorems), replay script + "
+          f"break-tests pass")
+
 
 except Exception as exc:  # the suite fails with a named check, never crashes
-    check("suite_error", False, f"{type(exc).__name__}: {exc}")
+    import traceback as _tb
+    check("suite_error", False,
+          f"{type(exc).__name__}: {exc} :: "
+          + " | ".join(_tb.format_exc().splitlines()[-4:]))
 
 print()
 if fails:

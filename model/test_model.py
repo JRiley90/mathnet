@@ -187,15 +187,36 @@ for t in m["theorems"]:
 orphans = [p["id"] for p in m["proofs"] if p["theorem_id"] not in thms]
 check("T5c no orphan proofs", not orphans, f"orphans: {orphans}")
 
-# T6 dimension 3 present => successful run, standard axioms only
+# T6 dimension 3 present => successful run, standard axioms only.
+# Cycle 23 Fix C1 (Gemini verdict): the run must belong to THIS
+# proof's own formalisation — vrfs[ref]["formal_proof_id"] must
+# be one of the formal proofs whose proof_id is this proof.
+# (Pre-fix, MN-PRF-000059 pointed at MN-VRF-000032, the √p
+# pipeline run, and the old T6a passed it.)
 STD = {"propext", "Classical.choice", "Quot.sound"}
 for p in m["proofs"]:
     d3 = p["evidence"]["formal_lean_verification"]
     if d3["value"] == "present":
-        v = vrfs.get(d3["evidence_ref"])
-        ok = bool(v) and v["build_result"] == "success" and set(v["axioms"]) <= STD
-        check(f"T6a {p['id']} dim3 present has a successful run, standard axioms", ok,
-              f"run {d3['evidence_ref']}")
+        ref = d3["evidence_ref"]
+        _vrf_rec = vrfs.get(ref)
+        _fml_ids_for_p = {
+            f["id"] for f in m["formal_proofs"]
+            if f.get("proof_id") == p["id"]
+        }
+        _vrf_matches_proof = (
+            _vrf_rec is not None
+            and _vrf_rec.get("formal_proof_id") in _fml_ids_for_p
+        )
+        check(
+            f"T6a {p['id']} dim3 present has a successful run for its "
+            f"own formalisation, standard axioms",
+            _vrf_matches_proof
+            and _vrf_rec.get("build_result") == "success"
+            and set(_vrf_rec.get("axioms") or []) <= STD,
+            f"run {ref} (formal_proof_id="
+            f"{_vrf_rec.get('formal_proof_id') if _vrf_rec else None}, "
+            f"expected one of {sorted(_fml_ids_for_p)})",
+        )
 
 # T6b (Cycle 10, Gemini Cycle 9 (c) Gap 1; rewritten Cycle 12, Gemini
 # Cycle 11 (c) Defect 1): a formal proof flipped to "failed" is lawful
@@ -244,11 +265,53 @@ check("T7b no theorem/proof record for NQE",
       not any("nqe" in t["id"].lower() or "nqe" in t.get("legacy_id", "") for t in m["theorems"])
       and not any("nqe" in p["id"].lower() for p in m["proofs"]))
 
-# T8 AI discovery requires human review
+# T8 AI discovery requires human review. Cycle 23 amendment
+# (WS-I dossier F1): an evidenced AI-discovery claim may also
+# pass WITHOUT MATHNET human review when (a) the proof's
+# formal proof carries verification_basis ==
+# "community_certification" (externally certified formal
+# proof — T20 completeness applies) AND (b) the claim's
+# evidence_ref resolves to a source whose party is the
+# human author of the proof (author-attributed primary
+# statement). Rationale: T8 stops MATHNET asserting AI
+# discoveries on its own authority; a community-certified,
+# author-attributed claim is recorded as exactly that, with
+# human_review_status honestly "unreviewed". Setting
+# ai_discovery "none" instead would falsify the record.
+_fml_by_proof_t8 = {}
+for _f in m["formal_proofs"]:
+    _fml_by_proof_t8.setdefault(_f["proof_id"], []).append(_f)
+_src_by_id_t8 = {s["id"]: s for s in m["sources"]}
+_con_by_id_t8 = {c["id"]: c for c in m["contributors"]}
+
+
+def _t8_community_ok(p):
+    # Cycle 23 Fix F2 (Gemini verdict): word-boundary author
+    # match + non-empty source_url (was bare substring match).
+    fmls = _fml_by_proof_t8.get(p["id"], [])
+    if not any(f.get("verification_basis")
+               == "community_certification" for f in fmls):
+        return False
+    disc = p["ai_contribution"]["ai_discovery"]
+    src = _src_by_id_t8.get(disc.get("evidence_ref") or "")
+    if src is None or not (src.get("source_url") or "").strip():
+        return False
+    author_names = {_con_by_id_t8[a]["name"]
+                    for a in p.get("author", [])
+                    if a in _con_by_id_t8}
+    party = src.get("source_party", "")
+    return any(
+        re.search(r"\b" + re.escape(name.split()[-1]) + r"\b", party)
+        for name in author_names if name.strip()
+    )
+
+
 bad_ai = [p["id"] for p in m["proofs"]
           if p["ai_contribution"]["ai_discovery"]["value"] == "evidenced"
-          and p["human_review_status"] != "reviewed"]
-check("T8 AI-discovery claims require human review", not bad_ai, f"bad: {bad_ai}")
+          and p["human_review_status"] != "reviewed"
+          and not _t8_community_ok(p)]
+check("T8 AI-discovery claims require human review or community certification",
+      not bad_ai, f"bad: {bad_ai}")
 
 # T9 source<->theorem binding
 for t in m["theorems"]:
@@ -758,12 +821,69 @@ except OSError as _e:
     _lean_decls = []
     _vc_err = str(_e)
 _fml_decls = sorted(f.get("mathlib_declaration")
-                    for f in m["formal_proofs"])
+                    for f in m["formal_proofs"]
+                    if f.get("verification_basis")
+                    != "community_certification")
 check("T14 formal_proofs mathlib_declaration == VerifyClassics.lean "
       "#print axioms declarations",
       _lean_decls == _fml_decls and len(_fml_decls) >= 1
       and all(_fml_decls),
       f"lean={_lean_decls} model={_fml_decls}" if not _vc_err else _vc_err)
+
+# T20 (Cycle 23): community-certification formal proofs. A formal
+# proof MATHNET did not type-check locally (the Riemann Hypothesis
+# proof is ~300k lines; the community verified it by export-format
+# compilation + multiple independent kernels) may carry
+# verification_basis "community_certification" instead of the local
+# pipeline basis. Such records are exempt from T14's VerifyClassics
+# binding ONLY when the certification evidence is complete: >= 2
+# distinct certifying parties, a certification date, the vetted
+# statement declaration with file/line, standard axioms only, named
+# kernel checks, a statement-comparator check, >= 2 source URLs,
+# and a verification-run log stating plainly that MATHNET did not
+# type-check the proof locally. Anything less fails closed.
+_t20_bad = []
+for _f in m["formal_proofs"]:
+    if _f.get("verification_basis") != "community_certification":
+        continue
+    _cert = _f.get("certification") or {}
+    _parties = _cert.get("parties") or []
+    if len(set(_parties)) < 2:
+        _t20_bad.append(f"{_f['id']}: <2 certifying parties")
+    if not (_cert.get("certified_on") or "").strip():
+        _t20_bad.append(f"{_f['id']}: no certification date")
+    if _cert.get("statement_declaration") != _f.get(
+            "mathlib_declaration"):
+        _t20_bad.append(f"{_f['id']}: statement declaration "
+                        "mismatch")
+    if not (_f.get("mathlib_file") and _f.get("mathlib_line")):
+        _t20_bad.append(f"{_f['id']}: statement file/line missing")
+    if not set(_f.get("axioms_used") or []) <= STD:
+        _t20_bad.append(f"{_f['id']}: non-standard axioms")
+    if not (_cert.get("kernels") or []):
+        _t20_bad.append(f"{_f['id']}: no kernel checks recorded")
+    if _cert.get("comparator_statement_check") is not True:
+        _t20_bad.append(f"{_f['id']}: comparator statement "
+                        "check not recorded true")
+    if len(_cert.get("source_urls") or []) < 2:
+        _t20_bad.append(f"{_f['id']}: <2 certification sources")
+    _logs = [vrfs[r] for r in _f.get("verification_logs", [])
+             if r in vrfs]
+    if not _logs or _logs[-1].get("build_result") != "success":
+        _t20_bad.append(f"{_f['id']}: no successful "
+                        "certification run record")
+    elif "did not type-check" not in (
+            _logs[-1].get("log") or ""):
+        _t20_bad.append(f"{_f['id']}: run log lacks the "
+                        "'did not type-check locally' boundary")
+    _worker = ((_logs[-1].get("environment") or {})
+               .get("worker") or "") if _logs else ""
+    if "local MATHNET replay" in _worker:
+        _t20_bad.append(f"{_f['id']}: run worker claims local "
+                        "replay for a community certification")
+check("T20 community-certification formal proofs carry complete "
+      "certification evidence (Cycle 23)",
+      not _t20_bad, "; ".join(_t20_bad[:6]))
 
 # ==== Cycle 20 additions (T15-T19) — splice before the final
 # ==== print()/fails block in test_model.py. Also: T10's
@@ -799,9 +919,10 @@ check("T15 challenge_log schema on every theorem (L6)",
 # restricted to an explicit justified allowlist, and the comp
 # script's SHA-256 is pinned here as a constant (T12e style), not
 # merely cross-checked between two editable files.
-_L5_NA_ALLOWLIST = {"MN-THM-000013"}
+_L5_NA_ALLOWLIST = {"MN-THM-000013", "MN-THM-000032",
+                    "MN-THM-000034"}
 _COMP_SCRIPT_SHA256_PIN = (
-    "e108ce653a59f3aba6886373f9336d5fc4cd7622d862b3e5834058145ad974cb")
+    "f711df2b817cab0b0c95c4d45274cf63919b6de64bd45a3a7a720880ea6d13c3")
 _t16_bad = []
 try:
     _comp_path = _repo_root / "model" / "comp-checks-run.json"
@@ -835,7 +956,9 @@ try:
             if _t["id"] not in _L5_NA_ALLOWLIST:
                 _t16_bad.append(
                     f"{_t['id']}: not_applicable outside the "
-                    "allowlist {MN-THM-000013} (Q2 guard)")
+                    "allowlist {MN-THM-000013, MN-THM-000032, "
+                    "MN-THM-000034} "
+                    "(Q2 guard)")
             if not (_cc.get("note") or "").strip():
                 _t16_bad.append(f"{_t['id']}: N/A with no note")
             if not (_cc.get("detail") or "").strip():

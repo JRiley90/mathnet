@@ -1,9 +1,34 @@
 #!/usr/bin/env python3
-"""MATHNET Cycle 22 — Automated Lean verification pipeline (Step 2, v6).
+"""MATHNET Cycle 23 — Automated Lean verification pipeline (Step 2, v6).
 
 Re-runs the Lean verification that underpins MATHNET Dimension 3 and
 records the run as a machine-readable log, so "Formally Verified" is
 never a hand-typed claim again.
+
+Cycle 23 changes (Wave 4 analysis admissions, implemented 6 Dec 2026):
+  - EXPECTED_DECLS gains the ten Cycle 23 declarations
+    Nat.Prime.irrational_sqrt (Irrationality of √p),
+    exists_hasDerivAt_eq_zero and exists_deriv_eq_zero
+    (Rolle's Theorem, HasDerivAt primary + deriv companion),
+    exists_hasDerivAt_eq_slope and exists_deriv_eq_slope
+    (Mean Value Theorem, HasDerivAt primary + deriv
+    companion), tendsto_of_tendsto_of_tendsto_of_le_of_le
+    (Squeeze Theorem) and IsCompact.exists_isMaxOn and
+    IsCompact.exists_isMinOn (Extreme Value Theorem,
+    maximum + minimum halves of one conjunction example):
+    40 declarations (incl. the √p iff companion
+    irrational_sqrt_natCast_iff and the primed squeeze
+    companion tendsto_of_tendsto_of_tendsto_of_le_of_le').
+  - VERIFY_MAX_AXIOMS gains explicit per-declaration bounds
+    for the ten new declarations, each the axiom set
+    actually observed in the Cycle 23 direct type-check of
+    VerifyClassics.lean (6 Dec 2026, exit 0; output in
+    cycle23-work/ws-b/direct-lean-run.txt). DRAFT NOTE
+    (pre-run): the eight bounds below are provisionally
+    the full standard set and MUST be replaced by the
+    observed sets before the pipeline run is recorded —
+    the mint step asserts bound == observed for every new
+    declaration.
 
 Cycle 22 changes (Path B & Path C admissions, implemented 6 Dec 2026):
   - EXPECTED_DECLS gains the seven Cycle 22 declarations
@@ -304,6 +329,26 @@ EXPECTED_DECLS = [
     "Real.exists_isLUB",
     "exists_nat_gt",
     "tendsto_subseq_of_bounded",
+    # Cycle 23: Wave 4 analysis admissions (Irrationality
+    # of √p, Rolle's Theorem, Mean Value Theorem, Squeeze
+    # Theorem, Extreme Value Theorem — declarations
+    # grepped at fc4f59e, examples + #print axioms in
+    # VerifyClassics.lean). Rolle and the Mean Value
+    # Theorem each carry two declarations (HasDerivAt
+    # primary + deriv companion, separate examples); the
+    # Extreme Value Theorem carries two declarations
+    # (maximum + minimum) proved by one conjunction
+    # example, mirroring the Rational Root pattern.
+    "Nat.Prime.irrational_sqrt",
+    "irrational_sqrt_natCast_iff",
+    "exists_hasDerivAt_eq_zero",
+    "exists_deriv_eq_zero",
+    "exists_hasDerivAt_eq_slope",
+    "exists_deriv_eq_slope",
+    "tendsto_of_tendsto_of_tendsto_of_le_of_le",
+    "tendsto_of_tendsto_of_tendsto_of_le_of_le'",
+    "IsCompact.exists_isMaxOn",
+    "IsCompact.exists_isMinOn",
 ]
 TEST_DECLS = [
     "two_plus_two",
@@ -441,6 +486,32 @@ VERIFY_MAX_AXIOMS = {
     "exists_nat_gt":
         ["propext", "Classical.choice", "Quot.sound"],
     "tendsto_subseq_of_bounded":
+        ["propext", "Classical.choice", "Quot.sound"],
+    # Cycle 23 (Wave 4 analysis): observed bounds — the
+    # Cycle 23 direct type-check (coordinator, 6 Dec 2026,
+    # exit 0; cycle23-work/coordinator/
+    # direct-lean-run23.txt) observed exactly
+    # [propext, Classical.choice, Quot.sound] for all ten
+    # new declarations.
+    "Nat.Prime.irrational_sqrt":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "irrational_sqrt_natCast_iff":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "exists_hasDerivAt_eq_zero":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "exists_deriv_eq_zero":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "exists_hasDerivAt_eq_slope":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "exists_deriv_eq_slope":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "tendsto_of_tendsto_of_tendsto_of_le_of_le":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "tendsto_of_tendsto_of_tendsto_of_le_of_le'":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "IsCompact.exists_isMaxOn":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "IsCompact.exists_isMinOn":
         ["propext", "Classical.choice", "Quot.sound"],
 }
 
@@ -900,7 +971,7 @@ def main():
         infra_failures.append(name)
         print(f"  ERROR {name} {detail}")
 
-    print("MATHNET Lean verification pipeline — Cycle 22 (Step 2, v6)")
+    print("MATHNET Lean verification pipeline — Cycle 23 (Step 2, v6)")
     started = datetime.now(timezone.utc).isoformat()
 
     # Defaults so a startup failure still produces a complete record.
@@ -972,8 +1043,17 @@ def main():
         # not carry them fails this check by name; the run continues
         # with the module fallback so the remaining checks still
         # execute and report.
+        # Cycle 23: community-certified formal proofs
+        # (verification_basis == "community_certification",
+        # e.g. MN-FML-000041 RiemannHypothesis) are verified
+        # by the external community process, NOT by this
+        # local pipeline — their declarations are excluded
+        # from the local expected set (T20 guards their
+        # completeness in test_model.py).
         _fml_decls = [f.get("mathlib_declaration")
-                      for f in model.get("formal_proofs", [])]
+                      for f in model.get("formal_proofs", [])
+                      if f.get("verification_basis")
+                      != "community_certification"]
         check("formal_proofs_carry_lean_declarations",
               bool(_fml_decls) and all(_fml_decls)
               and len(_fml_decls) == len(set(_fml_decls)),

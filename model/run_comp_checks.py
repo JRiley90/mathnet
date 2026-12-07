@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MATHNET Cycle 22 — L5 computational instance checks (26 theorems).
+"""MATHNET Cycle 23 — L5 computational instance checks (31 theorems).
 
 L5 is one layer of MATHNET's 6-layer evidence model. It runs deterministic
 computational tests of concrete instances / finite ranges for each theorem
@@ -48,6 +48,21 @@ OUTPUT_PATH = Path(__file__).resolve().parent / "comp-checks-run.json"
 CANTOR_NOTE = (
     "Transfinite set-theoretic statement — finite instance testing is not "
     "applicable; machine-checked constructively in L3 with zero axioms."
+)
+
+RH_NOTE = (
+    "Not applicable in principle: universal statement over "
+    "infinitely many complex zeros with no exact finite "
+    "instance test (cf. Cantor MN-THM-000013). Allowlisted "
+    "for MN-THM-000032 in T16/R19 and evidence_layers.py."
+)
+
+POINCARE_NOTE = (
+    "Not applicable in principle: universal statement over "
+    "arbitrary closed simply connected 3-manifolds with no "
+    "exact finite instance test in MATHNET's comp-check "
+    "sense (cf. Cantor MN-THM-000013). Allowlisted for "
+    "MN-THM-000034 in T16/R19 and evidence_layers.py."
 )
 
 NOTE_EXACT = (
@@ -728,6 +743,128 @@ def check_cantor():
         "would test a different (finite) statement and could mislead. "
         "Coverage for this theorem comes from L1 (literature), L2 "
         "(structured proof) and L3 (Lean, zero axioms).",
+    )
+
+
+# --------------------------------------------------------------------------
+# MN-THM-000032 — Riemann Hypothesis (not applicable)
+# --------------------------------------------------------------------------
+
+def check_riemann_hypothesis():
+    return Result(
+        "not_applicable",
+        "Not applicable — the Riemann Hypothesis quantifies "
+        "over all nontrivial zeros of ζ in ℂ, so no finite "
+        "computation can instance-check it. Coverage comes "
+        "from L1 (literature), L2 (architecture of the "
+        "formal proof), L3 (community-certified formal "
+        "proof) and L4 (independent machine re-verification).",
+        "RH quantifies universally over all nontrivial zeros "
+        "of ζ in ℂ. No exact finite instance procedure "
+        "exists: zero locations are not exactly decidable "
+        "quantities, numerical zero verification is interval "
+        "arithmetic rather than exact arithmetic, and "
+        "verifying finitely many zeros verifies a different "
+        "(finite) statement. Finite checks of equivalent "
+        "statements (Robin's inequality instances, "
+        "Schoenfeld's bound at sampled x) instance those "
+        "theorems, not RH's statement, and are recorded "
+        "under those theorems when admitted. Coverage is "
+        "L1 + L2 (architecture) + L3 (community "
+        "certification) + L4 (machine re-verification).",
+    )
+
+
+# --------------------------------------------------------------------------
+# MN-THM-000033 — Fermat's Last Theorem
+# --------------------------------------------------------------------------
+
+def _flt_claim_result(a, b, c, n):
+    """Self-test helper: a claimed FLT solution must satisfy
+    a^n + b^n == c^n exactly (the near miss 6,8,9 at n=3
+    must FAIL; the n=2 witness 3,4,5 must pass)."""
+    require(a ** n + b ** n == c ** n,
+            f"claimed solution {(a, b, c, n)}: "
+            f"{a}^{n}+{b}^{n}={a ** n + b ** n} != "
+            f"{c ** n}")
+    return Result("pass", "claimed solution verified", "")
+
+
+def check_fermat_last_theorem():
+    # Exact bounded searches: no a^n + b^n = c^n with
+    # 1 <= a <= b < c for n=3 (c<=100), n=4 (c<=50),
+    # n=5 (c<=30); near miss and n=2 boundary witnesses.
+    counts = {}
+    for n, cmax in ((3, 100), (4, 50), (5, 30)):
+        powers = {c ** n: c for c in range(1, cmax + 1)}
+        found = []
+        for a in range(1, cmax):
+            for b in range(a, cmax):
+                s = a ** n + b ** n
+                if s in powers and powers[s] > b:
+                    found.append((a, b, powers[s]))
+        require(not found,
+                f"FLT counterexample at n={n}: {found}")
+        counts[n] = cmax
+    require(6 ** 3 + 8 ** 3 == 728 and 9 ** 3 == 729,
+            "near miss arithmetic wrong")
+    require(3 ** 3 + 4 ** 3 == 91 and 5 ** 3 == 125,
+            "wrong-variant arithmetic wrong")
+    for a, b, c in ((3, 4, 5), (6, 8, 10), (5, 12, 13),
+                    (9, 12, 15), (8, 15, 17)):
+        require(a * a + b * b == c * c,
+                f"n=2 witness {(a, b, c)} fails")
+    require({(k ** 3) % 9 for k in range(9)} == {0, 1, 8},
+            "cubes mod 9 wrong")
+    require({(k ** 4) % 16 for k in range(16)} == {0, 1},
+            "fourth powers mod 16 wrong")
+    require(1 ** 3 + 12 ** 3 == 1729 == 9 ** 3 + 10 ** 3,
+            "1729 contrast wrong")
+    return Result(
+        "pass",
+        "Exact bounded searches: no solutions for n=3 "
+        "(c≤100), n=4 (c≤50), n=5 (c≤30); near miss "
+        "6³+8³=728 vs 9³=729; n=2 witnesses mark the "
+        "boundary.",
+        "Exact integer arithmetic. Exhaustive searches "
+        "with 1≤a≤b<c: n=3, c≤100 — no solutions; n=4, "
+        "c≤50 — no solutions; n=5, c≤30 — no solutions. "
+        "Near miss: 6³+8³=728, 9³=729 (difference 1). "
+        "Wrong-variant exclusions: 3³+4³=91≠125=5³; no "
+        "solution with n≥3 and a,b,c≤10 (inside the "
+        "n=3 search). Boundary witnesses (n=2 has "
+        "solutions): (3,4,5), (6,8,10), (5,12,13), "
+        "(9,12,15), (8,15,17). Modular instance facts: "
+        "cubes mod 9 ∈ {0,1,8}; fourth powers mod 16 ∈ "
+        "{0,1}. Contrast: 1729 = 1³+12³ = 9³+10³. "
+        "Instances only, never the universal statement.",
+    )
+
+
+# --------------------------------------------------------------------------
+# MN-THM-000034 — Poincaré Conjecture, dimension 3 (not applicable)
+# --------------------------------------------------------------------------
+
+def check_poincare_conjecture():
+    return Result(
+        "not_applicable",
+        "Not applicable — the statement quantifies over "
+        "arbitrary closed simply connected 3-manifolds, "
+        "so no finite computation can instance-check it. "
+        "Coverage comes from L1 (Perelman; Kleiner–Lott; "
+        "Morgan–Tian), L2 (structured Ricci-flow proof), "
+        "L3 (community-certified formal proofs) and L4 "
+        "(independent machine re-verification).",
+        "The statement quantifies over arbitrary closed "
+        "simply connected 3-manifolds. No exact finite "
+        "instance procedure decides homeomorphism to S³ "
+        "for arbitrary manifolds in MATHNET's comp-check "
+        "sense; checking finitely many triangulations "
+        "verifies a different (finite) statement. Finite "
+        "object checks (triangulated S³ homology, "
+        "Poincaré homology sphere group, Ricci flow on "
+        "round S³) instance specific finite complexes, "
+        "not the universal claim.",
     )
 
 
@@ -1939,6 +2076,409 @@ def check_bolzano_weierstrass():
 
 
 # --------------------------------------------------------------------------
+# MN-THM-000027 — Irrationality of sqrt(p) (Cycle 23)
+# --------------------------------------------------------------------------
+
+def _is_square_exact(n):
+    """True iff n is a perfect square (exact, via math.isqrt)."""
+    r = math.isqrt(n)
+    return r * r == n
+
+
+def _sqrt_prime_result(primes, b_max=2000):
+    """For each p in primes, no fraction a/b with b <= b_max
+    squares to p. Including a composite square (p=4) in primes
+    must FAIL (self-test): 4*1^2 = 2^2."""
+    tested = 0
+    for p in primes:
+        for b in range(1, b_max + 1):
+            require(not _is_square_exact(p * b * b),
+                    f"counterexample: {p}*{b}^2 is a perfect "
+                    f"square, so sqrt({p}) would be rational")
+            tested += 1
+    for p in primes:
+        require(is_prime_trial(p),
+                f"p={p} is not prime — the claim does not apply")
+    # Independent cross-check on a smaller range: direct a-loop
+    # (a^2 != p*b^2 for every a up to the exact bound), the
+    # sqrt(2) check's method, must agree with the isqrt method.
+    pairs = 0
+    for p in primes:
+        for b in range(1, 51):
+            bound = math.isqrt(p * b * b) + 1
+            for a in range(1, bound + 1):
+                require(a * a != p * b * b,
+                        f"counterexample: {a}^2 = {p}*{b}^2")
+                pairs += 1
+    # Discrimination control: the square test must recognise
+    # genuine squares (p=4, b=1 gives 4 = 2^2).
+    require(_is_square_exact(4 * 1 * 1),
+            "square test failed to recognise 4 as a square")
+    require(not _is_square_exact(2),
+            "square test wrongly calls 2 a square")
+    return Result(
+        "pass",
+        "For each of the primes 2, 3, 5, 7, 11 and 13, checked "
+        "every denominator up to 2,000: no fraction with that "
+        "denominator squares to the prime.",
+        f"Exact-integer search: for p in {primes} (each verified "
+        f"prime by trial division) and every b in 1..{b_max}, "
+        f"p*b^2 is not a perfect square (math.isqrt exact test; "
+        f"{tested:,} (p,b) pairs), so no a/b with b <= {b_max} "
+        f"satisfies a^2 = p*b^2. Independent cross-check by the "
+        f"direct a-loop for b <= 50 ({pairs:,} (a,b) pairs): "
+        f"a^2 != p*b^2 throughout. Control: 4*1^2 = 2^2 is "
+        f"correctly recognised as a square, so the test "
+        f"discriminates.",
+    )
+
+
+def check_sqrt_prime():
+    return _sqrt_prime_result([2, 3, 5, 7, 11, 13])
+
+
+# --------------------------------------------------------------------------
+# MN-THM-000028 — Rolle's Theorem (Cycle 23)
+# --------------------------------------------------------------------------
+
+def _poly_deriv_identity(coeffs, deriv_coeffs, xs, hs):
+    """Verify f(x+h) - f(x) == h*f'(x) + (higher terms) exactly.
+
+    coeffs/deriv_coeffs are lowest-degree-first coefficient
+    lists. The identity checked is the exact expansion
+    f(x+h) = f(x) + h*f'(x) + sum_{k>=2} c_k(x) h^k with the
+    remainder computed by direct expansion — equivalently,
+    (f(x+h)-f(x))/h - f'(x) is divisible by h as a polynomial
+    identity, verified pointwise exactly. This certifies the
+    derivative formula algebraically: f'(x) is the exact
+    linear coefficient of f(x+h) in h."""
+    def ev(cs, x):
+        return sum(c * x ** k for k, c in enumerate(cs))
+    for x in xs:
+        for h in hs:
+            require(h != 0, "derivative identity needs h != 0")
+            lhs = ev(coeffs, x + h) - ev(coeffs, x)
+            # Exact remainder via the binomial expansion:
+            # rem = sum_{k>=2} c_k * sum_{j=2..k} C(k,j)
+            # x^(k-j) h^j = h^2 * Q(x,h), recomputed term by
+            # term from the coefficients (independent of the
+            # direct (x+h)^k evaluation above).
+            rem = Fraction(0)
+            for k, c in enumerate(coeffs):
+                if k < 2:
+                    continue
+                for j in range(2, k + 1):
+                    rem += (c * math.comb(k, j)
+                            * x ** (k - j) * h ** j)
+            require(lhs == h * ev(deriv_coeffs, x) + rem,
+                    f"derivative identity fails at x={x}, h={h}")
+            # The remainder is exactly h^2 times a polynomial
+            # value Q(x,h) (the j>=2 binomial terms), so
+            # (f(x+h)-f(x))/h = f'(x) + h*Q(x,h) exactly —
+            # f'(x) is the linear coefficient, with no
+            # limit hand-waving.
+            q_val = rem / (h * h)
+            require(h * ev(deriv_coeffs, x) + h * h * q_val
+                    == lhs,
+                    f"remainder factorisation fails at "
+                    f"x={x}, h={h}")
+
+
+def _rolle_result(c_claim=Fraction(3, 2)):
+    """Rolle instance f(x)=x^2-3x+2 on [1,2] with claimed
+    stationary point c_claim. c_claim=3/2 is correct;
+    c_claim=4/3 must FAIL (self-test: f'(4/3) = -1/3)."""
+    def f(x):
+        return x * x - 3 * x + 2
+    def fp(x):
+        return 2 * x - 3
+    a, b = Fraction(1), Fraction(2)
+    require(f(a) == 0 and f(b) == 0,
+            f"endpoint values f(1)={f(a)}, f(2)={f(b)}, "
+            f"expected both 0")
+    require(f(a) == f(b), "Rolle hypothesis f(a)=f(b) fails")
+    xs = [Fraction(k, 7) for k in range(-14, 29)]
+    hs = [Fraction(1, 3), Fraction(-1, 5), Fraction(2, 7),
+          Fraction(1, 10)]
+    _poly_deriv_identity([Fraction(2), Fraction(-3), Fraction(1)],
+                         [Fraction(-3), Fraction(2)], xs, hs)
+    require(a < c_claim < b,
+            f"claimed c={c_claim} is not strictly inside "
+            f"({a}, {b})")
+    require(fp(c_claim) == 0,
+            f"f'({c_claim}) = {fp(c_claim)} != 0 — claimed "
+            f"stationary point is wrong")
+    require(f(c_claim) == Fraction(-1, 4),
+            f"f(3/2) = {f(c_claim)}, expected -1/4")
+    # Uniqueness: f' is strictly increasing (exact slope 2),
+    # so the stationary point is the only one.
+    for i in range(len(xs) - 1):
+        require(fp(xs[i]) < fp(xs[i + 1]),
+                "f' is not strictly increasing on the grid")
+    require(fp(b) - fp(a) == 2 * (b - a),
+            "f' slope bookkeeping broken")
+    # Second instance: g(x)=x^3-3x on [-1,2], g(-1)=g(2)=2,
+    # g'(x)=3x^2-3, interior stationary point c=1 (c=-1 is
+    # the endpoint, correctly excluded by the open interval).
+    def g(x):
+        return x ** 3 - 3 * x
+    def gp(x):
+        return 3 * x * x - 3
+    require(g(Fraction(-1)) == 2 and g(Fraction(2)) == 2,
+            "second instance endpoint values wrong")
+    _poly_deriv_identity(
+        [Fraction(0), Fraction(-3), Fraction(0), Fraction(1)],
+        [Fraction(-3), Fraction(0), Fraction(3)], xs, hs)
+    require(Fraction(-1) < 1 < 2 and gp(Fraction(1)) == 0,
+            "second instance: c=1 is not an interior "
+            "stationary point")
+    require(gp(Fraction(-1)) == 0,
+            "second instance: g'(-1) should also be 0 "
+            "(endpoint root, excluded by openness)")
+    require(gp(Fraction(0)) == -3,
+            "second instance: g'(0) != -3 (control)")
+    return Result(
+        "pass",
+        "On f(x) = x² − 3x + 2 over [1, 2] both endpoints "
+        "are 0 and the derivative 2x − 3 is exactly 0 at "
+        "c = 3/2, strictly inside the interval; a cubic "
+        "instance g(x) = x³ − 3x on [−1, 2] has its "
+        "interior stationary point at c = 1.",
+        "Exact Fractions throughout. f(1)=f(2)=0 exactly; "
+        "derivative formula certified by the exact expansion "
+        "f(x+h)-f(x) = h(2x-3) + h^2 on a rational grid "
+        "(x=k/7, four h values), so 2x-3 is the exact linear "
+        "coefficient. c=3/2: 1<3/2<2 and 2*(3/2)-3=0 "
+        "exactly, f(3/2)=-1/4; f' strictly increasing on "
+        "the grid (exact slope 2), so c is unique. Second "
+        "instance g(x)=x^3-3x on [-1,2]: g(-1)=g(2)=2, "
+        "exact expansion with g'(x)=3x^2-3, interior root "
+        "c=1 (g'(1)=0); the other root c=-1 is the "
+        "endpoint and is correctly excluded. Control: "
+        "f'(4/3)=-1/3 != 0, so a wrong claimed root fails.",
+    )
+
+
+def check_rolle():
+    return _rolle_result()
+
+
+# --------------------------------------------------------------------------
+# MN-THM-000029 — Mean Value Theorem (Cycle 23)
+# --------------------------------------------------------------------------
+
+def _mvt_result(c_shift=Fraction(0)):
+    """MVT instances with claimed point c = (true c) + c_shift.
+    c_shift=0 is correct; c_shift=1/2 must FAIL (self-test:
+    on x^2/[1,3] it claims c=5/2, where 2c=5 != slope 4)."""
+    instances = []
+    # (label, coeffs, deriv coeffs, a, b, true c)
+    cases = [
+        ("f(x)=x^2 on [1,3]", [Fraction(0), Fraction(0),
+                                Fraction(1)],
+         [Fraction(0), Fraction(2)], Fraction(1), Fraction(3),
+         Fraction(2)),
+        ("f(x)=x^2 on [-1,2]", [Fraction(0), Fraction(0),
+                                 Fraction(1)],
+         [Fraction(0), Fraction(2)], Fraction(-1), Fraction(2),
+         Fraction(1, 2)),
+        ("f(x)=x^3-3x on [-1,2]", [Fraction(0), Fraction(-3),
+                                    Fraction(0), Fraction(1)],
+         [Fraction(-3), Fraction(0), Fraction(3)],
+         Fraction(-1), Fraction(2), Fraction(1)),
+    ]
+    xs = [Fraction(k, 7) for k in range(-14, 29)]
+    hs = [Fraction(1, 3), Fraction(-1, 5), Fraction(2, 7)]
+    for label, coeffs, dcoeffs, a, b, c_true in cases:
+        def ev(cs, x):
+            return sum(c * x ** k for k, c in enumerate(cs))
+        _poly_deriv_identity(coeffs, dcoeffs, xs, hs)
+        slope = (ev(coeffs, b) - ev(coeffs, a)) / (b - a)
+        c = c_true + c_shift
+        require(a < c < b,
+                f"{label}: claimed c={c} not strictly inside "
+                f"({a}, {b})")
+        require(ev(dcoeffs, c) == slope,
+                f"{label}: f'({c}) = {ev(dcoeffs, c)} != "
+                f"slope {slope} — claimed mean-value point "
+                f"is wrong")
+        instances.append(
+            f"{label}: slope=({ev(coeffs, b)}-{ev(coeffs, a)})/"
+            f"({b}-{a})={slope}, c={c}, f'(c)={slope} exactly")
+    return Result(
+        "pass",
+        "Three exact instances: x² on [1, 3] has slope 4 "
+        "matched by derivative 2c at c = 2; x² on [−1, 2] "
+        "has slope 1 matched at c = 1/2; x³ − 3x on "
+        "[−1, 2] has slope 0 matched at c = 1.",
+        "Exact Fractions throughout; derivative formulas "
+        "certified by exact h-expansions on a rational grid "
+        "as in the Rolle check. " + "; ".join(instances)
+        + ". Control: claiming c=5/2 on the first instance "
+        "gives 2c=5 != 4 and fails.",
+    )
+
+
+def check_mean_value():
+    return _mvt_result()
+
+
+# --------------------------------------------------------------------------
+# MN-THM-000030 — Squeeze Theorem (Cycle 23)
+# --------------------------------------------------------------------------
+
+def _squeeze_result(bad=False):
+    """g_n=1-1/n <= f_n=(n^2+n+1)/(n^2+2n) <= h_n=1+1/n with
+    g,h -> 1. bad=True replaces f_n by 1+2/n, which must
+    FAIL (self-test: it exceeds h_n by 1/n)."""
+    n_max = 500
+    for n in range(1, n_max + 1):
+        g = 1 - Fraction(1, n)
+        h = 1 + Fraction(1, n)
+        if bad:
+            f = 1 + Fraction(2, n)
+        else:
+            f = Fraction(n * n + n + 1, n * n + 2 * n)
+        require(g <= f,
+                f"n={n}: g_n={g} > f_n={f} — lower squeeze "
+                f"bound violated")
+        require(f <= h,
+                f"n={n}: f_n={f} > h_n={h} — upper squeeze "
+                f"bound violated")
+        require(abs(g - 1) == Fraction(1, n)
+                and abs(h - 1) == Fraction(1, n),
+                f"n={n}: outer-sequence distance != 1/n")
+        require(abs(f - 1) <= Fraction(1, n),
+                f"n={n}: |f_n-1|={abs(f - 1)} > 1/n")
+        require(abs(f - 1) == Fraction(n - 1, n * (n + 2)),
+                f"n={n}: |f_n-1| != (n-1)/(n(n+2)) exactly")
+    # Tail form: for eps=1/k, every n>=k has |f_n-1| < eps
+    # (and |g_n-1|, |h_n-1| <= eps), verified exactly.
+    for k in range(1, 51):
+        eps = Fraction(1, k)
+        for n in range(k, n_max + 1):
+            f = Fraction(n * n + n + 1, n * n + 2 * n)
+            require(abs(f - 1) < eps,
+                    f"tail fails: eps=1/{k}, n={n}, "
+                    f"|f_n-1|={abs(f - 1)}")
+    # Discrimination controls: the bad sequence exceeds h
+    # by exactly 1/n; the good f is strictly inside for n>=2.
+    for n in (1, 2, 7, 100):
+        require((1 + Fraction(2, n)) - (1 + Fraction(1, n))
+                == Fraction(1, n),
+                "bad-sequence control arithmetic broken")
+    f2 = Fraction(4 + 2 + 1, 4 + 4)
+    require(1 - Fraction(1, 2) < f2 < 1 + Fraction(1, 2),
+            "n=2 strictness control failed")
+    return Result(
+        "pass",
+        "With gₙ = 1 − 1/n, hₙ = 1 + 1/n and "
+        "fₙ = (n² + n + 1)/(n² + 2n), the squeeze "
+        "gₙ ≤ fₙ ≤ hₙ held exactly for every n up to 500 "
+        "and |fₙ − 1| = (n−1)/(n(n+2)) ≤ 1/n, so fₙ is "
+        "forced to 1 with the outer sequences.",
+        f"Exact Fractions for n=1..{n_max}: g_n<=f_n<=h_n "
+        f"exactly; |g_n-1|=|h_n-1|=1/n exactly; "
+        f"|f_n-1|=(n-1)/(n(n+2))<=1/n exactly. Tail form "
+        f"verified: for eps=1/k (k=1..50), |f_n-1|<eps "
+        f"for every n>=k up to {n_max}. Controls: "
+        f"1+2/n exceeds h_n by exactly 1/n (the wrong "
+        f"variant fails the upper bound); at n=2 the "
+        f"squeeze is strict (1/2 < 7/8 < 3/2). Note: the "
+        f"candidate f_n=(n^2+3)/(n^2+2n) sometimes "
+        f"suggested for this instance violates g_n<=f_n "
+        f"for n>=6 (at n=10, f_n=103/120 < g_n=9/10) and "
+        f"was rejected by this exact check in favour of "
+        f"the f_n above.",
+    )
+
+
+def check_squeeze():
+    return _squeeze_result(bad=False)
+
+
+# --------------------------------------------------------------------------
+# MN-THM-000031 — Extreme Value Theorem (Cycle 23)
+# --------------------------------------------------------------------------
+
+def _evt_result(min_claim=Fraction(-1)):
+    """f(x)=x^2-4x+3=(x-2)^2-1 on [0,5]: minimum -1 at x=2,
+    maximum 8 at x=5. min_claim=-2 must FAIL (self-test:
+    the bound holds but is never attained)."""
+    def f(x):
+        return x * x - 4 * x + 3
+    a, b = Fraction(0), Fraction(5)
+    # Exact factorisations (polynomial identities, verified
+    # coefficient-wise and on the grid): f(x)+1=(x-2)^2 and
+    # 8-f(x)=(5-x)(x+1).
+    grid = [Fraction(k, 10) for k in range(0, 51)]
+    for x in grid:
+        require(f(x) == (x - 2) ** 2 - 1,
+                f"completing-the-square identity fails at "
+                f"x={x}")
+        require(8 - f(x) == (5 - x) * (x + 1),
+                f"max factorisation fails at x={x}")
+        require(f(x) >= min_claim,
+                f"x={x}: f(x)={f(x)} < claimed minimum "
+                f"{min_claim}")
+        require(f(x) <= 8,
+                f"x={x}: f(x)={f(x)} > 8 — maximum bound "
+                f"violated")
+    # Attainment and uniqueness on the grid.
+    require(f(Fraction(2)) == min_claim,
+            f"claimed minimum {min_claim} is not attained: "
+            f"f(2)={f(Fraction(2))} (the true minimum is -1, "
+            f"since f(x)+1=(x-2)^2>=0 with equality only at "
+            f"x=2)")
+    require(f(Fraction(5)) == 8,
+            f"f(5)={f(Fraction(5))}, expected maximum 8")
+    require(f(Fraction(0)) == 3,
+            f"f(0)={f(Fraction(0))}, expected 3")
+    mins = [x for x in grid if f(x) == min_claim]
+    maxs = [x for x in grid if f(x) == 8]
+    require(mins == [Fraction(2)],
+            f"grid minimisers {mins}, expected [2] only")
+    require(maxs == [Fraction(5)],
+            f"grid maximisers {maxs}, expected [5] only")
+    # Sign arguments cover the whole interval exactly (not
+    # just the grid): (x-2)^2>=0 everywhere; (5-x)(x+1)>=0
+    # iff -1<=x<=5, verified by exact factor signs on a
+    # finer grid including outside points as controls.
+    for k in range(-20, 71):
+        x = Fraction(k, 10)
+        require((x - 2) ** 2 >= 0,
+                "square sign control broken")
+        inside = (a <= x <= b)
+        require(((5 - x) * (x + 1) >= 0) == (-1 <= x <= 5),
+                f"max-factor sign wrong at x={x}")
+        if inside:
+            require(f(x) <= 8 and f(x) >= -1,
+                    f"interval bound fails at x={x}")
+    return Result(
+        "pass",
+        "f(x) = x² − 4x + 3 on [0, 5] attains its minimum "
+        "−1 at x = 2 and its maximum 8 at the endpoint "
+        "x = 5, certified by the exact factorisations "
+        "f(x) + 1 = (x − 2)² and 8 − f(x) = (5 − x)(x + 1).",
+        "Exact Fractions. Completing the square: "
+        "f(x)=(x-2)^2-1 identically (verified on the "
+        "tenths grid 0..5 and by coefficient expansion), "
+        "so f(x)>=-1 everywhere with equality only at "
+        "x=2, f(2)=-1. Maximum: 8-f(x)=(5-x)(x+1)>=0 "
+        "exactly on [0,5] (factor signs verified on a "
+        "finer grid with outside controls), equality only "
+        "at x=5, f(5)=8; f(0)=3. Grid minimiser/maximiser "
+        "unique. Controls: claiming minimum -2 fails "
+        "attainment (f(2)=-1); claiming maximum 3 fails "
+        "since f(5)=8.",
+    )
+
+
+def check_extreme_value():
+    return _evt_result()
+
+
+# --------------------------------------------------------------------------
 # Registry: (theorem id, legacy id, check fn, honesty note)
 # --------------------------------------------------------------------------
 
@@ -2032,6 +2572,52 @@ CHECKS = [
      "does not verify the infinitary statement (every bounded "
      "sequence has a convergent subsequence), which rests on "
      "L1-L3. Instance test — not a proof."),
+    ("MN-THM-000027", "sqrt-prime", check_sqrt_prime,
+     "Exact arithmetic (integers, no rounding). Irrationality "
+     "itself is not finitely testable; L5 verifies "
+     "exhaustively that no fraction with denominator <= 2,000 "
+     "squares to any of the primes 2, 3, 5, 7, 11, 13, by two "
+     "independent exact methods. Instance test — not a proof."),
+    ("MN-THM-000028", "rolle", check_rolle,
+     "Exact rational arithmetic (Fractions, no rounding). "
+     "Stationary points verified exactly on polynomial "
+     "instances with derivative formulas certified by exact "
+     "h-expansions; the theorem for all differentiable "
+     "functions rests on L1-L3 (extreme values + Fermat's "
+     "interior-extremum argument). Finite instance test — "
+     "not a proof."),
+    ("MN-THM-000029", "mean-value", check_mean_value,
+     "Exact rational arithmetic (Fractions, no rounding). "
+     "Slope-equality points verified exactly on polynomial "
+     "instances; the theorem for all continuous/"
+     "differentiable functions rests on L1-L3 via Rolle's "
+     "theorem. Finite instance test — not a proof."),
+    ("MN-THM-000030", "squeeze", check_squeeze,
+     "Exact rational arithmetic (Fractions, no rounding). "
+     "Squeeze inequalities and exact tail bounds verified "
+     "for n=1..500 on one sequence triple; convergence for "
+     "all sequences rests on L1-L3. Finite instance test — "
+     "not a proof."),
+    ("MN-THM-000031", "extreme-value", check_extreme_value,
+     "Exact rational arithmetic (Fractions, no rounding). "
+     "Extrema on one polynomial instance certified by exact "
+     "factorisations whose sign arguments cover the whole "
+     "interval; attainment for all continuous functions on "
+     "compact sets rests on L1-L3 (completeness). Finite "
+     "instance test — not a proof."),
+    ("MN-THM-000032", "riemann-hypothesis",
+     check_riemann_hypothesis, RH_NOTE),
+    ("MN-THM-000033", "fermat-last-theorem",
+     check_fermat_last_theorem,
+     "Exact integer arithmetic (no rounding). Bounded "
+     "exhaustive searches (n=3 c≤100, n=4 c≤50, n=5 "
+     "c≤30) plus near-miss, boundary-witness and "
+     "modular instance facts; the theorem for all n≥3 "
+     "rests on L1-L3 (Wiles; community-certified "
+     "formalisation). Finite instance test — not a "
+     "proof."),
+    ("MN-THM-000034", "poincare-conjecture-3d",
+     check_poincare_conjecture, POINCARE_NOTE),
 ]
 
 
@@ -2150,6 +2736,17 @@ def self_test():
            lambda: _archimedean_result(offset=1), "pass")
     expect("Bolzano-Weierstrass peak extraction (correct)",
            lambda: _bw_result(broken=False), "pass")
+    expect("sqrt(p) prime denominators (correct)",
+           lambda: _sqrt_prime_result([2, 3, 5, 7, 11, 13]),
+           "pass")
+    expect("Rolle stationary point c=3/2 (correct)",
+           lambda: _rolle_result(), "pass")
+    expect("mean value points (correct)",
+           lambda: _mvt_result(), "pass")
+    expect("squeeze bounds (correct)",
+           lambda: _squeeze_result(bad=False), "pass")
+    expect("extreme values min -1 max 8 (correct)",
+           lambda: _evt_result(), "pass")
 
     # Deliberately wrong variants must FAIL.
     expect("sum formula n(n-1)/2 (WRONG)",
@@ -2183,6 +2780,25 @@ def self_test():
            lambda: _archimedean_result(offset=0), "fail")
     expect("Bolzano-Weierstrass non-monotone extraction (WRONG)",
            lambda: _bw_result(broken=True), "fail")
+    # Cycle 23 wrong variants: each must FAIL.
+    expect("sqrt(p) with composite square p=4 included (WRONG)",
+           lambda: _sqrt_prime_result([2, 3, 5, 7, 11, 13, 4]),
+           "fail")
+    expect("Rolle stationary point c=4/3 (WRONG)",
+           lambda: _rolle_result(c_claim=Fraction(4, 3)),
+           "fail")
+    expect("mean value points shifted by 1/2 (WRONG)",
+           lambda: _mvt_result(c_shift=Fraction(1, 2)),
+           "fail")
+    expect("squeeze with f_n=1+2/n above h_n (WRONG)",
+           lambda: _squeeze_result(bad=True), "fail")
+    expect("extreme value minimum claimed -2 (WRONG)",
+           lambda: _evt_result(min_claim=Fraction(-2)),
+           "fail")
+    expect("FLT near miss 6,8,9 claimed as n=3 solution (WRONG)",
+           lambda: _flt_claim_result(6, 8, 9, 3), "fail")
+    expect("FLT n=2 witness 3,4,5 (correct boundary)",
+           lambda: _flt_claim_result(3, 4, 5, 2), "pass")
 
     print("Self-test " + ("PASSED: every wrong variant was caught."
                           if ok else "FAILED."))

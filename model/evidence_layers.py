@@ -14,11 +14,33 @@ Implements Gemini's Cycle 20 audit Part 2(a) exactly:
   L3 Machine Formal Verification — formal_lean_verification ==
      "present" AND the formal proof's latest verification run is a
      PASS (T6a/T6b/T14 bind the records; this module reads them).
-  L4 Independent Re-Verification — present ONLY when the theorem
-     record carries independent_reverification.status == "present"
-     (an external party's attestation or a second-assistant
-     formalisation). Day-1: absent for every theorem (MN-BL-11).
-     A second textbook exposition is L1, never L4.
+  L4 Independent Re-Verification — present ONLY via one of two
+     routes (Cycle 23, MN-BL-11):
+     (a) Attestation route: a qualifying independent-replay
+         attestation in model/attestations/ATT-*.json covers this
+         theorem's main formal declaration. Qualifying means ALL
+         of: schema_version 1, attestation_type
+         "independent_lean_replay", result "PASS",
+         independent_party_confirmed true WITH confirmed_by and
+         confirmed_at recorded, verify_file_sha256 equal to the
+         model's pinned environment.verify_file_sha256,
+         mathlib_rev equal to the model's pinned revision,
+         declarations_checked consistent with the axioms map, and
+         the axioms map containing the theorem's
+         mathlib_declaration with axioms a subset of
+         {propext, Classical.choice, Quot.sound} (no sorryAx).
+         Attestations are produced by scripts/independent_verify.sh;
+         the script always writes independent_party_confirmed
+         false — confirmation is a separate, out-of-band human
+         act (see model/attestations/README.md). Runs by MATHNET's
+         own builders (Muse, Gemini) never qualify.
+     (b) Legacy record route: the theorem record carries
+         independent_reverification.status == "present" with a
+         non-empty note AND a named external party (one of the
+         attestation_ref / second_assistant / external_party
+         fields). An unnamed claim earns nothing.
+     Until one route is satisfied the layer is absent for every
+     theorem. A second textbook exposition is L1, never L4.
   L5 Computational Verification — the pinned run_comp_checks.py run
      (model/comp-checks-run.json) reports "pass" for the theorem.
      "not_applicable" is an allowlisted honest state (Cantor only,
@@ -50,6 +72,9 @@ R19 re-derives everything independently (house rule: guards never
 import the code they check).
 """
 
+import json
+from pathlib import Path
+
 LAYER_WEIGHTS = {"L1": 20, "L2": 15, "L3": 25, "L4": 20, "L5": 10,
                  "L6": 10}  # L6 = 5 + 5, see derive_layers
 
@@ -77,6 +102,24 @@ L5_NOT_APPLICABLE_ALLOWLIST = {
         "no finite instance test can check it; a finite test "
         "would test a different (finite) statement. Coverage is "
         "L1 + L2 + L3 (Lean, zero axioms)."),
+    "MN-THM-000032": (
+        "Universal statement over all nontrivial zeros of ζ "
+        "in ℂ: no exact finite instance procedure exists "
+        "(zero locations are not exactly decidable); finite "
+        "zero computations and Robin/Schoenfeld instance "
+        "checks verify different (finite / equivalent-theorem) "
+        "statements and are recorded under those theorems. "
+        "Coverage is L1 + L2 (architecture) + L3 (community "
+        "certification) + L4."),
+    "MN-THM-000034": (
+        "Universal topological statement over arbitrary "
+        "closed simply connected 3-manifolds: no exact "
+        "finite instance procedure in MATHNET's comp-check "
+        "sense decides homeomorphism to S³ for arbitrary "
+        "manifolds, and checking finitely many "
+        "triangulations verifies a different (finite) "
+        "statement. Coverage is L1 + L2 + L3 (community "
+        "certification) + L4."),
 }
 
 # Proof-technique filter buckets (Gemini audit Part 2(b)3). The map
@@ -115,6 +158,14 @@ TECHNIQUE_BUCKET = {
     "completeness": "Direct / Constructive",  # cut/Cauchy construction
     "archimedean": "Contradiction",          # supremum argument
     "bolzano-weierstrass": "Direct / Constructive",  # bisection
+    "sqrt-p": "Contradiction",               # prime-count parity contradiction
+    "rolle": "Direct / Constructive",        # EVT + Fermat stationary point
+    "mvt": "Direct / Constructive",          # tilts to Rolle
+    "squeeze": "Direct / Constructive",      # epsilon bounds inherited
+    "evt": "Direct / Constructive",          # supremum + BW subsequence
+    "riemann-hypothesis": "Contradiction",   # Landau criterion excludes off-line zero (WS-I F2)
+    "fermat-last-theorem": "Contradiction",  # Frey curve: modular (Wiles) vs non-modular (Ribet)
+    "poincare-conjecture-3d": "Geometric",   # Ricci flow deformation to round metric
 }
 
 
@@ -150,10 +201,284 @@ def latest_run_result(model, formal):
     return logs[-1].get("build_result")
 
 
-def derive_layers(model, theorem, comp_run):
+# --- L4 attestation machinery (Cycle 23, MN-BL-11) ----------------
+# Attestations live in model/attestations/ATT-*.json and are
+# produced by scripts/independent_verify.sh. The loader is
+# fail-closed: a malformed attestation file RAISES (the build
+# refuses) rather than being silently ignored — a broken
+# attestation must be fixed or removed by a human, never skipped
+# past. Qualification (whether an attestation earns L4 for a
+# given theorem) is separate from loading: FAIL results,
+# unconfirmed runs and stale SHAs load fine and simply do not
+# qualify. See model/attestations/README.md for the full flow.
+ATTESTATION_SCHEMA_VERSION = 1
+ATTESTATION_TYPE = "independent_lean_replay"
+ALLOWED_AXIOMS = frozenset({"propext", "Classical.choice",
+                            "Quot.sound"})
+DEFAULT_ATTESTATIONS_DIR = (Path(__file__).resolve().parent
+                            / "attestations")
+_ATTESTATION_REQUIRED_FIELDS = (
+    "schema_version", "attestation_type", "verifier_identity",
+    "independent_party_confirmed", "timestamp_utc",
+    "verify_file_sha256", "mathlib_rev", "declarations_checked",
+    "axioms", "result",
+)
+
+
+def _validate_attestation(data, source_label):
+    """Structural validation of one attestation record. Raises
+    ValueError on anything malformed (fail-closed). Returns a
+    shallow copy tagged with _source_file. Qualification fields
+    (confirmed_by / confirmed_at) are deliberately NOT required
+    here: an attestation whose confirmation is incomplete loads
+    and then fails to qualify, with the reason shown in the L4
+    note — it does not break the build."""
+    if not isinstance(data, dict):
+        raise ValueError(
+            f"{source_label}: attestation is not a JSON object")
+    for field in _ATTESTATION_REQUIRED_FIELDS:
+        if field not in data:
+            raise ValueError(
+                f"{source_label}: attestation missing required "
+                f"field {field!r}")
+    if data["schema_version"] != ATTESTATION_SCHEMA_VERSION:
+        raise ValueError(
+            f"{source_label}: unknown attestation schema_version "
+            f"{data['schema_version']!r} (this build understands "
+            f"version {ATTESTATION_SCHEMA_VERSION} only)")
+    if data["attestation_type"] != ATTESTATION_TYPE:
+        raise ValueError(
+            f"{source_label}: unknown attestation_type "
+            f"{data['attestation_type']!r} (expected "
+            f"{ATTESTATION_TYPE!r})")
+    if not isinstance(data["independent_party_confirmed"], bool):
+        raise ValueError(
+            f"{source_label}: independent_party_confirmed must "
+            f"be true or false, got "
+            f"{data['independent_party_confirmed']!r}")
+    if not isinstance(data["declarations_checked"], int) \
+            or isinstance(data["declarations_checked"], bool):
+        raise ValueError(
+            f"{source_label}: declarations_checked must be an "
+            f"integer, got {data['declarations_checked']!r}")
+    axioms = data["axioms"]
+    if not isinstance(axioms, dict):
+        raise ValueError(
+            f"{source_label}: axioms must be an object mapping "
+            f"declaration names to axiom lists")
+    for decl, ax_list in axioms.items():
+        if not isinstance(ax_list, list) or not all(
+                isinstance(a, str) for a in ax_list):
+            raise ValueError(
+                f"{source_label}: axioms[{decl!r}] must be a "
+                f"list of axiom name strings")
+    record = dict(data)
+    record["_source_file"] = source_label
+    return record
+
+
+def load_attestations(attestations_dir=None):
+    """Load every ATT-*.json attestation from a directory
+    (default: model/attestations/ beside this file). Files not
+    matching ATT-*.json (README.md etc.) are ignored. A missing
+    directory yields no attestations. Malformed JSON, an unknown
+    schema_version or any structural defect raises ValueError —
+    attestations are never silently ignored."""
+    directory = (Path(attestations_dir)
+                 if attestations_dir is not None
+                 else DEFAULT_ATTESTATIONS_DIR)
+    if not directory.is_dir():
+        return []
+    records = []
+    for path in sorted(directory.glob("ATT-*.json")):
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, UnicodeDecodeError,
+                json.JSONDecodeError) as exc:
+            raise ValueError(
+                f"{path.name}: malformed attestation JSON "
+                f"({exc}) — fix or remove the file; the build "
+                f"refuses to guess") from exc
+        records.append(_validate_attestation(data, path.name))
+    return records
+
+
+def _resolve_attestations(attestations):
+    """Normalise the attestations argument accepted by
+    derive_layers / collection_stats: None loads the default
+    directory; a str/Path loads that directory; a list of dicts
+    is validated in place (each record keeps its _source_file
+    if it carries one). Anything else raises TypeError."""
+    if attestations is None:
+        return load_attestations()
+    if isinstance(attestations, (str, Path)):
+        return load_attestations(attestations)
+    if isinstance(attestations, list):
+        resolved = []
+        for i, record in enumerate(attestations):
+            label = (record.get("_source_file")
+                     if isinstance(record, dict) else None) \
+                or f"<in-memory attestation {i}>"
+            resolved.append(_validate_attestation(record, label))
+        return resolved
+    raise TypeError(
+        "attestations must be None, a directory path, or a list "
+        f"of attestation dicts; got {type(attestations).__name__}")
+
+
+def _attestation_blockers(att, model, declaration):
+    """Why attestation `att` does not earn L4 for `declaration`
+    (the theorem's main mathlib_declaration, or None). An empty
+    list means the attestation qualifies for this theorem. The
+    per-theorem binding is the axioms map: a collection-wide
+    replay earns L4 only for the declarations it actually
+    checked with clean axioms."""
+    blockers = []
+    if att.get("result") != "PASS":
+        blockers.append(
+            f"result is {att.get('result')!r}, not PASS")
+    if att.get("independent_party_confirmed") is not True:
+        blockers.append("independence not confirmed "
+                        "(independent_party_confirmed is false)")
+    elif not (isinstance(att.get("confirmed_by"), str)
+              and att["confirmed_by"].strip()) \
+            or not (isinstance(att.get("confirmed_at"), str)
+                    and att["confirmed_at"].strip()):
+        blockers.append("confirmation incomplete "
+                        "(confirmed_by/confirmed_at missing)")
+    env = model.get("environment") or {}
+    pinned_sha = env.get("verify_file_sha256")
+    if not pinned_sha:
+        blockers.append("model records no pinned "
+                        "verify_file_sha256 to match against")
+    elif att.get("verify_file_sha256") != pinned_sha:
+        blockers.append("verify-file SHA-256 mismatch (the "
+                        "replay ran on a different "
+                        "VerifyClassics.lean than the model pins)")
+    pinned_rev = env.get("mathlib_rev")
+    if pinned_rev and att.get("mathlib_rev") != pinned_rev:
+        blockers.append("Mathlib revision mismatch (the replay "
+                        "ran against a different Mathlib than "
+                        "the model pins)")
+    axioms = att.get("axioms") or {}
+    if att.get("declarations_checked") != len(axioms):
+        blockers.append("declarations_checked is inconsistent "
+                        "with the axioms map")
+    if declaration is None:
+        blockers.append("theorem has no formal declaration for "
+                        "an attestation to cover")
+    elif declaration not in axioms:
+        blockers.append(f"declaration {declaration} not covered "
+                        f"by the replay")
+    else:
+        ax_set = set(axioms[declaration])
+        if "sorryAx" in ax_set:
+            blockers.append(f"{declaration} depends on sorryAx")
+        extra = sorted(ax_set - ALLOWED_AXIOMS)
+        if extra:
+            blockers.append(
+                f"{declaration} uses non-standard axioms: "
+                + ", ".join(extra))
+    return blockers
+
+
+def _derive_l4(model, theorem, formal, attestations):
+    """L4 for one theorem (Cycle 23 rule; see module docstring).
+    `attestations` is a resolved list from
+    _resolve_attestations."""
+    declaration = formal["mathlib_declaration"] if formal else None
+    qualifying = [a for a in attestations
+                  if not _attestation_blockers(a, model,
+                                               declaration)]
+    if qualifying:
+        # Most recent qualifying attestation carries the note.
+        att = max(qualifying,
+                  key=lambda a: (str(a.get("timestamp_utc", "")),
+                                 a["_source_file"]))
+        ax_list = att["axioms"][declaration]
+        ax_text = (", ".join(ax_list) if ax_list
+                   else "no axioms at all")
+        return {
+            "status": "present",
+            "via": "attestation",
+            "note": (
+                f"Independent re-verification on record: "
+                f"{att['verifier_identity']} replayed "
+                f"VerifyClassics.lean against the pinned Mathlib "
+                f"revision on {str(att['timestamp_utc'])[:10]} "
+                f"(attestation {att['_source_file']}), confirmed "
+                f"independent by {att['confirmed_by']} on "
+                f"{str(att['confirmed_at'])[:10]}. The replay "
+                f"covers {declaration} with standard axioms only "
+                f"({ax_text})."),
+            "attestation_file": att["_source_file"],
+            "verifier_identity": att["verifier_identity"],
+            "timestamp_utc": att["timestamp_utc"],
+            "confirmed_by": att["confirmed_by"],
+            "confirmed_at": att["confirmed_at"],
+            "declaration": declaration,
+            "axioms": list(ax_list),
+        }
+
+    reverify = theorem.get("independent_reverification") or {}
+    party = next((reverify[k] for k in
+                  ("attestation_ref", "second_assistant",
+                   "external_party")
+                  if isinstance(reverify.get(k), str)
+                  and reverify[k].strip()), None)
+    if reverify.get("status") == "present" and party \
+            and (reverify.get("note") or "").strip():
+        return {
+            "status": "present",
+            "via": "legacy_record",
+            "note": reverify["note"],
+            "external_party": party,
+            "declaration": declaration,
+        }
+
+    note = ("Pending independent re-verification (MN-BL-11): no "
+            "external party has yet re-run the Lean verification "
+            "with a confirmed attestation, and no second proof "
+            "assistant formalisation is on record. A turnkey "
+            "replay script (scripts/independent_verify.sh) now "
+            "exists so any external party can produce an "
+            "attestation in one run; until a confirmed "
+            "attestation covering this theorem's declaration is "
+            "filed in model/attestations/, this layer stays "
+            "absent. A second textbook exposition would be L1, "
+            "not L4.")
+    if reverify.get("status") == "present":
+        note += (" An independent_reverification record claims "
+                 "'present' but does not name the external party "
+                 "(attestation_ref / second_assistant / "
+                 "external_party) with a note, so it does not "
+                 "earn the layer.")
+    if attestations:
+        reasons = sorted({
+            b for a in attestations
+            for b in _attestation_blockers(a, model, declaration)})
+        files = ", ".join(a["_source_file"] for a in attestations)
+        note += (f" Attestation file(s) on record: {files}; "
+                 f"none qualifies for "
+                 f"{declaration or 'this theorem'} ("
+                 + "; ".join(reasons) + ").")
+    return {
+        "status": "absent",
+        "via": None,
+        "note": note,
+        "declaration": declaration,
+        "attestation_files": [a["_source_file"]
+                              for a in attestations],
+    }
+
+
+def derive_layers(model, theorem, comp_run, attestations=None):
     """Six layers for one theorem. comp_run is the parsed
     comp-checks-run.json dict (or None if unavailable — L5 then
-    derives absent, never present)."""
+    derives absent, never present). attestations feeds L4: None
+    loads model/attestations/, a path loads that directory, a
+    list supplies records directly (see _resolve_attestations)."""
+    resolved_attestations = _resolve_attestations(attestations)
     main = main_proof(model, theorem["id"])
     ev = main["evidence"]
     layers = {}
@@ -174,12 +499,40 @@ def derive_layers(model, theorem, comp_run):
     l2 = (steps >= 2
           and bool((main.get("mistakes") or "").strip())
           and len(main.get("ancestry_logical") or []) >= 1)
+    # Cycle 23 F5 (WS-I dossier): for a community-certified
+    # formal proof the auto L2 note would overclaim a
+    # human-followable structured proof. The recorded steps
+    # are a sourced architecture of the formal proof.
+    _fml_main = next((f for f in model["formal_proofs"]
+                      if f["id"] == main.get("formalisation")), None)
+    if (_fml_main or {}).get("verification_basis") \
+            == "community_certification":
+        if theorem.get("legacy_id") == "riemann-hypothesis":
+            _l2_note = (
+                f"Structured architecture of the formal proof in "
+                f"{steps} sourced steps (Alpöge's Remark; Sernau "
+                f"GUIDE/INDEX). This is a map of the Lean "
+                f"formalisation, not a human-readable proof: no "
+                f"complete human-readable proof exists yet and no "
+                f"mathematician has read the formal proof through.")
+        else:
+            _l2_note = (
+                f"Structured proof in {steps} steps following "
+                f"the human-readable literature route recorded "
+                f"in the proof steps, with documented common "
+                f"misconceptions. The Lean formalisation "
+                f"itself was verified by the external "
+                f"community process (see L3), not type-checked "
+                f"locally.")
+    else:
+        _l2_note = (f"Structured proof in {steps} steps with "
+                    f"documented common misconceptions and a "
+                    f"clickable logical ancestry "
+                    f"({len(main.get('ancestry_logical') or [])} "
+                    f"entries).")
     layers["L2"] = {
         "status": "present" if l2 else "absent",
-        "note": (f"Structured proof in {steps} steps with documented "
-                 f"common misconceptions and a clickable logical "
-                 f"ancestry ({len(main.get('ancestry_logical') or [])} "
-                 f"entries)."),
+        "note": _l2_note,
         "steps": steps,
     }
 
@@ -190,24 +543,18 @@ def derive_layers(model, theorem, comp_run):
           and formal is not None
           and formal.get("verification_status") == "verified"
           and run_result == "success")
+    _l3_basis = (formal or {}).get("verification_basis",
+                                   "local_pipeline")
     layers["L3"] = {
         "status": "present" if l3 else "absent",
         "note": ev["formal_lean_verification"]["note"],
         "declaration": formal["mathlib_declaration"] if formal else None,
         "run_result": run_result,
+        "basis": _l3_basis,
     }
 
-    reverify = theorem.get("independent_reverification") or {}
-    l4 = reverify.get("status") == "present"
-    layers["L4"] = {
-        "status": "present" if l4 else "absent",
-        "note": (reverify.get("note") if l4 else
-                 "Pending independent re-verification (MN-BL-11): no "
-                 "external party has yet re-run the Lean verification "
-                 "with a signed attestation, and no second proof "
-                 "assistant formalisation is on record. A second "
-                 "textbook exposition would be L1, not L4."),
-    }
+    layers["L4"] = _derive_l4(model, theorem, formal,
+                              resolved_attestations)
 
     comp = ((comp_run or {}).get("results") or {}).get(theorem["id"])
     if comp is None:
@@ -326,12 +673,16 @@ def foundational_depths(model):
     return {t["id"]: dep(t["id"]) for t in model["theorems"]}
 
 
-def collection_stats(model, comp_run):
+def collection_stats(model, comp_run, attestations=None):
     """Status-bar derivations: established count, mean depth,
-    mean strength, last formal verification timestamp."""
+    mean strength, last formal verification timestamp.
+    attestations is resolved once and shared across theorems
+    (see _resolve_attestations)."""
+    resolved_attestations = _resolve_attestations(attestations)
     per = {}
     for t in model["theorems"]:
-        layers = derive_layers(model, t, comp_run)
+        layers = derive_layers(model, t, comp_run,
+                               resolved_attestations)
         state, reason = established_gate(layers)
         per[t["id"]] = {
             "layers": layers,

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "attestation_type": "independent_lean_replay",
+  "verifier_identity": "fail-test-B",
+  "independent_party_confirmed": false,
+  "timestamp_utc": "2026-12-06T22:06:46Z",
+  "git_commit": "no-git",
+  "model_sha256": "75e0027e4b8d129203133f802f393505dc00531710f354294ad98d24ee292c1b",
+  "verify_file_sha256": "21ad3aba6c9e05643069bd54ab367e7a8642165bb8d4baf0d9d1bbb1260f8190",
+  "lean_version": "",
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "declarations_checked": 0,
+  "axioms": {},
+  "result": "FAIL",
+  "duration_seconds": 0.5,
+  "error_excerpt": "lake not found on PATH or in ~/.elan/bin (install elan + Lean 4.36.0); lake env lean did not run (see preflight failure above); axiom report covers 0 declarations but VerifyClassics.lean asks for 30; missing: EuclideanGeometry.angle_add_angle_add_angle_eq_pi, EuclideanGeometry.dist_sq_eq_dist_sq_add_dist_sq_iff_angle_eq_pi_div_two, Finset.sum_range_id, Fintype.exists_ne_map_eq_of_card_lt, Function.cantor_surjective, Int.gcd_eq_gcd_ab, Nat.ModEq.pow_totient, Nat.Prime.dvd_mul, Nat.div_add_mod, Nat.find_min', Nat.find_spec, Nat.infinite_setOfPred_prime, Nat.mod_lt, Nat.primeFactorsList_unique, Nat.prime_iff_fac_equiv_neg_one, Real.exists_isLUB, Real.geom_mean_le_arith_mean2_weighted, Real.not_summable_one_div_natCast, ZMod.chineseRemainder, ZMod.pow_card_sub_one_eq_one, abs_real_inner_le_norm, add_pow, den_dvd_of_is_root, exists_nat_gt, geom_sum_eq, intermediate_value_Icc, irrational_sqrt_two, norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero, num_dvd_of_is_root, tendsto_subseq_of_bounded\n--- lean log tail ---\n"
+}

@@ -1,0 +1,143 @@
+{
+ "established": 34,
+ "mean_strength": 77,
+ "mean_depth": 5.0,
+ "per_theorem": {
+  "MN-THM-000001": {
+   "strength": 75,
+   "depth": 5
+  },
+  "MN-THM-000002": {
+   "strength": 75,
+   "depth": 5
+  },
+  "MN-THM-000003": {
+   "strength": 75,
+   "depth": 5
+  },
+  "MN-THM-000004": {
+   "strength": 75,
+   "depth": 5
+  },
+  "MN-THM-000005": {
+   "strength": 75,
+   "depth": 5
+  },
+  "MN-THM-000006": {
+   "strength": 75,
+   "depth": 5
+  },
+  "MN-THM-000007": {
+   "strength": 75,
+   "depth": 5
+  },
+  "MN-THM-000008": {
+   "strength": 75,
+   "depth": 5
+  },
+  "MN-THM-000009": {
+   "strength": 75,
+   "depth": 5
+  },
+  "MN-THM-000010": {
+   "strength": 75,
+   "depth": 5
+  },
+  "MN-THM-000011": {
+   "strength": 75,
+   "depth": 5
+  },
+  "MN-THM-000012": {
+   "strength": 75,
+   "depth": 5
+  },
+  "MN-THM-000013": {
+   "strength": 72,
+   "depth": 4
+  },
+  "MN-THM-000014": {
+   "strength": 75,
+   "depth": 5
+  },
+  "MN-THM-000015": {
+   "strength": 75,
+   "depth": 5
+  },
+  "MN-THM-000016": {
+   "strength": 75,
+   "depth": 5
+  },
+  "MN-THM-000017": {
+   "strength": 75,
+   "depth": 5
+  },
+  "MN-THM-000018": {
+   "strength": 75,
+   "depth": 5
+  },
+  "MN-THM-000019": {
+   "strength": 75,
+   "depth": 5
+  },
+  "MN-THM-000020": {
+   "strength": 75,
+   "depth": 5
+  },
+  "MN-THM-000021": {
+   "strength": 75,
+   "depth": 5
+  },
+  "MN-THM-000022": {
+   "strength": 75,
+   "depth": 5
+  },
+  "MN-THM-000023": {
+   "strength": 75,
+   "depth": 5
+  },
+  "MN-THM-000024": {
+   "strength": 75,
+   "depth": 5
+  },
+  "MN-THM-000025": {
+   "strength": 75,
+   "depth": 5
+  },
+  "MN-THM-000026": {
+   "strength": 75,
+   "depth": 5
+  },
+  "MN-THM-000027": {
+   "strength": 75,
+   "depth": 5
+  },
+  "MN-THM-000028": {
+   "strength": 75,
+   "depth": 5
+  },
+  "MN-THM-000029": {
+   "strength": 75,
+   "depth": 5
+  },
+  "MN-THM-000030": {
+   "strength": 75,
+   "depth": 5
+  },
+  "MN-THM-000031": {
+   "strength": 75,
+   "depth": 5
+  },
+  "MN-THM-000032": {
+   "strength": 94,
+   "depth": 5
+  },
+  "MN-THM-000033": {
+   "strength": 95,
+   "depth": 6
+  },
+  "MN-THM-000034": {
+   "strength": 94,
+   "depth": 5
+  }
+ }
+}

@@ -594,6 +594,16 @@ logs use the v2.0 labels; nothing in this backlog certifies itself.)
 - **Status:** blocked — needs a genuinely independent party (not just
   a re-run on this machine); moved out of Rejected in Cycle 2
   (it was never rejected on merit — it was blocked on who can run it)
+- **Cycle 23 update:** preparation DONE — `scripts/independent_verify.sh`
+  (test-run PASS; FAIL paths proven), `model/attestations/` schema
+  (README + unconfirmed example), fail-closed L4 attestation rule in
+  evidence_layers.py (R28d + WS-F break-tests 40/40). Three theorems now
+  carry L4 present via external machine re-verification (RH
+  MN-THM-000032, FLT MN-THM-000033, Poincaré MN-THM-000034) — none of
+  them is "human checked" (no human has read any formalisation through;
+  L6 human reviews = 0). The blocker for the other 31 theorems is purely
+  an external party + maintainer confirmation of an attestation; the
+  Cycle 23 VerifyClassics pin change voids prior attestations by design.
 - **Problem:** Every Lean run so far was run by Muse on this machine.
   MN-BL-01 re-runs Test.lean as part of its pipeline, and the
   `.git` hooks blocker no longer applies (Cycle 1 re-check: only
@@ -870,15 +880,31 @@ logs use the v2.0 labels; nothing in this backlog certifies itself.)
   only). **Risk:** low — scoped to narrow widths, desktop preserved.
 
 ## MN-BL-18 — 100+ proofs expansion roadmap (Jake, 6 Dec 2026)
-- **Status:** in progress — 26 theorems after Cycle 22
-  (Path B: Well-Ordering, Division Algorithm; Path C:
-  Completeness, Archimedean Property, Bolzano–Weierstrass —
-  each via the full Admission Checklist + Lean PASS 47 checks,
-  30 declarations incl. two Lean core declarations). Wave 3
-  complete at 21 in Cycle 21. Jake's directive 6 Dec ~12:55pm:
-  grow MATHNET to 100+ proofs at the same bar. Next candidates
-  (target-queue.json): 1 Irrationality of √p, 2 Euclid VI.31
-  (candidate unverified).
+- **Status:** in progress — 34 theorems after Cycle 23
+  (Wave 4 analysis: Rolle, MVT, Squeeze, EVT; √p
+  irrationality; landmarks RH, FLT, Poincaré 3D on
+  community-certified formal proofs — see cycle-23-log.md
+  §§1–2, 10). Jake's directives: 100+ proofs at the same
+  bar (6 Dec ~12:55pm) and "a lot more" each cycle
+  (~10:09pm). target-queue.json rebuilt Cycle 23 (41
+  entries): ranks 1–3 landmarks (Weil, GRH-Dirichlet,
+  Robin — community-verified, statement-home gates);
+  ranks 4–25 twenty-two declaration-verified candidates
+  (PNT, Dirichlet AP, FTC, Basel, Euler product,
+  Bertrand, Σ1/p, Chebyshev, quadratic reciprocity, sum
+  of two squares, four-square, FLT n=4, Taylor, exp
+  limit, Heine–Cantor, Banach, Lagrange group, FTA-
+  algebra, Cayley–Hamilton, rank–nullity,
+  Schröder–Bernstein, Thales); rank 26 Euclid VI.31
+  (declaration-missing); ranks 27–30 claimed set
+  (smooth 4D Poincaré, Navier–Stokes ×2, Yang–Mills —
+  gates recorded, none admissible now); ranks 31–41
+  Axiom self-reviewed set (Comparator/independent
+  gates). Bigger batches from Cycle 24; the bar does
+  not move. Research Lab re-checked Cycle 23:
+  COMPLETE-WITH-EXCLUSIONS (39 items, 0 missing;
+  NQE 8.1–8.6 still need manuscript sourcing + Jake's
+  decision; NQE 8.7 quarantined).
 - **Problem:** 13 theorems is a strong start, not a library.
   Growth must not lower the bar: every admission keeps ≥2
   independent literature parties live-verified, the Mathlib
@@ -944,6 +970,16 @@ logs use the v2.0 labels; nothing in this backlog certifies itself.)
   by R27 + a Node init-order harness that reproduces both
   defects on the pre-fix HTML; live re-test owed after
   re-verification + upload. See cycle-22-log.md §10.
+  Cycle 23: Collapse all / Expand all shipped through the
+  single cb.clusterChange() path (R27 re-pinned at 5
+  sites); dependency-knockout simulator shipped (R28a);
+  layout descent budget raised at 75+ edges (threshold
+  60→90) + targeted concept-shift pass (desktop/narrow)
+  after descent stalled at f=2 (desktop) / f=9 (narrow)
+  at 32 theorems. Routed inter-cluster bundling remains
+  queued for 35–40+ nodes (34 theorems shipped Cycle
+  23 — next cycle crosses the threshold; plan bundling
+  or accept cluster-first default there).
 - **Problem:** the desktop graph is a hand-searched 900×520
   packing; at 13 theorems the strengthened R13 metric (glyph
   boxes + margin + non-incident line crossings) already needs

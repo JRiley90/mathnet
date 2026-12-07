@@ -1,0 +1,15 @@
+      attestation: /tmp/mathnet-wsf-fail.pf8XMv/a/model/attestations/ATT-20261206T220646Z.json
+      excerpt head: log mentions sorryAx; axiom report covers 2 declarations but VerifyClassics.lean asks for 30; missing: Euclide
+PASS  FAIL-A sorryAx log -> FAIL attestation + exit 1
+      attestation: /tmp/mathnet-wsf-fail.pf8XMv/b/model/attestations/ATT-20261206T220646Z.json
+      excerpt head: lake not found on PATH or in ~/.elan/bin (install elan + Lean 4.36.0); lake env lean did not run (see prefligh
+PASS  FAIL-B lake missing -> FAIL attestation + exit 1
+      attestation: /tmp/mathnet-wsf-fail.pf8XMv/c/model/attestations/ATT-20261206T220646Z.json
+      excerpt head: lake env lean exited 1
+PASS  FAIL-C Lean exit 1 -> FAIL attestation + exit 1
+      attestation: /tmp/mathnet-wsf-fail.pf8XMv/d/model/attestations/ATT-20261206T220646Z.json
+      excerpt head: verify file SHA-256 70449e4e8d39a7311e5082bbd0d93b1441e625c840e1a0ddb1d57bee67fe4577 does not match the model 
+PASS  FAIL-D SHA drift -> FAIL attestation + exit 1
+      attestation: /tmp/mathnet-wsf-fail.pf8XMv/e/model/attestations/ATT-20261206T220647Z.json (30 declarations, primed name parsed)
+PASS  PASS-stub clean log -> PASS attestation + exit 0
+ALL SCRIPT FAIL-PATH TESTS PASS
