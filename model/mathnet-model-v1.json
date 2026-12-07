@@ -2861,6 +2861,90 @@
      "changes": "Created."
     }
    ]
+  },
+  {
+   "id": "MN-SRC-000099",
+   "type": "paper",
+   "title": "Schoenfeld — Sharper bounds for the Chebyshev functions theta(x) and psi(x). II",
+   "authors": [
+    "MN-CON-000045"
+   ],
+   "publication_reference": "L. Schoenfeld, 'Sharper bounds for the Chebyshev functions theta(x) and psi(x). II', Mathematics of Computation 30 (1976), 337-360; doi:10.2307/2005976. Theorem 10: under RH, |psi(x) - x| < sqrt(x) log^2 x / (8 pi) for x >= 73.2; Corollary 1: under RH, |pi(x) - li(x)| < sqrt(x) log x / (8 pi) for x >= 2657.",
+   "source_url": "https://doi.org/10.2307/2005976",
+   "date": "1976",
+   "peer_reviewed": "yes",
+   "source_party": "Lowell Schoenfeld (Mathematics of Computation)",
+   "verified_live": "2026-12-07 (bibliographic record + both bounds confirmed via the schoenfeld-rh-lean README citation of Theorem 10 (6.2), Sutherland's shortgrh page, and the Ramanujan Journal citation of Corollary 1)",
+   "supports_theorems": [
+    "MN-THM-000032"
+   ],
+   "source_type": "peer_reviewed_journal",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-07",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 2: RH deepening — arithmetic-consequence sources (Schoenfeld 1976; Robin1984 and schoenfeld-rh-lean compositions in the Nov 2026 verification record).",
+     "changes": "Created."
+    }
+   ],
+   "note": "Classical conditional bounds: Schoenfeld proved RH implies both bounds; with RH proved (Nov 2026) they hold unconditionally. The psi-form equivalence and bound were Lean-checked in Nov 2026 (MN-SRC-000101 + MN-SRC-000083); the pi-form was not separately Lean-checked in that record."
+  },
+  {
+   "id": "MN-SRC-000100",
+   "type": "other",
+   "title": "Robin1984 — Lean formalisation of Robin's and Lagarias's RH equivalences (kimihiro64)",
+   "authors": [
+    "MN-CON-000046"
+   ],
+   "publication_reference": "kimihiro64, 'Robin1984', github.com/kimihiro64/Robin1984 (Apache-2.0) — Lean 4 formalisation of Robin's 1984 equivalence (RH iff sigma(n) < e^gamma n log log n for n > 5040), Lagarias's criterion, and corrected ideal-Robin criteria. Commit 5ce18bf3 (23 Nov 2026) is the version Sutherland composed with Alpoge's proof.",
+   "source_url": "https://github.com/kimihiro64/Robin1984",
+   "date": "2026-11-23",
+   "peer_reviewed": "no",
+   "source_party": "kimihiro64 (Robin1984 formalisation)",
+   "verified_live": "2026-12-07 (repository opened live: headline equivalences Robin + Lagarias confirmed in README; Sutherland's grh page records the composition checks at commit 5ce18bf3 — builds, con-leche/con-ron --compare, Comparator, standard axioms only)",
+   "supports_theorems": [
+    "MN-THM-000032"
+   ],
+   "source_type": "repo",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-07",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 2: RH deepening — arithmetic-consequence sources (Schoenfeld 1976; Robin1984 and schoenfeld-rh-lean compositions in the Nov 2026 verification record).",
+     "changes": "Created."
+    }
+   ],
+   "note": "Independent formalisation of the equivalences (not of RH itself). Composed with riemannHypothesis it yields robin_inequality and lagarias_inequality with no mention of zeta zeros — a zeta-free cross-check of the formal statement. The repository has since advanced past 5ce18bf3; the recorded checks concern that commit."
+  },
+  {
+   "id": "MN-SRC-000101",
+   "type": "other",
+   "title": "schoenfeld-rh-lean — Lean equivalence of RH with Schoenfeld's psi bound (Sutherland)",
+   "authors": [
+    "MN-CON-000031"
+   ],
+   "publication_reference": "Andrew V. Sutherland, 'schoenfeld-rh-lean', github.com/AndrewVSutherland/schoenfeld-rh-lean @0e52d7b1 (26 Nov 2026, Apache-2.0) — proves schoenfeld_strict_bound_iff_riemannHypothesis: (forall x >= 73.2, |psi(x) - x| < sqrt(x) log^2 x / (8 pi)) iff RiemannHypothesis (Mathlib's statement). Proves the equivalence only — neither RH nor the bound alone.",
+   "source_url": "https://github.com/AndrewVSutherland/schoenfeld-rh-lean",
+   "date": "2026-11-26",
+   "peer_reviewed": "no",
+   "source_party": "Andrew Sutherland (schoenfeld-rh-lean)",
+   "verified_live": "2026-12-07 (repository opened live at commit 0e52d7b1: Challenge.lean statement, Theorem 10 (6.2) citation, standard axioms only; Sutherland's shortgrh page records lake comparator --paranoid PASS for the equivalence and for the bound derived from Sernau's compact edition)",
+   "supports_theorems": [
+    "MN-THM-000032"
+   ],
+   "source_type": "repo",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-07",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 2: RH deepening — arithmetic-consequence sources (Schoenfeld 1976; Robin1984 and schoenfeld-rh-lean compositions in the Nov 2026 verification record).",
+     "changes": "Created."
+    }
+   ],
+   "note": "Written by AI agents at Sutherland's request; the repository states none of the Lean code has been reviewed line by line by a human — machine-checked only, like the RH proof itself. Vendors PrimeNumberTheoremAnd modules (Apache-2.0)."
   }
  ],
  "contributors": [
@@ -3650,6 +3734,42 @@
      "date": "2026-12-06",
      "by": "MN-AGT-000001",
      "reason": "Cycle 23: Poincaré conjecture (3D) admission (WS-J dossier, community-certified formal proofs, Sept–Oct 2026).",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-CON-000045",
+   "name": "Lowell Schoenfeld",
+   "role": [
+    "author"
+   ],
+   "affiliation": "Analytic number theory (1920-2002); explicit prime-counting bounds under the Riemann hypothesis (1976)",
+   "source_url": "https://doi.org/10.2307/2005976",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-07",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 2: RH deepening — arithmetic-consequence sources (Schoenfeld 1976; Robin1984 and schoenfeld-rh-lean compositions in the Nov 2026 verification record).",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-CON-000046",
+   "name": "kimihiro64",
+   "role": [
+    "formaliser"
+   ],
+   "affiliation": "Author of the Robin1984 Lean formalisation (GitHub handle kimihiro64; real name not stated in the repository)",
+   "source_url": "https://github.com/kimihiro64/Robin1984",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-07",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 2: RH deepening — arithmetic-consequence sources (Schoenfeld 1976; Robin1984 and schoenfeld-rh-lean compositions in the Nov 2026 verification record).",
      "changes": "Created."
     }
    ]
@@ -10269,9 +10389,12 @@
     "MN-SRC-000083",
     "MN-SRC-000084",
     "MN-SRC-000085",
-    "MN-SRC-000008"
+    "MN-SRC-000008",
+    "MN-SRC-000099",
+    "MN-SRC-000100",
+    "MN-SRC-000101"
    ],
-   "status_sources_note": "PROVED rests on primary sources from distinct parties: Alpöge's Remark and Lean archive (claimant), the Lean FRO + Mathlib Initiative joint certification (21 Nov 2026), Andrew Sutherland's MIT verification logs for the original and shorter proofs (independent compilation, kernel replays, comparator matching, standard axioms only), Sernau's grh-lean editions (distinct formalisation text, same Anthropic circle — corroboration, not independent authorship), Wikipedia (secondary map/reception), and Mathlib's vetted RiemannHypothesis definition (MN-SRC-000008, grepped at fc4f59e). Verification independence rests on the Lean FRO/Mathlib Initiative and Sutherland, not on the claimant circle. No journal publication exists yet; no human has read the proof through.",
+   "status_sources_note": "PROVED rests on primary sources from distinct parties: Alpöge's Remark and Lean archive (claimant), the Lean FRO + Mathlib Initiative joint certification (21 Nov 2026), Andrew Sutherland's MIT verification logs for the original and shorter proofs (independent compilation, kernel replays, comparator matching, standard axioms only), Sernau's grh-lean editions (distinct formalisation text, same Anthropic circle — corroboration, not independent authorship), Wikipedia (secondary map/reception), and Mathlib's vetted RiemannHypothesis definition (MN-SRC-000008, grepped at fc4f59e). Verification independence rests on the Lean FRO/Mathlib Initiative and Sutherland, not on the claimant circle. No journal publication exists yet; no human has read the proof through. Arithmetic consequences cross-check the statement from outside the zeta definition: composing the proved riemannHypothesis with the independent Robin1984 formalisation (MN-SRC-000100) yields robin_inequality and lagarias_inequality, and Schoenfeld's psi bound (MN-SRC-000099) was Lean-checked as an equivalence (MN-SRC-000101) and derived from Sernau's compact edition in Nov 2026 (MN-SRC-000083).",
    "prerequisites": [
     "MN-THM-000001"
    ],
@@ -10294,6 +10417,13 @@
      "by": "MN-AGT-000001",
      "reason": "Cycle 23: Riemann Hypothesis admission (WS-I dossier, community-certified formal proof, Nov 2026).",
      "changes": "Created."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-07",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 2: RH deepening — arithmetic-consequence sources and certification detail from the Nov 2026 verification record.",
+     "changes": "Changed field(s): levels, status_sources, status_sources_note"
     }
    ],
    "independent_reverification": {
@@ -10340,12 +10470,12 @@
       },
       {
        "title": "The prime-counting face",
-       "body": "RH is equivalent to square-root control of ψ(x) = Σ_{n≤x} Λ(n) (Λ weights prime powers by log p): Schoenfeld's explicit form is |ψ(x) − x| < √x·log²x/(8π) for all x ≥ 73.2. The equivalence and the bound were both machine-checked from the formal proof in Nov 2026.",
+       "body": "RH is equivalent to square-root control of ψ(x) = Σ_{n≤x} Λ(n) (Λ weights prime powers by log p): Schoenfeld's explicit form (1976, Theorem 10) is |ψ(x) − x| < √x·log²x/(8π) for all x ≥ 73.2. In Nov 2026 the equivalence was proved in Lean (schoenfeld_strict_bound_iff_riemannHypothesis) and the bound itself derived from the compact edition of the RH proof — both accepted by lake comparator --paranoid (standard axioms only). Schoenfeld also proved the prime-counting form |π(x) − li(x)| < √x·log x/(8π) for x ≥ 2657 under RH; that form was not separately Lean-checked in the Nov 2026 record.",
        "why": "An equivalent statement about primes directly — no ζ zeros mentioned — cross-checks that the formal statement means what mathematicians mean."
       },
       {
        "title": "Robin's inequality: a checkable face",
-       "body": "Robin (1984) proved RH ⟺ σ(n) < e^γ·n·log log n for all n > 5040, where σ(n) is the sum of divisors. At the boundary: σ(5040) = 19344, but e^γ·5040·log log 5040 ≈ 19237 — 5040 breaks the bound, which is why the theorem starts at 5041. There σ(5041) = 5113 (5041 = 71²) against a bound of ≈ 19241: satisfied easily. (σ values exact; bounds shown as decimal approximations.)",
+       "body": "Robin (1984) proved RH ⟺ σ(n) < e^γ·n·log log n for all n > 5040, where σ(n) is the sum of divisors. At the boundary: σ(5040) = 19344, but e^γ·5040·log log 5040 ≈ 19237 — 5040 breaks the bound, which is why the theorem starts at 5041. There σ(5041) = 5113 (5041 = 71²) against a bound of ≈ 19241: satisfied easily. (σ values exact; bounds shown as decimal approximations.) In Nov 2026 robin_inequality was also derived in Lean: the proved riemannHypothesis composed with the independent Robin1984 formalisation of Robin's equivalence, checked with standard axioms only.",
        "why": "A purely arithmetic equivalent: anyone can test instances with divisor sums, no complex analysis needed."
       },
       {
@@ -19821,7 +19951,9 @@
     "source_urls": [
      "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
      "https://math.mit.edu/~drew/grh/",
-     "https://math.mit.edu/~drew/shortgrh/"
+     "https://math.mit.edu/~drew/shortgrh/",
+     "https://github.com/kimihiro64/Robin1984",
+     "https://github.com/AndrewVSutherland/schoenfeld-rh-lean"
     ],
     "criteria": [
      "1. Statement correct: Mathlib's RiemannHypothesis, vetted by Lean/number-theory experts",
@@ -19839,7 +19971,12 @@
      "Sernau readable: 803 files, 299,902 code lines, Lean v4.35.0 / Mathlib 56a00585; export sha256 baf221c81749bf4bcbd6cd56238adfb4e8e780c38ef92d6a7ab458d57df36fc1",
      "Sernau compact: 794 files, 76,149 code lines, Lean v4.35.0 / Mathlib 56a00585; export sha256 ab7b4223b9bd748a1aa68bdb63afb6d6264121fc834aadba7ba3d3796c32115b"
     ],
-    "boundary": "MATHNET did not type-check this proof locally; verification is the external community certification recorded here (Directive v2.0 separate reproducible process)."
+    "boundary": "MATHNET did not type-check this proof locally; verification is the external community certification recorded here (Directive v2.0 separate reproducible process).",
+    "arithmetic_consequences": [
+     "robin_inequality (forall n > 5040, sigma(n) < e^gamma n log log n) and lagarias_inequality (forall n >= 1, sigma(n) <= H_n + e^{H_n} log H_n): derived by composing riemannHypothesis with the independent Robin1984 formalisation (commit 5ce18bf3); statements mention no zeta or L-function zeros; con-leche/con-ron --compare and nanoda accept; standard axioms only (Sutherland grh page, 24 Nov 2026). The composition still relies on Mathlib's arithmetic definitions (sigma, eulerMascheroniConstant, exp, log).",
+     "cyclotomic_corrected_ideal_robin: derived from LFunction_eq_zero_re (GRH for Dirichlet L-functions) through Robin1984's dirichletGRH_iff_cyclotomicCorrectedIdealRobin (Sutherland grh page).",
+     "schoenfeld_strict_bound (forall x >= 73.2, |psi(x) - x| < sqrt(x) log^2 x / (8 pi)): equivalence schoenfeld_strict_bound_iff_riemannHypothesis proved in schoenfeld-rh-lean (@0e52d7b1); bound derived from Sernau's compact edition; lake comparator --paranoid PASS for both (Sutherland shortgrh page, 26 Nov 2026)."
+    ]
    },
    "external_proof_url": "https://github.com/lsernau/grh-lean",
    "lean_version": "4.33.1 (original) / 4.35.0 (Sernau editions) — external; MATHNET statement grep at toolchain 4.36.0",
@@ -19870,6 +20007,13 @@
      "by": "MN-AGT-000001",
      "reason": "Cycle 23: Riemann Hypothesis admission (WS-I dossier, community-certified formal proof, Nov 2026).",
      "changes": "Created."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-07",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 2: RH deepening — arithmetic-consequence sources and certification detail from the Nov 2026 verification record.",
+     "changes": "Changed field(s): certification"
     }
    ]
   },
@@ -23718,9 +23862,9 @@
    "contiguous_from_1": true
   },
   "sources": {
-   "count": 98,
+   "count": 101,
    "first_id": "MN-SRC-000001",
-   "last_id": "MN-SRC-000098",
+   "last_id": "MN-SRC-000101",
    "ids": [
     "MN-SRC-000001",
     "MN-SRC-000002",
@@ -23819,7 +23963,10 @@
     "MN-SRC-000095",
     "MN-SRC-000096",
     "MN-SRC-000097",
-    "MN-SRC-000098"
+    "MN-SRC-000098",
+    "MN-SRC-000099",
+    "MN-SRC-000100",
+    "MN-SRC-000101"
    ],
    "contiguous_from_1": true
   },
@@ -23910,9 +24057,9 @@
    "contiguous_from_1": true
   },
   "contributors": {
-   "count": 44,
+   "count": 46,
    "first_id": "MN-CON-000001",
-   "last_id": "MN-CON-000044",
+   "last_id": "MN-CON-000046",
    "ids": [
     "MN-CON-000001",
     "MN-CON-000002",
@@ -23957,7 +24104,9 @@
     "MN-CON-000041",
     "MN-CON-000042",
     "MN-CON-000043",
-    "MN-CON-000044"
+    "MN-CON-000044",
+    "MN-CON-000045",
+    "MN-CON-000046"
    ],
    "contiguous_from_1": true
   },
@@ -24213,14 +24362,14 @@
   },
   {
    "record_id": "MN-THM-000032",
-   "version": 1,
+   "version": 2,
    "prev_revision_sha256": "9d8d7fd86c45a854b2f072523302ed811f5ba733fbed2e67a83edad61a75d33d",
-   "record_sha256": "23caf2c54e77721e51353436a4812ac14c0351b4fe6abce6943884037094243c"
+   "record_sha256": "9d956cb66d11e092df4d7b6e1691e35ca85274c8e118893d8be9e78eb3015702"
   },
   {
    "record_id": "MN-THM-000033",
    "version": 1,
-   "prev_revision_sha256": "23caf2c54e77721e51353436a4812ac14c0351b4fe6abce6943884037094243c",
+   "prev_revision_sha256": "9d956cb66d11e092df4d7b6e1691e35ca85274c8e118893d8be9e78eb3015702",
    "record_sha256": "f9f1e706faedced9e3b3e9daf8c4c2a595d017c6a90b55cfb8068cfc2bacd1e5"
   },
   {
@@ -24837,14 +24986,14 @@
   },
   {
    "record_id": "MN-FML-000041",
-   "version": 1,
+   "version": 2,
    "prev_revision_sha256": "dcf9397bb09e807a981fc02209ce140ac7495ac9cd388ca085781f4421a90fe4",
-   "record_sha256": "8bf8c473f787973723703d389f143d2e4ea2fc8908711f6d4ccf5b402c846e1e"
+   "record_sha256": "8795625fc8978aad8c9f8f0fb80570ffa30c8bb697e317a341397d9d7c9358f2"
   },
   {
    "record_id": "MN-FML-000042",
    "version": 1,
-   "prev_revision_sha256": "8bf8c473f787973723703d389f143d2e4ea2fc8908711f6d4ccf5b402c846e1e",
+   "prev_revision_sha256": "8795625fc8978aad8c9f8f0fb80570ffa30c8bb697e317a341397d9d7c9358f2",
    "record_sha256": "aa550085c240dcefc2cce2708b268c95f0f13a7881b878bc45f5c0541ef3b66e"
   },
   {
@@ -25706,9 +25855,27 @@
    "record_sha256": "6c4aea2abb6ad946f4621c662e439e171a70b2df0db58e8de3ea15933ef467de"
   },
   {
-   "record_id": "MN-DEP-000001",
+   "record_id": "MN-SRC-000099",
    "version": 1,
    "prev_revision_sha256": "6c4aea2abb6ad946f4621c662e439e171a70b2df0db58e8de3ea15933ef467de",
+   "record_sha256": "74c74e1611aeaf6ade0b0742ae8bb6e7a4d1ec01b33ca6c192a40c3c3678be88"
+  },
+  {
+   "record_id": "MN-SRC-000100",
+   "version": 1,
+   "prev_revision_sha256": "74c74e1611aeaf6ade0b0742ae8bb6e7a4d1ec01b33ca6c192a40c3c3678be88",
+   "record_sha256": "d20f08dcdf8ad5651ed0b1e69e5b9e37303cc58439a1edc958f135732b292de2"
+  },
+  {
+   "record_id": "MN-SRC-000101",
+   "version": 1,
+   "prev_revision_sha256": "d20f08dcdf8ad5651ed0b1e69e5b9e37303cc58439a1edc958f135732b292de2",
+   "record_sha256": "b02438fabd0603ca798d5c64e69adc7e6aa6c6ceeed172c921781b42957e8b79"
+  },
+  {
+   "record_id": "MN-DEP-000001",
+   "version": 1,
+   "prev_revision_sha256": "b02438fabd0603ca798d5c64e69adc7e6aa6c6ceeed172c921781b42957e8b79",
    "record_sha256": "f4a77e158d3508d1ed1d3d8a9c2541d83df7185c34a5054a815ab335ce7ebf7f"
   },
   {
@@ -26438,9 +26605,21 @@
    "record_sha256": "be0b4b9c0211064416f0d7e6e0c052e285cca04b169c64059fe243c18e8b23f1"
   },
   {
+   "record_id": "MN-CON-000045",
+   "version": 1,
+   "prev_revision_sha256": "be0b4b9c0211064416f0d7e6e0c052e285cca04b169c64059fe243c18e8b23f1",
+   "record_sha256": "62587f6894f912b87f22d2ecb199e5faf85b30f7170ef2c4e3afe26c3438e7c9"
+  },
+  {
+   "record_id": "MN-CON-000046",
+   "version": 1,
+   "prev_revision_sha256": "62587f6894f912b87f22d2ecb199e5faf85b30f7170ef2c4e3afe26c3438e7c9",
+   "record_sha256": "0dd3c5dc5dfad9e7e99427b91e907eacc2eed158edd3d4464784b372c23dccd1"
+  },
+  {
    "record_id": "MN-PTH-000001",
    "version": 3,
-   "prev_revision_sha256": "be0b4b9c0211064416f0d7e6e0c052e285cca04b169c64059fe243c18e8b23f1",
+   "prev_revision_sha256": "0dd3c5dc5dfad9e7e99427b91e907eacc2eed158edd3d4464784b372c23dccd1",
    "record_sha256": "3e679a587ccef83e0f50df712eb813b25406f729c1c3887450716d6e2a5e071e"
   },
   {
