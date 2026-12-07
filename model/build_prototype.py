@@ -8,10 +8,12 @@ as the template.
 
   python3 build_prototype.py
 
-Writes: generated-prototype-v24.html (next to this file; Cycle 24
-Increment 1 adds the copyright/licence footer and the public
-proof submission channel — generator + CSS + test-guard only,
-model and chain untouched)
+Writes: generated-prototype-v25.html (next to this file; Cycle 24
+Increment 2 deepens the Riemann Hypothesis record — verified
+Level 3 checking account, community-certification L3/L4 honesty
+branch, arithmetic-consequence sources; Increment 1 added the
+copyright/licence footer and the public proof submission
+channel)
 Rules:
   * The model is the source of truth for PROOFS / CONCEPTS / EDGES / POS /
     SHORT_LABEL / LEVELS. The template HTML is never hand-edited.
@@ -147,7 +149,7 @@ _HERE = Path(__file__).resolve().parent
 # so the generator works from ANY working directory.
 MODEL = str(_HERE / "mathnet-model-v1.json")
 TEMPLATE = str((_HERE / "../../../your_files/mathnet-mathematical-intelligence-network/mathnet-mathematical-intelligence-network.html").resolve())
-OUT = "generated-prototype-v24.html"
+OUT = "generated-prototype-v25.html"
 
 m = json.load(open(MODEL))
 html = open(TEMPLATE).read()
@@ -218,7 +220,88 @@ def _docs_url(f):
 
 # Pilot L3 corrections (WS-C verified against fc4f59e; Gemini's
 # sqrt2 multiplicity claim was false — see cycle-20-log).
+# Cycle 24 Increment 2: RH deepening. Every claim below was
+# verified against primary sources on 7 Dec 2026 (Sutherland's
+# grh/shortgrh verification pages, the Lean FRO + Mathlib
+# Initiative joint statement, Robin1984 + schoenfeld-rh-lean
+# repositories, Schoenfeld 1976; sigma arithmetic recomputed).
+# Corrections to Gemini's draft are recorded in cycle-24-log.md
+# section 2 (Schoenfeld attribution, pp.all scope, code lines).
 _PILOT_L3 = {
+    "riemann-hypothesis": (
+        "<strong>Formal specification.</strong> Mathlib defines "
+        "<code>def RiemannHypothesis : Prop := ∀ (s : ℂ) "
+        "(_ : riemannZeta s = 0) (_ : ¬∃ n : ℕ, "
+        "s = -2 * (n + 1)) (_ : s ≠ 1), s.re = 1 / 2</code> "
+        "(Mathlib/NumberTheory/LSeries/RiemannZeta.lean:185). "
+        "The <code>s ≠ 1</code> clause excludes ζ's pole at "
+        "s = 1, where Mathlib assigns a conventional value; "
+        "the ¬∃ clause excludes the trivial zeros at the "
+        "negative even integers. The external proof proves "
+        "<code>theorem riemannHypothesis : "
+        "RiemannHypothesis</code> — Mathlib's vetted "
+        "statement, not a private redefinition.<br><br>"
+        "<strong>How this proof was checked</strong> (Andrew "
+        "Sutherland, MIT; Lean FRO + Mathlib Initiative, Nov "
+        "2026 — MATHNET did not replay this proof locally):<br>"
+        "1. <em>Full source re-elaboration.</em> All 175,187 "
+        "modules of Alpöge's original compile with zero "
+        "errors; a sandboxed rebuild (no network, separate "
+        "machine) reproduced the published proof export byte "
+        "for byte. Both Sernau editions (readable 299,902 "
+        "code lines; compact 76,149) also compile clean, with "
+        "byte-identical exports across two machines.<br>"
+        "2. <em>Statement identity.</em> Three "
+        "statement-matching tools — Comparator, "
+        "<code>con-leche --compare</code> and "
+        "<code>con-ron --compare</code> — confirmed the proved "
+        "theorems against a Mathlib-only challenge file; "
+        "<code>#print axioms</code> reports only "
+        "<code>propext</code>, <code>Classical.choice</code>, "
+        "<code>Quot.sound</code>, and no axioms are declared "
+        "outside Lean core.<br>"
+        "3. <em>Multi-kernel export verification.</em> The "
+        "inert exported proof terms were accepted by Lean's "
+        "default and paranoid kernels and by four independent "
+        "checkers — nanoda (Rust), con-leche, con-ron and "
+        "lean4lean (five modules needed a raised step limit "
+        "in lean4lean). con-leche and con-ron carry formal "
+        "proofs, relative to set theory, that they cannot "
+        "accept a false proof.<br>"
+        "4. <em>Zeta-free arithmetic cross-checks.</em> "
+        "Composing <code>riemannHypothesis</code> with the "
+        "independent Robin1984 formalisation yields "
+        "<code>robin_inequality</code> and "
+        "<code>lagarias_inequality</code> — statements with "
+        "no mention of zeta zeros (they still use Mathlib's "
+        "arithmetic definitions: σ, γ, exp, log). Separately, "
+        "schoenfeld-rh-lean proves Schoenfeld's ψ bound "
+        "equivalent to RH, and the bound itself was derived "
+        "from Sernau's compact edition; both passed "
+        "<code>lake comparator --paranoid</code>. A wrong or "
+        "vacuous definition of ζ could not survive these "
+        "consequences.<br><br>"
+        "<strong>Finite checkable illustrations</strong> "
+        "(finite checks only — never proofs of RH):<br>"
+        "• <em>Robin's boundary:</em> σ(5040) = 19,344 "
+        "exceeds e^γ·5040·log log 5040 ≈ 19,237.06 — 5040 is "
+        "where Robin's inequality fails, which is why the "
+        "theorem starts at 5041; there σ(5041) = 5,113 "
+        "(5041 = 71²) sits far below the bound ≈ 19,241.09.<br>"
+        "• <em>Schoenfeld's prime-counting face:</em> "
+        "|ψ(x) − x| &lt; √x·log²x/(8π) for x ≥ 73.2 "
+        "(Lean-checked, above). Schoenfeld also proved in "
+        "1976 that RH implies |π(x) − li(x)| &lt; "
+        "√x·log x/(8π) for x ≥ 2657; with RH proved, that "
+        "bound now holds unconditionally as a mathematical "
+        "consequence (it was not separately Lean-checked in "
+        "the Nov 2026 record).<br>"
+        "• <em>Honest boundary:</em> no complete "
+        "human-readable proof exists yet (as of 3 Dec 2026) "
+        "and no mathematician has read the formal proof "
+        "through; Grand RH, ERH and Selberg-class GRH "
+        "remain unproven; the Clay prize process is "
+        "separate."),
     "sqrt2": ("<code>irrational_sqrt_two</code> "
               "(Mathlib/NumberTheory/Real/Irrational.lean:139) is "
               "proved via <code>Nat.prime_two.irrational_sqrt</code> "
@@ -248,6 +331,21 @@ _PILOT_L3_MISC = {
             "factorisation refutes it — permutation is the "
             "correct uniqueness statement."),
 }
+# Pilot step title/why overrides (Cycle 24 Increment 2): the
+# default "How Mathlib actually proves it" framing is false for
+# community-certified theorems, whose proofs live outside
+# Mathlib.
+_PILOT_L3_META = {
+    "riemann-hypothesis": {
+        "title": "How this proof was checked",
+        "why": ("MATHNET did not type-check this proof locally "
+                "— the checking was done by the Lean "
+                "community. This step records exactly what "
+                "they did, from their published reports, so "
+                "the verification can be inspected rather "
+                "than trusted."),
+    },
+}
 
 def _derive_levels(t, main, fml):
     """Levels 0-4 for the page: 0-2 from the model record
@@ -269,7 +367,18 @@ def _derive_levels(t, main, fml):
             f"(Lean core, toolchain 4.36.0 commit "
             f"{_LEAN_CORE_COMMIT[:8]}…)" if _core else
             f"(Mathlib v4.36.0, rev {_MATHLIB_REV[:8]}…)")
+        # Cycle 24 Increment 2: community-certified formal
+        # proofs were NOT type-checked by MATHNET's pipeline.
+        # The derived L3/L4 text must say so (the pre-Increment-2
+        # text claimed a local type-check for every theorem).
+        _community = (fml.get("verification_basis")
+                      == "community_certification")
         _boundary = (
+            "Not type-checked locally: MATHNET's pipeline did "
+            "not replay this proof. The axiom footprint above "
+            "is the external certification's "
+            "<code>#print axioms</code> result (see the Formal "
+            "tab's certification record)." if _community else
             "Type-checked locally against Lean 4.36.0 core "
             f"(commit {_LEAN_CORE_COMMIT[:8]}…) with the Mathlib "
             "v4.36.0 pre-built .olean cache, upstream proofs not "
@@ -277,6 +386,33 @@ def _derive_levels(t, main, fml):
             "Type-checked locally against Mathlib v4.36.0 "
             "pre-built .olean cache, upstream proofs not "
             "recompiled from source.")
+        if _community:
+            _decl_step = {
+                "title": "The Mathlib statement declaration",
+                "body": (f"<code>{fml['mathlib_declaration']}</code> "
+                         f"at {fml['mathlib_file']}:"
+                         f"{fml['mathlib_line']} {_decl_loc} is "
+                         "the vetted statement the external proof "
+                         "proves — Mathlib holds the statement, "
+                         "not this proof. The View-in-Lean links "
+                         "in the Formal tab open the pinned "
+                         "statement source."),
+                "why": "The statement is the contract: comparator "
+                       "tools confirmed the external proof proves "
+                       "exactly this declaration, so the formal "
+                       "statement means what mathematicians mean."}
+        else:
+            _decl_step = {
+                "title": f"The {_decl_home} declaration",
+                "body": (f"<code>{fml['mathlib_declaration']}</code> "
+                         f"at {fml['mathlib_file']}:{fml['mathlib_line']} "
+                         f"{_decl_loc}. "
+                         "The View-in-Lean links in the Formal tab "
+                         "open the pinned source and the "
+                         "documentation."),
+                "why": f"MATHNET does not re-prove {_decl_home}'s "
+                       "theorems; it verifies that this declaration "
+                       "says what the record claims and type-checks."}
         l3_steps = [
             {"title": "The statement in Lean's terms",
              "body": f"<span class=\"math\">{_esc(t['formal_statement'])}</span>",
@@ -284,26 +420,21 @@ def _derive_levels(t, main, fml):
                     "actually checks — compare it with the plain "
                     "English statement to see the formalisation "
                     "bridge."},
-            {"title": f"The {_decl_home} declaration",
-             "body": (f"<code>{fml['mathlib_declaration']}</code> "
-                      f"at {fml['mathlib_file']}:{fml['mathlib_line']} "
-                      f"{_decl_loc}. "
-                      "The View-in-Lean links in the Formal tab "
-                      "open the pinned source and the "
-                      "documentation."),
-             "why": f"MATHNET does not re-prove {_decl_home}'s "
-                    "theorems; it verifies that this declaration "
-                    "says what the record claims and type-checks."},
+            _decl_step,
         ]
         pilot = _PILOT_L3.get(t["legacy_id"])
         if pilot:
+            _pmeta = _PILOT_L3_META.get(t["legacy_id"], {})
             l3_steps.append(
-                {"title": "How Mathlib actually proves it",
+                {"title": _pmeta.get(
+                    "title", "How Mathlib actually proves it"),
                  "body": pilot,
-                 "why": "Checked against the pinned Mathlib "
-                        "source for this cycle — the record "
-                        "describes the real proof route, not a "
-                        "plausible one."})
+                 "why": _pmeta.get(
+                     "why",
+                     "Checked against the pinned Mathlib "
+                     "source for this cycle — the record "
+                     "describes the real proof route, not a "
+                     "plausible one.")})
         l3_steps.append(
             {"title": "The axioms it rests on",
              "body": f"Axioms used: {ax_text}. No <code>sorry</code>, "
@@ -333,31 +464,59 @@ def _derive_levels(t, main, fml):
         out["4"] = {
             "objectives": [
                 "Read the Lean code that carries the verification",
-                "Reproduce the check from the repository",
+                ("Reproduce the check from the external "
+                 "repository" if _community else
+                 "Reproduce the check from the repository"),
             ],
             "steps": [
                 {"title": "The Lean code",
                  "body": f"<pre class=\"lvl-code\">{_esc(fml['lean_source'])}</pre>",
-                 "why": "This is the exact code the pipeline "
-                        "type-checked — nothing is paraphrased."},
+                 "why": ("This is the statement code MATHNET "
+                         "pins and links; the proof term itself "
+                         "lives in the external repository (see "
+                         "the Formal tab) and is not reproduced "
+                         "here." if _community else
+                         "This is the exact code the pipeline "
+                         "type-checked — nothing is paraphrased.")},
                 {"title": "The axiom check",
-                 "body": (f"<code>#print axioms "
-                          f"{fml['mathlib_declaration']}</code> "
-                          f"reports: {ax_text}."),
+                 "body": ((f"The external certification's "
+                           f"<code>#print axioms</code> audit "
+                           f"reports: {ax_text}.") if _community
+                          else
+                          (f"<code>#print axioms "
+                           f"{fml['mathlib_declaration']}</code> "
+                           f"reports: {ax_text}.")),
                  "why": "If a hidden assumption crept in, it "
                         "would show up here."},
                 {"title": "Run it yourself",
-                 "body": ("The example lives in "
-                          "<code>lean-test/leantest/"
-                          "VerifyClassics.lean</code> in the "
-                          "MATHNET repository; "
-                          "<code>lean-test/verify_pipeline.py</code> "
-                          "type-checks it against Mathlib v4.36.0 "
-                          f"and records the run. Latest recorded "
-                          f"run: {latest['id']}, "
-                          f"{latest.get('timestamp', '')}."),
-                 "why": "Verification you cannot re-run is a "
-                        "claim, not a check."},
+                 "body": (("Reproduction is external: clone the "
+                           "proof repository linked in the "
+                           "Formal tab and run its comparator "
+                           "configuration (<code>lake comparator "
+                           "--paranoid</code>) — the certifying "
+                           "parties' pages record the exact "
+                           "commands, machines and logs. "
+                           "MATHNET's own pipeline does not "
+                           "replay this proof; its local checks "
+                           "cover the statement binding and this "
+                           "record's evidence.") if _community
+                          else
+                          ("The example lives in "
+                           "<code>lean-test/leantest/"
+                           "VerifyClassics.lean</code> in the "
+                           "MATHNET repository; "
+                           "<code>lean-test/verify_pipeline.py</code> "
+                           "type-checks it against Mathlib v4.36.0 "
+                           f"and records the run. Latest recorded "
+                           f"run: {latest['id']}, "
+                           f"{latest.get('timestamp', '')}.")),
+                 "why": ("Independent reproduction is possible "
+                         "but heavyweight; the recorded external "
+                         "runs are the evidence until an "
+                         "independent party replays them."
+                         if _community else
+                         "Verification you cannot re-run is a "
+                         "claim, not a check.")},
             ],
             "misconceptions": "",
             "provenance": "derived-from-formal-record",
