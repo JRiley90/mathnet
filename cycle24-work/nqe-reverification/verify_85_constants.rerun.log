@@ -1,0 +1,65 @@
+== C7: symbolic re-derivation ==
+[PASS] C7 S_- = (-j - (N/r)<x-c,U>)/(N+1)
+[PASS] C7 ||U||^2 = j(N+1-j)/N
+[PASS] C7 (N/r)R = N(d-1)
+[PASS] C7 AM-GM step (2j-N-1)^2 >= 0 identity
+[PASS] C7 (N/r)R||U|| = (d-1)sqrt(Nj(N+1-j))
+== C1: exact j-maxima ==
+[PASS] C1 d=2 matches manuscript exact value — M'_2 = 1/2 ≈ 0.500000 at j=1
+[PASS] C1 d=3 matches manuscript exact value — M'_3 = -4/9 + 8*sqrt(10)/9 ≈ 2.366469 at j=4
+[PASS] C1 d=4 matches manuscript (~5.3264, j=7) — M'_4 = -7/16 + 9*sqrt(105)/16 ≈ 5.326410 at j=7
+[PASS] C1 d=5 exact maximum computed — M'_5 = -12/25 + 48*sqrt(26)/25 ≈ 9.310117 at j=12
+[PASS] C1 d=6 exact maximum computed — M'_6 = -17/36 + 5*sqrt(11305)/36 ≈ 14.295135 at j=17
+[PASS] C1 d=7 exact maximum computed — M'_7 = -24/49 + 720*sqrt(2)/49 ≈ 20.290485 at j=24
+[PASS] C1 d=8 exact maximum computed — M'_8 = -31/64 + 21*sqrt(7161)/64 ≈ 27.282446 at j=31
+== C2: clean form >= exact form ==
+[PASS] C2 d=2 — clean 0.866025 >= exact 0.500000
+[PASS] C2 d=3 — clean 2.828427 >= exact 2.366469
+[PASS] C2 d=4 — clean 5.809475 >= exact 5.326410
+[PASS] C2 d=5 — clean 9.797959 >= exact 9.310117
+[PASS] C2 d=6 — clean 14.790199 >= exact 14.295135
+[PASS] C2 d=7 — clean 20.784610 >= exact 20.290485
+[PASS] C2 d=8 — clean 27.780389 >= exact 27.282446
+== C3: tau_d ==
+[PASS] C3 tau_d d=2..8 — tau_2=2, tau_3=29/9, tau_4=4, tau_5=118/25, tau_6=47/9, tau_7=279/49, tau_8=6
+== C4: Table 2 exact recomputation + rounding direction ==
+  d=2: C_clean exact 3 + 5*sqrt(3)/2 = 7.330127 (printed 7.33); C_exactj = 5.500000 (printed 5.5); Part IV = 18 (printed 18)
+[PASS] C4 d=2 Part IV value
+[FAIL] C4 d=2 clean printed 7.33 is a valid upper bound — exact 7.330127 EXCEEDS printed value
+[PASS] C4 d=2 exact-j printed 5.5 is a valid upper bound — exact 5.500000
+  d=3: C_clean exact 38/9 + 134*sqrt(2)/9 = 25.278291 (printed 25.28); C_exactj = 21.839269 (printed 21.84); Part IV = 149 (printed 149)
+[PASS] C4 d=3 Part IV value
+[PASS] C4 d=3 clean printed 25.28 is a valid upper bound — exact 25.278291
+[PASS] C4 d=3 exact-j printed 21.84 is a valid upper bound — exact 21.839269
+  d=4: C_clean exact 5 + 27*sqrt(15)/2 = 57.285275 (printed 57.29); C_exactj = 52.937688 (printed 52.94); Part IV = 410 (printed 410)
+[PASS] C4 d=4 Part IV value
+[PASS] C4 d=4 clean printed 57.29 is a valid upper bound — exact 57.285275
+[PASS] C4 d=4 exact-j printed 52.94 is a valid upper bound — exact 52.937688
+  d=5: C_clean exact 143/25 + 1044*sqrt(6)/25 = 108.010692 (printed 108.01); C_exactj = 102.917626 (printed 102.92); Part IV = 1062 (printed 1062)
+[PASS] C4 d=5 Part IV value
+[FAIL] C4 d=5 clean printed 108.01 is a valid upper bound — exact 108.010692 EXCEEDS printed value
+[PASS] C4 d=5 exact-j printed 102.92 is a valid upper bound — exact 102.917626
+  d=6: C_clean exact 56/9 + 515*sqrt(35)/18 = 175.487838 (printed 175.49); C_exactj = 169.822103 (printed 169.82); Part IV = 2282 (printed 2282)
+[PASS] C4 d=6 Part IV value
+[PASS] C4 d=6 clean printed 175.49 is a valid upper bound — exact 175.487838
+[FAIL] C4 d=6 exact-j printed 169.82 is a valid upper bound — exact 169.822103 EXCEEDS printed value
+  d=7: C_clean exact 328/49 + 7284*sqrt(3)/49 = 264.168532 (printed 264.17); C_exactj = 258.047437 (printed 258.05); Part IV = 3751 (printed 3751)
+[PASS] C4 d=7 Part IV value
+[PASS] C4 d=7 clean printed 264.17 is a valid upper bound — exact 264.168532
+[PASS] C4 d=7 exact-j printed 258.05 is a valid upper bound — exact 258.047437
+  d=8: C_clean exact 7 + 273*sqrt(7)/2 = 368.145054 (printed 368.15); C_exactj = 361.671796 (printed 361.67); Part IV = 5740 (printed 5740)
+[PASS] C4 d=8 Part IV value
+[PASS] C4 d=8 clean printed 368.15 is a valid upper bound — exact 368.145054
+[FAIL] C4 d=8 exact-j printed 361.67 is a valid upper bound — exact 361.671796 EXCEEDS printed value
+== C6: random ball sampling vs M'_d (fresh seed) ==
+[PASS] C6 ball sampling d=2 — worst S_- 0.4974 vs M' 0.5000
+[PASS] C6 ball sampling d=3 — worst S_- 2.2810 vs M' 2.3665
+[PASS] C6 ball sampling d=4 — worst S_- 5.0063 vs M' 5.3264
+[PASS] C6 ball sampling d=5 — worst S_- 8.6367 vs M' 9.3101
+
+DISCREPANCIES (printed-table rounding):
+  - d=2 clean: printed C_d <= 7.33 but exact value is 7.330127 (printed value is 0.000127 BELOW the true constant — rounding down)
+  - d=5 clean: printed C_d <= 108.01 but exact value is 108.010692 (printed value is 0.000692 BELOW the true constant — rounding down)
+  - d=6 exact-j: printed C_d <= 169.82 but exact value is 169.822103 (printed value is 0.002103 BELOW the true constant — rounding down)
+  - d=8 exact-j: printed C_d <= 361.67 but exact value is 361.671796 (printed value is 0.001796 BELOW the true constant — rounding down)
+seed=20261209; failures: ['C4 d=2 clean printed 7.33 is a valid upper bound', 'C4 d=5 clean printed 108.01 is a valid upper bound', 'C4 d=6 exact-j printed 169.82 is a valid upper bound', 'C4 d=8 exact-j printed 361.67 is a valid upper bound']

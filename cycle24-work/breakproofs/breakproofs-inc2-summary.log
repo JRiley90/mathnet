@@ -1,0 +1,10 @@
+R30-1 (RH L3 axioms step claims a local type-check): CAUGHT (suite exit 1)
+    FAIL R30 community-certification L3/L4 honesty + RH deepening (Cycle 24 Inc 2) — MN-THM-000032: L3/L4 claims a local type-check for a community-certified proof
+R30-2 (strip verified module count 175,187 from RH L3): CAUGHT (suite exit 1)
+    FAIL R30 community-certification L3/L4 honesty + RH deepening (Cycle 24 Inc 2) — RH L3 missing verified fragment '175,187'
+R30-3 (insert affirmative 'human checked' claim into RH L3): CAUGHT (suite exit 1)
+    FAIL R29 copyright/licence footer + Contribute form + truth bar (Cycle 24 Inc 1) — affirmative 'human checked' claim found in full-page
+    FAIL R30 community-certification L3/L4 honesty + RH deepening (Cycle 24 Inc 2) — affirmative 'human checked' claim in RH L3
+R30-4 (RH L4 run-it-yourself points at VerifyClassics.lean): CAUGHT (suite exit 1)
+    FAIL R30 community-certification L3/L4 honesty + RH deepening (Cycle 24 Inc 2) — MN-THM-000032: L3/L4 points at VerifyClassics for a community-certified proof
+R30 break-proofs: 4/4 caught

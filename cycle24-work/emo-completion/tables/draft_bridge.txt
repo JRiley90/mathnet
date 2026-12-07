@@ -1,0 +1,185 @@
+-- DRAFT bridge section for EMO_Tables.lean (append after Part A compiles)
+
+-- ============================================================================
+-- Shared count lemmas
+-- ============================================================================
+
+/-- Master count-update lemma: replacing the cell at `h` changes any
+    `countP` by exactly the predicate difference (stated without Nat
+    subtraction). -/
+theorem countP_set_add {α : Type} (p : α → Bool) :
+    ∀ (tape : List α) (h : Nat) (y w : α), tape[h]? = some y →
+      (tape.set h w).countP p + (p y).toNat = tape.countP p + (p w).toNat := by
+  intro tape
+  induction tape with
+  | nil => intro h y w hy; simp at hy
+  | cons z zs ih =>
+    intro h y w hy
+    cases h with
+    | zero =>
+      simp only [List.getElem?_cons_zero, Option.some.injEq] at hy
+      subst hy
+      simp [List.set, List.countP_cons]
+      omega
+    | succ h =>
+      simp only [List.getElem?_cons_succ] at hy
+      have := ih h y w hy
+      simp only [List.set_cons_succ, List.countP_cons]
+      omega
+
+theorem countP_pos_of_getElem? {α : Type} (p : α → Bool) :
+    ∀ (tape : List α) (h : Nat) (y : α), tape[h]? = some y → p y = true →
+      0 < tape.countP p := by
+  intro tape
+  induction tape with
+  | nil => intro h y hy; simp at hy
+  | cons z zs ih =>
+    intro h y hy hp
+    cases h with
+    | zero =>
+      simp only [List.getElem?_cons_zero, Option.some.injEq] at hy
+      subst hy
+      simp [List.countP_cons, hp]
+    | succ h =>
+      simp only [List.getElem?_cons_succ] at hy
+      have := ih h y hy hp
+      simp only [List.countP_cons]
+      split <;> omega
+
+/-- If at most one cell satisfies `p`, two satisfying cells coincide. -/
+theorem countP_le_one_unique {α : Type} (p : α → Bool) :
+    ∀ (tape : List α) (i j : Nat) (a b : α),
+      tape.countP p ≤ 1 → tape[i]? = some a → tape[j]? = some b →
+      p a = true → p b = true → i = j := by
+  intro tape
+  induction tape with
+  | nil => intro i j a b _ hi; simp at hi
+  | cons z zs ih =>
+    intro i j a b hle hi hj ha hb
+    cases i with
+    | zero =>
+      simp only [List.getElem?_cons_zero, Option.some.injEq] at hi
+      subst hi
+      cases j with
+      | zero => rfl
+      | succ j =>
+        simp only [List.getElem?_cons_succ] at hj
+        have hpos := countP_pos_of_getElem? p zs j b hj hb
+        simp only [List.countP_cons] at hle
+        rw [ha] at hle
+        simp at hle
+        omega
+    | succ i =>
+      cases j with
+      | zero =>
+        simp only [List.getElem?_cons_zero, Option.some.injEq] at hj
+        subst hj
+        simp only [List.getElem?_cons_succ] at hi
+        have hpos := countP_pos_of_getElem? p zs i a hi ha
+        simp only [List.countP_cons] at hle
+        rw [hb] at hle
+        simp at hle
+        omega
+      | succ j =>
+        simp only [List.getElem?_cons_succ] at hi hj
+        simp only [List.countP_cons] at hle
+        have hle' : zs.countP p ≤ 1 := by split at hle <;> omega
+        have := ih i j a b hle' hi hj ha hb
+        omega
+
+-- ============================================================================
+-- M* concrete semantics
+-- ============================================================================
+
+namespace MStar
+
+structure Config where
+  state : State
+  tape : List Sym
+  head : Nat
+
+/-- One TM step; `none` if the head is off-tape, the pair is undefined,
+    or the move would leave the tape. -/
+def step (c : Config) : Option Config :=
+  match c.tape[c.head]? with
+  | none => none
+  | some y =>
+    match lookup c.state y with
+    | none => none
+    | some (s', w, mv) =>
+      let h' : Int := (c.head : Int) + mv.delta
+      if 0 ≤ h' ∧ h' < c.tape.length then
+        some ⟨s', c.tape.set c.head w, h'.toNat⟩
+      else none
+
+def stepN : Nat → Config → Option Config
+  | 0, c => some c
+  | n + 1, c => (stepN n c).bind step
+
+/-- Number of marked cells of kind `k`. -/
+def countMark (k : Nat) (tape : List Sym) : Nat :=
+  tape.countP (fun y => decide (y.kind = k) && y.mark)
+
+def vecOf (tape : List Sym) : Vec :=
+  (decide (0 < countMark 0 tape), decide (0 < countMark 1 tape),
+   decide (0 < countMark 2 tape))
+
+theorem Sym.kind_lt_three (y : Sym) : y.kind < 3 := by
+  cases y <;> simp [Sym.kind]
+
+theorem vecOf_bit_true {tape : List Sym} {k : Nat} (hk : k < 3) :
+    Vec.bit (vecOf tape) k = true ↔ 0 < countMark k tape := by
+  interval_cases k <;> simp [vecOf, Vec.bit]
+
+theorem vecOf_bit_false {tape : List Sym} {k : Nat} (hk : k < 3) :
+    Vec.bit (vecOf tape) k = false ↔ countMark k tape = 0 := by
+  interval_cases k <;> simp [vecOf, Vec.bit]
+
+/-- Kind preservation over the whole table (needed by the bridge). -/
+theorem kind_preserved :
+    ∀ r ∈ table, r.2.2.2.1.kind = r.2.1.kind := by
+  intro r hr
+  -- via Bool checker in final version
+  sorry
+
+theorem lookup_mem {s : State} {y : Sym} {s' : State} {w : Sym} {mv : Move} :
+    lookup s y = some (s', w, mv) → (s, y, s', w, mv) ∈ table := by
+  intro h
+  unfold lookup at h
+  rw [Option.map_eq_some] at h
+  obtain ⟨r, hr, hrr⟩ := h
+  have := List.find?_mem hr
+  -- r.1 = s ∧ r.2.1 = y from find? predicate; components from hrr
+  sorry
+
+/-- The bridge invariant. -/
+def Inv (c : Config) : Prop :=
+  (c.state, vecOf c.tape) ∈ R2 ∧ ∀ k, countMark k c.tape ≤ 1
+
+theorem inv_step {c c' : Config} (hI : Inv c) (h : step c = some c') :
+    Inv c' := by
+  sorry
+
+theorem inv_stepN {c₀ : Config} (h₀ : Inv c₀) :
+    ∀ (n : Nat) (c : Config), stepN n c₀ = some c → Inv c := by
+  intro n
+  induction n with
+  | zero => intro c h; simp [stepN] at h; subst h; exact h₀
+  | succ n ih =>
+    intro c h
+    simp only [stepN, Option.bind_eq_some] at h
+    obtain ⟨c₁, h₁, h₂⟩ := h
+    exact inv_step (ih c₁ h₁) h₂
+
+theorem inv_initial {tape : List Sym} {head : Nat}
+    (h : ∀ y ∈ tape, y.mark = false) :
+    Inv ⟨State.START, tape, head⟩ := by
+  constructor
+  · have : vecOf tape = (false, false, false) := by
+      simp [vecOf, countMark]
+      sorry
+    rw [this]; exact R2_init
+  · intro k
+    sorry
+
+end MStar

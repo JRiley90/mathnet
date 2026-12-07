@@ -1,0 +1,65 @@
+== G1: ||rho-c||^2 = Tr(rho^2) - 1/d ==
+[PASS] G1 symbolic d=2
+[PASS] G1 symbolic d=3
+[PASS] G1 symbolic d=4
+[PASS] G1 symbolic d=5
+[PASS] G1 symbolic d=6
+[PASS] G1 numeric (1200 matrices) — max err 9.26e-16
+== G2: inradius r = 1/sqrt(d(d-1)), R = sqrt((d-1)/d), R/r = d-1 ==
+[PASS] G2 CS identity m=1
+[PASS] G2 CS identity m=2
+[PASS] G2 CS identity m=3
+[PASS] G2 CS identity m=4
+[PASS] G2 CS identity m=5
+[PASS] G2 CS identity m=6
+[PASS] G2 R/r = d-1 exact (d=2)
+[PASS] G2 min Tr(rho^2) rank<=1 (d=2) — sampled min 1.000000 >= 1.000000; uniform attains 1.000000
+[PASS] G2 pure state at R (d=2)
+[PASS] G2 R/r = d-1 exact (d=3)
+[PASS] G2 min Tr(rho^2) rank<=2 (d=3) — sampled min 0.500000 >= 0.500000; uniform attains 0.500000
+[PASS] G2 pure state at R (d=3)
+[PASS] G2 R/r = d-1 exact (d=4)
+[PASS] G2 min Tr(rho^2) rank<=3 (d=4) — sampled min 0.333338 >= 0.333333; uniform attains 0.333333
+[PASS] G2 pure state at R (d=4)
+[PASS] G2 R/r = d-1 exact (d=5)
+[PASS] G2 min Tr(rho^2) rank<=4 (d=5) — sampled min 0.250982 >= 0.250000; uniform attains 0.250000
+[PASS] G2 pure state at R (d=5)
+== G3: ball B(c,r) contained in D_d ==
+[PASS] G3 ball in D_d (d=2) — min eigenvalue seen 9.13e-07
+[PASS] G3 ball in D_d (d=3) — min eigenvalue seen 1.55e-03
+[PASS] G3 ball in D_d (d=4) — min eigenvalue seen 1.11e-02
+[PASS] G3 ball in D_d (d=5) — min eigenvalue seen 1.32e-02
+== G4: regular simplex Gram (exact rational) ==
+[PASS] G4 Gram N=3 — diag 1, off-diag -1/N exact
+[PASS] G4 sum u_i = 0 (N=3)
+[PASS] G4 Gram N=8 — diag 1, off-diag -1/N exact
+[PASS] G4 sum u_i = 0 (N=8)
+[PASS] G4 Gram N=15 — diag 1, off-diag -1/N exact
+[PASS] G4 sum u_i = 0 (N=15)
+[PASS] G4 Gram N=24 — diag 1, off-diag -1/N exact
+[PASS] G4 sum u_i = 0 (N=24)
+== G5: barycentric coordinates alpha_k = (1 + (N/r)<x-c,u_k>)/(N+1) ==
+[PASS] G5 symbolic inner-product identity
+[PASS] G5 coords Gram (d=2)
+[PASS] G5 vertices in D_d at distance r (d=2)
+[PASS] G5 reconstruction (d=2) — max recon err 6.66e-16, max |sum-1| 4.44e-16
+[PASS] G5 coords Gram (d=3)
+[PASS] G5 vertices in D_d at distance r (d=3)
+[PASS] G5 reconstruction (d=3) — max recon err 6.66e-16, max |sum-1| 6.66e-16
+[PASS] G5 coords Gram (d=4)
+[PASS] G5 vertices in D_d at distance r (d=4)
+[PASS] G5 reconstruction (d=4) — max recon err 4.48e-16, max |sum-1| 1.11e-15
+== G6: S_- <= M and S_- <= M'_d; ||U||^2 identity ==
+[PASS] G6 ||U||^2 identity N=3
+[PASS] G6 ||U||^2 identity N=8
+[PASS] G6 ||U||^2 identity N=15
+[PASS] G6 ||U||^2 identity N=24
+[PASS] G6 ||U||^2 identity N=35
+[PASS] G6 S_- <= M'_d on D_d (d=2) — worst S_- 0.5000 vs M' 0.5000 (M = 3)
+[PASS] G6 S_- <= M'_d on ball (d=2) — worst sampled 0.4964 vs M' 0.5000
+[PASS] G6 S_- <= M'_d on D_d (d=3) — worst S_- 2.3404 vs M' 2.3665 (M = 16)
+[PASS] G6 S_- <= M'_d on ball (d=3) — worst sampled 2.2897 vs M' 2.3665
+[PASS] G6 S_- <= M'_d on D_d (d=4) — worst S_- 5.0760 vs M' 5.3264 (M = 45)
+[PASS] G6 S_- <= M'_d on ball (d=4) — worst sampled 4.9917 vs M' 5.3264
+
+seed=20261207; failures: none

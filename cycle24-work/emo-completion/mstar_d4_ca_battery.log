@@ -1,0 +1,7 @@
+Test 1 (simulation, ACC arrival t_acc+1+ring distance to cell 0, ERR on exit, no false ACC): {'machines': 6000, 'steps': 236411, 'accepted': 1676, 'rejected': 1691, 'faulted': 2198, 'running': 435, 'bad': 0}
+Test 2 (totality + local properties over 2187000 neighbourhoods): ACC created without source = 0; violations = 0
+Test 3 (all 20480 well-formed ring-4 configs x 5 machines): outward-move configs 2304 all raise ERR; violations = 0
+alphabet size |Sigma*| = S*(Q+1)*3*3 = 90 for S=2,Q=4 (head track includes 'no head')
+EXHAUSTIVE: instances=600 bad=0 true_cases=276
+RANDOM(seed20261207): instances=300 bad=0 true_cases=96
+RESULT: PASS

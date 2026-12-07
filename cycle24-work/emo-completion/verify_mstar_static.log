@@ -1,0 +1,136 @@
+CSV bytes: 57747 SHA-256: 36e27ee13500bb7a3ba31eb1b07ab9d6872cdf7d43ba7f7b3277e857c793db73
+data rows: 1324
+concrete states: 43 base names: 17 symbols: 44
+instances per base: {'ACC': 1, 'BTAT': 2, 'BTLEFT': 2, 'FINDSEP': 2, 'FINDV0': 2, 'FINDVM': 4, 'FINDVMEND': 2, 'GOC': 8, 'MARKNEXTV': 4, 'NEXTC': 4, 'READX': 4, 'REJ': 1, 'RESET': 1, 'RETURN': 1, 'ROWMARK': 2, 'ROWS': 2, 'START': 1}
+moves: {0: 287, 1: 694, -1: 343}
+possible pairs: 1892 defined: 1324 undefined: 568
+undefined with ACC/REJ state: 0
+next_state always in Q: True
+
+== A. field-preservation audits (all 1,324 rows) ==
+kind preserved (V->V,C->C,S->S): 0 violations
+f preserved both directions (V rows): 0 violations
+q preserved (V rows): 0 violations
+c preserved (C rows): 0 violations
+k preserved (S rows): 0 violations
+x-changes by base: {'BTAT': 32, 'RESET': 16} total: 48
+a-changes by base: {'BTAT': 16} total: 16
+marker SET rows: 111 {'FINDV0': 16, 'MARKNEXTV': 64, 'NEXTC': 24, 'ROWMARK': 6, 'START': 1}
+marker CLEAR rows: 158 {'BTAT': 16, 'FINDVM': 64, 'FINDVMEND': 32, 'GOC': 24, 'RESET': 16, 'ROWS': 6}
+preserve m=1: 506 preserve m=0: 549 sum: 1324
+ kind V: set 80, clear 128
+ kind C: set 18, clear 24
+ kind S: set 13, clear 6
+setters: ['FINDV0', 'MARKNEXTV', 'NEXTC', 'ROWMARK', 'START'] clearers: ['BTAT', 'FINDVM', 'FINDVMEND', 'GOC', 'RESET', 'ROWS']
+x,a preserved outside BTAT/RESET: 0 violations
+a preserved outside BTAT: 0 violations
+
+BTAT x=1 combination check (expect v2 = a OR v if E else a AND v; halt iff f=1):
+  16 cases, mismatches: 0
+BTAT x=0 store check: 32 cases, mismatches: 0
+GOC literal-evaluation check: 24 cases, mismatches: 0
+
+== B. S1 section-3 rules (re-derived from prose) vs table, all 1,892 pairs ==
+pair assertions (definedness + next/write/move): 1892; mismatches: 0
+defined rows matched: 1324
+undefined pairs matched: 568
+
+== C. allowed reads (from layout + section 3) vs defined ==
+ACC: instances=1 distinct defined-sets=1 defined=44 allowed=44 allowed-defined=0 defined-allowed=0 
+BTAT: instances=2 distinct defined-sets=1 defined=32 allowed=32 allowed-defined=0 defined-allowed=0 
+BTLEFT: instances=2 distinct defined-sets=1 defined=44 allowed=44 allowed-defined=0 defined-allowed=0 
+FINDSEP: instances=2 distinct defined-sets=1 defined=44 allowed=44 allowed-defined=0 defined-allowed=0 
+FINDV0: instances=2 distinct defined-sets=1 defined=44 allowed=44 allowed-defined=0 defined-allowed=0 
+FINDVM: instances=4 distinct defined-sets=1 defined=44 allowed=44 allowed-defined=0 defined-allowed=0 
+FINDVMEND: instances=2 distinct defined-sets=1 defined=44 allowed=44 allowed-defined=0 defined-allowed=0 
+GOC: instances=8 distinct defined-sets=1 defined=44 allowed=44 allowed-defined=0 defined-allowed=0 
+MARKNEXTV: instances=4 distinct defined-sets=1 defined=16 allowed=16 allowed-defined=0 defined-allowed=0 
+NEXTC: instances=4 distinct defined-sets=1 defined=12 allowed=12 allowed-defined=0 defined-allowed=0 
+READX: instances=4 distinct defined-sets=1 defined=16 allowed=16 allowed-defined=0 defined-allowed=0 
+REJ: instances=1 distinct defined-sets=1 defined=44 allowed=44 allowed-defined=0 defined-allowed=0 
+RESET: instances=1 distinct defined-sets=1 defined=33 allowed=33 allowed-defined=0 defined-allowed=0 
+RETURN: instances=1 distinct defined-sets=1 defined=32 allowed=32 allowed-defined=0 defined-allowed=0 
+ROWMARK: instances=2 distinct defined-sets=1 defined=6 allowed=3 allowed-defined=0 defined-allowed=3 [('C', '0', 1), ('C', 'N', 1), ('C', 'P', 1)]
+ROWS: instances=2 distinct defined-sets=1 defined=3 allowed=3 allowed-defined=0 defined-allowed=0 
+START: instances=1 distinct defined-sets=1 defined=33 allowed=33 allowed-defined=0 defined-allowed=0 
+
+== D. mark-presence fixpoints (re-derived) ==
+D1 tightened (state,vec,has-set): reachable nodes=55 dangerous=0 impossible(read-marked-absent)=500 L2(clear w/o prior set)=0 enabled-edge firings=1204
+D2 tightened (state,vec): reachable pairs=43 dangerous=0 impossible=316 enabled-edge firings=1008
+D1 projects onto D2 exactly: True | projection size: 43
+concrete states with !=1 entry vector (D2): {}
+entry vectors per base (s,v,c):
+  ACC: [(0, 0, 0)]
+  BTAT: [(0, 0, 0)]
+  BTLEFT: [(0, 0, 0)]
+  FINDSEP: [(1, 0, 0)]
+  FINDV0: [(0, 0, 1)]
+  FINDVM: [(0, 1, 1)]
+  FINDVMEND: [(1, 1, 0)]
+  GOC: [(0, 1, 1)]
+  MARKNEXTV: [(0, 0, 1)]
+  NEXTC: [(0, 1, 0)]
+  READX: [(0, 1, 1)]
+  REJ: [(0, 0, 0)]
+  RESET: [(0, 0, 0)]
+  RETURN: [(0, 0, 0)]
+  ROWMARK: [(0, 0, 0)]
+  ROWS: [(1, 0, 0)]
+  START: [(0, 0, 0)]
+bases with !=1 entry vector: []
+has-set multiplicity profile (variants per (state,vec) pair): {2: 10, 1: 32, 3: 1}
+D3 Grok matching BFS: reachable (state,mask)=43 enabled edges=730 excluded edge-firings=594
+D3 reachable == D2 reachable: True
+278-row lemma: rows reading unmarked K with K-mark present at entry: 278
+  of these, NOT (self-loop preserving mask): 0 []
+alternation violations (second set-K reachable without clear-K), by kind: {'S': 0, 'V': 0, 'C': 0}
+entry graph (base -> entered from):
+  ACC: ['ACC', 'BTAT']
+  BTAT: ['BTAT', 'BTLEFT']
+  BTLEFT: ['BTLEFT', 'ROWS']
+  FINDSEP: ['FINDSEP', 'FINDVMEND']
+  FINDV0: ['FINDV0', 'ROWMARK']
+  FINDVM: ['FINDVM', 'NEXTC']
+  FINDVMEND: ['FINDVMEND', 'NEXTC']
+  GOC: ['GOC', 'READX']
+  MARKNEXTV: ['FINDVM']
+  NEXTC: ['GOC']
+  READX: ['FINDV0', 'MARKNEXTV']
+  REJ: ['BTAT', 'REJ']
+  RESET: ['BTAT', 'RESET']
+  RETURN: ['RESET', 'RETURN']
+  ROWMARK: ['ROWS']
+  ROWS: ['FINDSEP', 'START']
+  START: ['RETURN', 'START']
+bases reachable from READX avoiding FINDVMEND: ['FINDVM', 'GOC', 'MARKNEXTV', 'NEXTC', 'READX']
+READX reachable from READX avoiding FINDVMEND+GOC: False
+READX reachable from FINDVMEND avoiding FINDSEP: False
+READX reachable from FINDVMEND avoiding ROWS: False
+READX reachable from ROWS avoiding ROWMARK: False
+
+== E. 17-case static assertions + boundary arithmetic ==
+ACC: rows=44 moves={0: 44} next-bases=['ACC'] read-kinds={'C': 6, 'S': 6, 'V': 32}
+BTAT: rows=64 moves={1: 32, 0: 16, -1: 16} next-bases=['ACC', 'BTAT', 'REJ', 'RESET'] read-kinds={'V': 64}
+BTLEFT: rows=88 moves={-1: 24, 0: 64} next-bases=['BTAT', 'BTLEFT'] read-kinds={'C': 12, 'S': 12, 'V': 64}
+FINDSEP: rows=88 moves={1: 82, 0: 6} next-bases=['FINDSEP', 'ROWS'] read-kinds={'C': 12, 'S': 12, 'V': 64}
+FINDV0: rows=88 moves={-1: 56, 0: 32} next-bases=['FINDV0', 'READX'] read-kinds={'C': 12, 'S': 12, 'V': 64}
+FINDVM: rows=176 moves={-1: 112, 1: 64} next-bases=['FINDVM', 'MARKNEXTV'] read-kinds={'C': 24, 'S': 24, 'V': 128}
+FINDVMEND: rows=88 moves={-1: 56, 1: 32} next-bases=['FINDSEP', 'FINDVMEND'] read-kinds={'C': 12, 'S': 12, 'V': 64}
+GOC: rows=352 moves={1: 352} next-bases=['GOC', 'NEXTC'] read-kinds={'C': 48, 'S': 48, 'V': 256}
+MARKNEXTV: rows=64 moves={0: 64} next-bases=['READX'] read-kinds={'V': 64}
+NEXTC: rows=48 moves={-1: 48} next-bases=['FINDVM', 'FINDVMEND'] read-kinds={'C': 24, 'S': 24}
+READX: rows=64 moves={1: 64} next-bases=['GOC'] read-kinds={'V': 64}
+REJ: rows=44 moves={0: 44} next-bases=['REJ'] read-kinds={'C': 6, 'S': 6, 'V': 32}
+RESET: rows=33 moves={-1: 1, 1: 32} next-bases=['RESET', 'RETURN'] read-kinds={'S': 1, 'V': 32}
+RETURN: rows=32 moves={0: 16, -1: 16} next-bases=['RETURN', 'START'] read-kinds={'V': 32}
+ROWMARK: rows=12 moves={-1: 12} next-bases=['FINDV0'] read-kinds={'C': 12}
+ROWS: rows=6 moves={1: 4, -1: 2} next-bases=['BTLEFT', 'ROWMARK'] read-kinds={'S': 6}
+START: rows=33 moves={0: 1, 1: 32} next-bases=['ROWS', 'START'] read-kinds={'S': 1, 'V': 32}
+boundary-arithmetic grid failures (n,m<=12, all r,i): 0 []
+layout identities s_1=n, s_{m+1}=L-1: True
+
+== F. horizon arithmetic ==
+explicit runtime bound < N*43*44^N on grid n,m<=64: worst log-margin 23.95 at n=1,m=1 (positive = bound holds)
+per-leaf bound is O(m^2 n^2): per_leaf/(m^2 n^2) at n=m=10: 2.5975
+
+STATIC CHECKS DONE

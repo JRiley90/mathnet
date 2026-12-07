@@ -1,0 +1,28 @@
+Python: 3.12.3
+states: 43 alphabet: 44 table: 1324
+undefined pairs: 568 expected: 568
+undefined with ACC/REJ state: 0 (expect 0: delta self-loops cover all 88)
+undefined non-halting: 568
+rows where write kind != read kind: 0
+V rows clearing first-flag: 0
+C/S rows clearing marker bit (m=1 -> 0): 30 -> which: [('ROWS', 'ROWS(0)', 'S[#*]'), ('ROWS', 'ROWS(0)', 'S[|*]'), ('ROWS', 'ROWS(0)', 'S[$*]'), ('GOC', 'GOC(0,0,0)', 'C[0*]'), ('GOC', 'GOC(0,0,0)', 'C[P*]'), ('GOC', 'GOC(0,0,0)', 'C[N*]')]
+encoding length check: 800 instances, 0 mismatches vs L=n+1+m(n+1)
+m=0, n=1 (empty formula): tape_len=2 tape=['V[Efx0a0]', 'S[#]'] -> OUT steps=3 range=(0,2)
+m=0, n=1, A: tape_len=2 tape=['V[Afx0a0]', 'S[#]'] -> OUT steps=3 range=(0,2)
+m=0, n=2: tape_len=3 tape=['V[Efx0a0]', 'V[Ax0a0]', 'S[#]'] -> OUT steps=4 range=(0,3)
+n=0, m=1: tape_len=3 tape=['S[#]', 'C[P]', 'S[$]'] -> OUT steps=4 range=(-1,1)
+n=0, m=0: tape_len=1 tape=['S[#]'] -> OUT steps=2 range=(0,1)
+n=1, empty clause (single all-0 row): tape_len=4 tape=['V[Efx0a0]', 'S[#]', 'C[0]', 'S[$]'] -> F steps=44 range=(0,3)
+n=1, clause [P], E: tape_len=4 tape=['V[Efx0a0]', 'S[#]', 'C[P]', 'S[$]'] -> T steps=44 range=(0,3)
+n=1, clause [P], A: tape_len=4 tape=['V[Afx0a0]', 'S[#]', 'C[P]', 'S[$]'] -> F steps=44 range=(0,3)
+n=1, clause [N], E: tape_len=4 tape=['V[Efx0a0]', 'S[#]', 'C[N]', 'S[$]'] -> T steps=44 range=(0,3)
+n=1, clause [N], A: tape_len=4 tape=['V[Afx0a0]', 'S[#]', 'C[N]', 'S[$]'] -> F steps=44 range=(0,3)
+n=2, (x0|x1), EE: tape_len=9 tape=['V[Efx0a0]', 'V[Ex0a0]', 'S[#]', 'C[P]', 'C[0]', 'S[|]', 'C[0]', 'C[P]', 'S[$]'] -> T steps=356 range=(0,8)
+n=2, (x0|x1), AA: tape_len=9 tape=['V[Afx0a0]', 'V[Ax0a0]', 'S[#]', 'C[P]', 'C[0]', 'S[|]', 'C[0]', 'C[P]', 'S[$]'] -> F steps=356 range=(0,8)
+brute: ['E'] [['0']] machine: F brute: False match: True
+brute: ['E'] [['P']] machine: T brute: True match: True
+brute: ['A'] [['P']] machine: F brute: False match: True
+brute: ['E'] [['N']] machine: T brute: True match: True
+brute: ['A'] [['N']] machine: F brute: False match: True
+brute: ['E', 'E'] [['P', '0'], ['0', 'P']] machine: T brute: True match: True
+brute: ['A', 'A'] [['P', '0'], ['0', 'P']] machine: F brute: False match: True

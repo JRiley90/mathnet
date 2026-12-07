@@ -192,3 +192,257 @@ Checked line by line before integrating:
   form itself performs no verification.
 - `human_review_status` remains "unreviewed" for every
   theorem; "human checked" stays withheld.
+
+## 2. Increment 2 — RH deepening (MN-THM-000032) — VERIFIED (disk)
+
+Gemini's Part 3 Increment 2 build (shared Doc, "INCREMENT 2
+(BUILD): RH DEEPENING") supplied a full Level 3 text for
+`_PILOT_L3["riemann-hypothesis"]` and three glossary additions
+(χ, Λ(n), Re(s)). Every factual claim was checked against
+primary sources before integration (7 Dec 2026): Sutherland's
+verification pages (math.mit.edu/~drew/grh/ and /shortgrh/,
+both last updated 27 Nov 2026), the Lean FRO + Mathlib
+Initiative joint statement, the Robin1984 and
+schoenfeld-rh-lean repositories opened live, Schoenfeld 1976's
+bibliographic record, the pinned Mathlib checkout (fc4f59e),
+and recomputed arithmetic. Disk only — the parent handles
+Gemini's verdict turn, upload, CI, live check, and deploy.
+
+### 2.1 Claim-by-claim verification of Gemini's build
+
+- **Mathlib statement verbatim** (`def RiemannHypothesis` at
+  RiemannZeta.lean:185; `s ≠ 1` excludes the pole where
+  Mathlib assigns a conventional value; ¬∃ excludes trivial
+  zeros) — **VERIFIED** (grep at fc4f59e; Sutherland states
+  the conventional-value point in the same words).
+- **175,187 modules compile; sandboxed rebuild reproduces
+  the export byte for byte** — **VERIFIED** (Sutherland grh
+  page: zero errors; sandbox = no network, read-only source,
+  separate machine; export identical, 61,570,595,788 bytes).
+  Nuance recorded: 175,186 of 175,187 compiled files identical
+  (one module compiles non-deterministically); the export
+  itself is byte-identical.
+- **Sernau editions "~300k / ~76k lines"** — **CORRECTED** to
+  code lines: readable 299,902 code lines (803 files),
+  compact 76,149 (794 files); total lines are 477,124 /
+  112,827 (Sutherland shortgrh page). Exports byte-identical
+  across two machines — verified.
+- **Comparators** — **CORRECTED**: three statement-matching
+  tools ran (Comparator, `con-leche --compare`,
+  `con-ron --compare`), not "two independent comparators".
+  Gemini's "published pp.all elaborations" applies to the
+  Robin/Lagarias elaborated statements (Sutherland's
+  "elaborated statements" section); the five headline
+  statements are published verbatim from the Mathlib-only
+  challenge file. "Zero hidden notation or axioms" replaced
+  by the sourced facts: `#print axioms` standard three only;
+  no axioms declared outside Lean core (15 axioms in the
+  environment, all in Init).
+- **Multi-kernel acceptance** (Lean default + paranoid
+  kernels; nanoda, con-leche, con-ron, lean4lean; con-leche/
+  con-ron formally verified relative to set theory) —
+  **VERIFIED** (Sutherland tables; Lean FRO joint statement:
+  con-leche/con-ron "come with a formal proof, relative to
+  set theory, that they cannot accept a false proof").
+  Precision added: five modules needed a raised step limit
+  in lean4lean on the original proof.
+- **Zeta-free cross-check** — **CORRECTED attribution**:
+  composing `riemannHypothesis` with Robin1984 (commit
+  5ce18bf3) yields `robin_inequality` and
+  `lagarias_inequality` (plus `cyclotomic_corrected_ideal_
+  robin` from GRH-Dirichlet) — verified. Schoenfeld's bound
+  did NOT come from that composition: the ψ-form equivalence
+  was proved in schoenfeld-rh-lean (@0e52d7b1) and the bound
+  derived from Sernau's compact edition, both passing
+  `lake comparator --paranoid` (Sutherland shortgrh page).
+  Sutherland's own caveat kept: the consequences still rely
+  on Mathlib's arithmetic definitions (σ, γ, exp, log).
+- **Robin boundary arithmetic** — **VERIFIED by
+  recomputation**: σ(5040) = 19,344 > e^γ·5040·log log 5040
+  = 19,237.06; σ(5041) = 5,113 = 1 + 71 + 5041, 5041 = 71²,
+  bound at 5041 ≈ 19,241.09.
+- **Schoenfeld π-form** (|π(x) − li(x)| < √x·log x/(8π),
+  x ≥ 2657) — **VERIFIED as classical** (Schoenfeld 1976,
+  Corollary 1; cited in Johnston, Ramanujan J. 2022) but
+  **relabelled**: it was not separately Lean-checked in the
+  Nov 2026 record. The Lean-checked Schoenfeld consequence
+  is the ψ-form (Theorem 10, x ≥ 73.2). The shipped text
+  presents the π-form as Schoenfeld's 1976 consequence of
+  RH, now unconditional because RH is proved, and says
+  plainly it was not separately Lean-checked. Gemini's
+  bare "RH is equivalent to [π-form]" is carried by the
+  ψ-form equivalence (Lean-proved iff) instead.
+- **Honest boundary** (no complete human-readable proof as
+  of 3 Dec 2026; no mathematician has read it through;
+  Grand RH / ERH / Selberg GRH unproven; Clay separate) —
+  **VERIFIED** (Wikipedia, Alpöge's proof article, crawled
+  7 Dec 2026; Sutherland's scope note: Dedekind/Hecke/
+  automorphic L-functions not among the checked statements).
+- **Glossary additions** — **VERIFIED**: Λ(n) definition
+  matches Mathlib's `ArithmeticFunction.vonMangoldt`
+  (VonMangoldt.lean:65, notation Λ); χ matches
+  `DirichletCharacter R n := MulChar (ZMod n) R`
+  (DirichletCharacter/Basic.lean:39) in arithmetic-function
+  form; Re(s)/s.re standard. All three examples occur
+  verbatim in MN-THM-000032 model text (χ_K in
+  MN-PRF-000059 step 2; Λ(n) in Level 1; `s.re = 1 / 2` in
+  the formal statement) — R28c enforces this.
+
+Nothing was dropped outright; two attributions corrected
+(comparators/pp.all scope; Schoenfeld composition), one
+precision fix (code lines), one relabel (π-form).
+
+### 2.2 What changed
+
+Model (staged from the Cycle 23 base; ONE regeneration,
+chain 422 → 427, cumulative 84ce0d1677aa → c3b666388807;
+model SHA-256 `2f033f319862…`):
+
+- **+2 contributors**: MN-CON-000045 Lowell Schoenfeld;
+  MN-CON-000046 kimihiro64 (Robin1984 author, GitHub handle
+  — real name not stated in the repository, recorded as
+  such).
+- **+3 sources**: MN-SRC-000099 Schoenfeld 1976 (Math.
+  Comp. 30, 337–360, doi:10.2307/2005976, peer-reviewed);
+  MN-SRC-000100 Robin1984 (checked commit 5ce18bf3
+  recorded; repo has since advanced); MN-SRC-000101
+  schoenfeld-rh-lean (@0e52d7b1; AI-written, not
+  human-reviewed line by line — recorded).
+- **MN-THM-000032**: status_sources 7 → 10 (the three new
+  sources; T9a2 reverse binding satisfied both ways);
+  status_sources_note extended with the arithmetic-
+  consequence cross-check; Level 1 step 2 rewritten for
+  exact attribution (equivalence in schoenfeld-rh-lean,
+  bound from the compact edition, π-form labelled
+  not-separately-Lean-checked); Level 1 step 3 gains the
+  Robin1984 Lean derivation sentence. Evidence dimensions
+  unchanged: L3 community certification, L4 machine
+  re-verification, L5 not_applicable; strength 94, depth
+  5/6 — the deepening adds sourced detail, not new
+  evidence layers, so no score change is justified.
+- **MN-FML-000041** certification: new
+  `arithmetic_consequences` field (robin + lagarias via
+  Robin1984; cyclotomic ideal Robin from GRH-Dirichlet;
+  Schoenfeld ψ bound via schoenfeld-rh-lean + compact
+  edition, each with its check record); source_urls gains
+  both repository URLs (3 → 5). T20 still satisfied.
+
+Generator (`model/build_prototype.py`):
+
+- `_PILOT_L3["riemann-hypothesis"]`: the verified Level 3
+  text (formal specification; the four-part checking
+  account; finite illustrations; honest boundary).
+- `_PILOT_L3_META`: pilot step title/why overrides — RH's
+  step is "How this proof was checked", not the false
+  "How Mathlib actually proves it".
+- **Community-certification branch in `_derive_levels`**
+  (correctness fix, all three landmarks): pre-Increment-2
+  derived L3/L4 text claimed "Type-checked locally against
+  Mathlib v4.36.0 pre-built .olean cache" and a
+  VerifyClassics example for RH/FLT/Poincaré — false,
+  MATHNET never replayed those proofs. Community theorems
+  now derive: statement-declaration step (Mathlib holds
+  the statement, not the proof; comparator contract),
+  axioms boundary "Not type-checked locally: MATHNET's
+  pipeline did not replay this proof…", L4 axiom check
+  from the external certification's `#print axioms` audit,
+  L4 reproduction via the external repository's comparator
+  configuration. Local theorems' derived text is
+  byte-unchanged.
+- OUT bumped to `generated-prototype-v25.html` (lockstep:
+  build_prototype.py, test_prototype.py,
+  check_committed_html.py; run_all_checks label R0–R30).
+
+Glossary (`model/learn_guide.py`): χ, Λ(n), Re(s) entries
+added (123 → 126). R28c's symbol set extended with χ and Λ
+so coverage enforces them going forward.
+
+Guard: **R30** (test_prototype.py) — every
+community-certified theorem's L3/L4 must not contain
+"Type-checked locally" or "VerifyClassics.lean", must carry
+the not-replayed boundary and the statement-declaration
+step; RH L3 must carry the verified fragments (175,187;
+299,902; 76,149; con-ron --compare; robin_inequality;
+lagarias_inequality; 73.2; 19,344; 19,237.06; 5,113;
+"did not replay this proof locally"; the Grand RH/ERH/
+Selberg boundary); zero affirmative "human checked" in
+RH L3. Break-proofs `cycle24-work/breakproofs/
+break_r30.py` (R30-1 local-type-check claim reintroduced;
+R30-2 module count mutated; R30-3 affirmative human-checked
+inserted; R30-4 VerifyClassics pointer restored) — results
+in §2.3.
+
+Status bar recomputed from the model: unchanged (34
+Established · 5.0 of 6 · 77/100) — the increment changes
+no theorem's evidence dimensions. Footer data-model counts
+derive from the model (sources 98 → 101, contributors
+44 → 46 where shown).
+
+### 2.3 Checks
+
+- Regeneration: chain verify OK (427 entries); record diff
+  exactly the staged edits (changed MN-THM-000032,
+  MN-FML-000041; added 5 records; removed none).
+- Generator build: v25 shipped with the generated-HTML
+  suite PASS on the shipped file (R30 PASS line in build
+  output).
+- PRE-FLIGHT OK 7/7 (`cycle24-work/preflight-inc2.log`:
+  model suite ALL TESTS PASS; generated-HTML R0–R30 ALL
+  CHECKS PASS; FRESH; QUERY OK; chain 427 verify; anchor
+  history OK 422 → 427).
+- R30 break-proofs **4/4 caught**, each failing R30 (R30-3
+  also trips R29's full-page human-checked scan, as
+  expected): R30-1 local-type-check claim → "L3/L4 claims
+  a local type-check"; R30-2 module count mutated →
+  "RH L3 missing verified fragment '175,187'"; R30-3
+  affirmative human-checked → caught by R30 and R29;
+  R30-4 VerifyClassics pointer → "L3/L4 points at
+  VerifyClassics".
+
+### 2.4 Deviations from Gemini's text
+
+1. **Schoenfeld attribution split** (Gemini grouped the
+   Schoenfeld bound under the Robin1984 composition): the
+   shipped text separates the two compositions (Robin1984
+   → robin/lagarias; schoenfeld-rh-lean + compact edition
+   → ψ bound), per Sutherland's pages.
+2. **π-form relabelled** from a Lean-checked consequence
+   to Schoenfeld's 1976 classical corollary, now
+   unconditional via the proved RH, explicitly not
+   separately Lean-checked in the Nov 2026 record.
+3. **Comparator wording corrected** (three tools; pp.all
+   scope narrowed to the arithmetic consequences; axiom
+   facts stated as sourced).
+4. **Code-line counts** replace Gemini's rounded "~300k /
+   ~76k lines" (299,902 / 76,149 code lines).
+5. **Community L3/L4 honesty branch** (beyond Gemini's
+   RH-only text): the derived-text fix applies to FLT and
+   Poincaré too, since the false local-type-check claim
+   was in their L3/L4 as well. Their pilot deepening texts
+   remain Increments 3–4.
+6. **Model sources added** (Gemini's build was generator-
+   only): the new L3 citations are backed by MN-SRC
+   records so every claim traces to a source record, per
+   MATHNET's evidence rules.
+
+### 2.5 Honest limits
+
+- The checking account is REPORTED from the certifying
+  parties' published records (Sutherland's logs, Lean FRO
+  statement), not re-run by MATHNET: MATHNET did not
+  replay the RH proof, and L4 remains machine
+  re-verification by external parties, never human
+  comprehension. `human_review_status` stays "unreviewed";
+  "human checked" stays withheld.
+- Robin1984's repository has advanced past the checked
+  commit 5ce18bf3; the record's checks concern that
+  commit. schoenfeld-rh-lean is AI-written and not
+  human-reviewed line by line (its own provenance note);
+  it is machine-checked evidence, not human review.
+- The π-form bound's unconditional status follows from
+  Schoenfeld's 1976 conditional theorem plus the proved
+  RH; MATHNET records it as a mathematical consequence,
+  not as a separately machine-checked theorem.
+- No rendered-page/browser check was run by this agent
+  (no DOM on the VM); the parent's live test after deploy
+  is the rendering authority.

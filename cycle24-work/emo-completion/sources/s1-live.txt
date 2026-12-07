@@ -1,0 +1,377 @@
+﻿EMO Paper A — Supplementary Specification S1: the M* 1,324-transition table
+RECONSTRUCTION — 25 November 2026. This specification was REMADE on 25 November 2026, under Jake Riley's authorisation to remake what cannot be found. The M* table itself (1,324 rows) and its generator were never lost — they are filed as supplementary files in EMO / SOURCE CODE AND SCRIPTS — but no field-by-field specification of the table existed in Drive: the prose in CCM Appendix H and the generator docstring state the encoding and the algorithm in outline, and underdetermine the transition-level design. This document supplies the missing specification, recovered from the filed table and generator, and checked by a re-implementation written from this text (section 9), which reproduces the filed table row for row — a check that the transcription is faithful, not an independent replication from prose alone (exact row-for-row reproduction from prose alone is impossible in principle; see section 9). It is marked as a reconstruction throughout; it does not claim to be the author's original specification, and if the author finds an original S1, the original governs.
+Status. S1 counts as supplied in the sense of the 25 November 2026 specification note (fields S1-1–S1-11 below, each resolved): the CSV and generator are filed; the parameterisation key and symbol key are given here; the space constants are derived (section 4); the edge cases are decided and confirmed by runs (section 5); the per-transition classification exists (section 8); the rule identity (D8) and the V3/V4 fix (D12) are fixed. What S1 does not do: it is not an all-size correctness proof of M* (that remains a hand argument, as Paper A states), it does not supply a machine-checked or specialist-audited ERR-freedom proof for the M* rule (a hand proof of both halves is printed in section 7), and it is not independent replication by a second person (a second-person re-implementation is still required before submission).
+Sources. Filed table tqbf_machine_table.csv (1,324 rows) and generator emo_tqbf_machine.py, EMO / SOURCE CODE AND SCRIPTS, filed 25 November 2026; the filed CSV is hash-identical to the package CSV (SHA-256 36e27ee13500bb7a3ba31eb1b07ab9d6872cdf7d43ba7f7b3277e857c793db73), and the generator re-run from scratch reproduces it byte-for-byte and reproduces the archived test output byte-for-byte (section 9). CCM v0.17 Appendix H (H.1–H.4) for the prose outline. Framework v0.19 Module 3 / Foundational Theory section 6.3 for the CA rule. Paper A v0.2 sections 2–4 for the D1–D12 decisions this specification serves.
+Notation. Jake's notation, as in Paper A v0.2: boundary markers {L, INT, R} (the package writes I for INT; they are one marker). The rule is phi* (Paper A section 3), instantiated with delta_{M*} as phi_M (decision D8, by the same construction as for M_SAT). Tape positions are 0..L-1; ring cells are 1..L under decision D4 (head at ring cell 1, marker L at ring cell 0, marker R at ring cell L+1, ring size N = L + 2). Throughout, L denotes the tape length (the encoded formula length), and n denotes the number of variables; the two are related by L = n + 1 + m(n+1) (section 2). The letter n in Theorem 4.3's "space at most cn + c0" is the encoded formula length, not the variable count — see section 4.
+---
+1. The machine (S1-1, S1-2, S1-3, S1-4)
+S1-1 — Machine tuple. M* = (Q, Γ, δ, q0, q_acc, q_rej) with q0 = START, q_acc = ACC, q_rej = REJ. ACC and REJ are absorbing halting states: δ is defined on them in the table as self-loops (88 rows: 2 states × 44 symbols, each reading a symbol, writing it unchanged, move 0), and run() halts on entering either. A run halts in ACC (the QBF is true) or REJ (it is false, or the input is malformed in the sense of section 5). Unlike M_SAT — whose CSV has no ACC/REJ rows because its build_table skips halting states — the M* CSV includes the self-loops, because its delta returns them. The two conventions denote the same behaviour: ACC and REJ are absorbing.
+S1-2 — State list Q: 43 control-state instances, 17 base names. The states are parameter instances: a base name plus a tuple of bit parameters. The table is the reachability closure from START over Γ in the generator's enumeration (section 9): every one of the 43 instances is reachable from START on some input over Γ, and no other instance is. The parameterisation key — what each parameter is, its range, and its meaning — is as follows.
+
+
+Base name
+	Instances
+	Parameters (range, meaning)
+	Role
+	START
+	1
+	—
+	Scan right from the left end to the clause separator; mark it.
+	FINDSEP(v)
+	2
+	v ∈ {0,1}: the accumulated truth value of the rows evaluated so far in this leaf (the running AND over finished rows; 1 at the start of a leaf)
+	Scan right to the marked separator of the next row.
+	ROWS(v)
+	2
+	v as above
+	At the marked separator: $ means the last row is done (go backtrack); # or | means a new row (clear the mark, enter it).
+	ROWMARK(v)
+	2
+	v as above
+	Mark the first column cell of the new row, then go find V_0.
+	FINDV0(v)
+	2
+	v as above
+	Scan left to the first variable cell (the f = 1 cell); mark it and read its assignment bit.
+	READX(v, s)
+	4
+	v as above; s ∈ {0,1}: whether the current row is already satisfied (the running OR over its literals so far; 0 at the start of a row)
+	At the marked variable cell: read its assignment bit x and go right to the marked column.
+	GOC(v, s, x)
+	8
+	v, s as above; x ∈ {0,1}: the assignment bit of the variable just read
+	Scan right to the marked column cell; evaluate the literal and update s.
+	NEXTC(v, s)
+	4
+	v, s as above
+	Look at the cell right of the column just read: another column means mark it and go back; a separator means the row is finished.
+	FINDVM(v, s)
+	4
+	v, s as above
+	Scan left to the marked variable cell, unmark it, step right and mark the next variable cell.
+	MARKNEXTV(v, s)
+	4
+	v, s as above
+	Mark the next variable cell (m = 1) and return to READX.
+	FINDVMEND(v)
+	2
+	v ∈ {0,1}: the leaf value after the finished row (v AND s of that row)
+	Row finished: unmark the variable marker and go find the next marked separator.
+	BTLEFT(v)
+	2
+	v as above (the leaf value)
+	After the last row: scan left to the last variable cell.
+	BTAT(v)
+	2
+	v as above (the child value just computed)
+	Backtrack at variable cell V_i: first child done (x = 0) stores v in the accumulator and restarts with x = 1; second child done (x = 1) combines the stored value with v and moves to level i−1, or halts at the first cell.
+	RESET
+	1
+	—
+	Clear x (and the marker) on all variable cells to the right, then return to V_0.
+	RETURN
+	1
+	—
+	Scan left to the first variable cell (f = 1), then restart at START.
+	ACC, REJ
+	2
+	—
+	Absorbing halting states (self-loops in the table; see S1-1).
+	
+
+S1-3 — Tape alphabet Γ: 44 symbols. Every symbol is a tuple; the CSV name is derived from the tuple by the generator's yname encoding (stated here so the CSV can be regenerated from the generator byte-for-byte; the row order is the generator's sort by (sname, yname)).
+
+
+Symbols
+	CSV names
+	Decoding
+	V(q, f, x, a, m), q ∈ {E,A}, f, x, a, m ∈ {0,1} (32)
+	V[Q], V[Qf], V[Qx1a0], V[Qfx1a1*], … — in full: V[{q}{'f' if f else ''}x{x}a{a}{'*' if m else ''}], e.g. V[Efx0a0], V[Ax0a0*]
+	Variable cell. q = the quantifier of this variable (E = exists, A = forall). f = the first-cell flag: 1 only on tape position 0. x = the current assignment bit. a = the accumulator: the first child's value, stored when the first subtree is done. m = the marker bit: 1 marks the variable cell currently being read.
+	C(c, m), c ∈ {0,P,N}, m ∈ {0,1} (6)
+	C[0], C[0*], C[P], C[P*], C[N], C[N*]
+	Clause-row column entry. c = 0 (variable absent), P (positive literal), N (negated literal). m = the marker bit: 1 marks the column cell currently being evaluated.
+	S(k, m), k ∈ {#, ∣, $}, m ∈ {0,1} (6)
+	S[#], S[#*], S[∣], S[∣*], S[$], S[$*]
+	Separator. # = HASH: separates the variable cells from the clause rows. ∣ = the row separator: ends a clause row. $ = END: terminates the tape (it is the separator after the last row). m = the marker bit: 1 marks the separator of the row currently being evaluated.
+	
+
+S1-4 — Blank symbol. There is none. Γ is exactly the 44 symbols above, the tape is exactly the input (length L), and the head is confined to cells 0..L-1. Paper A's "M = (Q, Γ, δ)" is to be read with this Γ; no blank symbol is to be assumed.
+2. Encoding (S1-7, S1-8, S1-9, S1-10)
+With n variables and m clauses, the tape is:
+V_0 … V_{n-1} # R_1 | R_2 | … | R_m $
+where V_i is the quantifier cell of variable i ('E' or 'A', in the order Q_0 x_0 … Q_{n-1} x_{n-1}); R_j is a row of n column entries in {0, P, N} (variable absent / positive literal / negated literal) for clause j; a clause row of all 0s is the empty clause (false); the formula is the conjunction of the clauses; the QBF is true iff Q_0 x_0 … Q_{n-1} x_{n-1} (AND_j OR_i literal) holds. The very first cell of the tape carries the first-flag (f = 1). Tape length:
+L(n, m) = n + 1 + m(n+1),
+verified against encode() on 800 instances (n = 1..8, m = 1..5, 20 random instances each) with 0 mismatches (25 Nov 2026). The ring size is N = L + 2 (decision D4; section 4).
+Boundary-cell filler (D4 gap, fixed here 25 November 2026). The two boundary ring cells (ring cell 0, marker L, and ring cell L+1, marker R) hold no tape cell, and decision D4 does not say what tape symbol they carry. This specification fixes it: both carry filler tape symbol V[Ex0a0] — that is, V(q = E, f = 0, x = 0, a = 0, m = 0) — with no head and flag OK. The dynamics are insensitive to the choice on the tested classes: on a well-formed trajectory no head ever sits on a boundary cell (the machine's head stays in tape cells 0..L−1, i.e. ring cells 1..L, on all 13,402 tested instances, and the CA embedding check matched tape and head at every step on 444 instances with 0 ERR), so δ never reads the filler, and the rule's case (1) copies only the boundary marker. The filler is fixed here so that the shifted initialisation is fully specified. What is NOT claimed: a transition-level proof that no head ever sits on a boundary cell for M* (no analogue of the M_SAT ERR-freedom lemma is supplied for M*; see section 7). The filler convention is therefore a convention, justified by the finite evidence, not by a proof.
+Head start (D4). The head starts in state START at ring cell 1 (tape position 0), not ring cell 0: the package generator's init_cfg(tape, 0) puts the head on the L cell, which Paper A sections 2/4.1 forbid; the D4 layout above is the Paper A layout, and the CA checks in section 7 were run under the package's pre-D4 layout for the tape coordinates (head at tape position 0) — the shift by one ring cell is a relabelling of positions, and the machine's behaviour is unchanged by it, since the machine never reads the boundary cells. The initial ring is built by writing the tape symbols onto ring cells 1..L with marker L at ring cell 0, marker R at ring cell L+1, flags OK, and the head in state START at ring cell 1.
+Polynomial-time constructibility. Writing the tape is linear in L: encode() makes one list append per tape cell (timed 25 Nov 2026: 2.2 ms at L = 10,201; 86 ms at L = 251,001; 415 ms at L = 1,002,001 — scaling consistent with linear). The initial ring is built by writing the L tape symbols, the two markers and the head — linear in L, hence polynomial in the formula length |ψ| = L. This is what Theorem 4.3's hardness step needs ("polynomial-time constructibility of the initial ring … must be shown from the encoding specification in §4.3, not merely asserted" — Paper A §4.3); it is shown here, not asserted.
+What the encoding does not do. There is no separate translation step from "standard notation" to this format: the S1 encoding IS the formula notation for Theorem 4.3 (a quantifier prefix plus clause rows). A TQBF formula written in any standard notation converts to it by writing the quantifiers in order and one row per clause — linear time in the standard length, and the two lengths are polynomially related (the S1 length is at most the standard length times a constant, and at least the standard length divided by a constant, since each standard literal becomes one column entry). The space bound of section 4 is stated in the S1 length; a reader using a different notation must apply the polynomial conversion, which does not change the PSPACE-completeness conclusion.
+3. The algorithm at transition level (S1-11) — the remade design
+The machine iterates assignments in binary-counter order (depth-first over the quantifier tree). At each leaf it evaluates the CNF by a marker zig-zag between the variable cells and the clause row; then it backs up the tree: if x_i = 0 (first child done) it stores the child's value in the cell's accumulator, sets x_i = 1, clears x_{i+1..} and restarts; if x_i = 1 it combines the stored value with the child's value by OR (E) or AND (A) and moves to level i−1. The per-state rules below are the complete design: each states, for every symbol the state can read on a well-formed trajectory, the next state, the write, and the move. A symbol not listed for a state is an undefined pair (section 6); on a well-formed trajectory no undefined pair is ever read — that is the claim of the hand argument in section 7, corroborated by the batteries, not a proved lemma (see section 7).
+START. On V → START, unchanged, +1. On S(#, 0) → ROWS(1), write S(#, 1), 0. (Scans right from position 0 to the clause separator and marks it. 33 rows.)
+FINDSEP(v). On S with m = 1 → ROWS(v), unchanged, 0. On any other symbol → FINDSEP(v), unchanged, +1. (Scans right to the marked separator. 88 rows.)
+ROWS(v). On S with m = 1: if k = $ → BTLEFT(v), write S($, 0), −1; if k = # or | → ROWMARK(v), write S(k, 0), +1. (At the marked separator: $ means the last row is done, so clear the mark and backtrack; # or | means a new row, so clear the mark and enter it. 6 rows.)
+ROWMARK(v). On C → FINDV0(v), write C(c, 1), −1. (Marks the first column cell of the new row and goes left to find V_0. 12 rows.)
+FINDV0(v). On V with f = 1 → READX(v, 0), write V(q, 1, x, a, 1), 0. On any other symbol → FINDV0(v), unchanged, −1. (Scans left to the first variable cell, marks it and reads its assignment bit. 88 rows.)
+READX(v, s). On V with m = 1 → GOC(v, s, x), unchanged, +1, where x is that cell's assignment bit. (At the marked variable cell: read x and go right to the marked column. 64 rows.)
+GOC(v, s, x). On C with m = 1 → NEXTC(v, s2), write C(c, 0), +1, where s2 = 1 if s = 1, or (c = P and x = 1), or (c = N and x = 0), else 0. On any other symbol → GOC(v, s, x), unchanged, +1. (Scans right to the marked column cell, evaluates the literal — the literal is true iff (c = P and x = 1) or (c = N and x = 0); c = 0 never satisfies — clears the column mark and updates the row-satisfied flag. 352 rows.)
+NEXTC(v, s). On C → FINDVM(v, s), write C(c, 1), −1. On S → FINDVMEND(1 if v = 1 and s = 1 else 0), write S(k, 1), −1. (Looks at the cell right of the column just read: another column means mark it and go back to the variable cells; a separator means the row is finished — mark the separator and carry the row's value v AND s. 48 rows.)
+FINDVM(v, s). On V with m = 1 → MARKNEXTV(v, s), write V(q, f, x, a, 0), +1. On any other symbol → FINDVM(v, s), unchanged, −1. (Scans left to the marked variable cell, unmarks it, steps right to mark the next one. 176 rows.)
+MARKNEXTV(v, s). On V with m = 0 → READX(v, s), write V(q, f, x, a, 1), 0. (Marks the next variable cell and returns to READX. 64 rows.)
+FINDVMEND(v). On V with m = 1 → FINDSEP(v), write V(q, f, x, a, 0), +1. On any other symbol → FINDVMEND(v), unchanged, −1. (Row finished: unmark the variable marker and go find the next marked separator. 88 rows.)
+BTLEFT(v). On V → BTAT(v), unchanged, 0. On any other symbol → BTLEFT(v), unchanged, −1. (After the last row: scan left to the last variable cell. 88 rows.)
+BTAT(v). On V(q, f, x, a, m): if x = 0 → RESET, write V(q, f, 1, v, 0), +1 (first child done: store the child's value v in the accumulator, set x = 1, clear the marker). If x = 1: let v2 = (a = 1 or v = 1) if q = E, else (a = 1 and v = 1); if f = 1 → ACC if v2 = 1 else REJ, unchanged, 0 (root level: halt with the combined value); else → BTAT(v2), unchanged, −1 (move to level i−1, carrying the combined value). (64 rows.)
+RESET. On V → RESET, write V(q, f, 0, a, 0), +1. On S(#, 0) → RETURN, unchanged, −1. (Clears x (and the marker) on all variable cells to the right, then returns to V_0. 33 rows.)
+RETURN. On V: if f = 1 → START, unchanged, 0; else → RETURN, unchanged, −1. (Scans left to the first variable cell, then restarts at START. 32 rows.)
+ACC / REJ. On any symbol → the same state, unchanged, 0. (Absorbing self-loops. 88 rows.)
+Marker discipline. At every moment during the evaluation of a leaf there is exactly one marked separator S(k, 1) (the row being evaluated), exactly one marked variable cell V(·, m = 1) (the variable being read), and exactly one marked column cell C(c, 1) (the column being evaluated) — each mark is set by exactly one state (START / NEXTC for the separator; FINDV0 / MARKNEXTV for the variable; ROWMARK / NEXTC for the column) and cleared, during leaf evaluation, by ROWS for the separator, FINDVM / FINDVMEND for the variable, and GOC for the column; the variable mark is additionally cleared by BTAT (first-child case) and RESET (restart) in the backtrack phase — see the marker-bit count below. The marks move in lockstep: the variable mark advances one cell per column evaluated, the column mark advances one cell per variable read, and the separator mark advances one row per row finished.
+Accumulator discipline. The accumulator a of a variable cell is written exactly when that cell's x flips 0 → 1 (BTAT, x = 0 case: a := v, the first child's value), and read exactly when x = 1 (BTAT, x = 1 case: v2 combines a with the second child's value v). A stale a is therefore never read: a is only ever read after a fresh store. RESET preserves a while clearing x — this is safe for the same reason, since a is never read while x = 0.
+Writes preserve symbol kind and the first-flag. Every write in the table writes a symbol of the same kind as the symbol read (V→V, C→C, S→S). Checked over all 1,324 rows: 0 writes change kind. Every V-write preserves the first-flag f. Checked over all 1,324 rows: 0 V-writes change f. Hence the first cell is always the unique cell with f = 1, and no write ever moves a symbol out of its region. The marker bit m is cleared by exactly 158 transitions, and these are the protocol's consuming steps, not violations: ROWS clears the separator mark (6 rows: 2 v-values × 3 separators), GOC clears the column mark after evaluating it (24 rows: 8 (v, s, x) × 3 column values), FINDVM clears the variable mark (64 rows: 4 (v, s) × 16 V-cells with m = 1), FINDVMEND clears the variable mark at the end of a row (32 rows: 2 v-values × 16 V-cells with m = 1), BTAT clears the variable mark on the first-child case (16 rows: 2 v-values × 8 V-cells with x = 0 and m = 1), and RESET clears the variable mark (16 rows: 16 V-cells with m = 1). 6 + 24 + 64 + 32 + 16 + 16 = 158, agreeing with §7 (which also records 111 transitions setting the marker bit: START 1, ROWMARK 6, FINDV0 16, MARKNEXTV 64, NEXTC 24). Every other write preserves m.
+4. The space constants and the Theorem 4.3 family (S1-7)
+The constants are c = 1, c₀ = 0. Here is the derivation, which is what S1-7 requires. Let |ψ| denote the length of the formula ψ in the S1 encoding — that is, the tape length L = n + 1 + m(n+1), where n is the number of variables and m the number of clauses. The machine M* uses exactly L cells: the tape never grows (every write is in place; no write changes the tape length) and the head is confined to cells 0..L−1 on every tested instance (13,402 instances, 0 boundary violations; the hand argument H.3 claims it for all well-formed inputs — section 7). So the space used is |ψ| itself: space ≤ 1·|ψ| + 0, i.e. c = 1, c₀ = 0, with n in Theorem 4.3 read as the encoded formula length |ψ|.
+Why n must be the encoded length. If "n" in "space at most cn + c₀" were read as the number of variables, no such constants exist: L = n + 1 + m(n+1) with m unbounded in n (a TQBF formula can have arbitrarily many clauses over n variables), so no fixed c, c₀ bound the space in terms of the variable count alone. S1 therefore defines the "n" of Theorem 4.3 as the encoded formula length. This is a definition, stated here so the theorem's space bound is checkable; it is not a claim about the variable count.
+Consequence for the ring size. Theorem 4.3's hardness step chooses N = max(3, cn + c₀ + 2) = max(3, L + 2). For every in-domain input L ≥ 4 (smallest case n = 1, m = 1: L = 4), so N = L + 2 — exactly the D4 ring size (tape length plus the two boundary markers). The "+2" in the theorem is the two boundary markers, and the ring size the theorem needs is the ring size D4 supplies. The two agree with no slack.
+Horizon. The horizon for Theorem 4.3 is T_N = N|Q||Γ|^N + N with |Q| = 43 and |Γ| = 44 (Lemma 4.2), i.e. T_N = N·43·44^N + N, binary-encoded. Paper A §4.2's bound distinction is recorded here and not conflated: the membership counter bound |Σ|^N, with |Σ| = |Γ|·(|Q|+1)·3·3 = 44·44·9 = 17,424, is larger than Lemma 4.2's N|Q||Γ|^N = N·43·44^N; both are O(N) bits, so the conclusion survives, but they are different counts.
+The Theorem 4.3 family. The instances are the encoded TQBF formulas of section 2 with n ≥ 1 variables and m ≥ 1 clauses (section 5). The reduction is: given ψ, write its S1 encoding on the tape (linear time, section 2), build the initial ring (linear time), and ask CA-PRED_{φ_M} with horizon T_N. The machine decides the formula (section 7), so ACC reaches cell 0 within the horizon iff the formula is true (Lemma 4.1, with the corrected timing — Paper A §4.1). The standard fact that TQBF is PSPACE-complete is cited, not proved, as Paper A states.
+5. Edge cases (decided)
+
+
+Case
+	Decision
+	Machine behaviour (confirmed by runs, 25 Nov 2026)
+	n ≥ 1, m ≥ 1
+	In the domain.
+	Decided correctly; covered by the exhaustive and sampled batteries (13,402 instances, 0 mismatches — section 7).
+	m = 0 (empty formula)
+	EXCLUDED from the domain.
+	encode() produces a tape with no $ terminator — the $ is appended only as the last clause's separator, so with no clauses there is no terminator — and run() walks off the right end of the tape (OUT in 3 steps at n = 1, 4 steps at n = 2; verified by direct runs). The intended semantics (the empty conjunction is true) is NOT implemented. The package tests never use m = 0 (all classes have m ≥ 1). This is a machine limitation, recorded here, not a domain case. It is the same m = 0 defect the decision-function replication found for M* (the package machine walks off the tape); the Theorem 5.1 family already excludes m = 0 (D11), and the Theorem 4.3 family excludes it here for the same reason.
+	n = 0 (no variables)
+	EXCLUDED from the domain.
+	encode() produces a tape with no variable cells; run() walks off the tape (OUT to the left, 4 steps, at m = 1; OUT to the right, 2 steps, at m = 0; verified by direct runs). No encoding exists for a formula with no variables.
+	Empty clause (all-0 row)
+	In the domain.
+	A row of n entries all 0 is the empty clause (false). Decided correctly: a single empty clause returns F (verified by direct run, matching brute); covered by the exhaustive classes ("all clauses incl. the empty clause").
+	Zero-length clause row (clause = [])
+	EXCLUDED from the domain.
+	encode() can produce it (adjacent separators), but run() is STUCK: ROWMARK has no rule for a separator symbol (verified by direct runs: STUCK in 3 steps for a single zero-length row, 17 steps when it is the second clause). The encoding's image for the claimed domain has exactly n entries per row; zero-length rows are outside the domain. The package tests never produce them (every test row has exactly n entries).
+	Duplicate clauses / duplicate rows
+	In the domain.
+	The machine decides them as ordinary formulas (conjunction is idempotent); verified by direct runs (duplicate rows return the same verdict as a single row).
+	Rows of length ≠ n
+	Outside the encoding's image.
+	encode() produces exactly n entries per row. A hand-built tape with a short row is malformed input and is not in the claimed domain (see the zero-length row above).
+	Quantifier prefix
+	Any combination of E/A.
+	All 2^n prefixes are covered in the exhaustive classes (n = 1, 2, 3).
+	
+
+6. Undefined pairs and the CA completion (S1-5, S1-6)
+δ is partial: 1,324 defined pairs out of 43 × 44 = 1,892 possible, so 568 pairs are undefined — and all 568 have a non-halting state (checked: 0 undefined pairs have state ACC or REJ, because delta returns self-loops for ACC/REJ on every symbol). The embedding completes every undefined pair as "go to REJ" (next state REJ, same symbol, no move), per the embedding code in emo_tqbf_machine.py. The completion is part of the CA construction (decision D8), not part of M*: M* as a Turing machine is the partial δ, and on a well-formed trajectory it never reads an undefined pair (section 7 — hand argument, not a proved lemma). The counting asymmetry with M_SAT is stated plainly: the M_SAT CSV has no rows with state ACC or REJ (its build_table skips halting states, so its 476 undefined pairs split into 426 non-halting pairs completed as "go to REJ" and 50 ACC/REJ pairs completed as self-loops), while the M* CSV has 88 ACC/REJ rows (its delta returns self-loops for ACC/REJ). The two conventions denote the same machine behaviour: ACC and REJ are absorbing. The row ordering of the filed CSV is the generator's sort by (sname, yname); the name encodings are sname (base name plus comma-joined parameters) and yname (section 1 above).
+7. Correctness (S1-11)
+The claim. CCM Appendix H.3: "On every well-formed input, M* halts in ACC iff the QBF is true, the head stays inside cells 0..L−1, and the tape has size L throughout" — status DERIVED (hand argument, not machine-checked). The hand argument is the algorithm of section 3: assignments are enumerated in binary-counter order over the quantifier tree (BTAT/RESET/RETURN); at each leaf the CNF is evaluated by the marker zig-zag (FINDV0/READX/GOC/NEXTC/FINDVM/MARKNEXTV), with the row value accumulated in v (FINDVMEND) and the backtrack combining children by OR (E) or AND (A) (BTAT); the accumulator discipline (section 3) is what makes the combination sound. S1 reproduces that argument by location (CCM H.3) and supplies the transition-level account of it in section 3, which CCM does not print. S1 does not claim the H.3 hand argument, as sketched in CCM, is a proof: it is a hand argument, and it is labelled as such here.
+Finite evidence (25 November 2026, re-run in this pass). The filed generator was re-run from scratch in a clean directory with the package's emo_ca_full.py (Python 3.12.3): exit 0; 13,402 instances, 0 mismatches or boundary violations (5,610 true, 7,792 false); 529 of 1,324 transitions exercised; CA embedding: 444 instances, 0 failures (outcomes ACC_OK 150, NO_ACC 294; CA tape and head matched the machine at every step, no ERR, ACC reached cell 0 exactly at t_a+1+min(p, N−p) for true formulas, never for false ones). The full re-run output is byte-identical to the archived package output (emo_tqbf_machine.out.txt). An independent C battery (completion pass, 25 November 2026) re-ran the same 13,402 tapes from the filed CSV: 41,831,336 steps, 0 bad (no STUCK, no tape exit, no timeout), exercised 529 (exactly the package's 529). This is finite evidence, not an all-size proof, and is stated as such.
+What is NOT proved. (a) All-size correctness of M* remains a hand argument (CCM H.3, DERIVED); no machine-checked proof exists, and the Lean/Coq all-size proof is OPEN, as Paper A states. (b) No ERR-freedom lemma is supplied for φ_M. Unlike M_SAT — whose ERR-freedom is proved as Lemma 5.2 in Paper A §5.1 from the transition rules — the corresponding statement for the M* rule (ERR never occurs on a well-formed, ACC-free, single-head input under φ_M) is not proved here. The evidence for it is finite: the CA embedding check (444 instances, 0 ERR, tape and head matched at every step) and the C battery (13,402 tapes, 0 bad). A transition-level proof in the style of the M_SAT lemma remains open. (c) The 246 saturated-unexercised transitions (section 8) are evidence, not proof, of unreachability. (d) Independent replication by a second person is still required before submission. Attempt record, 26 November 2026 (Gemini audit fix). (b) ERR-freedom for φ_M: an attempt was made from the filed 1,324-row table. What checks out: every write preserves symbol kind (0 violations over all 1,324 rows, re-verified from the filed CSV) and every V-write preserves the first-flag f (0 changes); a per-state boundary inventory shows the -1 moves are confined to BTAT, BTLEFT, FINDV0, FINDVM, FINDVMEND, NEXTC, RESET, RETURN, ROWMARK and ROWS, and every one of them is safe conditional on three invariants — (I-kind/f) writes preserve kind and f (checked, above), (I-mark) exactly one marked separator / variable cell / column cell at a time in the right places, and (I-region) each state is entered only where its §3 rule assumes it stands. A TM-level battery driven by the filed CSV (13,402 instances, 41,831,336 steps, 0 bad; minimum position of any -1 move 1, minimum margin of any +1 move 1) corroborates the boundary claims on the tested classes. What does NOT go through: (I-mark) and (I-region) are asserted in §3 as prose, not proved — no joint induction over the protocol phases (leaf evaluation, backtrack, restart) is printed anywhere, and the marker discipline is not a simple preservation fact (158 transitions clear the marker bit, 111 set it). So no ERR-freedom lemma for φ_M is claimed here; the gap stays open, exactly as stated above. (a) All-size correctness: CCM H.3 was located and read in the Complete Consolidated Manuscript (Appendix H). It is a printed algorithm-level induction sketch — Claim plus Invariant (EVAL/UP phases, val recursion over the quantifier tree) — not a transition-level proof: it asserts without derivation from the table that “moves are bounded by the markers on the first cell, the separators and the final $”, which is precisely the unproved (I-mark)/(I-region) step above. No fuller proof of M* correctness was found in Drive or produced here; H.3 remains a hand argument (DERIVED). The S1 generator still reproduces the filed table byte-for-byte (SHA-256 36e27ee13500bb7a3ba31eb1b07ab9d6872cdf7d43ba7f7b3277e857c793db73, re-verified 26 November 2026). Closure-round addendum, 26 November 2026. (b) ERR-freedom for φ_M, second attempt, from the filed CSV: the marker-bit audit is now complete — only 269 of the 1,324 rows change m (111 set, all reading unmarked; 158 clear, all reading marked; the other 1,055 preserve m), the initial encoded tape carries zero marks (verified by running encode), and a control-graph product check finds no path from START that fires a set-transition for any mark kind (separator, variable, column) while a mark of that kind is present (0 dangerous edges). The V-symbol x/a changes (48 x, 16 a) are confined to BTAT rows (32 x-changes and all 16 a-changes — the assignment-flip step on the same cell) and RESET rows (16 x-changes, clearing x). What still does NOT go through: the at-least-one/placement direction (the mark being present where and when the protocol needs it), the region invariants (δ is undefined on 568 of 1,892 state–symbol pairs, exactly the region-inconsistent ones — but that characterisation itself assumes the region invariant), and the CA-level joint induction (validity conditions V1–V4 on every reachable CA configuration) in the style of Lemma 5.2. No ERR-freedom lemma for φ_M is claimed; the gap stays open, narrowed to those three points. Carve-out attempt record, 26 November 2026 (third attempt at the φ_M ERR-freedom lemma, from the filed 1,324-row CSV, SHA-256 36e27ee13500bb7a3ba31eb1b07ab9d6872cdf7d43ba7f7b3277e857c793db73). What now checks out, each recomputed from the filed CSV in this round: (i) kind preservation (0 writes change kind) and first-flag preservation (0 V-writes change f) over all 1,324 rows; x-changes 48 (BTAT 32, RESET 16) and a-changes 16 (BTAT only); the marker-bit audit (111 set: START 1, ROWMARK 6, FINDV0 16, MARKNEXTV 64, NEXTC 24; 158 clear: ROWS 6, GOC 24, FINDVM 64, FINDVMEND 32, BTAT 16, RESET 16; 1,055 preserve; 269 change m); (ii) definedness is parameter-uniform (one defined-read-set per base name for all 17 bases) and the allowed reads stated from §3 (regions + layout, before consulting definedness) are a subset of the defined rows for all 43 instances — the only exception in the other direction is ROWMARK, defined on marked C as well as unmarked C (3 extra rows; harmless, the write re-marks idempotently), so no undefined pair is readable if the machine only ever reads allowed symbols; 568 undefined pairs, 0 with state ACC/REJ; (iii) a tightened fixpoint over (control state × mark-presence vector × has-set flags), 55 reachable nodes, PROVES the mark half of the invariant: 0 dangerous set-while-present edges (at most one mark of each kind, ever), 0 clears without a prior set on the path, and exactly ONE mark vector on entry to each of the 17 base states — the phase-mark table (START/BTLEFT/BTAT/RESET/RETURN/ROWMARK: none; FINDSEP/ROWS: {S}; FINDV0: {C}; READX/GOC/FINDVM: {V,C}; NEXTC: {V}; MARKNEXTV: {C}; FINDVMEND: {V,S}); set/clear alternation holds for all three kinds (no second set without an intervening clear); the column-cycle subgraph is exactly {READX, GOC, NEXTC, FINDVM, MARKNEXTV} and every READX-to-READX path avoiding FINDVMEND passes through GOC; every FINDVMEND-to-READX path passes through FINDSEP and ROWS, and every ROWS-to-READX path passes through ROWMARK; (iv) a precise joint invariant I (head bounds and defined reads; f=1 only at position 0; kinds match regions; at most one mark per kind; per-state head regions; lockstep k−i in {0,1}, the one-ahead case only in FINDVM/MARKNEXTV; no marks in START/BTLEFT/BTAT/RESET/RETURN; separator marks only at # or row ends; the phase-mark table) holds at EVERY step of all 13,402 tested runs (41,831,336 steps in the C battery; 0 violations, 0 decision mismatches); the semantic invariants a correctness proof would need (row partial-OR in s, running AND in v, BTAT OR/AND combination, leaves in binary-counter order, exactly 2^n leaves per run) likewise hold on all 13,402 runs. What still does NOT go through, exactly: the POSITIONAL half of the induction. The fixpoint proves mark PRESENCE on entry but says nothing about PLACEMENT (the marked column being in the current row ahead of the GOC head; the marked separator being at the current row's end ahead of FINDSEP; the marked variable being at the right index behind FINDVM), nor about the lockstep (variable-mark index = column-mark index) as an inductive invariant over all n and m, nor about scanner termination and per-state boundary safety for all n and m. Those are verified on runs (clauses (d), (e), (g) of I above) but not proved by induction: the induction's step case for each of the 17 base states, carrying the positional facts, is not written out and case-verified against the table. The CA-level joint induction (V1–V4 on every reachable CA configuration) likewise cannot be claimed until the TM-level lemma is proved. No ERR-freedom lemma for φ_M is claimed; the gap stays open, narrowed to the positional induction. All-size correctness (CCM H.3) stays open for the same reason plus the semantic induction over the quantifier tree; a Lean 4 formalisation outline is filed (in the carve-out report for this pass) for a specialist to complete. Blind-corroboration note, 27 November 2026: Grok, working blind (it had seen no other proof, Lean file or audit report), built the control graph directly from tqbf_machine_table.csv (using only the definitions in S1 §§1–3) and independently confirmed the mark-presence half for M* at control-graph level — 43 reachable (state, mask) pairs, exactly one mask per concrete state, 730 enabled edges, sets 111 / clears 158. Muse independently verified Grok's result from the filed CSV (SHA-256 36e27ee1…, 1,324 rows; BFS reproduced exactly, entry-mask table identical to the carve-out phase-mark table above); evidence: audit-fixes/grok-blind-verification/report.md. The same verification agent did the M_SAT exercise Grok did not do (sat_literal_machine_table.csv: 999 rows, 59 states, 25 symbols, sets 68, clears 80, 60 reachable (state, mask) pairs, 0 dangerous; FINDB's two masks separate exactly by its more parameter; REJ's two entry masks are harmless as it is a halting state), corroborating S2 §7 invariant I-sync and Lemma D2. Caveat — the 278-row lemma: Grok's matching rule as stated is incomplete; it excludes 278 rows that read an unmarked K-symbol while the K-mark is present at entry (§3 scanning rules act "on any other symbol"; §7 cases 2, 7, 9 describe scanning past unmarked cells while a mark exists). All 278 were checked and are mask-preserving self-loops (0 mask-relevant), so excluding them cannot change reachability; without that lemma Grok's graph does not contain all real traces. The conclusion therefore stands WITH the lemma, as "mark-presence half proved at control-graph level, via the Grok BFS plus the excluded-rows lemma", not by Grok's matching rule alone. Grok's "dangerous: 0" is vacuous by construction under its filter; the substantive finding is reachability + unique mask. Counting clarification: 43 counts (state, mask) pairs; 55 counts (state, mask, has-set) nodes in carve-out check6; the 55 project onto exactly Grok's 43. Neither number is wrong; future rounds must state which count a "node" figure refers to. What remains open, unchanged: the positional half (17-case induction — hand proof only, not machine-checked, not specialist-audited), all-size correctness for M* and M_SAT, Lean 4 end-to-end (0 sorry / 0 axiom), EMO specialist audit + independent replication. Paper A remains NOT submission-ready; Theorem 5.1 remains DRAFT and CONDITIONAL.
+Positional-half hand proof, transcribed 26 November 2026. (Gemini's hand proof, transcribed 26 Nov 2026, not machine-checked, not audited by a complexity specialist.) Status update: the positional half of the induction, previously recorded above as open, is now supplied below as a hand proof. Each of the 17 cases was checked line-by-line against the filed 1,324-row table tqbf_machine_table.csv (SHA-256 36e27ee13500bb7a3ba31eb1b07ab9d6872cdf7d43ba7f7b3277e857c793db73): all 1,924 transition-level assertions (next state, written symbol, move, and definedness / undefinedness for every state-symbol pair) pass, and the head-range and mark-placement claims hold at every step of an exhaustive simulation of 9,402 instances (n = 1, 2 with m <= 3; n = 3 with m <= 2), 0 failures. One wording correction was applied to case 5 (see there). The ERR-freedom lemma for phi_M now rests on this hand proof together with the carve-out mark-presence proof above and the S2 section 7 V1-V4 template (confirmed present in S2 section 7, read live 26 November 2026); it is not machine-checked in Lean 4 and not audited by a complexity specialist. Paper A remains NOT submission-ready and Theorem 5.1 remains DRAFT and CONDITIONAL.
+
+
+Static tape layout (already proved from kind/f-preservation): on any S1-encoded tape of length L = (m+1)(n+1) (n >= 1, m >= 1), cell 0 is the unique f=1 cell; cells 0 ... n-1 are V; cell n is S(#); for each row r in {1, ..., m}, cells r(n+1) ... r(n+1)+n-1 are C and cell r(n+1)+n is S(|) (r < m) or S($) (r = m). Inductive positional invariant P (combined with the carve-out 17/17 phase-mark table):
+
+
+1. START: head h in [0, n], no marks. On V (h <= n-1), moves +1; at h = n (S(#,0)), marks # and enters ROWS(1) at h = n (row r = 1, separator s_1 = n).
+2. FINDSEP(v): unique S-mark at s_r = r(n+1)-1 in [n, L-1], head h in [0, s_r], no V/C-marks. Scans right strictly toward s_r; stops at s_r and enters ROWS(v).
+3. ROWS(v): head at s_r (marked S). If s_r = L-1 ($), clears mark, moves -1 to L-2 >= 2 (BTLEFT(v)). Else (s_r <= L-3), clears mark, moves +1 to r(n+1) (first C of row r), enters ROWMARK(v).
+4. ROWMARK(v): head at r(n+1) >= 2 (unmarked C, column k = 0), no marks. Marks C at r(n+1), moves -1 to r(n+1)-1 >= 1, enters FINDV0(v).
+5. FINDV0(v): unique C-mark at r(n+1) (k = 0), head h in [0, r(n+1)-1]. Scans left until h = 0 (f = 1), marks V_0 (i = 0), enters READX(v, 0) at h = 0. Lockstep base established: i = k = 0. [Correction to Gemini's wording, 26 Nov 2026: Gemini wrote "scans left on f=0 cells"; the table rule is that FINDV0 moves -1 on every symbol except V-with-f=1, so the scan also traverses the separator at r(n+1)-1 and, for r >= 2, the previous row's C cells and separators as well as S(#). Termination at h = 0 and the marking of V_0 are unaffected.]
+6. READX(v, s): head at i in [0, n-1] (unique V-mark at i), unique C-mark at r(n+1)+i (k = i). Moves +1 to i+1 <= n < r(n+1)+i, enters GOC(v, s, x_i).
+7. GOC(v, s, x): head h in [i+1, r(n+1)+i], unique V-mark at i, unique C-mark at r(n+1)+i. Scans right to r(n+1)+i <= L-2, clears C-mark, moves +1 to r(n+1)+i+1 <= L-1, enters NEXTC(v, s').
+8. NEXTC(v, s'): head at r(n+1)+i+1 >= 3, unique V-mark at i, no C/S-marks. If i < n-1: cell is unmarked C at k = i+1; marks it, moves -1 to r(n+1)+i >= 2, enters FINDVM(v, s'). If i = n-1: cell is unmarked S(|) or S($) at s_{r+1} = r(n+1)+n; marks it, moves -1 to r(n+1)+n-1 >= 2, enters FINDVMEND(v').
+9. FINDVM(v, s'): head h in [i, r(n+1)+i], unique V-mark at i, unique C-mark at r(n+1)+i+1 (k = i+1). Scans left to h = i (stops at i, never moves -1 from i), clears V-mark, moves +1 to i+1 <= n-1, enters MARKNEXTV(v, s').
+10. MARKNEXTV(v, s'): head at i+1 <= n-1 (unmarked V), unique C-mark at r(n+1)+i+1. Marks V_{i+1}, enters READX(v, s') at i+1. Lockstep step preserved: i' = k' = i+1.
+11. FINDVMEND(v'): head h in [n-1, r(n+1)+n-1], unique V-mark at n-1, unique S-mark at s_{r+1}. Scans left to h = n-1, clears V-mark, moves +1 to n <= s_{r+1}, enters FINDSEP(v'). Row step preserved.
+12. BTLEFT(v): head h in [n-1, L-2], no marks. Scans left on non-V cells (h >= n >= 1) until h = n-1 (V), enters BTAT(v).
+13. BTAT(v): head h in [0, n-1] (V), no marks. If x_h = 0: sets x_h = 1, a_h = v, moves +1 to h+1 <= n, enters RESET. If x_h = 1 and f = 0 (h >= 1): moves -1 to h-1 >= 0, stays in BTAT(v_2). If x_h = 1 and f = 1 (h = 0): move 0 to ACC or REJ.
+14. RESET: head h in [1, n], no marks. Scans right on V (h <= n-1) clearing x, until h = n (S(#,0)), moves -1 to n-1 >= 0, enters RETURN.
+15. RETURN: head h in [0, n-1] (V), no marks. Scans left on f = 0 (h >= 1) until h = 0 (f = 1), enters START at h = 0 (move 0).
+16-17. ACC / REJ: absorbing self-loops (move 0).
+
+
+Boundary safety and scanner termination: Every -1 move fires at h >= 1; every +1 move fires at h <= L-2; every scanning state moves monotonically toward a guaranteed target symbol ahead of it and terminates in <= L steps; every read pair is in the defined-read set verified by the carve-out (allowed reads are a subset of the defined rows for all 43 instances).
+
+
+CA-level joint induction (V1-V4): Identical to Lemma 5.2 (S2 section 7) once the TM-level boundary and defined-read safety holds - on any S1-encoded D4 ring, ERR never occurs at any t >= 0.
+All-size semantic correctness and halting hand proof for M* (L_semantic and L_term — new writing, 27 November 2026; HAND PROOF ONLY, NOT compiled in Lean 4, NOT machine-checked, NOT specialist-audited).
+Conditional on S1 §3's transition rules matching the filed 1,324-row table tqbf_machine_table.csv (verified byte-for-byte in §9) and on the 17-case positional invariant P above, M* halts and decides every S1-encoded TQBF instance (n >= 1, m >= 1, length L = (m+1)(n+1)) by a two-level induction:
+1. Leaf-evaluation lemma (inner induction over columns k and outer induction over rows r): Fix any assignment x = (x_0, ..., x_{n-1}) in {0,1}^n stored on cells 0..n-1, with no marks and head at h = 0 in START. START scans right to cell n (S(#,0)), marks it, and enters ROWS(1) at h = n (separator s_1 = n). Outer induction on row r = 1..m: suppose M* enters ROWS(v_r) at s_r = r(n+1) - 1 with unique S-mark at s_r, no V/C-marks, and v_r = AND_{j=1}^{r-1} C_j(x) (empty AND = 1 for r = 1). Since r <= m, s_r <= L - 3, so ROWS clears s_r, moves +1 to r(n+1), and ROWMARK -> FINDV0 marks C at r(n+1) and V_0 at h = 0, entering READX(v_r, 0) at h = 0. Inner induction on column k = 0..n-1: entering READX(v_r, s_k) at h = k with unique V-mark at k, unique C-mark at r(n+1)+k, and s_k = OR_{i=0}^{k-1} lit_{r,i}(x_i) (empty OR = 0 for k = 0), READX reads x_k and enters GOC(v_r, s_k, x_k). GOC scans right to r(n+1)+k, evaluates c_{r,k} against x_k — setting s_{k+1} = 1 iff s_k = 1 or (c_{r,k} = P and x_k = 1) or (c_{r,k} = N and x_k = 0), so an all-0 empty clause yields s_n = 0 — clears the C-mark, and enters NEXTC(v_r, s_{k+1}) at r(n+1)+k+1. If k < n-1, NEXTC marks C at k+1 and FINDVM -> MARKNEXTV advances the V-mark to k+1, entering READX(v_r, s_{k+1}) at k+1. If k = n-1, NEXTC marks separator s_{r+1} = r(n+1)+n, updates v_{r+1} = v_r AND s_n, and FINDVMEND -> FINDSEP clears V_{n-1} and reaches ROWS(v_{r+1}) at s_{r+1}. At r = m, s_{m+1} = L - 1 (S($,1)); ROWS clears $, moves -1 to L-2, and BTLEFT scans left to h = n-1 in BTAT(v_{m+1}) with v_{m+1} = AND_{j=1}^m C_j(x), no marks, and (x, a) unchanged, in O(m^2 n^2) steps (row r requires n column zig-zags of length Θ(r n), summing over r = 1..m to Θ(m^2 n^2)).
+2. Quantifier-tree induction (backtracking and halting): For d in {0, ..., n} and prefix (x_0, ..., x_{d-1}), let val(d; x_0, ..., x_{d-1}) = Q_d x_d ... Q_{n-1} x_{n-1} psi(x_0, ..., x_{n-1}). Claim P(d): starting in START at h = 0 with arbitrary (x_0, ..., x_{d-1}), x_d = ... = x_{n-1} = 0, no marks, and arbitrary (a_0, ..., a_{d-1}), M* reaches BTAT(v) at h = d - 1 (for d >= 1) with v = val(d; x_0, ..., x_{d-1}), (x_0, ..., x_{d-1}) and (a_0, ..., a_{d-1}) preserved, x_d = ... = x_{n-1} = 1, and no marks. Base (d = n): directly the leaf-evaluation lemma. Step (d -> d-1 for 1 <= d <= n): starting with x_{d-1} = 0 and x_d = ... = x_{n-1} = 0, P(d) yields BTAT(v_0) at h = d-1 with v_0 = val(d; x_0, ..., x_{d-2}, 0). Since x_{d-1} = 0, BTAT writes x_{d-1} := 1 and a_{d-1} := v_0 (first-child accumulator store), moves +1 to d, RESET clears x_d..x_{n-1} to 0 (preserving a_{d-1} = v_0), and RETURN scans left to h = 0 in START. Applying P(d) a second time (with x_{d-1} = 1) yields BTAT(v_1) at h = d-1 with v_1 = val(d; x_0, ..., x_{d-2}, 1) and a_{d-1} = v_0 intact. Since x_{d-1} = 1, BTAT combines v_2 = (v_0 OR v_1) if q_{d-1} = E else (v_0 AND v_1), which equals val(d-1; x_0, ..., x_{d-2}). If d-1 >= 1 (f = 0), BTAT moves -1 to d-2 in BTAT(v_2), establishing P(d-1). If d-1 = 0 (f = 1), BTAT halts with move 0 in ACC iff v_2 = val(0) = 1, else REJ. Termination: across all 2^n leaves, total steps are O(2^n m^2 n^2), strictly below the Lemma 4.2 horizon N|Q||Γ|^N + N. Status: complete hand proof of L_semantic and L_term; NOT compiled in Lean 4, NOT machine-checked, NOT specialist-audited.
+
+
+Lean 4 formalisation draft — φ_M ERR-freedom (26 November 2026 — HAND-CHECKED DRAFT ONLY; NOT COMPILED IN LEAN 4, NOT MACHINE-CHECKED).
+Status: This draft translates the §7 mark-presence fixpoint (55 reachable nodes) and 17-case positional induction into a structured Lean 4 module following the carve-out outline (lemmas L_kind_f, L_defined, L_mark, L_position, L_ERR, L_semantic, L_term, Main, with finite CSV-table agreement via decide). Because no Lean 4 compiler is available in this pass, this code has NOT been elaborated or compiled in Lean 4 and MUST NOT be cited as a machine-checked proof. Compiling it against the exact 1,324-row tqbf_machine_table.csv (SHA-256 36e27ee1...) with zero sorry remains an open specialist/formalisation deliverable.
+-- EMO_PhiM_ERRFreedom.lean (HAND-CHECKED DRAFT — 26 Nov 2026; NOT COMPILED)
+namespace EMO.PhiM
+
+
+inductive QBase
+  | START | FINDSEP | ROWS | ROWMARK | FINDV0 | READX | GOC | NEXTC
+  | FINDVM | MARKNEXTV | FINDVMEND | BTLEFT | BTAT | RESET | RETURN
+  | ACC | REJ
+  deriving DecidableEq, Repr
+
+
+inductive SymKind | V | C | S deriving DecidableEq, Repr
+inductive Quant | E | A deriving DecidableEq, Repr
+inductive ColVal | Z | P | N deriving DecidableEq, Repr
+inductive SepKind | Hash | Bar | Dollar deriving DecidableEq, Repr
+
+
+inductive TapeSym
+  | V (q : Quant) (f x a m : Bool)
+  | C (c : ColVal) (m : Bool)
+  | S (k : SepKind) (m : Bool)
+  deriving DecidableEq, Repr
+
+
+def TapeSym.kind : TapeSym → SymKind
+  | .V .. => .V | .C .. => .C | .S .. => .S
+
+
+def TapeSym.firstFlag : TapeSym → Bool
+  | .V _ f _ _ _ => f | _ => false
+
+
+def TapeSym.marked : TapeSym → Bool
+  | .V _ _ _ _ m => m | .C _ m => m | .S _ m => m
+
+
+inductive Move | L | S | R deriving DecidableEq, Repr
+
+
+structure State where
+  base : QBase
+  v : Bool := false
+  s : Bool := false
+  x : Bool := false
+  deriving DecidableEq, Repr
+
+
+-- Finite transition function δ (1,324 defined rows; 568 undefined -> none).
+-- In the full build, `delta` is generated from `tqbf_machine_table.csv`
+-- (SHA-256 36e27ee1...) and checked row-for-row by `decide`.
+axiom delta : State → TapeSym → Option (State × TapeSym × Move)
+
+
+-- Lemma 1 (L_kind_f): Every defined transition preserves symbol kind and f-flag.
+-- Target proof: finite case split over all 1,324 rows by `decide`.
+axiom L_kind_f : ∀ q sym q' sym' mv,
+  delta q sym = some (q', sym', mv) →
+  sym'.kind = sym.kind ∧ sym'.firstFlag = sym.firstFlag
+
+
+-- Lemma 2 (L_defined): Parameter-uniform defined-read sets cover §3 allowed reads.
+-- Target proof: finite check over all 43 × 44 = 1,892 pairs by `decide`.
+axiom L_defined : ∀ q sym,
+  (allowedRead q.base sym) → (delta q sym).isSome
+
+
+-- Lemma 3 (L_mark): 55-node control-graph fixpoint (at most one mark per kind;
+-- exact 17/17 phase-mark vector on entry to every base state).
+-- Target proof: finite closure over (QBase × MarkVec × HasSet) by `decide`.
+axiom L_mark : ∀ cfg, ReachableFromEncoded cfg → PhaseMarkInv cfg
+
+
+-- Lemma 4 (L_position): 17-case positional induction (S1 §7 cases 1–17):
+-- lockstep i = k (or k = i + 1 in FINDVM/MARKNEXTV), head in [0, L-1],
+-- every Move.L fires at h ≥ 1, every Move.R fires at h ≤ L - 2.
+-- Target proof: 17-case induction on step count t, discharging each transition
+-- rule against `delta` via `L_kind_f`, `L_defined`, and `L_mark`.
+axiom L_position : ∀ n m (hn : n ≥ 1) (hm : m ≥ 1) t,
+  PositionalInv n m (runTM n m t)
+
+
+-- Lemma 5 (L_ERR): CA-level joint induction (V1–V4 on D4 ring of size N = L + 2).
+-- Target proof: induction on t using `L_position` and `L_defined` (S2 §7 template).
+axiom L_ERR : ∀ n m (hn : n ≥ 1) (hm : m ≥ 1) t,
+  NoERR (runCA_PhiM n m t) ∧ MatchesTM (runCA_PhiM n m t) (runTM n m t)
+
+
+-- Lemma 6 (L_semantic) & Lemma 7 (L_term): All-size semantic correctness & halting
+-- of M* over the quantifier tree (OPEN — requires induction on quantifier depth n
+-- showing EVAL computes row-OR / leaf-AND and UP computes E-OR / A-AND via `a`).
+-- Hand proof supplied in §7 (27 Nov 2026); Lean formalisation still open — left for specialist formalisation.
+
+
+-- Theorem (Main — ERR-freedom): For every S1-encoded D4 ring (n ≥ 1, m ≥ 1),
+-- ERR never occurs at any time t ≥ 0 under φ_M.
+theorem Main_ERR_freedom (n m : Nat) (hn : n ≥ 1) (hm : m ≥ 1) (t : Nat) :
+    NoERR (runCA_PhiM n m t) :=
+  (L_ERR n m hn hm t).1
+
+
+end EMO.PhiM
+*(Note: the axiom declarations above mark the exact obligations to be discharged when compiled in Lean 4 with the generated 1,324-row table; none is claimed discharged until Lean 4 elaborates with zero axiom and zero sorry.)*
+
+
+Identity of the table. The filed table IS the CCM Appendix H table: the filed CSV is hash-identical to the package CSV (SHA-256 36e27ee13500bb7a3ba31eb1b07ab9d6872cdf7d43ba7f7b3277e857c793db73), CCM H.1 states the table is "printed (in the package)", and the generator that produces it is the package generator. Paper A §4.3's question — "whether that table is the table for Theorem 4.3, and whether its reported tests have been independently reproduced" — is answered here: the table is the Appendix H table, and its reported tests have now been reproduced (the re-run above; the output matches the archived output byte-for-byte). What has not been done is independent replication by a second person implementing M* from this specification alone and diffing the table; that remains required before submission.
+8. Per-transition classification (S1-6, S1-11)
+S1-6 — classification of the 1,324 transitions. Every transition of δ is in exactly one class. The classification below is the row-for-row replication pass's (25 November 2026), which used much wider batteries than the package's own, and is the authoritative count; the per-row lists are filed as supplementary material (tqbf-transition-classification.csv, 1,324 rows). The counts sum to 1,324 (verified in this pass from the filed classification CSV).
+
+
+Class
+	M* (of 1,324)
+	M_SAT (of 999, for comparison)
+	EXERCISED-WF (strictly well-formed inputs)
+	529
+	442
+	EXERCISED-MALFORMED-ONLY
+	20
+	32
+	EXERCISED-ARBITRARY-ONLY
+	57
+	136
+	EXERCISED-FUZZ-ONLY
+	160
+	248
+	PROVED-UNREACHABLE
+	312
+	48
+	SATURATED-UNEXERCISED (evidence, not proof)
+	246
+	93
+	Still unexercised total
+	558
+	141
+	
+
+EXERCISED-WF (529). The package's own well-formed battery reproduces 529 exactly (this pass's re-run and the C battery agree). The 529 decompose by state family in Appendix B.
+EXERCISED-MALFORMED-ONLY (20). Fire only on malformed encode outputs (index out of range, wrong-length rows, missing $) or on tapes no encoder produces.
+EXERCISED-ARBITRARY-ONLY (57) / EXERCISED-FUZZ-ONLY (160). Fire only on arbitrary tapes (exhaustive short tapes, random tapes, adversarial mutations) or only under coverage-guided fuzzing. These are the machine's behaviour on tapes no encoder produces, not on formulas.
+PROVED-UNREACHABLE (312). 88 by halting — run() never steps from ACC/REJ, so the 88 self-loop rows are never taken by the machine (they exist only for the CA embedding) — and 224 by the cell-0 abstract interpretation (states that can never have the head on cell 0, and first-flag reads that can never fire there).
+SATURATED-UNEXERCISED (246). Fired in no battery — not well-formed, not malformed, not arbitrary, not in coverage-guided fuzzing to saturation. These are not claimed unreachable; each carries a family-level reason in the CSV. Closing them needs a finer abstract interpretation or hand proofs per family. They remain open.
+S1-11 — what the original prose underdetermines. The following are fixed here by the table and generator, and are NOT derivable from CCM Appendix H's prose alone. They are stated here so that a reader reproducing the table from this specification does not have to guess them:
+1. The parameterisation key itself (section 1): which states carry which parameters (v, s, x), and their ranges and meanings.
+2. The flag conventions: f, x, a, m on V cells; m on C and S cells; the exact moments each flag is set and cleared (section 3).
+3. The accumulator discipline (a written exactly on x: 0→1, read exactly when x = 1) and the combination rule in BTAT (OR for E, AND for A).
+4. The marker discipline (exactly one marked separator, variable cell and column cell at a time; which states set and clear each mark).
+5. The undefined→REJ completion and the absorbing halting states (section 6): CCM Appendix H states the completion ("completed in the automaton by 'go to REJ'") but not the ACC/REJ self-loop convention; the CA construction needs both (decision D8).
+6. The exact row set: 1,324 rows, and the CSV name encodings and sort order (section 6).
+7. The space constants c = 1, c₀ = 0 with n read as the encoded formula length (section 4) — CCM Appendix H states no constants, and Paper A §4.3 requires them.
+8. The D4 ring layout (head at ring cell 1, N = L + 2) and the boundary-cell filler — the package's init_cfg uses the pre-D4 layout and must not be copied.
+9. The edge-case exclusions (m = 0, n = 0, zero-length rows — section 5), which the package tests never exercise.
+9. Transcription check (independent generator from this specification)
+A second generator was written from the prose of sections 1–3 only (not by copying the filed generator's delta()), with a different code structure (an explicit per-state dispatch table built from the section 3 rules, rather than the filed generator's if-chains), and its output was diffed against the filed 1,324-row CSV. Result: exact match — byte-for-byte identical. The generator (emo_tqbf_machine_s1.py, filed alongside this specification, marked RECONSTRUCTION 25 Nov 2026) produces 1,324 rows with SHA-256 36e27ee13500bb7a3ba31eb1b07ab9d6872cdf7d43ba7f7b3277e857c793db73, the same hash as the filed CSV, with the same byte length (57,747 bytes). No line-ending or ordering discrepancy arose: the first comparison was already byte-identical.
+What this match does and does not show. This specification was transcribed from the filed table and generator (the section 3 rules were read off delta()), so the generator above verifies that the transcription is faithful: S1, as written, determines the table completely. It does not show that prose alone determines the table, and it must not be cited as an independent replication from prose alone. Exact row-for-row reproduction from prose alone is impossible in principle for both machines (row-for-row replication pass, 25 November 2026; underdetermination inventory U-S1–U-S8 for M_SAT, U-T1–U-T7 for M*): the prose is an algorithm description, not a transition-level specification — it leaves the state inventory, the marker protocols, the backup/return mechanics, the ACC/REJ and undefined-pair conventions, and the row ordering entirely free, and two complete reconstructions built from prose alone (never reading the generators' sources) differ from the package tables by hundreds of rows while implementing the same decision functions (M*: 25 states / 804 rows vs the package's 43 / 1,324; M_SAT: 120 / 1,260 vs the package's 59 / 999). What was achieved instead, and is filed as supplementary material, is: this specification (a faithful transcription of the package table, with the design choices it embodies made explicit); the two independent reconstructions, marked as reconstructions dated 25 November 2026 (Supplementary Tables S1/S2); decision-function agreement between the reconstructions and the package machines (M* 9,616 instances, 62 mismatches, all m = 0, the known package bug — the package machine walks off the tape, section 5; M_SAT 1,223 instances, 0 mismatches); and the per-transition classification of section 8.
+Verification record (25 Nov 2026). Count check on the filed CSV: 1,324 data rows; 43 distinct states; 44 distinct symbols; 0 duplicate (state, read) pairs; every next_state in Q; every read/write in Γ; every move ∈ {−1, 0, +1}; moves 694 × +1, 343 × −1, 287 × 0; 88 ACC/REJ rows. Regeneration check: the filed generator re-run from scratch reproduces the filed CSV byte-for-byte (SHA-256 36e27ee13500bb7a3ba31eb1b07ab9d6872cdf7d43ba7f7b3277e857c793db73), and its full test output is byte-identical to the archived package output (13,402 instances, 0 mismatches; CA embedding 444 instances, 0 failures). Encoding-length check: L = n + 1 + m(n+1) verified on 800 instances, 0 mismatches. Edge-case checks: m = 0 → OUT (3 steps, n = 1); n = 0 → OUT (4 steps left, m = 1; 2 steps right, m = 0); zero-length row → STUCK (3 steps; 17 steps as second clause); empty clause → F (matches brute); duplicate rows → decided correctly. Per-transition classification: filed CSV counts verified (529 + 20 + 57 + 160 + 312 + 246 = 1,324). Python 3.12.3 throughout.
+---
+Appendix A. Symbol key quick reference
+V(q,f,x,a,m) — variable cell (32): V[Efx0a0] V[Ax0a0*] V[Efx1a0] … q = quantifier (E/A); f = first-cell flag (1 only at position 0); x = assignment bit; a = accumulator; m = marker bit (* suffix).
+C(c,m) — column entry (6): C[0] C[0*] C[P] C[P*] C[N] C[N*]. c = 0 (absent), P (positive), N (negated); m = marker bit (*).
+S(k,m) — separator (6): S[#] S[#*] S[|] S[|*] S[$] S[$*]. # = HASH, | = row separator, $ = END; m = marker bit (*).
+Total: 32 + 6 + 6 = 44.
+Appendix B. Transition counts by state family
+START 33, FINDSEP 88, ROWS 6, ROWMARK 12, FINDV0 88, READX 64, GOC 352, NEXTC 48, FINDVM 176, MARKNEXTV 64, FINDVMEND 88, BTLEFT 88, BTAT 64, RESET 33, RETURN 32, ACC 44, REJ 44. Total 1,324. (ACC and REJ: self-loops only, never taken by run().)
+Appendix C. What S1 does not supply
+An all-size correctness proof of M*: the machine is checked on the classes in section 7, and the algorithm is given at transition level in section 3, but a full machine-checked proof that M* decides TQBF for every n and m is not claimed here and remains open, as Paper A states (CCM H.3 is a hand argument, DERIVED). Update, 27 November 2026: a transition-level all-size semantic correctness and halting hand proof (leaf-evaluation lemma + quantifier-tree induction) has been added to §7 above; it is a hand proof only — NOT compiled in Lean 4, NOT machine-checked, and NOT specialist-audited.
+An ERR-freedom lemma for the M* rule φ_M: no transition-level proof that ERR never occurs on well-formed inputs under φ_M is supplied here (section 7). The evidence is the finite CA embedding check (444 instances, 0 ERR). Attempted 26 November 2026 from the filed table (see §7): the checkable invariants verify (kind/f preservation; boundary battery 13,402 instances, 0 bad), but the marker-discipline and region invariants the proof needs are unproved, so no lemma is claimed. Update, 26 November 2026: the mark-presence half was subsequently proved at control-graph level (carve-out round: 55 reachable nodes, 0 dangerous edges, 17/17 phase-mark table), and Gemini's 17-case positional-half hand proof was checked against tqbf_machine_table.csv (1,924 assertions, 0 failures; 9,402 simulated instances, 0 failures) and transcribed into §7 above. What S1 still does not supply is a machine-checked (Lean 4 / Coq) proof or a specialist complexity audit of that hand proof.
+Independent replication by a second person: the section 9 re-implementation is by the same agent that wrote this specification. A second-person re-implementation is still required before submission.
+The original S1 specification, if one ever existed: this document is a reconstruction, dated 25 November 2026. If Jake finds an original, the original governs.

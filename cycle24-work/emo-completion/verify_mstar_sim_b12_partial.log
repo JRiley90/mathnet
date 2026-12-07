@@ -1,0 +1,10 @@
+  B1 exhaustive n=1 done: instances=78 failures=0
+  B1 exhaustive n=2 done: instances=3354 failures=0
+  B1 exhaustive n=3 done: instances=9402 failures=0
+[B1 exhaustive 9402] instances=9402 (expect 9402) failures=0 steps=8764536 trues=3666 falses=5736 exercised=529/1324 min(-1 pos)=1 min(+1 margin)=1 max steps/(2^n m^2 n^2)=22.000 findsep_min_h=1
+  B2 sampled n=3,m=3 done: instances=10902 failures=0
+  B2 sampled n=4,m=2 done: instances=12402 failures=0
+  B2 sampled n=4,m=4 done: instances=13002 failures=0
+  B2 sampled n=5,m=5 done: instances=13302 failures=0
+  B2 sampled n=6,m=4 done: instances=13402 failures=0
+[B2 package 13402] instances=13402 (expect 13402) failures=0 steps=41831336 trues=5610 falses=7792 exercised=529/1324 min(-1 pos)=1 min(+1 margin)=1 max steps/(2^n m^2 n^2)=22.000 findsep_min_h=1

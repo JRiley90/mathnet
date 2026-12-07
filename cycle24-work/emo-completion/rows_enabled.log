@@ -1,0 +1,6 @@
+distinct rows enabled in tightened (state,vec) fixpoint: 1008 of 1324
+distinct rows impossible (read-marked-while-absent at every reachable node): 316
+rows neither enabled nor impossible (never encountered?): 0
+enabled rows by classification class: {'EXERCISED-WF': 529, 'SATURATED-UNEXERCISED': 128, 'PROVED-UNREACHABLE': 244, 'EXERCISED-MALFORMED-ONLY': 20, 'EXERCISED-FUZZ-ONLY': 68, 'EXERCISED-ARBITRARY-ONLY': 19}
+impossible rows by class: {'PROVED-UNREACHABLE': 68, 'SATURATED-UNEXERCISED': 118, 'EXERCISED-FUZZ-ONLY': 92, 'EXERCISED-ARBITRARY-ONLY': 38}
+ACC/REJ rows enabled: 44

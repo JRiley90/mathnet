@@ -1,0 +1,271 @@
+﻿EMO Paper A — Supplementary Specification S2: the M_SAT 999-transition table
+RECONSTRUCTION — 25 November 2026. This specification was REMADE on 25 November 2026, under Jake Riley's authorisation to remake what cannot be found. The M_SAT table itself (999 rows) and its generator were never lost — they are filed as supplementary files in EMO / SOURCE CODE AND SCRIPTS — but no field-by-field specification of the table existed in Drive: the prose in CCM Appendix M and the generator docstring state the encoding and the algorithm in outline, and underdetermine the transition-level design. This document supplies the missing specification, recovered from the filed table and generator, and checked by a re-implementation written from this text (section 9), which reproduces the filed table row for row — a check that the transcription is faithful, not an independent replication from prose alone (exact row-for-row reproduction from prose alone is impossible in principle; see section 9). It is marked as a reconstruction throughout; it does not claim to be the author's original specification, and if the author finds an original S2, the original governs.
+Status. S2 counts as supplied in the sense of the 25 November 2026 specification note (fields S2-1–S2-10 below, each resolved): the CSV and generator are filed; the parameterisation key and symbol key are given here; the edge cases are decided and confirmed by runs; the per-transition classification exists (section 8); the rule identity (D8) and the clause constant (D6/D11) are fixed. What S2 does not do: it does not supply a machine-checked (Lean 4) or specialist-audited all-size correctness proof of M_SAT (a transition-level hand proof is now supplied in section 7B below, hand proof only), and it is not independent replication by a second person (the re-implementation in section 9 is by the same agent that wrote this specification, from this specification; a second-person re-implementation is still required before submission).
+Sources. Filed table sat_literal_machine_table.csv (999 rows) and generator emo_sat_literal_machine.py, EMO / SOURCE CODE AND SCRIPTS, filed 25 November 2026; generator re-run from scratch, CSV reproduced byte-for-byte. CCM v0.17 Appendix M (M.1–M.7) for the prose outline. Framework v0.19 Module 3 / Foundational Theory section 6.3 for the CA rule. Paper A v0.2 sections 2–3, 5 for the D1–D12 decisions this specification serves.
+Notation. Jake's notation, as in Paper A v0.2: boundary markers {L, INT, R} (the package writes I for INT; they are one marker). The rule is phi* (Paper A section 3), instantiated with delta_{M_SAT} as phi_SAT (decision D8). Tape positions are 0..L-1; ring cells are 1..L under decision D4 (head at ring cell 1, marker L at ring cell 0, marker R at ring cell L+1, ring size N = L + 2).
+---
+1. The machine (S2-1, S2-2, S2-3, S2-4)
+S2-1 — Machine tuple. M_SAT = (Q, Γ, δ, q0, q_acc, q_rej) with q0 = START, q_acc = ACC, q_rej = REJ. ACC and REJ are absorbing halting states: δ is not defined on them in the table (the table has no rows with state ACC or REJ), and the CA completion defines them as self-loops (section 6). A run halts when it enters ACC (the formula is satisfiable) or REJ (it is not, or the input is malformed in the sense of section 5).
+S2-2 — State list Q: 59 control-state instances, 20 base names. The states are parameter instances: a base name plus a tuple of bit parameters. The table is the reachability closure from START over Γ (section 9): every one of the 59 instances is reachable from START on some input over Γ, and no other instance is. The parameterisation key — what each parameter is, its range, and its meaning — is as follows. (This answers Paper A section 5's question, "Parameterised by what?")
+Base name
+	Instances
+	Parameters (range, meaning)
+	Role
+	START
+	1
+	—
+	Scan right to the clause separator.
+	AFTERHASH
+	1
+	—
+	At the first clause cell; start the first literal, or ACC on $, or FAILLEFT on an empty first clause.
+	LITSTART(neg)
+	2
+	neg ∈ {0,1}: the sign of the current literal (1 = negated)
+	Standing on the current literal's sign cell, marked d = 1; step to its first index bit.
+	LIT1(neg)
+	2
+	neg as above
+	Standing on the literal's first index bit; mark it alpha = 1 and turn back left.
+	TOFIRST(neg)
+	2
+	neg as above
+	Scan left to the first tape cell, marking it beta = 1.
+	FINDA(neg, eq)
+	4
+	neg as above; eq ∈ {0,1}: whether all index bits compared so far are equal
+	Scan right to the literal's current index bit.
+	PEEK(neg, x, eq)
+	8
+	neg, eq as above; x ∈ {0,1}: the bit value of the literal's current index bit
+	Look one cell past the current bit: another index bit means more bits to compare.
+	FINDB(neg, x, more, eq)
+	16
+	neg, x, eq as above; more ∈ {0,1}: whether more literal index bits remain
+	Scan left to the block's current index bit; compare x with the block bit.
+	SETB(neg, eq)
+	4
+	neg, eq as above
+	Mark the block's next index bit beta = 1 and return to the literal.
+	ENDCMP(neg, eq)
+	4
+	neg, eq as above
+	Standing on the block's value cell: match (eq = 1) or no match (eq = 0).
+	NEXTBLK(neg)
+	2
+	neg as above
+	Step to the next variable block; REJ on # (index out of range).
+	RETRY(neg)
+	2
+	neg as above
+	Scan right back to the current literal's sign cell.
+	RETRY1(neg)
+	2
+	neg as above
+	Re-mark the literal's first index bit and restart the comparison against the new block.
+	TOLIT(t)
+	2
+	t ∈ {0,1}: the truth value of the literal just evaluated (1 = true)
+	Return to the literal's sign cell.
+	SKIPLB(sat)
+	2
+	sat ∈ {0,1}: whether the current clause is already satisfied
+	Skip the rest of the literal's index bits; start the next literal, or end the clause.
+	NEXTCL
+	1
+	—
+	At the next clause; start its first literal, or ACC on $, or FAILLEFT on an empty clause.
+	FAILLEFT
+	1
+	—
+	Scan left to the first tape cell after a failed clause.
+	INC
+	1
+	—
+	Binary increment of the assignment counter.
+	ACC, REJ
+	2
+	—
+	Absorbing halting states (no table rows; see S2-1).
+	
+
+S2-3 — Tape alphabet Γ: 25 symbols. Every symbol is a tuple; the CSV name is derived from the tuple by the generator's yname encoding (stated here so the CSV can be regenerated from the generator byte-for-byte; the row order is the generator's sort by (sname, yname)).
+Symbols
+	CSV names
+	Decoding
+	B(b, β, f), b, β, f ∈ {0,1} (8)
+	B[0], B[0f], B[0b], B[0bf], B[1], B[1f], B[1b], B[1bf]
+	Variable-block index bit. b = the bit value. β (b-suffix) = the block-marker bit: 1 marks the block index bit currently being compared. f (f-suffix) = the first-cell flag: 1 only on tape position 0.
+	V(v), v ∈ {0,1} (2)
+	V[0], V[1]
+	Variable-block value cell: the current assignment bit of that variable.
+	# (1)
+	#
+	HASH: separates the variable blocks from the clauses.
+	| (1)
+	|
+	CE: ends a clause.
+	$ (1)
+	$
+	END: terminates the tape.
+	S(neg, d, sat), neg, d, sat ∈ {0,1} (8)
+	S[p], S[ps], S[pd], S[pds], S[n], S[ns], S[nd], S[nds]
+	Literal sign cell. neg = 1 for a negated literal (n), 0 for positive (p). d (d-suffix) = the current-literal flag: 1 marks the literal being evaluated. sat (s-suffix) = the clause-satisfied flag: 1 once the clause has a true literal.
+	L(b, α), b, α ∈ {0,1} (4)
+	L[0], L[0a], L[1], L[1a]
+	Literal index bit. b = the bit value. α (a-suffix) = the literal-marker bit: 1 marks the literal index bit currently being compared.
+	
+
+S2-4 — Blank symbol. There is none. Γ is exactly the 25 symbols above, the tape is exactly the input (length L), and the head is confined to cells 0..L-1. Paper A's "M = (Q, Γ, δ)" is to be read with this Γ; no blank symbol is to be assumed.
+2. Encoding (S2-7, S2-8, S2-9)
+With n variables and k = max(1, ⌈log₂ n⌉) — so k = 1 for n = 1, which resolves Paper A section 5's worry about k = 0 — the tape is:
+block_0 … block_{n-1} # clause_1 | clause_2 | … clause_m | $
+where block_j is k index cells B (the binary expansion of j, most significant first) followed by one value cell V (initially 0); the very first cell of the tape carries the first-flag (f = 1); a clause is a sequence of literals, each a sign cell S followed by k index cells L (the binary index of the variable, most significant first); | ends each clause; $ terminates the tape. Boundary-cell filler (D4 gap, fixed here 25 November 2026). The two boundary ring cells (ring cell 0, marker L, and ring cell L+1, marker R) hold no tape cell, and decision D4 does not say what tape symbol they carry. This specification fixes it: both carry filler tape symbol B[0] — that is, B(b = 0, β = 0, f = 0) — with no head and flag OK. The dynamics are insensitive to the choice: on a well-formed trajectory no head ever sits on a boundary cell (Lemma, section 7; 89 shifted-layout runs, 0 heads on boundary cells, D8 verification), so δ never reads the filler, and the rule's case (1) copies only the boundary marker. The filler is fixed here so that the shifted initialisation is fully specified. Tape length:
+L(n, m) = n(k+1) + 1 + Σ_c (1 + |c|(k+1)) + 1,
+verified against encode() on 174 instances with 0 mismatches (25 Nov 2026). For the strict D11 family (section 4) each clause has exactly 3 literals, so L(n, m) = n(k+1) + m(3k+4) + 2, and the ring size is N = L + 2 (decision D4). The encoding is polynomial-time computable: writing the tape is linear in L, and the initial ring is built by writing the tape symbols onto ring cells 1..L with marker L at ring cell 0, marker R at ring cell L+1, flags OK, and the head in state START at ring cell 1 (tape position 0). The head start cell is ring cell 1, not ring cell 0: the package generator's init_cfg(tape, 0) puts the head on the L cell, which Paper A sections 2/4.1 forbid; the D4 layout above is the Paper A layout, and the CA checks in section 8 were run under it.
+3. The algorithm at transition level (S2-10) — the remade design
+The value cells form a little-endian binary counter over assignments. For each assignment the machine checks every clause: for each literal it compares the literal's k index bits with the index bits of block 0, 1, … in turn, moving two single-bit markers (alpha on the literal, beta on the block) one bit at a time; at a match it reads the value cell of that block and XORs it with the sign. The first assignment satisfying all clauses leads to ACC; overflow of the counter leads to REJ. The per-state rules below are the complete design: each states, for every symbol the state can read on a well-formed trajectory, the next state, the write, and the move. A symbol not listed for a state is an undefined pair (section 6); on a well-formed trajectory no undefined pair is ever read (Lemma, section 7).
+START. On # → AFTERHASH, write #, move +1. On any other symbol → START, unchanged, +1. (Scans right from position 0 to the clause separator.)
+AFTERHASH. On $ → ACC, $, 0. On | → FAILLEFT, |, −1 (empty first clause). On S(neg, ·, ·) → LITSTART(neg), write S(neg, 1, 0), 0 (mark the literal current). (At the first cell after #.)
+LITSTART(neg). On S(·, 1, ·) → LIT1(neg), unchanged, +1. (Steps from the marked sign cell to the literal's first index bit.)
+LIT1(neg). On L(b, ·) → TOFIRST(neg), write L(b, 1), −1. (Marks the literal's first index bit alpha = 1 and turns back left to find block 0.)
+TOFIRST(neg). On B(·, ·, 1) — the first cell — → FINDA(neg, 1), write B(b, 1, 1), +1. On any other symbol → TOFIRST(neg), unchanged, −1. (Scans left to the first tape cell, marking it beta = 1.)
+FINDA(neg, eq). On L(·, 1) — the alpha-marked bit — → PEEK(neg, bit, eq), write L(bit, 0), +1 (clear alpha, step to the next cell). On any other symbol → FINDA(neg, eq), unchanged, +1. (Scans right to the literal's current index bit.)
+PEEK(neg, x, eq). On L(·, 0) → FINDB(neg, x, 1, eq), write L(bit, 1), −1 (another index bit follows: mark it alpha = 1, more = 1). On any other symbol → FINDB(neg, x, 0, eq), unchanged, −1 (no further index bit: more = 0). (x is the bit value of the literal's current index bit, read by FINDA.)
+FINDB(neg, x, more, eq). On B(·, 1, ·) — the beta-marked bit — → write B(b, 0, f) (clear beta) and move +1 to SETB(neg, eq2) if more = 1, or to ENDCMP(neg, eq2) if more = 0, where eq2 = 1 if eq = 1 and x = b, else 0. On any other symbol → FINDB(neg, x, more, eq), unchanged, −1. (Scans left to the block's current index bit and compares it with the literal's bit, accumulating equality in eq.)
+SETB(neg, eq). On B(·, 0, ·) → FINDA(neg, eq), write B(b, 1, f), +1. (Marks the block's next index bit beta = 1 and returns to the literal.) On any other symbol the transition is undefined.
+ENDCMP(neg, eq). On V(v) → if eq = 1, TOLIT(v XOR neg), V unchanged, +1; if eq = 0, NEXTBLK(neg), V unchanged, +1. (At the block's value cell: a full index match evaluates the literal; otherwise try the next block.)
+NEXTBLK(neg). On B(·, 0, ·) → RETRY(neg), write B(b, 1, f), +1. On # → REJ, #, 0 (no further block: the literal's index is out of range, a malformed input). (Steps to the next block's first index cell, marking it beta = 1.)
+RETRY(neg). On S(·, 1, ·) → RETRY1(neg), unchanged, +1. On any other symbol → RETRY(neg), unchanged, +1. (Scans right back to the current literal's sign cell.)
+RETRY1(neg). On L(·, 0) → FINDA(neg, 1), write L(b, 1), 0. (Re-marks the literal's first index bit alpha = 1 and restarts the comparison against the new block, with equality reset to 1.) On any other symbol the transition is undefined.
+TOLIT(t). On S(·, 1, ·) → SKIPLB(sat), write S(neg, 0, 0), +1, where sat = 1 if the sign cell's sat-flag is 1 or t = 1, else 0. On any other symbol → TOLIT(t), unchanged, +1. (Returns to the literal's sign cell; t is the literal's truth value; the clause is satisfied if t = 1 or it already was; d and sat are cleared on the sign cell.)
+SKIPLB(sat). On L(·, ·) → SKIPLB(sat), unchanged, +1. On S(·, 0, ·) → LITSTART(neg), write S(neg, 1, sat), 0 (start the next literal, carrying the sat flag). On | → if sat = 1, NEXTCL, |, +1; if sat = 0, FAILLEFT, |, −1. (Skips the rest of the literal's index bits, then starts the next literal or ends the clause.)
+NEXTCL. On $ → ACC, $, 0. On | → FAILLEFT, |, −1 (empty clause). On S(·, 0, ·) → LITSTART(neg), write S(neg, 1, 0), 0. (Next clause.)
+FAILLEFT. On B(·, ·, 1) — the first cell — → INC, unchanged, +1. On any other symbol → FAILLEFT, unchanged, −1. (Scans left to the first tape cell after a failed clause.)
+INC. On B(·, ·, ·) → INC, unchanged, +1. On V(1) → INC, write V(0), +1. On V(0) → START, write V(1), +1. On # → REJ, #, 0 (counter overflow: every assignment exhausted, the formula is unsatisfiable). (Binary increment over the value cells, little-endian, then restarts the scan from the first cell.)
+Writes preserve symbol kind. Every write in the table writes a symbol of the same kind as the symbol read (B→B, V→V, S→S, L→L; #, |, $ are never rewritten). Checked over all 999 rows: 0 writes change kind. Every B-write preserves the first-flag, except TOFIRST's write B(b, 1, 1), which writes f = 1 only where f is already 1. Checked over all 999 rows: 0 B-writes change f. These two facts are what make the first-cell flag a reliable anchor (section 7).
+4. The Theorem 5.1 family and the clause constant (D6, D11)
+The Theorem 5.1 family is strict sparse 3-CNF: each clause has exactly 3 literals, over distinct variables, clauses are distinct, 1 ≤ m ≤ c·n. c(3,ε) = (3/ε)^9 has been adopted in Paper A §5.1 (26 Nov 2026) with the explicit O(·) dissertation caveat (Calabro 2009, Thm 5.15 / Lemma 10.1), citing [CIP06] via Cygan et al. (CCC 2012). What the encoding-length computation supplies is the map c ↦ 3c+1: for the strict family, with k = ⌈log₂ n⌉, the tape length is
+L(n, m) = n(k+1) + 2 + m(3k+4),
+verified exactly against encode() on 245 strict-family (n, m) pairs with 0 mismatches (D8 verification, 25 November 2026) and on 174 instances in this pass, and the ring size is N = L + 2 = n(k+1) + 4 + m(3k+4). Hence, for m ≤ c·n,
+N/(n log₂ n) → 3c+1,   N/log₂ N = Θ(n) with (N/log₂ N)/n → 3c+1,
+so N = Θ(n log n) for any fixed c. Uniform finite-n bounds (n ≥ 2): N ≤ 10·n·log₂ n for c = 1, ≤ 17·n·log₂ n for c = 2, ≤ 24·n·log₂ n for c = 3, worst at n = 3 (corrected 27 November 2026 from the closed form over feasible strict pairs — worst ratios 9.04 / 15.35 / 19.56 at n = 3, inside the stated bounds; the D8 verification’s “worst at n = 2” evaluated the tape-length formula at n = 2, m = 2c, which is not a strict-feasible pair, since a clause needs 3 distinct variables). The generator's own m = 3n test class is the c = 3 case (asymptotic constant 10); it is a test regime, not an adopted value of c, and no finite-n reading should quote the asymptotic constant as if already attained (convergence is slow: at n = 1024 the ratio is 2.91 / 4.85 / 6.72 for c = 1 / 2 / 3, against limits 4 / 7 / 10). The step Theorem 5.1's conversion needs is N/log N = Θ(n): a 2^{o(N/log N)} predictor converts to a 2^{o(n)} sparse-3-SAT algorithm, contradicting ETH via sparsification (Impagliazzo–Paturi–Zane 2001). The conversion itself, with overhead and horizon accounting, is Paper A section 5.1's business; this specification supplies only the encoding-length facts it rests on. (Correction, 25 November 2026: an earlier draft of this section adopted c = 3 as the clause constant. That was wrong — c is the sparsification constant, not an encoding constant — and is withdrawn here. The formula N = n(10k+13)+4 in that draft is the c = 3 case of the formula above, and is correct only as that case.)
+5. Edge cases (decided)
+Case
+	Decision
+	Machine behaviour (confirmed by runs, 25 Nov 2026)
+	n = 1
+	In the domain. k = max(1, ⌈log₂ n⌉) = 1.
+	Decided correctly; covered by the exhaustive n = 1 battery.
+	m = 0 (empty formula)
+	In the machine's domain; OUTSIDE the Theorem 5.1 family (D11: m ≥ 1).
+	START scans to #; AFTERHASH reads $ and returns ACC (the empty formula is satisfiable).
+	n = 0
+	EXCLUDED from the domain. kbits(0) is undefined (log₂ 0) and no encoding exists.
+	No behaviour is claimed.
+	Empty clause
+	In the machine's domain; OUTSIDE the Theorem 5.1 family (clauses have exactly 3 literals).
+	AFTERHASH/NEXTCL on | with no preceding literal goes to FAILLEFT (increment the counter); the empty clause is false.
+	Literal index ≥ n (malformed)
+	Malformed input; the machine REJECTS.
+	NEXTBLK runs past the last block, reads # and returns REJ.
+	Repeated variable / repeated literal / duplicate clauses in one clause or formula
+	OUTSIDE the Theorem 5.1 family (distinct variables, distinct clauses); in the machine's domain as malformed-or-degenerate input.
+	The machine decides them as ordinary formulas (repetition does not break the comparison); they are simply not in the family the theorem is about.
+	Clause length > 3
+	OUTSIDE the Theorem 5.1 family; in the machine's domain.
+	The machine handles arbitrary clause lengths; the "3-CNF" claim needs ≤ 3.
+	
+
+6. Undefined pairs and the CA completion (S2-5, S2-6)
+δ is partial: 999 defined pairs out of 59 × 25 = 1,475 possible, so 476 pairs are undefined — but the count must be split, because the two kinds complete differently (D8 verification, 25 November 2026; the S2-6 count in the specification note is corrected here). 426 undefined pairs have a non-halting state: the embedding completes them as "go to REJ" (next state REJ, same symbol, no move). 50 undefined pairs have state ACC or REJ (25 symbols each): the embedding completes them as absorbing self-loops (same state, same symbol, no move), not "go to REJ". The counting asymmetry with M* is stated plainly: the M_SAT CSV has no rows with state ACC or REJ (its build_table skips halting states), while the M* CSV has 88 such rows (its delta returns self-loops for ACC/REJ). The two conventions denote the same machine behaviour: ACC and REJ are absorbing. The completion is part of the CA construction (decision D8), not part of M_SAT: M_SAT as a Turing machine is the partial δ, and on a well-formed trajectory it never reads an undefined pair (Lemma, section 7), so the completion is never invoked there. The row ordering of the filed CSV is the generator's sort by (sname, yname); the name encodings are sname (base name plus comma-joined parameters) and yname (section 1 above).
+7. The ERR-freedom lemma (D2) — PROVED
+Lemma D2 (ERR-freedom). For the M_SAT rule φ_SAT, on every well-formed, ACC-free, single-head input whose tape is the M_SAT encoding of a formula — i.e. on every instance of the Theorem 5.1 problem, and more generally on every tape in the image of the encode() function of §2 (including m = 0, the empty clause, and literal indices ≥ n, which the machine rejects) — ERR never occurs at any time t ≥ 0. The restriction to encoded tapes is essential: "well-formed" in Paper A §4.1 constrains only markers, flags and the head, not tape contents, and on a well-formed ring with a non-encoded tape ERR can occur — e.g. a ring whose tape cells all hold B[0] lets START walk onto the R cell and raises ERR at t = 7 — so the lemma is not claimed for arbitrary well-formed configurations. CA corroboration on record: exhaustive n = 1–2 (79/79 instances) compared against the TM trajectory at every step with 0 ERR; the larger CA batteries (D11-strict n = 3–4, malformed-index) did not complete (timeouts) and are not claimed. In particular it never occurs at any time t ≤ T, for any horizon T.
+Status: PROVED (hand proof, printed here; 25 November 2026). This is a proof from the transition rules of section 3, by joint induction on CA time and machine steps. It is not a machine-checked proof, and it is not a finite check: the battery record at the end of this section is corroboration on the tested classes, not the proof. The proof is the induction below.
+Invariants (each proved by induction on machine steps from the section 3 rules; all references are to section 3).
+* (I-kind) Every write preserves the symbol kind (B→B, V→V, S→S, L→L; #, |, $ are never rewritten), and every B-write preserves the first-flag f. Checked over all 999 rows: 0 writes change kind, 0 B-writes change f. Hence the first cell is always the unique cell with f = 1, and no write ever moves a symbol out of its region.
+* (I-sync) At every moment during the comparison of literal ℓ against block j, there is exactly one beta-marked B cell (the frontier bit i of block j) and exactly one alpha-marked L cell (bit i of literal ℓ), and the two marks are at the same bit index i. Base: TOFIRST marks bit 0 of block 0 and LIT1 marks bit 0 of ℓ. Step: FINDB clears the beta mark at bit i and SETB marks bit i+1; FINDA clears the alpha mark at bit i and PEEK marks bit i+1. End: the final FINDB clears the last beta mark and goes to ENDCMP without SETB, so no beta mark remains; the final FINDA clears the last alpha mark. Between literals, RETRY1 re-marks bit 0 of ℓ and NEXTBLK marks bit 0 of the next block. (This is the invariant that makes SETB safe: more = 1, which is what sends FINDB to SETB, holds exactly when the literal has a further bit, hence exactly when block bit i+1 exists, so SETB always stands on a B cell, never on a V cell.)
+* (I-region) Each state only ever stands in its region: START at positions 0..n(k+1) scanning to #; AFTERHASH/NEXTCL at a clause boundary; LITSTART/LIT1 at the current literal; TOFIRST/FINDA/PEEK/FINDB/SETB/ENDCMP/NEXTBLK/RETRY/RETRY1/TOLIT/SKIPLB in the block and clause areas as their rules require; FAILLEFT/INC left of the clause area. Corroborated by the battery: on well-formed inputs the states seen at tape position 0 are exactly {START, TOFIRST, FINDB, FAILLEFT} and at position L−1 exactly {AFTERHASH, NEXTCL}.
+Boundary analysis (per state, from section 3). Every −1 move fires at a position ≥ 1, every +1 move fires at a position ≤ L−2, and no state reads an undefined pair on a well-formed trajectory:
+* TOFIRST/FAILLEFT move −1 only on cells without the first-flag, and stop at the unique f = 1 cell (position 0) by (I-kind); they never move −1 from position 0.
+* FINDB moves −1 while scanning left, and stops at the beta frontier by (I-sync) before reaching position 0, except at block 0 bit 0, where it stops AT position 0 (reading the beta-marked cell, not moving −1 from it).
+* LIT1 moves −1 from the literal's first index bit (position ≥ n(k+1)+2); PEEK moves −1 from the cell after a literal index bit (position ≥ n(k+1)+3).
+* SETB's +1 target exists by (I-sync) (more = 1 ⟺ bit i+1 exists); SETB never reads a V cell.
+* FINDA, TOLIT, RETRY, SKIPLB, START, INC, NEXTBLK move +1 only toward a target marker (the alpha-marked bit, the current literal's sign cell, the next literal or clause separator, #, the next block) that lies strictly before position L−1; each stops at its target.
+* ENDCMP, NEXTBLK, INC read # with move 0 and go to REJ (out-of-range index; counter overflow) rather than moving past it.
+* No state reads an undefined pair on a well-formed trajectory: each state's read-set on such a trajectory is within its defined rows (SETB reads only B(beta = 0); RETRY1 reads only L(alpha = 0); ENDCMP reads only V; LITSTART reads only S(d = 1); and so on, by (I-region) and (I-sync)).
+CA-level step (joint induction on t). Claim: (a) the CA configuration after t steps matches the machine after t steps (one head, markers L, INT, …, INT, R, flags OK), and (b) no ERR has occurred up to time t. Base t = 0: the D4 initialisation (head at ring cell 1, markers correct, flags OK, ACC-free). Step: the neighbourhoods are valid — V1 by (b) (no ERR), V2 by (a) (one head), V3 because case (1) copies each cell's marker, so the marker pattern is preserved, V4 because the machine never moves across a boundary by the boundary analysis (the head is never on a boundary cell and never moves off the tape). So case (2) never fires, the CA step follows δ, (a) holds at t+1, and (b) holds at t+1. After acceptance the head is in the absorbing ACC state (a self-loop), so no ERR arises after halting either. This closes the lemma for every encoded input, every n and m, and every t.
+Battery corroboration (25 November 2026; C implementation, battery.c, tables from the filed CSVs). 5,273 well-formed instances — exhaustive n = 1, 2, 3 and seeded random classes to n = 8 (seed 4242), the same classes the package reports — run for 705,556,456 machine steps with 0 STUCK, 0 tape-exit, 0 timeout; the minimum position of any −1 move is 1 and the minimum margin (L−1−pos) of any +1 move is 1. The battery checks the boundary claims on the tested classes; the induction above is what makes them hold for all classes.
+7B. All-size semantic correctness and halting — hand proof (M_SAT, added 27 November 2026)
+Status: HAND PROOF ONLY (27 November 2026) — NOT compiled in Lean 4, NOT machine-checked, NOT audited by a complexity specialist. This section supplies the transition-level all-size semantic correctness and halting proof for M_SAT (the missing M.7 induction referenced in Appendix C), resting directly on the section 3 transition rules and Lemma D2 (section 7).
+Notation and static invariants. Let psi be any CNF formula on n >= 1 variables {0, ..., n-1} with m >= 0 clauses, encoded on a tape of length L = n(k+1) + 2 + sum_c (1 + |c|(k+1)) where k = max(1, ceil(log2 n)), variable block j occupies positions j(k+1)..j(k+1)+k (k index cells B holding the MSB-first binary expansion b_{j,0}..b_{j,k-1} of j, followed by value cell V(v_j)), '#' sits at H = n(k+1), each clause c ends with '|' at e_c, and '$' sits at L-1. Each literal l has sign cell S(neg_l, d, sat) at s_l followed by k index cells L(a_{l,0}, alpha)..L(a_{l,k-1}, alpha) encoding variable index u_l in {0, ..., 2^k - 1} MSB-first. By section 3 and Lemma D2, every write preserves symbol kind, first-flag f, block index bits b_{j,i}, literal index bits a_{l,i}, and signs neg_l; only marker bits (beta, alpha, d, sat) and value cells v_j change. Define the clean-marker invariant C: all beta = 0, alpha = 0, d = 0, sat = 0.
+Lemma M1 (Block-index comparison and literal evaluation). Suppose the head stands at s_l in state LITSTART(neg_l) on S(neg_l, 1, sigma) with all other d, alpha, beta = 0, and current assignment v = (v_0, ..., v_{n-1}).
+(a) Entry: LITSTART steps +1 to LIT1 at s_l+1; LIT1 marks L(a_{l,0}, 1) and steps -1 to TOFIRST; TOFIRST scans left to the unique f=1 cell at position 0 (block 0, bit 0), marks B(b_{0,0}, 1, 1), and steps +1 to FINDA(neg_l, 1).
+(b) Inner bit-comparison induction (for fixed block j in {0, ..., n-1}): At entry to FINDA(neg_l, eq) with head at or left of s_l+1+i, unique beta=1 at j(k+1)+i, unique alpha=1 at s_l+1+i, and eq = 1 iff a_{l,r} = b_{j,r} for all r < i: FINDA scans right to s_l+1+i, clears alpha, and enters PEEK(neg_l, a_{l,i}, eq) at s_l+1+i+1. If i < k-1, that cell is L(a_{l,i+1}, 0), so PEEK marks it alpha=1 and moves -1 into FINDB(neg_l, a_{l,i}, more=1, eq); if i = k-1, that cell is S or '|', so PEEK leaves it unchanged and moves -1 into FINDB(neg_l, a_{l,k-1}, more=0, eq). FINDB scans left to the unique beta=1 cell at j(k+1)+i, clears beta, updates eq2 = 1 iff (eq = 1 and a_{l,i} = b_{j,i}), and steps +1 to j(k+1)+i+1: when i < k-1 (more=1) it enters SETB(neg_l, eq2) on B(b_{j,i+1}, 0, 0), which sets beta=1 and steps +1 into FINDA(neg_l, eq2), advancing the invariant to i+1; when i = k-1 (more=0) it enters ENDCMP(neg_l, eq2) at V(v_j) with all alpha = 0, all beta = 0, and eq2 = 1 iff u_l = j.
+(c) Outer block-iteration induction (j = 0, 1, ...): At ENDCMP(neg_l, eq2) on V(v_j): if j = u_l (eq2 = 1), it steps +1 into TOLIT(t) with t = v_{u_l} XOR neg_l (the exact truth value of literal l under v), which scans right to the unique d=1 sign cell at s_l, clears d and sat to S(neg_l, 0, 0), and steps +1 to s_l+1 in SKIPLB(sigma OR t) with invariant C restored. If j < u_l (eq2 = 0), it steps +1 into NEXTBLK(neg_l) at (j+1)(k+1). If j+1 < n, NEXTBLK marks B(b_{j+1,0}, 1, 0) and steps +1 into RETRY, which scans right to s_l and steps +1 into RETRY1 at s_l+1, which sets L(a_{l,0}, 1) with move 0 and enters FINDA(neg_l, 1), establishing the inner-loop base for block j+1. If j+1 = n (so u_l >= n, malformed out-of-range literal index), NEXTBLK reads '#' and halts in REJ (matching section 5).
+Step count: each block performs k round-trips of length <= 2L plus one retry scan <= L, so Lemma M1 terminates in O(n k L) steps.
+Lemma M2 (Clause evaluation). Suppose C holds, assignment is v, and the head stands at the first cell of clause c (1 <= c <= m) in AFTERHASH (c = 1) or NEXTCL (c >= 2), with all literal indices in clause c strictly less than n. If clause c is empty (first cell '|'), the rule immediately moves -1 into FAILLEFT with C preserved (empty clause is false). Otherwise let clause c have literals l_1, ..., l_r (r >= 1): entry marks l_1's sign cell S(neg_{l_1}, 1, 0) (sigma_0 = 0) and enters LITSTART(neg_{l_1}). By induction on q = 1..r via Lemma M1, literal l_q finishes at s_{l_q}+1 in SKIPLB(sigma_q) with C holding and sigma_q = OR_{p=1..q} val_v(l_p). SKIPLB scans right across the k L-cells of l_q: if q < r it reads S(neg_{l_{q+1}}, 0, 0), marks S(neg_{l_{q+1}}, 1, sigma_q), and enters LITSTART(neg_{l_{q+1}}); if q = r it reads '|' at e_c, moving +1 into NEXTCL at the next clause (or '$' if c = m) when sigma_r = 1 (clause satisfied), or moving -1 into FAILLEFT when sigma_r = 0 (clause falsified), with C preserved in both cases. Step count: O(|c| n k L).
+Lemma M3 (Formula evaluation under fixed assignment v). Starting at any position <= H in START with assignment v and C holding, START scans right to '#' (<= H+1 steps) and steps +1 into AFTERHASH at position H+1. If m = 0, position H+1 is '$' and AFTERHASH halts immediately in ACC (vacuously true empty formula). For m >= 1 with all literal indices < n, induction over c = 1..m via Lemma M2 yields: (i) if v satisfies every clause of psi, the machine reaches '$' at L-1 in NEXTCL and halts in ACC; (ii) if v falsifies some clause, at the first falsified clause it enters FAILLEFT with C holding and v unchanged, scans left to the unique f=1 cell at position 0 (<= L steps), and steps +1 into INC at position 1.
+Lemma M4 (Binary counter exhaustion, all-size correctness, and halting). Identify assignment v = (v_0, ..., v_{n-1}) with its little-endian integer int(v) = sum_{j=0}^{n-1} v_j 2^j in {0, ..., 2^n - 1}. Initially int(v^(0)) = 0, C holds, head at 0 in START. When INC starts at position 1 (immediately right of position 0 = B(b_{0,0}, 0, 1)), because k >= 1, INC skips any remaining B-cells of block 0 and visits V(v_0), V(v_1), ..., V(v_{n-1}) in ascending order: if int(v) < 2^n - 1, let j* = min{j : v_j = 0}; INC flips V(1) -> V(0) for all j < j*, flips V(0) -> V(1) at j*, leaves v_j unchanged for j > j*, and enters START at (j*+1)(k+1) <= H with C preserved and int(v') = int(v) + 1. If int(v) = 2^n - 1 (all v_j = 1), INC flips all n value cells to 0, reaches '#' at H, and halts in REJ.
+Therefore, for every n >= 1, m >= 0, and every valid encoded CNF formula psi (all literal indices < n): (1) if psi is satisfiable, letting t* = min{int(v) : v satisfies psi}, induction over r = 0..t*-1 advances the counter from v^(0) to v^(t*), on which Lemma M3 halts in ACC; (2) if psi is unsatisfiable, all 2^n assignments fail and INC overflows onto '#' and halts in REJ; (3) total runtime is bounded by O(2^n (M_lit n k L + L)) steps where M_lit = sum_c |c| (for strict 3-CNF with m <= c n, O(2^n m n^2 (log n)^2) steps), so M_SAT always halts within Lemma 4.2's bound. Combined with Lemma D2 (ERR-freedom) and D8 (rule identity), this completes the hand proof of all-size semantic correctness and halting for M_SAT. Machine-checked Lean 4 verification (0 sorry / 0 axiom) and independent specialist audit remain open.
+8. Per-transition classification (S2-6, S2-10)
+S2-6 — classification of the 999 transitions. Every transition of δ is in exactly one class. The classification below is the row-for-row replication pass's (25 November 2026), which used much wider batteries than this pass's C battery and is the authoritative count; the per-row lists are filed as supplementary material (sat-transition-classification.csv, tqbf-transition-classification.csv). The counts sum to 999 (M_SAT) and 1,324 (M*).
+Class
+	M_SAT (of 999)
+	M* (of 1,324)
+	EXERCISED-WF (strictly well-formed inputs)
+	442
+	529
+	EXERCISED-MALFORMED-ONLY
+	32
+	20
+	EXERCISED-ARBITRARY-ONLY
+	136
+	57
+	EXERCISED-FUZZ-ONLY
+	248
+	160
+	PROVED-UNREACHABLE
+	48
+	312
+	SATURATED-UNEXERCISED (evidence, not proof)
+	93
+	246
+	Still unexercised total
+	141
+	558
+	
+
+* EXERCISED-WF (442). The row-for-row pass's well-formed battery (exhaustive small + random). The package's own well-formed battery reproduces 474, not 442: the package's classes include m = 0, empty clauses and non-3 clause lengths, which the row-for-row taxonomy counts as malformed. This pass's C battery re-ran the package's classes in full (5,273 instances, 705,556,456 steps, 0 STUCK, 0 tape-exit) and reproduces the 474 exactly; the 474 decomposes as 442 + 32, with two boundary rows — PEEK(0,1,0) and PEEK(1,1,0) on L[1] — classed fuzz-only only because the row-for-row well-formed battery used smaller instances and did not reach them.
+* EXERCISED-MALFORMED-ONLY (32). Fire only on malformed encode outputs (index ≥ n, empty clauses, duplicate literals, m = 0, wrong-length rows, missing $). This pass's narrow malformed battery (72 hand-picked tapes) found only 2 of them — NEXTBLK(0) and NEXTBLK(1) on #, the out-of-range rejection.
+* EXERCISED-ARBITRARY-ONLY (136) / EXERCISED-FUZZ-ONLY (248). Fire only on arbitrary tapes (exhaustive length ≤ 3, random length 4–14, adversarial single-cell mutations) or only under coverage-guided fuzzing (≈ 661k iterations, 2 rounds, saturated at +5). These are the machine's behaviour on tapes no encoder produces, not on formulas.
+* PROVED-UNREACHABLE (48). By a sound abstract interpretation over the table (cell-0 position abstraction): 39 states can never have the head on cell 0 in any run, and no transition writes a first-flag symbol while reading a non-first-flag symbol, so first-flag symbols occur only at cell 0. The proved rows are FINDA/PEEK/RETRY/TOLIT/INC/NEXTBLK/SETB first-flag reads. (For M*: 312 proved — 88 by halting, since run() never steps from ACC/REJ, and 224 by the cell-0 abstract interpretation.)
+* SATURATED-UNEXERCISED (93). Fired in no battery — not well-formed, not malformed, not arbitrary, not in ≈ 661k coverage-guided fuzz mutations, with the final fuzz round finding +5 new transitions (saturation). These are not claimed unreachable; each carries a family-level reason in the CSV. The dominant patterns: FINDB first-flag reads (48 — FINDB can be at cell 0 in the abstraction, so the cell-0 proof does not apply); beta-set B reads in FINDA/FINDB/RETRY; alpha-set L reads in FINDB/RETRY; delta-set S reads in LITSTART. Closing them needs a finer abstract interpretation (tracking the beta/alpha/marker flags, not just head position) or hand proofs per family. They remain open.
+Correction to the record — twice. First, Framework v0.19 records the 525 unexercised transitions as "unreachable malformed-input transitions". That gloss is refuted as a global claim: at least 384 of the 525 fire outside the package's well-formed battery (858 − 474), including 248 reached only by coverage-guided fuzzing on arbitrary tapes. Second, an earlier draft of this specification claimed 397 transitions were "structurally unreachable" by region/parameter/flag arguments (474 + 2 + 126 + 397 = 999). That claim is WITHDRAWN as overstated: the arguments in it hold only for well-formed trajectories, where the flags are placed by the encoding protocol; on arbitrary tapes they fail (e.g. a tape with the first-flag on a non-first cell lets FINDB read a beta-clear first cell), and the row-for-row pass's wider batteries exercised 256 of the 397. What survives from that draft is the well-formed-trajectory part, which is the ERR-freedom lemma of section 7 — it was never a claim about arbitrary tapes, and it is unaffected by this correction. The authoritative classification is the table above.
+S2-10 — what the original prose underdetermines. The following are fixed here by the table and generator, and are NOT derivable from CCM Appendix M's prose alone. They are stated here so that a reader reproducing the table from this specification does not have to guess them:
+1. The parameterisation key itself (section 1): which states carry which parameters, and their ranges.
+2. The flag conventions: d and sat on S cells; β on B cells; α on L cells; the first-flag f on the first B cell; the exact moments each flag is set and cleared (section 3).
+3. The eq accumulation rule in FINDB (eq2 = 1 iff eq = 1 and x = b) and the reset of eq to 1 in RETRY1.
+4. The sat-carrying rule in TOLIT/SKIPLB (sat = 1 iff the sign cell's sat-flag is 1 or the literal is true) and the clearing of d and sat by TOLIT.
+5. The undefined→REJ completion and the absorbing halting states (section 6): CCM Appendix M does not state them; the CA construction needs them (decision D8).
+6. The exact row set: 999 rows, and the CSV name encodings and sort order (section 6).
+7. The k = max(1, ⌈log₂ n⌉) rule for n = 1 (section 2).
+8. The INC overflow rule (REJ on #) and the NEXTBLK out-of-range rule (REJ on #).
+9. The D4 ring layout (head at ring cell 1, N = L + 2) — the package's init_cfg uses the pre-D4 layout and must not be copied.
+9. Row-for-row replication from this specification (independent generator)
+A second generator was written from the prose of sections 1–3 only (not by copying the filed generator's delta()), with a different code structure (an explicit state-dispatch table built from the section 3 rules, rather than the filed generator's if-chains), and its output was diffed against the filed 999-row CSV. Result: exact match — byte-for-byte identical. The generator (emo_sat_literal_machine_s2.py, filed alongside this specification, marked RECONSTRUCTION 25 Nov 2026) produces 999 rows with SHA-256 1f41af310362d866fc320d5f360c42d10bffd56a939a7157b2678442ec3e72b2, the same hash as the filed CSV. (One implementation note, recorded so the match is not overstated: the first comparison failed only on CSV line endings — the filed CSV uses CRLF, the first S2 output used LF. The row sets were already identical at that point; regenerating with CRLF line endings gave the byte-identical file. The content never differed.)
+What this match does and does not show — correction, 25 November 2026. This specification was transcribed from the filed table and generator (the section 3 rules were read off delta()), so the generator above verifies that the transcription is faithful: S2, as written, determines the table completely. It does not show that prose alone determines the table, and it must not be cited as an independent replication from prose alone. Exact row-for-row reproduction from prose alone is impossible in principle for both machines (row-for-row replication pass, 25 November 2026; underdetermination inventory U-S1–U-S8 for M_SAT, U-T1–U-T7 for M*): the prose is an algorithm description, not a transition-level specification — it leaves the state inventory, the marker protocols, the backup/return mechanics, the ACC/REJ and undefined-pair conventions, and the row ordering entirely free, and two complete reconstructions built from prose alone (never reading the generators' sources) differ from the package tables by hundreds of rows while implementing the same decision functions (M_SAT: 120 states / 1,260 rows vs the package's 59 / 999; M*: 25 / 804 vs the package's 43 / 1,324). An earlier draft of this section presented the byte-identical match as a row-for-row replication; that presentation is withdrawn here. What was achieved instead, and is filed as supplementary material, is: this specification (a faithful transcription of the package table, with the design choices it embodies made explicit); the two independent reconstructions, marked as reconstructions dated 25 November 2026 (Supplementary Tables S1/S2); decision-function agreement between the reconstructions and the package machines (M_SAT 1,223 instances, 0 mismatches; M* 9,616 instances, 62 mismatches, all m = 0, the known package bug — the package machine walks off the tape, D11 already excludes m = 0); and the per-transition classification of section 8.
+Verification record (25 Nov 2026). The filed generator was re-run from scratch and its CSV reproduced byte-for-byte (999 rows, SHA-256 1f41af310362d866fc320d5f360c42d10bffd56a939a7157b2678442ec3e72b2). The package batteries were re-run in full (M_SAT: 5,273 instances, 705,556,456 steps; M*: 13,402 instances, 41,831,336 steps) with 0 failures — see section 8. The D8 construction-vs-embedding verification is recorded in Paper A section 3: δ level 1,475/1,475 entries, 0 mismatches; rule level 475,164 neighbourhoods, 0 mismatches (D8 verification pass, 25 November 2026; an independent check in this pass, implemented from the Foundational Theory §6.3 text — 13,824 validity-predicate combinations, 2,460,375 reduced-alphabet triples, 2,000,000 stratified random triples, 0 mismatches — agrees). The D4 Lemma 4.1 timing recheck is recorded in Paper A section 4.1: the corrected formula t_a + 1 + min(p + 1, N − p − 1) matches 86/86 SAT runs (D8 verification); an independent check in this pass — the package CA-embedding check (119 instances, 0 failures; emo_sat_literal_machine.py ca_check) — agrees. In that check the tape is laid directly on the ring cells (no D4 shift), so the head's tape position is its ring position, p is read as a ring coordinate, and the formula checked is t_a + 1 + min(p, N − p); under D4, p_ring = p_tape + 1, so that is numerically the same arrival time as the tape-coordinate form quoted above. The tape-coordinate form itself was verified separately by the D8 recheck (86/86 SAT runs). The clause-constant computation is recorded in Paper A section 5 and in S2 section 4: the encoding supplies the map c ↦ 3c+1, with c(3,ε) = (3/ε)^9 adopted in Paper A §5.1 (26 Nov 2026) with the explicit O(·) caveat.
+---
+Appendix A. Symbol key quick reference
+B(b,β,f) — block index bit (8): B[0] B[0f] B[0b] B[0bf] B[1] B[1f] B[1b] B[1bf].
+V(v) — block value (2): V[0] V[1]. # — HASH. | — CE. $ — END.
+S(neg,d,sat) — literal sign (8): S[p] S[ps] S[pd] S[pds] S[n] S[ns] S[nd] S[nds].
+L(b,α) — literal index bit (4): L[0] L[0a] L[1] L[1a].
+Total: 8 + 2 + 1 + 1 + 1 + 8 + 4 = 25.
+Appendix B. Transition counts by state family
+AFTERHASH 10, ENDCMP 8, FAILLEFT 25, FINDA 100, FINDB 400, INC 11, LIT1 8, LITSTART 8, NEXTBLK 10, NEXTCL 6, PEEK 200, RETRY 50, RETRY1 4, SETB 16, SKIPLB 18, START 25, TOFIRST 50, TOLIT 50. Total 999 (the 17 families above sum to 949; the TOLIT family — 2 states × 25 symbols = 50 transitions, verified against the filed CSV — was omitted in the earlier draft and is restored here, giving 949 + 50 = 999). (ACC and REJ: 0 rows; absorbing by convention, section 6.)
+Appendix C. What S2 does not supply
+* An all-size correctness proof of M_SAT: the machine is checked on the classes in section 8, and the ERR-freedom lemma (section 7) is proved at transition level, but a full proof that M_SAT decides SAT for every n and m is not claimed here as a machine-checked, specialist-audited proof and remains open in that form, as Paper A states. Attempt record, 26 November 2026 (Gemini audit fix): no full proof was found or produced. The cited source (CCM Appendix M, M.7) is not printed as a full proof in the Complete Consolidated Manuscript in Drive (that document contains no “M.7” or “Appendix M” text, and no separate CCM v0.17 document was found in Drive); the S2 generator re-run still reproduces the filed 999-row CSV byte-for-byte (SHA-256 1f41af310362d866fc320d5f360c42d10bffd56a939a7157b2678442ec3e72b2, re-verified 26 November 2026), which verifies the transcription, not the all-size claim. The machine-checked, specialist-audited gap stays open. Carve-out attempt record, 26 November 2026: no full all-size proof of M_SAT was produced either (CCM M.7 remains absent from the Drive CCM Doc, as recorded above). What was validated instead, on the M* side, may transfer in structure but was NOT re-done for M_SAT here: the semantic invariants a correctness proof would need (row partial-OR, running AND, backtrack combination, binary-counter leaf order) were verified on all 13,402 M* runs, and a Lean 4 formalisation outline covering both machines is filed in the carve-out report (audit-fixes/carve-out/emo/report.md) for a specialist to complete. For M_SAT the ERR-freedom lemma (Lemma 5.2 / S2 §7) is proved, so its correctness proof is one step closer than M*'s: it needs the semantic induction for the binary counter and clause evaluation, not the ERR-freedom step. The machine-checked, specialist-audited gap stays open. Update, 27 November 2026: a transition-level all-size semantic correctness and halting hand proof for M_SAT (Lemmas M1–M4) has now been added in section 7B above. It is a hand proof only — NOT compiled in Lean 4, NOT machine-checked, and NOT audited by a complexity specialist; Lean 4 formalisation and specialist audit remain open.
+* Independent replication by a second person: the section 9 re-implementation is by the same agent that wrote this specification. A second-person re-implementation is still required before submission.
+* The original S2 specification, if one ever existed: this document is a reconstruction, dated 25 November 2026. If Jake finds an original, the original governs.

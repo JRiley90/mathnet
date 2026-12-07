@@ -1,0 +1,548 @@
+-- DRAFT Piece 3 (bridge) for EMO_Tables.lean — to append inside namespace MStar
+
+-- ============================================================================
+-- Part B: concrete semantics and the bridge to the fixpoint
+-- ============================================================================
+
+/-- Structured table lookup. -/
+def lookup (s : State) (y : Sym) : Option (State × Sym × Move) :=
+  (table.find? fun r => decide (r.1 = s ∧ r.2.1 = y)).map
+    fun r => (r.2.2.1, r.2.2.2.1, r.2.2.2.2)
+
+theorem find?_eq_none_forall {α : Type} {p : α → Bool} {l : List α} :
+    l.find? p = none → ∀ x ∈ l, p x = false := by
+  induction l with
+  | nil => intro _ x hx; simp at hx
+  | cons a l ih =>
+    intro h x hx
+    cases hpa : p a with
+    | true => simp [List.find?_cons, hpa] at h
+    | false =>
+      have h' : l.find? p = none := by
+        simpa [List.find?_cons, hpa] using h
+      cases hx with
+      | head => exact hpa
+      | tail _ hx => exact ih h' x hx
+
+theorem lookup_mem {s : State} {y : Sym} {s' : State} {w : Sym} {mv : Move} :
+    lookup s y = some (s', w, mv) → (s, y, s', w, mv) ∈ table := by
+  intro h
+  simp only [lookup, Option.map_eq_some] at h
+  obtain ⟨r, hr, hrr⟩ := h
+  have hmem : r ∈ table := List.find?_mem hr
+  have hcond : r.1 = s ∧ r.2.1 = y := by
+    have := List.find?_some hr
+    simpa using this
+  have hr_eq : r = (s, y, s', w, mv) := by
+    obtain ⟨a, b, c, d, e⟩ := r
+    simp only [Prod.mk.injEq] at hrr ⊢
+    exact ⟨hcond.1, hcond.2, hrr.1, hrr.2.1, hrr.2.2⟩
+  rwa [hr_eq] at hmem
+
+theorem lookup_of_mem {s : State} {y : Sym} {s' : State} {w : Sym} {mv : Move} :
+    (s, y, s', w, mv) ∈ table → lookup s y = some (s', w, mv) := by
+  intro h
+  unfold lookup
+  cases hf : table.find? (fun r => decide (r.1 = s ∧ r.2.1 = y)) with
+  | none =>
+    have := find?_eq_none_forall hf _ h
+    simp at this
+  | some r =>
+    have hmem : r ∈ table := List.find?_mem hf
+    have hcond : r.1 = s ∧ r.2.1 = y := by
+      have := List.find?_some hf
+      simpa using this
+    have hr_eq : r = (s, y, s', w, mv) :=
+      table_nodup_pairs r hmem _ h hcond.1 hcond.2
+    simp [hr_eq]
+
+structure Config where
+  state : State
+  tape : List Sym
+  head : Nat
+
+/-- One TM step; `none` if the head is off-tape, the pair is undefined,
+    or the move would leave the tape. -/
+def step (c : Config) : Option Config :=
+  match c.tape[c.head]? with
+  | none => none
+  | some y =>
+    match lookup c.state y with
+    | none => none
+    | some (s', w, mv) =>
+      let h' : Int := (c.head : Int) + mv.delta
+      if 0 ≤ h' ∧ h' < c.tape.length then
+        some ⟨s', c.tape.set c.head w, h'.toNat⟩
+      else none
+
+def stepN : Nat → Config → Option Config
+  | 0, c => some c
+  | n + 1, c => (stepN n c).bind step
+
+/-- The mark-count predicate for kind `k`. -/
+def markPred (k : Nat) (y : Sym) : Bool := decide (y.kind = k) && y.mark
+
+def countMark (k : Nat) (tape : List Sym) : Nat :=
+  tape.countP (markPred k)
+
+def vecOf (tape : List Sym) : Vec :=
+  (decide (0 < countMark 0 tape), decide (0 < countMark 1 tape),
+   decide (0 < countMark 2 tape))
+
+theorem vecOf_bit (tape : List Sym) {k : Nat} (hk : k < 3) :
+    Vec.bit (vecOf tape) k = decide (0 < countMark k tape) := by
+  exact nat_lt_three_cases
+    (P := fun k => Vec.bit (vecOf tape) k = decide (0 < countMark k tape))
+    (by simp [vecOf, Vec.bit]) (by simp [vecOf, Vec.bit])
+    (by simp [vecOf, Vec.bit]) k hk
+
+theorem vec_ext {a b : Vec} (h : ∀ k, k < 3 → Vec.bit a k = Vec.bit b k) :
+    a = b := by
+  obtain ⟨a0, a1, a2⟩ := a
+  obtain ⟨b0, b1, b2⟩ := b
+  have h0 := h 0 (by omega)
+  have h1 := h 1 (by omega)
+  have h2 := h 2 (by omega)
+  simp only [Vec.bit] at h0 h1 h2
+  rw [h0, h1, h2]
+
+theorem bit_setBit_self (v : Vec) {k : Nat} (hk : k < 3) :
+    Vec.bit (Vec.setBit v k) k = true := by
+  obtain ⟨a, b, c⟩ := v
+  exact nat_lt_three_cases
+    (P := fun k => Vec.bit (Vec.setBit (a, b, c) k) k = true) rfl rfl rfl k hk
+
+theorem bit_clearBit_self (v : Vec) {k : Nat} (hk : k < 3) :
+    Vec.bit (Vec.clearBit v k) k = false := by
+  obtain ⟨a, b, c⟩ := v
+  exact nat_lt_three_cases
+    (P := fun k => Vec.bit (Vec.clearBit (a, b, c) k) k = false) rfl rfl rfl k hk
+
+theorem bit_setBit_ne (v : Vec) {k j : Nat} (hk : k < 3) (hj : j < 3)
+    (h : k ≠ j) : Vec.bit (Vec.setBit v j) k = Vec.bit v k := by
+  obtain ⟨a, b, c⟩ := v
+  exact nat_lt_three_cases
+    (P := fun k => ∀ j, j < 3 → k ≠ j → Vec.bit (Vec.setBit (a, b, c) j) k
+      = Vec.bit (a, b, c) k)
+    (fun j hj h => nat_lt_three_cases
+      (P := fun j => (0 : Nat) ≠ j → Vec.bit (Vec.setBit (a, b, c) j) 0
+        = Vec.bit (a, b, c) 0)
+      (fun h => absurd rfl h) (fun _ => rfl) (fun _ => rfl) j hj h)
+    (fun j hj h => nat_lt_three_cases
+      (P := fun j => (1 : Nat) ≠ j → Vec.bit (Vec.setBit (a, b, c) j) 1
+        = Vec.bit (a, b, c) 1)
+      (fun _ => rfl) (fun h => absurd rfl h) (fun _ => rfl) j hj h)
+    (fun j hj h => nat_lt_three_cases
+      (P := fun j => (2 : Nat) ≠ j → Vec.bit (Vec.setBit (a, b, c) j) 2
+        = Vec.bit (a, b, c) 2)
+      (fun _ => rfl) (fun _ => rfl) (fun h => absurd rfl h) j hj h)
+    k hk j hj h
+
+theorem bit_clearBit_ne (v : Vec) {k j : Nat} (hk : k < 3) (hj : j < 3)
+    (h : k ≠ j) : Vec.bit (Vec.clearBit v j) k = Vec.bit v k := by
+  obtain ⟨a, b, c⟩ := v
+  exact nat_lt_three_cases
+    (P := fun k => ∀ j, j < 3 → k ≠ j → Vec.bit (Vec.clearBit (a, b, c) j) k
+      = Vec.bit (a, b, c) k)
+    (fun j hj h => nat_lt_three_cases
+      (P := fun j => (0 : Nat) ≠ j → Vec.bit (Vec.clearBit (a, b, c) j) 0
+        = Vec.bit (a, b, c) 0)
+      (fun h => absurd rfl h) (fun _ => rfl) (fun _ => rfl) j hj h)
+    (fun j hj h => nat_lt_three_cases
+      (P := fun j => (1 : Nat) ≠ j → Vec.bit (Vec.clearBit (a, b, c) j) 1
+        = Vec.bit (a, b, c) 1)
+      (fun _ => rfl) (fun h => absurd rfl h) (fun _ => rfl) j hj h)
+    (fun j hj h => nat_lt_three_cases
+      (P := fun j => (2 : Nat) ≠ j → Vec.bit (Vec.clearBit (a, b, c) j) 2
+        = Vec.bit (a, b, c) 2)
+      (fun _ => rfl) (fun _ => rfl) (fun h => absurd rfl h) j hj h)
+    k hk j hj h
+
+/-- The bridge invariant: abstract node in R2 and at most one mark per kind. -/
+def Inv (c : Config) : Prop :=
+  (c.state, vecOf c.tape) ∈ R2 ∧ ∀ k, countMark k c.tape ≤ 1
+
+theorem step_facts {c c' : Config} (hI : Inv c) (h : step c = some c') :
+    ∃ r ∈ table, r.1 = c.state ∧ c.tape[c.head]? = some r.2.1 ∧
+      c'.state = r.2.2.1 ∧ c'.tape = c.tape.set c.head r.2.2.2.1 ∧
+      enabled (c.state, vecOf c.tape) r = true ∧
+      vecOf c'.tape = updateVec (vecOf c.tape) r ∧
+      (∀ k, countMark k c'.tape + (markPred k r.2.1).toNat
+        = countMark k c.tape + (markPred k r.2.2.2.1).toNat) ∧
+      ∀ k, countMark k c'.tape ≤ 1 := by
+  obtain ⟨hstate, hcounts⟩ := hI
+  unfold step at h
+  split at h
+  · simp at h
+  · rename_i y hy
+    split at h
+    · simp at h
+    · rename_i t hl
+      obtain ⟨s', w, mv⟩ := t
+      split at h
+      · rename_i hb
+        simp only [Option.some.injEq] at h
+        have hr : (c.state, y, s', w, mv) ∈ table := lookup_mem hl
+        have hc'state : c'.state = s' := by rw [← h]
+        have hc'tape : c'.tape = c.tape.set c.head w := by rw [← h]
+        refine ⟨(c.state, y, s', w, mv), hr, rfl, hy, hc'state, hc'tape, ?_, ?_, ?_, ?_⟩
+        · -- enabled
+          have hkind : w.kind = y.kind := kind_preserved _ hr
+          have hdang : dangerous (c.state, vecOf c.tape) (c.state, y, s', w, mv)
+              = false := R2_no_dangerous_rows _ hstate _ hr
+          simp only [dangerous] at hdang
+          have hbit : Vec.bit (vecOf c.tape) y.kind = decide (0 < countMark y.kind c.tape) :=
+            vecOf_bit c.tape (Sym.kind_lt_three y)
+          simp only [enabled]
+          rw [Bool.and_eq_true, Bool.and_eq_true]
+          refine ⟨⟨by simp, ?_⟩, ?_⟩
+          · cases hym : y.mark with
+            | false => simp
+            | true =>
+              have hpos : 0 < countMark y.kind c.tape := by
+                have := countP_pos_of_getElem? (markPred y.kind) c.tape c.head y hy
+                  (by simp [markPred, hym])
+                exact this
+              simp [hbit, hpos]
+          · -- from hdang: (decide (c.state = c.state) && !y.mark && w.mark && bit) = false
+            simp only [decide_eq_true_eq] at hdang
+            cases hym : y.mark with
+            | true => simp
+            | false =>
+              cases hwm : w.mark with
+              | false => simp
+              | true =>
+                simp [hym, hwm] at hdang
+                simp [hdang]
+        · -- vecOf update
+          have hkind : w.kind = y.kind := kind_preserved _ hr
+          have hdang : dangerous (c.state, vecOf c.tape) (c.state, y, s', w, mv)
+              = false := R2_no_dangerous_rows _ hstate _ hr
+          simp only [dangerous] at hdang
+          rw [hc'tape]
+          apply vec_ext
+          intro k hk
+          have hcount := countP_set_add (markPred k) c.tape c.head y w hy
+          have hbit_set : Vec.bit (vecOf (c.tape.set c.head w)) k
+              = decide (0 < countMark k (c.tape.set c.head w)) := vecOf_bit _ hk
+          have hbit_old : Vec.bit (vecOf c.tape) k
+              = decide (0 < countMark k c.tape) := vecOf_bit _ hk
+          rw [hbit_set]
+          by_cases hky : k = y.kind
+          · subst hky
+            cases hym : y.mark with
+            | true =>
+              cases hwm : w.mark with
+              | true =>
+                have hpy : markPred y.kind y = true := by simp [markPred, hym]
+                have hpw : markPred y.kind w = true := by
+                  simp [markPred, hkind, hwm]
+                rw [hpy, hpw] at hcount
+                simp only [Bool.toNat_true] at hcount
+                have hceq : countMark y.kind (c.tape.set c.head w)
+                    = countMark y.kind c.tape := by omega
+                rw [hceq, ← hbit_old]
+                simp [updateVec, hym, hwm]
+              | false =>
+                have hpy : markPred y.kind y = true := by simp [markPred, hym]
+                have hpw : markPred y.kind w = false := by
+                  simp [markPred, hwm]
+                rw [hpy, hpw] at hcount
+                simp only [Bool.toNat_true, Bool.toNat_false] at hcount
+                have hle := hcounts y.kind
+                have hpos : 0 < countMark y.kind c.tape :=
+                  countP_pos_of_getElem? (markPred y.kind) c.tape c.head y hy hpy
+                have hc0 : countMark y.kind (c.tape.set c.head w) = 0 := by omega
+                rw [hc0]
+                simp [updateVec, hym, hwm, bit_clearBit_self _ (Sym.kind_lt_three y)]
+            | false =>
+              cases hwm : w.mark with
+              | false =>
+                have hpy : markPred y.kind y = false := by simp [markPred, hym]
+                have hpw : markPred y.kind w = false := by simp [markPred, hwm]
+                rw [hpy, hpw] at hcount
+                simp only [Bool.toNat_false] at hcount
+                have hceq : countMark y.kind (c.tape.set c.head w)
+                    = countMark y.kind c.tape := by omega
+                rw [hceq, ← hbit_old]
+                simp [updateVec, hym, hwm]
+              | true =>
+                have hpy : markPred y.kind y = false := by simp [markPred, hym]
+                have hpw : markPred y.kind w = true := by
+                  simp [markPred, hkind, hwm]
+                rw [hpy, hpw] at hcount
+                simp only [Bool.toNat_false, Bool.toNat_true] at hcount
+                have hbit0 : Vec.bit (vecOf c.tape) y.kind = false := by
+                  simp only [decide_eq_true_eq] at hdang
+                  simp [hym, hwm] at hdang
+                  exact hdang
+                have hc0 : countMark y.kind c.tape = 0 := by
+                  rw [hbit_old] at hbit0
+                  simp only [decide_eq_false_iff_not] at hbit0
+                  omega
+                have hc1 : countMark y.kind (c.tape.set c.head w) = 1 := by omega
+                rw [hc1]
+                simp [updateVec, hym, hwm, bit_setBit_self _ (Sym.kind_lt_three y)]
+          · have hpy : markPred k y = false := by
+              simp [markPred, Ne.symm hky]
+            have hpw : markPred k w = false := by
+              simp [markPred, hkind, Ne.symm hky]
+            rw [hpy, hpw] at hcount
+            simp only [Bool.toNat_false] at hcount
+            have hceq : countMark k (c.tape.set c.head w) = countMark k c.tape := by
+              omega
+            rw [hceq, ← hbit_old]
+            simp only [updateVec]
+            split_ifs
+            · exact bit_clearBit_ne _ hk (Sym.kind_lt_three y) hky
+            · exact bit_setBit_ne _ hk (Sym.kind_lt_three y) hky
+            · rfl
+        · intro k
+          rw [hc'tape]
+          exact countP_set_add (markPred k) c.tape c.head y w hy
+        · intro k
+          have hkind : w.kind = y.kind := kind_preserved _ hr
+          have hdang : dangerous (c.state, vecOf c.tape) (c.state, y, s', w, mv)
+              = false := R2_no_dangerous_rows _ hstate _ hr
+          simp only [dangerous] at hdang
+          rw [hc'tape]
+          have hcount := countP_set_add (markPred k) c.tape c.head y w hy
+          have hle := hcounts k
+          cases hpw : markPred k w with
+          | false =>
+            rw [hpw] at hcount
+            simp only [Bool.toNat_false] at hcount
+            omega
+          | true =>
+            have hwm : w.mark = true := by
+              simp only [markPred, Bool.and_eq_true] at hpw
+              exact hpw.2
+            have hwk : w.kind = k := by
+              simp only [markPred, Bool.and_eq_true, decide_eq_true_eq] at hpw
+              exact hpw.1
+            cases hym : y.mark with
+            | true =>
+              have hpy : markPred k y = true := by
+                simp [markPred, hym, hkind, hwk]
+              rw [hpw, hpy] at hcount
+              simp only [Bool.toNat_true] at hcount
+              omega
+            | false =>
+              have hpy : markPred k y = false := by simp [markPred, hym]
+              rw [hpw, hpy] at hcount
+              simp only [Bool.toNat_true, Bool.toNat_false] at hcount
+              have hbit0 : Vec.bit (vecOf c.tape) k = false := by
+                have hky : k = y.kind := by rw [← hwk, hkind]
+                subst hky
+                simp only [decide_eq_true_eq] at hdang
+                simp [hym, hwm] at hdang
+                exact hdang
+              have hc0 : countMark k c.tape = 0 := by
+                have := vecOf_bit c.tape (by omega : k < 3)
+                rw [hbit0] at this
+                simp only [decide_eq_false_iff_not] at this
+                omega
+              omega
+      · simp at h
+
+theorem inv_step {c c' : Config} (hI : Inv c) (h : step c = some c') :
+    Inv c' := by
+  obtain ⟨r, hr, -, -, hc'state, -, henabled, hvec, -, hcounts⟩ :=
+    step_facts hI h
+  constructor
+  · have hsucc : succ (c.state, vecOf c.tape) r ∈ R2 :=
+      R2_closed_rows _ hI.1 _ hr henabled
+    have heq : (c'.state, vecOf c'.tape) = succ (c.state, vecOf c.tape) r := by
+      simp only [succ]
+      exact Prod.ext hc'state hvec
+    rwa [heq]
+  · exact hcounts
+
+theorem inv_stepN {c₀ : Config} (h₀ : Inv c₀) :
+    ∀ (n : Nat) (c : Config), stepN n c₀ = some c → Inv c := by
+  intro n
+  induction n with
+  | zero => intro c h; simp [stepN] at h; subst h; exact h₀
+  | succ n ih =>
+    intro c h
+    simp only [stepN, Option.bind_eq_some] at h
+    obtain ⟨c₁, h₁, h₂⟩ := h
+    exact inv_step (ih c₁ h₁) h₂
+
+theorem inv_initial {tape : List Sym} {head : Nat}
+    (h : ∀ y ∈ tape, y.mark = false) :
+    Inv ⟨State.START, tape, head⟩ := by
+  have hcount0 : ∀ k, countMark k tape = 0 := by
+    intro k
+    exact countP_eq_zero_of_forall (markPred k) tape (fun y hy => by
+      simp [markPred, h y hy])
+  constructor
+  · have hvec : vecOf tape = (false, false, false) := by
+      apply vec_ext
+      intro k hk
+      rw [vecOf_bit tape hk, hcount0 k]
+      simp [Vec.bit]
+    show (State.START, vecOf tape) ∈ R2
+    rw [hvec]
+    exact R2_init
+  · intro k; rw [hcount0 k]; exact Nat.zero_le 1
+
+/-- Corollary: at most one mark of each kind on every reachable tape. -/
+theorem at_most_one_mark {c₀ : Config} (h₀ : Inv c₀) {n : Nat} {c : Config}
+    (h : stepN n c₀ = some c) (k : Nat) : countMark k c.tape ≤ 1 :=
+  (inv_stepN h₀ n c h).2 k
+
+/-- Corollary: entry vectors are unique on traces. -/
+theorem entry_vector {c₀ : Config} (h₀ : Inv c₀) {n : Nat} {c : Config}
+    (h : stepN n c₀ = some c) {v : Vec} (hv : (c.state, v) ∈ R2) :
+    vecOf c.tape = v :=
+  R2_entry_unique _ (inv_stepN h₀ n c h).1 _ hv rfl
+
+/-- Corollary: every step from a reachable configuration uses a firing row;
+    hence the 316 never-fire rows are never used. -/
+theorem step_uses_firing_row {c₀ : Config} (h₀ : Inv c₀) {n : Nat}
+    {c c' : Config} (h : stepN n c₀ = some c) (h' : step c = some c') :
+    ∃ r ∈ table, fires r = true ∧ c'.state = r.2.2.1 ∧
+      c'.tape = c.tape.set c.head r.2.2.2.1 := by
+  have hI := inv_stepN h₀ n c h
+  obtain ⟨r, hr, -, -, hc'state, hc'tape, henabled, -, -, -⟩ :=
+    step_facts hI h'
+  refine ⟨r, hr, ?_, hc'state, hc'tape⟩
+  simp only [fires]
+  exact List.any_eq_true.mpr ⟨(c.state, vecOf c.tape), hI.1, henabled⟩
+
+-- Alternation: between two sets of kind k there is a clear of kind k.
+
+def isSetK (k : Nat) (r : Row) : Prop :=
+  r.2.1.kind = k ∧ r.2.1.mark = false ∧ r.2.2.2.1.mark = true
+
+def isClearK (k : Nat) (r : Row) : Prop :=
+  r.2.1.kind = k ∧ r.2.1.mark = true ∧ r.2.2.2.1.mark = false
+
+theorem step_row_unique {c c' : Config} (h : step c = some c') {r : Row}
+    (hr : r ∈ table) (hs : r.1 = c.state)
+    (hy : c.tape[c.head]? = some r.2.1) :
+    c'.state = r.2.2.1 ∧ c'.tape = c.tape.set c.head r.2.2.2.1 := by
+  have hl : lookup c.state r.2.1 = some (r.2.2.1, r.2.2.2.1, r.2.2.2.2) := by
+    have hmem : (c.state, r.2.1, r.2.2.1, r.2.2.2.1, r.2.2.2.2) ∈ table := by
+      have : r = (c.state, r.2.1, r.2.2.1, r.2.2.2.1, r.2.2.2.2) := by
+        obtain ⟨a, b, cc, d, e⟩ := r
+        simp only [Prod.mk.injEq] at hs ⊢
+        exact ⟨hs, rfl, rfl, rfl, rfl⟩
+      rwa [this] at hr
+    exact lookup_of_mem hmem
+  unfold step at h
+  rw [hy, hl] at h
+  split at h
+  · simp only [Option.some.injEq] at h
+    constructor <;> rw [← h]
+  · simp at h
+
+theorem stepN_prefix {c₀ : Config} {j : Nat} {c : Config}
+    (h : stepN j c₀ = some c) : ∀ m ≤ j, ∃ c', stepN m c₀ = some c' := by
+  induction j with
+  | zero =>
+    intro m hm
+    have : m = 0 := by omega
+    subst this
+    exact ⟨c₀, rfl⟩
+  | succ j ih =>
+    intro m hm
+    cases Nat.lt_or_ge m (j + 1) with
+    | inl hlt =>
+      simp only [stepN, Option.bind_eq_some] at h
+      obtain ⟨c₁, h₁, -⟩ := h
+      exact ih h₁ m (by omega)
+    | inr hge =>
+      have : m = j + 1 := by omega
+      subst this
+      exact ⟨c, h⟩
+
+theorem alternation {c₀ : Config} (h₀ : Inv c₀) {k i j : Nat} (hij : i < j)
+    (hset_i : ∃ c c' r, stepN i c₀ = some c ∧ step c = some c' ∧ r ∈ table ∧
+      r.1 = c.state ∧ c.tape[c.head]? = some r.2.1 ∧ isSetK k r)
+    (hset_j : ∃ c c' r, stepN j c₀ = some c ∧ step c = some c' ∧ r ∈ table ∧
+      r.1 = c.state ∧ c.tape[c.head]? = some r.2.1 ∧ isSetK k r) :
+    ∃ l c c' r, i < l ∧ l < j ∧ stepN l c₀ = some c ∧ step c = some c' ∧
+      r ∈ table ∧ r.1 = c.state ∧ c.tape[c.head]? = some r.2.1 ∧
+      isClearK k r := by
+  have hcount_set : ∀ (m : Nat) (c c' : Config) (r : Row),
+      stepN m c₀ = some c → step c = some c' → r ∈ table → r.1 = c.state →
+      c.tape[c.head]? = some r.2.1 → isSetK k r →
+      countMark k c.tape = 0 ∧ countMark k c'.tape = 1 := by
+    intro m c c' r hm hstep hr hs hy hset
+    obtain ⟨hk1, hk2, hk3⟩ := hset
+    have hI := inv_stepN h₀ m c hm
+    obtain ⟨r', hr', hrs', hry', -, -, -, -, hcount, hcounts'⟩ :=
+      step_facts hI hstep
+    have hrr : r' = r := by
+      have hread : r'.2.1 = r.2.1 := by
+        rw [← hry', hy]
+      exact table_nodup_pairs r' hr' r hr (by rw [hrs', hs]) hread
+    subst hrr
+    have hkind : r.2.2.2.1.kind = r.2.1.kind := kind_preserved r hr
+    have hpy : markPred k r.2.1 = false := by simp [markPred, hk2]
+    have hpw : markPred k r.2.2.2.1 = true := by
+      simp [markPred, hkind, hk1, hk3]
+    have hc := hcount k
+    rw [hpy, hpw] at hc
+    simp only [Bool.toNat_false, Bool.toNat_true] at hc
+    have hle := hcounts' k
+    constructor <;> omega
+  obtain ⟨ci, ci', ri, hi, histep, hri, his, hiy, hiset⟩ := hset_i
+  obtain ⟨cj, cj', rj, hj, hjstep, hrj, hjs, hjy, hjset⟩ := hset_j
+  have hci1 : countMark k ci'.tape = 1 :=
+    (hcount_set i ci ci' ri hi histep hri his hiy hiset).2
+  have hcj0 : countMark k cj.tape = 0 :=
+    (hcount_set j cj cj' rj hj hjstep hrj hjs hjy hjset).1
+  have hi1 : stepN (i + 1) c₀ = some ci' := by
+    simp only [stepN, Option.bind_eq_some]
+    exact ⟨ci, hi, histep⟩
+  -- least l > i with count 0
+  have hex : ∃ l, i < l ∧ (stepN l c₀).map (fun c => countMark k c.tape)
+      = some 0 := ⟨j, hij, by simp [hj, hcj0]⟩
+  set l := Nat.find hex with hl
+  have hlspec := Nat.find_spec hex
+  have hlmin : ∀ m < l, ¬(i < m ∧ (stepN m c₀).map
+      (fun c => countMark k c.tape) = some 0) := fun m hm => Nat.find_min hex hm
+  have hlle : l ≤ j := Nat.find_min' hex ⟨hij, by simp [hj, hcj0]⟩
+  obtain ⟨hlgt, hlcount⟩ := hlspec
+  obtain ⟨cl, hcl, hcl0⟩ := Option.map_eq_some.mp hlcount
+  have hli1 : i + 1 < l := by
+    by_contra hcon
+    have hleq : l = i + 1 := by omega
+    subst hleq
+    rw [hi1] at hlcount
+    simp [hci1] at hlcount
+  have hlm1_gt : i < l - 1 := by omega
+  have hlm1_lt : l - 1 < j := by omega
+  obtain ⟨c₁, hc₁⟩ := stepN_prefix hcl (l - 1) (by omega)
+  have hc1count : countMark k c₁.tape = 1 := by
+    have hle := (inv_stepN h₀ (l - 1) c₁ hc₁).2 k
+    have hne : countMark k c₁.tape ≠ 0 := by
+      intro h0
+      exact hlmin (l - 1) (by omega) ⟨hlm1_gt, by simp [hc₁, h0]⟩
+    omega
+  have hstep : step c₁ = some cl := by
+    have hll : stepN l c₀ = (stepN (l - 1) c₀).bind step := by
+      conv_lhs => rw [show l = (l - 1) + 1 by omega]
+      rfl
+    rw [hll, hc₁] at hcl
+    simpa using hcl
+  have hI1 := inv_stepN h₀ (l - 1) c₁ hc₁
+  obtain ⟨r, hr, hrs, hry, -, -, -, -, hcount, -⟩ := step_facts hI1 hstep
+  have hc := hcount k
+  rw [hcl0, hc1count] at hc
+  have hpy : markPred k r.2.1 = true := by
+    cases h1 : markPred k r.2.1 <;> cases h2 : markPred k r.2.2.2.1 <;>
+      simp_all
+  have hpw : markPred k r.2.2.2.1 = false := by
+    cases h1 : markPred k r.2.1 <;> cases h2 : markPred k r.2.2.2.1 <;>
+      simp_all
+  have hclear : isClearK k r := by
+    have hkind : r.2.2.2.1.kind = r.2.1.kind := kind_preserved r hr
+    simp only [markPred, Bool.and_eq_true, decide_eq_true_eq] at hpy
+    refine ⟨hpy.1, hpy.2, ?_⟩
+    simp [markPred, hkind, hpy.1] at hpw
+    exact hpw
+  exact ⟨l - 1, c₁, cl, r, hlm1_gt, hlm1_lt, hc₁, hstep, hr, hrs, hry, hclear⟩

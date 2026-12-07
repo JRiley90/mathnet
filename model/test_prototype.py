@@ -218,7 +218,7 @@ _HERE = Path(__file__).resolve().parent
 # root and died with "cannot read html/model". The defaults are now
 # resolved from this file's own location, so the suite works from
 # ANY working directory.
-HTML = sys.argv[1] if len(sys.argv) > 1 else str(_HERE / "generated-prototype-v24.html")
+HTML = sys.argv[1] if len(sys.argv) > 1 else str(_HERE / "generated-prototype-v25.html")
 MODEL = sys.argv[2] if len(sys.argv) > 2 else str(_HERE / "mathnet-model-v1.json")
 
 DIM_LABELS = [
@@ -3250,7 +3250,7 @@ try:
         _all_text28 += "\n" + _c.get("definition", "")
     _SYMBOL_CHARS28 = set(
         "∀∃∄∈∉⊆⊂⊊⊄⊇∪⋃∩⋂∅∖∣∤≡≢≠≤≥<>→⇒⟹⟺↔↦∘√∑Σ∏∞πφζσ"
-        "εδ αβγλθ∎□∴∵∠△⊥∥⟨⟩‖⌊⌋⌈⌉·×÷−±²³¹⁰⁴⁵⁶⁷⁸⁹°½…′∧∨"
+        "εδ αβγλθχΛ∎□∴∵∠△⊥∥⟨⟩‖⌊⌋⌈⌉·×÷−±²³¹⁰⁴⁵⁶⁷⁸⁹°½…′∧∨"
         "₀₁₂₃₄₅₆₇₈₉ₙℕℤℚℝℂ𝕜𝓝𝒟≃≅≈∝⊕⊗✓".replace(" ", ""))
     _found28 = {ch for ch in _all_text28
                 if ch in _SYMBOL_CHARS28}
@@ -3554,6 +3554,90 @@ try:
         "; ".join(r29_detail[:6]) if r29_detail else
         "footer copyright/public-math notice verbatim, Contribute form URL + "
         "terms present, zero affirmative 'human checked' claims",
+    )
+
+    # --- R30: community-certification L3/L4 honesty + RH
+    # deepening (Cycle 24 Increment 2) ---
+    # Community-certified formal proofs were NOT type-checked by
+    # MATHNET's pipeline: their derived Level 3/4 text must never
+    # claim a local type-check or a VerifyClassics example, and
+    # must carry the not-type-checked-locally boundary. The RH
+    # Level 3 pilot step must carry the verified checking
+    # account (primary-source figures pinned here).
+    r30_detail = []
+    _comm30 = {}
+    for _f30 in model["formal_proofs"]:
+        if _f30.get("verification_basis") == "community_certification":
+            _pr30 = next((p for p in model["proofs"]
+                          if p["id"] == _f30["proof_id"]), None)
+            if _pr30 is not None:
+                _comm30[_pr30["theorem_id"]] = _f30["id"]
+    if not _comm30:
+        r30_detail.append("no community-certified theorems found")
+    _proofs30 = {p.get("mnId"): p for p in proofs
+                 if isinstance(p, dict)}
+    for _tid30, _fid30 in sorted(_comm30.items()):
+        _p30 = _proofs30.get(_tid30)
+        if _p30 is None:
+            r30_detail.append(f"{_tid30}: proof record absent")
+            continue
+        _l34 = json.dumps(
+            {k: (_p30.get("levels") or {}).get(k)
+             for k in ("3", "4")}, ensure_ascii=False)
+        if "Type-checked locally" in _l34:
+            r30_detail.append(
+                f"{_tid30}: L3/L4 claims a local type-check "
+                "for a community-certified proof")
+        if "VerifyClassics.lean" in _l34:
+            r30_detail.append(
+                f"{_tid30}: L3/L4 points at VerifyClassics "
+                "for a community-certified proof")
+        if "did not replay" not in _l34 and \
+                "did not type-check" not in _l34:
+            r30_detail.append(
+                f"{_tid30}: L3/L4 lacks the "
+                "not-type-checked-locally boundary")
+        if "The Mathlib statement declaration" not in _l34:
+            r30_detail.append(
+                f"{_tid30}: L3 lacks the statement-declaration "
+                "step for a community-certified proof")
+    _rh30 = _proofs30.get("MN-THM-000032")
+    if _rh30 is None:
+        r30_detail.append("MN-THM-000032: proof record absent")
+    else:
+        _rh_l3 = json.dumps((_rh30.get("levels") or {}).get("3"),
+                            ensure_ascii=False)
+        for _frag30 in ("How this proof was checked",
+                        "175,187", "299,902", "76,149",
+                        "con-ron --compare", "robin_inequality",
+                        "lagarias_inequality", "73.2",
+                        "19,344", "19,237.06", "5,113",
+                        "did not replay this proof locally",
+                        "Grand RH, ERH and Selberg-class GRH "
+                        "remain unproven"):
+            if _frag30 not in _rh_l3:
+                r30_detail.append(
+                    f"RH L3 missing verified fragment "
+                    f"{_frag30!r}")
+        for _hm30 in re.finditer(r"human[\s-]+checked",
+                                 _rh_l3, re.I):
+            _pre30 = _rh_l3[max(0, _hm30.start() - 100):
+                            _hm30.start()].lower()
+            if not any(tok in _pre30 for tok in
+                       ("not", "never", "no ", "neither",
+                        "withheld", "without")):
+                r30_detail.append(
+                    "affirmative 'human checked' claim in RH L3")
+                break
+    check(
+        "R30 community-certification L3/L4 honesty + RH "
+        "deepening (Cycle 24 Inc 2)",
+        not r30_detail,
+        "; ".join(r30_detail[:6]) if r30_detail else
+        f"{len(_comm30)} community theorems carry the "
+        "not-locally-checked boundary; RH L3 verified "
+        "fragments present; zero affirmative 'human checked' "
+        "in RH L3",
     )
 
 

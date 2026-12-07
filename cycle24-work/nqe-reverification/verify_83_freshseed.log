@@ -1,0 +1,35 @@
+== T1-T4: exact algebra ==
+[PASS] T1 D(n) recursion identity (300 random trees, exact Q)
+[PASS] T2 sum_internal w_n = sum p_i depth_i (exact)
+[PASS] T3 Kraft counts + avg depth <= ceil(log2 L), L=2..64
+[PASS] T4 tau values — tau(1)=0, tau(2)=1, tau(3)=5/3, tau(4)=2, tau(5)=12/5, tau(6)=8/3, tau(7)=20/7, tau(8)=3, tau(9)=29/9, tau(15)=59/15, tau(16)=4
+[PASS] T4 Huffman avg depth <= tau(n) (500 random weightings, exact)
+[PASS] T4 tau_d (8.5) values
+== R: randomised theorem checks in D_d ==
+[PASS] R d=2 scalar-smooth inscribed [8.5 C=5.50 (8.1 C=18)] — worst ratio 2.617 (bound 5.50); tree margin 0.0000; ext margin -0.0000; fails 0
+[PASS] R d=2 scalar-discontinuous inscribed [8.5 C=5.50 (8.1 C=18)] — worst ratio 2.544 (bound 5.50); tree margin 0.0000; ext margin -0.0000; fails 0
+[PASS] R d=2 vector-smooth inscribed [8.5 C=5.50 (8.1 C=18)] — worst ratio 2.107 (bound 5.50); tree margin 0.0000; ext margin 0.2953; fails 0
+[PASS] R d=2 vector-discontinuous inscribed [8.5 C=5.50 (8.1 C=18)] — worst ratio 2.296 (bound 5.50); tree margin 0.0000; ext margin 0.1884; fails 0
+[PASS] R d=2 independent inscribed [8.5 C=5.50 (8.1 C=18)] — worst ratio 2.101 (bound 5.50); tree margin 0.0000; ext margin 0.4365; fails 0
+[PASS] R d=3 scalar-smooth inscribed [8.5 C=21.84 (8.1 C=149)] — worst ratio 5.580 (bound 21.84); tree margin 0.0000; ext margin -0.0000; fails 0
+[PASS] R d=3 scalar-discontinuous inscribed [8.5 C=21.84 (8.1 C=149)] — worst ratio 5.517 (bound 21.84); tree margin 0.0000; ext margin -0.0000; fails 0
+[PASS] R d=3 vector-smooth inscribed [8.5 C=21.84 (8.1 C=149)] — worst ratio 5.391 (bound 21.84); tree margin 0.0000; ext margin 0.6066; fails 0
+[PASS] R d=3 vector-discontinuous inscribed [8.5 C=21.84 (8.1 C=149)] — worst ratio 3.710 (bound 21.84); tree margin 0.0000; ext margin 3.2667; fails 0
+[PASS] R d=3 independent inscribed [8.5 C=21.84 (8.1 C=149)] — worst ratio 2.706 (bound 21.84); tree margin 0.0000; ext margin 1.7245; fails 0
+[PASS] R d=4 scalar-smooth inscribed [8.5 C=52.94 (8.1 C=410)] — worst ratio 7.355 (bound 52.94); tree margin 0.4703; ext margin 0.0000; fails 0
+[PASS] R d=4 scalar-discontinuous inscribed [8.5 C=52.94 (8.1 C=410)] — worst ratio 8.135 (bound 52.94); tree margin 0.0000; ext margin 0.0000; fails 0
+[PASS] R d=4 vector-smooth inscribed [8.5 C=52.94 (8.1 C=410)] — worst ratio 6.226 (bound 52.94); tree margin 0.9739; ext margin 2.4981; fails 0
+[PASS] R d=4 vector-discontinuous inscribed [8.5 C=52.94 (8.1 C=410)] — worst ratio 6.716 (bound 52.94); tree margin 0.0000; ext margin 4.4495; fails 0
+[PASS] R d=4 independent inscribed [8.5 C=52.94 (8.1 C=410)] — worst ratio 3.308 (bound 52.94); tree margin 1.7934; ext margin 2.7490; fails 0
+[PASS] R d=2 scalar-smooth sic [8.6 C=4.0] — worst ratio 2.713 (bound 4.00); tree margin 0.0000; ext margin -0.0000; fails 0
+[PASS] R d=2 scalar-discontinuous sic [8.6 C=4.0] — worst ratio 2.825 (bound 4.00); tree margin 0.0000; ext margin -0.0000; fails 0
+[PASS] R d=2 vector-smooth sic [8.6 C=4.0] — worst ratio 2.473 (bound 4.00); tree margin 0.0000; ext margin 0.2731; fails 0
+[PASS] R d=2 vector-discontinuous sic [8.6 C=4.0] — worst ratio 2.669 (bound 4.00); tree margin 0.0000; ext margin 0.0893; fails 0
+[PASS] R d=2 independent sic [8.6 C=4.0] — worst ratio 2.097 (bound 4.00); tree margin 0.0000; ext margin 0.7115; fails 0
+[PASS] R d=3 scalar-smooth sic [8.6 C=9.0] — worst ratio 2.545 (bound 9.00); tree margin 0.0000; ext margin -0.0000; fails 0
+[PASS] R d=3 scalar-discontinuous sic [8.6 C=9.0] — worst ratio 2.600 (bound 9.00); tree margin 0.0000; ext margin 0.0839; fails 0
+[PASS] R d=3 vector-smooth sic [8.6 C=9.0] — worst ratio 2.118 (bound 9.00); tree margin 0.0000; ext margin 2.9612; fails 0
+[PASS] R d=3 vector-discontinuous sic [8.6 C=9.0] — worst ratio 2.263 (bound 9.00); tree margin 0.0000; ext margin 2.9072; fails 0
+[PASS] R d=3 independent sic [8.6 C=9.0] — worst ratio 1.762 (bound 9.00); tree margin 0.0000; ext margin 0.6891; fails 0
+
+seed=20261277; failures: none

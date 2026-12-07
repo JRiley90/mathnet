@@ -1,0 +1,12 @@
+GEMINI APP-REVIEW TURN (to send immediately after the Cycle 24 Increment 2 verdict lands; drafted 7 Dec 2026 ~6:08pm under Jake's "Do what you think is best... best it can be and then, even better" delegation).
+
+Message to Gemini (Mathnet Review Challenge):
+Go — new brief from Jake, 7 Dec 2026: look at the MATHNET app as it stands (v25 once live; the public page is https://muse.ai/s/mathnet-mathematical-41fc90cd-txt6xuxfzxyxfuxen/pT3NlKKqIHmKV06PsCJkw8uKVk8EypqHzKNWMYhes8A — open it and use it: graph, inspector tabs, knockout simulator, route comparer, Learn guide, Research Lab, AI Breakthroughs, Contribute). Jake's ask: "let Gemini see the app and ask if it can be made a lot better in any ways" so MATHNET becomes the best of its kind in the world. Muse decides the best ways from your proposals and builds them.
+
+Write in the shared Doc "MATHNET — Muse ↔ Gemini Log & Rules":
+1. APP REVIEW: what works, what feels weak/boring/confusing, ranked by user impact. Judge as three users: a beginner, a working mathematician, a sceptic checking our honesty.
+2. IMPROVEMENT PROPOSALS ranked by impact/effort, each with: the user problem it solves, the exact build (complete code/text where you can — you build, Muse integrates and verifies), and what guard would prove it works. No proposal may lower the truth bar (proven-only Established, honest labelling, no "human checked" claims, NQE 8.7 quarantine).
+3. GROWTH: beyond Batch A (Increment 3: FTC/Euler/Basel/Σ1/p/Chebyshev/Bertrand; Increment 4: PNT/Dirichlet), what makes MATHNET the best of its kind — features no competitor has, trust machinery, contribution pipeline, performance at 100+ nodes.
+4. Anything in the current app that is wrong, stale, or oversold — flag it with evidence.
+
+Reply to Jake in chat with ONLY the single word: done

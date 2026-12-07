@@ -1,0 +1,131 @@
+======================================================================
+A. Hesse SIC-POVM, d = 3
+======================================================================
+[PASS] A1. unit vector psi_0 — ||psi||^2 = 1
+[PASS] A1. unit vector psi_1 — ||psi||^2 = 1
+[PASS] A1. unit vector psi_2 — ||psi||^2 = 1
+[PASS] A1. unit vector psi_3 — ||psi||^2 = 1
+[PASS] A1. unit vector psi_4 — ||psi||^2 = 1
+[PASS] A1. unit vector psi_5 — ||psi||^2 = 1
+[PASS] A1. unit vector psi_6 — ||psi||^2 = 1
+[PASS] A1. unit vector psi_7 — ||psi||^2 = 1
+[PASS] A1. unit vector psi_8 — ||psi||^2 = 1
+[PASS] A2. overlaps |<psi_j|psi_k>|^2 = 1/4 (j!=k), 1 (j=k) — all 81 pairs exact
+[PASS] A3. sum_k v_k = 3 I_3 — sum = [[3, 0, 0], [0, 3, 0], [0, 0, 3]]
+[PASS] A4. Tr(v_j v_k) = 1/4 (j!=k)
+[PASS] A5. centred Gram: diag 2/3, off-diag -1/12 = -R^2/8 — regular simplex in R^8 (Gram (3/4)I - (1/12)J)
+[PASS] A6. Gram rank 8 (eigenvalues 0 x1, 3/4 x8) — eigenvalues: {3/4: 8, 0: 1}
+[PASS] A7. barycentric coords: v_0 — sum alpha = 1, reconstruction error = 0: True
+[PASS] A7. barycentric coords: v_5 — sum alpha = 1, reconstruction error = 0: True
+[PASS] A7. barycentric coords: I/3 — sum alpha = 1, reconstruction error = 0: True
+[PASS] A7. barycentric coords: |0><0| — sum alpha = 1, reconstruction error = 0: True
+[PASS] A7. barycentric coords: |+><+| (|0>+|1>)/sqrt2 — sum alpha = 1, reconstruction error = 0: True
+[PASS] A7. barycentric coords: mixed diag(1/2,1/3,1/6) — sum alpha = 1, reconstruction error = 0: True
+[PASS] A8. alpha(v_0) = e_0 — alpha(v_0) = [1, 0, 0, 0, 0, 0, 0, 0, 0]
+[PASS] A9. |0><0|: j=3 negatives, S_- = 1 (m_3 attained) — alphas = [-1/3, -1/3, -1/3, 1/3, 1/3, 1/3, 1/3, 1/3, 1/3], S_- = 1
+   m_0 = 0 = 0.000000
+   m_1 = 1/3 = 0.333333
+   m_2 = 2/3 = 0.666667
+   m_3 = 1 = 1.000000
+   m_4 = -4/9 + 4*sqrt(10)/9 = 0.961012
+   m_5 = -5/9 + 4*sqrt(10)/9 = 0.849901
+   m_6 = 2/3 = 0.666667
+   m_7 = -7/9 + 4*sqrt(7)/9 = 0.398112
+   m_8 = 0 = 0.000000
+[PASS] A10. m_3 = 1 is the maximum of m_j — max m_j = 1.000000 at j=3
+[PASS] A11. m_1 = 1/3, m_2 = 2/3, m_4 = (-4+4*sqrt(10))/9, m_8 = 0 — m_4 = -4/9 + 4*sqrt(10)/9, m_8 = 0
+   tau(0) = 0 = 0.000000
+   tau(1) = 0 = 0.000000
+   tau(2) = 1 = 1.000000
+   tau(3) = 5/3 = 1.666667
+   tau(4) = 2 = 2.000000
+   tau(5) = 12/5 = 2.400000
+   tau(6) = 8/3 = 2.666667
+   tau(7) = 20/7 = 2.857143
+   tau(8) = 3 = 3.000000
+   tau(9) = 29/9 = 3.222222
+[PASS] A12. tau(9) = 29/9, tau(8) = 3, tau(7) = 20/7, tau(6) = 8/3, tau(5) = 12/5, tau(3) = 5/3, tau(2) = 1
+   per-j bounds, d = 3 (j = 0 is the in-simplex case: tau(9)):
+   j=0: m_j=0.000000  B_j=3.222222 (tau(9))
+   j=1: m_j=0.333333  B_j=5.333333
+   j=2: m_j=0.666667  B_j=7.095238
+   j=3: m_j=1.000000  B_j=9.000000
+   j=4: m_j=0.961012  B_j=8.589466
+   j=5: m_j=0.849901  B_j=7.589466
+   j=6: m_j=0.666667  B_j=6.222222
+   j=7: m_j=0.398112  B_j=3.933685
+   j=8: m_j=0.000000  B_j=1.000000
+[PASS] A13. j=1: (4/3)(1+3) = 16/3 — B_1 = 5.333333
+[PASS] A14. j=2: 149/21 — B_2 = 7.095238
+[PASS] A15. j=3: 2(1+8/3) + 5/3 = 9 exactly — B_3 = 9.000000
+[PASS] A16. j=4: 17/5 + (27/5) m_4 = 8.59... < 9 — B_4 = 8.589466
+[PASS] A17. j=5 ~ 7.59 < 9; j=6 = 56/9; j=7 ~ 3.93; j=8 = 1 — B_5=7.5895 B_6=6.2222 B_7=3.9337 B_8=1.0000
+[PASS] A18. j=0 (in-simplex): tau(9) = 29/9 < 9
+[PASS] A19. max_j B_j = 9, attained uniquely at j = 3 — max B_j = 9.000000 at j=3; next 8.589466
+======================================================================
+B. Bloch tetrahedron (SIC-POVM), d = 2
+======================================================================
+[PASS] B1. sum_k v_k = 2 I_2
+[PASS] B2. Tr(v_j v_k) = 1/3 (j!=k) — |<psi_j|psi_k>|^2 = 1/3
+[PASS] B3. centred Gram: diag 1/2, off-diag -1/6 = -R^2/3 (R^2 = 1/2)
+[PASS] B4. barycentric coords: v_0 — sum alpha = 1
+[PASS] B4. barycentric coords: I/2 — sum alpha = 1
+[PASS] B4. barycentric coords: |0><0| — sum alpha = 1
+[PASS] B4. barycentric coords: mixed diag(3/4,1/4) — sum alpha = 1
+[PASS] B5. alpha(v_0) = e_0
+   m_0 = 0 = 0.000000, m_1 = 1/2 = 0.500000, m_2 = -1/2 + sqrt(3)/2 = 0.366025, m_3 = 0 = 0.000000
+[PASS] B6. m_1 = 1/2, m_2 = (sqrt(3)-1)/2, m_3 = 0 — m_2 = -1/2 + sqrt(3)/2
+   j=0: m_j=0.000000  B_j=2.000000 (tau(4))
+   j=1: m_j=0.500000  B_j=4.000000
+   j=2: m_j=0.366025  B_j=3.098076
+   j=3: m_j=0.000000  B_j=1.000000
+[PASS] B7. j=1: (3/2)(1+5/3) = 4 exactly — B_1 = 4.000000
+[PASS] B8. j=2 ~ 3.10 < 4; j=3 = 1; j=0: tau(4) = 2 < 4 — B_2=3.0981 B_3=1.0000 B_0=2.0000
+[PASS] B9. max_j B_j = 4, attained at j = 1
+======================================================================
+C. Huffman tree factors tau(n) — numerical check of the §8.5 lemma
+======================================================================
+   n=2: tau=1.000000  max Huffman avg over 4006 weightings = 1.000000  ratio = 1.0000
+   n=3: tau=1.666667  max Huffman avg over 4006 weightings = 1.666667  ratio = 1.0000
+   n=4: tau=2.000000  max Huffman avg over 4006 weightings = 2.000000  ratio = 1.0000
+   n=5: tau=2.400000  max Huffman avg over 4006 weightings = 2.400000  ratio = 1.0000
+   n=6: tau=2.666667  max Huffman avg over 4006 weightings = 2.666667  ratio = 1.0000
+   n=7: tau=2.857143  max Huffman avg over 4006 weightings = 2.857143  ratio = 1.0000
+   n=8: tau=3.000000  max Huffman avg over 4006 weightings = 3.000000  ratio = 1.0000
+   n=9: tau=3.222222  max Huffman avg over 4006 weightings = 3.222222  ratio = 1.0000
+[PASS] C1. Huffman weighted-average depth <= tau(n) for all n = 2..9 (4000 random + Fibonacci + geometric + uniform + one-hot each) — max ratio = 1.0000 (uniform attains tau)
+[PASS] C2. tau_d of §8.5: tau(4) = 2, tau(9) = 29/9, tau(16) = 4, tau(25) = 118/25, tau(36) = 47/9, tau(49) = 279/49
+======================================================================
+D. General-d scaling remark (conditional on a SIC-POVM existing)
+======================================================================
+   d=2: max_j m_j = 0.5000 at j=1 (<= (d-1)/2 = 0.5); tau(4) = 2.000; method C_d <= 5.50; C_d/(d log2 d) = 2.750
+[PASS] D2. max_j m_j^(2) <= (d-1)/2 — max = 0.5000
+   d=3: max_j m_j = 1.0000 at j=3 (<= (d-1)/2 = 1.0); tau(9) = 3.222; method C_d <= 11.67; C_d/(d log2 d) = 2.454
+[PASS] D3. max_j m_j^(3) <= (d-1)/2 — max = 1.0000
+   d=4: max_j m_j = 1.5000 at j=6 (<= (d-1)/2 = 1.5); tau(16) = 4.000; method C_d <= 18.50; C_d/(d log2 d) = 2.312
+[PASS] D4. max_j m_j^(4) <= (d-1)/2 — max = 1.5000
+   d=5: max_j m_j = 2.0000 at j=10 (<= (d-1)/2 = 2.0); tau(25) = 4.720; method C_d <= 26.60; C_d/(d log2 d) = 2.291
+[PASS] D5. max_j m_j^(5) <= (d-1)/2 — max = 2.0000
+   d=6: max_j m_j = 2.5000 at j=15 (<= (d-1)/2 = 2.5); tau(36) = 5.222; method C_d <= 34.83; C_d/(d log2 d) = 2.246
+[PASS] D6. max_j m_j^(6) <= (d-1)/2 — max = 2.5000
+   d=7: max_j m_j = 3.0000 at j=21 (<= (d-1)/2 = 3.0); tau(49) = 5.694; method C_d <= 43.86; C_d/(d log2 d) = 2.232
+[PASS] D7. max_j m_j^(7) <= (d-1)/2 — max = 3.0000
+======================================================================
+E. The constants improved on, and the narrowed gap
+======================================================================
+   log_2 3 = 1.584963
+   old C_3^(op,1) = 29 sqrt(3)/3 = 16.743158 (Table 1: 16.74)
+   old C_2^(op,1) = 4 sqrt(2) = 5.656854 (Table 1: 5.66)
+   new C_3^(op,1) <= 9; new C_2^(op,1) <= 4
+[PASS] E1. 29 sqrt(3)/3 = 16.744... (rounds to Table 1's 16.74) — 16.743158
+[PASS] E2. 4 sqrt(2) = 5.65685... (rounds to Table 1's 5.66) — 5.656854
+[PASS] E3. log_2 3 = 1.58496... (gap lower end, Theorem L) — 1.584963
+[PASS] E4. 9 < 29 sqrt(3)/3 — the upper bound strictly narrows — 9 < 16.7432
+[PASS] E5. 4 < 4 sqrt(2) — the d=2 operator bound strictly improves — 4 < 5.6569
+[PASS] E6. log_2 3 < 9 — the narrowed gap [log_2 3, 9] is non-empty
+[PASS] E7. Thm O'': d=2: 2^{3/2}(2+0) = 4 sqrt(2)
+[PASS] E8. Thm O'': d=3: 3^{3/2}(3+2/9) = 29 sqrt(3)/3
+[PASS] E9. §N18 '25.28 / [21.84] -> 9' matches Table 2 (d=3: 25.28, 21.84) — verified live from Standalone Table 2 cells r2c1=25.28, r2c2=21.84
+======================================================================
+RESULT: 61 passed, 0 failed
+======================================================================

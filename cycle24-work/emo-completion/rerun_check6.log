@@ -1,0 +1,68 @@
+reachable (state,vec,hasset) nodes: 55
+DANGEROUS (set while present): 0
+IMPOSSIBLE (read-marked/clear while absent): 500
+  by kind: Counter({'read-marked-while-absent': 500}) | by state: {'START': 48, 'ROWMARK': 9, 'BTLEFT': 66, 'FINDV0': 57, 'BTAT': 64, 'RESET': 32, 'REJ': 44, 'ACC': 44, 'GOC': 24, 'RETURN': 32, 'NEXTC': 24, 'FINDVM': 12, 'FINDVMEND': 6, 'FINDSEP': 38}
+   ('read-marked-while-absent', ('START', ()), ('V', 'A', 1, 0, 0, 1), ('START', ()), (0, 0, 0))
+   ('read-marked-while-absent', ('START', ()), ('V', 'A', 1, 0, 1, 1), ('START', ()), (0, 0, 0))
+   ('read-marked-while-absent', ('START', ()), ('V', 'A', 1, 1, 0, 1), ('START', ()), (0, 0, 0))
+   ('read-marked-while-absent', ('START', ()), ('V', 'A', 1, 1, 1, 1), ('START', ()), (0, 0, 0))
+   ('read-marked-while-absent', ('START', ()), ('V', 'A', 0, 0, 0, 1), ('START', ()), (0, 0, 0))
+   ('read-marked-while-absent', ('START', ()), ('V', 'A', 0, 0, 1, 1), ('START', ()), (0, 0, 0))
+   ('read-marked-while-absent', ('START', ()), ('V', 'A', 0, 1, 0, 1), ('START', ()), (0, 0, 0))
+   ('read-marked-while-absent', ('START', ()), ('V', 'A', 0, 1, 1, 1), ('START', ()), (0, 0, 0))
+L2 violations (clear without prior set on the path): 0
+
+Entry mark-vectors per base (s,v,c):
+  ACC: [(0, 0, 0)]
+  BTAT: [(0, 0, 0)]
+  BTLEFT: [(0, 0, 0)]
+  FINDSEP: [(1, 0, 0)]
+  FINDV0: [(0, 0, 1)]
+  FINDVM: [(0, 1, 1)]
+  FINDVMEND: [(1, 1, 0)]
+  GOC: [(0, 1, 1)]
+  MARKNEXTV: [(0, 0, 1)]
+  NEXTC: [(0, 1, 0)]
+  READX: [(0, 1, 1)]
+  REJ: [(0, 0, 0)]
+  RESET: [(0, 0, 0)]
+  RETURN: [(0, 0, 0)]
+  ROWMARK: [(0, 0, 0)]
+  ROWS: [(1, 0, 0)]
+  START: [(0, 0, 0)]
+
+At-least-one / phase-mark needs (from tightened fixpoint):
+  ROWS needs s==1: [(1, 0, 0)] -> OK
+  READX needs v==1: [(0, 1, 1)] -> OK
+  GOC needs c==1: [(0, 1, 1)] -> OK
+  FINDSEP needs s==1: [(1, 0, 0)] -> OK
+  FINDVM needs v==1: [(0, 1, 1)] -> OK
+  FINDVMEND needs v==1: [(1, 1, 0)] -> OK
+  MARKNEXTV needs v==0: [(0, 0, 1)] -> OK
+  BTLEFT needs all 0: [(0, 0, 0)] -> OK
+  ROWMARK needs s==0,c==0: [(0, 0, 0)] -> OK
+  NEXTC needs c==0: [(0, 1, 0)] -> OK
+  FINDV0 needs c==1: [(0, 0, 1)] -> OK
+  START needs all 0: [(0, 0, 0)] -> OK
+  BTAT needs all 0: [(0, 0, 0)] -> OK
+  RESET needs all 0: [(0, 0, 0)] -> OK
+  RETURN needs all 0: [(0, 0, 0)] -> OK
+
+Phase-mark EXACT table (fixpoint entry vectors vs predicted singleton):
+  ACC: got [(0, 0, 0)] want [(0, 0, 0)] -> OK
+  BTAT: got [(0, 0, 0)] want [(0, 0, 0)] -> OK
+  BTLEFT: got [(0, 0, 0)] want [(0, 0, 0)] -> OK
+  FINDSEP: got [(1, 0, 0)] want [(1, 0, 0)] -> OK
+  FINDV0: got [(0, 0, 1)] want [(0, 0, 1)] -> OK
+  FINDVM: got [(0, 1, 1)] want [(0, 1, 1)] -> OK
+  FINDVMEND: got [(1, 1, 0)] want [(1, 1, 0)] -> OK
+  GOC: got [(0, 1, 1)] want [(0, 1, 1)] -> OK
+  MARKNEXTV: got [(0, 0, 1)] want [(0, 0, 1)] -> OK
+  NEXTC: got [(0, 1, 0)] want [(0, 1, 0)] -> OK
+  READX: got [(0, 1, 1)] want [(0, 1, 1)] -> OK
+  REJ: got [(0, 0, 0)] want [(0, 0, 0)] -> OK
+  RESET: got [(0, 0, 0)] want [(0, 0, 0)] -> OK
+  RETURN: got [(0, 0, 0)] want [(0, 0, 0)] -> OK
+  ROWMARK: got [(0, 0, 0)] want [(0, 0, 0)] -> OK
+  ROWS: got [(1, 0, 0)] want [(1, 0, 0)] -> OK
+  START: got [(0, 0, 0)] want [(0, 0, 0)] -> OK

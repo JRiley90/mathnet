@@ -1,27 +1,27 @@
 {
  "anchor_version": 1,
  "model_file": "model/mathnet-model-v1.json",
- "model_sha256": "840b59db684db8fa4929c22f1bd140160efc80dcd5ddb3eb0e1af93b5bfb3ac1",
+ "model_sha256": "2f033f319862ce014fc76dbab8b8b62e4d06c144dbd5f0f20e24014269d9587a",
  "chain_tip_record_id": "MN-GP-000003",
  "chain_tip_sha256": "3fa4ad582726901a1dc63de2bbc615feabe8046c4be309fcdba7681490c43956",
- "chain_cumulative_sha256": "84ce0d1677aa0ea4400e7881956d0c9409f9f675599aef3927cb7b87ce7000e3",
- "chain_length": 422,
+ "chain_cumulative_sha256": "c3b6663888077bc893f54c361b344cba2cdfd5c5d11d123d079c2ce92ced9d41",
+ "chain_length": 427,
  "manifest_counts": {
   "theorems": 34,
   "proofs": 61,
   "formal_proofs": 43,
   "verification_runs": 44,
-  "sources": 98,
+  "sources": 101,
   "dependencies": 78,
-  "contributors": 44,
+  "contributors": 46,
   "pathways": 4,
   "concepts": 8,
   "ai_agents": 5,
   "guided_paths": 3
  },
- "prev_chain_tip_sha256": "4a38d4046c6443c8aae83cc61113d818ab3b7594a6a7ba7fa82d6d59ad0ae56f",
- "prev_chain_cumulative_sha256": "c0b1afa15c816228f1f3d9e866be6795514c94dab017cb188880592d3fb2971f",
- "prev_chain_length": 296,
+ "prev_chain_tip_sha256": "3fa4ad582726901a1dc63de2bbc615feabe8046c4be309fcdba7681490c43956",
+ "prev_chain_cumulative_sha256": "84ce0d1677aa0ea4400e7881956d0c9409f9f675599aef3927cb7b87ce7000e3",
+ "prev_chain_length": 422,
  "tombstones_sha256": "3f7472b17ed6b2a126b620f2a385c752c673dcd3884312423954c8d50187b478",
  "environment_sha256": "c95f92f022a60fe9e7d328375dad63dacdbf3c70a2d69782e3108f1595c645e8",
  "tombstone_count": 1,
@@ -29,8 +29,8 @@
   "64ef62fe1cc5779b67b9c23605ceb4110d6adcd94ca72f96b8fbb1aaf3366424"
  ],
  "prev_tombstones_sha256": "3f7472b17ed6b2a126b620f2a385c752c673dcd3884312423954c8d50187b478",
- "prev_environment_sha256": "6efd73eea2b3d73d949c38d65f03225972c7ff5ae7551f1c6f15563996f483b0",
- "anchored_utc": "2026-12-07T08:57:21.500789+00:00",
+ "prev_environment_sha256": "c95f92f022a60fe9e7d328375dad63dacdbf3c70a2d69782e3108f1595c645e8",
+ "anchored_utc": "2026-12-07T17:01:26.134325+00:00",
  "anchored_by": "MN-AGT-000001",
- "anchor_reason": "Cycle 23: square root of prime irrationality and Wave 4 analysis admissions (Rolle's Theorem, Mean Value Theorem, Squeeze Theorem, Extreme Value Theorem) with Lean verification; theorem-to-theorem edges from the square root of prime theorem to the Fundamental Theorem of Arithmetic and to the square root of two theorem, from the Mean Value Theorem to Rolle's Theorem, from Rolle's Theorem to the Extreme Value Theorem, and from the Extreme Value Theorem to Bolzano-Weierstrass and Completeness; Guided Path C extended with the Extreme Value Theorem; Level 3 and Level 4 pathway steps. Riemann Hypothesis admitted on the community-certified formal proof by Levent Alpöge (Nov 2026): L3 via the separate reproducible process limb (export-format multi-kernel verification, Lean FRO and Mathlib Initiative certification, Sutherland independent check), L4 machine re-verification present, L5 not applicable (universal statement). Fermat's Last Theorem admitted (Wiles 1994-95; Anthropic/Claude formalisation Sept 2026, independently compiled and comparator-checked by Buzzard; L4 machine re-verification present). Poincaré Conjecture in dimension 3 admitted (Perelman 2002-03; two independent Lean formalisations autumn 2026 with comparator and kernel checks; L4 machine re-verification present, L5 not applicable)."
+ "anchor_reason": "Cycle 24 Increment 2: RH deepening — arithmetic-consequence sources and certification detail from the Nov 2026 verification record."
 }

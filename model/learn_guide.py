@@ -669,6 +669,40 @@ GLOSSARY = [
                         "divergence.",
      "example": {"text": "ζ(s) = 0", "theorem_id": "MN-THM-000032",
                  "occurrence": "model"}},
+    {"category": "D", "symbol": "χ", "key": "χ",
+     "also_covers": ["DirichletCharacter"],
+     "name": "Chi — Dirichlet character",
+     "read_aloud": "chi",
+     "meaning": "A periodic, completely multiplicative arithmetic "
+                "function mod q that turns congruence classes "
+                "coprime to q into roots of unity (and sends "
+                "non-coprime numbers to 0). Used to twist prime "
+                "sums and build Dirichlet L-functions L(χ, s). "
+                "Lean writes DirichletCharacter.",
+     "convention_note": "",
+     "example": {"text": "χ_K", "theorem_id": "MN-THM-000032",
+                 "occurrence": "model"}},
+    {"category": "D", "symbol": "Λ(n)", "key": "Λ", "also_covers": [],
+     "name": "Lambda — von Mangoldt function",
+     "read_aloud": "capital lambda of n",
+     "meaning": "Λ(n) = log p when n = p^k is a prime power, and "
+                "0 otherwise. It weights prime powers cleanly so "
+                "prime-counting sums link directly to the "
+                "logarithmic derivative −ζ′(s)/ζ(s). Lean writes "
+                "ArithmeticFunction.vonMangoldt, notation Λ.",
+     "convention_note": "",
+     "example": {"text": "Λ(n)", "theorem_id": "MN-THM-000032",
+                 "occurrence": "model"}},
+    {"category": "E", "symbol": "Re(s)", "key": "Re(",
+     "also_covers": ["s.re"],
+     "name": "Real part of a complex number",
+     "read_aloud": "the real part of s",
+     "meaning": "For s = σ + it with σ, t ∈ ℝ, Re(s) = σ (Lean: "
+                "s.re). The critical strip is 0 < Re(s) < 1 and "
+                "the critical line is Re(s) = 1/2.",
+     "convention_note": "",
+     "example": {"text": "s.re = 1 / 2", "theorem_id": "MN-THM-000032",
+                 "occurrence": "model"}},
     {"category": "D", "symbol": "σ", "key": "σ",
      "also_covers": [],
      "name": "Sigma — sum of divisors σ(n)",
