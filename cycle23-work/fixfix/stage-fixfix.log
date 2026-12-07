@@ -1,0 +1,19 @@
+RH VRF renumbered MN-VRF-000032 -> MN-VRF-000042 (FML + proof evidence_ref updated)
+RH records merged: ['MN-THM-000032']
+C2 party normalised MN-SRC-000090: 'Wikipedia community (literature record)' -> 'Wikipedia community'
+landmark records merged: ['MN-THM-000033']
+C2 party normalised MN-SRC-000093: 'FrenzyMath (Peking University/BICMR and others)' -> 'FrenzyMath'
+C2 party normalised MN-SRC-000096: 'Wikipedia community (literature record)' -> 'Wikipedia community'
+C2 party normalised MN-SRC-000097: 'Wikipedia community (Clay record)' -> 'Wikipedia community'
+landmark records merged: ['MN-THM-000034']
+MN-THM-000002 update: √2 dependents gain √p (DEP-000054: √p generalises √2). √2's prerequisites and its valuation proof MN-PRF-000006 are unchanged — the generalisation was already in its prose.
+MN-THM-000005 update: FTA dependents gain √p (DEP-000053: valuation parity spends FTA uniqueness).
+MN-THM-000006 update: Euclid's Lemma dependents gain √p (DEP-000055: descent route spends p | a² ⇒ p | a).
+MN-THM-000022 update: Well-Ordering dependents gain √p (DEP-000056: minimal denominator).
+MN-THM-000024 update: Completeness dependents gain Rolle (DEP-000062, sequence route), Squeeze (DEP-000067, liminf/limsup route) and EVT (DEP-000070). Existing order preserved, new dependents appended.
+MN-THM-000026 update: Bolzano–Weierstrass dependents gain Rolle (DEP-000061, sequence route) and EVT (DEP-000069, maximising sequence). BW also gains the c-limit concept edge DEP-000072, which changes no T13f field.
+STAGED /home/hatch/workspace/commercial/mathnet/model/mathnet-model-v1.json: 34 theorems, 61 proofs, 43 formal, 44 runs, 78 deps, 98 sources, 44 contributors, 8 concepts
+VRF mints: ['MN-VRF-000032', 'MN-VRF-000033', 'MN-VRF-000034', 'MN-VRF-000035', 'MN-VRF-000036', 'MN-VRF-000037', 'MN-VRF-000038', 'MN-VRF-000039', 'MN-VRF-000040', 'MN-VRF-000041']
+comp run SHA aa30e0dea2eebd9f… script SHA f711df2b817cab0b… verify pin ed19bbec104eb35c…
+Next (coordinator, ONE regeneration from the Cycle 22 base):
+  python3 model/regenerate_chain.py --previous-model cycle23-work/base-model-cycle22.json --reason "Cycle 23: square root of prime irrationality and Wave 4 analysis admissions (Rolle's Theorem, Mean Value Theorem, Squeeze Theorem, Extreme Value Theorem) with Lean verification; theorem-to-theorem edges from the square root of prime theorem to the Fundamental Theorem of Arithmetic and to the square root of two theorem, from the Mean Value Theorem to Rolle's Theorem, from Rolle's Theorem to the Extreme Value Theorem, and from the Extreme Value Theorem to Bolzano-Weierstrass and Completeness; Guided Path C extended with the Extreme Value Theorem; Level 3 and Level 4 pathway steps. Riemann Hypothesis admitted on the community-certified formal proof by Levent Alpöge (Nov 2026): L3 via the separate reproducible process limb (export-format multi-kernel verification, Lean FRO and Mathlib Initiative certification, Sutherland independent check), L4 machine re-verification present, L5 not applicable (universal statement). Fermat's Last Theorem admitted (Wiles 1994-95; Anthropic/Claude formalisation Sept 2026, independently compiled and comparator-checked by Buzzard; L4 machine re-verification present). Poincaré Conjecture in dimension 3 admitted (Perelman 2002-03; two independent Lean formalisations autumn 2026 with comparator and kernel checks; L4 machine re-verification present, L5 not applicable)."

@@ -1,0 +1,6 @@
+PASS R28b-1 false verified flag caught
+PASS R28b-2 dropped route caught
+PASS R28c-1 dangling Learn link caught
+PASS R28c-2 affirmative human-checked caught
+PASS R28c-3 uncovered symbol caught
+PASS R28d-1 confirmed example caught

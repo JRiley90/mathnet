@@ -1,0 +1,839 @@
+{
+ "theorems": [
+  {
+   "id": "MN-THM-000032",
+   "legacy_id": "riemann-hypothesis",
+   "discipline": "number theory",
+   "title": "Riemann Hypothesis",
+   "informal_statement": "Every nontrivial zero of the Riemann zeta function ζ lies on the critical line Re s = 1/2: if ζ(s) = 0, s is not a negative even integer and s ≠ 1, then Re s = 1/2.",
+   "plain": "The primes look irregular, but their count is almost predictable: π(x), the number of primes up to x, stays close to x/log x, and the Riemann hypothesis says the error in that prediction is as small as it could possibly be — square-root sized. The hypothesis is stated through the Riemann zeta function ζ, built from all the integers (ζ(s) = 1 + 2⁻ˢ + 3⁻ˢ + …, continued to the whole complex plane). ζ has trivial zeros at −2, −4, −6, … and infinitely many nontrivial zeros; the hypothesis says every nontrivial zero lies exactly on the critical line Re s = 1/2. Through the explicit formula, those zeros are the frequencies that make the prime count wobble around its prediction, so 'all zeros on the line' is exactly 'the wobble is square-root sized' — for example Schoenfeld's form: |ψ(x) − x| < √x·log²x/(8π) for all x ≥ 73.2. The hypothesis was proved in November 2026 by a formal Lean proof (Levent Alpöge, working with Claude) that machines have verified and independently re-verified, but that no human has yet read through: there is no complete human-readable proof yet, and the proof is not yet human-understood. It does not give a formula for the nth prime or make individual primes predictable; it bounds the collective error. The generalisation to Dirichlet L-functions was proved at the same time; broader generalisations (Dedekind, Selberg class, automorphic L-functions) remain unproven.",
+   "formal_statement": "∀ (s : ℂ) (_ : riemannZeta s = 0) (_ : ¬∃ n : ℕ, s = -2 * (n + 1)) (_ : s ≠ 1), s.re = 1 / 2",
+   "definitions": [
+    {
+     "term": "Riemann zeta function (ζ)",
+     "definition": "For Re s > 1, ζ(s) = Σ_{n≥1} n⁻ˢ = ∏_p (1 − p⁻ˢ)⁻¹ over primes p; analytically continued to ℂ minus the pole at s = 1. In Mathlib: riemannZeta (Mathlib/NumberTheory/LSeries/RiemannZeta.lean:121), defined via the Hurwitz zeta function, differentiable away from s = 1.",
+     "source_id": "MN-SRC-000085"
+    },
+    {
+     "term": "nontrivial zero",
+     "definition": "A zero of ζ other than the trivial zeros at the negative even integers −2, −4, −6, … (Mathlib: riemannZeta_neg_two_mul_nat_add_one). The hypothesis concerns exactly these zeros; the s ≠ 1 condition excludes ζ's pole, where Mathlib assigns a conventional value.",
+     "source_id": "MN-SRC-000085"
+    },
+    {
+     "term": "critical line",
+     "definition": "The vertical line {1/2 + it : t ∈ ℝ} in the complex plane. The Riemann hypothesis states that every nontrivial zero of ζ lies on this line.",
+     "source_id": "MN-SRC-000085"
+    }
+   ],
+   "assumptions": [],
+   "difficulty": "advanced",
+   "level": 4,
+   "author": [
+    "MN-CON-000028"
+   ],
+   "author_note": "Bernhard Riemann (MN-CON-000029) posed the hypothesis in 1859 (Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse). It was proved in November 2026 by Levent Alpöge (MN-CON-000028, Anthropic), working with Claude (MN-AGT-000002): Alpöge's Remark (20 Nov 2026) states 'I believe I have, working with Claude, discovered a proof of the Riemann Hypothesis' and 'Claude and I have also formalized the arguments without assumptions', with Claude suggesting the theta-lift chain length √X and carrying toy-setting insights to full arguments in tens of cases, under Alpöge's guidance. The Lean FRO and Mathlib Initiative certified the statement and proof on 21 Nov 2026; Andrew Sutherland (MN-CON-000031, MIT) independently verified the original proof and, on 25–26 Nov 2026, the shorter readable (~300,000 lines) and compact (~76,000 lines) editions by Luke Sernau (MN-CON-000030) with Anthropic colleagues and Claude. No complete human-readable proof exists yet (as of 3 Dec 2026); the Clay Mathematics Institute's prize process is separate and undecided.",
+   "date": "20 Nov 2026",
+   "publication_reference": [
+    "MN-SRC-000080",
+    "MN-SRC-000081",
+    "MN-SRC-000082"
+   ],
+   "source_url": [
+    "https://alpo.ge/remark.pdf",
+    "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
+    "https://math.mit.edu/~drew/grh/"
+   ],
+   "formalisation_status": "formalised_and_verified",
+   "verification_status": "verified",
+   "human_review_status": "unreviewed",
+   "status": "PROVED",
+   "status_sources": [
+    "MN-SRC-000080",
+    "MN-SRC-000081",
+    "MN-SRC-000082",
+    "MN-SRC-000083",
+    "MN-SRC-000084",
+    "MN-SRC-000085",
+    "MN-SRC-000008"
+   ],
+   "status_sources_note": "PROVED rests on primary sources from distinct parties: Alpöge's Remark and Lean archive (claimant), the Lean FRO + Mathlib Initiative joint certification (21 Nov 2026), Andrew Sutherland's MIT verification logs for the original and shorter proofs (independent compilation, kernel replays, comparator matching, standard axioms only), Sernau's grh-lean editions (distinct formalisation text, same Anthropic circle — corroboration, not independent authorship), Wikipedia (secondary map/reception), and Mathlib's vetted RiemannHypothesis definition (MN-SRC-000008, grepped at fc4f59e). Verification independence rests on the Lean FRO/Mathlib Initiative and Sutherland, not on the claimant circle. No journal publication exists yet; no human has read the proof through.",
+   "prerequisites": [
+    "MN-THM-000001"
+   ],
+   "dependents": [],
+   "field": "Number theory",
+   "technique_main": "Stepanov transport: function-field multiplicity replaced by chains of theta lifts (length ≈ √x) bounding a prime-sum remainder; Theorems A/B upper-bound a covolume, Theorem C lower-bounds it via the product formula, the main term cancels, and Landau's one-sided criterion excludes off-line zeros — recorded as the architecture of the formal proof (no complete human-readable proof exists)",
+   "badges": [
+    "ai",
+    "repro"
+   ],
+   "badgeLabels": [
+    "AI-assisted proof",
+    "Independently reproduced"
+   ],
+   "checkTag": "lean",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 23: Riemann Hypothesis admission (WS-I dossier, community-certified formal proof, Nov 2026).",
+     "changes": "Created."
+    }
+   ],
+   "independent_reverification": {
+    "status": "present",
+    "external_party": "Andrew Sutherland (MIT) + Lean FRO/Mathlib Initiative",
+    "note": "Independent re-verification is machine re-verification: Andrew Sutherland (MIT) independently recompiled the proof (sandboxed rebuild reproducing the export byte for byte), replayed every module through the Lean kernel, and obtained acceptance from Lean's default and paranoid kernels and the independent kernels nanoda, con-leche, con-ron and lean4lean, with comparator statement matching and standard axioms only, for the original proof (20–25 Nov 2026) and both Sernau editions (25–26 Nov 2026); the Lean FRO and Mathlib Initiative separately certified the statement and proof on 21 Nov 2026. No human has read the proof through and no complete human-readable proof exists yet (as of 3 Dec 2026); this layer records independent machine checking, not human understanding. MATHNET's collection is therefore still not 'human checked'."
+   },
+   "levels": {
+    "0": {
+     "objectives": [
+      "See how the prime count wobbles around its prediction",
+      "Meet ζ's zeros as the frequencies behind the wobble"
+     ],
+     "steps": [
+      {
+       "title": "Counting primes",
+       "body": "π(x) counts the primes up to x: π(10) = 4 (2, 3, 5, 7), π(100) = 25, π(1000) = 168. The prime number theorem says π(x) ≈ x/log x — close, but never exact. The gap between the true count and the prediction is the wobble the Riemann hypothesis controls.",
+       "why": "RH is a theorem about primes, stated through ζ: optimal control of the prime-counting error."
+      },
+      {
+       "title": "The zeta function and its zeros",
+       "body": "ζ(s) = 1 + 2⁻ˢ + 3⁻ˢ + … also equals a product over primes, ∏(1 − p⁻ˢ)⁻¹, which is how the primes are encoded in it. Continued to the complex plane, ζ has zeros at −2, −4, −6, … (the trivial zeros) and infinitely many nontrivial zeros scattered in the strip 0 < Re s < 1.",
+       "why": "Through the explicit formula, each nontrivial zero contributes a wave to the prime count; the zeros' positions set the wobble's size."
+      },
+      {
+       "title": "All zeros on one line",
+       "body": "The critical line is Re s = 1/2, the strip's centre line. The hypothesis says every nontrivial zero sits exactly on it. A zero further right would make a bigger wave — a bigger error in the prime count — so 'all zeros on the line' means 'the wobble is as small as possible': square-root sized, like √x next to x.",
+       "why": "Square-root error is optimal: RH is equivalent to |ψ(x) − x| < √x·log²x/(8π) for x ≥ 73.2 (Schoenfeld's form)."
+      }
+     ],
+     "misconceptions": "RH does not locate individual primes or give a formula for the nth prime: it bounds the collective error of the count. The zeros are not primes, and ζ's trivial zeros at negative even integers are not what the hypothesis is about.",
+     "provenance": "authored from plain + status sources (Cycle 23 WS-I)"
+    },
+    "1": {
+     "objectives": [
+      "State RH precisely, including which zeros count",
+      "Check RH's arithmetic face: Robin's inequality at the 5040 boundary"
+     ],
+     "steps": [
+      {
+       "title": "The precise statement",
+       "body": "If ζ(s) = 0, s is not a negative even integer, and s ≠ 1 (ζ's pole, where Mathlib assigns a conventional value), then Re s = 1/2. In Lean (Mathlib's vetted definition): ∀ (s : ℂ) (_ : riemannZeta s = 0) (_ : ¬∃ n : ℕ, s = -2 * (n + 1)) (_ : s ≠ 1), s.re = 1 / 2.",
+       "why": "The proved statement is Mathlib's RiemannHypothesis, comparator-matched against a Mathlib-only challenge file."
+      },
+      {
+       "title": "The prime-counting face",
+       "body": "RH is equivalent to square-root control of ψ(x) = Σ_{n≤x} Λ(n) (Λ weights prime powers by log p): Schoenfeld's explicit form is |ψ(x) − x| < √x·log²x/(8π) for all x ≥ 73.2. The equivalence and the bound were both machine-checked from the formal proof in Nov 2026.",
+       "why": "An equivalent statement about primes directly — no ζ zeros mentioned — cross-checks that the formal statement means what mathematicians mean."
+      },
+      {
+       "title": "Robin's inequality: a checkable face",
+       "body": "Robin (1984) proved RH ⟺ σ(n) < e^γ·n·log log n for all n > 5040, where σ(n) is the sum of divisors. At the boundary: σ(5040) = 19344, but e^γ·5040·log log 5040 ≈ 19237 — 5040 breaks the bound, which is why the theorem starts at 5041. There σ(5041) = 5113 (5041 = 71²) against a bound of ≈ 19241: satisfied easily. (σ values exact; bounds shown as decimal approximations.)",
+       "why": "A purely arithmetic equivalent: anyone can test instances with divisor sums, no complex analysis needed."
+      },
+      {
+       "title": "Scope: what else was proved, and what was not",
+       "body": "The same formal proof proves GRH for Dirichlet L-functions (all moduli, all characters). It does not prove the extended RH for Dedekind zeta functions, Selberg-class GRH, or the grand RH for automorphic L-functions — those remain unproven.",
+       "why": "'GRH proved' without qualification overclaims: the certified scope is Dirichlet L-functions only."
+      }
+     ],
+     "misconceptions": "Computer-checked does not mean human-understood: the Lean proof is verified and independently re-verified by machines, but no mathematician has read it through and no complete human-readable proof exists yet. The Clay prize is a separate, undecided process (two-year waiting rule reaffirmed 4 Dec 2026).",
+     "provenance": "authored from plain + main proof + Sutherland arithmetic consequences (Cycle 23 WS-I)"
+    },
+    "2": {
+     "objectives": [
+      "Follow the architecture of the formal proof end-to-end",
+      "See where Stepanov's idea, theta lifts and the product formula each do their work"
+     ],
+     "steps": [
+      {
+       "title": "Architecture, not a readable proof",
+       "body": "What follows is the architecture of the Lean formal proof (Alpöge's Remark; Sernau's GUIDE/INDEX), not a human-readable proof: no complete human-readable proof exists yet. The formal proof proves GRH for Dirichlet L-functions first (no Dirichlet L-function vanishes for Re s > 1/2) and derives RH from it.",
+       "why": "Honest framing: the structure below maps the formalisation; it does not reproduce its 300,000 lines."
+      },
+      {
+       "title": "Step 1 — Reduce to a one-sided prime-sum bound",
+       "body": "Work with a smoothed prime-counting remainder (Riesz remainder; Lean primeRemainder over Λ(n)(1−χ_K(n)) sums). Its Mellin transform has poles at the nontrivial zeros, so a one-sided bound R(x) = O(x^(−1/2+ε)) excludes any zero with Re s > 1/2: such a zero would force large positive oscillations (Landau's 1905 criterion). Lean: LFunction_ne_zero_of_primeRemainder_le.",
+       "why": "The whole proof is now: bound one explicit prime sum from above."
+      },
+      {
+       "title": "Step 2 — Stepanov transport: multiplicity becomes theta lifts",
+       "body": "Stepanov's proof of the Weil bound over finite fields builds a function vanishing to high multiplicity; over ℤ, multiplicity is manufactured by chaining theta lifts between definite unitary groups, each lift adding a layer of prime divisibility. The chain length is m ≈ √x (Alpöge: 'Claude's suggested length of chain of theta lifts, was √X'; Lean: m ∈ [√x, 2√x]).",
+       "why": "This is the transport idea: the function-field proof strategy carried to the integers."
+      },
+      {
+       "title": "Step 3 — Fixed twist, inert primes, sign separation",
+       "body": "Fix K = ℚ(√−d) and a modulus q₀ (multiple of 18480). The twisted-minus-untwisted prime sum leaves odd powers of inert primes; ζ zeros and twisted-L zeros enter with opposite signs, so the one-sided bound cannot be cheated by cancellation. A zero-density estimate chooses d so no twisted zero cancels the hypothetical off-line zero.",
+       "why": "Fixing the twist is the shortened proof's simplification of the original interval-by-interval argument."
+      },
+      {
+       "title": "Step 4 — Theorem A: short forms",
+       "body": "Projected Poincaré series, normalised integral, give chains of m lifts with small squared norms: CM theta derivatives are forced divisible by high powers of inert primes, and a seesaw identity makes the lifts computable. Lean: D.span_short_integralRamified_eq_top, D.indexLe_normalizedPoincare.",
+       "why": "Divisibility gain: each lift earns a factor tied to the prime-sum error."
+      },
+      {
+       "title": "Step 5 — Theorem B: enough forms",
+       "body": "Translates of the short forms span almost all of the target space (second-moment computation, Bessel functions at real places), so Theorem A's per-form bound becomes an upper bound on the family's covolume (Gram determinant). Lean: D.enough_forms.",
+       "why": "From 'some short forms exist' to 'the whole family's volume is small'."
+      },
+      {
+       "title": "Step 6 — Theorem C: integral forms are long",
+       "body": "The product formula for heights (Bost's slope inequality) lower-bounds covolume + 2·index by about the main amount — the higher-dimensional 'non-zero integer has |·| ≥ 1'. Denominators are controlled via Galois representations, Selmer groups and Euler systems. Lean: D.integral_forms_long.",
+       "why": "The matching lower bound: integral forms cannot all be short."
+      },
+      {
+       "title": "Step 7 — Main inequality and conclusion",
+       "body": "Upper bound (A+B) against lower bound (C): the main amount cancels identically (star_inequality), leaving m·rem ≤ error. Balancing linear gain against quadratic cost at m ≈ √x gives R(x) ≤ C·x^(−1/2+6ε); Landau's criterion gives the zero-free half-plane, hence GRH-Dirichlet and RH. ∎ (formal proof)",
+       "why": "The cancellation is the engine: two estimates of one quantity, compared, bound the primes."
+      }
+     ],
+     "misconceptions": "Reading this architecture is not reading the proof: the steps name the formalisation's load-bearing theorems, but the arguments inside them (122,410 lines of new argument over a 177,492-line library) have not been human-read. The original 17.4M-line proof used intermittent intervals; the fixed-twist form above is the shortened proof's architecture.",
+     "provenance": "authored from Alpöge's Remark + Sernau GUIDE/INDEX architecture (Cycle 23 WS-I) — architecture of the formal proof; no complete human-readable proof exists"
+    }
+   },
+   "challenge_log": {
+    "log_status": "open",
+    "independent_human_reviews": 0,
+    "open_critical_challenges": 0,
+    "entries": []
+   },
+   "computational_checks": {
+    "status": "not_applicable",
+    "summary": "",
+    "detail": "RH quantifies universally over all nontrivial zeros of ζ in ℂ. No exact finite instance procedure exists: zero locations are not exactly decidable quantities, numerical zero verification is interval arithmetic rather than exact arithmetic, and verifying finitely many zeros verifies a different (finite) statement. Finite checks of equivalent statements (Robin's inequality instances, Schoenfeld's bound at sampled x) instance those theorems, not RH's statement, and are recorded under those theorems when admitted. Coverage is L1 + L2 (architecture) + L3 (community certification) + L4 (machine re-verification).",
+    "note": "Not applicable in principle (universal statement over infinitely many complex zeros; no exact finite instance test). Allowlisted for MN-THM-000032 in T16/R19 with this justification; the operative record is the comp-run entry staged by the coordinator."
+   }
+  }
+ ],
+ "proofs": [
+  {
+   "id": "MN-PRF-000059",
+   "theorem_id": "MN-THM-000032",
+   "title": "Alpöge's formal proof (Lean, AI-assisted) — architecture of the formal proof",
+   "route_class": "main",
+   "proof": [
+    "<strong>Architecture of the formal proof — no complete human-readable proof exists.</strong> The steps below map the Lean formalisation (Alpöge, 20 Nov 2026; Sernau readable edition, 25 Nov 2026) from its own Remark, GUIDE and INDEX. The formal proof proves GRH for Dirichlet L-functions first (<code>grh</code>: no Dirichlet L-function vanishes for Re s &gt; 1/2, pole excepted) and derives RH from it.",
+    "<strong>Reduction to a one-sided prime-sum bound.</strong> RH is equivalent to square-root control of the prime-counting error. The proof bounds a smoothed remainder (Riesz remainder; Lean <code>primeRemainder</code> over Λ(n)(1−χ_K(n)) sums) whose Mellin transform has poles at the nontrivial zeros: a one-sided bound R(x) = O(x^(−1/2+ε)) excludes any zero with Re s &gt; 1/2, which would force large positive oscillations (Landau's 1905 criterion; Lean <code>LFunction_ne_zero_of_primeRemainder_le</code>).",
+    "<strong>Stepanov transport.</strong> Stepanov's function-field argument uses a divisor with high multiplicity; over ℤ, multiplicity is manufactured by chaining theta lifts between definite unitary groups, each lift adding a layer of prime divisibility. Chain length m ∈ [√x, 2√x] balances gain against cost at square-root scale (Alpöge's Remark: the √X chain length was Claude's suggestion).",
+    "<strong>Fixed twist and sign separation.</strong> Fix K = ℚ(√−d) and q₀ a multiple of 18480. The twisted-minus-untwisted sum leaves odd powers of inert primes; ζ zeros and twisted-L zeros enter with opposite signs so the one-sided bound cannot be cheated by cancellation; character averaging mod q₀ isolates one congruence class and a Pólya–Vinogradov zero-density estimate chooses d so no twisted zero cancels the hypothetical off-line zero.",
+    "<strong>Theorem A — short forms.</strong> Projected Poincaré series, normalised integral, produce m-lift chains of small squared norm: CM theta derivatives are forced divisible by high powers of inert primes, made computable by a seesaw identity (Lean <code>D.span_short_integralRamified_eq_top</code>, <code>D.indexLe_normalizedPoincare</code>).",
+    "<strong>Theorem B — enough forms.</strong> Translates of the short forms span almost all of the target space (second-moment filling computation; Bessel functions at the real places), giving an upper bound on the family's covolume (Lean <code>D.enough_forms</code>).",
+    "<strong>Theorem C — integral forms are long.</strong> The product formula for heights (Bost's slope inequality) lower-bounds covolume + 2·index by about the main amount — the higher-dimensional analogue of |non-zero integer| ≥ 1 — with denominators controlled via Galois representations, Selmer groups and Euler systems (Lean <code>D.integral_forms_long</code>).",
+    "<strong>Main inequality.</strong> Upper bound (A+B) against lower bound (C): the main amount cancels identically (<code>star_inequality</code>), leaving m·rem ≤ error; balancing at m ≈ √x gives R(x) ≤ (64φ(q₀)+3)·x^(−1/2+6ε), and Landau's criterion yields the zero-free half-plane, hence GRH-Dirichlet and RH. ∎ (formal proof; architecture recorded here)"
+   ],
+   "mistakes": "Five misconceptions recur. (1) 'RH proved means primes are now predictable exactly' — false: RH bounds the collective counting error at square-root scale; individual primes remain irregular. (2) 'Computer-checked means human-understood' — false: the proof is machine-verified and independently machine-re-verified, but no mathematician has read it through and no complete human-readable proof exists yet. (3) 'GRH for all L-functions is proved' — false: the certified scope is Dirichlet L-functions; Dedekind (ERH), Selberg-class and automorphic (grand RH) cases remain unproven. (4) 'The Clay prize is settled' — false: CMI reaffirmed its two-year waiting rule on 4 Dec 2026 and has not apportioned credit. (5) 'A 250,000-page prose proof exists' — false: Alpöge stated the figure was a joke; he presented Lean only.",
+   "technique": "Stepanov transport via iterated theta lifts: divisibility-vs-size balance at m ≈ √x, Theorems A/B/C covolume comparison, Landau one-sided criterion (architecture of the formal proof)",
+   "author": [
+    "MN-CON-000028"
+   ],
+   "author_note": "Levent Alpöge (Anthropic), working with Claude (MN-AGT-000002): Alpöge guided the work to the analogue of a toy setting and states Claude then 'far outpaced me near the finish line', suggested the theta-lift chain length √X, and carried toy-setting insights to full arguments in tens of cases (Remark, 20 Nov 2026). Luke Sernau (MN-CON-000030) with Anthropic colleagues and Claude produced the shorter readable/compact editions (25 Nov 2026) whose GUIDE/INDEX supply this architecture record; the original proof's intermittent-interval route was simplified to the fixed-twist form recorded here. Verification: Lean FRO + Mathlib Initiative certification (21 Nov 2026) and Andrew Sutherland's independent checks (20–27 Nov 2026). MATHNET claims no part in the discovery.",
+   "date": "2026",
+   "publication_reference": [
+    "MN-SRC-000080",
+    "MN-SRC-000081",
+    "MN-SRC-000084"
+   ],
+   "source_url": [
+    "https://alpo.ge/remark.pdf",
+    "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
+    "https://github.com/lsernau/grh-lean"
+   ],
+   "formalisation": "MN-FML-000041",
+   "verification_status": "verified",
+   "human_review_status": "unreviewed",
+   "status": "PROVED",
+   "evidence": {
+    "established_proof_in_literature": {
+     "value": "present",
+     "evidence_ref": "MN-SRC-000081",
+     "note": "Formal-proof literature of Nov 2026: Alpöge's Lean library (17,374,215 lines) released 20 Nov 2026 with his Remark; Lean FRO + Mathlib Initiative joint certification 21 Nov 2026 ('We hereby certify that both the statement and the proof of the Riemann Hypothesis are correct'); Sutherland's published verification logs (original + shorter proofs, all checks finished 27 Nov 2026); Sernau's readable/compact editions with GUIDE/INDEX. No journal version exists yet (as of 3 Dec 2026) and no complete human-readable proof has been published — 'established' here rests on the certified formal literature, not on journal peer review."
+    },
+    "peer_reviewed_publication": {
+     "value": "absent",
+     "evidence_ref": null,
+     "note": "No peer-reviewed journal publication exists: the proof was released as a Lean library with a four-page Remark, and as of 3 Dec 2026 no complete human-readable account has been published in an academic journal. The Clay Mathematics Institute reaffirmed on 4 Dec 2026 its rule to wait at least two years before evaluating the prize. Formal certification is not journal peer review and is not recorded as such."
+    },
+    "formal_lean_verification": {
+     "value": "present",
+     "evidence_ref": "MN-VRF-000032",
+     "note": "Community-certification limb (Directive v2.0 separate reproducible process): MATHNET did not type-check this proof locally. The Lean FRO and Mathlib Initiative certified the statement and proof on 21 Nov 2026 against four criteria (vetted Mathlib statement; independent compilations reproducing the same export; comparator + con-leche --compare statement matching; acceptance by Lean's kernel and independent checkers on an inert export). Sutherland independently compiled all 175,187 modules, replayed every module through the Lean kernel, and obtained acceptance from Lean default/paranoid kernels, nanoda, con-leche, con-ron and lean4lean, standard axioms only; both Sernau editions passed lake comparator --paranoid on 25–26 Nov 2026. See MN-FML-000041 certification record."
+    },
+    "independent_reproduction": {
+     "value": "present",
+     "evidence_ref": "MN-SRC-000082",
+     "note": "Independent reproduction of the verification (not independent authorship of a second proof): dozens of independent compilations reproducing the same raw export (joint statement); Sutherland's sandboxed rebuild on a separate machine reproducing the export byte for byte (sha256 5ea74b91…244e); acceptance by multiple independently written kernels including formally verified con-leche/con-ron; Sernau's distinct formalisation text proving the same five statements (same Anthropic circle — corroboration). No independently authored second proof exists."
+    },
+    "ai_contribution": {
+     "value": "present",
+     "evidence_ref": "MN-SRC-000080",
+     "note": "Claude (Anthropic, internal version) co-discovered and co-formalised the proof with Alpöge, exactly as the Remark states: Alpöge guided the work to the right analogue of a toy setting, Claude suggested the theta-lift chain length √X and carried toy insights to full arguments in tens of cases, and 'Claude and I have also formalized the arguments without assumptions'. Sernau's rewrite was likewise produced with Claude. Sutherland's checks were run with Claude Code as tooling; the verifiers are the kernels and comparator, not the AI."
+    }
+   },
+   "ai_contribution": {
+    "ai_discovery": {
+     "value": "evidenced",
+     "agent_id": "MN-AGT-000002",
+     "evidence_ref": "MN-SRC-000080",
+     "note": "Evidenced by the human author's primary statement (Alpöge's Remark): 'I believe I have, working with Claude, discovered a proof of the Riemann Hypothesis'; Claude suggested the theta-lift chain length √X, carried toy-setting insights to full proofs in tens of cases, and 'far outpaced me near the finish line', under Alpöge's guidance. Recorded as an externally certified, author-attributed claim; MATHNET human review status remains 'unreviewed' (T8 amendment F1, WS-I dossier §9.3)."
+    },
+    "ai_formalisation": {
+     "value": "evidenced",
+     "agent_id": "MN-AGT-000002",
+     "evidence_ref": "MN-SRC-000084",
+     "note": "Evidenced: 'Claude and I have also formalized the arguments without assumptions' (Remark); Sernau's shorter editions 'produced in collaboration with my colleagues at Anthropic, and Claude' (grh-lean README). The formalisation is the proof artifact itself, community-certified; MATHNET did not type-check it locally."
+    },
+    "ai_verification": {
+     "value": "evidenced",
+     "agent_id": "MN-AGT-000002",
+     "evidence_ref": "MN-SRC-000082",
+     "note": "Tooling only: Sutherland's verification pages state 'checks run with Claude Code'. The verification authority is the Lean kernels, independent checkers and comparator — not the AI. No AI verification claim is made for MATHNET's own pipeline (RH was not type-checked locally)."
+    }
+   },
+   "ancestry_logical": [
+    {
+     "title": "Prime number",
+     "kind": "concept",
+     "concept_id": "c-prime",
+     "desc": "Primes and prime powers: the von Mangoldt sums the proof bounds are sums over prime powers."
+    },
+    {
+     "title": "Prime-sum remainder",
+     "kind": "text",
+     "desc": "Smoothed error R(x) in the prime count; its poles are the nontrivial zeros, so bounding R(x) bounds the zeros."
+    },
+    {
+     "title": "Theta-lift multiplicity",
+     "kind": "text",
+     "desc": "Stepanov's multiplicity over ℤ: chains of m ≈ √x theta lifts, each adding inert-prime divisibility."
+    },
+    {
+     "title": "Theorems A/B/C comparison",
+     "kind": "text",
+     "desc": "Short forms + spanning upper-bound the covolume; product formula lower-bounds it; the main amount cancels."
+    },
+    {
+     "title": "One-sided bound → zero-free half-plane",
+     "kind": "text",
+     "desc": "Landau's criterion: R(x) = O(x^(−1/2+ε)) excludes any zero with Re s > 1/2."
+    },
+    {
+     "title": "Theorem — Riemann Hypothesis",
+     "kind": "theorem",
+     "theorem_id": "MN-THM-000032",
+     "desc": "Every nontrivial zero of ζ lies on Re s = 1/2 (via GRH for Dirichlet L-functions, proved first in the formalisation)."
+    }
+   ],
+   "ancestry_historical": [
+    {
+     "when": "1859",
+     "title": "Riemann poses the hypothesis",
+     "desc": "Bernhard Riemann, Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse (1859): the nontrivial zeros of ζ conjectured on Re s = 1/2."
+    },
+    {
+     "when": "1901",
+     "title": "Prime-counting equivalence",
+     "desc": "von Koch (1901): RH is equivalent to square-root error control for the prime count (ψ(x) = x + O(√x log²x) form; Schoenfeld's explicit bound 1976)."
+    },
+    {
+     "when": "1940s–1969",
+     "title": "Function-field shadow proved",
+     "desc": "Weil (c. 1940) proved the RH analogue for curves over finite fields; Stepanov (1969) gave an elementary multiplicity proof — the ancestor of Alpöge's argument."
+    },
+    {
+     "when": "1984",
+     "title": "Robin's criterion",
+     "desc": "Robin (1984): RH ⟺ σ(n) < e^γ·n·log log n for n > 5040 — the arithmetic face checked with the formal proof in Nov 2026."
+    },
+    {
+     "when": "2026",
+     "title": "Formal proof and certification",
+     "desc": "Alpöge with Claude releases the Lean proof (20 Nov 2026); Lean FRO + Mathlib Initiative certify (21 Nov); Sutherland independently verifies; Sernau's shorter editions pass the same checks (25–26 Nov)."
+    }
+   ],
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 23: Riemann Hypothesis admission (WS-I dossier, community-certified formal proof, Nov 2026).",
+     "changes": "Created."
+    }
+   ]
+  }
+ ],
+ "formal_proofs": [
+  {
+   "id": "MN-FML-000041",
+   "proof_id": "MN-PRF-000059",
+   "lean_source": "def RiemannHypothesis : Prop :=\n  ∀ (s : ℂ) (_ : riemannZeta s = 0) (_ : ¬∃ n : ℕ, s = -2 * (n + 1)) (_ : s ≠ 1), s.re = 1 / 2\n\ntheorem riemannHypothesis : RiemannHypothesis\n  -- Proof: external Lean formalisation — Alpöge's library (20 Nov 2026,\n  -- alpo.ge/remark.pdf, 14-part archive) and Sernau's readable/compact\n  -- editions (github.com/lsernau/grh-lean @72fead10). Community-certified\n  -- (Lean FRO + Mathlib Initiative, 21 Nov 2026; Sutherland MIT checks).\n  -- The proof term is NOT reproduced in MATHNET and was NOT type-checked\n  -- locally; see the certification record on this formal proof.",
+   "mathlib_declaration": "RiemannHypothesis",
+   "mathlib_file": "Mathlib/NumberTheory/LSeries/RiemannZeta.lean",
+   "mathlib_line": 185,
+   "mathlib_line_note": "Statement def (the vetted target, not a proof): 'def RiemannHypothesis : Prop := ∀ (s : ℂ) (_ : riemannZeta s = 0) (_ : ¬∃ n : ℕ, s = -2 * (n + 1)) (_ : s ≠ 1), s.re = 1 / 2' (RiemannZeta.lean:185–186, @[wikidata Q205966]; grepped by WS-I at MATHNET pin fc4f59e, unique hit in Mathlib). Companion declarations: riemannZeta (:121), completedRiemannZeta (:68), riemannZeta_neg_two_mul_nat_add_one (:173). The headline theorem proved externally is 'theorem riemannHypothesis : RiemannHypothesis'. Cross-version caveat: certification targeted Mathlib 0df444a3 (original) / 56a00585 (Sernau); Sutherland verified the top-level statement terms identical across versions and MATHNET's grep confirms identical statement text at fc4f59e, but full cross-version formal equivalence was not checked (Sutherland, shorter-proof page).",
+   "declaration_home": "mathlib",
+   "verification_basis": "community_certification",
+   "certification": {
+    "parties": [
+     "Lean FRO + Mathlib Initiative (joint statement, 21 Nov 2026)",
+     "Andrew Sutherland, MIT (independent verification, 20–27 Nov 2026)"
+    ],
+    "certified_on": "2026-11-21",
+    "statement_declaration": "RiemannHypothesis",
+    "kernels": [
+     "Lean default kernel (leanchecker, incl. --from-export)",
+     "Lean paranoid kernel (leanchecker-paranoid)",
+     "nanoda (independent Rust kernel)",
+     "con-leche (formally verified checker, incl. --compare)",
+     "con-ron (formally verified Rust port, incl. --compare)",
+     "lean4lean (independent Lean-in-Lean kernel)"
+    ],
+    "comparator_statement_check": true,
+    "source_urls": [
+     "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
+     "https://math.mit.edu/~drew/grh/",
+     "https://math.mit.edu/~drew/shortgrh/"
+    ],
+    "criteria": [
+     "1. Statement correct: Mathlib's RiemannHypothesis, vetted by Lean/number-theory experts",
+     "2. Library compiles: dozens of independent compilations reproducing the same raw export",
+     "3. Code proves the correct statement: comparator + con-leche --compare against Mathlib-only challenge",
+     "4. Proof valid: inert export accepted by Lean kernel + independent/formally verified checkers"
+    ],
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "editions_checked": [
+     "Alpöge original: 175,187 files, 17,374,215 lines, Lean v4.33.1 / Mathlib 0df444a3; export 61,570,595,788 bytes sha256 5ea74b912147c5c93cc2b6d70cc727cf908df2f62ac6a20480a3fa02f6be244e",
+     "Sernau readable: 803 files, 299,902 code lines, Lean v4.35.0 / Mathlib 56a00585; export sha256 baf221c81749bf4bcbd6cd56238adfb4e8e780c38ef92d6a7ab458d57df36fc1",
+     "Sernau compact: 794 files, 76,149 code lines, Lean v4.35.0 / Mathlib 56a00585; export sha256 ab7b4223b9bd748a1aa68bdb63afb6d6264121fc834aadba7ba3d3796c32115b"
+    ],
+    "boundary": "MATHNET did not type-check this proof locally; verification is the external community certification recorded here (Directive v2.0 separate reproducible process)."
+   },
+   "external_proof_url": "https://github.com/lsernau/grh-lean",
+   "lean_version": "4.33.1 (original) / 4.35.0 (Sernau editions) — external; MATHNET statement grep at toolchain 4.36.0",
+   "mathlib_version": "v4.33.1 (0df444a3) original; 56a00585 Sernau; statement grepped at MATHNET pin v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)",
+   "dependencies": [
+    "Mathlib (external toolchains above); statement at MATHNET pin v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)"
+   ],
+   "verification_logs": [
+    "MN-VRF-000032"
+   ],
+   "verification_status": "verified",
+   "axioms_used": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "author": [
+    "MN-CON-000028",
+    "MN-CON-000030"
+   ],
+   "author_note": "Formalisation by Levent Alpöge with Claude (original library, 20 Nov 2026); shorter readable/compact editions by Luke Sernau with Anthropic colleagues and Claude (25 Nov 2026). MATHNET's role is curation of the certification record only: the proof was not type-checked locally and no MATHNET formalisation is claimed. axioms_used from Sutherland's #print axioms audits (all five headline theorems, every edition).",
+   "date": "2026-11-20",
+   "status": "FORMALLY VERIFIED",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 23: Riemann Hypothesis admission (WS-I dossier, community-certified formal proof, Nov 2026).",
+     "changes": "Created."
+    }
+   ]
+  }
+ ],
+ "verification_runs": [
+  {
+   "id": "MN-VRF-000032",
+   "formal_proof_id": "MN-FML-000041",
+   "formal_proof_version": 1,
+   "environment": {
+    "lean_toolchain": "4.33.1 (original) / 4.35.0 (Sernau editions) — external",
+    "mathlib_rev": "0df444a3 (original) / 56a005855ea17e0b0958f73ec801ae140b0a1679 (Sernau) — external; statement grepped at fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "manifest": "External exports: original solution export sha256 5ea74b912147c5c93cc2b6d70cc727cf908df2f62ac6a20480a3fa02f6be244e (61,570,595,788 bytes); Sernau readable baf221c8…6fc1, compact ab7b4223…115b; grh-lean commit 72fead102f663d5c7a407964a13dc0cf9d977207",
+    "worker": "external community certification — Lean FRO + Mathlib Initiative (21 Nov 2026) and Andrew Sutherland, MIT (20–27 Nov 2026)"
+   },
+   "build_result": "success",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "assumptions": [],
+   "log": "Community certification record (not a MATHNET pipeline run). MATHNET did not type-check this proof locally. Lean FRO + Mathlib Initiative joint statement, 21 Nov 2026: full confidence; both statement and proof certified correct against four criteria (vetted Mathlib RiemannHypothesis statement; dozens of independent compilations reproducing the same raw export; comparator + con-leche --compare statement matching against a Mathlib-only challenge; inert export accepted by Lean's kernel, con-leche, con-ron and third-party checkers, con-leche/con-ron formally verified). Andrew Sutherland (MIT) independent verification, original proof (page updated 27 Nov 2026, all checks finished): 175,187 modules compile with zero errors (Lean v4.33.1); #print axioms standard three only; sandboxed rebuild reproduces export byte for byte; per-module leanchecker replay 175,187/175,187; Lean default kernel accepts full export (48 h 3 min), paranoid kernel accepts (72 h 20 min), nanoda accepts (27 min 42 s), con-leche accepts 1,468,418 declarations, lean4lean accepts every module; Comparator and lake comparator report 'Your solution is okay!'. Shorter Sernau editions (25–26 Nov 2026): both compile, standard axioms only, lake comparator --paranoid passes for both editions. Arithmetic cross-checks (Robin, Lagarias, Schoenfeld) comparator-checked. Full logs: math.mit.edu/~drew/grh/ and math.mit.edu/~drew/shortgrh/.",
+   "log_hash": "not recorded as a separate hash — see Sutherland verification pages (SHA256SUMS published there)",
+   "timestamp": "2026-11-21T00:00:00+00:00",
+   "worker_id": "external-community-certification",
+   "duration_seconds": null,
+   "status": "FORMALLY VERIFIED",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 23: Riemann Hypothesis admission (WS-I dossier, community-certified formal proof, Nov 2026).",
+     "changes": "Created."
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "MN-SRC-000080",
+   "type": "other",
+   "title": "Alpöge — Remark (Riemann Hypothesis announcement)",
+   "authors": [
+    "MN-CON-000028"
+   ],
+   "publication_reference": "Levent Alpöge, 'Remark' (PDF, 20 November 2026), alpo.ge — announcement of the Lean proof of RH and GRH for Dirichlet L-functions, with the 14-part Lean archive (lean.tar.gz.part01–14)",
+   "source_url": "https://alpo.ge/remark.pdf",
+   "date": "2026-11-20",
+   "peer_reviewed": "no",
+   "source_party": "Levent Alpöge (Anthropic)",
+   "verified_live": "2026-12-06 (opened and read in full by WS-I: claim 'I believe I have, working with Claude, discovered a proof of the Riemann Hypothesis'; GRH scope with ERH only expected; Claude's √X chain-length suggestion and toy-to-full transfers; Stepanov-descendant account; timeline to 'GRH' 16 Nov 2026; 'I decided to only present Lean')",
+   "supports_theorems": [
+    "MN-THM-000032"
+   ],
+   "source_type": "other",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 23: Riemann Hypothesis admission (WS-I dossier, community-certified formal proof, Nov 2026).",
+     "changes": "Created."
+    }
+   ],
+   "note": "Primary claim source (claimant party). Not peer-reviewed; verification rests on MN-SRC-000081/000082/000083."
+  },
+  {
+   "id": "MN-SRC-000081",
+   "type": "other",
+   "title": "Lean FRO + Mathlib Initiative — Lean verification of the Riemann Hypothesis (joint statement)",
+   "authors": [
+    "unknown"
+   ],
+   "publication_reference": "Lean FRO and Mathlib Initiative, 'Lean verification of the Riemann Hypothesis', Lean community blog, 21 November 2026 — joint certification of Alpöge's statement and proof against four criteria",
+   "source_url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
+   "date": "2026-11-21",
+   "peer_reviewed": "no",
+   "source_party": "Lean FRO + Mathlib Initiative",
+   "verified_live": "2026-12-06 (opened and read in full by WS-I: 'We have full confidence that Alpöge's proof of the Riemann Hypothesis is correct'; 'We hereby certify that both the statement and the proof of the Riemann Hypothesis are correct'; four criteria — vetted Mathlib statement, independent compilations reproducing the same export, comparator + con-leche --compare statement matching, inert-export acceptance by Lean kernel/con-leche/con-ron/third-party checkers)",
+   "supports_theorems": [
+    "MN-THM-000032"
+   ],
+   "source_type": "other",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 23: Riemann Hypothesis admission (WS-I dossier, community-certified formal proof, Nov 2026).",
+     "changes": "Created."
+    }
+   ],
+   "note": "Primary certification source (independent party). Community certification, not journal peer review."
+  },
+  {
+   "id": "MN-SRC-000082",
+   "type": "other",
+   "title": "Sutherland — Verification files for the Lean proof of the Riemann Hypothesis (MIT)",
+   "authors": [
+    "MN-CON-000031"
+   ],
+   "publication_reference": "Andrew Sutherland (MIT), 'Verification files for the Lean proof of the Riemann Hypothesis', math.mit.edu/~drew/grh/ — independent compilation, kernel replays, comparator runs and axiom audits of Alpöge's original 175,187-module proof (page updated 27 Nov 2026, all checks finished)",
+   "source_url": "https://math.mit.edu/~drew/grh/",
+   "date": "2026-11-27",
+   "peer_reviewed": "no",
+   "source_party": "Andrew Sutherland (MIT)",
+   "verified_live": "2026-12-06 (opened and read in full by WS-I: 175,187 modules compile zero errors; five headline theorems verbatim with standard axioms only; sandboxed rebuild byte-identical export; Lean default/paranoid kernels, nanoda, con-leche, con-ron, lean4lean accept; Comparator 'Your solution is okay!'; Robin/Lagarias/cyclotomic arithmetic consequences checked; caveats incl. one nondeterministic module)",
+   "supports_theorems": [
+    "MN-THM-000032"
+   ],
+   "source_type": "other",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 23: Riemann Hypothesis admission (WS-I dossier, community-certified formal proof, Nov 2026).",
+     "changes": "Created."
+    }
+   ],
+   "note": "Primary independent-verification source. Checks run with Claude Code (tooling); verifiers are the kernels/comparator."
+  },
+  {
+   "id": "MN-SRC-000083",
+   "type": "other",
+   "title": "Sutherland — Shorter Lean proof of RH and GRH for Dirichlet L-functions: verification files (MIT)",
+   "authors": [
+    "MN-CON-000031"
+   ],
+   "publication_reference": "Andrew Sutherland (MIT), 'Shorter Lean proof of RH and GRH for Dirichlet L-functions: verification files', math.mit.edu/~drew/shortgrh/ — verification of Sernau's readable (~300k lines) and compact (~76k lines) editions at commit 72fead10 (page updated 27 Nov 2026, all checks finished)",
+   "source_url": "https://math.mit.edu/~drew/shortgrh/",
+   "date": "2026-11-27",
+   "peer_reviewed": "no",
+   "source_party": "Andrew Sutherland (MIT)",
+   "verified_live": "2026-12-06 (opened and read in full by WS-I: both editions compile, standard axioms only, lake comparator --paranoid passes for both; five statements verbatim from Statements.lean; cross-version statement comparison with explicit non-equivalence caveat; Schoenfeld bound equivalence checked; source scan clean)",
+   "supports_theorems": [
+    "MN-THM-000032"
+   ],
+   "source_type": "other",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 23: Riemann Hypothesis admission (WS-I dossier, community-certified formal proof, Nov 2026).",
+     "changes": "Created."
+    }
+   ],
+   "note": "Primary independent-verification source for the shorter editions (same party as MN-SRC-000082)."
+  },
+  {
+   "id": "MN-SRC-000084",
+   "type": "other",
+   "title": "Sernau — GRH for Dirichlet L-functions, in Lean 4 (grh-lean repository)",
+   "authors": [
+    "MN-CON-000030"
+   ],
+   "publication_reference": "Luke Sernau, 'GRH for Dirichlet L-functions, in Lean 4', github.com/lsernau/grh-lean @72fead10 (25 November 2026, Apache-2.0) — readable and compact Lean editions of Alpöge's proof with GUIDE.md and INDEX.md",
+   "source_url": "https://github.com/lsernau/grh-lean",
+   "date": "2026-11-25",
+   "peer_reviewed": "no",
+   "source_party": "Luke Sernau / Anthropic (grh-lean)",
+   "verified_live": "2026-12-06 (README, GUIDE.md and INDEX.md opened and read by WS-I: standard axioms only; 'The proof has passed machine checks only'; 'No mathematician has read it through, and no paper comes with it'; Theorems A/B/C and star_inequality; Lib 177,492 lines / New 122,410 lines; m ∈ [√x, 2√x]; q₀ multiple of 18480)",
+   "supports_theorems": [
+    "MN-THM-000032"
+   ],
+   "source_type": "repo",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 23: Riemann Hypothesis admission (WS-I dossier, community-certified formal proof, Nov 2026).",
+     "changes": "Created."
+    }
+   ],
+   "note": "Formalisation artifact + architecture source. Same Anthropic circle as the claimant — corroboration, not independent authorship; independent checking is MN-SRC-000083."
+  },
+  {
+   "id": "MN-SRC-000085",
+   "type": "other",
+   "title": "Wikipedia — Alpöge's proof of the Riemann hypothesis",
+   "authors": [
+    "unknown"
+   ],
+   "publication_reference": "Wikipedia, 'Alpöge's proof of the Riemann hypothesis' — statement, history (Riemann 1859), proof-strategy synthesis, verification summary, reception, references",
+   "source_url": "https://en.wikipedia.org/wiki/Alp%C3%B6ge%27s_proof_of_the_Riemann_hypothesis",
+   "date": "unknown",
+   "peer_reviewed": "no",
+   "source_party": "Wikipedia community",
+   "verified_live": "2026-12-06 (opened and read in full by WS-I incl. references: 20 Nov release, 21 Nov certification, 25–26 Nov Sernau/Sutherland; 'As of 3 December 2026, a complete human-readable account of the proof has not been published in an academic journal'; ERH/Selberg/grand RH remain unproven; Clay two-year rule reaffirmed 4 Dec 2026; Masullo draft gaps reported)",
+   "supports_theorems": [
+    "MN-THM-000032"
+   ],
+   "source_type": "wiki",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 23: Riemann Hypothesis admission (WS-I dossier, community-certified formal proof, Nov 2026).",
+     "changes": "Created."
+    }
+   ],
+   "note": "Secondary map and reception source. No load-bearing claim rests on it alone; primary references followed to MN-SRC-000080…000084."
+  }
+ ],
+ "contributors": [
+  {
+   "id": "MN-CON-000028",
+   "name": "Levent Alpöge",
+   "role": [
+    "author"
+   ],
+   "affiliation": "Anthropic (member of technical staff, joined 2024); number theory / arithmetic statistics; Harvard Society of Fellows 2021–2025; Princeton PhD 2020",
+   "source_url": "https://alpo.ge/remark.pdf",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 23: Riemann Hypothesis admission (WS-I dossier, community-certified formal proof, Nov 2026).",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-CON-000029",
+   "name": "Bernhard Riemann",
+   "role": [
+    "proposer"
+   ],
+   "affiliation": "Germany, 19th century — posed the Riemann hypothesis in 1859 (Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse); proposer of the statement, not an author of its proof",
+   "source_url": "https://en.wikipedia.org/wiki/Alp%C3%B6ge%27s_proof_of_the_Riemann_hypothesis",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 23: Riemann Hypothesis admission (WS-I dossier, community-certified formal proof, Nov 2026).",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-CON-000030",
+   "name": "Luke Sernau",
+   "role": [
+    "author"
+   ],
+   "affiliation": "Anthropic researcher — author of the shorter readable/compact Lean editions (grh-lean, 25 Nov 2026), produced with Anthropic colleagues and Claude",
+   "source_url": "https://github.com/lsernau/grh-lean",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 23: Riemann Hypothesis admission (WS-I dossier, community-certified formal proof, Nov 2026).",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-CON-000031",
+   "name": "Andrew Sutherland",
+   "role": [
+    "verifier"
+   ],
+   "affiliation": "Massachusetts Institute of Technology — independent verifier of the original and shorter Lean proofs (verification logs 20–27 Nov 2026); verifier, not a proof author",
+   "source_url": "https://math.mit.edu/~drew/grh/",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 23: Riemann Hypothesis admission (WS-I dossier, community-certified formal proof, Nov 2026).",
+     "changes": "Created."
+    }
+   ]
+  }
+ ],
+ "ai_agents": [
+  {
+   "id": "MN-AGT-000002",
+   "system_name": "Claude",
+   "version": "internal Anthropic version (precise version not disclosed in sources opened; Alpöge used an internal version of Claude, Oct–Nov 2026)",
+   "provider": "Anthropic",
+   "capabilities_recorded": {
+    "ai_discovery": "evidenced for RH/GRH-Dirichlet — co-discovery with Levent Alpöge per his Remark (20 Nov 2026): suggested theta-lift chain length √X, carried toy-setting insights to full arguments in tens of cases, 'far outpaced' Alpöge near the finish, under human guidance",
+    "ai_formalisation": "evidenced — co-formalised the arguments 'without assumptions' (Remark); Sernau's shorter editions produced with Claude (grh-lean README); community-certified, not type-checked by MATHNET",
+    "ai_verification": "tooling only — Sutherland's checks were run with Claude Code; verification authority is the Lean kernels, independent checkers and comparator, not the AI"
+   },
+   "first_seen": "2026-11-20",
+   "last_seen": "2026-11-27",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 23: Riemann Hypothesis admission (WS-I dossier, community-certified formal proof, Nov 2026).",
+     "changes": "Created."
+    }
+   ]
+  }
+ ],
+ "dependencies": [
+  {
+   "id": "MN-DEP-000073",
+   "from_id": "MN-THM-000032",
+   "from_kind": "theorem",
+   "to_id": "MN-THM-000001",
+   "to_kind": "theorem",
+   "relationship": "depends_on",
+   "date_established": "1901 (von Koch equivalence); 2026 (formal proof)",
+   "author": "unknown",
+   "source": "MN-SRC-000083",
+   "confidence": "traced",
+   "notes": "THEOREM-TO-THEOREM EDGE. Statement-level dependence, traced: RH is equivalent to optimal prime-counting error control (von Koch 1901; Schoenfeld's explicit |ψ(x) − x| < √x·log²x/(8π) form, whose equivalence with RiemannHypothesis was machine-checked 26 Nov 2026), and the formal proof's working object is a von Mangoldt prime-sum remainder (Sernau GUIDE/INDEX). The edge records that RH's content is control of the primes whose infinitude MN-THM-000001 establishes; Euclid's IX.20 is not a lemma in the Lean proof and the edge does not claim it is. from_id is the dependent (RH), to_id the prerequisite (Infinitude of Primes).",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 23: Riemann Hypothesis admission (WS-I dossier, community-certified formal proof, Nov 2026).",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-DEP-000074",
+   "from_id": "MN-THM-000032",
+   "from_kind": "theorem",
+   "to_id": "c-prime",
+   "to_kind": "concept",
+   "relationship": "uses_definition",
+   "date_established": "1859 (Riemann); 2026 (formal proof)",
+   "author": "unknown",
+   "source": "MN-SRC-000084",
+   "confidence": "traced",
+   "notes": "ζ's Euler product and the proof's von Mangoldt sums over prime powers (Λ(n)(1−χ_K(n)) prime sums, inert-prime divisibility) use the prime definition throughout the formal proof's reduction (Sernau GUIDE §2–3, INDEX PrimeError).",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 23: Riemann Hypothesis admission (WS-I dossier, community-certified formal proof, Nov 2026).",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-DEP-000075",
+   "from_id": "MN-THM-000032",
+   "from_kind": "theorem",
+   "to_id": "c-contra",
+   "to_kind": "concept",
+   "relationship": "proves_using",
+   "date_established": "1905 (Landau criterion); 2026 (formal proof)",
+   "author": "unknown",
+   "source": "MN-SRC-000084",
+   "confidence": "traced",
+   "notes": "The reduction argues by contradiction at the criterion step: fix a hypothetical off-line zero ρ₀ (with a twist not vanishing at ρ₀); the one-sided prime-sum bound contradicts the oscillation ρ₀ would force (Landau's criterion; Lean LFunction_ne_zero_of_primeRemainder_le). The arithmetic core (Theorems A/B/C) is direct estimation; the contradiction framing is the recorded reduction's, traced to GUIDE/INDEX.",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 23: Riemann Hypothesis admission (WS-I dossier, community-certified formal proof, Nov 2026).",
+     "changes": "Created."
+    }
+   ]
+  }
+ ],
+ "_ws_i_notes": {
+  "dossier": "cycle23-work/ws-i/rh-dossier.md (verdict ADMIT conditional on F1–F5, §9.3)",
+  "comp_run_entry": {
+   "MN-THM-000032": {
+    "status": "not_applicable",
+    "summary": "",
+    "detail": "RH quantifies universally over all nontrivial zeros of ζ in ℂ. No exact finite instance procedure exists: zero locations are not exactly decidable quantities, numerical zero verification is interval arithmetic rather than exact arithmetic, and verifying finitely many zeros verifies a different (finite) statement. Finite checks of equivalent statements (Robin's inequality instances, Schoenfeld's bound at sampled x) instance those theorems, not RH's statement, and are recorded under those theorems when admitted. Coverage is L1 + L2 (architecture) + L3 (community certification) + L4 (machine re-verification).",
+    "note": "Not applicable in principle: universal statement over infinitely many complex zeros with no exact finite instance test (cf. Cantor MN-THM-000013). Allowlisted for MN-THM-000032 in T16/R19; evidence_layers.py L5 dict entry required (dossier F2)."
+   }
+  },
+  "staging_fixes_required": [
+   "F1 T8 amendment (test_model.py)",
+   "F2 evidence_layers L5 allowlist + TECHNIQUE_BUCKET[riemann-hypothesis]=Contradiction",
+   "F3 comp-run RH entry + T16 re-pin",
+   "F4 stage counts/scope 32 + primes dependents update",
+   "F5 L2 note override for community_certification"
+  ],
+  "level4_generator_needs": "Level 4 render must show: Mathlib RiemannHypothesis statement (formal_statement), headline theorem snippet (FML lean_source), certification record (FML certification: parties/criteria/kernels/axioms/comparator), external proof URL, and the boundary 'MATHNET did not type-check this proof locally'. Generator already surfaces basis/certification/externalProofUrl from the FML record."
+ }
+}

@@ -1,0 +1,6 @@
+PASS R27-1 clusterChange removal caught
+PASS T18b-1 EVT-before-BW caught
+PASS T16-1 comp script drift caught
+
+3/3 break-proofs caught
+ALL BREAK-PROOFS CAUGHT

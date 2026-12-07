@@ -1,0 +1,820 @@
+{
+ "theorems": [
+  {
+   "id": "MN-THM-000033",
+   "legacy_id": "fermat-last-theorem",
+   "discipline": "number theory",
+   "title": "Fermat's Last Theorem",
+   "informal_statement": "For every integer exponent n ≥ 3, there are no positive integers a, b, c with aⁿ + bⁿ = cⁿ.",
+   "plain": "Pythagoras found whole-number triples like 3, 4, 5 with 3² + 4² = 5². Fermat claimed in about 1637 that this stops working for every higher power: no positive whole numbers a, b, c satisfy a³ + b³ = c³, or a⁴ + b⁴ = c⁴, or any higher power. Andrew Wiles proved it in 1994–95 (with Richard Taylor), using deep machinery from number theory. In September 2026 Anthropic's Claude agents turned that proof into a computer-checked Lean proof, and Kevin Buzzard independently compiled and verified it. The computers did not discover the proof — they formalised Wiles's proof so a machine could check every step. Exponent 2 does have solutions (3, 4, 5 and infinitely many more); the theorem says exponent 3 and up have none.",
+   "formal_statement": "∀ n ≥ 3, FermatLastTheoremFor n",
+   "definitions": [
+    {
+     "term": "FermatLastTheoremFor n",
+     "definition": "FermatLastTheoremWith ℕ n, where FermatLastTheoremWith R n says: for all a b c in R, if a ≠ 0, b ≠ 0 and c ≠ 0 then a ^ n + b ^ n ≠ c ^ n. In Mathlib: FermatLastTheoremWith (Mathlib/NumberTheory/FLT/Basic.lean:50), FermatLastTheoremFor (:54), FermatLastTheorem (:62), grepped at fc4f59e.",
+     "source_id": "MN-SRC-000086"
+    },
+    {
+     "term": "Frey curve",
+     "definition": "From a hypothetical counterexample aᵖ + bᵖ = cᵖ (p prime ≥ 5), build the elliptic curve y² = x(x − aᵖ)(x + bᵖ). Wiles's proof shows this curve would have to be both modular and non-modular — impossible — so no counterexample exists.",
+     "source_id": "MN-SRC-000088"
+    },
+    {
+     "term": "Modularity",
+     "definition": "An elliptic curve over ℚ is modular if its L-function comes from a weight-2 cusp form. Wiles (with Taylor) proved every semistable elliptic curve over ℚ is modular; Ribet proved a Frey curve cannot be modular. The clash proves FLT.",
+     "source_id": "MN-SRC-000090"
+    }
+   ],
+   "assumptions": "n ≥ 3; a, b, c positive integers (nonzero). Exponent 2 is excluded: Pythagorean triples exist.",
+   "difficulty": "advanced",
+   "level": 4,
+   "author": [
+    "MN-CON-000032",
+    "MN-CON-000033"
+   ],
+   "author_note": "Proposed by Pierre de Fermat c.1637. Proved by Andrew Wiles with Richard Taylor (announced 1993; gap found; completed and published 1995, Annals of Mathematics 141(3)). Formalised in Lean by Anthropic's Claude agents (released 4 Sept 2026), following the Darmon–Diamond–Taylor exposition; independently compiled and verified by Kevin Buzzard (Imperial College London).",
+   "date": "1995",
+   "publication_reference": [
+    "MN-SRC-000090"
+   ],
+   "source_url": [
+    "https://www.anthropic.com/research/formalizing-fermats-last-theorem",
+    "https://github.com/anthropics/fermats-last-theorem"
+   ],
+   "formalisation_status": "formalised_and_verified",
+   "verification_status": "verified",
+   "human_review_status": "unreviewed",
+   "status": "PROVED",
+   "status_sources": [
+    "MN-SRC-000086",
+    "MN-SRC-000087",
+    "MN-SRC-000088",
+    "MN-SRC-000089",
+    "MN-SRC-000090",
+    "MN-SRC-000091",
+    "MN-SRC-000008"
+   ],
+   "status_sources_note": "Status PROVED rests on: Wiles + Taylor–Wiles (Annals 1995, peer-reviewed literature proof); Anthropic's Lean formalisation (4 Sept 2026) with comparator against a Mathlib-only challenge and nanoda second-kernel acceptance; Kevin Buzzard's independent compile + comparator + statement read (4 Sept 2026). The unreleased November 2026 30-hour run is excluded from evidence. MATHNET did not type-check this proof locally; verification is community certification via a separate reproducible process.",
+   "prerequisites": [
+    "MN-THM-000005"
+   ],
+   "dependents": [],
+   "field": "Number theory",
+   "technique_main": "Contradiction via the Frey curve: a counterexample aᵖ + bᵖ = cᵖ (prime p ≥ 5) would give an elliptic curve that is modular by Wiles's modularity theorem yet non-modular by Ribet's level-lowering — impossible. Reduction to prime exponents uses Mathlib's FermatLastTheorem.of_odd_primes; irreducibility by Mazur's Eisenstein-ideal argument (p ≥ 17), descent (p = 5) and Kummer regular primes (p = 7, 11, 13); modularity via Langlands–Tunnell and Taylor–Wiles patching; level lowering via Čerednik–Drinfeld and Mazur–Ribet; S₂(Γ₀(2)) = 0 closes the argument. Recorded as the architecture of the Darmon–Diamond–Taylor route that the Lean formalisation follows.",
+   "badges": [
+    "ai",
+    "repro"
+   ],
+   "badgeLabels": [
+    "AI-assisted proof",
+    "Independently reproduced"
+   ],
+   "checkTag": "lean",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 23: Fermat's Last Theorem admission (WS-J dossier, community-certified formal proof, Sept 2026).",
+     "changes": "Created."
+    }
+   ],
+   "independent_reverification": {
+    "status": "present",
+    "external_party": "Kevin Buzzard (Imperial College London)",
+    "note": "Independent re-verification is machine re-verification: Kevin Buzzard independently compiled the Anthropic codebase and ran comparator on it (4 Sept 2026, 'it checks out'), read the statement himself, and inspected every line that was not a mathematical definition or proof. Anthropic additionally obtained acceptance from the independent nanoda kernel (patched build, patches disclosed; Buzzard did not rerun nanoda). No human has read the 13M-line formalisation through as mathematics; this layer records independent machine checking, not human understanding. MATHNET's collection is therefore still not 'human checked'."
+   },
+   "levels": {
+    "0": {
+     "objectives": [
+      "See why exponent 2 is different: 3² + 4² = 5² works.",
+      "State Fermat's claim for cubes and higher powers in plain words.",
+      "Know who proved it (Wiles, 1994–95) and what the 2026 computer check did and did not do."
+     ],
+     "steps": [
+      {
+       "title": "Pythagoras works",
+       "body": "3² + 4² = 9 + 16 = 25 = 5². Whole-number triples like (3, 4, 5) and (5, 12, 13) are called Pythagorean triples, and there are infinitely many.",
+       "why": "This is the boundary case: exponent 2 has solutions, so Fermat's claim must start at exponent 3."
+      },
+      {
+       "title": "Cubes fail — narrowly",
+       "body": "Try cubes: 6³ + 8³ = 216 + 512 = 728, and 9³ = 729. Off by one! Fermat claimed no triple ever lands exactly, for cubes or any higher power.",
+       "why": "Near misses like 728 vs 729 show why checking examples can never settle the claim — a proof must rule out every triple at once."
+      },
+      {
+       "title": "Wiles proved it; computers checked it",
+       "body": "Andrew Wiles (with Richard Taylor) proved the theorem in 1994–95 with advanced number theory. In 2026, Anthropic's Claude agents rewrote that proof in Lean so a computer could verify every step, and Kevin Buzzard independently re-ran the check.",
+       "why": "The discovery was Wiles's. The 2026 work formalised and machine-checked his proof — a different, and honestly labelled, achievement."
+      }
+     ],
+     "misconceptions": [
+      "'Fermat's little theorem' (about a^(p−1) mod p) is a different theorem despite the similar name — it plays no role in this proof.",
+      "Checking many triples and finding none proves nothing: the claim is about infinitely many triples.",
+      "The computer did not discover the proof in 2026; it formalised Wiles's 1995 proof."
+     ],
+     "provenance": "authored from plain + status sources (Cycle 23 WS-J)"
+    },
+    "1": {
+     "objectives": [
+      "Reduce the theorem to prime exponents and exponent 4.",
+      "Explain the Frey-curve contradiction in outline.",
+      "Read the Lean statement and match it to the plain statement."
+     ],
+     "steps": [
+      {
+       "title": "Only prime exponents matter",
+       "body": "If aⁿ + bⁿ = cⁿ held for some n ≥ 3, it would hold for exponent 4 or for an odd prime divisor p of n (regroup powers: (a^(n/p))ᵖ + …). So it suffices to rule out n = 4 and odd primes p. Mathlib records this as FermatLastTheorem.of_odd_primes plus fermatLastTheoremFour.",
+       "why": "This reduction is where prime factorisation (the fundamental theorem of arithmetic) enters the proof."
+      },
+      {
+       "title": "A counterexample would build an impossible curve",
+       "body": "From aᵖ + bᵖ = cᵖ, build the Frey curve y² = x(x − aᵖ)(x + bᵖ). Wiles's modularity theorem says this curve is modular; Ribet's level-lowering says it cannot be. Contradiction — so the counterexample never existed.",
+       "why": "This is the proof's spine: assume a counterexample, derive two incompatible facts about one curve."
+      },
+      {
+       "title": "The Lean statement",
+       "body": "Mathlib defines FermatLastTheorem as ∀ n ≥ 3, FermatLastTheoremFor n, where FermatLastTheoremFor n says no nonzero naturals satisfy aⁿ + bⁿ = cⁿ. Anthropic's headline theorem fermat_last_theorem states the same with 0 < a, 0 < b, 0 < c, and FinalCheck.lean derives Mathlib's FermatLastTheorem from it.",
+       "why": "Matching the formal statement to the plain one is what comparator + Buzzard's statement read certify."
+      }
+     ],
+     "misconceptions": [
+      "The reduction to primes does not prove the prime cases; it only shows they are the only cases needed.",
+      "'Modular' is a precise property of elliptic curves, not a vague word for 'well-behaved'."
+     ],
+     "provenance": "authored from plain + status sources (Cycle 23 WS-J)"
+    },
+    "2": {
+     "objectives": [
+      "Follow the six-step Darmon–Diamond–Taylor architecture the formalisation implements.",
+      "Identify where irreducibility, modularity lifting and level lowering each enter.",
+      "State the verification evidence and its caveats precisely."
+     ],
+     "steps": [
+      {
+       "title": "Irreducibility (Mazur)",
+       "body": "The mod-p Galois representation of a Frey curve must be irreducible. For p ≥ 17 this is Mazur's Eisenstein-ideal argument; p = 5 by descent; p = 7, 11, 13 by Kummer regular primes (flt-regular) with cyclotomic PID proofs.",
+       "why": "Irreducibility is the hypothesis both modularity lifting and level lowering need."
+      },
+      {
+       "title": "Modularity (Wiles)",
+       "body": "Langlands–Tunnell gives weight-2 modularity mod 3 and mod 5 starting points; two modularity-lifting theorems (Taylor–Wiles patching, Diamond's formulation) lift to characteristic zero; the 3-5 switch connects them. Conclusion: the Frey curve is modular.",
+       "why": "This is Wiles's theorem applied to the Frey curve — the deepest step."
+      },
+      {
+       "title": "Level lowering (Ribet) and the empty space",
+       "body": "Ribet's level-lowering (via Čerednik–Drinfeld and Mazur–Ribet) strips primes from the level until the associated form would live in S₂(Γ₀(2)), which is zero — from Mathlib alone. No such form exists, contradicting modularity.",
+       "why": "Level lowering is what makes the Frey curve non-modular; S₂(Γ₀(2)) = 0 is the final contradiction."
+      },
+      {
+       "title": "Verification",
+       "body": "Anthropic: from-scratch lake build (Lean 4.33.1 / Mathlib v4.33.0, 60,475 modules), comparator vs a Mathlib-only challenge ('Your solution is okay!'), nanoda acceptance (1,052,234 declarations; four disclosed patches). Buzzard: independent compile + comparator + statement read (4 Sept 2026). Axioms: [propext, Classical.choice, Quot.sound]. MATHNET did not type-check this proof locally.",
+       "why": "Two independent parties (Anthropic, Buzzard) plus a second kernel — the separate-reproducible-process limb of Directive v2.0."
+      }
+     ],
+     "misconceptions": [
+      "The formalisation is 'written to be checked rather than read' (repo README) — machine verification is not human comprehension, and MATHNET does not claim otherwise.",
+      "The November 2026 30-hour rerun is unreleased and unchecked; it is excluded from this record's evidence."
+     ],
+     "provenance": "authored from plain + status sources (Cycle 23 WS-J)"
+    }
+   },
+   "challenge_log": {
+    "log_status": "open",
+    "independent_human_reviews": 0,
+    "open_critical_challenges": 0,
+    "entries": []
+   },
+   "computational_checks": {
+    "status": "present",
+    "summary": "Exact bounded searches: no solutions for n=3 (c≤100), n=4 (c≤50), n=5 (c≤30); near miss 6³+8³=728 vs 9³=729; n=2 witnesses mark the boundary.",
+    "detail": "Exact integer arithmetic (Python, 6 Dec 2026). Exhaustive searches with 1≤a≤b<c: n=3, c≤100 — no solutions; n=4, c≤50 — no solutions; n=5, c≤30 — no solutions. Near miss: 6³+8³=728, 9³=729 (difference 1). Wrong-variant exclusions: 3³+4³=91≠125=5³; no solution with n≥3 and a,b,c≤10. Boundary witnesses (n=2 has solutions): (3,4,5), (6,8,10), (5,12,13), (9,12,15), (8,15,17). Modular instance facts: cubes mod 9 ∈ {0,1,8}; fourth powers mod 16 ∈ {0,1}. Contrast: 1729 = 1³+12³ = 9³+10³ (equal sums of two cubes exist without equalling a cube). These checks verify instances only, never the universal statement.",
+    "note": "L5 verifies instances of the statement's shape (bounded searches, near misses, boundary witnesses, wrong-variant exclusions). It does not and cannot prove the universal claim; that rests on L1–L4."
+   }
+  }
+ ],
+ "proofs": [
+  {
+   "id": "MN-PRF-000060",
+   "theorem_id": "MN-THM-000033",
+   "title": "Wiles–Taylor modularity proof (Darmon–Diamond–Taylor route), formalised by Anthropic",
+   "route_class": "main",
+   "proof": [
+    "<p><strong>Step 1 — Reduction to prime exponents.</strong> If aⁿ + bⁿ = cⁿ with n ≥ 3, then either 4 | n or n has an odd prime divisor p, and regrouping powers gives a counterexample for exponent 4 or p. Exponent 4 is excluded by infinite descent (Mathlib: <em>fermatLastTheoremFour</em>). The reduction is Mathlib's <em>FermatLastTheorem.of_odd_primes</em>, resting on prime-divisor existence.</p>",
+    "<p><strong>Step 2 — The Frey package.</strong> Assume aᵖ + bᵖ = cᵖ for an odd prime p ≥ 5. The Frey curve E: y² = x(x − aᵖ)(x + bᵖ) is semistable with discriminant a perfect 2p-th power up to small factors. The formalisation's <em>FreyPackage.no_frey_package</em> (adapted from the Imperial FLT project) packages the properties the rest of the proof consumes.</p>",
+    "<p><strong>Step 3 — Irreducibility (Mazur).</strong> The mod-p Galois representation attached to E is irreducible: for p ≥ 17 by Mazur's Eisenstein-ideal argument; p = 5 by descent; p = 7, 11, 13 by Kummer's regular-prime theory (flt-regular) with cyclotomic PID proofs.</p>",
+    "<p><strong>Step 4 — Modularity (Wiles).</strong> By Langlands–Tunnell, the mod-3 and mod-5 representations are modular in weight 2. Two modularity-lifting theorems — Taylor–Wiles patching in Diamond's formulation — lift modularity to characteristic zero, connected by the 3-5 switch. Hence E is modular.</p>",
+    "<p><strong>Step 5 — Level lowering (Ribet).</strong> Ribet's level-lowering theorem (via Čerednik–Drinfeld uniformisation and Mazur–Ribet) removes every odd prime from the level of the associated weight-2 form, leaving a form of level 2.</p>",
+    "<p><strong>Step 6 — The empty space.</strong> S₂(Γ₀(2)) = 0, proved from Mathlib alone. No nonzero form of level 2 exists, contradicting Step 4. Therefore no counterexample exists. ∎</p>",
+    "<p><em>Provenance note:</em> these six steps record the architecture of the Darmon–Diamond–Taylor (1995) exposition of Wiles's proof, which the Anthropic formalisation follows step by step (repo PROOF-PATH.md names the Lean theorem for each step). The formalisation is, in the repo's words, 'written to be checked rather than read'; the human-readable proof is Wiles's and Darmon–Diamond–Taylor's.</p>"
+   ],
+   "mistakes": "The 1993 announcement contained a gap (in the Euler-system / Kolyvagin–Flach part), found during refereeing; Wiles completed the proof with Taylor via the Taylor–Wiles patching method (1994, published 1995). The formalisation follows the repaired, published route. No mistakes in the formal proof are known; comparator and kernel checks passed.",
+   "technique": "Contradiction (Frey curve: modular by Wiles, non-modular by Ribet), with prime-exponent reduction, Mazur irreducibility, Taylor–Wiles modularity lifting and Ribet level-lowering.",
+   "author": [
+    "MN-CON-000032",
+    "MN-CON-000033"
+   ],
+   "author_note": "Proof by Andrew Wiles with Richard Taylor (1994–95), following the Darmon–Diamond–Taylor (1995) exposition in the formalisation. Formalised by Anthropic's Claude agents under Tianyi Peng's direction (Sept 2026); portions adapted from the Imperial FLT project, flt-regular and Mathlib. Formalisation: Lean 4 formalisation by Anthropic (Claude agents), released 4 Sept 2026: 13M+ lines, 30,300 theorems proved (29,500 used), headline theorem fermat_last_theorem; comparator-verified against a Mathlib-only challenge; nanoda second-kernel acceptance; independently compiled and comparator-checked by Kevin Buzzard. MATHNET did not type-check this proof locally.",
+   "date": "1995",
+   "publication_reference": [
+    "Wiles, A. (1995). Modular elliptic curves and Fermat's Last Theorem. Annals of Mathematics 141(3), 443–551.",
+    "Taylor, R. & Wiles, A. (1995). Ring-theoretic properties of certain Hecke algebras. Annals of Mathematics 141(3), 553–572.",
+    "Darmon, H., Diamond, F. & Taylor, R. (1995). Fermat's Last Theorem. Current Developments in Mathematics 1995, 1–154."
+   ],
+   "source_url": [
+    "https://github.com/anthropics/fermats-last-theorem",
+    "https://www.anthropic.com/research/formalizing-fermats-last-theorem"
+   ],
+   "formalisation": "MN-FML-000042",
+   "verification_status": "verified",
+   "human_review_status": "unreviewed",
+   "status": "PROVED",
+   "evidence": {
+    "established_proof_in_literature": {
+     "value": "present",
+     "evidence_ref": "MN-SRC-000090",
+     "note": "Wiles (Annals 141(3) 1995, 443–551) and Taylor–Wiles (Annals 141(3) 1995, 553–572): peer-reviewed literature proof, refereed over 1993–95 including the gap-and-repair cycle. Darmon–Diamond–Taylor (1995) is the 154pp exposition the formalisation follows."
+    },
+    "peer_reviewed_publication": {
+     "value": "present",
+     "evidence_ref": "MN-SRC-000090",
+     "note": "Annals of Mathematics 1995 (Wiles; Taylor–Wiles)."
+    },
+    "formal_lean_verification": {
+     "value": "present",
+     "evidence_ref": "MN-VRF-000043",
+     "note": "Anthropic repo: from-scratch lake build (Lean 4.33.1 / Mathlib v4.33.0, 60,475 modules), comparator v4.33.0 vs Mathlib-only Challenge.lean ('Your solution is okay!'), nanoda 0.4.13 acceptance (1,052,234 declarations; four disclosed Anthropic patches, none weakening typing rules), FinalCheck #print axioms = [propext, Classical.choice, Quot.sound], FinalCheck derives Mathlib's FermatLastTheorem. Verified via separate reproducible process (Directive v2.0 second limb); MATHNET did not type-check locally."
+    },
+    "independent_reproduction": {
+     "value": "present",
+     "evidence_ref": "MN-SRC-000088",
+     "note": "Kevin Buzzard (Imperial College London) independently compiled the codebase and ran comparator (4 Sept 2026: 'it checks out'), read the statement himself, and inspected every non-definition/non-proof line. Buzzard did not rerun nanoda; the second-kernel evidence is Anthropic's with disclosed patches."
+    },
+    "ai_contribution": {
+     "value": "present",
+     "evidence_ref": "MN-SRC-000086",
+     "note": "Claude agents formalised the proof largely autonomously over 11 days (Anthropic post): ~6B output tokens, internal model 'roughly comparable to Claude Fable 5.1', human input limited to occasional high-level instructions from Tianyi Peng. Formalisation, not discovery: Anthropic contrasts this with RH ('what's novel here is the verification'); Buzzard: the formalisation 'just faithfully follows the early literature'."
+    }
+   },
+   "ai_contribution": {
+    "ai_discovery": {
+     "value": "none",
+     "agent_id": "MN-AGT-000003",
+     "evidence_ref": "MN-SRC-000086",
+     "note": "No AI discovery: the proof is Wiles's (1995). Anthropic states the novelty is the verification, explicitly contrasting with the Riemann Hypothesis work. Recorded honestly as none."
+    },
+    "ai_formalisation": {
+     "value": "evidenced",
+     "agent_id": "MN-AGT-000003",
+     "evidence_ref": "MN-SRC-000086",
+     "note": "Evidenced by Anthropic's primary post and repo: Claude agents wrote the 13M-line Lean formalisation largely autonomously (11 days, Prove2Me platform), with occasional high-level instructions from Tianyi Peng; humans wrote only the goal statement and high-level instructions."
+    },
+    "ai_verification": {
+     "value": "evidenced",
+     "agent_id": "MN-AGT-000003",
+     "evidence_ref": "MN-SRC-000087",
+     "note": "Anthropic ran comparator and nanoda as part of the release (repo README). Independent verification by Kevin Buzzard is human-run machine checking, recorded under independent_reproduction."
+    }
+   },
+   "ancestry_logical": [
+    {
+     "title": "Prime-exponent reduction",
+     "kind": "theorem",
+     "theorem_id": "MN-THM-000005",
+     "desc": "FermatLastTheorem.of_odd_primes reduces to exponent 4 and odd primes via prime-divisor existence (fundamental theorem of arithmetic content)."
+    },
+    {
+     "title": "Proof by contradiction (Frey curve)",
+     "kind": "concept",
+     "concept_id": "c-contra",
+     "desc": "Assume a counterexample; its Frey curve is both modular (Wiles) and non-modular (Ribet)."
+    },
+    {
+     "title": "Prime exponents",
+     "kind": "concept",
+     "concept_id": "c-prime",
+     "desc": "The statement and reduction are formulated over prime exponents."
+    }
+   ],
+   "ancestry_historical": [
+    {
+     "when": "c.1637",
+     "title": "Fermat's marginal note",
+     "desc": "Pierre de Fermat claimed a proof in the margin of his Diophantus; no proof survived."
+    },
+    {
+     "when": "1993–1995",
+     "title": "Wiles's proof",
+     "desc": "Announced 23 June 1993; gap found in refereeing; completed with Richard Taylor (Taylor–Wiles patching); published Annals 1995."
+    },
+    {
+     "when": "4 Sept 2026",
+     "title": "Anthropic formalisation + Buzzard verification",
+     "desc": "Claude agents' 13M-line Lean formalisation released; Kevin Buzzard independently compiled and comparator-checked it the same day."
+    }
+   ],
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 23: Fermat's Last Theorem admission (WS-J dossier, community-certified formal proof, Sept 2026).",
+     "changes": "Created."
+    }
+   ]
+  }
+ ],
+ "formal_proofs": [
+  {
+   "id": "MN-FML-000042",
+   "proof_id": "MN-PRF-000060",
+   "lean_source": "theorem fermat_last_theorem (n: ℕ) (hn: 3 ≤ n) (a b c: ℕ) (ha: 0 < a) (hb: 0 < b) (hc: 0 < c): a ^ n + b ^ n ≠ c ^ n\n\n-- Mathlib statement (fc4f59e): def FermatLastTheorem: Prop:= ∀ n ≥ 3, FermatLastTheoremFor n\n-- FinalCheck.lean derives FermatLastTheorem from fermat_last_theorem and guards #print axioms.",
+   "mathlib_declaration": "FermatLastTheorem",
+   "mathlib_file": "Mathlib/NumberTheory/FLT/Basic.lean",
+   "mathlib_line": 62,
+   "mathlib_line_note": "def FermatLastTheorem: Prop:= ∀ n ≥ 3, FermatLastTheoremFor n (Basic.lean:62 at fc4f59e; FermatLastTheoremFor :54, FermatLastTheoremWith :50). Statement grepped verbatim at the pin; proof targeted Mathlib v4.33.0 (cross-version caveat in certification.boundary).",
+   "declaration_home": "mathlib",
+   "verification_basis": "community_certification",
+   "certification": {
+    "parties": [
+     "Kevin Buzzard, Imperial College London (independent compile + comparator + statement read, 4 Sept 2026)",
+     "Anthropic (comparator + nanoda runs, 4 Sept 2026)"
+    ],
+    "certified_on": "2026-09-04",
+    "statement_declaration": "FermatLastTheorem",
+    "kernels": [
+     "Lean kernel (from-scratch lake build, 60,475 modules)",
+     "nanoda 0.4.13 (independent Rust kernel; four disclosed Anthropic patches — progress output + definitional-equality speedups, none weakening typing rules)"
+    ],
+    "comparator_statement_check": true,
+    "source_urls": [
+     "https://www.anthropic.com/research/formalizing-fermats-last-theorem",
+     "https://github.com/anthropics/fermats-last-theorem",
+     "https://xenaproject.wordpress.com/2026/09/04/flt-anthropic-has-beaten-me-to-it/"
+    ],
+    "criteria": [
+     "1. Statement correct: Mathlib's FermatLastTheorem (Basic.lean:62) grepped at fc4f59e; comparator constants-identical check against Mathlib-only Challenge.lean; FinalCheck.lean derives FermatLastTheorem; Buzzard read the statement himself.",
+     "2. Proof compiles: from-scratch lake build Lean 4.33.1 / Mathlib v4.33.0 (60,475 modules) by Anthropic; independently compiled by Buzzard (96-core/500GB machine provided by Anthropic after his sandboxed attempt ran out of memory).",
+     "3. Proves as stated: comparator v4.33.0 'Your solution is okay!' (Anthropic and Buzzard runs).",
+     "4. Kernel-bug resistance: nanoda 0.4.13 accepted the export (1,052,234 declarations, no errors) with four disclosed patches; Buzzard inspected every non-definition/non-proof line. Buzzard did not rerun nanoda.",
+     "5. Axioms standard only: #print axioms fermat_last_theorem = [propext, Classical.choice, Quot.sound]; no axiom/sorry/native_decide/unsafe/extern/implemented_by/partial def/#eval outside Challenge.lean."
+    ],
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "editions_checked": [
+     "September 2026 release (repo commit shown 6e837e7…; Lean 4.33.1 / Mathlib v4.33.0). The November 2026 30-hour run is unreleased and unchecked — excluded."
+    ],
+    "boundary": "Community certification via separate reproducible process (Directive v2.0 second limb). MATHNET did not type-check this proof locally. Cross-version caveat: proof targeted Mathlib v4.33.0; statement definitions verified verbatim at MATHNET's pin fc4f59e (v4.36.0). Independence rests on Buzzard's compile/comparator/statement read; nanoda evidence is Anthropic's (patched, disclosed)."
+   },
+   "external_proof_url": "https://github.com/anthropics/fermats-last-theorem",
+   "lean_version": "4.33.1 (external)",
+   "mathlib_version": "v4.33.0 (external); statement grepped at v4.36.0 fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+   "dependencies": [
+    "Mathlib/NumberTheory/FLT/Basic.lean (FermatLastTheorem, FermatLastTheoremFor, FermatLastTheoremWith)",
+    "Mathlib/NumberTheory/FLT/Four.lean (fermatLastTheoremFour, FermatLastTheorem.of_odd_primes)"
+   ],
+   "verification_logs": [
+    "MN-VRF-000043"
+   ],
+   "verification_status": "verified",
+   "axioms_used": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "author": [
+    "MN-CON-000032"
+   ],
+   "author_note": "Formalisation by Anthropic's Claude agents under Tianyi Peng's direction; portions adapted from the Imperial FLT project, flt-regular and Mathlib (106 files from the first two).",
+   "date": "2026-09-04",
+   "status": "PROVED",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 23: Fermat's Last Theorem admission (WS-J dossier, community-certified formal proof, Sept 2026).",
+     "changes": "Created."
+    }
+   ]
+  }
+ ],
+ "verification_runs": [
+  {
+   "id": "MN-VRF-000043",
+   "formal_proof_id": "MN-FML-000042",
+   "formal_proof_version": "September 2026 release (Lean 4.33.1 / Mathlib v4.33.0)",
+   "environment": {
+    "lean_toolchain": "4.33.1 — external",
+    "mathlib_rev": "v4.33.0 — external; statement grepped at fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "manifest": "External: Anthropic repo anthropics/fermats-last-theorem (commit shown 6e837e7…); comparator Challenge.lean (Mathlib-only); FinalCheck.lean axiom guard.",
+    "worker": "external-community-certification (Kevin Buzzard, Imperial College London; Anthropic)"
+   },
+   "build_result": "success",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "assumptions": [],
+   "log": "Community certification record (not a MATHNET pipeline run). MATHNET did not type-check this proof locally. Anthropic (4 Sept 2026): from-scratch lake build, Lean 4.33.1 / Mathlib v4.33.0, 60,475 modules, success; comparator v4.33.0 vs Mathlib-only Challenge.lean: 'Your solution is okay!'; nanoda 0.4.13: 'Checked 1052234 declarations with no errors' (four disclosed patches); #print axioms fermat_last_theorem = [propext, Classical.choice, Quot.sound]; FinalCheck derives Mathlib's FermatLastTheorem. Kevin Buzzard (Imperial College London, 4 Sept 2026): independently compiled the codebase and ran comparator — 'it checks out'; read the statement himself; inspected every non-definition/non-proof line. Source logs: Anthropic repo README: build/comparator/nanoda logs and resource figures (5h32m build at 96 jobs, peak 153 GB; comparator ~15h). Buzzard Xena 4 Sept 2026: independent compile + comparator report.",
+   "log_hash": "not recorded as a separate hash — see Anthropic repo README and Buzzard Xena report (4 Sept 2026)",
+   "timestamp": "2026-09-04T00:00:00+00:00",
+   "worker_id": "external-community-certification",
+   "duration_seconds": 0,
+   "status": "FORMALLY VERIFIED",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 23: Fermat's Last Theorem admission (WS-J dossier, community-certified formal proof, Sept 2026).",
+     "changes": "Created."
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "MN-SRC-000086",
+   "type": "other",
+   "title": "Formalizing Fermat's Last Theorem",
+   "authors": [
+    "MN-CON-000032"
+   ],
+   "publication_reference": "Anthropic research post, published 4 September 2026, updated 13 November 2026",
+   "source_url": "https://www.anthropic.com/research/formalizing-fermats-last-theorem",
+   "date": "2026-09-04",
+   "peer_reviewed": "no",
+   "source_party": "Anthropic",
+   "verified_live": true,
+   "supports_theorems": [
+    "MN-THM-000033"
+   ],
+   "source_type": "other",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 23: Fermat's Last Theorem admission (WS-J dossier, community-certified formal proof, Sept 2026).",
+     "changes": "Created."
+    }
+   ],
+   "note": "Primary announcement: Claude agents largely autonomous over 11 days; 13M lines; 30,300 theorems proved, 29,500 used; Darmon–Diamond–Taylor route; internal model 'roughly comparable to Claude Fable 5.1'; comparator confirmed statement matches Mathlib's FLT; standard axioms only."
+  },
+  {
+   "id": "MN-SRC-000087",
+   "type": "other",
+   "title": "anthropics/fermats-last-theorem (repository)",
+   "authors": [
+    "MN-CON-000032"
+   ],
+   "publication_reference": "GitHub repository, created 4 September 2026, Apache-2.0; commit shown 6e837e7…",
+   "source_url": "https://github.com/anthropics/fermats-last-theorem",
+   "date": "2026-09-04",
+   "peer_reviewed": "no",
+   "source_party": "Anthropic",
+   "verified_live": true,
+   "supports_theorems": [
+    "MN-THM-000033"
+   ],
+   "source_type": "other",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 23: Fermat's Last Theorem admission (WS-J dossier, community-certified formal proof, Sept 2026).",
+     "changes": "Created."
+    }
+   ],
+   "note": "README read in full: headline theorem fermat_last_theorem; FinalCheck axiom guard + derivation of Mathlib's FermatLastTheorem; build/comparator/nanoda logs; escape-hatch scan; PROOF-PATH.md step map; 'written to be checked rather than read'."
+  },
+  {
+   "id": "MN-SRC-000088",
+   "type": "other",
+   "title": "FLT: Anthropic has beaten me to it",
+   "authors": [
+    "MN-CON-000032"
+   ],
+   "publication_reference": "Kevin Buzzard, Xena Project blog, 4 September 2026",
+   "source_url": "https://xenaproject.wordpress.com/2026/09/04/flt-anthropic-has-beaten-me-to-it/",
+   "date": "2026-09-04",
+   "peer_reviewed": "no",
+   "source_party": "Kevin Buzzard / Imperial College London",
+   "verified_live": true,
+   "supports_theorems": [
+    "MN-THM-000033"
+   ],
+   "source_type": "other",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 23: Fermat's Last Theorem admission (WS-J dossier, community-certified formal proof, Sept 2026).",
+     "changes": "Created."
+    }
+   ],
+   "note": "Independent verification: 'I've compiled the code base and run comparator on it — it checks out'; route analysis (Darmon–Diamond–Taylor, Langlands–Tunnell, Ribet, Fontaine, Mazur Eisenstein ideal); 'formalization just faithfully follows the early literature'."
+  },
+  {
+   "id": "MN-SRC-000089",
+   "type": "other",
+   "title": "And the proof is checked in Lean",
+   "authors": [
+    "MN-CON-000032"
+   ],
+   "publication_reference": "Kevin Buzzard, Xena Project blog, 12 November 2026",
+   "source_url": "https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/",
+   "date": "2026-11-12",
+   "peer_reviewed": "no",
+   "source_party": "Kevin Buzzard / Imperial College London",
+   "verified_live": true,
+   "supports_theorems": [
+    "MN-THM-000033"
+   ],
+   "source_type": "other",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 23: Fermat's Last Theorem admission (WS-J dossier, community-certified formal proof, Sept 2026).",
+     "changes": "Created."
+    }
+   ],
+   "note": "Four-questions verification framework (statement match / compiles / comparator / multiple kernels); FLT compile circumstances (sandboxed attempt, Anthropic 96-core/500GB machine)."
+  },
+  {
+   "id": "MN-SRC-000090",
+   "type": "paper",
+   "title": "Wiles (1995) + Taylor–Wiles (1995), Annals of Mathematics 141",
+   "authors": [
+    "MN-CON-000032",
+    "MN-CON-000033"
+   ],
+   "publication_reference": "Wikipedia bibliography: Wiles, Annals 141(3) 1995, 443–551; Taylor–Wiles, Annals 141(3) 1995, 553–572; submitted 24 Oct 1994; announced 23 June 1993",
+   "source_url": "https://en.wikipedia.org/wiki/Wiles%27s_proof_of_Fermat%27s_Last_Theorem",
+   "date": "1995",
+   "peer_reviewed": "yes",
+   "source_party": "Wikipedia community (literature record)",
+   "verified_live": true,
+   "supports_theorems": [
+    "MN-THM-000033"
+   ],
+   "source_type": "peer_reviewed_journal",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 23: Fermat's Last Theorem admission (WS-J dossier, community-certified formal proof, Sept 2026).",
+     "changes": "Created."
+    }
+   ],
+   "note": "Peer-reviewed literature proof record (L1). The Annals papers themselves are the L1 source; this page is the opened bibliographic record."
+  },
+  {
+   "id": "MN-SRC-000091",
+   "type": "other",
+   "title": "Fermat's Last Theorem Lean formalization audit (Papex)",
+   "authors": [],
+   "publication_reference": "Papex audit, sources checked 12 November 2026 (drafted with Claude — weighed accordingly)",
+   "source_url": "https://papex.org/blog/fermats-last-theorem-lean-formalization-ai-agents",
+   "date": "2026-11-12",
+   "peer_reviewed": "no",
+   "source_party": "Papex",
+   "verified_live": true,
+   "supports_theorems": [
+    "MN-THM-000033"
+   ],
+   "source_type": "other",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 23: Fermat's Last Theorem admission (WS-J dossier, community-certified formal proof, Sept 2026).",
+     "changes": "Created."
+    }
+   ],
+   "note": "Secondary audit: September proof 29,511 theorems; Buzzard's statement read + non-proof-line inspection; repo metadata 'self-assessed'; November 30-hour run unreleased/unchecked (excluded from evidence)."
+  }
+ ],
+ "contributors": [
+  {
+   "id": "MN-CON-000032",
+   "name": "Andrew Wiles",
+   "role": [
+    "author"
+   ],
+   "affiliation": "University of Oxford (formerly Princeton); proof published Annals of Mathematics 1995",
+   "source_url": "https://en.wikipedia.org/wiki/Wiles%27s_proof_of_Fermat%27s_Last_Theorem",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 23: Fermat's Last Theorem admission (WS-J dossier, community-certified formal proof, Sept 2026).",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-CON-000033",
+   "name": "Richard Taylor",
+   "role": [
+    "author"
+   ],
+   "affiliation": "Stanford University (formerly Harvard); Taylor–Wiles patching, Annals 1995",
+   "source_url": "https://en.wikipedia.org/wiki/Wiles%27s_proof_of_Fermat%27s_Last_Theorem",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 23: Fermat's Last Theorem admission (WS-J dossier, community-certified formal proof, Sept 2026).",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-CON-000034",
+   "name": "Tianyi Peng",
+   "role": [
+    "formalisation"
+   ],
+   "affiliation": "Anthropic / Columbia University; directed the Claude-agent formalisation (high-level instructions)",
+   "source_url": "https://www.anthropic.com/research/formalizing-fermats-last-theorem",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 23: Fermat's Last Theorem admission (WS-J dossier, community-certified formal proof, Sept 2026).",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-CON-000035",
+   "name": "Kevin Buzzard",
+   "role": [
+    "verifier"
+   ],
+   "affiliation": "Imperial College London; independent compile + comparator + statement read, 4 Sept 2026",
+   "source_url": "https://xenaproject.wordpress.com/2026/09/04/flt-anthropic-has-beaten-me-to-it/",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 23: Fermat's Last Theorem admission (WS-J dossier, community-certified formal proof, Sept 2026).",
+     "changes": "Created."
+    }
+   ]
+  }
+ ],
+ "ai_agents": [
+  {
+   "id": "MN-AGT-000003",
+   "system_name": "Claude",
+   "version": "internal Anthropic model 'roughly comparable to Claude Fable 5.1' (Anthropic post, Sept 2026)",
+   "provider": "Anthropic",
+   "capabilities_recorded": {
+    "ai_discovery": "none for FLT — formalisation of Wiles's 1995 proof; Anthropic: 'what's novel here is the verification'",
+    "ai_formalisation": "evidenced — 13M-line Lean formalisation, largely autonomous over 11 days (Prove2Me platform, ~6B output tokens)",
+    "ai_verification": "evidenced — comparator + nanoda runs in the release"
+   },
+   "first_seen": "2026-09-04",
+   "last_seen": "2026-09-04",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 23: Fermat's Last Theorem admission (WS-J dossier, community-certified formal proof, Sept 2026).",
+     "changes": "Created."
+    }
+   ]
+  }
+ ],
+ "dependencies": [
+  {
+   "id": "MN-DEP-000076",
+   "from_id": "MN-THM-000033",
+   "from_kind": "theorem",
+   "to_id": "MN-THM-000005",
+   "to_kind": "theorem",
+   "relationship": "depends_on",
+   "date_established": "2026 (formal proof); classical reduction",
+   "author": "MN-AGT-000001",
+   "source": "MN-SRC-000087",
+   "confidence": "traced",
+   "notes": "THEOREM-TO-THEOREM EDGE. The prime-exponent reduction (Mathlib FermatLastTheorem.of_odd_primes + Nat.four_dvd_or_exists_odd_prime_and_dvd_of_two_lt) rests on prime-divisor existence — fundamental theorem of arithmetic content. Statement-level traced; FTA is not a lemma inside the modularity core. prerequisites [MN-THM-000005] mirrors this edge; fta.dependents must gain MN-THM-000033 at staging.",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 23: Fermat's Last Theorem admission (WS-J dossier, community-certified formal proof, Sept 2026).",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-DEP-000077",
+   "from_id": "MN-THM-000033",
+   "from_kind": "theorem",
+   "to_id": "c-contra",
+   "to_kind": "concept",
+   "relationship": "proves_using",
+   "date_established": "1995 (Wiles)",
+   "author": "MN-AGT-000001",
+   "source": "MN-SRC-000090",
+   "confidence": "traced",
+   "notes": "Assume a counterexample aᵖ + bᵖ = cᵖ; its Frey curve is modular (Wiles) and non-modular (Ribet) — contradiction. The proof's spine.",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 23: Fermat's Last Theorem admission (WS-J dossier, community-certified formal proof, Sept 2026).",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-DEP-000078",
+   "from_id": "MN-THM-000033",
+   "from_kind": "theorem",
+   "to_id": "c-prime",
+   "to_kind": "concept",
+   "relationship": "uses_definition",
+   "date_established": "c.1637 / 1995",
+   "author": "MN-AGT-000001",
+   "source": "MN-SRC-000086",
+   "confidence": "traced",
+   "notes": "Statement and reduction are formulated over prime exponents (odd primes p ≥ 5 after reduction).",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 23: Fermat's Last Theorem admission (WS-J dossier, community-certified formal proof, Sept 2026).",
+     "changes": "Created."
+    }
+   ]
+  }
+ ],
+ "_ws_j_notes": {
+  "dossier": "cycle23-work/ws-j/landmark-dossiers.md §1 (FLT: ADMIT, passes every checklist item cleanly).",
+  "comp_run_entry": {
+   "MN-THM-000033": {
+    "status": "present",
+    "summary": "Exact bounded searches: no solutions for n=3 (c≤100), n=4 (c≤50), n=5 (c≤30); near miss 6³+8³=728 vs 9³=729; n=2 witnesses mark the boundary.",
+    "detail": "Exact integer arithmetic (Python, 6 Dec 2026). Exhaustive searches with 1≤a≤b<c: n=3, c≤100 — no solutions; n=4, c≤50 — no solutions; n=5, c≤30 — no solutions. Near miss: 6³+8³=728, 9³=729 (difference 1). Wrong-variant exclusions: 3³+4³=91≠125=5³; no solution with n≥3 and a,b,c≤10. Boundary witnesses (n=2 has solutions): (3,4,5), (6,8,10), (5,12,13), (9,12,15), (8,15,17). Modular instance facts: cubes mod 9 ∈ {0,1,8}; fourth powers mod 16 ∈ {0,1}. Contrast: 1729 = 1³+12³ = 9³+10³. Instances only, never the universal statement.",
+    "note": "Coordinator: add this entry to comp-checks-run.json via the pinned comp script (recompute, do not transcribe) and re-pin T16."
+   }
+  },
+  "staging_fixes_required": [
+   "F1 comp-run FLT entry (recompute via pinned script) + T16 re-pin",
+   "F2 TECHNIQUE_BUCKET[fermat-last-theorem]=Contradiction (Modular/Algebraic defensible alternative — coordinator to confirm)",
+   "F3 stage counts/scope 32→34 (with Poincaré) + fta.dependents gains MN-THM-000033 (prerequisite symmetry)",
+   "F4 L2 note override for community_certification (structured proof labelled as Darmon–Diamond–Taylor literature route)",
+   "F5 contributor role 'formalisation' (MN-CON-000032) is a new role value, as WS-I's 'proposer'/'verifier' were — coordinator to confirm vocabulary",
+   "F6 AI agent MN-AGT-000003 (Claude ~Fable 5.1, FLT) vs WS-I's MN-AGT-000002 (Claude internal, RH): keep separate (different disclosed versions) or merge with version-note update — coordinator-owned"
+  ],
+  "level3_authored": {
+   "objectives": [
+    "Explain why level lowering needs S₂(Γ₀(2)) = 0 and why that closes the proof.",
+    "Distinguish the three verification acts (build, comparator, second kernel) and who performed each.",
+    "State what would falsify this record (a comparator mismatch, a nonstandard axiom, a statement drift at the pin)."
+   ],
+   "steps": [
+    {
+     "title": "Why level 2 is fatal",
+     "body": "Ribet lowering strips odd primes from the level one at a time; the Frey curve's discriminant is a 2p-th power, so every odd prime can be removed. What remains would be a weight-2 cusp form of level 2 — and S₂(Γ₀(2)) = 0 says the space is empty.",
+     "why": "The contradiction is between 'a form exists' (modularity) and 'the space is empty' (level lowering + S₂(Γ₀(2)) = 0)."
+    },
+    {
+     "title": "Three checks, three different failure modes",
+     "body": "The build catches broken proofs; comparator catches statement drift (proving the wrong theorem); a second kernel (nanoda) catches kernel bugs. Buzzard repeated build + comparator independently; nanoda is Anthropic's run with disclosed patches.",
+     "why": "Each check guards a different way a formal proof can lie; the record states who ran which."
+    }
+   ],
+   "misconceptions": [
+    "Comparator does not check the proof's mathematics — it checks that the proved statement is the intended one, with permitted axioms."
+   ],
+   "provenance": "authored (Cycle 23 WS-J); held in notes because the model renders levels 0–2 in-record — coordinator may promote to a levels['3'] key if the schema grows."
+  },
+  "level4_generator_needs": "Level 4 render must show: Mathlib FermatLastTheorem statement (formal_statement + definitions with Basic.lean:50/54/62), headline theorem snippet (FML lean_source), certification record (FML certification: parties/criteria/kernels/axioms/comparator), external proof URL, and the boundary 'MATHNET did not type-check this proof locally'. Generator already surfaces basis/certification/externalProofUrl from the FML record.",
+  "rejected_edges": "FLT → Fermat's Little Theorem (MN-THM-000008) REJECTED: name kinship only; Little concerns a^(p−1) mod p and plays no logical role in FLT. FLT → Bezout (000007) / CRT (000018) REJECTED: no traced use in the recorded architecture (ambient algebra only).",
+  "strength_projection": "L1 20 + L2 15 + L3 25 + L4 20 + L5 10 + L6 5 = 95, depth 6/6, Established. With Poincaré (94, 5/6): Established 34, mean strength 2605/34 = 76.62 → 77, mean depth 170/34 = 5.0, L4 3/34."
+ }
+}

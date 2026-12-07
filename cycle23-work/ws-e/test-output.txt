@@ -1,0 +1,125 @@
+glossary entries: 121
+model-example FAILURES: 0
+referenced theorem ids: 26 unresolved: []
+render bytes: 87455
+ contains 'Reveal answer': True
+ contains 'data-learn-goto': True
+ contains 'human checked': True
+ contains 'Pin proof tree': True
+ contains 'Filter.Tendsto': True
+ contains 'IsMaxOn': True
+ 'human checked' occurrences: 1
+  ctx:  MATHNET awaits independent external replay — this is why we do not label the collection “human checked” yet.</td></tr><tr><td>L5 
+ token 'NQE' in render: False | in module src: False
+ token '8.7' in render: False | in module src: False
+ token 'Jensen' in render: False | in module src: False
+ token 'billions of examples' in render: False | in module src: False
+ token '$' in render: False | in module src: False
+ hardcode probe ' 26': 0
+ hardcode probe ' 31': 0
+ hardcode probe ' 39': 1
+
+coverage (primary scope): distinct non-ASCII: 100
+ '—' U+2014 x443 ALLOWLIST
+ '−' U+2212 x425 KEY
+ '²' U+00B2 x207 KEY
+ '→' U+2192 x159 KEY
+ '×' U+00D7 x150 KEY
+ '∈' U+2208 x138 KEY
+ '≡' U+2261 x131 KEY
+ '‖' U+2016 x124 KEY
+ '√' U+221A x120 KEY
+ '≤' U+2264 x98 KEY
+ '·' U+00B7 x97 KEY
+ '…' U+2026 x86 KEY
+ 'ⁿ' U+207F x84 KEY
+ 'ₙ' U+2099 x74 KEY
+ '∎' U+220E x73 KEY
+ '≥' U+2265 x67 KEY
+ '₁' U+2081 x63 KEY
+ 'ℝ' U+211D x61 KEY
+ '∣' U+2223 x58 KEY
+ '₀' U+2080 x55 KEY
+ 'ₖ' U+2096 x53 KEY
+ 'ℚ' U+211A x49 KEY
+ 'ℕ' U+2115 x46 KEY
+ 'φ' U+03C6 x46 KEY
+ '₂' U+2082 x43 KEY
+ '°' U+00B0 x39 KEY
+ '≠' U+2260 x35 KEY
+ 'é' U+00E9 x34 ALLOWLIST
+ '∀' U+2200 x31 KEY
+ 'ᵢ' U+1D62 x30 KEY
+ '⟨' U+27E8 x29 KEY
+ '⟩' U+27E9 x29 KEY
+ '∉' U+2209 x28 KEY
+ 'ℤ' U+2124 x26 KEY
+ '⁻' U+207B x24 KEY
+ 'ᵏ' U+1D4F x24 KEY
+ '±' U+00B1 x23 KEY
+ '–' U+2013 x22 ALLOWLIST
+ '¹' U+00B9 x21 KEY
+ '⊆' U+2286 x20 KEY
+ '′' U+2032 x20 KEY
+ 'Σ' U+03A3 x16 KEY
+ 'ⱼ' U+2C7C x14 KEY
+ 'α' U+03B1 x14 KEY
+ '∃' U+2203 x13 KEY
+ 'ε' U+03B5 x13 KEY
+ '∏' U+220F x13 KEY
+ 'δ' U+03B4 x12 KEY
+ '₃' U+2083 x11 KEY
+ '⟹' U+27F9 x10 KEY
+ '“' U+201C x10 ALLOWLIST
+ '”' U+201D x10 ALLOWLIST
+ '⋯' U+22EF x10 KEY
+ '⁴' U+2074 x9 KEY
+ '∑' U+2211 x8 KEY
+ '³' U+00B3 x8 KEY
+ '⁰' U+2070 x7 KEY
+ '∞' U+221E x7 KEY
+ '≢' U+2262 x7 KEY
+ '∤' U+2224 x6 KEY
+ 'β' U+03B2 x6 KEY
+ '∧' U+2227 x6 KEY
+ '⇒' U+21D2 x6 KEY
+ '⁺' U+207A x5 KEY
+ '✓' U+2713 x4 KEY
+ '∅' U+2205 x4 KEY
+ 'π' U+03C0 x4 KEY
+ '𝒟' U+1D49F x4 KEY
+ '÷' U+00F7 x3 KEY
+ 'ₛ' U+209B x3 KEY
+ '¬' U+00AC x3 KEY
+ '∩' U+2229 x3 KEY
+ '≃' U+2243 x3 KEY
+ '₋' U+208B x3 KEY
+ '≈' U+2248 x3 KEY
+ '⋃' U+22C3 x3 KEY
+ '∖' U+2216 x3 KEY
+ '⊄' U+2284 x3 KEY
+ '∘' U+2218 x3 KEY
+ '∫' U+222B x3 KEY
+ '↔' U+2194 x2 KEY
+ 'ᵣ' U+1D63 x2 KEY
+ '₌' U+208C x2 KEY
+ '⟺' U+27FA x2 KEY
+ 'ˣ' U+02E3 x2 KEY
+ '∨' U+2228 x1 KEY
+ '⁶' U+2076 x1 KEY
+ '≅' U+2245 x1 KEY
+ '₊' U+208A x1 KEY
+ '↦' U+21A6 x1 KEY
+ '⁹' U+2079 x1 KEY
+ 'θ' U+03B8 x1 KEY
+ '§' U+00A7 x1 ALLOWLIST
+ '⊊' U+228A x1 KEY
+ '⋂' U+22C2 x1 KEY
+ 'γ' U+03B3 x1 KEY
+ '½' U+00BD x1 KEY
+ '⌈' U+2308 x1 KEY
+ '⌉' U+2309 x1 KEY
+ 'ₘ' U+2098 x1 KEY
+UNCOVERED: []
+lean-source symbols uncovered: []
+exercise arithmetic: OK

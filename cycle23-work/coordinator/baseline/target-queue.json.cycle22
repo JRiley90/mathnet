@@ -1,0 +1,26 @@
+[
+ {
+  "rank": 1,
+  "title": "Irrationality of √p (prime p)",
+  "statement": "For every prime p, √p is irrational; more generally √n is irrational for every non-square n.",
+  "candidate_declaration": "Nat.Prime.irrational_sqrt (Mathlib/NumberTheory/Real/Irrational.lean:137) and irrational_sqrt_of_multiplicity_odd (:91) — verified at fc4f59e",
+  "unlocks": {
+   "paths": [
+    "Path A enrichment (Cycle 21, per Gemini Part 2(d))"
+   ],
+   "edges": "Generalises MN-THM-000002 via MN-PRF-000006's valuation route; dependent edge sqrt-p → FTA (MN-THM-000005)"
+  },
+  "wave": "3"
+ },
+ {
+  "rank": 2,
+  "title": "Euclid VI.31 (similarity proof of Pythagoras)",
+  "statement": "In a right-angled triangle, the figure on the hypotenuse equals the sum of the similar figures on the other two sides (the Book VI similarity generalisation of I.47).",
+  "candidate_declaration": "candidate unverified — no similar-triangles Pythagoras declaration found by grep at fc4f59e; closest formal relatives are the angle/right-angle forms already admitted (MN-FML-000004/000005)",
+  "unlocks": {
+   "paths": [],
+   "edges": "Would model the Book VI similarity dependency currently flagged unmodelled in MN-PRF-000012's ancestry; edge pythagoras → VI.31"
+  },
+  "wave": "5"
+ }
+]

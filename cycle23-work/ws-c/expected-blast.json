@@ -1,0 +1,247 @@
+{
+ "probes": {
+  "bezout": {
+   "affectedCount": 10,
+   "affectedFields": [
+    "Algebra & series",
+    "Number theory"
+   ],
+   "affectedSet": {
+    "crt": 1,
+    "euclid-lemma": 1,
+    "euler": 1,
+    "fermat": 2,
+    "fermat-last-theorem": 3,
+    "fta": 2,
+    "rational-root": 2,
+    "sqrt-p": 2,
+    "sqrt2": 3,
+    "wilson": 1
+   },
+   "direct": [
+    "crt",
+    "euclid-lemma",
+    "euler",
+    "wilson"
+   ],
+   "directCount": 4,
+   "indirect": [
+    "fermat",
+    "fermat-last-theorem",
+    "fta",
+    "rational-root",
+    "sqrt-p",
+    "sqrt2"
+   ],
+   "indirectCount": 6,
+   "root": "bezout",
+   "rootKind": "theorem",
+   "survivingCount": 23,
+   "totalTheorems": 34
+  },
+  "c-contra": {
+   "affectedCount": 23,
+   "affectedFields": [
+    "Algebra & series",
+    "Analysis",
+    "Combinatorics",
+    "Number theory",
+    "Set theory & logic"
+   ],
+   "affectedSet": {
+    "archimedean": 1,
+    "bezout": 3,
+    "bolzano-weierstrass": 2,
+    "cantor": 1,
+    "crt": 4,
+    "division-algorithm": 2,
+    "euclid-lemma": 4,
+    "euler": 4,
+    "evt": 3,
+    "fermat": 5,
+    "fermat-last-theorem": 1,
+    "fta": 5,
+    "ivt": 2,
+    "mvt": 4,
+    "pigeonhole": 1,
+    "primes": 1,
+    "rational-root": 5,
+    "riemann-hypothesis": 1,
+    "rolle": 3,
+    "sqrt-p": 1,
+    "sqrt2": 1,
+    "well-ordering": 1,
+    "wilson": 4
+   },
+   "direct": [
+    "archimedean",
+    "cantor",
+    "fermat-last-theorem",
+    "pigeonhole",
+    "primes",
+    "riemann-hypothesis",
+    "sqrt-p",
+    "sqrt2",
+    "well-ordering"
+   ],
+   "directCount": 9,
+   "indirect": [
+    "bezout",
+    "bolzano-weierstrass",
+    "crt",
+    "division-algorithm",
+    "euclid-lemma",
+    "euler",
+    "evt",
+    "fermat",
+    "fta",
+    "ivt",
+    "mvt",
+    "rational-root",
+    "rolle",
+    "wilson"
+   ],
+   "indirectCount": 14,
+   "root": "c-contra",
+   "rootKind": "concept",
+   "survivingCount": 11,
+   "totalTheorems": 34
+  },
+  "c-div": {
+   "affectedCount": 14,
+   "affectedFields": [
+    "Algebra & series",
+    "Number theory"
+   ],
+   "affectedSet": {
+    "bezout": 1,
+    "crt": 1,
+    "division-algorithm": 1,
+    "euclid-lemma": 2,
+    "euler": 1,
+    "fermat": 1,
+    "fermat-last-theorem": 2,
+    "fta": 1,
+    "primes": 1,
+    "rational-root": 1,
+    "riemann-hypothesis": 2,
+    "sqrt-p": 1,
+    "sqrt2": 1,
+    "wilson": 1
+   },
+   "direct": [
+    "bezout",
+    "crt",
+    "division-algorithm",
+    "euler",
+    "fermat",
+    "fta",
+    "primes",
+    "rational-root",
+    "sqrt-p",
+    "sqrt2",
+    "wilson"
+   ],
+   "directCount": 11,
+   "indirect": [
+    "euclid-lemma",
+    "fermat-last-theorem",
+    "riemann-hypothesis"
+   ],
+   "indirectCount": 3,
+   "root": "c-div",
+   "rootKind": "concept",
+   "survivingCount": 20,
+   "totalTheorems": 34
+  },
+  "cantor": {
+   "affectedCount": 0,
+   "affectedFields": [],
+   "affectedSet": {},
+   "direct": [],
+   "directCount": 0,
+   "indirect": [],
+   "indirectCount": 0,
+   "root": "cantor",
+   "rootKind": "theorem",
+   "survivingCount": 33,
+   "totalTheorems": 34
+  },
+  "completeness": {
+   "affectedCount": 7,
+   "affectedFields": [
+    "Analysis"
+   ],
+   "affectedSet": {
+    "archimedean": 1,
+    "bolzano-weierstrass": 1,
+    "evt": 1,
+    "ivt": 1,
+    "mvt": 2,
+    "rolle": 1,
+    "squeeze": 1
+   },
+   "direct": [
+    "archimedean",
+    "bolzano-weierstrass",
+    "evt",
+    "ivt",
+    "rolle",
+    "squeeze"
+   ],
+   "directCount": 6,
+   "indirect": [
+    "mvt"
+   ],
+   "indirectCount": 1,
+   "root": "completeness",
+   "rootKind": "theorem",
+   "survivingCount": 26,
+   "totalTheorems": 34
+  },
+  "well-ordering": {
+   "affectedCount": 12,
+   "affectedFields": [
+    "Algebra & series",
+    "Number theory"
+   ],
+   "affectedSet": {
+    "bezout": 2,
+    "crt": 3,
+    "division-algorithm": 1,
+    "euclid-lemma": 3,
+    "euler": 3,
+    "fermat": 4,
+    "fermat-last-theorem": 5,
+    "fta": 4,
+    "rational-root": 4,
+    "sqrt-p": 1,
+    "sqrt2": 5,
+    "wilson": 3
+   },
+   "direct": [
+    "division-algorithm",
+    "sqrt-p"
+   ],
+   "directCount": 2,
+   "indirect": [
+    "bezout",
+    "crt",
+    "euclid-lemma",
+    "euler",
+    "fermat",
+    "fermat-last-theorem",
+    "fta",
+    "rational-root",
+    "sqrt2",
+    "wilson"
+   ],
+   "indirectCount": 10,
+   "root": "well-ordering",
+   "rootKind": "theorem",
+   "survivingCount": 21,
+   "totalTheorems": 34
+  }
+ },
+ "unknownRoot": null
+}

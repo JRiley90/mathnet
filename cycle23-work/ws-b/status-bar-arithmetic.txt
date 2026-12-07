@@ -1,0 +1,44 @@
+Cycle 23 status-bar arithmetic (WS-B independent check, 6 Dec 2026)
+
+Method: JSON-only re-derivation from model/mathnet-model-v1.json +
+model/comp-checks-run.json replicating model/evidence_layers.py
+derive_layers / evidence_strength / layer_depth / collection_stats
+logic (L1 20, L2 15, L3 25, L4 20, L5 10, L6 5+5; L5
+not_applicable renormalises round_half_up(earned/90*100);
+depth counts present layers). No workspace code imported.
+
+Current collection (26 theorems), verified per theorem:
+- 25 theorems (all except MN-THM-000013 Cantor):
+  L1 present, L2 present, L3 present, L4 absent, L5 pass,
+  L6 open 0 challenges 0 reviews -> depth 5, strength
+  20+15+25+10+5 = 75.
+- MN-THM-000013 Cantor: L1/L2/L3/L6 present, L4 absent,
+  L5 not_applicable (allowlisted) -> depth 4, earned 65,
+  strength round_half_up(65/90*100) = round_half_up(72.22) = 72.
+- Depth sum = 25*5 + 4 = 129. Mean depth 129/26 = 4.9615.
+- Strength sum = 25*75 + 72 = 1947.
+  Mean strength round_half_up(1947/26) = round_half_up(74.88) = 75.
+Task figures 129 / 1947 CONFIRMED.
+
+Cycle 23 projection — each new theorem admitted with
+L1/L2/L3/L5 present, L4 absent, L6 open 0 reviews:
+depth 5, strength 75 per theorem.
+
+Case A, all 5 admitted (31 theorems):
+- Depth sum = 129 + 5*5 = 154. Mean 154/31 = 4.9677 -> 5.0 (1dp).
+- Strength sum = 1947 + 5*75 = 2322. Mean 2322/31 = 74.903
+  -> round_half_up = 75.
+- Status bar: Established 31, mean depth 5.0 of 6,
+  mean strength 75/100. (Task figures confirmed.)
+
+Case B, EVT deferred (30 theorems, MN-THM-000027..30 only):
+- Depth sum = 129 + 4*5 = 149. Mean 149/30 = 4.9667 -> 5.0 (1dp).
+- Strength sum = 1947 + 4*75 = 2247. Mean 2247/30 = 74.9
+  -> round_half_up = 75.
+- Status bar unchanged at display precision: 5.0 of 6, 75/100.
+
+Established gate (L1+L2+L3 present, 0 open challenges) is met
+by construction in both cases, assuming WS-A records carry
+L1 (>=2 source parties) and L2 (>=2 steps, mistakes,
+ancestry) as in prior cycles — WS-B does not own those
+records; coordinator confirms at merge.

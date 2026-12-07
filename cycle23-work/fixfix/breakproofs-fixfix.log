@@ -1,0 +1,22 @@
+PASS baseline R27 passes
+PASS baseline R28a passes
+PASS baseline R28b passes
+PASS baseline R28c passes
+PASS baseline R28d passes
+PASS R28a-1 caveat removal caught
+PASS R28a-2 EDGES tamper caught
+PASS R28a-3 collapse-all removal caught
+PASS R28b-1 false verified flag caught
+PASS R28b-2 dropped route caught
+PASS R28c-1 dangling Learn link caught
+PASS R28c-2 affirmative human-checked caught
+PASS R28c-3 uncovered symbol caught
+PASS R28d-1 confirmed example caught
+PASS R28d-2 rogue attestation caught
+PASS R27-1 clusterChange removal caught
+PASS T18b-1 EVT-before-BW caught
+PASS T16-1 comp script drift caught
+PASS T6a-1 cross-proof evidence_ref caught
+
+19/19 break-proofs caught
+ALL BREAK-PROOFS CAUGHT

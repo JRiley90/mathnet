@@ -1,0 +1,303 @@
+{
+ "_ws_j_notes": {
+  "purpose": "Queue additions from WS-J landmark dossiers (6 Dec 2026). Shape mirrors model/target-queue.json ({rank,title,statement,candidate_declaration,unlocks{paths,edges},wave}) plus verification_status + gate + notes per parent task.",
+  "rank_note": "Ranks 101–118 are landmark-local, chosen to avoid collision with target-queue ranks 1–2 and WS-G candidate-queue ranks; coordinator to renumber on merge.",
+  "verification_status_vocabulary": [
+   "community-verified",
+   "self-reviewed",
+   "claimed-contested",
+   "claimed-unverified"
+  ],
+  "dossier": "cycle23-work/ws-j/landmark-dossiers.md"
+ },
+ "entries": [
+  {
+   "rank": 101,
+   "title": "Fermat's Last Theorem",
+   "statement": "For every integer n ≥ 3, there are no positive integers a, b, c with aⁿ + bⁿ = cⁿ.",
+   "candidate_declaration": "FermatLastTheorem (Mathlib/NumberTheory/FLT/Basic.lean:62 at fc4f59e) — proved by Anthropic fermat_last_theorem (FinalCheck derives FermatLastTheorem); comparator vs Mathlib-only challenge",
+   "unlocks": {
+    "paths": [
+     "Cycle 23 landmark admission"
+    ],
+    "edges": "depends_on FTA (MN-THM-000005); proves_using c-contra; uses_definition c-prime. Fermat's Little (000008) rejected — name kinship only."
+   },
+   "wave": "landmark",
+   "verification_status": "community-verified",
+   "gate": "ADMITTED Cycle 23 — records proposed in proposed-records-flt.json (MN-THM-000033). No further gate.",
+   "notes": "Wiles–Taylor 1995; Anthropic/Claude formalisation 4 Sept 2026; Buzzard independent compile + comparator. November 30h run excluded (unreleased)."
+  },
+  {
+   "rank": 102,
+   "title": "Poincaré Conjecture (3D)",
+   "statement": "Every closed simply connected 3-manifold is homeomorphic to S³.",
+   "candidate_declaration": "SimplyConnectedSpace.nonempty_homeomorph_sphere_three (Wanted/Geometry/Manifold/PoincareConjecture.lean:32 at fc4f59e) — proved by Qin et al. endpoint + FrenzyMath comparator targets",
+   "unlocks": {
+    "paths": [
+     "Cycle 23 landmark admission"
+    ],
+    "edges": "No edges (zero-edge judgement, dossier §2.6)."
+   },
+   "wave": "landmark",
+   "verification_status": "community-verified",
+   "gate": "ADMITTED Cycle 23 — records proposed in proposed-records-poincare.json (MN-THM-000034). Staging needs T20 Wanted-home acceptance + L5 allowlist entry.",
+   "notes": "Perelman 2002–03; two independent formalisations Sept–Oct 2026; Bhattacharjee rebuild 10 Oct 2026. L4 fallback: 72/4-6, still Established."
+  },
+  {
+   "rank": 103,
+   "title": "Smooth 4D Poincaré Conjecture (disproof claim)",
+   "statement": "Claimed: there exists a smooth homotopy 4-sphere not diffeomorphic to S⁴ (smooth 4D Poincaré is false).",
+   "candidate_declaration": "No Mathlib statement home for the negation (smooth Prop exists: ContinuousMap.HomotopyEquiv.NonemptyDiffeomorphSphere, Mathlib/Geometry/Manifold/PoincareConjecture.lean:41 — comment: open for n=4). OpenAI Lean target = negation of smooth 4D Poincaré only.",
+   "unlocks": {
+    "paths": [
+     "Future landmark review"
+    ],
+    "edges": "None. NEVER merge with MN-THM-000034 (3D)."
+   },
+   "wave": "landmark",
+   "verification_status": "claimed-unverified",
+   "gate": "Independent verification: Lean/Comparator were not run before publication (per OpenAI PR); Nature 5 Dec 2026 'yet to be independently verified'. Gate: successful independent build + comparator vs the Mathlib smooth-Poincaré Prop negation + named-topologist review of the six manuscripts' alignment with the Lean route (Khovanov vs monopole).",
+   "notes": "OpenAI 4 Dec 2026, six manuscripts (lead: exotic four-spheres via Khovanov homology, 177pp) + seventh Lean route (monopole). Kim Morrison public Lean check in progress at cutoff."
+  },
+  {
+   "rank": 104,
+   "title": "Weil Conjectures",
+   "statement": "For a smooth projective variety over 𝔽_q: zeta function rational; functional equation; Frobenius eigenvalues |α| = q^{j/2} (Deligne); Betti numbers from characteristic polynomials.",
+   "candidate_declaration": "No Mathlib declaration at fc4f59e (grep empty). LeanEval weil_conjectures (Junyan Xu, Mathlib-only defs) — accepted solution formal-arithmetic-geometry/weil-conjectures (10 Nov 2026, Comparator CI passed); Axiom: LeanEval.AlgebraicGeometry.WeilConjectures.weil_conjectures + Weil.satisfiesWeilEstimate etc.",
+   "unlocks": {
+    "paths": [
+     "Cycle 24 landmark admission"
+    ],
+    "edges": "Would depend on finite-field/zeta concepts (new glossary: finite field, zeta function, Frobenius eigenvalues, Betti numbers)."
+   },
+   "wave": "landmark",
+   "verification_status": "community-verified",
+   "gate": "Statement-home / T20 remedy: (1) upstream Mathlib Weil-conjectures definition + comparator against it (preferred), or (2) T20 guard extension for comparator-checked external statements. Verification gate already met (LeanEval acceptance, two independent formal proofs).",
+   "notes": "Deligne 1974. Axiom's own formalisation self-assessed (build blocked in Honesty audit); community verification rests on the independent accepted solution. Projected strength 95/6-6 with L5 point-count spec."
+  },
+  {
+   "rank": 105,
+   "title": "Navier–Stokes: Forced Blow-Up (Clay C/D)",
+   "statement": "Claimed: smooth finite-energy initial data (fluid at rest) + smooth force produce a finite-time singularity on ℝ³ and 𝕋³ (Fefferman C and D).",
+   "candidate_declaration": "No Mathlib declaration at fc4f59e (grep empty). OpenAI Lean encoding of C/D in project definitions (no vetted home).",
+   "unlocks": {
+    "paths": [
+     "Future landmark review"
+    ],
+    "edges": "None until fidelity established."
+   },
+   "wave": "landmark",
+   "verification_status": "claimed-unverified",
+   "gate": "Independent statement-fidelity audit by named PDE experts (Lean definitions of solution/smooth/decay/energy vs Fefferman conditions (1)–(11) incl. errata) + comparator vs independently written Fefferman-faithful challenge + human-readable account reconciled with the Lean (informalisation) or journal peer review.",
+   "notes": "OpenAI 8 Sept 2026. Encoded statements rebuild (Buzzard compile, kernel arena, Lean+nanoda reproduction) but Bastounis–Circelli–Hansen (arXiv:2610.08144) prove Lean≠NL translation; Clay 'apparently settled' 11 Sept 2026, register Active, no prize. NL↔Lean correspondence contested. Constantin–Ignatova–Vicol: method does not extend to analytic force / A/B."
+  },
+  {
+   "rank": 106,
+   "title": "Navier–Stokes: Unforced Blow-Up (negates A/B)",
+   "statement": "Claimed: unforced finite-time blowup on ℝ³ and 𝕋³ from a backward discretely self-similar profile (rate (T−t)^{−1/4} in Ḣ¹).",
+   "candidate_declaration": "No Mathlib declaration at fc4f59e. Alpöge–Buckmaster Lean proves conditional implications only (profile ⇒ BreakdownOnSpace/Torus; certificate-in-formal-sense ⇒ weak profile).",
+   "unlocks": {
+    "paths": [
+     "Future landmark review"
+    ],
+    "edges": "If verified, would settle A/B negatively (smoothness false)."
+   },
+   "wave": "landmark",
+   "verification_status": "claimed-unverified",
+   "gate": "Publish the numerical certificate matching hash 3f7a335b84b6c7631742cacc5343dfcd11cf72f5221ff79b2b9268790b4b22c5 + independent 128-bit interval-arithmetic verification + rebuilt patched package + comparator vs Fefferman-faithful A/B-negation challenge + expert review.",
+   "notes": "Alpöge–Buckmaster 20 Nov 2026. Certificate not public; correctness not confirmed. 2 Dec 2026 outside checker passed six statement comparisons on patched revision — still conditional. Smoothness A/B remains OPEN unless this verifies."
+  },
+  {
+   "rank": 107,
+   "title": "Yang–Mills Existence (Clay, Jaffe–Witten standard)",
+   "statement": "For any compact simple gauge group G, a non-trivial quantum Yang–Mills theory exists on ℝ⁴ (Wightman-strength axioms) — mass gap Δ > 0 separately open.",
+   "candidate_declaration": "No Mathlib declaration at fc4f59e (grep empty). OpenAI JointExistence (ChallengeSpec.lean:186–188, yang-mills-group/OpenAI-YM-20261028): subsequential-limit existence, weaker than Jaffe–Witten.",
+   "unlocks": {
+    "paths": [
+     "Future landmark review"
+    ],
+    "edges": "None until fidelity resolved."
+   },
+   "wave": "landmark",
+   "verification_status": "claimed-contested",
+   "gate": "Resolution of the statement-fidelity dispute: community/Clay acceptance that the adopted criterion + additional properties meet Jaffe–Witten, OR strengthened construction (unique infinite-volume limit; nontriviality excluding generalized free fields; contact-term control; all-orders perturbative agreement) + external-kernel replay + released informal proof/human understanding. Full problem additionally requires mass gap Δ > 0 (no current claim).",
+   "notes": "OpenAI 26 Oct 2026 (mass gap out of scope). Gross group 10 Nov 2026 verified the encoding under a weaker criterion (subsequential limit, no vacuum characterisation; no external kernel; 'do not claim to fully understand'). Woit + Nielsen (seven structural reasons) contest Clay-standard fidelity. Clay: Unsolved."
+  },
+  {
+   "rank": 108,
+   "title": "Faltings's Theorem (Mordell Conjecture)",
+   "statement": "A curve of genus ≥ 2 over a number field has finitely many rational points.",
+   "candidate_declaration": "Axiom formalisation (~89k lines; Vojta/Bombieri route; announced 12 Nov 2026). No Mathlib declaration verified at pin.",
+   "unlocks": {
+    "paths": [
+     "Axiom verification wave"
+    ],
+    "edges": "Number theory; would need curve/rational-point glossary."
+   },
+   "wave": "landmark",
+   "verification_status": "self-reviewed",
+   "gate": "LeanEval Comparator acceptance against an outsider-written statement, OR independent rebuild + statement-definition audit by a named party. (Axiom self-assessed; no LeanEval acceptance; no independent build on record as of 1 Dec 2026.)",
+   "notes": "Faltings 1983. Rests on Axiom Stacks library."
+  },
+  {
+   "rank": 109,
+   "title": "Ramanujan τ Conjecture",
+   "statement": "|τ(p)| ≤ 2p^{11/2} for Ramanujan's tau function (weight-12 case of Deligne's Weil bound).",
+   "candidate_declaration": "Axiom formalisation (~111k lines; Eichler–Selberg + Weil II; 29 Nov 2026 release).",
+   "unlocks": {
+    "paths": [
+     "Axiom verification wave"
+    ],
+    "edges": "Depends on Weil conjectures (rank 104) once admitted."
+   },
+   "wave": "landmark",
+   "verification_status": "self-reviewed",
+   "gate": "LeanEval Comparator acceptance against an outsider-written statement, OR independent rebuild + statement-definition audit by a named party. (Axiom self-assessed; no LeanEval acceptance; no independent build on record as of 1 Dec 2026.)",
+   "notes": "Deligne 1974 via Weil. 29 Nov release also included conditional ERH (assumed three published theorems) — ERH itself is NOT among the eleven and stays unproved."
+  },
+  {
+   "rank": 110,
+   "title": "Weyl Bound for Dirichlet L-Functions",
+   "statement": "Petrow–Young Weyl-strength subconvexity bound for Dirichlet L-functions.",
+   "candidate_declaration": "Axiom formalisation (~338k lines).",
+   "unlocks": {
+    "paths": [
+     "Axiom verification wave"
+    ],
+    "edges": "Number theory (analytic)."
+   },
+   "wave": "landmark",
+   "verification_status": "self-reviewed",
+   "gate": "LeanEval Comparator acceptance against an outsider-written statement, OR independent rebuild + statement-definition audit by a named party. (Axiom self-assessed; no LeanEval acceptance; no independent build on record as of 1 Dec 2026.)",
+   "notes": "Petrow–Young, Annals 2020."
+  },
+  {
+   "rank": 111,
+   "title": "Topological Reconstruction of Varieties",
+   "statement": "Kollár–Lieblich–Olsson–Sawin Theorem 1.4.3: varieties reconstructible from topological data.",
+   "candidate_declaration": "Axiom formalisation (~304k lines).",
+   "unlocks": {
+    "paths": [
+     "Axiom verification wave"
+    ],
+    "edges": "Geometry/algebraic geometry."
+   },
+   "wave": "landmark",
+   "verification_status": "self-reviewed",
+   "gate": "LeanEval Comparator acceptance against an outsider-written statement, OR independent rebuild + statement-definition audit by a named party. (Axiom self-assessed; no LeanEval acceptance; no independent build on record as of 1 Dec 2026.)",
+   "notes": "Kollár–Lieblich–Olsson–Sawin 2020."
+  },
+  {
+   "rank": 112,
+   "title": "Chowla + Twin Primes over 𝔽_q[T]",
+   "statement": "Function-field Chowla conjecture and twin primes over 𝔽_q[T].",
+   "candidate_declaration": "Axiom formalisation (~74k lines).",
+   "unlocks": {
+    "paths": [
+     "Axiom verification wave"
+    ],
+    "edges": "Number theory (function fields). Integer twin primes remain OPEN — never present this as settling them."
+   },
+   "wave": "landmark",
+   "verification_status": "self-reviewed",
+   "gate": "LeanEval Comparator acceptance against an outsider-written statement, OR independent rebuild + statement-definition audit by a named party. (Axiom self-assessed; no LeanEval acceptance; no independent build on record as of 1 Dec 2026.)",
+   "notes": "Sawin–Shusterman, Annals 2022."
+  },
+  {
+   "rank": 113,
+   "title": "Absolute Profinite Rigidity of PSL(2,ℤ[ω])",
+   "statement": "PSL(2,ℤ[ω]) is determined by its profinite completion.",
+   "candidate_declaration": "Axiom formalisation (~531k lines).",
+   "unlocks": {
+    "paths": [
+     "Axiom verification wave"
+    ],
+    "edges": "Group theory."
+   },
+   "wave": "landmark",
+   "verification_status": "self-reviewed",
+   "gate": "LeanEval Comparator acceptance against an outsider-written statement, OR independent rebuild + statement-definition audit by a named party. (Axiom self-assessed; no LeanEval acceptance; no independent build on record as of 1 Dec 2026.)",
+   "notes": "Bridson–McReynolds–Reid–Spitler, Annals 2020."
+  },
+  {
+   "rank": 114,
+   "title": "5-Transitive Groups",
+   "statement": "Classification consequence: 5-transitive groups are Sₙ/Aₙ (n≥5) or Mathieu groups.",
+   "candidate_declaration": "Axiom formalisation (~33k lines; rests on Axiom classification).",
+   "unlocks": {
+    "paths": [
+     "Axiom verification wave"
+    ],
+    "edges": "Group theory; depends on classification (rank 118) once verified."
+   },
+   "wave": "landmark",
+   "verification_status": "self-reviewed",
+   "gate": "Named human audit of the Tau Ceti sporadic-group definitions (per Buzzard 12 Nov 2026) + independent rebuild. (Axiom self-assessed; statement correctness currently rests on Axiom's own code proving it.)",
+   "notes": "Classification consequence (also in hypothesis form)."
+  },
+  {
+   "rank": 115,
+   "title": "Nikolov–Segal Theorem",
+   "statement": "Finitely generated profinite groups have bounded generation properties (Nikolov–Segal).",
+   "candidate_declaration": "Axiom formalisation (~145k lines; rests on Axiom classification).",
+   "unlocks": {
+    "paths": [
+     "Axiom verification wave"
+    ],
+    "edges": "Group theory."
+   },
+   "wave": "landmark",
+   "verification_status": "self-reviewed",
+   "gate": "Named human audit of the Tau Ceti sporadic-group definitions (per Buzzard 12 Nov 2026) + independent rebuild. (Axiom self-assessed; statement correctness currently rests on Axiom's own code proving it.)",
+   "notes": "Nikolov–Segal, Annals 2007."
+  },
+  {
+   "rank": 116,
+   "title": "Ore Conjecture",
+   "statement": "Every element of a finite nonabelian simple group is a commutator.",
+   "candidate_declaration": "Axiom formalisation (~1.5M lines, largest; rests on Axiom classification).",
+   "unlocks": {
+    "paths": [
+     "Axiom verification wave"
+    ],
+    "edges": "Group theory."
+   },
+   "wave": "landmark",
+   "verification_status": "self-reviewed",
+   "gate": "Named human audit of the Tau Ceti sporadic-group definitions (per Buzzard 12 Nov 2026) + independent rebuild. (Axiom self-assessed; statement correctness currently rests on Axiom's own code proving it.)",
+   "notes": "Liebeck–O'Brien–Shalev–Tiep 2010."
+  },
+  {
+   "rank": 117,
+   "title": "Schreier Conjecture",
+   "statement": "Outer automorphism groups of finite simple groups are solvable.",
+   "candidate_declaration": "Axiom formalisation (45 new lines; classification consequence).",
+   "unlocks": {
+    "paths": [
+     "Axiom verification wave"
+    ],
+    "edges": "Group theory."
+   },
+   "wave": "landmark",
+   "verification_status": "self-reviewed",
+   "gate": "Named human audit of the Tau Ceti sporadic-group definitions (per Buzzard 12 Nov 2026) + independent rebuild. (Axiom self-assessed; statement correctness currently rests on Axiom's own code proving it.)",
+   "notes": "Classification consequence (also in hypothesis form)."
+  },
+  {
+   "rank": 118,
+   "title": "Classification of Finite Simple Groups",
+   "statement": "Every finite simple group is cyclic, alternating, of Lie type, or one of 26 sporadics.",
+   "candidate_declaration": "Axiom classification formalisation (announced 26 Oct 2026, 'first complete computer-checked proof', README 'sorry-free'; Tau Ceti definitions ~5,600 crucial lines, 900+ files, 250K+ lines imported).",
+   "unlocks": {
+    "paths": [
+     "Axiom verification wave"
+    ],
+    "edges": "Underlying library claim for ranks 114–117."
+   },
+   "wave": "landmark",
+   "verification_status": "self-reviewed",
+   "gate": "Named human audit of the Tau Ceti sporadic-group definitions (per Buzzard 12 Nov 2026) + independent rebuild. (Axiom self-assessed; statement correctness currently rests on Axiom's own code proving it.)",
+   "notes": "1955–2004 (many authors). Buzzard: no human known to have carefully checked Tau Ceti sporadic definitions."
+  }
+ ]
+}

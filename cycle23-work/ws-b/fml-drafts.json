@@ -1,0 +1,306 @@
+[
+ {
+  "id": "MN-FML-000031",
+  "proof_id": "MN-PRF-000049",
+  "lean_source": "example {p : ℕ} (hp : Nat.Prime p) : Irrational (√p) := hp.irrational_sqrt",
+  "mathlib_declaration": "Nat.Prime.irrational_sqrt",
+  "mathlib_file": "Mathlib/NumberTheory/Real/Irrational.lean",
+  "mathlib_line": 135,
+  "mathlib_line_note": "Statement: theorem Nat.Prime.irrational_sqrt {p : ℕ} (hp : Nat.Prime p) : Irrational (√p), proved from irrational_sqrt_natCast_iff (same file, line 127) and Nat.Prime.not_isSquare. √ is Real.sqrt (prefix notation, Mathlib/Analysis/Real/Sqrt.lean:116), so √p is Real.sqrt ↑p. The √2 case MN-FML-000002 (irrational_sqrt_two, line 139) is proved from this declaration at p=2; this record is the general prime form.",
+  "lean_version": "4.36.0",
+  "mathlib_version": "v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)",
+  "dependencies": [
+   "Mathlib v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)"
+  ],
+  "verification_logs": [
+   "MN-VRF-000032"
+  ],
+  "verification_status": "verified",
+  "axioms_used": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "author": [
+   "MN-AGT-000001"
+  ],
+  "author_note": "Formalisation written by a Muse AI subagent (Banzai) as an application of the named Mathlib declaration — translation of an existing result, not a discovery. axioms_used is PROVISIONAL (full standard set) in this WS-B draft and is corrected to the Cycle 23 pipeline run's actual values by the mint step; lean_source is the canonical text WS-A/coordinator must adopt verbatim (WS-A bundle not yet present when WS-B drafted, 6 Dec 2026). proof_id is provisional pending WS-A proof records.",
+  "date": "2026-12-06",
+  "status": "FORMALLY VERIFIED",
+  "revision_history": [
+   {
+    "version": 1,
+    "date": "2026-12-06",
+    "by": "MN-AGT-000001",
+    "reason": "Cycle 23: admitted with Irrationality of √p (MN-THM-000027) — exact application of Nat.Prime.irrational_sqrt.",
+    "changes": "Created."
+   }
+  ]
+ },
+ {
+  "id": "MN-FML-000032",
+  "proof_id": "MN-PRF-000051",
+  "lean_source": "example {f f' : ℝ → ℝ} {a b : ℝ} (hab : a < b)\n    (hfc : ContinuousOn f (Set.Icc a b)) (hfI : f a = f b)\n    (hff' : ∀ x ∈ Set.Ioo a b, HasDerivAt f (f' x) x) :\n    ∃ c ∈ Set.Ioo a b, f' c = 0 :=\n  exists_hasDerivAt_eq_zero hab hfc hfI hff'",
+  "mathlib_declaration": "exists_hasDerivAt_eq_zero",
+  "mathlib_file": "Mathlib/Analysis/Calculus/LocalExtr/Rolle.lean",
+  "mathlib_line": 54,
+  "mathlib_line_note": "Statement: theorem exists_hasDerivAt_eq_zero (hab : a < b) (hfc : ContinuousOn f (Icc a b)) (hfI : f a = f b) (hff' : ∀ x ∈ Ioo a b, HasDerivAt f (f' x) x) : ∃ c ∈ Ioo a b, f' c = 0, with variables {f f' : ℝ → ℝ} {a b l : ℝ} (doc comment: \"**Rolle's Theorem** `HasDerivAt` version\"). Primary declaration: it matches the classical differentiability statement. Companion deriv form exists_deriv_eq_zero (same file, line 61) is MN-FML-000033 with its own example. The primed limit forms (lines 69, 80) are not used.",
+  "lean_version": "4.36.0",
+  "mathlib_version": "v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)",
+  "dependencies": [
+   "Mathlib v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)"
+  ],
+  "verification_logs": [
+   "MN-VRF-000033"
+  ],
+  "verification_status": "verified",
+  "axioms_used": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "author": [
+   "MN-AGT-000001"
+  ],
+  "author_note": "Formalisation written by a Muse AI subagent (Banzai) as an application of the named Mathlib declaration — translation of an existing result, not a discovery. axioms_used is PROVISIONAL (full standard set) in this WS-B draft and is corrected to the Cycle 23 pipeline run's actual values by the mint step; lean_source is the canonical text WS-A/coordinator must adopt verbatim (WS-A bundle not yet present when WS-B drafted, 6 Dec 2026). proof_id is provisional pending WS-A proof records.",
+  "date": "2026-12-06",
+  "status": "FORMALLY VERIFIED",
+  "revision_history": [
+   {
+    "version": 1,
+    "date": "2026-12-06",
+    "by": "MN-AGT-000001",
+    "reason": "Cycle 23: admitted with Rolle's Theorem (MN-THM-000028) — HasDerivAt primary form — exact application of exists_hasDerivAt_eq_zero.",
+    "changes": "Created."
+   }
+  ]
+ },
+ {
+  "id": "MN-FML-000033",
+  "proof_id": "MN-PRF-000051",
+  "lean_source": "example {f : ℝ → ℝ} {a b : ℝ} (hab : a < b)\n    (hfc : ContinuousOn f (Set.Icc a b)) (hfI : f a = f b) :\n    ∃ c ∈ Set.Ioo a b, deriv f c = 0 :=\n  exists_deriv_eq_zero hab hfc hfI",
+  "mathlib_declaration": "exists_deriv_eq_zero",
+  "mathlib_file": "Mathlib/Analysis/Calculus/LocalExtr/Rolle.lean",
+  "mathlib_line": 61,
+  "mathlib_line_note": "Statement: theorem exists_deriv_eq_zero (hab : a < b) (hfc : ContinuousOn f (Icc a b)) (hfI : f a = f b) : ∃ c ∈ Ioo a b, deriv f c = 0 (doc comment: \"**Rolle's Theorem** `deriv` version\"). Companion declaration: no differentiability hypothesis is needed because deriv is 0 at non-differentiable points; the classical content is carried by the HasDerivAt primary MN-FML-000032. This record formalises Mathlib's deriv statement as stated, with its own example.",
+  "lean_version": "4.36.0",
+  "mathlib_version": "v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)",
+  "dependencies": [
+   "Mathlib v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)"
+  ],
+  "verification_logs": [
+   "MN-VRF-000034"
+  ],
+  "verification_status": "verified",
+  "axioms_used": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "author": [
+   "MN-AGT-000001"
+  ],
+  "author_note": "Formalisation written by a Muse AI subagent (Banzai) as an application of the named Mathlib declaration — translation of an existing result, not a discovery. axioms_used is PROVISIONAL (full standard set) in this WS-B draft and is corrected to the Cycle 23 pipeline run's actual values by the mint step; lean_source is the canonical text WS-A/coordinator must adopt verbatim (WS-A bundle not yet present when WS-B drafted, 6 Dec 2026). proof_id is provisional pending WS-A proof records.",
+  "date": "2026-12-06",
+  "status": "FORMALLY VERIFIED",
+  "revision_history": [
+   {
+    "version": 1,
+    "date": "2026-12-06",
+    "by": "MN-AGT-000001",
+    "reason": "Cycle 23: admitted with Rolle's Theorem (MN-THM-000028) — deriv companion form — exact application of exists_deriv_eq_zero.",
+    "changes": "Created."
+   }
+  ]
+ },
+ {
+  "id": "MN-FML-000034",
+  "proof_id": "MN-PRF-000053",
+  "lean_source": "example {f f' : ℝ → ℝ} {a b : ℝ} (hab : a < b)\n    (hfc : ContinuousOn f (Set.Icc a b))\n    (hff' : ∀ x ∈ Set.Ioo a b, HasDerivAt f (f' x) x) :\n    ∃ c ∈ Set.Ioo a b, f' c = (f b - f a) / (b - a) :=\n  exists_hasDerivAt_eq_slope f f' hab hfc hff'",
+  "mathlib_declaration": "exists_hasDerivAt_eq_slope",
+  "mathlib_file": "Mathlib/Analysis/Calculus/Deriv/MeanValue.lean",
+  "mathlib_line": 124,
+  "mathlib_line_note": "Statement: theorem exists_hasDerivAt_eq_slope : ∃ c ∈ Ioo a b, f' c = (f b - f a) / (b - a), with variables (f f' : ℝ → ℝ) {a b : ℝ} (hab : a < b) (hfc : ContinuousOn f (Icc a b)) (hff' : ∀ x ∈ Ioo a b, HasDerivAt f (f' x) x) via include hab hfc hff' (doc comment: \"Lagrange's Mean Value Theorem, `HasDerivAt` version\"). Primary declaration. Companion deriv form exists_deriv_eq_slope (same file, line 154) is MN-FML-000035. The slope-notation form (line 160) and Cauchy ratio forms are not used.",
+  "lean_version": "4.36.0",
+  "mathlib_version": "v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)",
+  "dependencies": [
+   "Mathlib v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)"
+  ],
+  "verification_logs": [
+   "MN-VRF-000035"
+  ],
+  "verification_status": "verified",
+  "axioms_used": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "author": [
+   "MN-AGT-000001"
+  ],
+  "author_note": "Formalisation written by a Muse AI subagent (Banzai) as an application of the named Mathlib declaration — translation of an existing result, not a discovery. axioms_used is PROVISIONAL (full standard set) in this WS-B draft and is corrected to the Cycle 23 pipeline run's actual values by the mint step; lean_source is the canonical text WS-A/coordinator must adopt verbatim (WS-A bundle not yet present when WS-B drafted, 6 Dec 2026). proof_id is provisional pending WS-A proof records.",
+  "date": "2026-12-06",
+  "status": "FORMALLY VERIFIED",
+  "revision_history": [
+   {
+    "version": 1,
+    "date": "2026-12-06",
+    "by": "MN-AGT-000001",
+    "reason": "Cycle 23: admitted with Mean Value Theorem (MN-THM-000029) — HasDerivAt primary form — exact application of exists_hasDerivAt_eq_slope.",
+    "changes": "Created."
+   }
+  ]
+ },
+ {
+  "id": "MN-FML-000035",
+  "proof_id": "MN-PRF-000053",
+  "lean_source": "example {f : ℝ → ℝ} {a b : ℝ} (hab : a < b)\n    (hfc : ContinuousOn f (Set.Icc a b))\n    (hfd : DifferentiableOn ℝ f (Set.Ioo a b)) :\n    ∃ c ∈ Set.Ioo a b, deriv f c = (f b - f a) / (b - a) :=\n  exists_deriv_eq_slope f hab hfc hfd",
+  "mathlib_declaration": "exists_deriv_eq_slope",
+  "mathlib_file": "Mathlib/Analysis/Calculus/Deriv/MeanValue.lean",
+  "mathlib_line": 154,
+  "mathlib_line_note": "Statement: theorem exists_deriv_eq_slope : ∃ c ∈ Ioo a b, deriv f c = (f b - f a) / (b - a), via include hab hfc hfd with (hfd : DifferentiableOn ℝ f (Ioo a b)) (doc comment: \"Lagrange's **Mean Value Theorem**, `deriv` version\"). Companion declaration to MN-FML-000034, with its own example.",
+  "lean_version": "4.36.0",
+  "mathlib_version": "v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)",
+  "dependencies": [
+   "Mathlib v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)"
+  ],
+  "verification_logs": [
+   "MN-VRF-000036"
+  ],
+  "verification_status": "verified",
+  "axioms_used": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "author": [
+   "MN-AGT-000001"
+  ],
+  "author_note": "Formalisation written by a Muse AI subagent (Banzai) as an application of the named Mathlib declaration — translation of an existing result, not a discovery. axioms_used is PROVISIONAL (full standard set) in this WS-B draft and is corrected to the Cycle 23 pipeline run's actual values by the mint step; lean_source is the canonical text WS-A/coordinator must adopt verbatim (WS-A bundle not yet present when WS-B drafted, 6 Dec 2026). proof_id is provisional pending WS-A proof records.",
+  "date": "2026-12-06",
+  "status": "FORMALLY VERIFIED",
+  "revision_history": [
+   {
+    "version": 1,
+    "date": "2026-12-06",
+    "by": "MN-AGT-000001",
+    "reason": "Cycle 23: admitted with Mean Value Theorem (MN-THM-000029) — deriv companion form — exact application of exists_deriv_eq_slope.",
+    "changes": "Created."
+   }
+  ]
+ },
+ {
+  "id": "MN-FML-000036",
+  "proof_id": "MN-PRF-000055",
+  "lean_source": "example {f g h : ℕ → ℝ} {a : ℝ}\n    (hg : Filter.Tendsto g Filter.atTop (nhds a))\n    (hh : Filter.Tendsto h Filter.atTop (nhds a))\n    (hgf : ∀ n, g n ≤ f n) (hfh : ∀ n, f n ≤ h n) :\n    Filter.Tendsto f Filter.atTop (nhds a) :=\n  tendsto_of_tendsto_of_tendsto_of_le_of_le hg hh hgf hfh",
+  "mathlib_declaration": "tendsto_of_tendsto_of_tendsto_of_le_of_le",
+  "mathlib_file": "Mathlib/Topology/Order/Basic.lean",
+  "mathlib_line": 231,
+  "mathlib_line_note": "Statement: theorem tendsto_of_tendsto_of_tendsto_of_le_of_le [OrderTopology α] {f g h : β → α} {b : Filter β} {a : α} (hg : Tendsto g b (𝓝 a)) (hh : Tendsto h b (𝓝 a)) (hgf : g ≤ f) (hfh : f ≤ h) : Tendsto f b (𝓝 a) (doc comment: \"**Squeeze theorem** (also known as **sandwich theorem**). This version assumes that inequalities hold everywhere.\"). The example instantiates α=ℝ, β=ℕ, b=Filter.atTop and writes the Pi-order hypotheses g ≤ f, f ≤ h as ∀ n, g n ≤ f n / ∀ n, f n ≤ h n (same terms by the Pi order definition). The Eventually form (same file, line 220) is not used.",
+  "lean_version": "4.36.0",
+  "mathlib_version": "v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)",
+  "dependencies": [
+   "Mathlib v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)"
+  ],
+  "verification_logs": [
+   "MN-VRF-000037"
+  ],
+  "verification_status": "verified",
+  "axioms_used": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "author": [
+   "MN-AGT-000001"
+  ],
+  "author_note": "Formalisation written by a Muse AI subagent (Banzai) as an application of the named Mathlib declaration — translation of an existing result, not a discovery. axioms_used is PROVISIONAL (full standard set) in this WS-B draft and is corrected to the Cycle 23 pipeline run's actual values by the mint step; lean_source is the canonical text WS-A/coordinator must adopt verbatim (WS-A bundle not yet present when WS-B drafted, 6 Dec 2026). proof_id is provisional pending WS-A proof records.",
+  "date": "2026-12-06",
+  "status": "FORMALLY VERIFIED",
+  "revision_history": [
+   {
+    "version": 1,
+    "date": "2026-12-06",
+    "by": "MN-AGT-000001",
+    "reason": "Cycle 23: admitted with Squeeze Theorem (MN-THM-000030) — exact application of tendsto_of_tendsto_of_tendsto_of_le_of_le.",
+    "changes": "Created."
+   }
+  ]
+ },
+ {
+  "id": "MN-FML-000037",
+  "proof_id": "MN-PRF-000057",
+  "lean_source": "example {a b : ℝ} (hab : a ≤ b) {f : ℝ → ℝ}\n    (hf : ContinuousOn f (Set.Icc a b)) :\n    (∃ x ∈ Set.Icc a b, IsMaxOn f (Set.Icc a b) x) ∧\n      (∃ x ∈ Set.Icc a b, IsMinOn f (Set.Icc a b) x) :=\n  ⟨isCompact_Icc.exists_isMaxOn (Set.nonempty_Icc.mpr hab) hf,\n    isCompact_Icc.exists_isMinOn (Set.nonempty_Icc.mpr hab) hf⟩",
+  "mathlib_declaration": "IsCompact.exists_isMaxOn",
+  "mathlib_file": "Mathlib/Topology/Order/Compact.lean",
+  "mathlib_line": 273,
+  "mathlib_line_note": "Statement: theorem IsCompact.exists_isMaxOn [ClosedIciTopology α] {s : Set β} (hs : IsCompact s) (ne_s : s.Nonempty) {f : β → α} (hf : ContinuousOn f s) : ∃ x ∈ s, IsMaxOn f s x (doc comment: \"The **extreme value theorem**: a continuous function realizes its maximum on a compact set.\"). Maximum half; the example states maximum ∧ minimum as one conjunction with IsCompact.exists_isMinOn (same file, line 255; MN-FML-000038), instantiating s=Set.Icc a b at ℝ via isCompact_Icc and Set.nonempty_Icc. This record carries the conjunction example so the derived Level 4 shows the full statement.",
+  "lean_version": "4.36.0",
+  "mathlib_version": "v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)",
+  "dependencies": [
+   "Mathlib v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)"
+  ],
+  "verification_logs": [
+   "MN-VRF-000038"
+  ],
+  "verification_status": "verified",
+  "axioms_used": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "author": [
+   "MN-AGT-000001"
+  ],
+  "author_note": "Formalisation written by a Muse AI subagent (Banzai) as an application of the named Mathlib declaration — translation of an existing result, not a discovery. axioms_used is PROVISIONAL (full standard set) in this WS-B draft and is corrected to the Cycle 23 pipeline run's actual values by the mint step; lean_source is the canonical text WS-A/coordinator must adopt verbatim (WS-A bundle not yet present when WS-B drafted, 6 Dec 2026). proof_id is provisional pending WS-A proof records.",
+  "date": "2026-12-06",
+  "status": "FORMALLY VERIFIED",
+  "revision_history": [
+   {
+    "version": 1,
+    "date": "2026-12-06",
+    "by": "MN-AGT-000001",
+    "reason": "Cycle 23: admitted with Extreme Value Theorem (MN-THM-000031) — maximum half (conjunction example also proves the minimum half, MN-FML-000038) — exact application of IsCompact.exists_isMaxOn.",
+    "changes": "Created."
+   }
+  ]
+ },
+ {
+  "id": "MN-FML-000038",
+  "proof_id": "MN-PRF-000057",
+  "lean_source": "example {a b : ℝ} (hab : a ≤ b) {f : ℝ → ℝ}\n    (hf : ContinuousOn f (Set.Icc a b)) :\n    (∃ x ∈ Set.Icc a b, IsMaxOn f (Set.Icc a b) x) ∧\n      (∃ x ∈ Set.Icc a b, IsMinOn f (Set.Icc a b) x) :=\n  ⟨isCompact_Icc.exists_isMaxOn (Set.nonempty_Icc.mpr hab) hf,\n    isCompact_Icc.exists_isMinOn (Set.nonempty_Icc.mpr hab) hf⟩",
+  "mathlib_declaration": "IsCompact.exists_isMinOn",
+  "mathlib_file": "Mathlib/Topology/Order/Compact.lean",
+  "mathlib_line": 255,
+  "mathlib_line_note": "Statement: theorem IsCompact.exists_isMinOn [ClosedIicTopology α] {s : Set β} (hs : IsCompact s) (ne_s : s.Nonempty) {f : β → α} (hf : ContinuousOn f s) : ∃ x ∈ s, IsMinOn f s x (doc comment: \"The **extreme value theorem**: a continuous function realizes its minimum on a compact set.\"). Minimum half; the example states maximum ∧ minimum as one conjunction with IsCompact.exists_isMaxOn (same file, line 273; MN-FML-000037). This record carries the conjunction example so the derived Level 4 shows the full statement.",
+  "lean_version": "4.36.0",
+  "mathlib_version": "v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)",
+  "dependencies": [
+   "Mathlib v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)"
+  ],
+  "verification_logs": [
+   "MN-VRF-000039"
+  ],
+  "verification_status": "verified",
+  "axioms_used": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "author": [
+   "MN-AGT-000001"
+  ],
+  "author_note": "Formalisation written by a Muse AI subagent (Banzai) as an application of the named Mathlib declaration — translation of an existing result, not a discovery. axioms_used is PROVISIONAL (full standard set) in this WS-B draft and is corrected to the Cycle 23 pipeline run's actual values by the mint step; lean_source is the canonical text WS-A/coordinator must adopt verbatim (WS-A bundle not yet present when WS-B drafted, 6 Dec 2026). proof_id is provisional pending WS-A proof records.",
+  "date": "2026-12-06",
+  "status": "FORMALLY VERIFIED",
+  "revision_history": [
+   {
+    "version": 1,
+    "date": "2026-12-06",
+    "by": "MN-AGT-000001",
+    "reason": "Cycle 23: admitted with Extreme Value Theorem (MN-THM-000031) — minimum half (conjunction example also proves the maximum half, MN-FML-000037) — exact application of IsCompact.exists_isMinOn.",
+    "changes": "Created."
+   }
+  ]
+ }
+]

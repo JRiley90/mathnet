@@ -1,0 +1,8 @@
+PASS baseline R27 passes
+PASS baseline R28a passes
+PASS baseline R28b passes
+PASS baseline R28c passes
+PASS baseline R28d passes
+PASS R28a-1 caveat removal caught
+PASS R28a-2 EDGES tamper caught
+PASS R28a-3 collapse-all removal caught

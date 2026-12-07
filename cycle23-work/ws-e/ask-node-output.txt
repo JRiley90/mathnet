@@ -1,0 +1,130 @@
+PROOFS: 26 CONCEPTS: 7 EDGES: 52 TARGET_QUEUE: 2
+sample proof keys: id,mnId,title,proofCount,field,level,statement,plain,technique,source,author,when,badges,badgeLabels,checkTag,evidence,logical,historical,alternatives,proofSteps,mistakes,aiDetail,buildsOn,usedBy,formal,techniqueBucket,foundationalDepth,layers,strength,depth,gate,gateReason,levels,compCheck,vrfHistory,sources,widget,formalAlt
+fta levels keys: [ '0', '1', '2', '3', '4' ]
+fta formal: {"declaration":"Nat.primeFactorsList_unique","axioms":["propext","Classical.choice","Quot.sound"]}
+
+===== QUERY: What does the Fundamental Theorem of Arithmetic depend on? =====
+kind: dependencies | title: What Fundamental Theorem of Arithmetic depends on
+citations: ["MN-THM-000005","MN-DEP-000010","c-div","MN-DEP-000009","c-prime","MN-DEP-000012","MN-THM-000006","MN-THM-000007","MN-THM-000023","c-induct","MN-THM-000022","c-contra"]
+links: [{"id":"fta","label":"Open proof page"},{"id":"euclid-lemma","label":"Euclid's Lemma"}]
+ line1: Fundamental Theorem of Arithmetic depends directly on 3 recorded prerequisites:
+ line2: • Divisibility & parity (c-div) — uses.
+ line3: • Prime number (c-prime) — depends on.
+ line4: • Euclid's Lemma (MN-THM-000006) — depends on.
+ line5: Further down the chain it also rests on: Bézout's Identity, Division Algorithm, Induction, Well-Ordering Principle, Proof by contradiction.
+
+===== QUERY: Which theorems depend on Bézout's Identity? =====
+kind: dependents | title: What uses Bézout's Identity
+citations: ["MN-THM-000007","MN-DEP-000030","MN-THM-000018","MN-DEP-000013","MN-THM-000006","MN-DEP-000034","MN-THM-000019","MN-DEP-000028","MN-THM-000017","MN-THM-000008","MN-THM-000005","MN-THM-000020","MN-THM-000002"]
+links: [{"id":"bezout","label":"Open proof page"},{"id":"crt","label":"Chinese Remainder Theorem"},{"id":"euclid-lemma","label":"Euclid's Lemma"},{"id":"euler","label":"Euler's Totient Theorem"},{"id":"wilson","label":"Wilson's Theorem"}]
+ line1: 4 results depend directly on Bézout's Identity:
+ line2: • Chinese Remainder Theorem (MN-THM-000018) — proved by.
+ line3: • Euclid's Lemma (MN-THM-000006) — proved by.
+ line4: • Euler's Totient Theorem (MN-THM-000019) — proved by.
+ line5: • Wilson's Theorem (MN-THM-000017) — proved by.
+ line6: Through those, it also supports: Fermat's Little Theorem, Fundamental Theorem of Arithmetic, Rational Root Theorem, Irrationality of √2.
+
+===== QUERY: Zero-axiom proofs =====
+kind: zero-axiom | title: Zero-axiom (constructive) proofs
+citations: ["MN-THM-000013","MN-THM-000022"]
+links: [{"id":"cantor","label":"Cantor's Theorem"},{"id":"well-ordering","label":"Well-Ordering Principle"}]
+ line1: Cantor's Theorem — Function.cantor_surjective depends on no axioms at all (constructive).
+ line2: Well-Ordering Principle — Nat.find_spec depends on no axioms at all (constructive).
+
+===== QUERY: Explain fta at level 0 =====
+kind: explain | title: Fundamental Theorem of Arithmetic — Level 0
+citations: ["MN-THM-000005"]
+links: [{"id":"fta","label":"Open proof page"}]
+ line1: Objective: Understand primes as indivisible building blocks
+ line2: Objective: Grasp that every whole number ≥ 2 has a unique prime “fingerprint”
+ line3: 1. Break numbers down like Lego bricks — Take 12. Split it into 3 × 4, then split 4 into 2 × 2. You reach 2 × 2 × 3. None of those pieces can be split further.
+ line4:    Why: Every composite number splits into strictly smaller pieces, so the splitting must eventually stop at primes.
+ line5: 2. Try a different split — Start with 12 = 2 × 6, then split 6 into 2 × 3. You get 2 × 2 × 3 — the exact same bag of bricks, just in a different order.
+ line6:    Why: It shows the surprising half of the theorem: not only do primes build every number, no two different bags of primes ever multiply to the same number.
+ line7: 3. Why 1 is excluded — If 1 counted as a prime, 12 = 2 × 2 × 3 = 1 × 2 × 2 × 3 = 1 × 1 × 2 × 2 × 3 would destroy uniqueness.
+ line8:    Why: That is the exact reason mathematicians exclude 1 from the primes.
+ line9: Common misconception: Thinking 1 is prime; thinking 2 × 3 and 3 × 2 count as two different factorisations (order doesn't matter).
+
+===== QUERY: Which theorems are zero-axiom? =====
+kind: zero-axiom | title: Zero-axiom (constructive) proofs
+citations: ["MN-THM-000013","MN-THM-000022"]
+links: [{"id":"cantor","label":"Cantor's Theorem"},{"id":"well-ordering","label":"Well-Ordering Principle"}]
+ line1: Cantor's Theorem — Function.cantor_surjective depends on no axioms at all (constructive).
+ line2: Well-Ordering Principle — Nat.find_spec depends on no axioms at all (constructive).
+
+===== QUERY: Explain Cantor's Theorem at level 1 =====
+kind: explain | title: Cantor's Theorem — Level 1
+citations: ["MN-THM-000013"]
+links: [{"id":"cantor","label":"Open proof page"}]
+ line1: Objective: Construct the diagonal set and derive the contradiction
+ line2: Objective: State the conclusion as non-surjectivity
+ line3: 1. Suppose a listing exists — Let f assign to each a ∈ A a subset f(a), supposedly covering every subset of A.
+ line4:    Why: f is arbitrary — we defeat every candidate.
+ line5: 2. Diagonal set — D = {x ∈ A : x ∉ f(x)} — the elements not in their own assigned subset. D ⊆ A, so some b should have f(b) = D.
+ line6:    Why: D is defined from f itself; change f and D changes.
+ line7: 3. The fatal question — b ∈ D ⟺ b ∉ f(b) = D. Both answers contradict themselves, so no such b exists: D is missed, f is not surjective. ∎
+ line8:    Why: The power set is strictly bigger than the set.
+ line9: 4. Bigger, always — Repeating the argument, P(P(A)) is bigger than P(A), and so on — infinities come in endless sizes.
+ line10:    Why: The same diagonal trick applies at every level.
+ line11: Common misconception: Mixing up surjectivity with injectivity: the claim is f cannot reach every subset, not that it repeats values.
+
+===== QUERY: What does Bézout's Identity depend on? =====
+kind: dependencies | title: What Bézout's Identity depends on
+citations: ["MN-THM-000007","MN-DEP-000014","c-div","MN-DEP-000050","MN-THM-000023","c-induct","MN-THM-000022","c-contra"]
+links: [{"id":"bezout","label":"Open proof page"},{"id":"division-algorithm","label":"Division Algorithm"}]
+ line1: Bézout's Identity depends directly on 2 recorded prerequisites:
+ line2: • Divisibility & parity (c-div) — uses.
+ line3: • Division Algorithm (MN-THM-000023) — proved by.
+ line4: Further down the chain it also rests on: Induction, Well-Ordering Principle, Proof by contradiction.
+
+===== QUERY: Explain fta at level 4 =====
+kind: explain | title: Fundamental Theorem of Arithmetic — Level 4
+citations: ["MN-THM-000005"]
+links: [{"id":"fta","label":"Open proof page"}]
+ line1: Objective: Read the Lean code that carries the verification
+ line2: Objective: Reproduce the check from the repository
+ line3: 1. The Lean code — example {n : ℕ} {l : List ℕ} (h₁ : List.prod l = n) (h₂ : ∀ p ∈ l, Nat.Prime p) : List.Perm l (Nat.primeFactorsList n) := Nat.primeFactorsList_unique h₁ h₂
+ line4:    Why: This is the exact code the pipeline type-checked — nothing is paraphrased.
+ line5: 2. The axiom check — #print axioms Nat.primeFactorsList_unique reports: propext, Classical.choice, Quot.sound.
+ line6:    Why: If a hidden assumption crept in, it would show up here.
+ line7: 3. Run it yourself — The example lives in lean-test/leantest/VerifyClassics.lean in the MATHNET repository; lean-test/verify_pipeline.py type-checks it against Mathlib v4.36.0 and records the run. Latest recorded run: MN-VRF-000007, 2026-12-06T00:36:38Z.
+ line8:    Why: Verification you cannot re-run is a claim, not a check.
+
+===== QUERY: Explain fta at level 3 =====
+kind: explain | title: Fundamental Theorem of Arithmetic — Level 3
+citations: ["MN-THM-000005"]
+links: [{"id":"fta","label":"Open proof page"}]
+ line1: Objective: State the theorem in Lean's exact terms
+ line2: Objective: Locate the Mathlib declaration and read its axiom footprint
+ line3: 1. The statement in Lean's terms — ∀ {n : ℕ} {l : List ℕ}, List.prod l = n → (∀ p ∈ l, Nat.Prime p) → List.Perm l (Nat.primeFactorsList n)
+ line4:    Why: The formal statement is what the machine actually checks — compare it with the plain English statement to see the formalisation bridge.
+ line5: 2. The Mathlib declaration — Nat.primeFactorsList_unique at Mathlib/Data/Nat/Factors.lean:168 (Mathlib v4.36.0, rev fc4f59e5…). The View-in-Lean links in the Formal tab open the pinned source and the documentation.
+ line6:    Why: MATHNET does not re-prove Mathlib's theorems; it verifies that this declaration says what the record claims and type-checks.
+ line7: 3. How Mathlib actually proves it — The Mathlib statement has no n ≠ 0 hypothesis — a list of primes has positive product (the empty list has product 1), so it is implied. Uniqueness is stated as list permutation (l ~ Nat.primeFactorsList n), because the canonical factorisation is the sorted list (primeFactorsList_sorted, Factors.lean:110).
+ line8:    Why: Checked against the pinned Mathlib source for this cycle — the record describes the real proof route, not a plausible one.
+ line9: 4. The axioms it rests on — Axioms used: propext, Classical.choice, Quot.sound. No sorry, no custom axioms. Type-checked locally against Mathlib v4.36.0 pre-built .olean cache, upstream proofs not recompiled from source.
+ line10:    Why: The axiom list is the fine print of the verification: standard axioms only, or the record would say so.
+ line11: Common misconception: Expecting literal list equality (l = n.primeFactorsList): an unsorted factorisation refutes it — permutation is the correct uniqueness statement.
+
+===== QUERY: riemann hypothesis =====
+kind: refusal | title: Ask MATHNET
+citations: []
+links: []
+ line1: Not in the current MATHNET graph — MATHNET speaks only from verified model records.
+ line2: Try one of these:
+ line3: • Explain <theorem> at level <0–4>
+ line4: • Shortest path from <theorem A> to <theorem B>
+ line5: • What does <theorem> depend on?
+ line6: • What uses <theorem>?
+ line7: • Most foundational results
+ line8: • Weakest evidence trails
+ line9: • Highest-value missing theorems
+ line10: • Zero-axiom proofs
+ line11: • Search: <words> (or just type words, e.g. "diagonal")
+
+===== matchTheorem controls =====
+"fta" -> fta MN-THM-000005
+"FTA" -> fta MN-THM-000005
+"fundamental theorem of arithmetic" -> fta MN-THM-000005
+"bézout's identity" -> bezout MN-THM-000007
+"bezout" -> bezout MN-THM-000007

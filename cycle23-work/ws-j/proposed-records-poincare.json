@@ -1,0 +1,909 @@
+{
+ "theorems": [
+  {
+   "id": "MN-THM-000034",
+   "legacy_id": "poincare-conjecture-3d",
+   "discipline": "geometry",
+   "title": "Poincaré Conjecture (Three-Dimensional)",
+   "informal_statement": "Every closed, simply connected three-dimensional topological manifold is homeomorphic to the three-dimensional sphere S³.",
+   "plain": "Imagine a closed 3D space with no boundary, like the surface of a ball but in three dimensions. If every loop drawn in that space can be shrunk down to a point without leaving the space, then the space is just a 3-sphere — the 3D analogue of an ordinary sphere's surface. Poincaré asked this in 1904. Grigori Perelman proved it in 2002–03 by completing Hamilton's Ricci-flow programme: let the space's geometry flow and smooth itself out, cutting and capping whenever it pinches, until only round pieces remain. In autumn 2026 two independent teams turned that proof into computer-checked Lean proofs, and an independent checker rebuilt one of them. The computers formalised Perelman's proof; they did not discover it. This is the 3D theorem — the separate 4D smooth Poincaré claim of December 2026 is a different, still-unverified claim and is not part of this record.",
+   "formal_statement": "Nonempty (M ≃ₜ 𝕊³)",
+   "definitions": [
+    {
+     "term": "Simply connected",
+     "definition": "Every loop in the space can be continuously shrunk to a point (trivial fundamental group). In Mathlib: SimplyConnectedSpace M.",
+     "source_id": "MN-SRC-000092"
+    },
+    {
+     "term": "Closed 3-manifold",
+     "definition": "A compact space without boundary that looks locally like ℝ³ at every point. In Mathlib: [ChartedSpace ℝ³ M] [CompactSpace M] [T2Space M].",
+     "source_id": "MN-SRC-000092"
+    },
+    {
+     "term": "Homeomorphic to S³",
+     "definition": "There is a continuous bijection with continuous inverse between M and the 3-sphere 𝕊³ = sphere (0: EuclideanSpace ℝ (Fin 4)) 1. In Mathlib: Nonempty (M ≃ₜ 𝕊³). The statement home is SimplyConnectedSpace.nonempty_homeomorph_sphere_three (Wanted/Geometry/Manifold/PoincareConjecture.lean:32 at fc4f59e); the smooth form is at :37.",
+     "source_id": "MN-SRC-000093"
+    },
+    {
+     "term": "Ricci flow with surgery",
+     "definition": "Hamilton's flow deforms a metric toward constant curvature; when a neck pinches to a singularity, surgery cuts it and caps the ends with balls, then the flow restarts. Perelman showed the process ends in finite time for simply connected closed 3-manifolds.",
+     "source_id": "MN-SRC-000093"
+    }
+   ],
+   "assumptions": "M is a topological 3-manifold (charted over ℝ³), Hausdorff (T2), compact, simply connected. Dimension 3 only; the smooth 4D analogue is a separate, unverified claim (Dec 2026) and is excluded.",
+   "difficulty": "advanced",
+   "level": 4,
+   "author": [
+    "MN-CON-000037"
+   ],
+   "author_note": "Proposed by Henri Poincaré (1904). Proved by Grigori Perelman (2002–03), completing Richard Hamilton's Ricci-flow programme; Clay Millennium Prize awarded 2010 (declined). Formalised in Lean twice independently in autumn 2026: Qin–Liao–Khaitan–Chow (27 Sept 2026) and FrenzyMath (6 Oct 2026, Morgan–Tian route); independently rebuilt and kernel-replayed by Deep Bhattacharjee (10 Oct 2026).",
+   "date": "2003",
+   "publication_reference": [
+    "MN-SRC-000098",
+    "MN-SRC-000096"
+   ],
+   "source_url": [
+    "https://arxiv.org/pdf/2609.33842v1",
+    "https://arxiv.org/pdf/2610.08329"
+   ],
+   "formalisation_status": "formalised_and_verified",
+   "verification_status": "verified",
+   "human_review_status": "unreviewed",
+   "status": "PROVED",
+   "status_sources": [
+    "MN-SRC-000092",
+    "MN-SRC-000093",
+    "MN-SRC-000094",
+    "MN-SRC-000095",
+    "MN-SRC-000096",
+    "MN-SRC-000097",
+    "MN-SRC-000098",
+    "MN-SRC-000008"
+   ],
+   "status_sources_note": "Status PROVED rests on: Perelman's 2002–03 proof with peer-reviewed expansions (Kleiner–Lott 2008; Morgan–Tian 2007) and the Clay Prize (2010); two independent Lean formalisations of Mathlib's proof_wanted statement (Qin et al. 27 Sept 2026; FrenzyMath 6 Oct 2026 with comparator + Nanoda); Bhattacharjee's independent rebuild + leanchecker replay (10 Oct 2026). MATHNET did not type-check these proofs locally; verification is community certification via a separate reproducible process. The smooth 4D Poincaré disproof claim (OpenAI, 4 Dec 2026) is a different problem, claimed-unverified, and plays no part in this record.",
+   "prerequisites": [],
+   "dependents": [],
+   "field": "Geometry",
+   "technique_main": "Geometric: Hamilton–Perelman Ricci flow with surgery. The flow deforms the metric toward roundness; neck pinches are cut and capped; a least-area width argument (Dini derivative bound, extinction threshold T_*) proves finite-time extinction; cut-and-cap reconstruction identifies the original manifold as a connected sum of spherical pieces; simple connectedness (van Kampen) leaves only S³; Moise smoothing lifts the smooth theorem to the topological statement. Recorded as the architecture of the Morgan–Tian / Qin et al. routes that the Lean formalisations follow.",
+   "badges": [
+    "ai",
+    "repro"
+   ],
+   "badgeLabels": [
+    "AI-assisted proof",
+    "Independently reproduced"
+   ],
+   "checkTag": "lean",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 23: Poincaré conjecture (3D) admission (WS-J dossier, community-certified formal proofs, Sept–Oct 2026).",
+     "changes": "Created."
+    }
+   ],
+   "independent_reverification": {
+    "status": "present",
+    "external_party": "Deep Bhattacharjee (independent rebuild, 10 Oct 2026) + dual independent formalisations (Qin et al.; FrenzyMath)",
+    "note": "Independent re-verification is machine re-verification: Deep Bhattacharjee independently rebuilt the FrenzyMath formalisation (chained CI build), replayed it through the leanchecker kernel, audited the statement against the Comparator challenge, and statically scanned 23,559 proof files (3,061,741 lines) finding no sorry/axiom/native_decide/escape hatch (Zenodo, 10 Oct 2026). Two mutually independent formalisations (Qin et al. and FrenzyMath, different Ricci-flow interfaces) prove the same Mathlib statement. Caveats: one named rebuilder; the Zenodo record's creators are the FrenzyMath authors (the check itself is Bhattacharjee's); a 28 Sept 2026 digest said independent review 'was not established' — that pre-dates the 10 Oct check. No human has read either formalisation through as mathematics; this layer records independent machine checking, not human understanding. MATHNET's collection is therefore still not 'human checked'."
+   },
+   "levels": {
+    "0": {
+     "objectives": [
+      "Explain 'simply connected' with the shrinking-loop picture.",
+      "State the conjecture: loop-shrinking closed 3D spaces are 3-spheres.",
+      "Know who proved it (Perelman, 2002–03) and what the 2026 computer checks did."
+     ],
+     "steps": [
+      {
+       "title": "Loops that shrink",
+       "body": "On an ordinary sphere's surface, any loop of string can be slid and shrunk to a point. On a doughnut's surface, a loop through the hole cannot. 'Simply connected' means every loop shrinks.",
+       "why": "The loop test is the whole hypothesis: it rules out doughnut-like holes in any disguise."
+      },
+      {
+       "title": "The claim",
+       "body": "Poincaré asked (1904): if a closed 3D space passes the loop test, must it be a 3-sphere — the 3D version of a sphere's surface?",
+       "why": "In 3D the answer was unknown for a century; the 2D version is easy, and higher dimensions were settled earlier by other methods."
+      },
+      {
+       "title": "Perelman proved it; computers checked it",
+       "body": "Perelman (2002–03) let the space's geometry flow like heat smoothing wrinkles, cutting and capping pinches, until only round pieces were left — and the loop test forced a single sphere. In 2026 two teams formalised this in Lean and an independent checker rebuilt one proof.",
+       "why": "The discovery was Perelman's. The 2026 work formalised and machine-checked it — a different, honestly labelled achievement."
+      }
+     ],
+     "misconceptions": [
+      "This is the 3D theorem. The December 2026 '4D Poincaré disproof' claim concerns a different (smooth, 4-dimensional) problem and is not independently verified.",
+      "'Simply connected' does not mean 'simply shaped' — it is the precise loop-shrinking property.",
+      "The computer did not discover the proof in 2026; it formalised Perelman's 2002–03 proof."
+     ],
+     "provenance": "authored from plain + status sources (Cycle 23 WS-J)"
+    },
+    "1": {
+     "objectives": [
+      "Follow Ricci flow with surgery in outline: flow, pinch, cut, cap, restart.",
+      "Explain finite-time extinction and reconstruction.",
+      "Read the Lean statement and match it to the plain statement."
+     ],
+     "steps": [
+      {
+       "title": "Flow and surgery",
+       "body": "Ricci flow deforms the metric so curvature evens out, like heat spreading. Sometimes a neck pinches toward a singularity; surgery cuts the neck and caps both ends with balls, discarding pieces that are already understood, then the flow restarts.",
+       "why": "Surgery is Hamilton's idea, made rigorous by Perelman's canonical-neighbourhood analysis: pinches only happen in controlled shapes."
+      },
+      {
+       "title": "Extinction and reconstruction",
+       "body": "For simply connected closed 3-manifolds the flow dies out in finite time: a least-area width W is driven to zero by an extinction threshold T_*. Reading the surgery history backwards, the original manifold is a connected sum of spherical pieces; the loop test (van Kampen) kills every piece except S³.",
+       "why": "Extinction turns a flow argument into a classification: nothing survives except round pieces."
+      },
+      {
+       "title": "The Lean statement",
+       "body": "Mathlib's Wanted statement (SimplyConnectedSpace.nonempty_homeomorph_sphere_three) says: for a Hausdorff, compact, simply connected charted 3-manifold M, Nonempty (M ≃ₜ 𝕊³). Qin et al.'s endpoint proves it by direct application; FrenzyMath proves Mathlib-only comparator targets with the same predicates. Moise smoothing lifts the smooth theorem to this topological one.",
+       "why": "Matching the formal statement to the plain one is what the comparator targets and endpoint applications certify."
+      }
+     ],
+     "misconceptions": [
+      "Ricci flow alone does not prove the conjecture — surgery, extinction and reconstruction are all essential.",
+      "Homeomorphic (topological) and diffeomorphic (smooth) agree in dimension 3 via Moise; in dimension 4 they famously diverge — which is why the 4D claim is a different problem."
+     ],
+     "provenance": "authored from plain + status sources (Cycle 23 WS-J)"
+    },
+    "2": {
+     "objectives": [
+      "State the extinction argument's moving parts (width W, Dini bound, threshold T_*).",
+      "Identify the roles of van Kampen and Moise smoothing in the final assembly.",
+      "State the verification evidence, its caveats, and the L4 fallback."
+     ],
+     "steps": [
+      {
+       "title": "The width argument",
+       "body": "Qin et al. follow Perelman's finite-extinction route: the least-area width W of the manifold satisfies a Dini-derivative bound forcing W to reach zero by the explicit threshold T_* = (c^{1/4} + W₀/(8πc^{3/4}))⁴ − c. Canonical-neighbourhood continuation plus a uniform positive volume cost per cut bounds the number of surgeries on fixed time horizons.",
+       "why": "This is the analytic heart: a single quantity, W, certifies that the flow cannot run forever."
+      },
+      {
+       "title": "Assembly: reconstruction, van Kampen, Moise",
+       "body": "Cut-and-cap reconstruction rebuilds M from the surgery history as a connected sum of spherical space forms and S²×S¹ pieces; simple connectedness via van Kampen excludes every summand but S³, giving the smooth theorem. Moise's theorem (exists_isManifold_three) equips the topological manifold with a smooth structure, yielding the topological statement.",
+       "why": "Each named theorem removes one way the conclusion could fail: wrong pieces, nontrivial π₁, or no smooth structure."
+      },
+      {
+       "title": "Verification",
+       "body": "FrenzyMath: full Lean build + comparator vs Mathlib-only targets + Nanoda configuration; axiom closures [propext, Classical.choice, Quot.sound] at every carrier universe. Qin et al.: endpoint application to the Mathlib proof_wanted statements, four #print axioms queries standard. Bhattacharjee: independent rebuild + leanchecker replay + statement audit (10 Oct 2026). MATHNET did not type-check these proofs locally. If L4 were downgraded, strength falls 94 → 72 (depth 5/6 → 4/6) and the record stays Established.",
+       "why": "Two independent formalisations plus an independent rebuild — the separate-reproducible-process limb, with caveats stated."
+      }
+     ],
+     "misconceptions": [
+      "Two formalisations of the same statement are stronger evidence than one longer one: independent interfaces make a shared statement-encoding error unlikely.",
+      "A finite triangulation check (e.g. Regina) instances finite complexes; it does not decide the universal statement — which is why L5 is not applicable here."
+     ],
+     "provenance": "authored from plain + status sources (Cycle 23 WS-J)"
+    }
+   },
+   "challenge_log": {
+    "log_status": "open",
+    "independent_human_reviews": 0,
+    "open_critical_challenges": 0,
+    "entries": []
+   },
+   "computational_checks": {
+    "status": "not_applicable",
+    "summary": "",
+    "detail": "The statement quantifies over arbitrary closed simply connected 3-manifolds. No exact finite instance procedure decides homeomorphism to S³ for arbitrary manifolds: homeomorphism of 3-manifolds is decidable in principle (Haken–Matveev algorithms) but no exact, pinned, reproducible instance procedure exists in MATHNET's comp-check sense, and checking finitely many triangulations verifies a different (finite) statement. Finite object checks (triangulated S³ homology, Poincaré homology sphere group, Ricci flow on round S³ — as in Bhattacharjee's archive) instance specific finite complexes, not the universal claim.",
+    "note": "L5 not applicable; requires an allowlist entry for MN-THM-000034 in evidence_layers.py (staging fix). Strength renormalises over 90."
+   }
+  }
+ ],
+ "proofs": [
+  {
+   "id": "MN-PRF-000061",
+   "theorem_id": "MN-THM-000034",
+   "title": "Hamilton–Perelman Ricci flow with surgery (Morgan–Tian / Qin et al. routes), formalised 2026",
+   "route_class": "main",
+   "proof": [
+    "<p><strong>Step 1 — Ricci flow.</strong> Endow the simply connected closed smooth 3-manifold M with any smooth metric and run Hamilton's Ricci flow, which deforms the metric toward constant curvature. Short-time existence (DeTurck) and singularity analysis (canonical neighbourhoods) control the flow until necks pinch.</p>",
+    "<p><strong>Step 2 — Surgery.</strong> When a neck pinches, cut it and cap both ends with 3-balls, discarding components already recognised as spherical pieces. Perelman's canonical-neighbourhood theorem guarantees pinches occur only in controlled shapes, so surgery can be iterated.</p>",
+    "<p><strong>Step 3 — Finite-time extinction.</strong> The least-area width W satisfies a Dini-derivative bound forcing extinction by the explicit threshold T_* = (c^{1/4} + W₀/(8πc^{3/4}))⁴ − c. Canonical-neighbourhood continuation and a uniform positive volume cost per cut bound the number of surgery events on fixed time horizons. Every simply connected closed oriented smooth 3-manifold admits a finite surgery history ending in the empty manifold.</p>",
+    "<p><strong>Step 4 — Reconstruction.</strong> Reading the surgery history backwards, M is a connected sum of spherical space forms and S²×S¹ summands (cut-and-cap reconstruction).</p>",
+    "<p><strong>Step 5 — Simple connectedness leaves S³.</strong> By van Kampen, π₁ of a connected sum is the free product of the summands' groups; π₁(M) = 1 forces every summand to be simply connected, leaving only S³. This is the smooth Poincaré theorem (smoothPoincareConjecture_holds).</p>",
+    "<p><strong>Step 6 — Moise smoothing (topological case).</strong> Every closed topological 3-manifold admits a compatible smooth structure (exists_isManifold_three; PL approximation + compact PL smoothing). Applying Step 5 and taking the underlying homeomorphism gives DifferentialGeometry.Topology.poincare_conjecture: Nonempty (M ≃ₜ S³). ∎</p>",
+    "<p><em>Provenance note:</em> these steps record the Hamilton–Perelman architecture as expanded by Morgan–Tian (2007) and Kleiner–Lott (2008), which both 2026 formalisations follow (FrenzyMath via Morgan–Tian milestones; Qin et al. via the width/extinction route above).</p>"
+   ],
+   "mistakes": "Perelman's 2002–03 preprints were terse; the community expansions (Kleiner–Lott 2008; Morgan–Tian 2007) filled the details over several years and found no fatal gap. No mistakes in the formal proofs are known; comparator, kernel and rebuild checks passed. The December 2026 smooth 4D claim is a different problem and is not a challenge to this proof.",
+   "technique": "Geometric analysis: Ricci flow with surgery, finite-time extinction via least-area width, cut-and-cap reconstruction, van Kampen, Moise smoothing.",
+   "author": [
+    "MN-CON-000037",
+    "MN-CON-000038"
+   ],
+   "author_note": "Proof by Grigori Perelman (2002–03) completing Richard Hamilton's Ricci-flow programme. Formalised by Qin–Liao–Khaitan–Chow (27 Sept 2026) and independently by FrenzyMath (6 Oct 2026, Morgan–Tian route); independently rebuilt by Deep Bhattacharjee (10 Oct 2026). Formalisation: Two independent Lean 4 formalisations (Sept–Oct 2026): Qin et al. (v0.1.3, Lean/Mathlib v4.33.1; endpoint DifferentialGeometry.Topology.poincare_conjecture applied directly to Mathlib's proof_wanted statements) and FrenzyMath (~2.8M lines after dependency extraction; comparator vs Mathlib-only targets + Nanoda configuration; Morgan–Tian route). Independently rebuilt + leanchecker-replayed by Deep Bhattacharjee. MATHNET did not type-check these proofs locally.",
+   "date": "2003",
+   "publication_reference": [
+    "Perelman, G. (2002–03). Three arXiv preprints on Ricci flow with surgery and finite extinction time.",
+    "Kleiner, B. & Lott, J. (2008). Notes on Perelman's papers. Geometry & Topology 12, 2587–2855.",
+    "Morgan, J. & Tian, G. (2007). Ricci Flow and the Poincaré Conjecture. Clay Mathematics Monographs 3."
+   ],
+   "source_url": [
+    "https://arxiv.org/pdf/2609.33842v1",
+    "https://arxiv.org/pdf/2610.08329"
+   ],
+   "formalisation": "MN-FML-000043",
+   "verification_status": "verified",
+   "human_review_status": "unreviewed",
+   "status": "PROVED",
+   "evidence": {
+    "established_proof_in_literature": {
+     "value": "present",
+     "evidence_ref": "MN-SRC-000096",
+     "note": "Perelman 2002–03 (three preprints, <70pp), expanded and verified in peer-reviewed form: Kleiner–Lott, Geometry & Topology 2008; Morgan–Tian monograph 2007 (>500pp). Clay Millennium Prize awarded 18 Mar 2010; the only Millennium Problem Clay lists as solved."
+    },
+    "peer_reviewed_publication": {
+     "value": "present",
+     "evidence_ref": "MN-SRC-000098",
+     "note": "Kleiner–Lott (Geometry & Topology, 2008) and the Clay Prize process (2010) constitute the peer-reviewed literature record."
+    },
+    "formal_lean_verification": {
+     "value": "present",
+     "evidence_ref": "MN-VRF-000044",
+     "note": "FrenzyMath: full Lean build + comparator against Mathlib-only target statements + Nanoda configuration; axiom closures [propext, Classical.choice, Quot.sound] at every carrier universe. Qin et al.: endpoints applied directly to Mathlib v4.33.1 proof_wanted statements with no additional hypotheses; four #print axioms queries standard. Verified via separate reproducible process (Directive v2.0 second limb); MATHNET did not type-check locally."
+    },
+    "independent_reproduction": {
+     "value": "present",
+     "evidence_ref": "MN-SRC-000095",
+     "note": "Deep Bhattacharjee (10 Oct 2026): chained CI rebuild of the FrenzyMath codebase, leanchecker kernel replay, statement audit vs Comparator challenge, static scan of 23,559 files (3,061,741 lines) with no sorry/axiom/native_decide/escape hatch. Plus two mutually independent formalisations of the same Mathlib statement. Caveats: single named rebuilder; Zenodo record creators are the FrenzyMath authors."
+    },
+    "ai_contribution": {
+     "value": "present",
+     "evidence_ref": "MN-SRC-000093",
+     "note": "FrenzyMath: GPT-6-Astra formalised milestone statements and most proofs, GPT-6-Astra + Claude Fable 5.1 reviewed statements, mathematicians reviewed milestones (main phase ~2 weeks, ~$25,000). Qin et al.: 'Automated assistance was used for proofs and prose; the authors retain responsibility' (models unspecified in sources opened). Formalisation, not discovery: both formalise Perelman's proof."
+    }
+   },
+   "ai_contribution": {
+    "ai_discovery": {
+     "value": "none",
+     "agent_id": "MN-AGT-000004",
+     "evidence_ref": "MN-SRC-000093",
+     "note": "No AI discovery: the proof is Perelman's (2002–03), completing Hamilton's programme. Both 2026 projects formalise that proof. Recorded honestly as none."
+    },
+    "ai_formalisation": {
+     "value": "evidenced",
+     "agent_id": "MN-AGT-000004",
+     "evidence_ref": "MN-SRC-000093",
+     "note": "Evidenced by FrenzyMath's paper (GPT-6-Astra milestone statements and proofs; Fable 5.1 statement review; ~90 mathematician-reviewed milestones) and Qin et al.'s automated-assistance statement (models unspecified — recorded as unspecified, never invented)."
+    },
+    "ai_verification": {
+     "value": "evidenced",
+     "agent_id": "MN-AGT-000004",
+     "evidence_ref": "MN-SRC-000093",
+     "note": "FrenzyMath's comparator + Nanoda configuration is project-run verification; the independent verification is Bhattacharjee's rebuild (human-run machine checking), recorded under independent_reproduction."
+    }
+   },
+   "ancestry_logical": [
+    {
+     "title": "Ricci flow",
+     "kind": "text",
+     "desc": "Hamilton's Ricci flow deforms a metric toward constant curvature; the proof's engine."
+    },
+    {
+     "title": "Ricci flow with surgery",
+     "kind": "text",
+     "desc": "Perelman's surgery removes singular necks so the flow continues past blow-ups."
+    },
+    {
+     "title": "Finite extinction",
+     "kind": "text",
+     "desc": "For simply connected closed 3-manifolds the flow with surgery becomes extinct in finite time."
+    },
+    {
+     "title": "Recognition of S³",
+     "kind": "text",
+     "desc": "Extinction plus the canonical neighbourhood theorem recognises the manifold as S³."
+    }
+   ],
+   "ancestry_historical": [
+    {
+     "when": "1904",
+     "title": "Poincaré's question",
+     "desc": "Henri Poincaré asked whether every simply connected closed 3-manifold is homeomorphic to S³."
+    },
+    {
+     "when": "1982–2002",
+     "title": "Hamilton's programme",
+     "desc": "Richard Hamilton introduced Ricci flow and the surgery programme for the geometrisation of 3-manifolds."
+    },
+    {
+     "when": "2002–2003",
+     "title": "Perelman's proof",
+     "desc": "Three preprints completing the programme: entropy, canonical neighbourhoods, surgery, finite extinction. Clay Prize 2010 (declined)."
+    },
+    {
+     "when": "Sept–Oct 2026",
+     "title": "Two Lean formalisations + independent rebuild",
+     "desc": "Qin et al. (27 Sept) and FrenzyMath (6 Oct) formalised the proof independently; Bhattacharjee rebuilt and kernel-replayed FrenzyMath's (10 Oct)."
+    }
+   ],
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 23: Poincaré conjecture (3D) admission (WS-J dossier, community-certified formal proofs, Sept–Oct 2026).",
+     "changes": "Created."
+    }
+   ]
+  }
+ ],
+ "formal_proofs": [
+  {
+   "id": "MN-FML-000043",
+   "proof_id": "MN-PRF-000061",
+   "lean_source": "theorem DifferentialGeometry.Topology.poincare_conjecture\n  (M: Type u) [TopologicalSpace M]\n  [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]\n  [T2Space M] [CompactSpace M] [SimplyConnectedSpace M]:\n  Nonempty (M ≃ₜ Metric.sphere (0: EuclideanSpace ℝ (Fin 4)) 1)\n\n-- Mathlib statement home (fc4f59e): proof_wanted SimplyConnectedSpace.nonempty_homeomorph_sphere_three\n--   [T2Space M] [ChartedSpace ℝ³ M] [SimplyConnectedSpace M] [CompactSpace M]: Nonempty (M ≃ₜ 𝕊³)\n-- Qin's Type u endpoint implies Mathlib's Type 0 case; FrenzyMath endpoints use Mathlib predicates directly.",
+   "mathlib_declaration": "SimplyConnectedSpace.nonempty_homeomorph_sphere_three",
+   "mathlib_file": "Wanted/Geometry/Manifold/PoincareConjecture.lean",
+   "mathlib_line": 32,
+   "mathlib_line_note": "proof_wanted declaration at Wanted/Geometry/Manifold/PoincareConjecture.lean:32 (fc4f59e; smooth form :37; Junyan Xu, 2024). T20 Wanted-home staging caveat: the home is a proof_wanted, which is exactly the statement both formalisations prove. Proof targeted Mathlib v4.33.1 (cross-version caveat in certification.boundary).",
+   "declaration_home": "mathlib",
+   "verification_basis": "community_certification",
+   "certification": {
+    "parties": [
+     "Deep Bhattacharjee (independent rebuild + leanchecker replay + statement audit, 10 Oct 2026)",
+     "FrenzyMath (comparator vs Mathlib-only targets + Nanoda configuration, 6 Oct 2026)",
+     "Qin–Liao–Khaitan–Chow (endpoint application to Mathlib proof_wanted statements, 27 Sept 2026)"
+    ],
+    "certified_on": "2026-10-10",
+    "statement_declaration": "SimplyConnectedSpace.nonempty_homeomorph_sphere_three",
+    "kernels": [
+     "Lean kernel (full builds, both formalisations)",
+     "leanchecker kernel replay (Bhattacharjee chained CI rebuild)",
+     "Nanoda (FrenzyMath comparator configuration)"
+    ],
+    "comparator_statement_check": true,
+    "source_urls": [
+     "https://arxiv.org/pdf/2609.33842v1",
+     "https://arxiv.org/pdf/2610.08329",
+     "http://zenodo.org/records/23288534"
+    ],
+    "criteria": [
+     "1. Statement correct: Mathlib proof_wanted SimplyConnectedSpace.nonempty_homeomorph_sphere_three (Wanted/…:32) + smooth (:37) grepped at fc4f59e; Qin endpoints applied directly to the Mathlib statements with no additional hypotheses; FrenzyMath comparator targets written using only Mathlib; Bhattacharjee statement audit vs Comparator challenge.",
+     "2. Proofs compile: Qin lake build at v0.1.3 (7a48598…); FrenzyMath full build (~2.8M lines after dependency extraction).",
+     "3. Prove as stated: FrenzyMath comparator verification passed; Qin endpoint application typechecks against the proof_wanted statements.",
+     "4. Kernel-bug resistance: Bhattacharjee leanchecker replay of the rebuilt export; FrenzyMath Nanoda configuration; static scan 23,559 files, no escape hatches.",
+     "5. Axioms standard only: [propext, Classical.choice, Quot.sound] — Qin four #print axioms queries; FrenzyMath closures at every carrier universe."
+    ],
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "editions_checked": [
+     "Qin et al. v0.1.3 (commit 7a48598d35109aa99d1cc678e2724c213cdf4ff3, Lean/Mathlib v4.33.1)",
+     "FrenzyMath arXiv:2610.08329 (Comparator/Challenge.lean at 3d7318c); independent check archived at commit 62db01a (Zenodo 23288534)"
+    ],
+    "boundary": "Community certification via separate reproducible process (Directive v2.0 second limb). MATHNET did not type-check these proofs locally. Cross-version caveat: formalisations targeted Mathlib v4.33.1; statement verified verbatim at MATHNET's pin fc4f59e (v4.36.0). Universe note: Qin's endpoint is Type u, implying Mathlib's Type 0 proof_wanted. L4 caveats: single named rebuilder; Zenodo creators are FrenzyMath authors; 28 Sept 2026 'independent review not established' digest pre-dates the 10 Oct check. Fallback if L4 downgraded: strength 72, depth 4/6, still Established."
+   },
+   "external_proof_url": "https://github.com/frenzymath/PoincareConjecture",
+   "lean_version": "4.33.1 (external)",
+   "mathlib_version": "v4.33.1 (external); statement grepped at v4.36.0 fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+   "dependencies": [
+    "Wanted/Geometry/Manifold/PoincareConjecture.lean (SimplyConnectedSpace.nonempty_homeomorph_sphere_three :32; smooth :37)",
+    "Mathlib/Geometry/Manifold/PoincareConjecture.lean (NonemptyDiffeomorphSphere :41)"
+   ],
+   "verification_logs": [
+    "MN-VRF-000044"
+   ],
+   "verification_status": "verified",
+   "axioms_used": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "author": [
+    "MN-CON-000036",
+    "MN-CON-000036",
+    "MN-CON-000036",
+    "MN-CON-000036",
+    "MN-CON-000036"
+   ],
+   "author_note": "Formalised independently by Qin–Liao–Khaitan–Chow (Cornell/UCSD/Princeton PLI) and FrenzyMath (Zhang, Delaval, Chen, Chen, Xu, Liao, Jiang, Liu, Dong; Peking University/BICMR and others; Bin Dong corresponding). FrenzyMath statement reviewers acknowledged: Zekun Sheng, Nan Wu, Wanxu Yang, Hongyu Chen.",
+   "date": "2026-10-06",
+   "status": "PROVED",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 23: Poincaré conjecture (3D) admission (WS-J dossier, community-certified formal proofs, Sept–Oct 2026).",
+     "changes": "Created."
+    }
+   ]
+  }
+ ],
+ "verification_runs": [
+  {
+   "id": "MN-VRF-000044",
+   "formal_proof_id": "MN-FML-000043",
+   "formal_proof_version": "FrenzyMath 6 Oct 2026 + Qin v0.1.3 (Lean/Mathlib v4.33.1)",
+   "environment": {
+    "lean_toolchain": "4.33.1 — external",
+    "mathlib_rev": "v4.33.1 — external; statement grepped at fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "manifest": "External: github.com/qinz1yang/differential-geometry v0.1.3 (7a48598…); github.com/frenzymath/PoincareConjecture (Comparator/Challenge.lean at 3d7318c); Zenodo 23288534 archive at 62db01a.",
+    "worker": "external-community-certification (Deep Bhattacharjee; FrenzyMath; Qin–Liao–Khaitan–Chow)"
+   },
+   "build_result": "success",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "assumptions": [],
+   "log": "Community certification record (not a MATHNET pipeline run). MATHNET did not type-check these proofs locally. FrenzyMath (6 Oct 2026): full Lean build success; comparator verification against Mathlib-only target statements passed; Nanoda configuration checks passed; axiom closures [propext, Classical.choice, Quot.sound] at every carrier universe. Qin–Liao–Khaitan–Chow (27 Sept 2026): lake build DifferentialGeometry.Topology.ThreeManifold.Poincare success at v0.1.3; endpoints applied directly to Mathlib proof_wanted statements; four #print axioms queries standard. Deep Bhattacharjee (10 Oct 2026): independent chained CI rebuild success; leanchecker kernel replay accepted; statement audit vs Comparator challenge passed; static scan 23,559 files (3,061,741 lines) — no sorry/axiom/native_decide/escape hatch. Source logs: FrenzyMath arXiv:2610.08329 verification footnotes (build, comparator, Nanoda). Zenodo 23288534: Bhattacharjee independent check (scan 23,559 files / 3,061,741 lines; chained CI build; leanchecker replay; md5 4c736287f47521f0f109e84528bf09af). Qin et al. arXiv:2609.33842 §3 (artifact + verification).",
+   "log_hash": "Zenodo 23288534 file md5 4c736287f47521f0f109e84528bf09af",
+   "timestamp": "2026-10-10T00:00:00+00:00",
+   "worker_id": "external-community-certification",
+   "duration_seconds": 0,
+   "status": "FORMALLY VERIFIED",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 23: Poincaré conjecture (3D) admission (WS-J dossier, community-certified formal proofs, Sept–Oct 2026).",
+     "changes": "Created."
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "MN-SRC-000092",
+   "type": "paper",
+   "title": "A Lean Formalization of the Hamilton–Perelman Proof of the Three-Dimensional Poincaré Conjecture",
+   "authors": [
+    "MN-CON-000039",
+    "MN-CON-000040",
+    "MN-CON-000041",
+    "MN-CON-000042"
+   ],
+   "publication_reference": "arXiv:2609.33842v1, 27 September 2026 (Cornell / UCSD / Princeton PLI)",
+   "source_url": "https://arxiv.org/pdf/2609.33842v1",
+   "date": "2026-09-27",
+   "peer_reviewed": "no",
+   "source_party": "Qin–Liao–Khaitan–Chow (Cornell/UCSD/Princeton PLI)",
+   "verified_live": true,
+   "supports_theorems": [
+    "MN-THM-000034"
+   ],
+   "source_type": "paper",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 23: Poincaré conjecture (3D) admission (WS-J dossier, community-certified formal proofs, Sept–Oct 2026).",
+     "changes": "Created."
+    }
+   ],
+   "note": "Read in full: three endpoints (Moise, smooth, topological poincare_conjecture with verbatim Type u type); proves Mathlib v4.33.1 proof_wanted by direct application; width/extinction route; artifact v0.1.3 @7a48598…; standard axioms."
+  },
+  {
+   "id": "MN-SRC-000093",
+   "type": "paper",
+   "title": "An AI-Assisted Formalization of the Poincaré Conjecture (FrenzyMath)",
+   "authors": [
+    "MN-CON-000043"
+   ],
+   "publication_reference": "arXiv:2610.08329, 6 October 2026 (Zhang, Delaval, Chen, Chen, Xu, Liao, Jiang, Liu, Dong)",
+   "source_url": "https://arxiv.org/pdf/2610.08329",
+   "date": "2026-10-06",
+   "peer_reviewed": "no",
+   "source_party": "FrenzyMath (Peking University/BICMR and others)",
+   "verified_live": true,
+   "supports_theorems": [
+    "MN-THM-000034"
+   ],
+   "source_type": "paper",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 23: Poincaré conjecture (3D) admission (WS-J dossier, community-certified formal proofs, Sept–Oct 2026).",
+     "changes": "Created."
+    }
+   ],
+   "note": "Morgan–Tian route; full build + comparator vs Mathlib-only targets + Nanoda; ~90 reviewed milestones; GPT-6-Astra + Fable 5.1 roles; independent of Qin et al."
+  },
+  {
+   "id": "MN-SRC-000094",
+   "type": "other",
+   "title": "Poincaré formalization announcement (FrenzyMath)",
+   "authors": [
+    "MN-CON-000037"
+   ],
+   "publication_reference": "FrenzyMath news post, October 2026",
+   "source_url": "https://frenzymath.com/news/poincare-formalization/",
+   "date": "2026-10-06",
+   "peer_reviewed": "no",
+   "source_party": "FrenzyMath",
+   "verified_live": true,
+   "supports_theorems": [
+    "MN-THM-000034"
+   ],
+   "source_type": "other",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 23: Poincaré conjecture (3D) admission (WS-J dossier, community-certified formal proofs, Sept–Oct 2026).",
+     "changes": "Created."
+    }
+   ],
+   "note": "Perelman/Morgan–Tian background; main body formalised 'in half a month'; < $30,000; code quality 'still far from' reusable infrastructure."
+  },
+  {
+   "id": "MN-SRC-000095",
+   "type": "other",
+   "title": "Independent check archive (Bhattacharjee)",
+   "authors": [
+    "MN-CON-000044"
+   ],
+   "publication_reference": "Zenodo record 23288534, v1.0.0, 10 October 2026 (creators: FrenzyMath authors; check by Deep Bhattacharjee)",
+   "source_url": "http://zenodo.org/records/23288534",
+   "date": "2026-10-10",
+   "peer_reviewed": "no",
+   "source_party": "Deep Bhattacharjee",
+   "verified_live": true,
+   "supports_theorems": [
+    "MN-THM-000034"
+   ],
+   "source_type": "other",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 23: Poincaré conjecture (3D) admission (WS-J dossier, community-certified formal proofs, Sept–Oct 2026).",
+     "changes": "Created."
+    }
+   ],
+   "note": "Independent rebuild + leanchecker replay + statement audit + static scan (23,559 files, 3,061,741 lines); Regina/object checks; md5 4c736287f47521f0f109e84528bf09af. L4 evidence."
+  },
+  {
+   "id": "MN-SRC-000096",
+   "type": "other",
+   "title": "Poincaré conjecture (literature record)",
+   "authors": [
+    "MN-CON-000037"
+   ],
+   "publication_reference": "Wikipedia: Perelman 2002–03 completing Hamilton's programme; Fields Medal 2006 declined; Clay Prize 2010",
+   "source_url": "https://en.wikipedia.org/wiki/Poincar%C3%A9_conjecture",
+   "date": "2003",
+   "peer_reviewed": "yes",
+   "source_party": "Wikipedia community (literature record)",
+   "verified_live": true,
+   "supports_theorems": [
+    "MN-THM-000034"
+   ],
+   "source_type": "other",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 23: Poincaré conjecture (3D) admission (WS-J dossier, community-certified formal proofs, Sept–Oct 2026).",
+     "changes": "Created."
+    }
+   ],
+   "note": "Peer-reviewed literature record (L1): Kleiner–Lott 2008, Morgan–Tian 2007 expansions of Perelman's proof."
+  },
+  {
+   "id": "MN-SRC-000097",
+   "type": "other",
+   "title": "Millennium Prize Problems (Clay record)",
+   "authors": [],
+   "publication_reference": "Wikipedia: Poincaré is the only Millennium Problem Clay lists as solved; prize awarded 18 Mar 2010, declined",
+   "source_url": "https://en.wikipedia.org/wiki/Millennium_Prize_Problems",
+   "date": "2010-03-18",
+   "peer_reviewed": "yes",
+   "source_party": "Wikipedia community (Clay record)",
+   "verified_live": true,
+   "supports_theorems": [
+    "MN-THM-000034"
+   ],
+   "source_type": "other",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 23: Poincaré conjecture (3D) admission (WS-J dossier, community-certified formal proofs, Sept–Oct 2026).",
+     "changes": "Created."
+    }
+   ],
+   "note": "Clay adjudication record: statement 'Every three-dimensional topological manifold which is closed, connected, and has trivial fundamental group is homeomorphic to the three-dimensional sphere.'"
+  },
+  {
+   "id": "MN-SRC-000098",
+   "type": "paper",
+   "title": "Notes on Perelman's papers (Kleiner–Lott)",
+   "authors": [
+    "MN-CON-000037"
+   ],
+   "publication_reference": "Geometry & Topology 12 (2008), 2587–2855; arXiv:math/0605667 (v5, 19 Feb 2013)",
+   "source_url": "https://arxiv.org/abs/math/0605667",
+   "date": "2008",
+   "peer_reviewed": "yes",
+   "source_party": "Bruce Kleiner & John Lott (Geometry & Topology)",
+   "verified_live": true,
+   "supports_theorems": [
+    "MN-THM-000034"
+   ],
+   "source_type": "peer_reviewed_journal",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 23 coordinator repair: peer-reviewed literature backing for MN-PRF-000061 (T11b); arXiv page opened live 6 Dec 2026.",
+     "changes": "Created."
+    }
+   ]
+  }
+ ],
+ "contributors": [
+  {
+   "id": "MN-CON-000036",
+   "name": "Henri Poincaré",
+   "role": [
+    "proposer"
+   ],
+   "affiliation": "French mathematician; posed the conjecture in 1904",
+   "source_url": "https://en.wikipedia.org/wiki/Poincar%C3%A9_conjecture",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 23: Poincaré conjecture (3D) admission (WS-J dossier, community-certified formal proofs, Sept–Oct 2026).",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-CON-000037",
+   "name": "Grigori Perelman",
+   "role": [
+    "author"
+   ],
+   "affiliation": "Steklov Institute (formerly); proof 2002–03; Clay Prize 2010 (declined)",
+   "source_url": "https://en.wikipedia.org/wiki/Poincar%C3%A9_conjecture",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 23: Poincaré conjecture (3D) admission (WS-J dossier, community-certified formal proofs, Sept–Oct 2026).",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-CON-000038",
+   "name": "Richard Hamilton",
+   "role": [
+    "author"
+   ],
+   "affiliation": "Columbia University; Ricci-flow programme completed by Perelman",
+   "source_url": "https://en.wikipedia.org/wiki/Poincar%C3%A9_conjecture",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 23: Poincaré conjecture (3D) admission (WS-J dossier, community-certified formal proofs, Sept–Oct 2026).",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-CON-000039",
+   "name": "Ziyang Qin",
+   "role": [
+    "formalisation"
+   ],
+   "affiliation": "Cornell University; Lean formalisation co-author (2026)",
+   "source_url": "https://arxiv.org/pdf/2609.33842v1",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 23: Poincaré conjecture (3D) admission (WS-J dossier, community-certified formal proofs, Sept–Oct 2026).",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-CON-000040",
+   "name": "Yuan Liao",
+   "role": [
+    "formalisation"
+   ],
+   "affiliation": "Lean formalisation co-author (2026)",
+   "source_url": "https://arxiv.org/pdf/2609.33842v1",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 23: Poincaré conjecture (3D) admission (WS-J dossier, community-certified formal proofs, Sept–Oct 2026).",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-CON-000041",
+   "name": "Ayush Khaitan",
+   "role": [
+    "formalisation"
+   ],
+   "affiliation": "Lean formalisation co-author (2026)",
+   "source_url": "https://arxiv.org/pdf/2609.33842v1",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 23: Poincaré conjecture (3D) admission (WS-J dossier, community-certified formal proofs, Sept–Oct 2026).",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-CON-000042",
+   "name": "Bennett Chow",
+   "role": [
+    "formalisation"
+   ],
+   "affiliation": "UC San Diego; Ricci-flow expert; Lean formalisation co-author (2026)",
+   "source_url": "https://arxiv.org/pdf/2609.33842v1",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 23: Poincaré conjecture (3D) admission (WS-J dossier, community-certified formal proofs, Sept–Oct 2026).",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-CON-000043",
+   "name": "Bin Dong",
+   "role": [
+    "formalisation"
+   ],
+   "affiliation": "Peking University / BICMR; FrenzyMath corresponding author (2026). Full FrenzyMath author list: Zhang, Delaval, Chen, Chen, Xu, Liao, Jiang, Liu, Dong.",
+   "source_url": "https://arxiv.org/pdf/2610.08329",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 23: Poincaré conjecture (3D) admission (WS-J dossier, community-certified formal proofs, Sept–Oct 2026).",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-CON-000044",
+   "name": "Deep Bhattacharjee",
+   "role": [
+    "verifier"
+   ],
+   "affiliation": "Independent checker (d.bhattacharjee@erl-forschung.de); rebuild + kernel replay + statement audit, 10 Oct 2026",
+   "source_url": "http://zenodo.org/records/23288534",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 23: Poincaré conjecture (3D) admission (WS-J dossier, community-certified formal proofs, Sept–Oct 2026).",
+     "changes": "Created."
+    }
+   ]
+  }
+ ],
+ "ai_agents": [
+  {
+   "id": "MN-AGT-000004",
+   "system_name": "GPT-6-Astra",
+   "version": "publicly available commercial model (FrenzyMath paper, Oct 2026)",
+   "provider": "OpenAI",
+   "capabilities_recorded": {
+    "ai_discovery": "none for Poincaré 3D — formalisation of Perelman's 2002–03 proof",
+    "ai_formalisation": "evidenced — formalised FrenzyMath milestone statements and most proofs; statement review rounds with Fable 5.1",
+    "ai_verification": "evidenced — project comparator/Nanoda configuration (independent verification is Bhattacharjee's rebuild)"
+   },
+   "first_seen": "2026-10-06",
+   "last_seen": "2026-10-06",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 23: Poincaré conjecture (3D) admission (WS-J dossier, community-certified formal proofs, Sept–Oct 2026).",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-AGT-000005",
+   "system_name": "Claude Fable 5.1",
+   "version": "Claude Fable 5.1 (FrenzyMath paper, Oct 2026)",
+   "provider": "Anthropic",
+   "capabilities_recorded": {
+    "ai_discovery": "none for Poincaré 3D",
+    "ai_formalisation": "evidenced — statement review rounds (with GPT-6-Astra) for FrenzyMath milestones",
+    "ai_verification": "statement review only; kernel/comparator verification recorded under MN-AGT-000004 and Bhattacharjee"
+   },
+   "first_seen": "2026-10-06",
+   "last_seen": "2026-10-06",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-06",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 23: Poincaré conjecture (3D) admission (WS-J dossier, community-certified formal proofs, Sept–Oct 2026).",
+     "changes": "Created."
+    }
+   ]
+  }
+ ],
+ "dependencies": [],
+ "_ws_j_notes": {
+  "dossier": "cycle23-work/ws-j/landmark-dossiers.md §2 (Poincaré 3D: ADMIT; L4 present with caveats + fallback arithmetic). Smooth 4D claim excluded — different problem, claimed-unverified (dossier §2.1 warning box).",
+  "comp_run_entry": {
+   "MN-THM-000034": {
+    "status": "not_applicable",
+    "summary": "",
+    "detail": "The statement quantifies over arbitrary closed simply connected 3-manifolds. No exact finite instance procedure decides homeomorphism to S³ for arbitrary manifolds in MATHNET's comp-check sense; checking finitely many triangulations verifies a different (finite) statement. Finite object checks (triangulated S³ homology, Poincaré homology sphere group, Ricci flow on round S³) instance specific finite complexes, not the universal claim.",
+    "note": "Coordinator: add L5 allowlist entry for MN-THM-000034 in evidence_layers.py + comp-run not_applicable entry; strength renormalises over 90."
+   }
+  },
+  "staging_fixes_required": [
+   "F1 L5 allowlist entry MN-THM-000034 + comp-run not_applicable entry + T16 re-pin",
+   "F2 TECHNIQUE_BUCKET[poincare-conjecture-3d]=Geometric",
+   "F3 stage counts/scope 32→34 (with FLT)",
+   "F4 T20 Wanted-home: accept Wanted/Geometry/Manifold/PoincareConjecture.lean:32 (proof_wanted) as statement home — recommended; alternative home Mathlib/Geometry/Manifold/PoincareConjecture.lean:41 (smooth Prop) with note",
+   "F5 L2 note override for community_certification (structured proof labelled as Morgan–Tian / Qin literature route)",
+   "F6 field 'Geometry' (existing field; a new 'Topology' field would break field-scoped tests — coordinator to confirm)",
+   "F7 contributor role 'formalisation' new value (as FLT F5) — coordinator to confirm vocabulary",
+   "F8 L4 fallback: if coordinator/Gemini downgrades L4, set independent_reverification accordingly; strength 72, depth 4/6, still Established"
+  ],
+  "level3_authored": {
+   "objectives": [
+    "Explain why two independent formalisations beat one longer one for statement-encoding risk.",
+    "Distinguish topological vs smooth Poincaré in dimension 3 (Moise) and why dimension 4 differs.",
+    "State what would falsify this record (a comparator mismatch, a nonstandard axiom, a Wanted-statement drift at the pin)."
+   ],
+   "steps": [
+    {
+     "title": "Independence as error control",
+     "body": "Qin et al. and FrenzyMath built different Ricci-flow interfaces and assemblies, yet both prove Mathlib's proof_wanted statement. A shared misunderstanding of 'simply connected' or 'charted space' would have to survive two independent encodings plus Bhattacharjee's statement audit.",
+     "why": "Independent reproduction of the theorem, not just of one codebase, is the strongest form of L4 available here."
+    },
+    {
+     "title": "Why dimension 4 is different",
+     "body": "Moise smoothing is special to dimension 3: topological and smooth 3-manifolds coincide. In dimension 4, exotic smooth structures exist on ℝ⁴ and the smooth Poincaré question is separate — the Dec 2026 claim about it is unverified and must never be merged with this record.",
+     "why": "Conflating 3D and 4D is the likeliest reader error; the record guards it explicitly."
+    }
+   ],
+   "misconceptions": [
+    "'The Poincaré conjecture was disproved in December 2026' — false as stated: the 4D smooth claim is a different problem and is claimed-unverified (Lean/Comparator not run)."
+   ],
+   "provenance": "authored (Cycle 23 WS-J); held in notes because the model renders levels 0–2 in-record — coordinator may promote to a levels['3'] key if the schema grows."
+  },
+  "level4_generator_needs": "Level 4 render must show: Mathlib proof_wanted statement (formal_statement + definitions with Wanted/…:32/:37), Qin endpoint snippet (FML lean_source), certification record (FML certification: parties/criteria/kernels/axioms/comparator), external proof URLs (both repos), the boundary 'MATHNET did not type-check these proofs locally', and the 4D-claim exclusion note. Generator already surfaces basis/certification/externalProofUrl from the FML record.",
+  "zero_edge_judgement": "prerequisites [] and dependencies [] are deliberate. Judged and rejected: c-cont / c-limit (continuity and limits are ambient Ricci-flow infrastructure, not traced dependence on the recorded concepts); c-contra (extinction is direct estimation, not recorded-concept contradiction); no existing MATHNET theorem is a logical prerequisite of the recorded architecture. Zero edges is the honest graph position.",
+  "strength_projection": "L4 present: (20+15+25+20+5)/90 = 94, depth 5/6, Established. L4 downgraded: 72, depth 4/6, still Established. With FLT (95, 6/6): Established 34, mean strength 2605/34 = 76.62 → 77, mean depth 170/34 = 5.0, L4 3/34 (downgraded branch: 75.97 → 76, depth 4.97, L4 2/34)."
+ }
+}

@@ -1,0 +1,42 @@
+MATHNET WS-I — Mathlib statement grep (Cycle 23, RH admission dossier)
+Date: 6 Dec 2026. Method: read-only grep; nothing built or run in the Mathlib tree.
+Mathlib tree: lean-test/leantest/.lake/packages/mathlib (MATHNET pin v4.36.0, fc4f59e577feb1a4956671bc04ac18aaaf8cd842 per model environment)
+
+=== 1. grep -rn "RiemannHypothesis" Mathlib/ ===
+lean-test/leantest/.lake/packages/mathlib/Mathlib/NumberTheory/LSeries/RiemannZeta.lean:185:def RiemannHypothesis : Prop :=
+
+=== 2. Definition context: Mathlib/NumberTheory/LSeries/RiemannZeta.lean lines 182-188 ===
+/-- A formal statement of the **Riemann hypothesis** – constructing a term of this type is worth a
+million dollars. -/
+@[wikidata Q205966]
+def RiemannHypothesis : Prop :=
+  ∀ (s : ℂ) (_ : riemannZeta s = 0) (_ : ¬∃ n : ℕ, s = -2 * (n + 1)) (_ : s ≠ 1), s.re = 1 / 2
+
+/-!
+
+=== 3. Related declarations in RiemannZeta.lean (riemannZeta, completedRiemannZeta) ===
+64:def completedRiemannZeta₀ (s : ℂ) : ℂ := completedHurwitzZetaEven₀ 0 s
+68:def completedRiemannZeta (s : ℂ) : ℂ := completedHurwitzZetaEven 0 s
+121:def riemannZeta := hurwitzZetaEven 0
+139:theorem differentiableAt_riemannZeta {s : ℂ} (hs' : s ≠ 1) : DifferentiableAt ℂ riemannZeta s :=
+173:theorem riemannZeta_neg_two_mul_nat_add_one (n : ℕ) : riemannZeta (-2 * (n + 1)) = 0 :=
+178:theorem riemannZeta_one_sub {s : ℂ} (hs : ∀ n : ℕ, s ≠ -n) (hs' : s ≠ 1) :
+
+=== 4. GRH statement search: grep -rn "GeneralizedRiemann\|GRH" Mathlib/NumberTheory/ ===
+(no matches)
+
+=== 5. Dirichlet L-function declarations ===
+lean-test/leantest/.lake/packages/mathlib/Mathlib/NumberTheory/LSeries/DirichletContinuation.lean:60:noncomputable def LFunction (χ : DirichletCharacter ℂ N) (s : ℂ) : ℂ := ZMod.LFunction χ s
+lean-test/leantest/.lake/packages/mathlib/Mathlib/NumberTheory/LSeries/ZMod.lean:85:noncomputable def LFunction (Φ : ZMod N → ℂ) (s : ℂ) : ℂ :=
+291:def IsPrimitive : Prop := conductor χ = n
+
+=== 6. Robin ingredients: ArithmeticFunction.sigma + Real.eulerMascheroniConstant ===
+Mathlib/NumberTheory/ArithmeticFunction/Misc.lean:145:def sigma (k : ℕ) : ArithmeticFunction ℕ :=
+Mathlib/NumberTheory/ArithmeticFunction/Misc.lean:171:theorem sigma_one_apply (n : ℕ) : σ 1 n = ∑ d ∈ divisors n, d
+lean-test/leantest/.lake/packages/mathlib/Mathlib/NumberTheory/Harmonic/EulerMascheroni.lean
+lean-test/leantest/.lake/packages/mathlib/Mathlib/NumberTheory/Harmonic/GammaDeriv.lean
+lean-test/leantest/.lake/packages/mathlib/Mathlib/NumberTheory/Harmonic/ZetaAsymp.lean
+(no Robin-inequality declaration in NumberTheory)
+
+=== 7. Zeta zeros file (related) ===
+37:noncomputable def riemannZetaZeros : Set ℂ := riemannZeta ⁻¹' {0}

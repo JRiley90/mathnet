@@ -1,0 +1,19 @@
+MATHNET Lean verification pipeline — Cycle 23 (Step 2, v6)
+  PASS verify_file_path_resolves 'lean-test/leantest/Leantest/VerifyClassics.lean' (repo-relative)
+  PASS test_file_path_resolves 'lean-test/Test.lean' (repo-relative)
+  PASS formal_proofs_carry_lean_declarations mathlib_declaration values: ['Nat.infinite_setOfPred_prime', 'irrational_sqrt_two', 'Finset.sum_range_id', 'EuclideanGeometry.dist_sq_eq_dist_sq_add_dist_sq_iff_angle_eq_pi_div_two', 'norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero', 'Nat.primeFactorsList_unique', 'Nat.Prime.dvd_mul', 'Int.gcd_eq_gcd_ab', 'ZMod.pow_card_sub_one_eq_one', 'EuclideanGeometry.angle_add_angle_add_angle_eq_pi', 'geom_sum_eq', 'Fintype.exists_ne_map_eq_of_card_lt', 'add_pow', 'Function.cantor_surjective', 'Real.not_summable_one_div_natCast', 'Real.geom_mean_le_arith_mean2_weighted', 'intermediate_value_Icc', 'Nat.prime_iff_fac_equiv_neg_one', 'ZMod.chineseRemainder', 'Nat.ModEq.pow_totient', 'num_dvd_of_is_root', 'den_dvd_of_is_root', 'abs_real_inner_le_norm', 'Nat.find_spec', "Nat.find_min'", 'Nat.div_add_mod', 'Nat.mod_lt', 'Real.exists_isLUB', 'exists_nat_gt', 'tendsto_subseq_of_bounded']
+  PASS verify_file_sha256_matches_model ed19bbec104e… vs pinned ed19bbec104e…
+  PASS lean_toolchain_matches_model 'leanprover/lean4:v4.36.0' vs pinned 'leanprover/lean4:v4.36.0'
+  PASS mathlib_rev_matches_model fc4f59e577fe… vs pinned fc4f59e577fe…
+  PASS test_file_sha256_matches_model 6aba60dad635… vs pinned 6aba60dad635…
+  PASS olean_cache_present 2 expected .olean files present
+  PASS no_sorry_in_verify_file hits=[]
+  PASS no_sorry_in_test_file hits=[]
+  PASS verifyclassics_exit_0 exit=0 duration=182.7s
+  FAIL axioms_parse axiom declarations do not match expected set: missing=[] extra=['IsCompact.exists_isMaxOn', 'IsCompact.exists_isMinOn', 'Nat.Prime.irrational_sqrt', 'exists_deriv_eq_slope', 'exists_deriv_eq_zero', 'exists_hasDerivAt_eq_slope', 'exists_hasDerivAt_eq_zero', 'irrational_sqrt_natCast_iff', 'tendsto_of_tendsto_of_tendsto_of_le_of_le', "tendsto_of_tendsto_of_tendsto_of_le_of_le'"]
+  PASS test_lean_exit_0 exit=0 duration=1.6s
+  PASS test_axioms_parse parsed 4 declarations
+  PASS test_axioms_within_max axioms={'three_dvd_twelve': ['propext'], 'two_plus_two': [], 'add_comm_example': [], 'sum_first_three': []} violations={} max_bounds={'two_plus_two': [], 'three_dvd_twelve': ['propext'], 'add_comm_example': [], 'sum_first_three': []} (documented expectations, not a gate: {'two_plus_two': [], 'three_dvd_twelve': ['propext'], 'add_comm_example': [], 'sum_first_three': []})
+
+Run record: /home/hatch/workspace/commercial/mathnet/lean-test/runs/run-20261206T222542484242Z.json (sha256 19eebf35da72…) + latest.json
+RESULT: FAIL (verification_failure) — 15 checks, 1 failures: ['axioms_parse']

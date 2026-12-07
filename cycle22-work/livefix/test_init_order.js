@@ -337,9 +337,13 @@ function buildPage(opts) {
     return c ? c.textContent : "(missing)";
   }
   function chips() {
+    // Field chips only: Cycle 23 added Collapse all / Expand
+    // all buttons sharing the .cluster-chip class but carrying
+    // data-all instead of data-field (and no count span).
     const out = [];
     walk(doc.documentElement, e => {
-      if (e._classes && e._classes.has("cluster-chip")) out.push(e);
+      if (e._classes && e._classes.has("cluster-chip") &&
+          e.getAttribute("data-field")) out.push(e);
     });
     return out;
   }

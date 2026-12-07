@@ -1,0 +1,59 @@
+Cycle 23 canonical lean_source texts (WS-B draft, 6 Dec 2026).
+WS-A bundle was not present when WS-B drafted; per parent task these
+texts are canonical and WS-A/coordinator must adopt them verbatim.
+Each appears verbatim in cycle23-work/ws-b/VerifyClassics.lean
+(asserted by the generator).
+
+## MN-FML-000031 (Nat.Prime.irrational_sqrt, Mathlib/NumberTheory/Real/Irrational.lean:135)
+example {p : ℕ} (hp : Nat.Prime p) : Irrational (√p) := hp.irrational_sqrt
+
+## MN-FML-000032 (exists_hasDerivAt_eq_zero, Mathlib/Analysis/Calculus/LocalExtr/Rolle.lean:54)
+example {f f' : ℝ → ℝ} {a b : ℝ} (hab : a < b)
+    (hfc : ContinuousOn f (Set.Icc a b)) (hfI : f a = f b)
+    (hff' : ∀ x ∈ Set.Ioo a b, HasDerivAt f (f' x) x) :
+    ∃ c ∈ Set.Ioo a b, f' c = 0 :=
+  exists_hasDerivAt_eq_zero hab hfc hfI hff'
+
+## MN-FML-000033 (exists_deriv_eq_zero, Mathlib/Analysis/Calculus/LocalExtr/Rolle.lean:61)
+example {f : ℝ → ℝ} {a b : ℝ} (hab : a < b)
+    (hfc : ContinuousOn f (Set.Icc a b)) (hfI : f a = f b) :
+    ∃ c ∈ Set.Ioo a b, deriv f c = 0 :=
+  exists_deriv_eq_zero hab hfc hfI
+
+## MN-FML-000034 (exists_hasDerivAt_eq_slope, Mathlib/Analysis/Calculus/Deriv/MeanValue.lean:124)
+example {f f' : ℝ → ℝ} {a b : ℝ} (hab : a < b)
+    (hfc : ContinuousOn f (Set.Icc a b))
+    (hff' : ∀ x ∈ Set.Ioo a b, HasDerivAt f (f' x) x) :
+    ∃ c ∈ Set.Ioo a b, f' c = (f b - f a) / (b - a) :=
+  exists_hasDerivAt_eq_slope f f' hab hfc hff'
+
+## MN-FML-000035 (exists_deriv_eq_slope, Mathlib/Analysis/Calculus/Deriv/MeanValue.lean:154)
+example {f : ℝ → ℝ} {a b : ℝ} (hab : a < b)
+    (hfc : ContinuousOn f (Set.Icc a b))
+    (hfd : DifferentiableOn ℝ f (Set.Ioo a b)) :
+    ∃ c ∈ Set.Ioo a b, deriv f c = (f b - f a) / (b - a) :=
+  exists_deriv_eq_slope f hab hfc hfd
+
+## MN-FML-000036 (tendsto_of_tendsto_of_tendsto_of_le_of_le, Mathlib/Topology/Order/Basic.lean:231)
+example {f g h : ℕ → ℝ} {a : ℝ}
+    (hg : Filter.Tendsto g Filter.atTop (nhds a))
+    (hh : Filter.Tendsto h Filter.atTop (nhds a))
+    (hgf : ∀ n, g n ≤ f n) (hfh : ∀ n, f n ≤ h n) :
+    Filter.Tendsto f Filter.atTop (nhds a) :=
+  tendsto_of_tendsto_of_tendsto_of_le_of_le hg hh hgf hfh
+
+## MN-FML-000037 (IsCompact.exists_isMaxOn, Mathlib/Topology/Order/Compact.lean:273)
+example {a b : ℝ} (hab : a ≤ b) {f : ℝ → ℝ}
+    (hf : ContinuousOn f (Set.Icc a b)) :
+    (∃ x ∈ Set.Icc a b, IsMaxOn f (Set.Icc a b) x) ∧
+      (∃ x ∈ Set.Icc a b, IsMinOn f (Set.Icc a b) x) :=
+  ⟨isCompact_Icc.exists_isMaxOn (Set.nonempty_Icc.mpr hab) hf,
+    isCompact_Icc.exists_isMinOn (Set.nonempty_Icc.mpr hab) hf⟩
+
+## MN-FML-000038 (IsCompact.exists_isMinOn, Mathlib/Topology/Order/Compact.lean:255)
+example {a b : ℝ} (hab : a ≤ b) {f : ℝ → ℝ}
+    (hf : ContinuousOn f (Set.Icc a b)) :
+    (∃ x ∈ Set.Icc a b, IsMaxOn f (Set.Icc a b) x) ∧
+      (∃ x ∈ Set.Icc a b, IsMinOn f (Set.Icc a b) x) :=
+  ⟨isCompact_Icc.exists_isMaxOn (Set.nonempty_Icc.mpr hab) hf,
+    isCompact_Icc.exists_isMinOn (Set.nonempty_Icc.mpr hab) hf⟩
