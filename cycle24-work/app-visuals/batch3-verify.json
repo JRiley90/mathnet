@@ -1,0 +1,289 @@
+{
+ "thm-vis-034": {
+  "banzai_bbox": [
+   1750,
+   924,
+   1885,
+   1072
+  ],
+  "banzai_h": 148,
+  "topology": "panel2 loop threads torus hole (meridian class, non-contractible) — zoom-checked",
+  "strings": [
+   "2D surfaces illustrate the idea — the theorem is about 3D spaces",
+   "Poincaré 1904; Perelman 2002–03"
+  ]
+ },
+ "bt-vis-012": {
+  "banzai_bbox": [
+   1710,
+   880,
+   1873,
+   1058
+  ],
+  "banzai_h": 178,
+  "strings": [
+   "CASP14 median GDT_TS 92.4 of 100",
+   "summed z-score 244.0 (next best 90.8)",
+   "median backbone accuracy 0.96 Å",
+   "58 of 92 domains above 90",
+   "illustrative structure — not a specific protein",
+   "Jumper, Evans, Pritzel et al., DeepMind"
+  ]
+ },
+ "bt-vis-019": {
+  "banzai_bbox": [
+   1718,
+   880,
+   1881,
+   1058
+  ],
+  "banzai_h": 178,
+  "strings": [
+   "greater skill than ECMWF ENS on 97.2% of 1,320 targets",
+   "15 days · 12-hour steps · more than 80 variables at 0.25°",
+   "8 minutes per ensemble member",
+   "schematic ensemble",
+   "Price, Sanchez-Gonzalez et al., DeepMind"
+  ],
+  "fan": "20+ track lines spreading from storm — visually counted"
+ },
+ "bt-vis-003": {
+  "banzai_bbox": [
+   1720,
+   884,
+   1883,
+   1062
+  ],
+  "banzai_h": 178,
+  "strings": [
+   "won 3.5–2.5 · 200 million positions per second · Game 6: resigned after 19 moves",
+   "IBM Research; Hsu, Campbell, Hoane, Brody, Tan, Benjamin"
+  ],
+  "checks": "no logos (cabinet zoom), no person, board generic"
+ },
+ "thm-vis-011": {
+  "strings": [
+   "5 pigeons, 4 holes: a clash is unavoidable",
+   "101 items, 100 boxes — item 101 has nowhere new to go",
+   "Leurechon 1622; Dirichlet 1834"
+  ],
+  "counts": "holes=4, pigeons=5, hole2 holds 2 — visually counted",
+  "banzai": "none (theorem visual; brief carries no Banzai)"
+ },
+ "sec-vis-07": {
+  "banzai_bbox": [
+   162,
+   880,
+   334,
+   1068
+  ],
+  "banzai_h": 188,
+  "strings": [
+   "documented milestones, not proofs",
+   "1958",
+   "2026"
+  ],
+  "checks": "generic hyena removed (colour-segmented silhouette inpaint + rock detail + mist grain; ribbon tip restored by cyan-brightness mask); icons generic (dot grid, knight, Go stone, protein, medal)"
+ },
+ "sec-vis-01": {
+  "banzai_bbox": [
+   141,
+   832,
+   358,
+   1070
+  ],
+  "banzai_h": 202,
+  "strings": [
+   "cyan = Established · amber = Under challenge · silver = concepts"
+  ],
+  "nodes_sampled": {
+   "(585, 185)": [
+    "cyan",
+    "cyan",
+    [
+     25,
+     251,
+     248
+    ]
+   ],
+   "(715, 255)": [
+    "cyan",
+    "cyan",
+    [
+     66,
+     245,
+     250
+    ]
+   ],
+   "(1065, 140)": [
+    "cyan",
+    "cyan",
+    [
+     75,
+     231,
+     247
+    ]
+   ],
+   "(1245, 345)": [
+    "cyan",
+    "cyan",
+    [
+     71,
+     207,
+     226
+    ]
+   ],
+   "(585, 515)": [
+    "cyan",
+    "cyan",
+    [
+     68,
+     125,
+     142
+    ]
+   ],
+   "(850, 440)": [
+    "cyan",
+    "cyan",
+    [
+     69,
+     253,
+     251
+    ]
+   ],
+   "(975, 345)": [
+    "amber",
+    "amber",
+    [
+     247,
+     178,
+     61
+    ]
+   ],
+   "(755, 60)": [
+    "silver",
+    "silver",
+    [
+     255,
+     255,
+     255
+    ]
+   ],
+   "(1245, 150)": [
+    "silver",
+    "silver",
+    [
+     76,
+     76,
+     74
+    ]
+   ],
+   "(700, 350)": [
+    "silver",
+    "silver",
+    [
+     239,
+     255,
+     255
+    ]
+   ],
+   "(800, 360)": [
+    "silver",
+    "silver",
+    [
+     253,
+     255,
+     255
+    ]
+   ],
+   "(1145, 460)": [
+    "silver",
+    "silver",
+    [
+     93,
+     101,
+     102
+    ]
+   ],
+   "(1010, 565)": [
+    "silver",
+    "silver",
+    [
+     210,
+     215,
+     214
+    ]
+   ]
+  },
+  "node_counts": {
+   "cyan": 6,
+   "amber": 1,
+   "silver": 6,
+   "amber_clusters_in_graph": 1
+  }
+ },
+ "sec-vis-06": {
+  "banzai_bbox": [
+   1625,
+   858,
+   1819,
+   1070
+  ],
+  "banzai_h": 212,
+  "strings": [
+   "AUTHOR'S RESEARCH PREPRINTS — NOT HUMAN-REFEREED",
+   "strictly separated from the established collection; published so anyone can check them"
+  ],
+  "checks": "hyena removed (silhouette inpaint + grain; desk zone kept wood-dark); every sheet (6 desk sheets, typewriter, bench, pegboard note) resurfaced with paper sampled from itself — no pseudo-handwriting remains; faint typeset text printed on 5 sheets; glasses/pencils/crumpled ball pasted back by mask; amber palette; banner opens _LAB_BANNER byte-exact"
+ },
+ "sec-vis-08": {
+  "banzai_bbox": [
+   117,
+   857,
+   313,
+   1072
+  ],
+  "banzai_h": 215,
+  "strings": [
+   "interesting facts, every one sourced"
+  ],
+  "cards": [
+   [
+    "FACT-001",
+    "1843",
+    "The first published computer program, written for a machine that was never built",
+    "Ada Lovelace",
+    "Taylor's Scientific Memoirs"
+   ],
+   [
+    "FACT-081",
+    "2025",
+    "A library of 230,000 checked theorems",
+    "The Lean/Mathlib community",
+    "Lean / Mathlib community (figures presented by Michael Rothgang, University of Bonn)"
+   ],
+   [
+    "FACT-005",
+    "1950",
+    "Shannon counts chess: 10^120 games",
+    "Claude E. Shannon",
+    "Bell Telephone Laboratories"
+   ],
+   [
+    "FACT-051",
+    "2016",
+    "Two one-in-ten-thousand moves, one match",
+    "Google DeepMind AlphaGo team, Lee Sedol",
+    "Google DeepMind"
+   ],
+   [
+    "FACT-023",
+    "1976",
+    "The first proof too big to check by hand",
+    "Kenneth Appel, Wolfgang Haken",
+    "University of Illinois"
+   ]
+  ],
+  "checks": "AI card-fan scene rejected; programmatic rebuild, card text read verbatim from ai-facts.json; no baked fact count"
+ }
+}

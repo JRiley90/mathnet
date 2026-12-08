@@ -1,0 +1,23 @@
+R28c-1 (strip community-certified limb from Learn L3 row): CAUGHT (suite exit 1)
+    FAIL R28c Beginner's Guide Learn: symbol coverage, example occurrence, links, truth bar (Cycle 23) — L3 row lacks the community-certified limb
+R28c-2 (drop community MN ids from the L4 status cell): CAUGHT (suite exit 1)
+    FAIL R28c Beginner's Guide Learn: symbol coverage, example occurrence, links, truth bar (Cycle 23) — L4 status cell omits community id MN-THM-000033
+R21-2 (toggle-concepts loses default checked): CAUGHT (suite exit 1)
+    FAIL R21 graph structural contract + cones vs Python BFS + concept-link hierarchy (Cycle 24 Inc 3) — toggle-concepts not checked by default
+R30-2 (FLT L3 regains 'How Mathlib actually proves it'): CAUGHT (suite exit 1)
+    FAIL R30 community-certification L3/L4 honesty + RH deepening + pilot-title ban + route-card strip (Cycle 24 Inc 2-3) — MN-THM-000033: L3 lacks the statement-declaration step for a community-certified proof; MN-THM-000033: community L3/L4 carries the local-pipeline pilot title
+R31-1 (strip Chebyshev constant 0.92129 from the record): CAUGHT (suite exit 1)
+    FAIL R28b proof route comparator data + badge honesty (Cycle 23) — MN-PRF-000070: route steps != model proof[] steps; MN-PRF-000072: route steps != model proof[] steps; WS-D routes checker failed: senting log 2 / log 4 as Chebyshev's constants (they are weaker: 0.693 < 0.9)
+    FAIL R31 Batch A honesty fragments + citation + tab cue + glossary (Cycle 24 Inc 3) — MN-THM-000039: honesty fragment '0.92129' absent
+R23-1 (remove the poincare synonym): CAUGHT (suite exit 1)
+    FAIL R23 query engine catalogue + Node suites + queue embed + Inc 3 derived resolution (Cycle 24 Inc 3) — query "poincare conjecture (three-dimensional)" -> null expected poincare-conjecture-3d; query "poincare" -> null expected poincare-conjecture-3d
+R23-2 (alter the qKnockout scope caveat): CAUGHT (suite exit 1)
+    FAIL R23 query engine catalogue + Node suites + queue embed + Inc 3 derived resolution (Cycle 24 Inc 3) — qKnockout lacks scope caveat
+R21-1 (conceptEdgeAlpha concept alpha 0.30 -> 0.55): CAUGHT (suite exit 1)
+    FAIL R21 graph structural contract + cones vs Python BFS + concept-link hierarchy (Cycle 24 Inc 3) — concept alpha != 0.30; aggregated concept alpha != 0.30
+    FAIL R27 Cycle 22 live-fix init-order counter/cluster refresh contract — graph_v2.js not embedded verbatim in shipped HTML (harness would test stale bytes)
+R30-1 (remove the <em> strip in renderRouteCardHTML): CAUGHT (suite exit 1)
+    FAIL R30 community-certification L3/L4 honesty + RH deepening + pilot-title ban + route-card strip (Cycle 24 Inc 2-3) — escaped <em> in route card
+R31-2 (citation format drift): CAUGHT (suite exit 1)
+    FAIL R31 Batch A honesty fragments + citation + tab cue + glossary (Cycle 24 Inc 3) — citation format drift: MN-THM-000040 — Bertrand's Postulate (MATHNET Established Result, Strength 75/100, Depth 5/6) #proof=bertrand
+Inc 3 break-proofs: 10/10 caught

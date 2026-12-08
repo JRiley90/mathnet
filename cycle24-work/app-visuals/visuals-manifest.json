@@ -1,0 +1,1062 @@
+[
+ {
+  "id": "bt-vis-002",
+  "kind": "breakthrough",
+  "record_ref": "AI-002",
+  "source_file": "cycle24-work/app-visuals/bt-vis-002.png",
+  "alt_text": "A network with error flowing backwards from output to hidden units, adjusting every connection. It learned mirror symmetry in 1,425 sweeps and family-tree relations from 100 of 104 triples.",
+  "alt_source": "P2-REPORT.md",
+  "credit": "David E. Rumelhart, Geoffrey E. Hinton, Ronald J. Williams",
+  "placements": [
+   "breakthrough card AI-002"
+  ]
+ },
+ {
+  "id": "bt-vis-003",
+  "kind": "breakthrough",
+  "record_ref": "AI-003",
+  "source_file": "cycle24-work/app-visuals/final/bt-vis-003.png",
+  "alt_text": "Deep Blue's cabinets beside the tournament board, 1997. It beat Kasparov 3.5–2.5 examining 200 million positions per second; Kasparov resigned Game 6 after 19 moves.",
+  "alt_source": "BATCH3-REPORT.md",
+  "credit": "Feng-hsiung Hsu, Murray Campbell, A. Joseph Hoane Jr., Jerry Brody, C.J. Tan, Joel Benjamin",
+  "placements": [
+   "breakthrough card AI-003"
+  ]
+ },
+ {
+  "id": "bt-vis-004",
+  "kind": "breakthrough",
+  "record_ref": "AI-004",
+  "source_file": "cycle24-work/app-visuals/final/bt-vis-004.png",
+  "alt_text": "AlexNet trained on 1.2 million images for 5–6 days on two GPUs and won ImageNet 2012 with 15.3% top-5 error against 26.2% for second place.",
+  "alt_source": "app-visuals-briefs.md",
+  "credit": "Alex Krizhevsky, Ilya Sutskever, Geoffrey E. Hinton",
+  "placements": [
+   "breakthrough card AI-004"
+  ]
+ },
+ {
+  "id": "bt-vis-005",
+  "kind": "breakthrough",
+  "record_ref": "AI-005",
+  "source_file": "cycle24-work/app-visuals/bt-vis-005.png",
+  "alt_text": "Words plotted as points in space: the step from man to woman equals the step from king to queen, so king − man + woman ≈ queen. Word2Vec learned such vectors from 1.6 billion words in under a day.",
+  "alt_source": "P2-REPORT.md",
+  "credit": "Tomas Mikolov, Kai Chen, Greg Corrado, Jeffrey Dean",
+  "placements": [
+   "breakthrough card AI-005"
+  ]
+ },
+ {
+  "id": "bt-vis-006",
+  "kind": "breakthrough",
+  "record_ref": "AI-006",
+  "source_file": "cycle24-work/app-visuals/bt-vis-006.png",
+  "alt_text": "A generator makes samples; a discriminator judges real from fake; both improve against each other until the discriminator is reduced to guessing.",
+  "alt_source": "P2-REPORT.md",
+  "credit": "Ian J. Goodfellow, Jean Pouget-Abadie, Mehdi Mirza, Bing Xu, David Warde-Farley, Sherjil Ozair, Aaron Courville, Yoshua Bengio",
+  "placements": [
+   "breakthrough card AI-006"
+  ]
+ },
+ {
+  "id": "bt-vis-009",
+  "kind": "breakthrough",
+  "record_ref": "AI-009",
+  "source_file": "cycle24-work/app-visuals/bt-vis-009.png",
+  "alt_text": "BERT reads a sentence in both directions to fill masked words. It reached GLUE 80.5 and helped Google Search better understand 1 in 10 US English searches.",
+  "alt_source": "P2-REPORT.md",
+  "credit": "Jacob Devlin, Ming-Wei Chang, Kenton Lee, Kristina Toutanova",
+  "placements": [
+   "breakthrough card AI-009"
+  ]
+ },
+ {
+  "id": "bt-vis-011",
+  "kind": "breakthrough",
+  "record_ref": "AI-011",
+  "source_file": "cycle24-work/app-visuals/final/bt-vis-011.png",
+  "alt_text": "Pure noise resolving step by step into a lighthouse over 1,000 diffusion steps. DDPM reached a CIFAR-10 FID of 3.17, competitive with the best GANs of its time.",
+  "alt_source": "app-visuals-briefs.md",
+  "credit": "Jonathan Ho, Ajay Jain, Pieter Abbeel",
+  "placements": [
+   "breakthrough card AI-011"
+  ]
+ },
+ {
+  "id": "bt-vis-012",
+  "kind": "breakthrough",
+  "record_ref": "AI-012",
+  "source_file": "cycle24-work/app-visuals/final/bt-vis-012.png",
+  "alt_text": "An illustrative protein ribbon. AlphaFold 2 won CASP14 with median GDT_TS 92.4 of 100 and 0.96 Å median backbone accuracy — experimental accuracy.",
+  "alt_source": "BATCH3-REPORT.md",
+  "credit": "John Jumper, Richard Evans, Alexander Pritzel, Tim Green, Michael Figurnov, Olaf Ronneberger, Kathryn Tunyasuvunakool, Russ Bates, Augustin Žídek, Anna Potapenko, Alex Bridgland, Clemens Meyer, Simon A. A. Kohl, Andrew J. Ballard, Andrew Cowie, Bernardino Romera-Paredes, Stanislav Nikolov, Rishub Jain, Jonas Adler, Demis Hassabis",
+  "placements": [
+   "breakthrough card AI-012"
+  ]
+ },
+ {
+  "id": "bt-vis-013",
+  "kind": "breakthrough",
+  "record_ref": "AI-013",
+  "source_file": "cycle24-work/app-visuals/bt-vis-013.png",
+  "alt_text": "Training accuracy hits near-perfect before 1,000 steps while validation stays at chance — then, near a million steps, validation suddenly jumps. That delayed generalisation is grokking.",
+  "alt_source": "P2-REPORT.md",
+  "credit": "Alethea Power, Yuri Burda, Harri Edwards, Igor Babuschkin, Vedant Misra",
+  "placements": [
+   "breakthrough card AI-013"
+  ]
+ },
+ {
+  "id": "bt-vis-014",
+  "kind": "breakthrough",
+  "record_ref": "AI-014",
+  "source_file": "cycle24-work/app-visuals/bt-vis-014.png",
+  "alt_text": "InstructGPT: fine-tune on human demonstrations, train a reward model on human rankings, then optimise against it. Humans preferred the 1.3B aligned model to the 175B original.",
+  "alt_source": "P2-REPORT.md",
+  "credit": "Long Ouyang, Jeff Wu, Xu Jiang, Diogo Almeida, Carroll L. Wainwright, Pamela Mishkin, Chong Zhang, Sandhini Agarwal, Katarina Slama, Alex Ray, John Schulman, Jacob Hilton, Fraser Kelton, Luke Miller, Maddie Simens, Amanda Askell, Peter Welinder, Paul Christiano, Jan Leike, Ryan Lowe",
+  "placements": [
+   "breakthrough card AI-014"
+  ]
+ },
+ {
+  "id": "bt-vis-019",
+  "kind": "breakthrough",
+  "record_ref": "AI-019",
+  "source_file": "cycle24-work/app-visuals/final/bt-vis-019.png",
+  "alt_text": "An ensemble of possible storm tracks fanning out over the Atlantic. GenCast beat the best operational ensemble on 97.2% of 1,320 targets by forecasting the odds, not just one future.",
+  "alt_source": "BATCH3-REPORT.md",
+  "credit": "Ilan Price, Alvaro Sanchez-Gonzalez, Ferran Alet et al., Google DeepMind",
+  "placements": [
+   "breakthrough card AI-019"
+  ]
+ },
+ {
+  "id": "bt-vis-020",
+  "kind": "breakthrough",
+  "record_ref": "AI-020",
+  "source_file": "cycle24-work/app-visuals/bt-vis-020.png",
+  "alt_text": "IMO 2024 scoreboard: four of six problems solved for 28 of 42, one point below gold. AlphaGeometry 2 took 19 seconds on the geometry problem; AlphaProof's solutions were Lean-kernel verified.",
+  "alt_source": "P2-REPORT.md",
+  "credit": "Thomas Hubert, Rishi Mehta, Laurent Sartran et al., Google DeepMind",
+  "placements": [
+   "breakthrough card AI-020"
+  ]
+ },
+ {
+  "id": "bt-vis-021",
+  "kind": "breakthrough",
+  "record_ref": "AI-021",
+  "source_file": "cycle24-work/app-visuals/bt-vis-021.png",
+  "alt_text": "IMO 2025: five problems solved perfectly for 35 of 42, exactly the gold threshold, in natural language inside the time limit — the first AI solutions officially graded by IMO coordinators.",
+  "alt_source": "P2-REPORT.md",
+  "credit": "Google DeepMind Gemini team, Google DeepMind",
+  "placements": [
+   "breakthrough card AI-021"
+  ]
+ },
+ {
+  "id": "bt-vis-022",
+  "kind": "breakthrough",
+  "record_ref": "AI-022",
+  "source_file": "cycle24-work/app-visuals/bt-vis-022.png",
+  "alt_text": "OpenAI reported 35 of 42 at IMO 2025, graded by three former medalists. Lab-reported, not IMO-certified — a second lab at gold level the same week.",
+  "alt_source": "P2-REPORT.md",
+  "credit": "Alexander Wei, Sheryl Hsu, Noam Brown, OpenAI",
+  "placements": [
+   "breakthrough card AI-022"
+  ]
+ },
+ {
+  "id": "bt-vis-023",
+  "kind": "breakthrough",
+  "record_ref": "AI-023",
+  "source_file": "cycle24-work/app-visuals/bt-vis-023.png",
+  "alt_text": "The Lean formalisation of Fermat's Last Theorem: 13 million lines, 29,500 theorems, rebuilt from scratch in 5 hours 32 minutes and checked with an independent kernel.",
+  "alt_source": "P2-REPORT.md",
+  "credit": "Andrew Wiles, Richard Taylor, Tianyi Peng, Anthropic",
+  "placements": [
+   "breakthrough card AI-023"
+  ]
+ },
+ {
+  "id": "bt-vis-024",
+  "kind": "breakthrough",
+  "record_ref": "AI-024",
+  "source_file": "cycle24-work/app-visuals/bt-vis-024.png",
+  "alt_text": "Two independent teams formalised Perelman's Poincaré proof in Lean in autumn 2026, agreeing on Mathlib's statement with independent-kernel checks — the strongest corroboration formal mathematics offers.",
+  "alt_source": "P2-REPORT.md",
+  "credit": "Ziyang Qin, Yuan Liao, Ayush Khaitan et al., Qin–Liao–Khaitan–Chow",
+  "placements": [
+   "breakthrough card AI-024"
+  ]
+ },
+ {
+  "id": "bt-vis-025",
+  "kind": "breakthrough",
+  "record_ref": "AI-025",
+  "source_file": "cycle24-work/app-visuals/bt-vis-025.png",
+  "alt_text": "Alpöge's Lean proof of the Riemann Hypothesis, released 20 November 2026 and jointly certified the next day: 175,187 modules compiled with zero errors, replayed under multiple kernels.",
+  "alt_source": "P2-REPORT.md",
+  "credit": "Levent Alpöge, Luke Sernau, Anthropic",
+  "placements": [
+   "breakthrough card AI-025"
+  ]
+ },
+ {
+  "id": "diag-01",
+  "kind": "facts-diagram",
+  "record_ref": "FACT-004",
+  "source_file": "cycle24-work/diagrams/final/diag-01.png",
+  "alt_text": "Diagram of the McCulloch–Pitts neuron, 1943: five excitatory input lines converge on a threshold unit, with one inhibitory line labelled veto. The output reads fires / does not fire, and an inset shows AND, OR and NOT gates with the caption networks of these can realise logical expressions.",
+  "alt_source": "drafted in asset prep from FACT record (staging review)",
+  "credit": "Warren S. McCulloch, Walter Pitts, University of Illinois / Yale",
+  "placements": [
+   "facts record FACT-004"
+  ]
+ },
+ {
+  "id": "diag-02",
+  "kind": "facts-diagram",
+  "record_ref": "FACT-005",
+  "source_file": "cycle24-work/diagrams/final/diag-02.png",
+  "alt_text": "Schematic tree of chess possibilities from Shannon's 1950 paper: about 30 legal moves at each turn, about 40 moves deep, giving roughly 10^120 possible games. One depth-limited cone is highlighted: score positions approximately, search a few moves deep.",
+  "alt_source": "drafted in asset prep from FACT record (staging review)",
+  "credit": "Claude E. Shannon, Bell Telephone Laboratories",
+  "placements": [
+   "facts record FACT-005"
+  ]
+ },
+ {
+  "id": "diag-03",
+  "kind": "facts-diagram",
+  "record_ref": "FACT-006",
+  "source_file": "cycle24-work/diagrams/final/diag-03.png",
+  "alt_text": "Turing's 1950 imitation game in three panels: an interrogator questions by teletype; in hidden rooms a man imitates a woman while the woman helps the interrogator; then a machine takes the man's part. Caption: Can machines think? becomes Can it imitate?",
+  "alt_source": "drafted in asset prep from FACT record (staging review)",
+  "credit": "A. M. Turing, University of Manchester",
+  "placements": [
+   "facts record FACT-006"
+  ]
+ },
+ {
+  "id": "diag-04",
+  "kind": "facts-diagram",
+  "record_ref": "FACT-003",
+  "source_file": "cycle24-work/diagrams/final/diag-04.png",
+  "alt_text": "The Zuse Z3 relay computer in wartime Berlin: cabinets of electromechanical relays, punched-film program tape and a keyboard panel. A plaque reads 12 May 1941, more than 2,000 relays, 64 numbers of 22 bits, destroyed in an air raid in 1943. Banzai presents from the margin.",
+  "alt_source": "drafted in asset prep from FACT record (staging review)",
+  "credit": "Konrad Zuse, Zuse's Berlin workshop",
+  "placements": [
+   "facts record FACT-003"
+  ]
+ },
+ {
+  "id": "diag-05",
+  "kind": "facts-diagram",
+  "record_ref": "FACT-012",
+  "source_file": "cycle24-work/diagrams/final/diag-05.png",
+  "alt_text": "The Mark I Perceptron of 1960: a 20 by 20 grid of 400 photocells wired through a random plugboard to 512 association units and 8 response units, with electric motors turning the dials. Dated 23 June 1960.",
+  "alt_source": "drafted in asset prep from FACT record (staging review)",
+  "credit": "Frank Rosenblatt, Cornell Aeronautical Laboratory",
+  "placements": [
+   "facts record FACT-012",
+   "breakthrough card AI-001"
+  ]
+ },
+ {
+  "id": "diag-06",
+  "kind": "facts-diagram",
+  "record_ref": "FACT-023",
+  "source_file": "cycle24-work/diagrams/final/diag-06.png",
+  "alt_text": "A map of 22 irregular regions coloured in exactly four colours so that no two neighbouring regions share a colour, with one neighbouring pair highlighted. A panel records the 1976 proof: 1,936 configurations checked and over 1,000 hours of computer time.",
+  "alt_source": "drafted in asset prep from FACT record (staging review)",
+  "credit": "Kenneth Appel, Wolfgang Haken, University of Illinois",
+  "placements": [
+   "facts record FACT-023"
+  ]
+ },
+ {
+  "id": "diag-07",
+  "kind": "facts-diagram",
+  "record_ref": "FACT-034",
+  "source_file": "cycle24-work/diagrams/final/diag-07.png",
+  "alt_text": "The Deep Blue–Kasparov Game 1 position after 44.f6, White at the bottom: White king f2, rook g4, bishop c3; Black king h6, rooks e8 and d5. An arrow shows 44...Rd1, the fail-safe move. A panel notes 200 million positions per second, 3 May 1997, and that Kasparov won this game.",
+  "alt_source": "drafted in asset prep from FACT record (staging review)",
+  "credit": "IBM Deep Blue team (Feng-hsiung Hsu, Murray Campbell, Joe Hoane; Joel Benjamin)",
+  "placements": [
+   "facts record FACT-034"
+  ]
+ },
+ {
+  "id": "diag-08",
+  "kind": "facts-diagram",
+  "record_ref": "FACT-044",
+  "source_file": "cycle24-work/diagrams/final/diag-08.png",
+  "alt_text": "Equal spheres stacked in close packing, one layer highlighted in gold — the arrangement Kepler conjectured optimal in 1611. A panel traces the proof: 1998 proof, 12 referees 99% certain, 11 years of Flyspeck, formal proof complete 10 August 2014.",
+  "alt_source": "drafted in asset prep from FACT record (staging review)",
+  "credit": "Thomas Hales, Samuel Ferguson, the Flyspeck team, University of Pittsburgh / Carnegie Mellon University",
+  "placements": [
+   "facts record FACT-044"
+  ]
+ },
+ {
+  "id": "diag-09",
+  "kind": "facts-diagram",
+  "record_ref": "FACT-050",
+  "source_file": "cycle24-work/diagrams/final/diag-09.png",
+  "alt_text": "Two bars on a log scale: atoms in the observable universe, about 10^80, against legal Go positions on a 19×19 board, about 10^170 — roughly 10^90 times more positions than atoms. The chart stresses positions, not games.",
+  "alt_source": "drafted in asset prep from FACT record (staging review)",
+  "credit": "Peter Norvig (analysis), Independent analysis",
+  "placements": [
+   "facts record FACT-050"
+  ]
+ },
+ {
+  "id": "diag-10",
+  "kind": "facts-diagram",
+  "record_ref": "FACT-051",
+  "source_file": "cycle24-work/diagrams/final/diag-10.png",
+  "alt_text": "Two Go boards from AlphaGo's 2016 match against Lee Sedol. Left: Game 2 after move 37, Black's stone on P10 ringed in red on the highlighted fifth line, White's Q11 marked beside it. Right: Game 4 after move 78, White's wedge on L11 ringed between Black stones on K11 and M11, with empty points above and below. Both captioned as one-in-ten-thousand moves.",
+  "alt_source": "FINAL-SET-10-18.md (drafted)",
+  "credit": "Google DeepMind AlphaGo team, Lee Sedol",
+  "placements": [
+   "facts record FACT-051",
+   "breakthrough card AI-007"
+  ]
+ },
+ {
+  "id": "diag-11",
+  "kind": "facts-diagram",
+  "record_ref": "FACT-055",
+  "source_file": "cycle24-work/diagrams/final/diag-11.png",
+  "alt_text": "Diagram of attention in a Transformer. The sentence 'The cat sat on the mat' is shown as word boxes, with arcs from 'cat' to every word, thicker arcs meaning more weight. A panel explains that every word carries three vectors: Q, what am I looking for; K, what do I contain; V, what do I pass on. A second panel shows several attention heads running in parallel, each with its own arc pattern.",
+  "alt_source": "FINAL-SET-10-18.md (drafted)",
+  "credit": "Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan Gomez, Łukasz Kaiser, Illia Polosukhin, Google",
+  "placements": [
+   "facts record FACT-055",
+   "breakthrough card AI-008"
+  ]
+ },
+ {
+  "id": "diag-12",
+  "kind": "facts-diagram",
+  "record_ref": "FACT-057",
+  "source_file": "cycle24-work/diagrams/final/diag-12.png",
+  "alt_text": "Schematic chart of AlphaZero's playing strength against training time on a log scale. Three curves cross their champion lines at the times from the paper: under 2 hours to pass Elmo at shogi, 4 hours to pass Stockfish at chess, and 8 hours to pass AlphaGo Lee at Go. Panels give the match results: 28 wins, 0 losses, 72 draws against Stockfish, and 60 wins to 40 against the 3-day AlphaGo Zero. A note says Stockfish and Elmo played with limits of 64 threads and 1 GB of hash memory.",
+  "alt_source": "FINAL-SET-10-18.md (drafted)",
+  "credit": "David Silver, Demis Hassabis, DeepMind AlphaZero team",
+  "placements": [
+   "facts record FACT-057"
+  ]
+ },
+ {
+  "id": "diag-13",
+  "kind": "facts-diagram",
+  "record_ref": "FACT-069",
+  "source_file": "cycle24-work/diagrams/final/diag-13.png",
+  "alt_text": "Bar chart on a log scale showing language model sizes from 2018 to 2022: BERT-Large 340 million parameters, GPT-2 1.5 billion, GPT-3 175 billion, and PaLM 540 billion. A bracket marks the growth as about 1,600-fold in four years, computed from the papers. Equal height steps on the axis mean equal multiplications.",
+  "alt_source": "FINAL-SET-10-18.md (drafted)",
+  "credit": "Jacob Devlin et al. (Google AI Language), Alec Radford et al. (OpenAI), Tom B. Brown et al. (OpenAI), Aakanksha Chowdhery et al. (Google), Google; OpenAI",
+  "placements": [
+   "facts record FACT-069",
+   "breakthrough card AI-010"
+  ]
+ },
+ {
+  "id": "diag-14",
+  "kind": "facts-diagram",
+  "record_ref": "FACT-071",
+  "source_file": "cycle24-work/diagrams/final/diag-14.png",
+  "alt_text": "Diagram of AlphaTensor's matrix multiplication result for 4×4 matrices in mod-2 arithmetic. Bars compare the number of multiplications: the standard method needs 64, Strassen's method 49, and AlphaTensor found 47.",
+  "alt_source": "FINAL-SET-10-18.md (drafted)",
+  "credit": "Google DeepMind AlphaTensor team (Fawzi et al.)",
+  "placements": [
+   "facts record FACT-071"
+  ]
+ },
+ {
+  "id": "diag-15",
+  "kind": "facts-diagram",
+  "record_ref": "AI-015",
+  "source_file": "cycle24-work/diagrams/final/diag-15.png",
+  "alt_text": "Illustration in 3 dimensions of the cap set problem: a 3×3×3 grid of points with nine highlighted points forming a cap, no three in a line, also shown layer by layer. A panel records FunSearch's 512-point cap set in dimension 8 and the improved capacity bound, 2.2180 to 2.2202.",
+  "alt_source": "FINAL-SET-10-18.md (drafted)",
+  "credit": "Bernardino Romera-Paredes, Mohammadamin Barekatain, Alexander Novikov et al., Google DeepMind",
+  "placements": [
+   "breakthrough card AI-015"
+  ]
+ },
+ {
+  "id": "diag-16",
+  "kind": "facts-diagram",
+  "record_ref": "AI-016",
+  "source_file": "cycle24-work/diagrams/final/diag-16.png",
+  "alt_text": "Earth seen from space with a latitude-longitude grid and flowing weather lines. A panel states: 10-day forecast, under 1 minute, outperformed ECMWF HRES on 90% of 1,380 targets. Banzai, a spiky black-and-khaki hyena, presents from the bottom-right corner.",
+  "alt_source": "FINAL-SET-10-18.md (drafted)",
+  "credit": "Remi Lam, Alvaro Sanchez-Gonzalez, Matthew Willson et al., Google DeepMind and Google Research",
+  "placements": [
+   "breakthrough card AI-016"
+  ]
+ },
+ {
+  "id": "diag-17",
+  "kind": "facts-diagram",
+  "record_ref": "AI-017",
+  "source_file": "cycle24-work/diagrams/final/diag-17.png",
+  "alt_text": "Geometric construction of the incircle of triangle ABC: the circle touches side BC at D, side CA at E and side AB at F, with centre I, dashed radii to the touchpoints, dashed angle bisectors and right-angle marks. A panel records AlphaGeometry's results: 25 of 30 IMO-AG-30 problems, previous best 10, average gold medallist 25.9.",
+  "alt_source": "FINAL-SET-10-18.md (drafted)",
+  "credit": "Trieu H. Trinh, Yuhuai Wu, Quoc V. Le et al., Google DeepMind",
+  "placements": [
+   "breakthrough card AI-017"
+  ]
+ },
+ {
+  "id": "diag-18",
+  "kind": "facts-diagram",
+  "record_ref": "AI-018",
+  "source_file": "cycle24-work/diagrams/final/diag-18.png",
+  "alt_text": "A protein structure with a small drug-like molecule seated in its binding pocket, beside a DNA double helix. A panel states that AlphaFold 3 placed 76.4% of PoseBusters ligands within 2 ångströms. Banzai, a spiky black-and-khaki hyena, presents from the bottom-left corner.",
+  "alt_source": "FINAL-SET-10-18.md (drafted)",
+  "credit": "Josh Abramson, Jonas Adler, Jack Dunger et al., Google DeepMind and Isomorphic Labs",
+  "placements": [
+   "breakthrough card AI-018"
+  ]
+ },
+ {
+  "id": "diag-19",
+  "kind": "facts-diagram",
+  "record_ref": "FACT-038",
+  "source_file": "cycle24-work/diagrams/final/diag-19.png",
+  "alt_text": "Two bars on a logarithmic scale: possible checkers positions, 5×10^20, against the 10^14 positions Chinook's proof actually evaluated — the proof needed only one in every five million positions. Panels record the 1994 Man-Machine World Champion title and the 2007 proof that checkers is a draw with perfect play; a note adds that Chinook never beat Tinsley in a match.",
+  "alt_source": "drafted in asset prep from FACT record (staging review)",
+  "credit": "Jonathan Schaeffer and team, University of Alberta",
+  "placements": [
+   "facts record FACT-038"
+  ]
+ },
+ {
+  "id": "diag-20",
+  "kind": "facts-diagram",
+  "record_ref": "FACT-047",
+  "source_file": "cycle24-work/diagrams/final/diag-20.png",
+  "alt_text": "A mosaic of generic drawn tiles standing for ImageNet's scale: 14,197,122 annotated images across 21,841 categories, about 650 manually verified images per category, figures as of August 2014. An inset of 650 dots shows the per-category average; the tiles are drawings, not real ImageNet photographs.",
+  "alt_source": "drafted in asset prep from FACT record (staging review)",
+  "credit": "Olga Russakovsky, Jia Deng, Li Fei-Fei and the ImageNet team, Stanford / Princeton",
+  "placements": [
+   "facts record FACT-047"
+  ]
+ },
+ {
+  "id": "diag-21",
+  "kind": "facts-diagram",
+  "record_ref": "FACT-027",
+  "source_file": "cycle24-work/diagrams/final/diag-21.png",
+  "alt_text": "A Hopfield network energy landscape: a state rolls down into one of the wells, settling into a stored pattern. An inset shows a stored pattern, a damaged fragment, and the settled completion. Dated 1982, with the 2024 Nobel Prize; a note adds that the 1982 network stored patterns it was given and did not learn from examples.",
+  "alt_source": "drafted in asset prep from FACT record (staging review)",
+  "credit": "John Hopfield, California Institute of Technology",
+  "placements": [
+   "facts record FACT-027"
+  ]
+ },
+ {
+  "id": "sec-vis-01",
+  "kind": "section",
+  "record_ref": "Learn Part 1 head",
+  "source_file": "cycle24-work/app-visuals/final/sec-vis-01.png",
+  "alt_text": "Banzai presents MATHNET's map: cyan nodes are Established proofs, amber means under challenge, silver nodes are supporting concepts.",
+  "alt_source": "BATCH3-REPORT.md",
+  "credit": "MATHNET house graphic — Jake Riley (Banzai presenter)",
+  "placements": [
+   "section head: Learn Part 1 head"
+  ]
+ },
+ {
+  "id": "sec-vis-02",
+  "kind": "section",
+  "record_ref": "Learn §1.3 Six Evidence Layers",
+  "source_file": "cycle24-work/app-visuals/sec-vis-02.png",
+  "alt_text": "Six evidence layers: literature, structured proof, Lean, independent re-verification, computational checks and the challenge log. A theorem is Established when L1, L2 and L3 are present with no open critical challenge.",
+  "alt_source": "app-visuals-briefs.md",
+  "credit": "MATHNET house graphic — Jake Riley (Banzai presenter)",
+  "placements": [
+   "section head: Learn §1.3 Six Evidence Layers"
+  ]
+ },
+ {
+  "id": "sec-vis-03",
+  "kind": "section",
+  "record_ref": "Learn Guided Paths",
+  "source_file": "cycle24-work/app-visuals/sec-vis-03.png",
+  "alt_text": "The Proof Journey climbs five levels: intuition, informal proof, rigorous proof, formal statement, and Lean code.",
+  "alt_source": "app-visuals-briefs.md",
+  "credit": "MATHNET house graphic — Jake Riley (Banzai presenter)",
+  "placements": [
+   "section head: Learn Guided Paths"
+  ]
+ },
+ {
+  "id": "sec-vis-04",
+  "kind": "section",
+  "record_ref": "Learn Part 2 head",
+  "source_file": "cycle24-work/app-visuals/final/sec-vis-04.png",
+  "alt_text": "Banzai walks through a theorem statement — a² + b² = c² — with each part labelled: hypothesis, conclusion, and every symbol defined in the glossary.",
+  "alt_source": "app-visuals-briefs.md",
+  "credit": "MATHNET house graphic — Jake Riley (Banzai presenter)",
+  "placements": [
+   "section head: Learn Part 2 head"
+  ]
+ },
+ {
+  "id": "sec-vis-05",
+  "kind": "section",
+  "record_ref": "Learn Part 3 head",
+  "source_file": "cycle24-work/app-visuals/final/sec-vis-05.png",
+  "alt_text": "Banzai lays a chain link by link: a proof is a finite chain of justified steps from axioms and definitions to the exact statement — never a pile of examples.",
+  "alt_source": "app-visuals-briefs.md",
+  "credit": "MATHNET house graphic — Jake Riley (Banzai presenter)",
+  "placements": [
+   "section head: Learn Part 3 head"
+  ]
+ },
+ {
+  "id": "sec-vis-06",
+  "kind": "section",
+  "record_ref": "Research Lab banner",
+  "source_file": "cycle24-work/app-visuals/final/sec-vis-06.png",
+  "alt_text": "Banzai at a workbench of draft manuscripts. The Research Lab holds the author's preprints — not human-refereed, strictly separated from the established collection.",
+  "alt_source": "BATCH3-REPORT.md",
+  "credit": "MATHNET house graphic — Jake Riley (Banzai presenter)",
+  "placements": [
+   "section head: Research Lab banner"
+  ]
+ },
+ {
+  "id": "sec-vis-07",
+  "kind": "section",
+  "record_ref": "AI/SI Breakthroughs head",
+  "source_file": "cycle24-work/app-visuals/final/sec-vis-07.png",
+  "alt_text": "Banzai presents a timeline of AI turning points from 1958 to 2026 — documented milestones, not proofs.",
+  "alt_source": "BATCH3-REPORT.md",
+  "credit": "MATHNET house graphic — Jake Riley (Banzai presenter)",
+  "placements": [
+   "section head: AI/SI Breakthroughs head"
+  ]
+ },
+ {
+  "id": "sec-vis-08",
+  "kind": "section",
+  "record_ref": "AI/SI Facts head",
+  "source_file": "cycle24-work/app-visuals/final/sec-vis-08.png",
+  "alt_text": "Five sourced fact cards fanned across the frame — 1843 Ada Lovelace to 2025's 230,000 checked theorems — with Banzai presenting from the margin. Interesting AI/SI facts, every one sourced.",
+  "alt_source": "BATCH3-REPORT.md",
+  "credit": "MATHNET house graphic — Jake Riley (Banzai presenter)",
+  "placements": [
+   "section head: AI/SI Facts head"
+  ]
+ },
+ {
+  "id": "sec-vis-09",
+  "kind": "section",
+  "record_ref": "Contribute section",
+  "source_file": "cycle24-work/app-visuals/sec-vis-09.png",
+  "alt_text": "Submit a proof; it is verified at the full bar — sources checked, Lean type-checked where possible — and admitted credited by name. Submitting transfers no ownership.",
+  "alt_source": "app-visuals-briefs.md",
+  "credit": "MATHNET house graphic — Jake Riley (Banzai presenter)",
+  "placements": [
+   "section head: Contribute section"
+  ]
+ },
+ {
+  "id": "thm-vis-001",
+  "kind": "theorem",
+  "record_ref": "MN-THM-000001",
+  "source_file": "cycle24-work/diagrams/theorems/vis-primes-infinitude.png",
+  "alt_text": "Euclid's construction: multiplying the first primes and adding one always produces a number with a new prime factor — 3, 7, 31, 211, 2311. There are 168 primes up to 1,000, and the primes never run out.",
+  "alt_source": "app-visuals-briefs.md",
+  "credit": "Euclid",
+  "placements": [
+   "Proof Journey Level 0 — MN-THM-000001"
+  ]
+ },
+ {
+  "id": "thm-vis-002",
+  "kind": "theorem",
+  "record_ref": "MN-THM-000002",
+  "source_file": "cycle24-work/diagrams/theorems/vis-sqrt2-irrational.png",
+  "alt_text": "The diagonal of a 1×1 square is √2. Fractions 3/2, 7/5, 17/12, 41/29 and 99/70 close in on it but never land: no fraction squares to exactly 2.",
+  "alt_source": "app-visuals-briefs.md",
+  "credit": "Unknown — traditionally attributed to the Pythagoreans",
+  "placements": [
+   "Proof Journey Level 0 — MN-THM-000002"
+  ]
+ },
+ {
+  "id": "thm-vis-003",
+  "kind": "theorem",
+  "record_ref": "MN-THM-000003",
+  "source_file": "cycle24-work/diagrams/theorems/vis-sum-staircase.png",
+  "alt_text": "Dots in a staircase 1 to 10 pair with a mirrored staircase to make a 10 by 11 rectangle, so the staircase holds 55 dots — half of 110. In general 1 to 100 sums to 5,050.",
+  "alt_source": "app-visuals-briefs.md",
+  "credit": "Unknown (result known since antiquity; the induction proof is the standard modern form)",
+  "placements": [
+   "Proof Journey Level 0 — MN-THM-000003"
+  ]
+ },
+ {
+  "id": "thm-vis-004",
+  "kind": "theorem",
+  "record_ref": "MN-THM-000004",
+  "source_file": "cycle24-work/diagrams/theorems/vis-pythagoras-windmill.png",
+  "alt_text": "A 3-4-5 right-angled triangle with squares on its sides: areas 9 and 16 add to 25, the square on the hypotenuse.",
+  "alt_source": "P1-REPORT.md",
+  "credit": "Euclid",
+  "placements": [
+   "Proof Journey Level 0 — MN-THM-000004"
+  ]
+ },
+ {
+  "id": "thm-vis-005",
+  "kind": "theorem",
+  "record_ref": "MN-THM-000005",
+  "source_file": "cycle24-work/diagrams/theorems/vis-fta-factor-trees.png",
+  "alt_text": "60 breaks down two ways — 6×10 and 4×15 — and both end at the same primes 2, 2, 3, 5. Every number has exactly one prime recipe.",
+  "alt_source": "app-visuals-briefs.md",
+  "credit": "Euclid, Carl Friedrich Gauss",
+  "placements": [
+   "Proof Journey Level 0 — MN-THM-000005"
+  ]
+ },
+ {
+  "id": "thm-vis-007",
+  "kind": "theorem",
+  "record_ref": "MN-THM-000007",
+  "source_file": "cycle24-work/diagrams/theorems/vis-bezout-euclid.png",
+  "alt_text": "Dividing 69 by 15 repeatedly shrinks the remainders 9, 6, 3, 0. Running the steps backwards builds the gcd: 15×(−9) + 69×2 = 3.",
+  "alt_source": "P3-REPORT.md",
+  "credit": "Claude Gaspard Bachet de Méziriac, Étienne Bézout",
+  "placements": [
+   "Proof Journey Level 0 — MN-THM-000007"
+  ]
+ },
+ {
+  "id": "thm-vis-008",
+  "kind": "theorem",
+  "record_ref": "MN-THM-000008",
+  "source_file": "cycle24-work/diagrams/theorems/vis-fermat-little-clock.png",
+  "alt_text": "On a 7-clock, multiplying by 2 shuffles the residues 1 to 6 without collision, and 2 to the power 6 is 64, which leaves remainder 1 on division by 7.",
+  "alt_source": "app-visuals-briefs.md",
+  "credit": "Pierre de Fermat, Leonhard Euler",
+  "placements": [
+   "Proof Journey Level 0 — MN-THM-000008"
+  ]
+ },
+ {
+  "id": "thm-vis-009",
+  "kind": "theorem",
+  "record_ref": "MN-THM-000009",
+  "source_file": "cycle24-work/diagrams/theorems/vis-angles-triangle.png",
+  "alt_text": "A triangle with corners 50, 60 and 70 degrees. A line through the top corner, parallel to the base, copies the base angles up so all three sit on a straight line: 180 degrees.",
+  "alt_source": "P1-REPORT.md",
+  "credit": "Euclid",
+  "placements": [
+   "Proof Journey Level 0 — MN-THM-000009"
+  ]
+ },
+ {
+  "id": "thm-vis-010",
+  "kind": "theorem",
+  "record_ref": "MN-THM-000010",
+  "source_file": "cycle24-work/diagrams/theorems/vis-geometric-series.png",
+  "alt_text": "Bars 1, 2, 4, 8 sum to 15. Doubling the stack and subtracting cancels everything in the middle, leaving (2⁴−1)/(2−1).",
+  "alt_source": "app-visuals-briefs.md",
+  "credit": "Euclid",
+  "placements": [
+   "Proof Journey Level 0 — MN-THM-000010"
+  ]
+ },
+ {
+  "id": "thm-vis-011",
+  "kind": "theorem",
+  "record_ref": "MN-THM-000011",
+  "source_file": "cycle24-work/app-visuals/final/thm-vis-011.png",
+  "alt_text": "Five pigeons and four holes: one hole holds two pigeons. With more things than boxes, a clash is unavoidable.",
+  "alt_source": "BATCH3-REPORT.md",
+  "credit": "Jean Leurechon, Peter Gustav Lejeune Dirichlet",
+  "placements": [
+   "Proof Journey Level 0 — MN-THM-000011"
+  ]
+ },
+ {
+  "id": "thm-vis-012",
+  "kind": "theorem",
+  "record_ref": "MN-THM-000012",
+  "source_file": "cycle24-work/diagrams/theorems/vis-binomial-pascal.png",
+  "alt_text": "Pascal's triangle to row 6. Row 3 — 1, 3, 3, 1 — gives the coefficients of (x+y)³, and each entry is the sum of the two above it.",
+  "alt_source": "app-visuals-briefs.md",
+  "credit": "Abu Bakr ibn Muhammad ibn al-Husayn al-Karajī, Blaise Pascal",
+  "placements": [
+   "Proof Journey Level 0 — MN-THM-000012"
+  ]
+ },
+ {
+  "id": "thm-vis-013",
+  "kind": "theorem",
+  "record_ref": "MN-THM-000013",
+  "source_file": "cycle24-work/diagrams/theorems/vis-cantor-diagonal.png",
+  "alt_text": "A list of binary rows with the diagonal highlighted. Flipping the diagonal builds a row that differs from every listed row, so the list can never be complete. Finite illustration; the theorem concerns infinite sets.",
+  "alt_source": "app-visuals-briefs.md",
+  "credit": "Georg Cantor",
+  "placements": [
+   "Proof Journey Level 0 — MN-THM-000013"
+  ]
+ },
+ {
+  "id": "thm-vis-014",
+  "kind": "theorem",
+  "record_ref": "MN-THM-000014",
+  "source_file": "cycle24-work/diagrams/theorems/vis-harmonic-divergence.png",
+  "alt_text": "Partial sums of 1 + 1/2 + 1/3 + … at 1, 2, 4, 8, 16 and 32 terms climb past 4, because each doubling block of terms adds at least a half. The total grows without bound.",
+  "alt_source": "app-visuals-briefs.md",
+  "credit": "Nicole Oresme",
+  "placements": [
+   "Proof Journey Level 0 — MN-THM-000014"
+  ]
+ },
+ {
+  "id": "thm-vis-015",
+  "kind": "theorem",
+  "record_ref": "MN-THM-000015",
+  "source_file": "cycle24-work/diagrams/theorems/vis-amgm-semicircle.png",
+  "alt_text": "A semicircle on a diameter split 2 and 8. The radius is 5, the altitude at the split is 4 — the geometric mean never exceeds the arithmetic mean, and they match only when the parts are equal.",
+  "alt_source": "app-visuals-briefs.md",
+  "credit": "Augustin-Louis Cauchy",
+  "placements": [
+   "Proof Journey Level 0 — MN-THM-000015"
+  ]
+ },
+ {
+  "id": "thm-vis-016",
+  "kind": "theorem",
+  "record_ref": "MN-THM-000016",
+  "source_file": "cycle24-work/diagrams/theorems/vis-ivt-crossing.png",
+  "alt_text": "A continuous curve rising from height 3 to height 5 must cross height 4. Bisection traps the crossing of x²−2 in ever-smaller brackets around √2.",
+  "alt_source": "P1-REPORT.md",
+  "credit": "Bernard Bolzano",
+  "placements": [
+   "Proof Journey Level 0 — MN-THM-000016"
+  ]
+ },
+ {
+  "id": "thm-vis-017",
+  "kind": "theorem",
+  "record_ref": "MN-THM-000017",
+  "source_file": "cycle24-work/diagrams/theorems/vis-wilson-pairing.png",
+  "alt_text": "Modulo 7 the numbers 2 and 4, and 3 and 5, pair up to give 1, leaving 1 and 6 alone — so 6! leaves remainder 6. For 8 the remainder is 0: the remainder is n−1 exactly for primes.",
+  "alt_source": "app-visuals-briefs.md",
+  "credit": "Ibn al-Haytham, Joseph-Louis Lagrange",
+  "placements": [
+   "Proof Journey Level 0 — MN-THM-000017"
+  ]
+ },
+ {
+  "id": "thm-vis-018",
+  "kind": "theorem",
+  "record_ref": "MN-THM-000018",
+  "source_file": "cycle24-work/diagrams/theorems/vis-crt-clocks.png",
+  "alt_text": "Three clocks for remainders modulo 3, 5 and 7, set to 2, 3 and 2. They align at 23, and again every 105 numbers: 128, 233, …",
+  "alt_source": "app-visuals-briefs.md",
+  "credit": "Sunzi, Qin Jiushao",
+  "placements": [
+   "Proof Journey Level 0 — MN-THM-000018"
+  ]
+ },
+ {
+  "id": "thm-vis-019",
+  "kind": "theorem",
+  "record_ref": "MN-THM-000019",
+  "source_file": "cycle24-work/diagrams/theorems/vis-totient-orbit.png",
+  "alt_text": "On a 10-clock only 1, 3, 7 and 9 share no factor with 10, so φ(10) = 4. Multiplying by 3 cycles through them and 3⁴ = 81 lands back on 1.",
+  "alt_source": "app-visuals-briefs.md",
+  "credit": "Leonhard Euler",
+  "placements": [
+   "Proof Journey Level 0 — MN-THM-000019"
+  ]
+ },
+ {
+  "id": "thm-vis-020",
+  "kind": "theorem",
+  "record_ref": "MN-THM-000020",
+  "source_file": "cycle24-work/diagrams/theorems/vis-rational-root-filter.png",
+  "alt_text": "For 3x³−5x²+5x−2 any rational root must be among ±1, ±2, ±1/3, ±2/3. The graph crosses zero at 2/3; the theorem filters the candidates, it does not promise roots.",
+  "alt_source": "P3-REPORT.md",
+  "credit": "Author unknown — no traced first proof is claimed",
+  "placements": [
+   "Proof Journey Level 0 — MN-THM-000020"
+  ]
+ },
+ {
+  "id": "thm-vis-021",
+  "kind": "theorem",
+  "record_ref": "MN-THM-000021",
+  "source_file": "cycle24-work/diagrams/theorems/vis-cauchy-schwarz.png",
+  "alt_text": "Two arrows: the overlap of v along u is ‖u‖‖v‖cos θ, never more than ‖u‖‖v‖, and equal only when the arrows are parallel. Two-dimensional picture of the general statement.",
+  "alt_source": "app-visuals-briefs.md",
+  "credit": "Augustin-Louis Cauchy, Viktor Bunyakovsky, Hermann Schwarz",
+  "placements": [
+   "Proof Journey Level 0 — MN-THM-000021"
+  ]
+ },
+ {
+  "id": "thm-vis-022",
+  "kind": "theorem",
+  "record_ref": "MN-THM-000022",
+  "source_file": "cycle24-work/diagrams/theorems/vis-well-ordering-least.png",
+  "alt_text": "The naturals whose square beats 1000 start at 32 — every non-empty set of naturals has a smallest member. The positive reals 1, 1/2, 1/4, … descend forever with no smallest.",
+  "alt_source": "P3-REPORT.md",
+  "credit": "Author unknown — no traced first proof is claimed",
+  "placements": [
+   "Proof Journey Level 0 — MN-THM-000022"
+  ]
+ },
+ {
+  "id": "thm-vis-024",
+  "kind": "theorem",
+  "record_ref": "MN-THM-000024",
+  "source_file": "cycle24-work/diagrams/theorems/vis-completeness-gap.png",
+  "alt_text": "Rationals crowd both sides of √2 but none sits there, so {x : x² < 2} has no least upper bound among rationals. In the reals the gap is filled: the least upper bound is √2 itself.",
+  "alt_source": "app-visuals-briefs.md",
+  "credit": "Bernard Bolzano, Richard Dedekind, Georg Cantor",
+  "placements": [
+   "Proof Journey Level 0 — MN-THM-000024"
+  ]
+ },
+ {
+  "id": "thm-vis-025",
+  "kind": "theorem",
+  "record_ref": "MN-THM-000025",
+  "source_file": "cycle24-work/diagrams/theorems/vis-archimedean-yardstick.png",
+  "alt_text": "100.7 sits below 101: every real is below some natural number. Marking off any small yardstick enough times passes any distance.",
+  "alt_source": "P3-REPORT.md",
+  "credit": "Eudoxus of Cnidus, Archimedes",
+  "placements": [
+   "Proof Journey Level 0 — MN-THM-000025"
+  ]
+ },
+ {
+  "id": "thm-vis-026",
+  "kind": "theorem",
+  "record_ref": "MN-THM-000026",
+  "source_file": "cycle24-work/diagrams/theorems/vis-bolzano-weierstrass.png",
+  "alt_text": "The sequence (−1)ⁿ + 1/(n+1) never settles, but its even terms close in on 1 and its odd terms on −1: every bounded sequence has a convergent subsequence.",
+  "alt_source": "app-visuals-briefs.md",
+  "credit": "Bernard Bolzano, Karl Weierstrass",
+  "placements": [
+   "Proof Journey Level 0 — MN-THM-000026"
+  ]
+ },
+ {
+  "id": "thm-vis-027",
+  "kind": "theorem",
+  "record_ref": "MN-THM-000027",
+  "source_file": "cycle24-work/diagrams/theorems/vis-sqrtp-parity.png",
+  "alt_text": "If √p were a fraction a/b, then a² = p·b² would need p to appear an even number of times on the left and an odd number on the right — impossible. So √2, √3, √5, √7, √11 and √13 are all irrational.",
+  "alt_source": "P3-REPORT.md",
+  "credit": "Author unknown — no traced first proof is claimed",
+  "placements": [
+   "Proof Journey Level 0 — MN-THM-000027"
+  ]
+ },
+ {
+  "id": "thm-vis-028",
+  "kind": "theorem",
+  "record_ref": "MN-THM-000028",
+  "source_file": "cycle24-work/diagrams/theorems/vis-rolle-level.png",
+  "alt_text": "x²−3x+2 starts and ends at height 0 on [1,2], and its tangent is level at x=3/2. A V-shaped graph with a corner escapes: equal endpoints but no level point.",
+  "alt_source": "P1-REPORT.md",
+  "credit": "Michel Rolle",
+  "placements": [
+   "Proof Journey Level 0 — MN-THM-000028"
+  ]
+ },
+ {
+  "id": "thm-vis-029",
+  "kind": "theorem",
+  "record_ref": "MN-THM-000029",
+  "source_file": "cycle24-work/diagrams/theorems/vis-mvt-tangent.png",
+  "alt_text": "For x² on [1,3] the chord has slope 4, and the tangent at x=2 is parallel to it. Drive 80 kilometres in an hour and your speedometer must at some instant have read exactly 80.",
+  "alt_source": "P1-REPORT.md",
+  "credit": "Joseph-Louis Lagrange",
+  "placements": [
+   "Proof Journey Level 0 — MN-THM-000029"
+  ]
+ },
+ {
+  "id": "thm-vis-030",
+  "kind": "theorem",
+  "record_ref": "MN-THM-000030",
+  "source_file": "cycle24-work/diagrams/theorems/vis-squeeze-corridor.png",
+  "alt_text": "fₙ = (n²+n+1)/(n²+2n) is trapped between 1−1/n and 1+1/n. Both escorts approach 1, so fₙ is forced to 1 as well.",
+  "alt_source": "app-visuals-briefs.md",
+  "credit": "Author unknown plainly",
+  "placements": [
+   "Proof Journey Level 0 — MN-THM-000030"
+  ]
+ },
+ {
+  "id": "thm-vis-031",
+  "kind": "theorem",
+  "record_ref": "MN-THM-000031",
+  "source_file": "cycle24-work/diagrams/theorems/vis-evt-attainment.png",
+  "alt_text": "x²−4x+3 on [0,5] attains its minimum −1 at x=2 and its maximum 8 at x=5. Open the interval or allow a jump and the highest point can escape: closed plus continuous forces attainment.",
+  "alt_source": "P1-REPORT.md",
+  "credit": "Bernard Bolzano, Karl Weierstrass",
+  "placements": [
+   "Proof Journey Level 0 — MN-THM-000031"
+  ]
+ },
+ {
+  "id": "thm-vis-032",
+  "kind": "theorem",
+  "record_ref": "MN-THM-000032",
+  "source_file": "cycle24-work/diagrams/theorems/vis-rh-zeros.png",
+  "alt_text": "The critical line Re s = 1/2 with the first 15 nontrivial zeros of ζ plotted at their computed heights; trivial zeros sit at −2, −4, −6. Beside it, π(x) wobbles around x/log x — the zeros are the frequencies behind the wobble. Proved 20 November 2026.",
+  "alt_source": "P1-REPORT.md",
+  "credit": "Levent Alpöge",
+  "placements": [
+   "Proof Journey Level 0 — MN-THM-000032"
+  ]
+ },
+ {
+  "id": "thm-vis-033",
+  "kind": "theorem",
+  "record_ref": "MN-THM-000033",
+  "source_file": "cycle24-work/diagrams/theorems/vis-flt-lattice.png",
+  "alt_text": "For squares, whole-number triples like (3,4,5) and (5,12,13) work. For cubes, 6³+8³=728 misses 9³=729 by one — and no exact solution exists for any exponent from 3 up.",
+  "alt_source": "P1-REPORT.md",
+  "credit": "Andrew Wiles, Richard Taylor",
+  "placements": [
+   "Proof Journey Level 0 — MN-THM-000033"
+  ]
+ },
+ {
+  "id": "thm-vis-034",
+  "kind": "theorem",
+  "record_ref": "MN-THM-000034",
+  "source_file": "cycle24-work/app-visuals/final/thm-vis-034.png",
+  "alt_text": "On a sphere every loop shrinks to a point; on a doughnut a loop around the hole cannot. Perelman's Ricci flow smooths 3D spaces the same way — the 2D pictures illustrate the 3D theorem.",
+  "alt_source": "BATCH3-REPORT.md",
+  "credit": "Grigori Perelman",
+  "placements": [
+   "Proof Journey Level 0 — MN-THM-000034"
+  ]
+ },
+ {
+  "id": "thm-vis-035",
+  "kind": "theorem",
+  "record_ref": "MN-THM-000035",
+  "source_file": "cycle24-work/diagrams/theorems/vis-ftc-area-slope.png",
+  "alt_text": "The area under x² from 0 to x grows as F(x)=x³/3, and the slope of F at each point equals the height of x² there. The whole area to 2 is 8/3.",
+  "alt_source": "P1-REPORT.md",
+  "credit": "James Gregory 1668; Barrow; Newton and Leibniz",
+  "placements": [
+   "Proof Journey Level 0 — MN-THM-000035"
+  ]
+ },
+ {
+  "id": "thm-vis-036",
+  "kind": "theorem",
+  "record_ref": "MN-THM-000036",
+  "source_file": "cycle24-work/diagrams/theorems/vis-euler-product.png",
+  "alt_text": "Multiplying (1−p⁻²)⁻¹ over the primes climbs toward π²/6 ≈ 1.644934. Expanded, each factor is a geometric series and unique factorisation makes every 1/n² appear exactly once.",
+  "alt_source": "app-visuals-briefs.md",
+  "credit": "Leonhard Euler, 1737",
+  "placements": [
+   "Proof Journey Level 0 — MN-THM-000036"
+  ]
+ },
+ {
+  "id": "thm-vis-037",
+  "kind": "theorem",
+  "record_ref": "MN-THM-000037",
+  "source_file": "cycle24-work/diagrams/theorems/vis-basel-pi2-6.png",
+  "alt_text": "Partial sums of 1/n² climb toward π²/6 ≈ 1.644934, always below it, with the remaining gap under 1/N. Euler found the exact value in 1735.",
+  "alt_source": "app-visuals-briefs.md",
+  "credit": "posed by Pietro Mengoli, 1650; proved by Leonhard Euler, 1735",
+  "placements": [
+   "Proof Journey Level 0 — MN-THM-000037"
+  ]
+ },
+ {
+  "id": "thm-vis-038",
+  "kind": "theorem",
+  "record_ref": "MN-THM-000038",
+  "source_file": "cycle24-work/diagrams/theorems/vis-sum-prime-reciprocals.png",
+  "alt_text": "Summing 1/p over primes passes 2 by 10,000 and keeps growing; summing 1/p² flattens below 0.6. The prime reciprocals diverge — Euler's 1737 strengthening of Euclid.",
+  "alt_source": "app-visuals-briefs.md",
+  "credit": "Leonhard Euler, 1737",
+  "placements": [
+   "Proof Journey Level 0 — MN-THM-000038"
+  ]
+ },
+ {
+  "id": "thm-vis-039",
+  "kind": "theorem",
+  "record_ref": "MN-THM-000039",
+  "source_file": "cycle24-work/diagrams/theorems/vis-chebyshev-bounds.png",
+  "alt_text": "Chebyshev's θ(x) and ψ(x) staircases stay trapped between elementary bound lines, proving the primes have exact order x. The constants shown are log 2 and log 4 — weaker than Chebyshev's original 0.92129 and 1.1056, and the panel says so.",
+  "alt_source": "app-visuals-briefs.md",
+  "credit": "Pafnuty Chebyshev, 1852 (memoir 1850)",
+  "placements": [
+   "Proof Journey Level 0 — MN-THM-000039"
+  ]
+ },
+ {
+  "id": "thm-vis-040",
+  "kind": "theorem",
+  "record_ref": "MN-THM-000040",
+  "source_file": "cycle24-work/diagrams/theorems/vis-bertrand-band.png",
+  "alt_text": "For each n up to 100, the next prime after n is plotted — every point lands between the lines p=n and p=2n. Bertrand conjectured it in 1845; Chebyshev proved it in 1852.",
+  "alt_source": "app-visuals-briefs.md",
+  "credit": "conjectured by Joseph Bertrand, 1845; proved by Pafnuty Chebyshev, 1852",
+  "placements": [
+   "Proof Journey Level 0 — MN-THM-000040"
+  ]
+ },
+ {
+  "id": "thm-vis-041",
+  "kind": "theorem",
+  "record_ref": "MN-THM-000041",
+  "source_file": "cycle24-work/diagrams/theorems/vis-pnt-pi-x.png",
+  "alt_text": "The prime-counting staircase π(x) tracks x/log x to a million, where π(10⁶)=78,498. The ratio of the two tends to 1 — a finite-range picture of an asymptotic theorem.",
+  "alt_source": "P1-REPORT.md",
+  "credit": "conjectured by Legendre (1797/98) and Gauss (1792/93); proved by Jacques Hadamard and Charles Jean de la Vallée Poussin, 1896",
+  "placements": [
+   "Proof Journey Level 0 — MN-THM-000041"
+  ]
+ },
+ {
+  "id": "thm-vis-042",
+  "kind": "theorem",
+  "record_ref": "MN-THM-000042",
+  "source_file": "cycle24-work/diagrams/theorems/vis-dirichlet-lanes.png",
+  "alt_text": "Primes sorted into the four lanes modulo 5 — every lane keeps filling, roughly equally. The non-coprime lane 2 mod 4 holds only the prime 2: coprimality is essential. Dirichlet proved it in 1837.",
+  "alt_source": "app-visuals-briefs.md",
+  "credit": "conjectured by Legendre (general form); proved by Peter Gustav Lejeune Dirichlet, 1837",
+  "placements": [
+   "Proof Journey Level 0 — MN-THM-000042"
+  ]
+ },
+ {
+  "id": "chaos-nine-attractors",
+  "kind": "interactive-visual",
+  "record_ref": "Chaos section (Tucker candidate pending)",
+  "source_file": "cycle24-work/chaos/nine-attractors.png",
+  "alt_text": "Nine strange attractors computed live — Lorenz, Chen, Lü, Rössler, Chua, Dadras, Thomas, Halvorsen and Langford (\"Aizawa\") — each shown as a twin pair of trajectories started 10⁻⁸ apart and ending macroscopically separated. For the Lorenz system the computed Lyapunov spectrum gives λ₁ = 0.908 (sensitive dependence: nearby orbits diverge like 10⁻⁸·e^{λt}) and Kaplan–Yorke dimension D = 2.062, matching the literature values λ₁ ≈ 0.9056 and D ≈ 2.062.",
+  "alt_source": "cycle24-work/chaos/VERIFY.md + results.json (drafted in asset prep)",
+  "credit": "Edward N. Lorenz (1963); Warwick Tucker (2002) — rigorous proof of the Lorenz attractor",
+  "placements": [
+   "Chaos section hero"
+  ]
+ }
+]

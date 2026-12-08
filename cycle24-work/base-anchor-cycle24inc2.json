@@ -1,0 +1,36 @@
+{
+ "anchor_version": 1,
+ "model_file": "model/mathnet-model-v1.json",
+ "model_sha256": "2f033f319862ce014fc76dbab8b8b62e4d06c144dbd5f0f20e24014269d9587a",
+ "chain_tip_record_id": "MN-GP-000003",
+ "chain_tip_sha256": "3fa4ad582726901a1dc63de2bbc615feabe8046c4be309fcdba7681490c43956",
+ "chain_cumulative_sha256": "c3b6663888077bc893f54c361b344cba2cdfd5c5d11d123d079c2ce92ced9d41",
+ "chain_length": 427,
+ "manifest_counts": {
+  "theorems": 34,
+  "proofs": 61,
+  "formal_proofs": 43,
+  "verification_runs": 44,
+  "sources": 101,
+  "dependencies": 78,
+  "contributors": 46,
+  "pathways": 4,
+  "concepts": 8,
+  "ai_agents": 5,
+  "guided_paths": 3
+ },
+ "prev_chain_tip_sha256": "3fa4ad582726901a1dc63de2bbc615feabe8046c4be309fcdba7681490c43956",
+ "prev_chain_cumulative_sha256": "84ce0d1677aa0ea4400e7881956d0c9409f9f675599aef3927cb7b87ce7000e3",
+ "prev_chain_length": 422,
+ "tombstones_sha256": "3f7472b17ed6b2a126b620f2a385c752c673dcd3884312423954c8d50187b478",
+ "environment_sha256": "c95f92f022a60fe9e7d328375dad63dacdbf3c70a2d69782e3108f1595c645e8",
+ "tombstone_count": 1,
+ "tombstone_hashes": [
+  "64ef62fe1cc5779b67b9c23605ceb4110d6adcd94ca72f96b8fbb1aaf3366424"
+ ],
+ "prev_tombstones_sha256": "3f7472b17ed6b2a126b620f2a385c752c673dcd3884312423954c8d50187b478",
+ "prev_environment_sha256": "c95f92f022a60fe9e7d328375dad63dacdbf3c70a2d69782e3108f1595c645e8",
+ "anchored_utc": "2026-12-07T17:01:26.134325+00:00",
+ "anchored_by": "MN-AGT-000001",
+ "anchor_reason": "Cycle 24 Increment 2: RH deepening — arithmetic-consequence sources and certification detail from the Nov 2026 verification record."
+}

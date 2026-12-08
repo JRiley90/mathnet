@@ -1,0 +1,528 @@
+{
+ "transforms": {
+  "sec-vis-02": {
+   "axes_px": [
+    48.0,
+    183.60000000000005,
+    1872.0,
+    999.0
+   ],
+   "xlim": [
+    0.0,
+    100.0
+   ],
+   "ylim": [
+    0.0,
+    100.0
+   ],
+   "points": {
+    "stripe_centres": [
+     [
+      6.3,
+      83.8
+     ],
+     [
+      6.3,
+      69.39999999999999
+     ],
+     [
+      6.3,
+      55.0
+     ],
+     [
+      6.3,
+      40.599999999999994
+     ],
+     [
+      6.3,
+      26.2
+     ],
+     [
+      6.3,
+      11.8
+     ]
+    ],
+    "bracket": [
+     60.2,
+     48.800000000000004,
+     90.0
+    ]
+   },
+   "points_px": {
+    "stripe_centres": [
+     [
+      162.912,
+      315.6948
+     ],
+     [
+      162.912,
+      433.1124000000001
+     ],
+     [
+      162.912,
+      550.53
+     ],
+     [
+      162.912,
+      667.9476
+     ],
+     [
+      162.912,
+      785.3652
+     ],
+     [
+      162.912,
+      902.7828
+     ]
+    ],
+    "bracket": [
+     60.2,
+     48.800000000000004,
+     90.0
+    ]
+   },
+   "geometry": {
+    "layers": [
+     {
+      "id": "L1",
+      "name": "Classical / literature proof",
+      "colour": "#38e1e8",
+      "band": [
+       77.6,
+       90.0
+      ],
+      "stripe_centre": [
+       6.3,
+       83.8
+      ]
+     },
+     {
+      "id": "L2",
+      "name": "Structured modern proof",
+      "colour": "#3fb8d8",
+      "band": [
+       63.199999999999996,
+       75.6
+      ],
+      "stripe_centre": [
+       6.3,
+       69.39999999999999
+      ]
+     },
+     {
+      "id": "L3",
+      "name": "Machine formal verification (Lean)",
+      "colour": "#4a9fd8",
+      "band": [
+       48.800000000000004,
+       61.2
+      ],
+      "stripe_centre": [
+       6.3,
+       55.0
+      ]
+     },
+     {
+      "id": "L4",
+      "name": "Independent re-verification",
+      "colour": "#5a86d8",
+      "band": [
+       34.4,
+       46.8
+      ],
+      "stripe_centre": [
+       6.3,
+       40.599999999999994
+      ]
+     },
+     {
+      "id": "L5",
+      "name": "Computational instance checks",
+      "colour": "#6a6fd8",
+      "band": [
+       20.0,
+       32.4
+      ],
+      "stripe_centre": [
+       6.3,
+       26.2
+      ]
+     },
+     {
+      "id": "L6",
+      "name": "Community challenge log",
+      "colour": "#8a6fe8",
+      "band": [
+       5.6,
+       18.0
+      ],
+      "stripe_centre": [
+       6.3,
+       11.8
+      ]
+     }
+    ],
+    "bracket": {
+     "x": 60.2,
+     "y0": 48.800000000000004,
+     "y1": 90.0,
+     "colour": "#38e1e8"
+    },
+    "gate_rect": [
+     63.5,
+     63,
+     97,
+     90
+    ],
+    "amber_rect": [
+     63.5,
+     36,
+     97,
+     57.5
+    ]
+   }
+  },
+  "sec-vis-03": {
+   "axes_px": [
+    48.0,
+    183.60000000000005,
+    1872.0,
+    999.0
+   ],
+   "xlim": [
+    0.0,
+    100.0
+   ],
+   "ylim": [
+    0.0,
+    100.0
+   ],
+   "points": {
+    "bar_centres": [
+     [
+      11.3,
+      40.45
+     ],
+     [
+      30.8,
+      52.45
+     ],
+     [
+      50.3,
+      64.45
+     ],
+     [
+      69.8,
+      76.45
+     ],
+     [
+      89.3,
+      88.45
+     ]
+    ]
+   },
+   "points_px": {
+    "bar_centres": [
+     [
+      254.11200000000002,
+      669.1706999999999
+     ],
+     [
+      609.792,
+      571.3226999999999
+     ],
+     [
+      965.4720000000001,
+      473.4747
+     ],
+     [
+      1321.152,
+      375.6267
+     ],
+     [
+      1676.832,
+      277.77869999999996
+     ]
+    ]
+   },
+   "geometry": {
+    "steps": [
+     {
+      "label": "Level 0 \u2014 Intuition",
+      "colour": "#9aa7c7",
+      "x": [
+       2.0,
+       20.6
+      ],
+      "top": 42.0,
+      "bottom": 22.0,
+      "bar_centre": [
+       11.3,
+       40.45
+      ]
+     },
+     {
+      "label": "Level 1 \u2014 Informal proof",
+      "colour": "#38e1e8",
+      "x": [
+       21.5,
+       40.1
+      ],
+      "top": 54.0,
+      "bottom": 22.0,
+      "bar_centre": [
+       30.8,
+       52.45
+      ]
+     },
+     {
+      "label": "Level 2 \u2014 Rigorous proof",
+      "colour": "#4fd1a5",
+      "x": [
+       41.0,
+       59.6
+      ],
+      "top": 66.0,
+      "bottom": 22.0,
+      "bar_centre": [
+       50.3,
+       64.45
+      ]
+     },
+     {
+      "label": "Level 3 \u2014 Formal statement",
+      "colour": "#7ee08a",
+      "x": [
+       60.5,
+       79.1
+      ],
+      "top": 78.0,
+      "bottom": 22.0,
+      "bar_centre": [
+       69.8,
+       76.45
+      ]
+     },
+     {
+      "label": "Level 4 \u2014 Lean code",
+      "colour": "#f5b942",
+      "x": [
+       80.0,
+       98.6
+      ],
+      "top": 90.0,
+      "bottom": 22.0,
+      "bar_centre": [
+       89.3,
+       88.45
+      ]
+     }
+    ],
+    "ribbon_rect": [
+     2,
+     2,
+     98.6,
+     17
+    ],
+    "path_titles": [
+     "The Road to the Irrationality of \u221a2",
+     "From Peano Axioms to FTA",
+     "Building the Real Numbers"
+    ]
+   }
+  },
+  "sec-vis-09": {
+   "axes_px": [
+    48.0,
+    183.60000000000005,
+    1872.0,
+    999.0
+   ],
+   "xlim": [
+    0.0,
+    100.0
+   ],
+   "ylim": [
+    0.0,
+    100.0
+   ],
+   "points": {
+    "card_centres": [
+     [
+      16.0,
+      58.0
+     ],
+     [
+      50.0,
+      58.0
+     ],
+     [
+      84.0,
+      58.0
+     ]
+    ],
+    "arrow_mids": [
+     [
+      32.25,
+      58
+     ],
+     [
+      67.75,
+      58
+     ]
+    ]
+   },
+   "points_px": {
+    "card_centres": [
+     [
+      339.84000000000003,
+      526.068
+     ],
+     [
+      960.0000000000001,
+      526.068
+     ],
+     [
+      1580.16,
+      526.068
+     ]
+    ],
+    "arrow_mids": [
+     [
+      636.24,
+      526.068
+     ],
+     [
+      1283.7600000000002,
+      526.068
+     ]
+    ]
+   },
+   "geometry": {
+    "cards": [
+     {
+      "stage": "Submit a proof",
+      "accent": "#4a9fd8",
+      "x": [
+       3,
+       29
+      ],
+      "y": [
+       36,
+       80
+      ],
+      "centre": [
+       16.0,
+       58.0
+      ],
+      "bar_centre": [
+       16.0,
+       78.35
+      ]
+     },
+     {
+      "stage": "verified at the full bar (sources checked, Lean type-check where possible)",
+      "accent": "#38e1e8",
+      "x": [
+       35.5,
+       64.5
+      ],
+      "y": [
+       34,
+       82
+      ],
+      "centre": [
+       50.0,
+       58.0
+      ],
+      "bar_centre": [
+       50.0,
+       80.35
+      ]
+     },
+     {
+      "stage": "admitted and credited by name",
+      "accent": "#7ee08a",
+      "x": [
+       71,
+       97
+      ],
+      "y": [
+       36,
+       80
+      ],
+      "centre": [
+       84.0,
+       58.0
+      ],
+      "bar_centre": [
+       84.0,
+       78.35
+      ]
+     }
+    ],
+    "side_rect": [
+     3,
+     10,
+     97,
+     28
+    ],
+    "arrows": [
+     [
+      32.25,
+      58
+     ],
+     [
+      67.75,
+      58
+     ]
+    ]
+   }
+  }
+ },
+ "computed": {
+  "sec-vis-02": {
+   "layers": [
+    "Classical / literature proof",
+    "Structured modern proof",
+    "Machine formal verification (Lean)",
+    "Independent re-verification",
+    "Computational instance checks",
+    "Community challenge log"
+   ],
+   "bracket_span": [
+    48.800000000000004,
+    90.0
+   ]
+  },
+  "sec-vis-03": {
+   "level_names": [
+    "Level 0 \u2014 Intuition",
+    "Level 1 \u2014 Informal proof",
+    "Level 2 \u2014 Rigorous proof",
+    "Level 3 \u2014 Formal statement",
+    "Level 4 \u2014 Lean code"
+   ],
+   "tops": [
+    42.0,
+    54.0,
+    66.0,
+    78.0,
+    90.0
+   ],
+   "path_titles": [
+    "The Road to the Irrationality of \u221a2",
+    "From Peano Axioms to FTA",
+    "Building the Real Numbers"
+   ]
+  },
+  "sec-vis-09": {
+   "stages": [
+    "Submit a proof",
+    "verified at the full bar (sources checked, Lean type-check where possible)",
+    "admitted and credited by name"
+   ],
+   "ownership": "submitting transfers no ownership \u2014 MATHNET belongs to Jake Riley"
+  }
+ }
+}
