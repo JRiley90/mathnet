@@ -446,3 +446,363 @@ derive from the model (sources 98 → 101, contributors
 - No rendered-page/browser check was run by this agent
   (no DOM on the VM); the parent's live test after deploy
   is the rendering authority.
+
+## 3. Increment 3 — Batch A six admissions (34 → 40) + Gemini app-review additions — VERIFIED (disk)
+
+Batch A (prep: `cycle24-work/batch-a-prep.md`, all six READY)
+admits the Fundamental Theorem of Calculus, Euler's product
+formula, the Basel problem, divergence of Σ1/p, Chebyshev
+bounds and Bertrand's postulate as MN-THM-000035…000040.
+The increment also carries the app-review additions Muse
+decided under Jake's delegation from Gemini's review turn
+(shared Doc, "CYCLE 24 — GEMINI APP-REVIEW TURN"):
+Proposals 1, 2, 4, 5, the citation-copy half of Proposal 3,
+and the Flag 6 queue fix. Disk only — the parent handles
+Gemini's verdict turn, upload, CI, live check, and deploy.
+Staged 8 Dec 2026 (UTC); v26 built and PRE-FLIGHT passed
+the same night.
+
+### 3.1 Verification before integration
+
+- **Declarations at the pin** (Mathlib fc4f59e, doc-gen4
+  pages live-checked 7 Dec 2026 21:09 UTC): FTC-1
+  `Continuous.deriv_integral` (FundThmCalculus.lean:664),
+  FTC-2 `intervalIntegral.integral_deriv_eq_sub` (:1176),
+  Euler `riemannZeta_eulerProduct_hasProd`
+  (DirichletLSeries.lean:91), Basel `hasSum_zeta_two`
+  (ZetaValues.lean:448), Σ1/p
+  `Nat.Primes.not_summable_one_div`
+  (SumPrimeReciprocals.lean:124), Chebyshev
+  `theta_le_log4_mul_x` (:190), `psi_le` (:472),
+  `psi_le_const_mul_self` (:484), `psi_ge` (:517),
+  Bertrand `Nat.exists_prime_lt_and_le_two_mul`
+  (Bertrand.lean:225). Mathlib routes traced by grep:
+  Euler via `eulerProduct_completely_multiplicative_hasProd`;
+  Basel via Bernoulli polynomials + Fourier; Σ1/p via
+  Erdős counting; Bertrand via `primorial_le_four_pow`
+  (Primorial.lean:142, used at Bertrand.lean:187) — the
+  traced Bertrand→Chebyshev edge.
+- **Lean pipeline**: VerifyClassics gained 6 imports, 10
+  examples, 10 `#print axioms`. Direct type-check exit 0
+  (6m12s), all 10 new declarations standard-three axioms
+  only. Full pipeline PASS — 67 checks, 0 failures, run
+  `run-20261208T031154778856Z.json` (SHA fa349bfa…,
+  VerifyClassics duration 434.7s); 50 declarations
+  axiom-audited. Ten VRFs minted from that PASS run
+  (MN-VRF-000045…000054).
+- **Computational checks**: six new checks + self-test
+  variants; main run 37 pass, 3 not_applicable, 0 fail
+  (script SHA 81a89ae5…). One self-test arithmetic fault
+  was caught and fixed before the main run (Σ1/p dyadic
+  bound: 8363/10⁵ < 1/10; replaced with dyadic sub-block
+  counting, bound > 0.163).
+
+### 3.2 What changed
+
+**Admissions** (prep order; each: main + independent
+proof, formalisation(s) on the main proof, 2 sources from
+2 parties, Levels 0–4, L5 computational check):
+
+| ID | Theorem | Formalisation | Strength/depth (derived) |
+|---|---|---|---|
+| MN-THM-000035 | Fundamental Theorem of Calculus | MN-FML-000044/45 (Parts 1+2) | 75 / 5 |
+| MN-THM-000036 | Euler's Product Formula for ζ(s) | MN-FML-000046 | 75 / 5 |
+| MN-THM-000037 | Basel Problem: ζ(2) = π²/6 | MN-FML-000047 | 75 / 5 |
+| MN-THM-000038 | Divergence of Σ 1/p over the Primes | MN-FML-000048 | 75 / 5 |
+| MN-THM-000039 | Chebyshev Bounds on θ(x) and ψ(x) | MN-FML-000049…52 | 75 / 5 |
+| MN-THM-000040 | Bertrand's Postulate | MN-FML-000053 | 75 / 5 |
+
+Counts: theorems 34→40, proofs 61→73, formal proofs
+43→53, verification runs 44→54, dependencies 78→95 (17
+new edges), sources 101→113, contributors 46→53
+(Gregory, Barrow, Newton, Leibniz, Bertrand, Chebyshev,
+Erdős; Euler already MN-CON-000003; Mengoli author-note
+only). Derived scores: each new theorem 75/5; collection
+mean strength 76, mean depth 5.0; status bar 40 · 5.0 ·
+76. Pathways: MN-PTH-000004 gains FTC after MVT and
+Basel at the end; MN-PTH-000003 gains Euler, Σ1/p,
+Chebyshev, Bertrand before the landmarks. Candidate
+queue 41→35 (Batch A ranks removed, renumbered) with
+Flag 6 stale rank references rewritten to title/ID
+references. Scope note updated to "Forty classical
+theorems … Cycle 24 Increment 3", quarantine sentence
+kept verbatim.
+
+**Honesty notes carried in the records** (R31-guarded):
+FTC credits Gregory's 1668 first published proof; Euler
+product stated for Re s > 1; Basel states the n = 0
+junk-value term in Mathlib's `hasSum_zeta_two`; Σ1/p
+credits Erdős's counting route as Mathlib's (Euler's
+log-of-product route is the historical main proof, with
+the FTA edge); Chebyshev states plainly that Mathlib's
+log 2 / log 4 constants are weaker than Chebyshev's 1852
+constants 0.92129 / 1.1056 and that θ ≤ log 4·x is
+Erdős's 1932 result; Bertrand states the n = 1, p = 2
+boundary and depends_on Chebyshev via the traced
+`primorial_le_four_pow`. Basel's main route (sine-product
+coefficient comparison) states its Weierstrass-completion
+gap; the independent route is Fourier–Bernoulli,
+Mathlib's own.
+
+**App-review additions**:
+
+1. **Proposal 1** — Learn §1.3 L3 row and §1.5
+   View-in-Lean row carry the community-certified limb;
+   landmark names derived from model stats (no
+   hardcoding); R28c extended to assert the limb in both
+   rows and every community MN-THM id in the L4 status
+   cell.
+2. **Proposal 2** — Ask MATHNET synonyms for all 40
+   theorems (Gemini's 18-theorem table + Batch A aliases
+   + an "irrationality of √p" collision fix); `qLandmarks`
+   and `qKnockout` wired into the catalogue/dispatch;
+   R23 extended so the resolution test list is derived
+   from the model and cannot go stale.
+3. **Proposal 5** — `_PILOT_L3_META` pre-wired for FLT
+   ("How this proof was checked") and Poincaré ("How
+   these proofs were checked"); `<em>` stripped in
+   `renderRouteCardHTML` (Pigeonhole route-card bug);
+   mobile tab fade cue in cycle20.css; R30 extended to
+   forbid the local-pipeline pilot title in community
+   L3/L4 and to assert no literal `<em>` in the
+   Pigeonhole route card.
+4. **Proposal 4 (the MN-BL-19 answer)** — "Concept
+   links" toggle (default checked, so R13/R16 verify
+   full geometry at load) + edge hierarchy (concept
+   edges alpha 0.30 vs theorem edges 0.62); R21
+   extended with Node-pinned alphas and filtering.
+5. **Citation copy** — "Copy citation" button on detail
+   pages (MN id + title + strength/depth + `#proof=`
+   deep link), format Node-pinned in R31. Proposal 3's
+   four new widgets deferred to a later increment.
+6. **Flag 6** — stale queue rank references rewritten
+   (see Admissions above).
+7. **Glossary** — six new entries (θ(x), ψ(x), π(x)
+   prime-counting disambiguation, ∏′, HasSum, HasProd;
+   126→132 entries) and the ∫ entry extended with the
+   interval form; R28c example-occurrence holds.
+
+**Geometry (MN-BL-19 band, 34→40 nodes)** — hard counts
+before/after (`cycle24-work/layout-inc3.json`): desktop
+992×2604 hard=0 → 1010×3640 hard=0; narrow 560×2796
+hard=0 → 560×3316 hard=0; all six counts (a–f) zero on
+both. The canonical full layout search was too slow to
+re-run whole (~45 min at 34 theorems), so positions were
+found with its own building blocks: growth candidates +
+descent + targeted repair + seeded anneal, verified by
+the same `verify_geometry` the cache acceptance uses.
+Desktop's last crossing (fta→c-div over c-contra) was
+closed by a targeted full-routing micro-move (c-contra
++8y) after coarse-scored repair stalled at 1. Narrow
+went barycenter start → full-routing per-crossing repair
+(25→5) → seg-gradient descent (5→3) → mixed-move anneal
+(3→0). The shipped cache is accepted only because both
+layouts recompute hard=0.
+
+### 3.3 Checks
+
+- Regeneration (exactly one): chain 427 → 501 entries,
+  cumulative c3b666388807 → 406e9675c5e6, model SHA
+  788a737691d1…; record diff exactly the staged edits
+  (37 changed, 74 added, 0 removed); chain verify OK.
+- Generator build: v26 shipped (1,764,975 bytes, SHA
+  0a11d829…) with the generated-HTML suite ALL CHECKS
+  PASS on the shipped file. The first build attempt
+  failed five guards (R23, R26, R27, R28d, R30) — all
+  five were integration faults in this increment's new
+  code/tests, fixed and re-verified (see §3.4 items
+  6–10); no guard was weakened.
+- PRE-FLIGHT OK: all 7 checks passed
+  (`cycle24-work/preflight-inc3.txt`). The first
+  PRE-FLIGHT run failed 1/7 (pipeline unit suite: two
+  Cycle-20-era assertions hardcoding 40 declarations);
+  the tests were refreshed to derive counts from the
+  current declaration set and PRE-FLIGHT re-run clean.
+- Break-proofs **10/10 caught**
+  (`cycle24-work/breakproofs/breakproofs-inc3.log`):
+  R28c-1/2 (limb strip, id drop), R23-1/2 (synonym
+  removal, caveat alteration), R21-1/2 (alpha drift,
+  toggle default), R30-1/2 (`<em>` strip removal, pilot
+  title), R31-1/2 (0.92129 strip, citation drift) — each
+  failing its target guard.
+- Lean pipeline PASS 67/67 and comp-checks 37/3/0 as in
+  §3.1; model suite T1–T19 PASS inside PRE-FLIGHT.
+
+### 3.4 Deviations and integration fixes
+
+1. **Proposal 1 L3 names**: Gemini's copy abbreviated
+   the landmarks ("RH, FLT, and 3D Poincaré"); the
+   shipped row renders the derived full titles
+   ("Riemann Hypothesis, Fermat's Last Theorem, and 3D
+   Poincaré Conjecture") because the no-hardcoding rule
+   derives names from stats. Meaning unchanged.
+2. **Proposal 5 mobile fade**: `nav.tabs` is
+   `position: sticky`, so the fade pseudo-element needs
+   no `position: relative` override; Gemini's CSS was
+   adapted accordingly.
+3. **FTC formalisation labelling**: Part 2 is a second
+   FML (MN-FML-000045) on the main proof; the generator
+   labels the second formalisation "alternative". The
+   FML note states it is Part 2 of the same theorem.
+4. **JOURNEY_GUIDE Guided-Path hardcoding** (Flag 2,
+   second half) was not fixed in this increment; it is
+   outside Proposal 1's build scope and is recorded
+   here as a deferred nit.
+5. **Layout search method**: shipped positions come
+   from candidate search + repair + anneal over the
+   canonical building blocks, not from a whole
+   `compute_layout` run (see §3.2). Acceptance is the
+   same hard=0 recomputation either way.
+6. **R23 fixture bug** (this increment's test code):
+   the FML lookup was keyed by proof_id while
+   `formalisation` holds an FML id, so qLandmarks saw
+   no community proofs. Fixed to key by FML id.
+7. **R27 refresh contract**: `setShowConcepts`
+   originally added a sixth `cb.clusterChange()` call
+   site; it now routes through `applyVisibility` (the
+   single refresh path), preserving the contract
+   without amending the guard.
+8. **R26 narrow a_outside**: canonical `_narrow_once`
+   placed prime-reciprocals' 353.5-wide label at x=175
+   (box starts at −1.75). `_narrow_once` now nudges x
+   so every label box stays inside the stage.
+9. **R28d break-test fixture**: the Cycle 23 synthetic
+   attestation stopped qualifying when VerifyClassics
+   changed (the rule working as designed). The fixture
+   now refreshes its axioms map and verify-file SHA
+   from the current model, and its counts derive from
+   the model (40/40 cases pass).
+10. **R30 harness**: `renderRouteCardHTML` needs the
+    page-global `escHTML`; the Node harness now defines
+    it with the template's exact implementation.
+11. **Build integration**: TECHNIQUE_BUCKET gained the
+    six Batch A mappings (Chebyshev/Bertrand Counting /
+    Combinatorial, the rest Direct / Constructive) and
+    three narrow short labels were recorded
+    (prime-reciprocals, chebyshev-bounds, euler-product)
+    following the Cycle 23 Poincaré pattern; full
+    titles stay on the records.
+
+### 3.5 Honest limits
+
+- All twelve new sources are `peer_reviewed: "no"`
+  (Wikipedia, university course pages, two arXiv
+  preprints recorded as preprints): L1 is met by ≥2
+  distinct parties, and `peer_reviewed_publication`
+  evidence is honestly "absent" for all six theorems.
+- Chebyshev's admitted bounds are Mathlib's weaker
+  log 2 / log 4 forms; Chebyshev's sharper 1852
+  constants are stated in the record but are not what
+  the formalisation proves. Basel's main route carries
+  a stated Weierstrass-completion gap; the formalised
+  route is the independent Fourier–Bernoulli one.
+- L4 remains absent for all six new theorems (no
+  independent re-verification attestation); strength
+  75/100 reflects that. Nothing here is human-refereed.
+- The narrow layout at 40 theorems is solver-found and
+  verified hard=0, but the canonical `compute_layout`
+  narrow path still cannot produce it unaided (its
+  descent gate skips at >90 dependencies and its repair
+  stalls); future admissions should expect the same
+  solver-assisted route until the canonical search is
+  strengthened.
+- No rendered-page/browser check was run by this agent
+  (no DOM on the VM); the parent's live test after
+  deploy is the rendering authority. Increment 4
+  (PNT + Dirichlet, 40→42) and Increment 5 (Jake's
+  proved works into the Lab) remain queued per the
+  Cycle 24 plan.
+
+### 3.6 Gemini verdict fix pass (B1–B4, N1–N2) — VERIFIED (disk)
+
+Gemini's audit of the Increment 3 pack returned PASS
+WITH CHANGES: four blocking record fixes and two
+non-blocking hardenings. All replacement text was
+applied verbatim in `cycle24-work/stage_inc3.py`
+(B1–B4), `model/test_prototype.py` (N1),
+`model/graph_v2.js` and `model/detail_v20.js` (N2),
+then re-staged from `base-model-cycle24inc2.json`
+(+ the pre-Inc-3 target queue) with `--phase2`
+against the existing PASS `latest.json`
+(run-20261208T031154778856Z.json, SHA fa349bfa…).
+No Lean re-run; no layout solver re-run —
+`layout-cache.json` is byte-identical
+(838b916e…): the B-fixes touch no layout-relevant
+field, so the cache projection still matches and
+geometry re-verifies hard=0 on both layouts
+(`cycle24-work/restage_inc3_fixes.py`).
+
+- **B1 (Chebyshev maths):** MN-PRF-000070 steps
+  rewritten (Λ(m) counted ⌊x/m⌋ times;
+  ψ(x) − ψ(x/6) ≤ S(x) ≤ ψ(x); S(x) = A·x + O(log x),
+  A ≈ 0.921292…; upper constant (6/5)A ≈ 1.10555…);
+  MN-PRF-000071 Step 2 replaced with the
+  factorization_lcmUpto route; MN-THM-000039
+  Level 1 Step 1 and Level 2 steps replaced.
+- **B2 (Erdős steps):** MN-PRF-000069 Step 4 now
+  argues by contradiction (tail < 1/2 and
+  N > 4·4^{π(y)}); MN-PRF-000073 steps rewritten
+  (primes in (2n/3, n] divide C zero times; single
+  primorial bound 4^{2n/3}; inequality closes at
+  n ≥ 468) with the matching mistakes text.
+- **B3 (source URLs):** MN-SRC-000105/000109/
+  000111/000113 now carry the deep document URLs
+  from batch-a-prep.md (Hughes LMS PDF; Conrad
+  infinitudeofprimes PDF; Nonagon Chebyshev
+  memoir page; Montréal Appendix5A.pdf), with
+  matching theorem/proof `source_url` arrays
+  (the Hughes URL was also added to
+  MN-THM-000036 and MN-PRF-000064, where it was
+  missing). All four URLs verified live 8 Dec
+  2026 (HTTP 200; three PDFs, one article page).
+  MN-SRC-000113's party/title already read
+  University of Montréal, matching the
+  dms.umontreal.ca host.
+- **B4 (author + statement):** MN-PRF-000067
+  author is now `"unknown"` (schema verified
+  against MN-PRF-000022 on disk); MN-THM-000035
+  informal_statement now binds f = F′ in Part 2.
+- **N1:** R23's Inc 3 harness now feeds qLandmarks/
+  qKnockout the real parsed PROOFS/EDGES/CONCEPTS
+  from the shipped HTML instead of a synthetic
+  fixture (Gemini's snippet typo corrected;
+  edges mapped via the suite's own
+  `edge_endpoints`, since shipped EDGES are
+  objects).
+- **N2:** `setShowConcepts` clears selected/hover/
+  knockout state pointing at hidden concept nodes;
+  `citationText` is gate-aware
+  ("MATHNET Under Challenge" when
+  gate === "UNDER_CHALLENGE", unchanged otherwise,
+  so the R31 exact-format pin still holds).
+- **Guard hardening (parent-approved addition):**
+  new T21 in `model/test_model.py` fails on
+  bare-homepage source URLs (non-http(s) scheme or
+  root/empty path) across sources, theorems and
+  proofs; break-proven 2/2
+  (`cycle24-work/breakproofs/break_t21.py`). T21
+  catches the root-homepage class only — the
+  wrong-person/staff-page and directory-index
+  defects in B3 needed human audit and still do.
+
+Rebuilt v26: 1,767,007 bytes, SHA-256
+`8df1adfc89988e15d61a4e7b613b8892022994657e8bbded78e09195840d7194`
+(supersedes the audited `0a11d829…` build, kept as
+`cycle24-work/generated-prototype-v26-prefix.html`).
+Counts unchanged: 40 theorems / 73 proofs / 53
+formal proofs / 54 verification runs / 95
+dependencies / 113 sources / 53 contributors;
+chain 427 → 501, cumulative `cd13487717c0`
+(changed from `406e9675c5e6` because B1–B4 changed
+record content; revision-history entries record
+the fix-pass reason). Model diff against the
+pre-fix build is exactly the B1–B4 fields plus
+regeneration revision-history text; graph
+positions and the target queue are byte-identical.
+PRE-FLIGHT OK 7/7
+(`cycle24-work/preflight-inc3-fixpass.txt`);
+break_r31.py 10/10 and break_t21.py 2/2 (see
+`cycle24-work/breakproofs/`). Nothing uploaded or
+deployed in this pass — upload, CI and the live
+check remain the parent's step, per the verdict's
+clearance.
