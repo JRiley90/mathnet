@@ -1,0 +1,15 @@
+[    0.9s] start disp= 26178637
+[    3.4s] beautify harmonic -> (380.0, 1720.0) disp=92717
+[   92.8s] beautify prime-number-theorem -> (195.0, 1661.0) disp=91217
+[  102.0s] beautify dirichlet-theorem -> (145.0, 2345.0) disp=89817
+[  107.2s] pass 0: disp=89817 pairs=0
+[  110.0s] beautify harmonic -> (377.25, 1698.5) disp=86528
+[  326.4s] pass 1: disp=86528 pairs=0
+[  549.4s] pass 2: disp=86528 pairs=0
+[  550.5s] emit hard= 0 {'a_outside': 0, 'b_overlap': 0, 'c_core': 0, 'd_edge_label': 0, 'e_edge_overlap': 0, 'f_curve_crossings': 0}
+[  552.7s] checkpoint written pairs= 0 h= 7032.0
+[  550.5s] BEAUTIFIED v6 hard=0
+[  550.5s] harmonic (377.25, 1698.5) ref (369.0, 1634.0)
+[  550.5s] c-div (120.0, 972.0) ref (160.0, 692.0)
+[  550.5s] prime-number-theorem (195.0, 1661.0) ref (175.0, 1671.0)
+[  550.5s] dirichlet-theorem (145.0, 2345.0) ref (175.0, 2375.0)

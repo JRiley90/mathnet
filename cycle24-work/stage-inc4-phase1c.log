@@ -1,0 +1,8 @@
+layout before (40 theorems): {'desktop': 0, 'narrow': 0}
+layout canonical: skipped on resume (desktop checkpoint present)
+layout desktop checkpoint resume: hard= 0
+layout desktop checkpoint: hard= 0 {'a_outside': 0, 'b_overlap': 0, 'c_core': 0, 'd_edge_label': 0, 'e_edge_overlap': 0, 'f_curve_crossings': 0}
+layout narrow checkpoint: hard= 0 {'a_outside': 0, 'b_overlap': 0, 'c_core': 0, 'd_edge_label': 0, 'e_edge_overlap': 0, 'f_curve_crossings': 0}
+staged: theorems 42 proofs 77 formal 58 deps 104 sources 117 contributors 57 queue 33
+desktop hard= 0 {'a_outside': 0, 'b_overlap': 0, 'c_core': 0, 'd_edge_label': 0, 'e_edge_overlap': 0, 'f_curve_crossings': 0}
+narrow hard= 0 {'a_outside': 0, 'b_overlap': 0, 'c_core': 0, 'd_edge_label': 0, 'e_edge_overlap': 0, 'f_curve_crossings': 0}

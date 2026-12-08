@@ -1,0 +1,66 @@
+{
+ "before": {
+  "desktop": {
+   "hard": 0,
+   "counts": {
+    "a_outside": 0,
+    "b_overlap": 0,
+    "c_core": 0,
+    "d_edge_label": 0,
+    "e_edge_overlap": 0,
+    "f_curve_crossings": 0
+   },
+   "stage": {
+    "w": 1010.0,
+    "h": 3640
+   }
+  },
+  "narrow": {
+   "hard": 0,
+   "counts": {
+    "a_outside": 0,
+    "b_overlap": 0,
+    "c_core": 0,
+    "d_edge_label": 0,
+    "e_edge_overlap": 0,
+    "f_curve_crossings": 0
+   },
+   "stage": {
+    "w": 560,
+    "h": 3316.0
+   }
+  }
+ },
+ "after": {
+  "desktop": {
+   "hard": 0,
+   "counts": {
+    "a_outside": 0,
+    "b_overlap": 0,
+    "c_core": 0,
+    "d_edge_label": 0,
+    "e_edge_overlap": 0,
+    "f_curve_crossings": 0
+   },
+   "stage": {
+    "w": 1010.0,
+    "h": 4684
+   }
+  },
+  "narrow": {
+   "hard": 0,
+   "counts": {
+    "a_outside": 0,
+    "b_overlap": 0,
+    "c_core": 0,
+    "d_edge_label": 0,
+    "e_edge_overlap": 0,
+    "f_curve_crossings": 0
+   },
+   "stage": {
+    "w": 560,
+    "h": 7032.0
+   }
+  }
+ }
+}

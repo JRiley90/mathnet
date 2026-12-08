@@ -1,0 +1,20 @@
+layout before (40 theorems): {'desktop': 0, 'narrow': 0}
+layout canonical compute_layout (1525.4s): desktop hard=6 {'a_outside': 0, 'b_overlap': 0, 'c_core': 0, 'd_edge_label': 0, 'e_edge_overlap': 0, 'f_curve_crossings': 6} narrow hard=50 {'a_outside': 0, 'b_overlap': 0, 'c_core': 0, 'd_edge_label': 0, 'e_edge_overlap': 1, 'f_curve_crossings': 49}
+layout desktop growth (0,0): hard= 30 {'a_outside': 0, 'b_overlap': 0, 'c_core': 0, 'd_edge_label': 0, 'e_edge_overlap': 0, 'f_curve_crossings': 30}
+layout desktop growth (32,0): hard= 27 {'a_outside': 0, 'b_overlap': 0, 'c_core': 0, 'd_edge_label': 0, 'e_edge_overlap': 0, 'f_curve_crossings': 27}
+layout desktop growth (80,20): hard= 28 {'a_outside': 0, 'b_overlap': 0, 'c_core': 0, 'd_edge_label': 0, 'e_edge_overlap': 0, 'f_curve_crossings': 28}
+layout desktop growth (112,40): hard= 29 {'a_outside': 0, 'b_overlap': 0, 'c_core': 0, 'd_edge_label': 0, 'e_edge_overlap': 0, 'f_curve_crossings': 29}
+layout desktop growth (144,60): hard= 30 {'a_outside': 0, 'b_overlap': 0, 'c_core': 0, 'd_edge_label': 0, 'e_edge_overlap': 0, 'f_curve_crossings': 30}
+layout desktop growth (176,80): hard= 29 {'a_outside': 0, 'b_overlap': 0, 'c_core': 0, 'd_edge_label': 0, 'e_edge_overlap': 0, 'f_curve_crossings': 29}
+layout desktop growth (216,100): hard= 30 {'a_outside': 0, 'b_overlap': 0, 'c_core': 0, 'd_edge_label': 0, 'e_edge_overlap': 0, 'f_curve_crossings': 30}
+layout desktop growth(32,0): hard= 22 {'a_outside': 0, 'b_overlap': 0, 'c_core': 0, 'd_edge_label': 0, 'e_edge_overlap': 0, 'f_curve_crossings': 22}
+layout desktop warm: hard= 2 {'a_outside': 0, 'b_overlap': 0, 'c_core': 0, 'd_edge_label': 0, 'e_edge_overlap': 0, 'f_curve_crossings': 2}
+layout desktop anneal: stall=2 best=0
+layout desktop repair round 0.0: pairs=0
+layout desktop repair emit: hard= 0 {'a_outside': 0, 'b_overlap': 0, 'c_core': 0, 'd_edge_label': 0, 'e_edge_overlap': 0, 'f_curve_crossings': 0}
+layout desktop best repaired: hard= 0 {'a_outside': 0, 'b_overlap': 0, 'c_core': 0, 'd_edge_label': 0, 'e_edge_overlap': 0, 'f_curve_crossings': 0}
+layout narrow canon-full: hard= 40 {'a_outside': 0, 'b_overlap': 0, 'c_core': 0, 'd_edge_label': 0, 'e_edge_overlap': 0, 'f_curve_crossings': 40}
+layout narrow repair round 0.0: pairs=39
+layout narrow repair round 0.1: pairs=38
+layout narrow repair round 0.2: pairs=37
+layout narrow repair round 0.3: pairs=28

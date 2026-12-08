@@ -1,0 +1,12 @@
+[   41.5s] warm20 descent pairs= 7
+[   44.4s] reconstruct round 1: pairs=6
+[   44.9s] reconstruct round 2: pairs=5
+[  491.8s] reconstruct round 3: pairs=4
+[  491.8s] pairs4 state pairs= 4 detail= [('bertrand', 'chebyshev-bounds', 'MN-DEP-000094', 'prime-number-theorem'), ('fta', 'c-prime', 'MN-DEP-000009', 'dirichlet-theorem'), ('sqrt-p', 'c-prime', 'MN-DEP-000057', 'c-div'), ('wilson', 'c-prime', 'MN-DEP-000026', 'harmonic')]
+[ 1558.1s] teleport harmonic: pairs -> 3 at (220.0, 6740.0)
+[ 1917.5s] v4 round 1: pairs=3 detail=[('bertrand', 'chebyshev-bounds', 'MN-DEP-000094', 'prime-number-theorem'), ('fta', 'c-prime', 'MN-DEP-000009', 'dirichlet-theorem'), ('sqrt-p', 'c-prime', 'MN-DEP-000057', 'c-div')]
+[ 3398.9s] anneal_r seed=21498: stall=3 best=3
+[ 3398.9s] v4 round 2: pairs=3 detail=[('bertrand', 'chebyshev-bounds', 'MN-DEP-000094', 'prime-number-theorem'), ('fta', 'c-prime', 'MN-DEP-000009', 'dirichlet-theorem'), ('sqrt-p', 'c-prime', 'MN-DEP-000057', 'c-div')]
+[ 3398.9s] frozen check: {'chebyshev-bounds': ((175.0, 1550.0), (175.0, 1550.0)), 'c-prime': ((395.1, 480.0), (395.1, 480.0))}
+[ 3400.1s] emit hard= 3 {'a_outside': 0, 'b_overlap': 0, 'c_core': 0, 'd_edge_label': 0, 'e_edge_overlap': 0, 'f_curve_crossings': 3}
+[ 3400.1s] restricted search did not solve; v3 checkpoint stands

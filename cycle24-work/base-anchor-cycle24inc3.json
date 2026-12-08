@@ -1,0 +1,36 @@
+{
+ "anchor_version": 1,
+ "model_file": "model/mathnet-model-v1.json",
+ "model_sha256": "72b4354c13095ccecc463bb3a7c304280e323e4645101e19946508b656400092",
+ "chain_tip_record_id": "MN-GP-000003",
+ "chain_tip_sha256": "3fa4ad582726901a1dc63de2bbc615feabe8046c4be309fcdba7681490c43956",
+ "chain_cumulative_sha256": "cd13487717c03f601eed60e6e2162dc6c7c2f6d8fb766727308e4db62be56afc",
+ "chain_length": 501,
+ "manifest_counts": {
+  "theorems": 40,
+  "proofs": 73,
+  "formal_proofs": 53,
+  "verification_runs": 54,
+  "sources": 113,
+  "dependencies": 95,
+  "contributors": 53,
+  "pathways": 4,
+  "concepts": 8,
+  "ai_agents": 5,
+  "guided_paths": 3
+ },
+ "prev_chain_tip_sha256": "3fa4ad582726901a1dc63de2bbc615feabe8046c4be309fcdba7681490c43956",
+ "prev_chain_cumulative_sha256": "c3b6663888077bc893f54c361b344cba2cdfd5c5d11d123d079c2ce92ced9d41",
+ "prev_chain_length": 427,
+ "tombstones_sha256": "3f7472b17ed6b2a126b620f2a385c752c673dcd3884312423954c8d50187b478",
+ "environment_sha256": "5ee5a5b5139ea88a42c29037d3485d8542339b38708680744e50d1ef3928f120",
+ "tombstone_count": 1,
+ "tombstone_hashes": [
+  "64ef62fe1cc5779b67b9c23605ceb4110d6adcd94ca72f96b8fbb1aaf3366424"
+ ],
+ "prev_tombstones_sha256": "3f7472b17ed6b2a126b620f2a385c752c673dcd3884312423954c8d50187b478",
+ "prev_environment_sha256": "c95f92f022a60fe9e7d328375dad63dacdbf3c70a2d69782e3108f1595c645e8",
+ "anchored_utc": "2026-12-08T06:09:32.593803+00:00",
+ "anchored_by": "MN-AGT-000001",
+ "anchor_reason": "Cycle 24 Increment 3 fix pass: Gemini verdict B1-B4 applied (Chebyshev T/S maths, Erdos steps, deep source URLs, Basel author + FTC statement); re-staged from v25 base, layout cache reused"
+}

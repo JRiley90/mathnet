@@ -1,0 +1,20 @@
+[   41.6s] warm20 descent pairs= 7
+[   44.5s] reconstruct round 1: pairs=6
+[   45.0s] reconstruct round 2: pairs=5
+[  481.2s] reconstruct round 3: pairs=4
+[  482.1s] pairs3 state pairs= 3 detail= [('bertrand', 'chebyshev-bounds', 'MN-DEP-000094', 'prime-number-theorem'), ('fta', 'c-prime', 'MN-DEP-000009', 'dirichlet-theorem'), ('sqrt-p', 'c-prime', 'MN-DEP-000057', 'c-div')]
+[  761.4s] full-single prime-number-theorem (40,-20): pairs -> 2
+[  761.4s] v5 round 1: pairs=2 detail=[('fta', 'c-prime', 'MN-DEP-000009', 'dirichlet-theorem'), ('sqrt-p', 'c-prime', 'MN-DEP-000057', 'c-div')]
+[ 1037.5s] full-single dirichlet-theorem (-40,-40): pairs -> 1
+[ 1037.5s] v5 round 2: pairs=1 detail=[('sqrt-p', 'c-prime', 'MN-DEP-000057', 'c-div')]
+[ 1323.4s] full-single c-div (-40,280): pairs -> 0
+[ 1323.4s] v5 round 3: pairs=0 detail=[]
+[ 1324.5s] emit hard= 0 {'a_outside': 0, 'b_overlap': 0, 'c_core': 0, 'd_edge_label': 0, 'e_edge_overlap': 0, 'f_curve_crossings': 0}
+[ 1326.6s] checkpoint written pairs= 0 h= 7032.0
+[ 1324.5s] SOLVED (v5) narrow hard=0 h= 7032.0
+[ 1324.5s] c-prime (395.1, 480.0)
+[ 1324.5s] chebyshev-bounds (175.0, 1550.0)
+[ 1324.5s] prime-number-theorem (215.0, 1651.0)
+[ 1324.5s] dirichlet-theorem (135.0, 2335.0)
+[ 1324.5s] harmonic (220.0, 6740.0)
+[ 1324.5s] c-div (120.0, 972.0)

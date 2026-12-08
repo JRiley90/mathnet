@@ -1,0 +1,28 @@
+layout before (40 theorems): {'desktop': 0, 'narrow': 0}
+layout canonical: skipped on resume (desktop checkpoint present)
+layout desktop checkpoint resume: hard= 0
+layout desktop checkpoint: hard= 0 {'a_outside': 0, 'b_overlap': 0, 'c_core': 0, 'd_edge_label': 0, 'e_edge_overlap': 0, 'f_curve_crossings': 0}
+layout narrow warm15: hard= 306 {'a_outside': 0, 'b_overlap': 284, 'c_core': 3, 'd_edge_label': 3, 'e_edge_overlap': 16, 'f_curve_crossings': 0}
+layout narrow warm20: hard= 7 {'a_outside': 0, 'b_overlap': 0, 'c_core': 0, 'd_edge_label': 0, 'e_edge_overlap': 0, 'f_curve_crossings': 7}
+layout narrow repair round 0.0: pairs=6
+layout narrow anneal: stall=6 best=6
+layout narrow repair round 0.1: pairs=6
+layout narrow repair emit: hard= 4 {'a_outside': 0, 'b_overlap': 0, 'c_core': 0, 'd_edge_label': 0, 'e_edge_overlap': 0, 'f_curve_crossings': 4}
+layout narrow anneal: stall=4 best=4
+layout narrow repair round 1.0: pairs=4
+layout narrow repair emit: hard= 4 {'a_outside': 0, 'b_overlap': 0, 'c_core': 0, 'd_edge_label': 0, 'e_edge_overlap': 0, 'f_curve_crossings': 4}
+layout narrow anneal: stall=4 best=4
+layout narrow repair round 2.0: pairs=4
+layout narrow repair emit: hard= 4 {'a_outside': 0, 'b_overlap': 0, 'c_core': 0, 'd_edge_label': 0, 'e_edge_overlap': 0, 'f_curve_crossings': 4}
+layout narrow anneal: stall=4 best=4
+layout narrow repair round 3.0: pairs=4
+layout narrow repair emit: hard= 4 {'a_outside': 0, 'b_overlap': 0, 'c_core': 0, 'd_edge_label': 0, 'e_edge_overlap': 0, 'f_curve_crossings': 4}
+layout narrow warm20 repaired: hard= 4 {'a_outside': 0, 'b_overlap': 0, 'c_core': 0, 'd_edge_label': 0, 'e_edge_overlap': 0, 'f_curve_crossings': 4}
+layout narrow warm10: hard= 410 {'a_outside': 0, 'b_overlap': 386, 'c_core': 0, 'd_edge_label': 13, 'e_edge_overlap': 11, 'f_curve_crossings': 0}
+layout narrow canon: hard= 40 {'a_outside': 0, 'b_overlap': 0, 'c_core': 0, 'd_edge_label': 0, 'e_edge_overlap': 0, 'f_curve_crossings': 40}
+layout narrow repair round 0.0: pairs=39
+layout narrow repair round 0.1: pairs=38
+layout narrow repair round 0.2: pairs=37
+layout narrow repair round 0.3: pairs=28
+layout narrow repair round 0.4: pairs=27
+layout narrow repair round 0.5: pairs=26

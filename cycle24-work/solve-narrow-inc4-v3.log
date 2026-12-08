@@ -1,0 +1,37 @@
+[    0.7s] start displacement= 47417446
+[    2.5s] beautify chebyshev-bounds -> (180.0, 6260.0) disp=46272646
+[    4.0s] beautify am-gm -> (317.0, 3252.0) disp=35754310
+[    6.4s] beautify c-induct -> (430.0, 3052.0) disp=34258390
+[   16.2s] beautify prime-number-theorem -> (195.0, 1560.0) disp=34255349
+[   17.6s] beautify bertrand -> (385.0, 3914.0) disp=34255237
+[   18.1s] pass 0: displacement=34255237 pairs=0
+[   32.1s] beautify c-induct -> (450.0, 3012.0) disp=34014517
+[   41.5s] beautify am-gm -> (332.0, 3262.0) disp=34012242
+[   44.7s] beautify bertrand -> (385.0, 3917.0) disp=34012179
+[   45.1s] pass 1: displacement=34012179 pairs=0
+[   61.2s] beautify c-induct -> (470.0, 2972.0) disp=33775459
+[   70.5s] beautify am-gm -> (343.25, 3269.5) disp=33774179
+[   73.7s] beautify bertrand -> (385.0, 3919.25) disp=33774144
+[   74.0s] pass 2: displacement=33774144 pairs=0
+[   91.9s] beautify c-induct -> (490.0, 2732.0) disp=32427824
+[  103.2s] beautify am-gm -> (351.6875, 3275.125) disp=32427104
+[  105.9s] pass 3: displacement=32427104 pairs=0
+[  125.4s] beautify c-induct -> (510.0, 2452.0) disp=31002864
+[  136.8s] beautify am-gm -> (358.015625, 3279.34375) disp=31002459
+[  139.5s] pass 4: displacement=31002459 pairs=0
+[  151.4s] beautify c-induct -> (505.0, 1851.0) disp=28473877
+[  163.0s] beautify am-gm -> (362.76171875, 3282.5078125) disp=28473649
+[  165.6s] pass 5: displacement=28473649 pairs=0
+[  181.9s] beautify c-induct -> (485.0, 1731.0) disp=28055129
+[  193.4s] beautify am-gm -> (366.3212890625, 3284.880859375) disp=28055001
+[  196.1s] pass 6: displacement=28055001 pairs=0
+[  214.7s] beautify c-induct -> (486.25, 1310.25) disp=26815776
+[  219.6s] beautify am-gm -> (368.990966796875, 3286.66064453125) disp=26815704
+[  222.3s] pass 7: displacement=26815704 pairs=0
+[  223.2s] emit hard= 0 {'a_outside': 0, 'b_overlap': 0, 'c_core': 0, 'd_edge_label': 0, 'e_edge_overlap': 0, 'f_curve_crossings': 0}
+[  225.3s] checkpoint written pairs= 0 h= 7032.0
+[  223.3s] BEAUTIFIED hard=0 displacement= 26815704
+[  223.3s] c-prime pos (80.0, 2180.0) ref (395.1, 480.0)
+[  223.3s] chebyshev-bounds pos (180.0, 6260.0) ref (175.0, 1550.0)
+[  223.3s] prime-number-theorem pos (195.0, 1560.0) ref (175, 1600.0)
+[  223.3s] dirichlet-theorem pos (175.0, 2375.0) ref (175, 2375.0)

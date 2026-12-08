@@ -1,0 +1,25 @@
+R32-1 (strip Wiener–Ikehara from the PNT record): CAUGHT (suite exit 1)
+    FAIL R28b proof route comparator data + badge honesty (Cycle 23) — MN-PRF-000074: route steps != model proof[] steps; WS-D routes checker failed: amard and de la Vallée Poussin's analytic proof (1896) — the main proof, in )
+    FAIL R32 Inc 4 honesty fragments + Banzai cut-out (Cycle 24 Inc 4) — MN-THM-000041: honesty fragment 'Wiener–Ikehara' absent
+R32-2 (strip gcd(a, q) = 1 from the Dirichlet record): CAUGHT (suite exit 1)
+    FAIL R28b proof route comparator data + badge honesty (Cycle 23) — MN-PRF-000076: route steps != model proof[] steps; MN-PRF-000077: route steps != model proof[] steps; WS-D routes checker failed: pping the coprimality hypothesis: if gcd(a, q) = d > 1, every n ≡ a [MOD q] )
+    FAIL R32 Inc 4 honesty fragments + Banzai cut-out (Cycle 24 Inc 4) — MN-THM-000042: honesty fragment 'gcd(a, q) = 1' absent
+R32-3 (reintroduce the retired white-box avatar b64 head): CAUGHT (suite exit 1)
+    FAIL R32 Inc 4 honesty fragments + Banzai cut-out (Cycle 24 Inc 4) — retired white-box avatar webp base64 present; data:image/webp present in HTML
+R32-4 (add border-radius to the .banzai-avatar rule): CAUGHT (suite exit 1)
+    FAIL R32 Inc 4 honesty fragments + Banzai cut-out (Cycle 24 Inc 4) — .banzai-avatar rule carries border-radius (box frame); .banzai-avatar rule carries a border (box frame)
+R32-5 (strip strengthening from the Dirichlet record): CAUGHT (suite exit 1)
+    FAIL R28b proof route comparator data + badge honesty (Cycle 23) — WS-D routes checker failed: FAIL: 1 contract violation(s):
+    FAIL R32 Inc 4 honesty fragments + Banzai cut-out (Cycle 24 Inc 4) — MN-THM-000042: honesty fragment 'strengthening' absent
+R32-6 (strip do not suffice from the PNT record): CAUGHT (suite exit 1)
+    FAIL R28b proof route comparator data + badge honesty (Cycle 23) — MN-PRF-000074: route steps != model proof[] steps; WS-D routes checker failed: FAIL: 1 contract violation(s):
+    FAIL R32 Inc 4 honesty fragments + Banzai cut-out (Cycle 24 Inc 4) — MN-THM-000041: honesty fragment 'do not suffice' absent
+R23-1 (remove the pnt synonym): CAUGHT (suite exit 1)
+    FAIL R23 query engine catalogue + Node suites + queue embed + Inc 3 derived resolution (Cycle 24 Inc 3) — query "pnt" -> null expected prime-number-theorem
+R23-2 (remove the pnt in ap synonym): CAUGHT (suite exit 1)
+    FAIL R23 query engine catalogue + Node suites + queue embed + Inc 3 derived resolution (Cycle 24 Inc 3) — query "pnt in ap" -> prime-number-theorem expected dirichlet-theorem
+R28c-1 (mutate the L(s, χ) glossary example text): CAUGHT (suite exit 1)
+    FAIL R28c Beginner's Guide Learn: symbol coverage, example occurrence, links, truth bar (Cycle 23) — glossary 'L(s, χ)': example 'L(s, χ)qqq' does not occur in MN-THM-000042 model text
+R28c-2 (mutate the ~[atTop] glossary example text): CAUGHT (suite exit 1)
+    FAIL R28c Beginner's Guide Learn: symbol coverage, example occurrence, links, truth bar (Cycle 23) — glossary '~[atTop]': example 'π(⌊x⌋₊) ~[atTop] x / log xqqq' does not occur in MN-THM-000041 model text
+Inc 4 break-proofs: 10/10 caught

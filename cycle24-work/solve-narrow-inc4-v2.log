@@ -1,0 +1,9 @@
+[    1.0s] start pairs= 4 detail= [('bertrand', 'chebyshev-bounds', 'MN-DEP-000094', 'prime-number-theorem'), ('fta', 'c-prime', 'MN-DEP-000009', 'dirichlet-theorem'), ('sqrt-p', 'c-prime', 'MN-DEP-000057', 'c-div'), ('wilson', 'c-prime', 'MN-DEP-000026', 'harmonic')]
+[  510.6s] teleport c-prime: pairs -> 1 at (80.0, 2180.0)
+[  512.7s] checkpoint written pairs= 1 h= 7032.0
+[  531.3s] teleport chebyshev-bounds: pairs -> 0 at (180.0, 6380.0)
+[  533.3s] checkpoint written pairs= 0 h= 7032.0
+[  531.3s] v2 round 1: pairs=0 detail=[]
+[  532.2s] emit hard= 0 {'a_outside': 0, 'b_overlap': 0, 'c_core': 0, 'd_edge_label': 0, 'e_edge_overlap': 0, 'f_curve_crossings': 0}
+[  534.3s] checkpoint written pairs= 0 h= 7032.0
+[  532.2s] SOLVED narrow hard=0 h= 7032.0
