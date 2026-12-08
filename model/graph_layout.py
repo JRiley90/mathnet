@@ -1244,6 +1244,20 @@ def _narrow_once(model, labels, depths, kinds):
             pos[t["legacy_id"]] = (N_COL_X[c], y)
             max_y = max(max_y, y)
     h = max_y + m["thm_box"][1] + N_BOTTOM_MARGIN
+    # A title wider than its column allowance would put the
+    # label box outside the stage (Cycle 24 Inc 3: the
+    # prime-reciprocals title at x=175 starts at -1.75).
+    # Nudge x so every label box stays inside [0, N_W].
+    for nid in list(pos):
+        _x, _y = pos[nid]
+        _b = combined_box(nid, _x, _y, kinds[nid], labels, m)
+        _dx = 0.0
+        if _b[0] < 0:
+            _dx = -_b[0]
+        elif _b[2] > N_W:
+            _dx = N_W - _b[2]
+        if _dx:
+            pos[nid] = (_x + _dx, _y)
     edges = model_edges(model, narrow=True)
     placed = place_edge_labels(edges, pos, kinds, labels, m, N_W, h)
     return _emit(pos, kinds, edges, placed, N_W, h, "narrow")

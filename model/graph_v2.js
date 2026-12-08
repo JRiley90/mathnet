@@ -580,6 +580,44 @@ function aggregatedEdges(edges, pos, nodesMeta, visibleSet,
   return Object.keys(byKey).sort().map(function(k){ return byKey[k]; });
 }
 
+/* Cycle 24 Increment 3 (app-review Proposal 4, MN-BL-19):
+   concept-link hierarchy for the 40-node graph. A bundle is
+   a concept bundle when every recorded edge in it points at
+   a concept node (theorem -> concept). Concept edges paint
+   at alpha 0.30, theorem -> theorem edges at 0.62 (plain)
+   or 0.35 (aggregated pill bundles, already de-emphasised).
+   The Concept-links toggle (default ON, so load-time
+   geometry is the full graph) removes concept nodes, their
+   edges and their labels from the drawn set. Pure helpers
+   so the Node suite pins the exact alphas. */
+function isConceptNode(id, nodesMeta){
+  var meta = (nodesMeta || {})[id];
+  return !!meta && meta.kind === 'concept';
+}
+function bundleIsConcept(bundle, nodesMeta){
+  var refs = (bundle && bundle.refs) || [];
+  if (!refs.length) return false;
+  return refs.every(function(e){ return isConceptNode(e.to, nodesMeta); });
+}
+function conceptEdgeAlpha(isConcept, aggregated){
+  if (isConcept) return 0.30;
+  return aggregated ? 0.35 : 0.62;
+}
+function withoutConcepts(bundles, nodesMeta){
+  return (bundles || []).filter(function(b){
+    return !bundleIsConcept(b, nodesMeta) &&
+      !isConceptNode(b.fromKey, nodesMeta) &&
+      !isConceptNode(b.toKey, nodesMeta);
+  });
+}
+function drawnSetWithoutConcepts(drawnSet, nodesMeta){
+  var out = {};
+  Object.keys(drawnSet || {}).forEach(function(id){
+    if (!isConceptNode(id, nodesMeta)) out[id] = true;
+  });
+  return out;
+}
+
 /* Fields whose pill contains at least one chain member
    (selected + cones), for pill chain-highlighting. */
 function chainPillFields(pills, chainIdSet){
@@ -792,7 +830,11 @@ var PURE = { bezierPoint: bezierPoint, bezierDistance: bezierDistance,
   pillRect: pillRect, hitTestPill: hitTestPill,
   pillFocusHighlight: pillFocusHighlight,
   edgeEndpoints: edgeEndpoints, aggregatedEdges: aggregatedEdges,
-  chainPillFields: chainPillFields, drawnBox: drawnBox };
+  chainPillFields: chainPillFields, drawnBox: drawnBox,
+  isConceptNode: isConceptNode, bundleIsConcept: bundleIsConcept,
+  conceptEdgeAlpha: conceptEdgeAlpha,
+  withoutConcepts: withoutConcepts,
+  drawnSetWithoutConcepts: drawnSetWithoutConcepts };
 if (typeof module !== 'undefined' && module.exports){
   module.exports = PURE;
   return; /* Node: pure functions only, no DOM wiring */
@@ -824,6 +866,10 @@ var visibleSet = null;   /* null = all visible */
    Default {} = all expanded, so geometry/behaviour at the
    current theorem count is unchanged until a user collapses. */
 var collapsedFields = {};
+/* Cycle 24 Increment 3 (Proposal 4): concept links shown by
+   default; the toolbar toggle hides concept nodes, edges and
+   labels so the theorem DAG reads cleanly at 40+ nodes. */
+var showConcepts = true;
 var hoverPillField = null, focusPillField = null;
 var clustersEl = null, chipBtns = {}, allBtns = {};
 /* Cycle 23 dependency knockout: the simulated-removed node
@@ -923,7 +969,13 @@ function theme(){
 }
 
 function nodeVisible(id){ return !visibleSet || !!visibleSet[id]; }
-function edgeVisible(e){ return nodeVisible(e.from) && nodeVisible(e.to); }
+function edgeVisible(e){
+  if (!nodeVisible(e.from) || !nodeVisible(e.to)) return false;
+  /* Concept links off: concept edges (and their labels and
+     hit targets) leave with their nodes. */
+  if (!showConcepts && isConceptNode(e.to, NODES)) return false;
+  return true;
+}
 /* Cluster-aware drawn state (Cycle 22). nodeVisible stays the
    filter/search test; nodeDrawn additionally hides collapsed
    theorems behind their pill. */
@@ -934,7 +986,20 @@ function currentPills(){
   return clusterPills(pos, NODES, visibleSet, collapsedFields);
 }
 function currentDrawnSet(){
-  return drawVisibleSet(pos, NODES, visibleSet, collapsedFields);
+  var set = drawVisibleSet(pos, NODES, visibleSet, collapsedFields);
+  return showConcepts ? set : drawnSetWithoutConcepts(set, NODES);
+}
+function setShowConcepts(on){
+  showConcepts = !!on;
+  if (!showConcepts) {
+    if (selectedId && isConceptNode(selectedId, NODES)) selectedId = null;
+    if (hoverId && isConceptNode(hoverId, NODES)) hoverId = null;
+    if (knockoutId && isConceptNode(knockoutId, NODES)) knockoutId = null;
+  }
+  /* Drawn counts changed: refresh through applyVisibility,
+     the single counter-refresh path (R27 contract), keeping
+     the current filter set. */
+  applyVisibility(visibleSet ? Object.keys(visibleSet) : null);
 }
 function clusterHiddenCountNow(){
   return clusterHiddenCount(pos, NODES, visibleSet, collapsedFields);
@@ -1026,6 +1091,7 @@ function draw(){
   var drawnSet = currentDrawnSet();
   var bundles = aggregatedEdges(EDGES, pos, NODES, visibleSet,
                                 collapsedFields);
+  if (!showConcepts) bundles = withoutConcepts(bundles, NODES);
   var aggKeys = {};
   bundles.forEach(function(b){
     if (b.aggregated) b.refs.forEach(function(e){
@@ -1099,13 +1165,19 @@ function draw(){
       ctx.lineWidth = (b.aggregated ? 1.6 : 1.3) / view.k * fitK;
     } else if (koClass === 'normal'){
       ctx.strokeStyle = th.line;
-      ctx.globalAlpha = b.aggregated ? 0.35 : 0.55;
+      ctx.globalAlpha = conceptEdgeAlpha(
+        bundleIsConcept(b, NODES), b.aggregated);
       ctx.lineWidth = (b.aggregated ? 1.6 : 1.3) / view.k * fitK;
     } else {
       ctx.strokeStyle = inChain ? th.cyan : th.line;
+      /* Proposal 4 hierarchy: concept edges 0.30, theorem
+         edges 0.62 (aggregated 0.35); chain state still
+         brightens/dims on top. */
       ctx.globalAlpha = b.aggregated
-        ? (sets ? (inChain ? 0.9 : 0.15) : 0.35)
-        : (dim ? 0.18 : (inChain ? 0.95 : 0.55));
+        ? (sets ? (inChain ? 0.9 : 0.15)
+                : conceptEdgeAlpha(bundleIsConcept(b, NODES), true))
+        : (dim ? 0.18 : (inChain ? 0.95
+                : conceptEdgeAlpha(bundleIsConcept(b, NODES), false)));
       ctx.lineWidth = (inChain ? 2.2 : (b.aggregated ? 1.6 : 1.3)) /
         view.k * fitK;
     }
@@ -1801,6 +1873,10 @@ function buildMirror(){
   var firstBtnByField = {};
   mirrorEntries(pos, NODES, visibleSet, collapsedFields)
     .forEach(function(en){
+      /* Concept links off: concepts leave the keyboard list
+         with the canvas. */
+      if (!showConcepts && en.kind === 'node' &&
+          isConceptNode(en.id, NODES)) return;
       var btn = document.createElement('button');
       btn.type = 'button';
       if (en.kind === 'pill'){
@@ -2209,6 +2285,8 @@ window.MathnetGraph = { init: init, redraw: draw, zoomBy: zoomBy,
   setAllFieldsCollapsed: setAllFieldsCollapsed,
   setKnockout: setKnockout, clearKnockout: clearKnockout,
   getKnockout: getKnockout,
+  /* Cycle 24 Increment 3 (Proposal 4): concept-link toggle. */
+  setShowConcepts: setShowConcepts,
   clusterHiddenCount: clusterHiddenCountNow,
   clusterSummary: clusterSummaryNow,
   pure: PURE };

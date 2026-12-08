@@ -693,6 +693,88 @@ GLOSSARY = [
      "convention_note": "",
      "example": {"text": "Λ(n)", "theorem_id": "MN-THM-000032",
                  "occurrence": "model"}},
+    {"category": "D", "symbol": "θ(x)", "key": "θ(x)",
+     "also_covers": ["Chebyshev.theta"],
+     "name": "Chebyshev theta function",
+     "read_aloud": "theta of x",
+     "meaning": "θ(x) adds up log p over every prime p ≤ x: "
+                "θ(x) = Σ_{p≤x} log p. It weighs the primes "
+                "logarithmically, so θ(x) ≈ x says the primes "
+                "up to x carry total logarithmic weight x. Not "
+                "the angle θ — same letter, different job; the "
+                "(x) and the prime sum give it away. Lean "
+                "writes Chebyshev.theta, notation θ.",
+     "convention_note": "",
+     "example": {"text": "θ(x)", "theorem_id": "MN-THM-000039",
+                 "occurrence": "model"}},
+    {"category": "D", "symbol": "ψ(x)", "key": "ψ",
+     "also_covers": ["Chebyshev.psi"],
+     "name": "Chebyshev psi function",
+     "read_aloud": "psi of x",
+     "meaning": "ψ(x) adds up Λ(n) over every n ≤ x: "
+                "ψ(x) = Σ_{n≤x} Λ(n), so prime powers count "
+                "too (ψ(x) − θ(x) is exactly the prime-square, "
+                "prime-cube, … contribution). e^{ψ(x)} is "
+                "lcm(1, …, ⌊x⌋). Lean writes Chebyshev.psi, "
+                "notation ψ.",
+     "convention_note": "",
+     "example": {"text": "ψ(x)", "theorem_id": "MN-THM-000039",
+                 "occurrence": "model"}},
+    {"category": "D", "symbol": "π(x)", "key": "π(x)",
+     "also_covers": ["Nat.primeCounting"],
+     "name": "Prime-counting function",
+     "read_aloud": "pi of x",
+     "meaning": "π(x) counts the primes up to x: π(10) = 4 "
+                "(2, 3, 5, 7). It is NOT the circle constant "
+                "π ≈ 3.14159… — the (x) marks it as a counting "
+                "function of x, and the two never appear in "
+                "the same breath without the context making "
+                "the meaning plain. Lean writes "
+                "Nat.primeCounting, notation π.",
+     "convention_note": "",
+     "example": {"text": "π(x)", "theorem_id": "MN-THM-000039",
+                 "occurrence": "model"}},
+    {"category": "D", "symbol": "∏′", "key": "∏′",
+     "also_covers": ["tprod"],
+     "name": "Infinite product",
+     "read_aloud": "the product over all …",
+     "meaning": "∏′ multiplies infinitely many factors: "
+                "∏′_p (1 − p^{−s})^{−1} is the limit of the "
+                "finite products over primes p ≤ N as N grows. "
+                "The prime mark (′) is the tell that the "
+                "product is infinite. Lean writes tprod, "
+                "notation ∏′.",
+     "convention_note": "",
+     "example": {"text": "∏′", "theorem_id": "MN-THM-000036",
+                 "occurrence": "model"}},
+    {"category": "E", "symbol": "HasSum", "key": "HasSum",
+     "also_covers": [],
+     "name": "HasSum (Lean)",
+     "read_aloud": "has sum",
+     "meaning": "HasSum f a means the infinite sum of f's "
+                "terms converges to a: the partial sums over "
+                "ever larger finite sets settle on a. It is "
+                "the exact Lean form of Σ f = a, strong "
+                "enough to name the value, not just claim "
+                "convergence (that weaker claim is Summable).",
+     "convention_note": "",
+     "example": {"text": "HasSum (fun n : ℕ => (1 : ℝ) / (n : ℝ) ^ 2)",
+                 "theorem_id": "MN-THM-000037",
+                 "occurrence": "model"}},
+    {"category": "E", "symbol": "HasProd", "key": "HasProd",
+     "also_covers": [],
+     "name": "HasProd (Lean)",
+     "read_aloud": "has product",
+     "meaning": "HasProd f a means the infinite product of "
+                "f's factors converges to a: the finite "
+                "partial products settle on a. The product "
+                "analogue of HasSum — Euler's product is "
+                "HasProd (fun p ↦ (1 − p^{−s})^{−1}) (ζ s) "
+                "for Re s > 1.",
+     "convention_note": "",
+     "example": {"text": "HasProd (fun p : Nat.Primes ↦ (1 - (p : ℂ) ^ (-s))⁻¹)",
+                 "theorem_id": "MN-THM-000036",
+                 "occurrence": "model"}},
     {"category": "E", "symbol": "Re(s)", "key": "Re(",
      "also_covers": ["s.re"],
      "name": "Real part of a complex number",
@@ -901,7 +983,11 @@ GLOSSARY = [
      "meaning": "∫_1^{k+1} dx/x is the area under the curve y = 1/x "
                 "from 1 to k+1. That area equals ln(k+1), the "
                 "natural logarithm. The harmonic series beats this "
-                "area, so its sums outgrow ln(k+1) and diverge.",
+                "area, so its sums outgrow ln(k+1) and diverge. "
+                "The interval form ∫ x in a..b, f x is the signed "
+                "area under f between a and b — the accumulation "
+                "the Fundamental Theorem of Calculus "
+                "differentiates and evaluates.",
      "convention_note": "",
      "example": {"text": "∫_1^{k+1} dx/x = ln(k+1)",
                  "theorem_id": "MN-THM-000014", "occurrence": "model"}},
@@ -1808,12 +1894,15 @@ EVIDENCE_GUIDE = [
      "documented common misconceptions and a clickable logical "
      "ancestry."),
     ("L3", "Machine formal verification (Lean)", "25 pts",
-     "Type-checked locally in Lean 4 against the pinned Mathlib "
-     "library (or Lean core) with the latest verification run "
-     "passing and no sorry placeholders. Axioms are restricted "
-     "to the standard set {propext, Classical.choice, "
-     "Quot.sound} — many proofs use a subset, and a few (Cantor, "
-     "Well-Ordering) use none at all."),
+     "Verified in Lean 4 with no sorry placeholders and "
+     "standard axioms only: {propext, Classical.choice, "
+     "Quot.sound} (or a subset; Cantor and Well-Ordering use "
+     "none at all). Most theorems are type-checked locally "
+     "against the pinned Mathlib library (or Lean core); "
+     "community-certified landmarks (such as "
+     "[[LANDMARK_EXAMPLES]]) are verified externally by "
+     "independent multi-kernel replays and statement "
+     "comparators rather than replayed locally by MATHNET."),
     ("L4", "Independent re-verification", "20 pts",
      "Re-verified by an independent external party (a signed "
      "replay attestation) or a second proof assistant. A second "
@@ -1889,13 +1978,15 @@ ASK_GUIDE = [
      "text": "Lean 4 is a computer proof assistant that checks "
              "every logical step down to the axioms. “View in "
              "Lean (pinned source)” opens the exact GitHub file "
-             "and line MATHNET verified against; “Mathlib "
-             "documentation (online)” (or “Lean core "
-             "documentation (online)”) opens the live online "
-             "docs for convenience. The Formal tab also states "
-             "the verification boundary: type-checked locally "
-             "against the pinned pre-built library cache, "
-             "upstream proofs not recompiled from source.",
+             "and line MATHNET pins; “Mathlib documentation "
+             "(online)” (or “Lean core documentation "
+             "(online)”) opens the live online docs where "
+             "available (Mathlib Wanted statements have no docs "
+             "page). For locally checked proofs, the Formal tab "
+             "states the local cache boundary; for "
+             "community-certified landmarks, it links the "
+             "external proof repository and records the "
+             "certifying parties and kernels.",
      "see": []},
     {"label": "Research Lab vs Established",
      "text": "The Research Lab (Unrefereed) tab holds "
@@ -1956,7 +2047,26 @@ def _fill_tokens(text, stats):
 
     Cycle 23 Fix F9 (Gemini verdict): the partial-L4 branch
     names all three community-certified landmarks (RH, FLT,
-    Poincaré), not RH alone."""
+    Poincaré), not RH alone.
+
+    Cycle 24 Increment 3 (Gemini app-review Proposal 1): the
+    landmark names and ids are derived from
+    stats["community_landmarks"] — never hardcoded — so a
+    future landmark admission updates the guide by itself.
+    [[LANDMARK_EXAMPLES]] renders the titles as a "such as"
+    list for the L3 row."""
+    landmarks = stats.get("community_landmarks") or [
+        ("MN-THM-000032", "Riemann Hypothesis"),
+        ("MN-THM-000033", "Fermat's Last Theorem"),
+        ("MN-THM-000034", "3D Poincaré Conjecture")]
+    lm_names = ", ".join("%s (%s)" % (title, mid)
+                         for mid, title in landmarks)
+    _titles = [title for _mid, title in landmarks]
+    if len(_titles) > 1:
+        lm_examples = (", ".join(_titles[:-1]) + ", and "
+                       + _titles[-1])
+    else:
+        lm_examples = _titles[0] if _titles else "the landmarks"
     theorem_count = stats.get("theorem_count")
     l4_absent = stats.get("l4_absent")
     l4_present = stats.get("l4_present")
@@ -1979,16 +2089,15 @@ def _fill_tokens(text, stats):
                   "of %s theorems while independent external "
                   "replay is awaited for those records. The %s "
                   "community-certified landmark exception(s) "
-                  "(Riemann Hypothesis MN-THM-000032, Fermat's "
-                  "Last Theorem MN-THM-000033, and the 3D "
-                  "Poincaré Conjecture MN-THM-000034) carry "
+                  "(%s) carry "
                   "independent machine re-verification by "
                   "external parties — machine re-verification, "
                   "not a human reading of the formalisations "
                   "(independent human reviews in L6 remain 0). "
                   "This is why we do not label the collection "
                   "“human checked” yet."
-                  % (l4_absent, theorem_count, l4_present))
+                  % (l4_absent, theorem_count, l4_present,
+                     lm_names))
     else:
         l4 = ("Honest status: each theorem's Evidence tab shows "
               "its own L4 state; until independent replay lands, "
@@ -2008,7 +2117,8 @@ def _fill_tokens(text, stats):
         est = "Each Evidence tab shows its theorem's gate verdict."
     return (text.replace("[[L4_STATUS]]", l4)
                 .replace("[[LAB_COUNT]]", lab)
-                .replace("[[ESTABLISHED_PHRASE]]", est))
+                .replace("[[ESTABLISHED_PHRASE]]", est)
+                .replace("[[LANDMARK_EXAMPLES]]", lm_examples))
 
 
 def _see_links(link_fn, see):

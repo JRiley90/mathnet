@@ -268,6 +268,19 @@ function applyFilters() {
   if (el) el.addEventListener('change', applyFilters);
 });
 
+/* Cycle 24 Increment 3 (app-review Proposal 4): Concept
+ * links toggle — checked by default so the graph loads with
+ * the full geometry; unchecking hides concept nodes, edges
+ * and labels via MathnetGraph.setShowConcepts. */
+var _toggleConcepts = document.getElementById('toggle-concepts');
+if (_toggleConcepts) {
+  _toggleConcepts.addEventListener('change', function () {
+    if (window.MathnetGraph &&
+        typeof MathnetGraph.setShowConcepts === 'function')
+      MathnetGraph.setShowConcepts(_toggleConcepts.checked);
+  });
+}
+
 var _searchEl = document.getElementById('graph-search');
 if (_searchEl) {
   /* Typing filters live: non-matches hide (mirror + counter
