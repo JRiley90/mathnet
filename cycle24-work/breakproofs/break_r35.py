@@ -28,6 +28,17 @@ catch — Jake's 2:51pm sweep + Gemini 100x Step 1 boot):
   R35-16 detail chips all open Cantor (wrong record).
   R35-17 remove the boot theme-token assertion.
   R35-18 remove the boot failure banner.
+Fix pass 2 (live check 8 Dec 6:02pm — four defects):
+  R35-19 reintroduce zoomed touch-action:none trap.
+  R35-20 neuter the scrollIntent guard (vertical touch
+         pans the graph again).
+  R35-21 disable the anchor-aware router branch.
+  R35-22 status bar wraps again at phone width (drop the
+         one-line collapse).
+  R35-23 light rain alpha back to 0.035.
+  R35-24 remove showView's atmosphere kick.
+  R35-25 dark --bg token swapped to the light value
+         (dark-mode capture must catch it).
 """
 import re
 import subprocess
@@ -118,6 +129,33 @@ HTML_MUTATIONS = [
     ("R35-18", "R35", "remove boot failure banner",
      lambda h: h.replace('banner.id = "boot-banner";',
                          'banner.id = "boot-banner-x";', 1)),
+    ("R35-19", "R35", "reintroduce zoomed touch trap",
+     lambda h: h.replace(
+         ".graph-stage.graph-moving{touch-action:none",
+         ".graph-stage.graph-zoomed{touch-action:none}\n"
+         ".graph-stage.graph-moving{touch-action:none", 1)),
+    ("R35-20", "R35", "neuter scrollIntent guard",
+     lambda h: h.replace(
+         "return Math.abs(dy) > 6 && Math.abs(dy) > Math.abs(dx);",
+         "return false;", 1)),
+    ("R35-21", "R35", "disable anchor-aware router",
+     lambda h: h.replace(
+         "var anchorEl = aid ? document.getElementById(aid) : null;",
+         "var anchorEl = null;", 1)),
+    ("R35-22", "R35", "status wraps at phone width",
+     lambda h: h.replace(
+         ".status-inner{flex-wrap:nowrap;overflow-x:auto",
+         ".status-inner{flex-wrap:wrap;overflow-x:visible", 1)),
+    ("R35-23", "R35", "light rain alpha back to 0.035",
+     lambda h: h.replace(
+         'rainGlyph: "rgba(14,111,69,0.06)"',
+         'rainGlyph: "rgba(14,111,69,0.035)"', 1)),
+    ("R35-24", "R35", "remove showView atmosphere kick",
+     lambda h: h.replace(
+         'if (name === "universe" && window.MathnetGraph){',
+         'if (false){', 1)),
+    ("R35-25", "R35", "dark --bg swapped to light value",
+     lambda h: h.replace("--bg:#030807;", "--bg:#F4F7F6;", 1)),
 ]
 
 results = []

@@ -61,11 +61,14 @@ def main():
     markers = {
         "model/cycle20.css": ["#030807", "#38E8F0",
                               "prefers-reduced-motion:reduce",
-                              ".ev-pip.lean", ".wow-chip"],
+                              ".ev-pip.lean", ".wow-chip",
+                              ".graph-stage.graph-moving",
+                              "scroll-margin-top:104px"],
         "model/graph_v2.js": ["CANVAS_THEME", "RAIN_SYMBOLS",
                               "evidenceArcSegments",
                               "atmoShouldRun", "paintStep0",
-                              "getHaloStamp"],
+                              "getHaloStamp", "scrollIntent",
+                              "setMoveMode"],
         "model/prefs_v28.js": ["mathnet_prefs_v1",
                                "sanitizePrefs"],
         "model/detail_v20.js": ["evPipsHTML", "math-statement"],
@@ -73,6 +76,8 @@ def main():
                               "MATHNET_BOOT.register(\"data\""],
         "model/build_prototype.py": ["THEME-WOW-STRIP",
                                      "C24-LAYER-META-EARLY",
+                                     "C24F2-ANCHOR-ROUTER",
+                                     "C24F2-SHOWVIEW-KICK",
                                      "generated-prototype-v28.html"],
     }
     for rel, frags in markers.items():

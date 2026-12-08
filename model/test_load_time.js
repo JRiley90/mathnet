@@ -362,7 +362,9 @@ function makeElement(doc, tag) {
   el.blur = () => { doc._dispatch(el, { type: "blur" }); };
   el.select = () => {};
   el.setSelectionRange = () => {};
-  el.scrollIntoView = () => {};
+  el.scrollIntoView = () => {
+    el._scrolledIntoView = (el._scrolledIntoView || 0) + 1;
+  };
   el.scrollTo = () => {};
   el.setPointerCapture = () => {};
   el.releasePointerCapture = () => {};
@@ -403,7 +405,12 @@ function makeDocument() {
       let node = target;
       const path = [];
       while (node) { path.push(node); node = node.parentNode; }
-      path.push(doc);
+      // A real event path contains the document once; when
+      // the target IS the document (DOMContentLoaded), the
+      // loop above already pushed it — pushing again would
+      // double-fire every document listener (fix pass 2:
+      // double-wired graph init toggled Move mode twice).
+      if (path[path.length - 1] !== doc) path.push(doc);
       for (const n of path) {
         ev.currentTarget = n;
         const fns = (n.listeners && n.listeners[ev.type]) || [];
@@ -793,6 +800,40 @@ async function main() {
   if (themeBtn) themeBtn.click();
   page.pumpFrames(3);
 
+  // Dark-mode capture (fix pass 2): the 6:02pm live check
+  // could not observe dark mode. Assert the executed dark
+  // state: Obsidian tokens resolve, the graph paints, the
+  // counter and Banzai cut-out are present; then the light
+  // tokens; then restore the starting theme.
+  {
+    const cs = () => sandbox.getComputedStyle(doc.documentElement);
+    const tok = n => cs().getPropertyValue(n);
+    let guard = 0;
+    while (doc.documentElement.getAttribute("data-theme") !== "dark" &&
+           themeBtn && guard++ < 3) { themeBtn.click(); page.pumpFrames(2); }
+    const drawsDark0 = page.drawCalls();
+    page.pumpFrames(10);
+    const darkOk = doc.documentElement.getAttribute("data-theme") === "dark" &&
+      tok("--bg") === "#030807" && tok("--cyan") === "#38E8F0" &&
+      tok("--phosphor") === "#34F59A" &&
+      page.drawCalls() > drawsDark0 &&
+      doc.querySelectorAll(".banzai-avatar").length >= 1 &&
+      (byId("view-universe") || { textContent: "" }).textContent
+        .includes("Established");
+    check("dark-mode-capture", darkOk,
+      `theme=${doc.documentElement.getAttribute("data-theme")} bg=${tok("--bg")} cyan=${tok("--cyan")} phosphor=${tok("--phosphor")} draws ${drawsDark0}->${page.drawCalls()} banzai=${doc.querySelectorAll(".banzai-avatar").length}`);
+    guard = 0;
+    while (doc.documentElement.getAttribute("data-theme") !== "light" &&
+           themeBtn && guard++ < 3) { themeBtn.click(); page.pumpFrames(2); }
+    check("light-mode-capture",
+      doc.documentElement.getAttribute("data-theme") === "light" &&
+      tok("--bg") === "#F4F7F6" && tok("--cyan") === "#096573",
+      `theme=${doc.documentElement.getAttribute("data-theme")} bg=${tok("--bg")} cyan=${tok("--cyan")}`);
+    guard = 0;
+    while (doc.documentElement.getAttribute("data-theme") !== themeBefore &&
+           themeBtn && guard++ < 3) { themeBtn.click(); page.pumpFrames(2); }
+  }
+
   // Atmosphere + concept toggles.
   const atmoBox = byId("toggle-atmosphere");
   if (atmoBox) { atmoBox.checked = false; page.fire(atmoBox, "change"); }
@@ -1147,8 +1188,14 @@ async function main() {
   check("atmosphere-zero-spin-deferred", page.pendingRaf() === 0,
     `pending rAF while deferred=${page.pendingRaf()}`);
   const drawsWhenDeferred = page.drawCalls();
-  if (universeTab) universeTab.click();
+  // Fix pass 2: showView('universe') itself must re-kick the
+  // atmosphere (explicit kickAtmo), before any observer
+  // fires. Stage rect is restored first (activation lays the
+  // stage out synchronously in a real browser).
   if (stage) stage._rect = { width: 1000, height: 600, left: 0, top: 0, right: 1000, bottom: 600, x: 0, y: 0 };
+  if (universeTab) universeTab.click();
+  check("showview-kicks-atmosphere", page.pendingRaf() > 0,
+    `pendingRaf right after universe tab click=${page.pendingRaf()}`);
   page.fireObservers();
   page.pumpFrames(15);
   check("atmosphere-resumes",
@@ -1179,6 +1226,86 @@ async function main() {
     scrollDetail = `draws after cancel=${drawsAfterCancel} after stray move=${page.drawCalls()} errors=${page.pageerrors.slice(errB).join(" | ")}`;
   }
   check("phone-scroll-gesture-safe", scrollOk, scrollDetail);
+
+  // Zoomed-state scroll escape (fix pass 2): with the graph
+  // zoomed, a vertical one-finger touch drag starting on the
+  // canvas must NOT pan/drag the graph (the page scroll owns
+  // it); a horizontal drag still pans; pinch still zooms;
+  // the Move-graph toggle captures touch for full pan.
+  if (canvas && stage) {
+    // The every-control sweep above clicks graph-move too;
+    // pin the starting state explicitly (page-scroll-first).
+    sandbox.MathnetGraph.setMoveMode(false);
+    if (byId("zoom-in")) byId("zoom-in").click();
+    page.pumpFrames(5);
+    const zoomedNow = stage.classList.contains("graph-zoomed");
+    const errZ = page.pageerrors.length;
+    // Pan/drag draws are synchronous in the pointer
+    // handlers, so measure them without pumping frames:
+    // a still-running camera animation would otherwise
+    // pollute the counts. settle() drains animations and
+    // queued redraws before each measurement.
+    const touchDrag = (id, x0, y0, x1, y1) => {
+      page.fire(canvas, "pointerdown", { pointerId: id, clientX: x0, clientY: y0, pointerType: "touch", buttons: 1 });
+      page.fire(canvas, "pointermove", { pointerId: id, clientX: (x0 + x1) / 2, clientY: (y0 + y1) / 2, pointerType: "touch", buttons: 1 });
+      page.fire(canvas, "pointermove", { pointerId: id, clientX: x1, clientY: y1, pointerType: "touch", buttons: 1 });
+      page.fire(canvas, "pointerup", { pointerId: id, clientX: x1, clientY: y1, pointerType: "touch", buttons: 0 });
+    };
+    const settle = () => {
+      for (let i = 0; i < 90 && page.pendingRaf() > 0; i++) {
+        page.pumpFrames(1);
+      }
+    };
+    settle();
+    let d0 = page.drawCalls();
+    touchDrag(21, 300, 400, 304, 160); // vertical: page scroll owns it
+    const vertDraws = page.drawCalls() - d0;
+    settle();
+    d0 = page.drawCalls();
+    touchDrag(22, 300, 300, 520, 306); // horizontal: graph pans
+    const horizDraws = page.drawCalls() - d0;
+    check("zoomed-scroll-escape",
+      zoomedNow && vertDraws === 0 && horizDraws > 0 &&
+      page.pageerrors.length === errZ,
+      `zoomed=${zoomedNow} verticalDragDraws=${vertDraws} horizontalDragDraws=${horizDraws} errors=${page.pageerrors.slice(errZ).join(" | ")}`);
+    // Pinch still zooms while page-scroll-first.
+    settle();
+    d0 = page.drawCalls();
+    page.fire(canvas, "pointerdown", { pointerId: 31, clientX: 400, clientY: 300, pointerType: "touch", buttons: 1 });
+    page.fire(canvas, "pointerdown", { pointerId: 32, clientX: 500, clientY: 300, pointerType: "touch", buttons: 1 });
+    page.fire(canvas, "pointermove", { pointerId: 32, clientX: 580, clientY: 300, pointerType: "touch", buttons: 1 });
+    page.fire(canvas, "pointerup", { pointerId: 32, clientX: 580, clientY: 300, pointerType: "touch", buttons: 0 });
+    page.fire(canvas, "pointerup", { pointerId: 31, clientX: 400, clientY: 300, pointerType: "touch", buttons: 0 });
+    check("pinch-zoom-still-works",
+      page.drawCalls() > d0 && page.pageerrors.length === errZ,
+      `pinchDraws=${page.drawCalls() - d0} errors=${page.pageerrors.slice(errZ).join(" | ")}`);
+    // Move toggle captures touch: vertical drag now pans.
+    const moveBtn = byId("graph-move");
+    if (moveBtn) moveBtn.click();
+    page.pumpFrames(2);
+    const moveOn = stage.classList.contains("graph-moving") &&
+      !!moveBtn && moveBtn.getAttribute("aria-pressed") === "true" &&
+      sandbox.MathnetGraph.getMoveMode() === true;
+    settle();
+    d0 = page.drawCalls();
+    touchDrag(23, 300, 400, 304, 160);
+    const moveVertDraws = page.drawCalls() - d0;
+    if (moveBtn) moveBtn.click();
+    page.pumpFrames(2);
+    const moveOff = !stage.classList.contains("graph-moving") &&
+      !!moveBtn && moveBtn.getAttribute("aria-pressed") === "false" &&
+      sandbox.MathnetGraph.getMoveMode() === false;
+    settle();
+    d0 = page.drawCalls();
+    touchDrag(24, 300, 400, 304, 160);
+    const offVertDraws = page.drawCalls() - d0;
+    check("move-graph-toggle",
+      moveOn && moveVertDraws > 0 && moveOff && offVertDraws === 0 &&
+      page.pageerrors.length === errZ,
+      `moveOn=${moveOn} moveVerticalDraws=${moveVertDraws} moveOff=${moveOff} offVerticalDraws=${offVertDraws} errors=${page.pageerrors.slice(errZ).join(" | ")}`);
+    if (byId("zoom-reset")) byId("zoom-reset").click();
+    page.pumpFrames(40);
+  }
   if (atmoBox) { atmoBox.checked = true; page.fire(atmoBox, "change"); }
   page.pumpFrames(5);
 
@@ -1230,6 +1357,44 @@ async function main() {
   check("hashchange-routes",
     !!byId("view-journey") && byId("view-journey").classList.contains("active"),
     `journey active=${byId("view-journey") && byId("view-journey").classList.contains("active")}`);
+
+  // Anchor-aware router (fix pass 2): element-id hashes
+  // scroll to the element (activating its owning view) and
+  // never reroute to Universe; unknown anchors keep the
+  // Universe fallback.
+  {
+    const pgA = loadPage(new Map(), "#ai-src-AI-001-primary");
+    await new Promise(r => setImmediate(r));
+    const elA = pgA.doc.getElementById("ai-src-AI-001-primary");
+    const vAi = pgA.doc.getElementById("view-ai");
+    const vUni = pgA.doc.getElementById("view-universe");
+    check("anchor-hash-scrolls-not-reroutes",
+      pgA.pageerrors.length === 0 && !!elA &&
+      (elA._scrolledIntoView || 0) >= 1 &&
+      !!vAi && vAi.classList.contains("active") &&
+      !!vUni && !vUni.classList.contains("active") &&
+      pgA.sandbox.location.hash === "#ai-src-AI-001-primary",
+      `errors=${pgA.pageerrors.slice(0, 2).join(" | ")} scrolled=${elA && elA._scrolledIntoView} aiActive=${vAi && vAi.classList.contains("active")} universeActive=${vUni && vUni.classList.contains("active")} hash=${pgA.sandbox.location.hash}`);
+    // Same on the live page via hashchange (in-page anchor
+    // click): journey is active; the AI source anchor must
+    // activate AI and scroll, not jump to Universe.
+    sandbox.location.hash = "#ai-src-AI-002-corroborating";
+    page.fireWindow("hashchange");
+    page.pumpFrames(2);
+    const elB = byId("ai-src-AI-002-corroborating");
+    check("anchor-hashchange-scrolls",
+      !!elB && (elB._scrolledIntoView || 0) >= 1 &&
+      !!byId("view-ai") && byId("view-ai").classList.contains("active") &&
+      sandbox.location.hash === "#ai-src-AI-002-corroborating",
+      `scrolled=${elB && elB._scrolledIntoView} aiActive=${byId("view-ai") && byId("view-ai").classList.contains("active")} hash=${sandbox.location.hash}`);
+    const pgU = loadPage(new Map(), "#no-such-anchor-xyz");
+    await new Promise(r => setImmediate(r));
+    const vU = pgU.doc.getElementById("view-universe");
+    check("unknown-anchor-fallback",
+      pgU.pageerrors.length === 0 && !!vU &&
+      vU.classList.contains("active"),
+      `errors=${pgU.pageerrors.slice(0, 2).join(" | ")} universeActive=${vU && vU.classList.contains("active")}`);
+  }
 
   // Boot failure path: a missing required node must surface
   // the visible banner, not a silent dead page.

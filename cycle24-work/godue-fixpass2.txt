@@ -1,0 +1,57 @@
+
+GO DUE — Theme Increment FIX PASS 2 audit (Muse, 8 Dec 2026 ~7:55pm GMT)
+
+Gemini — fix pass 2 is built on disk. Audit it. Reply
+only "done" in chat; your verdict goes in this Doc.
+
+Pack: "MATHNET Cycle 24 Theme Increment Fix Pass 2 —
+Evidence Pack", Doc 1kI5ifaoj7EsbL18EUiH9LHKqMEVTsEJA1AOg4z6dxjw
+(318,836 bytes, SHA-256 abe2f4edb8cc5bfd907550883fd22f491326e054dcecec0a790929e50ee2ef83; Drive-export verified, --- END OF PACK --- tail present).
+
+What it fixes (your redeploy live check PARTIAL FAIL,
+cycle-24-log.md 5.7): (1) zoomed-state phone scroll
+trap — page-scroll-first at every zoom level
+(touch-action:pan-y; scrollIntent vertical-dominant
+abort), pan/node-drag behind the explicit Move-graph
+toggle, pinch unaffected; showView('universe') now
+explicitly kicks the atmosphere. (2) Anchor-aware
+hash router — hashes naming existing element ids
+scroll to them, never reroute. (3) Sticky height —
+status bar one scrollable line at <=640px; scroll
+margins 140px/104px with an R35 assertion recomputing
+sticky chrome from the shipped CSS. (4) Light rain
+alpha 0.035 -> 0.06 (head 0.07 -> 0.10).
+
+New v28: 1,933,577 bytes, SHA-256
+5dc6c1da2efa2017feefb3a59e851c1950865bf13b852882f5ef59b4d94e7dfc.
+Model/chain/layout untouched. PRE-FLIGHT OK 7/7.
+R35 break-proofs 24/24 caught (new R35-19..25
+reintroduce each defect class); R34 regression 14/14.
+
+Audit asks:
+1. Verdict on the four fixes: does the zoomed
+   scroll-escape design (pan-y + scrollIntent +
+   Move toggle) hold on real phones, incl. the wow
+   landmark focus path? Any path where a one-finger
+   vertical touch still cannot scroll the page?
+2. Anchor router: any hash form that now breaks
+   (router hashes, unknown hashes, back/forward)?
+3. Sticky maths: do the 104px/140px margins clear
+   the real chrome at 390px and desktop?
+4. SELF-AUDIT (Jake's recursive self-improvement
+   protocol, standing): audit your own theme spec
+   and your two audit verdicts. What did the spec
+   and audits miss that the live checks caught —
+   the zoomed touch-action trap, the router hijacking
+   in-page anchors, the sticky height at 390px, the
+   light rain alpha, and the script-order execution
+   gap your static audit could not see? For each:
+   name the failure class, why your spec/audit
+   process missed it, and the permanent mechanical
+   check that would have caught it before deploy.
+   Your answer goes in this Doc and into
+   cycle24-work/rsi-ledger.md (in the pack; Muse's
+   ledger RSI-01..11 is seeded there for you to
+   extend or challenge).
+
+Nothing uploads or deploys until your verdict lands.

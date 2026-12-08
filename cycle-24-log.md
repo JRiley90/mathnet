@@ -1419,3 +1419,134 @@ review Step 1 (cycle24-work/100x-review-gemini.md).
   pips; rain resumes after tab switch; dark toggle;
   Banzai cut-out both modes; wow actions + dismissal;
   counter 42 · 5.0 · 76 desktop + 390px).
+
+### 5.7 Redeploy live check PARTIAL FAIL — rolled back to v27 (8 Dec 2026 ~6:02pm GMT)
+
+Fixed v28 (1,928,604 bytes, SHA-256 c637b6d3…) redeployed byte-for-byte (artifact v23, cmp-verified) + shared after CI #82 GREEN (run 48123345286, head 95eb58fd). Independent inspection e33ceb60 + local R35 executed run (50/50 PASS, perf settle 1689ms / first paint 1109ms / tab max 171ms / frame avg 7.1ms).
+
+Passed (observed): first-load counters 42 · 5.0 of 6 · 76/100; zero console/page errors; no boot banner; 42 Explore cards with 6-pip meters each opening its record; 8 tabs switch; Banzai cut-out + shadow, no white box (light, desktop+390px); 0px overflow at 390px; R35-executed theme flip/persist, atmosphere resume, wow actions + dismissal persistence, Ask + refusal, deep links, filters, keyboard focus.
+
+Failed acceptance (verbatim):
+1. Zoomed-state phone scroll trap: `.graph-stage.graph-zoomed{touch-action:none}` — after zoom/focus, touch starting on canvas pans graph instead of scrolling page. Fix: page-scroll escape (pan-y one-finger vertical or explicit Move-graph toggle); kickAtmo in showView('universe').
+2. Hash router hijacks AI source anchors: unparseable hashes (e.g. `#ai-src-AI-001-primary`) route to Universe instead of scrolling to the source line. Fix: ignore hashes matching an existing element id; route only #proof=/#view=/#lab=/#ai=.
+3. Sticky nav+status tall at 390px (status wraps to five lines inside sticky nav, covers top slice; scroll-margin may not clear). Fix: status out of sticky nav ≤640px or one-line collapse; raise scroll-margin-top.
+4. Light-mode rain alpha 0.035 barely perceptible. Fix: ~0.06.
+Not inspection-observed (R35/source-derived): dark-mode visuals, animation frames, scroll gestures, Tab traversal. Mirror-button 1px clip is by design (keyboard-only; canvas hit-test ≥44px).
+
+Action: rolled back to v21 (v27 df9bfb05…), re-shared; public link serves working 42. Theme Increment NOT closed. Next: fix pass 2 (items 1–4 + R35 extensions: zoomed scroll test, #ai-src anchor test, sticky-height assertion, dark capture) → Gemini audit → CI → redeploy → recorded-interaction live check. Shared Doc entry export-verified (shared-doc-export18.txt).
+
+### 5.8 Fix pass 2 — scroll trap, anchor router, sticky height, light rain (8 Dec 2026 ~6:20pm GMT)
+
+Fix pass for the §5.7 partial fail (disk only; Gemini
+audit Go follows, then CI/deploy/live check by parent).
+Base: fixed v28 c637b6d3… (head 95eb58fd). Live app
+still serves v27.
+
+- (1) Zoomed-state scroll trap: `.graph-zoomed`
+  touch-action:none deleted in both sources
+  (cycle20.css + C18-CSS media block);
+  `.graph-stage{touch-action:pan-y}` at every zoom
+  level. `scrollIntent(dx,dy)` pure guard (|dy|>6,
+  vertical-dominant) aborts touch pan/node-drag to the
+  page scroll when Move mode is off; full pan + node
+  drag behind the new Move-graph toggle (#graph-move,
+  aria-pressed, `.graph-moving` owns touch capture);
+  pinch zoom unaffected (pan-y does not claim pinch).
+  `showView('universe')` explicitly scheduleDraw +
+  kickAtmo (C24F2-SHOWVIEW-KICK).
+- (2) Anchor-aware router (C24F2-ANCHOR-ROUTER):
+  hashes naming an existing element id activate the
+  owning view, scroll to the element, flash it, keep
+  the hash — never reroute to Universe. Router hashes
+  and the unknown-hash Universe fallback unchanged.
+- (3) Sticky height: ≤640px status bar collapses to
+  one horizontally scrollable line (was five wrapped
+  lines inside the sticky nav); `[id]`
+  scroll-margin-top 140px desktop / 104px phone. R35
+  recomputes sticky chrome from the shipped CSS
+  (tab 2.5rem + tabs padding 8px + status padding/
+  font) and requires margins to clear it (~89px
+  phone / ~113px desktop estimates).
+- (4) Light rain: rainGlyph 0.035→0.06, rainHead
+  0.07→0.10; R24 contrast passes; R35 pins the alpha
+  in a visible band (0.055–0.09).
+- R35 extensions (executed): zoomed-scroll-escape,
+  pinch-zoom-still-works, move-graph-toggle,
+  showview-kicks-atmosphere, anchor-hash-scrolls-not-
+  reroutes, anchor-hashchange-scrolls,
+  unknown-anchor-fallback, dark-mode-capture,
+  light-mode-capture; static: trap-rule absence,
+  Move toggle pins, sticky-height assertion, rain
+  band. Break-proofs R35-19..25 reintroduce each
+  defect class (trap rule, neutered scrollIntent,
+  disabled anchor branch, wrapping status, 0.035
+  rain, removed showView kick, dark --bg swap).
+- RSI-10 (gate redesign): the R35 stub dispatched
+  DOMContentLoaded twice (document pushed twice into
+  the event path), double-wiring graph init so the
+  Move toggle cancelled itself. Stub path fixed to
+  real DOM semantics; graph init() made idempotent
+  (initDone guard); scroll tests measure synchronous
+  handler draws after draining camera animations.
+  Full ledger: cycle24-work/rsi-ledger.md (RSI-01..11;
+  Gemini self-audit requested in the GO DUE).
+- Rebuilt v28: 1,933,577 bytes, SHA-256 5dc6c1da…;
+  model/chain/layout untouched (867f91a8…, 534,
+  5e6f1597714a; hard=0 both). PRE-FLIGHT OK 7/7
+  (preflight-theme-fixpass2.txt). Break-proofs:
+  break_r35.py 24/24 + R34 regression (logs
+  break-r35-fixpass2.log / break-r34-fixpass2.log).
+- Deviations: Move toggle over touch-action:none
+  (page-scroll-first rule); status one-line collapse
+  instead of leaving the sticky nav; rainHead raised
+  with rainGlyph; anchor branch covers all element-id
+  hashes, not only #ai-src-.
+
+### 5.9 Fix pass 2 — Gemini verdict, upload, CI, redeploy, live check (8 Dec 2026 ~9:12pm GMT)
+
+Gemini verdict on the fix-pass-2 pack (shared Doc,
+export20): CLEARED FOR UPLOAD (YES). All four fixes
+PASS (scroll escape incl. wow-landmark path; anchor
+router; sticky maths independently recomputed — true
+phone sticky ~93px vs 104px margin, desktop ~113px
+vs 140px; light rain composited CR 1.09:1 trail /
+1.16:1 head). All 5 reasoned deviations approved.
+Non-blocking hardening items recorded for Step 2 in
+the RSI ledger (mid-width 641–850px wrap → nowrap to
+860px; phone margin 116px + R35 max(tab_min,44px) +
+sticky ceiling ≤104px; RSI-04 full anchor sweep;
+RSI-12 composited CR band [1.08,1.22]; R35-22
+diagnostic ordering; Fix-2 notes: #view-detail guard,
+decodeURIComponent wrap, file:// setHash check).
+
+- RSI ledger updated: Gemini's self-audit (export20
+  §2) appended in substance + RSI-12 (perceptual
+  calibration) and RSI-13 (audit diff-blindness &
+  spec-echo bias) adopted as GATE LIVE entries.
+- Build re-verified before upload: v28 1,933,577
+  bytes, SHA-256 5dc6c1da…; PRE-FLIGHT OK 7/7
+  (preflight-theme-fixpass2.txt); model/chain/layout
+  untouched (867f91a8…, 534, 5e6f1597714a).
+- Upload/CI/deploy/live-check record follows in this
+  section as each step lands. Theme Increment closes
+  only on a full recorded-interaction live-check pass;
+  any failure rolls back to v27 (df9bfb05…) and is
+  recorded here + in the shared Doc with an RSI entry.
+- Upload attempt (8 Dec ~9:45pm GMT): BLOCKED on
+  approval. Both the head check (list_commits) and
+  push-files sweep part 1 hit the Muse app's GitHub
+  egress approval card, which expired unanswered
+  (Jake napping) — "The action was not performed."
+  Nothing was pushed; repo head remains 95eb58fd;
+  live app still serves v27. The approval card may
+  remain available for future work. Prepared and
+  ready: push manifests
+  ~/workspace/mathnet-fixpass2-push1.paths (model +
+  anchor + prototype trio) and push2.paths (code +
+  work sweep, 19 paths, 1,572,611B); rebuild from
+  current sources is byte-identical (stage_theme.py,
+  R35 PASS, perf settle 918ms / first paint 568ms /
+  tab 21ms / detail 216ms / frame 3.05ms). Next: on
+  Jake's approval tap, push part 1 then the trio →
+  observe CI green → deploy → recorded-interaction
+  live check. Theme Increment NOT closed.

@@ -1376,7 +1376,7 @@ try:
                 r16_detail.append(f"narrow {_k} {_px:.1f}px at "
                                   f"350px < {_min}px")
     for _frag in ("stage.style.aspectRatio",
-                  ".graph-stage.graph-zoomed{touch-action:none}",
+                  ".graph-stage.graph-moving{touch-action:none}",
                   "touch-action:pan-y"):
         if _frag not in html:
             r16_ok = False
@@ -4610,10 +4610,33 @@ try:
             r35_detail.append(
                 f"graph stage pan-y rule absent: {_frag35} "
                 f"({_why35})")
-    if ".graph-stage.graph-zoomed{touch-action:none}" not in html:
+    # Fix pass 2 (live check 8 Dec 6:02pm): page-scroll-first
+    # at every zoom level. The zoomed-state touch-action:none
+    # trap must be ABSENT in every form; touch capture exists
+    # only behind the explicit Move-graph toggle.
+    if re.search(r"\.graph-zoomed[^{}\n]*\{[^}]*touch-action\s*:\s*none",
+                 html):
         r35_detail.append(
-            "zoomed stage touch-action:none absent "
-            "(zoomed pan would fight page scroll)")
+            "zoomed stage touch-action:none present "
+            "(phone scroll trap after zoom/focus)")
+    if ".graph-stage.graph-moving{touch-action:none" not in html:
+        r35_detail.append(
+            "Move-mode touch capture rule absent "
+            "(.graph-moving must own touch-action:none)")
+    if 'id="graph-move"' not in html or \
+            'aria-pressed="false"' not in html:
+        r35_detail.append("Move graph toggle button absent")
+    if "function scrollIntent(dx, dy){" not in html:
+        r35_detail.append("scrollIntent guard absent")
+    if 'if (name === "universe" && window.MathnetGraph)' \
+            not in html or "MathnetGraph.kickAtmo()" not in html:
+        r35_detail.append(
+            "showView('universe') atmosphere kick absent")
+    if "var anchorEl = aid ? document.getElementById(aid) : null;" \
+            not in html:
+        r35_detail.append(
+            "anchor-aware hash router absent "
+            "(element-id hashes would reroute to Universe)")
     if "nav.tabs{position:sticky;top:0" not in html:
         r35_detail.append("sticky tab bar rule absent")
     if "position:fixed" in html:
@@ -4626,6 +4649,68 @@ try:
         r35_detail.append(
             f"scroll-margin-top below sticky bar height: "
             f"{_margins35}")
+    # Sticky-height assertion at 390px, recomputed from the
+    # shipped CSS: tabs-inner padding + tab min-height +
+    # collapsed one-line status (padding + one text line at
+    # 1.5x the status font-size) + borders must sit below
+    # the <=640px [id] scroll-margin-top, and the desktop
+    # margin must clear tabs + two status rows.
+    def _css_num35(pat, cast=float):
+        _mm = re.search(pat, html)
+        return cast(_mm.group(1)) if _mm else None
+    _tab_min35 = _css_num35(r"\.tab\{[^}]*min-height:([\d.]+)rem")
+    _tabs_pad35 = _css_num35(
+        r"\.tabs-inner\{[^}]*padding:(\d+)px")
+    _st_font35 = _css_num35(
+        r"\.status-inner\{font-size:([\d.]+)rem")
+    _st_pad_m35 = _css_num35(
+        r"\.status-inner\{flex-wrap:nowrap[^}]*padding:(\d+)px")
+    _st_pad_d35 = _css_num35(
+        r"\.status-inner\{max-width:1180px[^}]*padding:(\d+)px")
+    _marg_m35 = _css_num35(
+        r"\[id\]\{scroll-margin-top:(\d+)px\}\s*"
+        r"\.lab-card", int)
+    _marg_d35 = _css_num35(
+        r"\[id\]\{scroll-margin-top:(\d+)px\}", int)
+    if None in (_tab_min35, _tabs_pad35, _st_font35,
+                _st_pad_m35, _st_pad_d35, _marg_m35, _marg_d35):
+        r35_detail.append(
+            "sticky-height inputs unparseable: "
+            f"tab={_tab_min35} tabsPad={_tabs_pad35} "
+            f"stFont={_st_font35} stPadM={_st_pad_m35} "
+            f"stPadD={_st_pad_d35} margM={_marg_m35} "
+            f"margD={_marg_d35}")
+    else:
+        _tabs_h35 = _tab_min35 * 16 + 2 * _tabs_pad35
+        _line35 = _st_font35 * 16 * 1.5
+        _sticky_m35 = _tabs_h35 + 2 * _st_pad_m35 + _line35 + 2
+        _sticky_d35 = _tabs_h35 + 2 * _st_pad_d35 + \
+            2 * _line35 + 4 + 2
+        if ".status-inner>span{white-space:nowrap}" not in html \
+                or "overflow-x:auto;scrollbar-width:none" \
+                not in html:
+            r35_detail.append(
+                "status one-line collapse rules absent "
+                "(status would wrap inside sticky nav)")
+        if _marg_m35 <= _sticky_m35:
+            r35_detail.append(
+                f"390px scroll-margin {_marg_m35}px does not "
+                f"clear sticky chrome ~{_sticky_m35:.0f}px")
+        if _marg_d35 <= _sticky_d35:
+            r35_detail.append(
+                f"desktop scroll-margin {_marg_d35}px does "
+                f"not clear sticky chrome ~{_sticky_d35:.0f}px")
+    # Light-mode rain must be perceptible (fix pass 2: the
+    # 0.035 alpha was barely visible at the live check) yet
+    # stay atmosphere — labels carry halos, so the bound is
+    # visibility, not text contrast.
+    _rain35 = re.search(
+        r'light:\s*\{[^}]*rainGlyph:\s*"rgba\(14,111,69,'
+        r'([\d.]+)\)"', html, re.S)
+    if not _rain35 or not (0.055 <= float(_rain35.group(1)) <= 0.09):
+        r35_detail.append(
+            "light rain alpha out of visible band: "
+            f"{_rain35.group(1) if _rain35 else 'absent'}")
     if ".tabs-inner{flex-wrap:nowrap;overflow-x:auto" not in html:
         r35_detail.append(
             "390px tab strip horizontal scroll rule absent")

@@ -659,8 +659,8 @@ var CANVAS_THEME = {
     bg: "#EDF2F0", bgCenter: "#F5F9F7",
     gridMinor: "rgba(14,111,69,0.04)",
     gridMajor: "rgba(14,111,69,0.08)",
-    rainGlyph: "rgba(14,111,69,0.035)",
-    rainHead: "rgba(9,101,115,0.07)",
+    rainGlyph: "rgba(14,111,69,0.06)",
+    rainHead: "rgba(9,101,115,0.10)",
     cyan: "#096573", cyanFill: "#FFFFFF",
     cyanHalo: "rgba(9,101,115,0.14)",
     phosphor: "#0E6F45", silver: "#425464",
@@ -704,6 +704,17 @@ function evidenceArcSegments(layers, gate){
 function atmoShouldRun(s){
   if (!s || s.hidden || s.defer || s.reducedMotion) return false;
   return !!(s.atmosphere || s.revealActive);
+}
+/* Touch scroll intent (fix pass 2, live-check scroll trap):
+   a one-finger touch drag whose vertical travel dominates is
+   a page-scroll gesture, never a graph pan — at every zoom
+   level. Pure so R35 pins the threshold; the pointer
+   handlers apply it whenever Move mode is off (the CSS
+   touch-action:pan-y lets the browser take the scroll over
+   natively, and this guard covers environments where the
+   takeover does not fire). */
+function scrollIntent(dx, dy){
+  return Math.abs(dy) > 6 && Math.abs(dy) > Math.abs(dx);
 }
 /* Deduction pulse phase: 0.35 cycles/sec, seeded per edge
    so beads do not march in lockstep. */
@@ -934,7 +945,8 @@ var PURE = { bezierPoint: bezierPoint, bezierDistance: bezierDistance,
   drawnSetWithoutConcepts: drawnSetWithoutConcepts,
   CANVAS_THEME: CANVAS_THEME, RAIN_SYMBOLS: RAIN_SYMBOLS,
   evidenceArcSegments: evidenceArcSegments,
-  atmoShouldRun: atmoShouldRun, pulsePhase: pulsePhase,
+  atmoShouldRun: atmoShouldRun, scrollIntent: scrollIntent,
+  pulsePhase: pulsePhase,
   revealAlpha: revealAlpha, rainColumn: rainColumn };
 if (typeof module !== 'undefined' && module.exports){
   module.exports = PURE;
@@ -971,6 +983,20 @@ var collapsedFields = {};
    default; the toolbar toggle hides concept nodes, edges and
    labels so the theorem DAG reads cleanly at 40+ nodes. */
 var showConcepts = true;
+/* Fix pass 2: Move-graph mode. Off (default) = page-scroll-
+   first: one-finger vertical touch scrolls the page at every
+   zoom level, horizontal touch pans, pinch zooms, taps
+   select. On = the stage captures touch (touch-action:none)
+   for full pan + node drag. Toggled by #graph-move. */
+var moveMode = false;
+function setMoveMode(on){
+  moveMode = !!on;
+  if (stage) stage.classList.toggle('graph-moving', moveMode);
+  var btn = document.getElementById('graph-move');
+  if (btn) btn.setAttribute('aria-pressed',
+    moveMode ? 'true' : 'false');
+}
+function getMoveMode(){ return moveMode; }
 var hoverPillField = null, focusPillField = null;
 var clustersEl = null, chipBtns = {}, allBtns = {};
 /* Cycle 23 dependency knockout: the simulated-removed node
@@ -2428,6 +2454,8 @@ function initPointer(){
   canvas.addEventListener('pointerdown', function(e){
     canvas.setPointerCapture(e.pointerId);
     var pt = pointerPos(e);
+    pt.type = e.pointerType;
+    pt.scrolling = false;
     pointers[e.pointerId] = pt;
     var ids = Object.keys(pointers);
     if (ids.length === 2){
@@ -2465,8 +2493,30 @@ function initPointer(){
   }
   canvas.addEventListener('pointermove', function(e){
     var pt = pointerPos(e);
-    if (pointers[e.pointerId]) pointers[e.pointerId] = pt;
+    if (pointers[e.pointerId]){
+      pt.type = pointers[e.pointerId].type;
+      pt.scrolling = pointers[e.pointerId].scrolling;
+      pointers[e.pointerId] = pt;
+    }
     var ids = Object.keys(pointers);
+    /* Page-scroll escape (fix pass 2): a single touch drag
+       with vertical intent belongs to the page scroll, not
+       the graph — unless Move mode is on. The browser
+       normally takes the gesture over under
+       touch-action:pan-y and fires pointercancel; this guard
+       covers the rest, so a zoomed graph can never trap the
+       scroll. Two-pointer pinch is exempt (handled below). */
+    if (ids.length === 1 && pt.type === 'touch' && !moveMode &&
+        (dragNode || panStart)){
+      var startPt = dragNode ? dragStart : panStart;
+      if (pt.scrolling ||
+          scrollIntent(pt.x - startPt.x, pt.y - startPt.y)){
+        pt.scrolling = true;
+        dragNode = null; panStart = null; pillDown = null;
+        suppressClick = true;
+        return;
+      }
+    }
     if (pinch && pinch.d0 > 1 && ids.length === 2){
       var a = pointers[ids[0]], b = pointers[ids[1]];
       var d = Math.hypot(a.x - b.x, a.y - b.y);
@@ -2585,7 +2635,14 @@ function initPointer(){
 }
 
 /* ---------------- init ---------------- */
+var initDone = false;
 function init(){
+  /* Idempotent: a second init would double-wire every
+     listener (fix pass 2 — a double-fired toggle cancels
+     itself). DOMContentLoaded fires once per document;
+     this guard keeps that contract structural. */
+  if (initDone) return;
+  initDone = true;
   stage = document.getElementById('graph-stage');
   canvas = document.getElementById('graph-canvas');
   if (!stage || !canvas || !LAYOUT) return;
@@ -2601,6 +2658,10 @@ function init(){
   if (zi) zi.addEventListener('click', function(){ zoomBy(1.25); });
   if (zo) zo.addEventListener('click', function(){ zoomBy(1 / 1.25); });
   if (zr) zr.addEventListener('click', resetView);
+  var gm = document.getElementById('graph-move');
+  if (gm) gm.addEventListener('click', function(){
+    setMoveMode(!moveMode);
+  });
   var wasNarrow = narrow;
   window.addEventListener('resize', function(){
     if (isNarrow() !== wasNarrow){ wasNarrow = isNarrow(); loadLayout(); }
@@ -2666,7 +2727,9 @@ window.MathnetGraph = { init: init, redraw: draw, zoomBy: zoomBy,
   setShowConcepts: setShowConcepts,
   /* Theme Increment: atmosphere + first-visit reveal. */
   setAtmosphere: setAtmosphere, getAtmosphere: getAtmosphere,
-  startReveal: startReveal,
+  startReveal: startReveal, kickAtmo: kickAtmo,
+  /* Fix pass 2: Move-graph toggle (page-scroll-first). */
+  setMoveMode: setMoveMode, getMoveMode: getMoveMode,
   clusterHiddenCount: clusterHiddenCountNow,
   clusterSummary: clusterSummaryNow,
   pure: PURE };

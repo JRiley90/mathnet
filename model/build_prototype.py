@@ -2012,9 +2012,10 @@ patch_once("renderGraph();\n\n/* ================= EXPLORE CARDS ===============
 #     (theorem cores render ~15px at 390px default zoom), 1:1 pan
 #     tracking (client delta divided by the CTM scale — the same
 #     convention moveNodeDrag already used), page-scroll
-#     pass-through at default zoom (touch-action:pan-y, lifted to
-#     none while zoomed via the .graph-zoomed class; node groups
-#     keep touch-action:none so touch node-drag still works), and
+#     pass-through (touch-action:pan-y at every zoom level;
+#     fix pass 2 removed the zoomed-state touch-action:none
+#     scroll trap — full pan sits behind the Move-graph
+#     toggle, .graph-moving), and
 #     the stacked detail panel scrolls into view on node tap.
 #     Honest limit: no DOM interaction test exists on this VM —
 #     previewPlacement/pinchView/svgPointFromRect are pure and
@@ -2030,7 +2031,7 @@ patch_once("  #edge-info .ei-rel,#edge-info .ei-src{color:var(--ink-dim);font-si
            "    .node .sub{font-size:12px}\n"
            "    .edge-label{font-size:13px}\n"
            "    .graph-stage{touch-action:pan-y}\n"
-           "    .graph-stage.graph-zoomed{touch-action:none}\n"
+           "    .graph-stage.graph-moving{touch-action:none}\n"
            "    .node{touch-action:none}\n"
            "  }",
            "C18-CSS")
@@ -2114,9 +2115,10 @@ patch_once("document.getElementById('zoom-out').addEventListener('click',functio
            "C19-ZOOM-OUT")
 patch_once("view={x:0,y:0,k:1}",
            "view=defaultView()", "C18-ZOOM-RESET")
-# Scroll pass-through state: while zoomed beyond the default the
-# stage locks touch scrolling (CSS .graph-zoomed); at default zoom
-# vertical page scroll passes through (touch-action:pan-y).
+# Zoomed-state class (visual state only since fix pass 2:
+# touch-action stays pan-y at every zoom level so vertical
+# page scroll always passes through; the Move-graph toggle
+# owns touch capture via .graph-moving).
 patch_once('  g.setAttribute("transform","translate("+view.x+","+view.y+") scale("+view.k+")");',
            '  g.setAttribute("transform","translate("+view.x+","+view.y+") scale("+view.k+")");\n'
            "  document.getElementById('graph-stage').classList.toggle('graph-zoomed', view.k > defaultView().k + 0.01);\n"
@@ -2587,6 +2589,17 @@ patch_once("  if (name!==\"detail\") { if (backFromDetail) { backFromDetail = fa
            "  if (name!==\"detail\") setHash('#view=' + name);\n"
            "  if (name!==\"detail\") { if (backFromDetail) { backFromDetail = false; window.scrollTo({top:detailReturnScroll}); } else { window.scrollTo({top:0}); } }",
            "C19-HASH-SHOWVIEW")
+# Fix pass 2: returning to Universe explicitly re-kicks the
+# atmosphere loop (the observers also fire, but the live
+# check asked for the explicit kick so rain/pulses resume
+# deterministically on tab return, not observer-timing luck).
+patch_once("  if (name!==\"detail\") setHash('#view=' + name);",
+           "  if (name!==\"detail\") setHash('#view=' + name);\n"
+           "  if (name === \"universe\" && window.MathnetGraph){\n"
+           "    MathnetGraph.scheduleDraw();\n"
+           "    if (MathnetGraph.kickAtmo) MathnetGraph.kickAtmo();\n"
+           "  }",
+           "C24F2-SHOWVIEW-KICK")
 patch_once("  showView('detail');\n  window.scrollTo({top:0});",
            "  showView('detail');\n  setHash('#proof=' + id);\n  window.scrollTo({top:0});",
            "C19-HASH-DETAIL")
@@ -3391,6 +3404,9 @@ _toolbar20 = (
     '          <button id="zoom-out" aria-label="Zoom out">'
     '− Zoom</button>\n'
     '          <button id="zoom-reset">Reset view</button>\n'
+    '          <button id="graph-move" aria-pressed="false" '
+    'aria-label="Move graph mode: capture touch to pan and '
+    'drag nodes">Move graph</button>\n'
     '          <button id="pin-tree" disabled>Pin proof '
     'tree</button>\n'
     '          <label class="concept-toggle">'
@@ -4049,6 +4065,39 @@ patch_once(
     "function hashForItem(kind, id){ return '#' + kind + '=' + id; }\n"
     "/* C21-HASH-PURE-END */",
     "C21-HASH-PARSE")
+# Fix pass 2: anchor-aware router. A hash naming an existing
+# element id (AI source lines, Learn parts, cards) scrolls to
+# that element and never reroutes to Universe; only router
+# hashes (#proof=/#view=/#lab=/#ai=) and hashes with no
+# matching element take the view routes. The owning view is
+# activated first when the target sits in a hidden view, and
+# scroll-margin-top clears the sticky chrome.
+patch_once(
+    "  var r = parseHash(location.hash);\n"
+    "  if (!r){ showView('universe'); return; }",
+    "  var r = parseHash(location.hash);\n"
+    "  if (!r){\n"
+    "    var wantHash = location.hash;\n"
+    "    var aid = wantHash ? wantHash.slice(1) : '';\n"
+    "    var anchorEl = aid ? document.getElementById(aid) : null;\n"
+    "    if (anchorEl){\n"
+    "      var owner = anchorEl;\n"
+    "      while (owner && !(owner.classList &&\n"
+    "             owner.classList.contains('view')))\n"
+    "        owner = owner.parentNode;\n"
+    "      if (owner && !owner.classList.contains('active')){\n"
+    "        showView(owner.id.replace(/^view-/, ''));\n"
+    "        setHash(wantHash);\n"
+    "      }\n"
+    "      anchorEl.scrollIntoView();\n"
+    "      anchorEl.classList.add('flash');\n"
+    "      setTimeout(function(){\n"
+    "        anchorEl.classList.remove('flash'); }, 1800);\n"
+    "      return;\n"
+    "    }\n"
+    "    showView('universe'); return;\n"
+    "  }",
+    "C24F2-ANCHOR-ROUTER")
 patch_once(
     "  if (r.view === 'detail'){\n"
     "    var known = false;\n"
