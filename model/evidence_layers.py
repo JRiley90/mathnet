@@ -166,6 +166,12 @@ TECHNIQUE_BUCKET = {
     "riemann-hypothesis": "Contradiction",   # Landau criterion excludes off-line zero (WS-I F2)
     "fermat-last-theorem": "Contradiction",  # Frey curve: modular (Wiles) vs non-modular (Ribet)
     "poincare-conjecture-3d": "Geometric",   # Ricci flow deformation to round metric
+    "fundamental-theorem-of-calculus": "Direct / Constructive",  # squeeze + constant difference
+    "euler-product": "Direct / Constructive",  # geometric-series expansion via FTA
+    "basel-problem": "Direct / Constructive",  # sine-product coefficient comparison
+    "prime-reciprocals": "Direct / Constructive",  # log of Euler product diverges
+    "chebyshev-bounds": "Counting / Combinatorial",  # T(x)/S(x) counting comparison
+    "bertrand": "Counting / Combinatorial",  # Chebyshev theta counting forces a prime
 }
 
 

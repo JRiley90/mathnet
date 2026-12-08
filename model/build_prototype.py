@@ -149,7 +149,7 @@ _HERE = Path(__file__).resolve().parent
 # so the generator works from ANY working directory.
 MODEL = str(_HERE / "mathnet-model-v1.json")
 TEMPLATE = str((_HERE / "../../../your_files/mathnet-mathematical-intelligence-network/mathnet-mathematical-intelligence-network.html").resolve())
-OUT = "generated-prototype-v25.html"
+OUT = "generated-prototype-v26.html"
 
 m = json.load(open(MODEL))
 html = open(TEMPLATE).read()
@@ -340,6 +340,29 @@ _PILOT_L3_META = {
         "title": "How this proof was checked",
         "why": ("MATHNET did not type-check this proof locally "
                 "— the checking was done by the Lean "
+                "community. This step records exactly what "
+                "they did, from their published reports, so "
+                "the verification can be inspected rather "
+                "than trusted."),
+    },
+    # Cycle 24 Increment 3 (app-review Proposal 5): pre-wired
+    # so a future L3 pilot for FLT / Poincaré can never fall
+    # back to the local-pipeline title "How Mathlib actually
+    # proves it" — Mathlib holds their statements, not these
+    # proofs. Titles mirror the RH pilot's honesty shape.
+    "fermat-last-theorem": {
+        "title": "How this proof was checked",
+        "why": ("MATHNET did not type-check this proof locally "
+                "— the checking was done by the Lean "
+                "community. This step records exactly what "
+                "they did, from their published reports, so "
+                "the verification can be inspected rather "
+                "than trusted."),
+    },
+    "poincare-conjecture-3d": {
+        "title": "How these proofs were checked",
+        "why": ("MATHNET did not type-check these proofs "
+                "locally — the checking was done by the Lean "
                 "community. This step records exactly what "
                 "they did, from their published reports, so "
                 "the verification can be inspected rather "
@@ -1053,6 +1076,11 @@ for t in m["theorems"]:
 # Cycle 23: recorded short forms for titles too wide for
 # the narrow stage (full title stays on the record).
 short["poincare-conjecture-3d"] = "Poincaré Conjecture (3D)"
+# Cycle 24 Inc 3: Batch A titles too wide for the narrow
+# stage at full length (full titles stay on the records).
+short["prime-reciprocals"] = "Divergence of Σ 1/p"
+short["chebyshev-bounds"] = "Chebyshev Bounds"
+short["euler-product"] = "Euler Product Formula"
 short_js = "var SHORT_LABEL = " + json.dumps(short, ensure_ascii=False) + ";"
 # SHORT_LABEL is a single line — replace that line only (a block patch to the
 # next section header would delete the whole graph-logic section).
@@ -3323,6 +3351,9 @@ _toolbar20 = (
     '          <button id="zoom-reset">Reset view</button>\n'
     '          <button id="pin-tree" disabled>Pin proof '
     'tree</button>\n'
+    '          <label class="concept-toggle">'
+    '<input type="checkbox" id="toggle-concepts" checked /> '
+    'Concept links</label>\n'
     '          <span class="graph-count" id="graph-count" '
     'aria-live="polite"></span>\n'
     '        </div>\n        ')
@@ -3988,6 +4019,18 @@ patch_once('data-view="journey">Proof Journey · Levels 0–4</button>',
 _learn_stats = {
     "theorem_count": len(m["theorems"]),
     "established_count": _EST_COUNT,
+    # Cycle 24 Increment 3 (app-review Proposal 1): the
+    # community-certified landmarks, derived from the model
+    # so the Learn guide never hardcodes their names or ids.
+    "community_landmarks": [
+        (t["id"], t["title"].split(" — ")[0])
+        for t in m["theorems"]
+        if any(f.get("verification_basis")
+               == "community_certification"
+               and any(p["id"] == f["proof_id"]
+                       and p["theorem_id"] == t["id"]
+                       for p in m["proofs"])
+               for f in m["formal_proofs"])],
     "l4_present": sum(
         1 for _s23 in _STATS.values()
         if _s23["layers"]["L4"]["status"] == "present"),

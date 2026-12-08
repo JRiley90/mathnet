@@ -49,6 +49,12 @@ import Mathlib.Analysis.Calculus.LocalExtr.Rolle
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Topology.Order.Basic
 import Mathlib.Topology.Order.Compact
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import Mathlib.NumberTheory.EulerProduct.DirichletLSeries
+import Mathlib.NumberTheory.ZetaValues
+import Mathlib.NumberTheory.SumPrimeReciprocals
+import Mathlib.NumberTheory.Chebyshev
+import Mathlib.NumberTheory.Bertrand
 
 open Finset
 
@@ -596,6 +602,110 @@ example {f : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b) (hf : ContinuousOn f (Set.
   ⟨isCompact_Icc.exists_isMaxOn (Set.nonempty_Icc.2 hab) hf,
    isCompact_Icc.exists_isMinOn (Set.nonempty_Icc.2 hab) hf⟩
 
+/- Fundamental Theorem of Calculus (MN-THM-000035, MN-FML-000044 primary, Part 1): if f is continuous, the accumulated-area function u ↦ ∫ x in a..u, f x has derivative f b at b: differentiation undoes integration.
+    Mathlib declaration: `Continuous.deriv_integral`
+    Source: Mathlib/MeasureTheory/Integral/IntervalIntegral/FundThmCalculus.lean, line 664
+    (verified 7 Dec 2026 against rev fc4f59e). Statement at line 664: theorem _root_.Continuous.deriv_integral (f : ℝ → E) (hf : Continuous f) (a b : ℝ) : deriv (fun u => ∫ x : ℝ in a..u, f x) b = f b. Mathlib states Part 1 for normed-space-valued f; the example records the real-valued case. -/
+example (f : ℝ → ℝ) (hf : Continuous f) (a b : ℝ) :
+    deriv (fun u => ∫ x : ℝ in a..u, f x) b = f b :=
+  Continuous.deriv_integral f hf a b
+
+/- Fundamental Theorem of Calculus (MN-THM-000035, MN-FML-000045 Part 2): if f is differentiable at every point of the closed interval between a and b and its derivative is integrable there, then ∫ y in a..b, deriv f y = f b - f a: integration undoes differentiation (Newton–Leibniz).
+    Mathlib declaration: `intervalIntegral.integral_deriv_eq_sub`
+    Source: Mathlib/MeasureTheory/Integral/IntervalIntegral/FundThmCalculus.lean, line 1176
+    (verified 7 Dec 2026 against rev fc4f59e). Statement at line 1176: theorem integral_deriv_eq_sub (hderiv : ∀ x ∈ [[a, b]], DifferentiableAt ℝ f x) (hint : IntervalIntegrable (deriv f) volume a b) : ∫ y in a..b, deriv f y = f b - f a, in the intervalIntegral namespace. This is the Lebesgue form of FTC-2: differentiability everywhere on the interval plus Lebesgue integrability of the derivative; continuity of the derivative is NOT assumed. The example writes [[a, b]] out as Set.uIcc a b and volume as MeasureTheory.volume. -/
+example (f : ℝ → ℝ) (a b : ℝ)
+    (hderiv : ∀ x ∈ Set.uIcc a b, DifferentiableAt ℝ f x)
+    (hint : IntervalIntegrable (deriv f) MeasureTheory.volume a b) :
+    ∫ y in a..b, deriv f y = f b - f a :=
+  intervalIntegral.integral_deriv_eq_sub hderiv hint
+
+/- Euler Product for the Riemann Zeta Function (MN-THM-000036, MN-FML-000046 primary): for Re s > 1, ζ(s) equals the product over all primes p of (1 - p^(-s))⁻¹.
+    Mathlib declaration: `riemannZeta_eulerProduct_hasProd`
+    Source: Mathlib/NumberTheory/EulerProduct/DirichletLSeries.lean, line 91
+    (verified 7 Dec 2026 against rev fc4f59e). Statement at line 91: theorem riemannZeta_eulerProduct_hasProd (hs : 1 < s.re) : HasProd (fun p : Primes ↦ (1 - (p : ℂ) ^ (-s))⁻¹) (riemannZeta s), with Primes = Nat.Primes. Companion forms in the same file: riemannZeta_eulerProduct_tprod (line 98, ∏′ form) and riemannZeta_eulerProduct (line 104, finite partial products tending to ζ(s)). -/
+example (s : ℂ) (hs : 1 < s.re) :
+    HasProd (fun p : Nat.Primes ↦ (1 - (p : ℂ) ^ (-s))⁻¹) (riemannZeta s) :=
+  riemannZeta_eulerProduct_hasProd hs
+
+/- Basel Problem (MN-THM-000037, MN-FML-000047 primary): the sum of the reciprocal squares 1 + 1/4 + 1/9 + … equals π²/6.
+    Mathlib declaration: `hasSum_zeta_two`
+    Source: Mathlib/NumberTheory/ZetaValues.lean, line 448
+    (verified 7 Dec 2026 against rev fc4f59e). Statement at line 448: theorem hasSum_zeta_two : HasSum (fun n : ℕ => (1 : ℝ) / (n : ℝ) ^ 2) (π ^ 2 / 6). The sum runs over all naturals; the n = 0 term is 1/0² = 0 by Lean's division-by-zero convention, so the sum is Σ_{n≥1} 1/n². Mathlib's proof runs through Bernoulli polynomials and Fourier series (hasSum_zeta_nat), not Euler's sine-product argument. The example writes π out as Real.pi. -/
+example : HasSum (fun n : ℕ => (1 : ℝ) / (n : ℝ) ^ 2) (Real.pi ^ 2 / 6) :=
+  hasSum_zeta_two
+
+/- Divergence of the Sum of Prime Reciprocals (MN-THM-000038, MN-FML-000048 primary): the sum of 1/p over all primes p diverges — its partial sums grow without bound.
+    Mathlib declaration: `Nat.Primes.not_summable_one_div`
+    Source: Mathlib/NumberTheory/SumPrimeReciprocals.lean, line 124
+    (verified 7 Dec 2026 against rev fc4f59e). Statement at line 124: theorem Nat.Primes.not_summable_one_div : ¬ Summable (fun p : Nat.Primes ↦ (1 / p : ℝ)). For positive terms ¬Summable is exactly divergence. Mathlib's proof is Erdős's elementary smooth/rough-numbers counting proof (Proofs from THE BOOK, ch. 1, sixth proof), not Euler's Euler-product argument. -/
+example : ¬ Summable (fun p : Nat.Primes ↦ (1 / p : ℝ)) :=
+  Nat.Primes.not_summable_one_div
+
+/- Chebyshev Bounds (MN-THM-000039, MN-FML-000049 primary): the Chebyshev functions θ(x) = Σ_{p≤x} log p and ψ(x) = Σ_{n≤x} Λ(n) are of exact order x, with explicit elementary constants: θ(x) ≤ (log 4)·x for x ≥ 0.
+    Mathlib declaration: `Chebyshev.theta_le_log4_mul_x`
+    Source: Mathlib/NumberTheory/Chebyshev.lean, line 190
+    (verified 7 Dec 2026 against rev fc4f59e). Statement at line 190: theorem theta_le_log4_mul_x {x : ℝ} (hx : 0 ≤ x) : θ x ≤ log 4 * x, in the Chebyshev namespace (θ = Chebyshev.theta). The example proves the record's four recorded bounds in one conjunction (the Extreme Value Theorem conjunction pattern): θ upper (this declaration), the sharper ψ upper Chebyshev.psi_le (line 472), the packaged ψ upper Chebyshev.psi_le_const_mul_self (line 484), and the ψ lower bound Chebyshev.psi_ge (line 517). Mathlib's constants (log 2, log 4) are the elementary ones, weaker than Chebyshev's original 1852 constants 0.92129…/1.1056…; the bounds hold for all x in range with no threshold. -/
+example (x : ℝ) (n : ℕ) (hx : 1 ≤ x) :
+    Chebyshev.theta x ≤ Real.log 4 * x ∧
+    Chebyshev.psi x ≤ Real.log 4 * x + 2 * Real.sqrt x * Real.log x ∧
+    Chebyshev.psi x ≤ (Real.log 4 + 4) * x ∧
+    (n : ℝ) * Real.log 2 - Real.log ((n : ℝ) + 1) ≤ Chebyshev.psi n :=
+  ⟨Chebyshev.theta_le_log4_mul_x (le_trans zero_le_one hx),
+   Chebyshev.psi_le hx,
+   Chebyshev.psi_le_const_mul_self (le_trans zero_le_one hx),
+   Chebyshev.psi_ge n⟩
+
+/- Chebyshev Bounds (MN-THM-000039, MN-FML-000050 companion): the sharper ψ upper bound ψ(x) ≤ (log 4)·x + 2√x·log x for x ≥ 1.
+    Mathlib declaration: `Chebyshev.psi_le`
+    Source: Mathlib/NumberTheory/Chebyshev.lean, line 472
+    (verified 7 Dec 2026 against rev fc4f59e). Companion declaration in the same formalisation. Statement at line 472: theorem psi_le {x : ℝ} (hx : 1 ≤ x) : ψ x ≤ log 4 * x + 2 * x.sqrt * x.log. Same conjunction lean_source as MN-FML-000049. -/
+example (x : ℝ) (n : ℕ) (hx : 1 ≤ x) :
+    Chebyshev.theta x ≤ Real.log 4 * x ∧
+    Chebyshev.psi x ≤ Real.log 4 * x + 2 * Real.sqrt x * Real.log x ∧
+    Chebyshev.psi x ≤ (Real.log 4 + 4) * x ∧
+    (n : ℝ) * Real.log 2 - Real.log ((n : ℝ) + 1) ≤ Chebyshev.psi n :=
+  ⟨Chebyshev.theta_le_log4_mul_x (le_trans zero_le_one hx),
+   Chebyshev.psi_le hx,
+   Chebyshev.psi_le_const_mul_self (le_trans zero_le_one hx),
+   Chebyshev.psi_ge n⟩
+
+/- Chebyshev Bounds (MN-THM-000039, MN-FML-000051 companion): the packaged ψ upper bound ψ(x) ≤ (log 4 + 4)·x for x ≥ 0.
+    Mathlib declaration: `Chebyshev.psi_le_const_mul_self`
+    Source: Mathlib/NumberTheory/Chebyshev.lean, line 484
+    (verified 7 Dec 2026 against rev fc4f59e). Companion declaration in the same formalisation. Statement at line 484: theorem psi_le_const_mul_self {x : ℝ} (hx : 0 ≤ x) : ψ x ≤ (log 4 + 4) * x. Same conjunction lean_source as MN-FML-000049. -/
+example (x : ℝ) (n : ℕ) (hx : 1 ≤ x) :
+    Chebyshev.theta x ≤ Real.log 4 * x ∧
+    Chebyshev.psi x ≤ Real.log 4 * x + 2 * Real.sqrt x * Real.log x ∧
+    Chebyshev.psi x ≤ (Real.log 4 + 4) * x ∧
+    (n : ℝ) * Real.log 2 - Real.log ((n : ℝ) + 1) ≤ Chebyshev.psi n :=
+  ⟨Chebyshev.theta_le_log4_mul_x (le_trans zero_le_one hx),
+   Chebyshev.psi_le hx,
+   Chebyshev.psi_le_const_mul_self (le_trans zero_le_one hx),
+   Chebyshev.psi_ge n⟩
+
+/- Chebyshev Bounds (MN-THM-000039, MN-FML-000052 companion): the ψ lower bound n·log 2 − log(n+1) ≤ ψ(n) for every natural n.
+    Mathlib declaration: `Chebyshev.psi_ge`
+    Source: Mathlib/NumberTheory/Chebyshev.lean, line 517
+    (verified 7 Dec 2026 against rev fc4f59e). Companion declaration in the same formalisation. Statement at line 517: theorem psi_ge (n : ℕ) : n * log 2 - log (n + 1) ≤ ψ n. Same conjunction lean_source as MN-FML-000049. -/
+example (x : ℝ) (n : ℕ) (hx : 1 ≤ x) :
+    Chebyshev.theta x ≤ Real.log 4 * x ∧
+    Chebyshev.psi x ≤ Real.log 4 * x + 2 * Real.sqrt x * Real.log x ∧
+    Chebyshev.psi x ≤ (Real.log 4 + 4) * x ∧
+    (n : ℝ) * Real.log 2 - Real.log ((n : ℝ) + 1) ≤ Chebyshev.psi n :=
+  ⟨Chebyshev.theta_le_log4_mul_x (le_trans zero_le_one hx),
+   Chebyshev.psi_le hx,
+   Chebyshev.psi_le_const_mul_self (le_trans zero_le_one hx),
+   Chebyshev.psi_ge n⟩
+
+/- Bertrand's Postulate (MN-THM-000040, MN-FML-000053 primary): for every positive natural n there is a prime p with n < p ≤ 2n.
+    Mathlib declaration: `Nat.exists_prime_lt_and_le_two_mul`
+    Source: Mathlib/NumberTheory/Bertrand.lean, line 225
+    (verified 7 Dec 2026 against rev fc4f59e). Statement at line 225: theorem exists_prime_lt_and_le_two_mul (n : ℕ) (hn0 : n ≠ 0) : ∃ p, Nat.Prime p ∧ n < p ∧ p ≤ 2 * n. The p ≤ 2n form matches the classical n < p < 2n for n > 1 (2n is composite) and additionally covers n = 1 (p = 2). Mathlib's proof is Erdős's central-binomial route (bertrand_main_inequality, primorial_le_four_pow at line 187, small cases by explicit prime list). -/
+example (n : ℕ) (hn0 : n ≠ 0) :
+    ∃ p, Nat.Prime p ∧ n < p ∧ p ≤ 2 * n :=
+  Nat.exists_prime_lt_and_le_two_mul n hn0
+
 -- Axiom cleanliness audit (each must report only standard axioms, no sorryAx).
 #print axioms Nat.infinite_setOfPred_prime
 #print axioms irrational_sqrt_two
@@ -637,3 +747,13 @@ example {f : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b) (hf : ContinuousOn f (Set.
 #print axioms tendsto_of_tendsto_of_tendsto_of_le_of_le'
 #print axioms IsCompact.exists_isMaxOn
 #print axioms IsCompact.exists_isMinOn
+#print axioms Continuous.deriv_integral
+#print axioms intervalIntegral.integral_deriv_eq_sub
+#print axioms riemannZeta_eulerProduct_hasProd
+#print axioms hasSum_zeta_two
+#print axioms Nat.Primes.not_summable_one_div
+#print axioms Chebyshev.theta_le_log4_mul_x
+#print axioms Chebyshev.psi_le
+#print axioms Chebyshev.psi_le_const_mul_self
+#print axioms Chebyshev.psi_ge
+#print axioms Nat.exists_prime_lt_and_le_two_mul

@@ -169,6 +169,29 @@ class TestParseAxioms(unittest.TestCase):
             "[propext, Classical.choice, Quot.sound]\n"
             "'IsCompact.exists_isMinOn' depends on axioms: "
             "[propext,\nClassical.choice, Quot.sound]\n"
+            # Cycle 24 Increment 3 (Batch A): ten more
+            # declarations, standard axioms only.
+            "'Continuous.deriv_integral' depends on axioms: "
+            "[propext, Classical.choice, Quot.sound]\n"
+            "'intervalIntegral.integral_deriv_eq_sub' "
+            "depends on axioms: [propext,\nClassical.choice, "
+            "Quot.sound]\n"
+            "'riemannZeta_eulerProduct_hasProd' depends on "
+            "axioms: [propext, Classical.choice, Quot.sound]\n"
+            "'hasSum_zeta_two' depends on axioms: "
+            "[propext, Classical.choice, Quot.sound]\n"
+            "'Nat.Primes.not_summable_one_div' depends on "
+            "axioms: [propext,\nClassical.choice, Quot.sound]\n"
+            "'Chebyshev.theta_le_log4_mul_x' depends on "
+            "axioms: [propext, Classical.choice, Quot.sound]\n"
+            "'Chebyshev.psi_le' depends on axioms: "
+            "[propext, Classical.choice, Quot.sound]\n"
+            "'Chebyshev.psi_le_const_mul_self' depends on "
+            "axioms: [propext,\nClassical.choice, Quot.sound]\n"
+            "'Chebyshev.psi_ge' depends on axioms: "
+            "[propext, Classical.choice, Quot.sound]\n"
+            "'Nat.exists_prime_lt_and_le_two_mul' depends on "
+            "axioms: [propext, Classical.choice, Quot.sound]\n"
         )
         result = parse_axioms(out)
         self.assertEqual(set(result), set(EXPECTED_DECLS))
@@ -502,7 +525,12 @@ class TestPerDeclMaxAxiomGate(unittest.TestCase):
         # in the Cycle 20 direct type-check (6 Dec 2026, exit 0).
         # The two declarations below the full standard set are
         # the load-bearing cases.
-        self.assertEqual(len(EXPECTED_DECLS), 40)
+        # Cycle 24 Inc 3: 50 declarations (40 + Batch A's 10);
+        # derived from the bounds map so the count cannot go
+        # stale silently.
+        self.assertEqual(len(EXPECTED_DECLS),
+                         len(VERIFY_MAX_AXIOMS))
+        self.assertEqual(len(EXPECTED_DECLS), 50)
         self.assertEqual(
             VERIFY_MAX_AXIOMS["Function.cantor_surjective"], [])
         self.assertEqual(

@@ -349,6 +349,17 @@ EXPECTED_DECLS = [
     "tendsto_of_tendsto_of_tendsto_of_le_of_le'",
     "IsCompact.exists_isMaxOn",
     "IsCompact.exists_isMinOn",
+    # Cycle 24 Increment 3 (Batch A six admissions):
+    "Continuous.deriv_integral",
+    "intervalIntegral.integral_deriv_eq_sub",
+    "riemannZeta_eulerProduct_hasProd",
+    "hasSum_zeta_two",
+    "Nat.Primes.not_summable_one_div",
+    "Chebyshev.theta_le_log4_mul_x",
+    "Chebyshev.psi_le",
+    "Chebyshev.psi_le_const_mul_self",
+    "Chebyshev.psi_ge",
+    "Nat.exists_prime_lt_and_le_two_mul",
 ]
 TEST_DECLS = [
     "two_plus_two",
@@ -512,6 +523,28 @@ VERIFY_MAX_AXIOMS = {
     "IsCompact.exists_isMaxOn":
         ["propext", "Classical.choice", "Quot.sound"],
     "IsCompact.exists_isMinOn":
+        ["propext", "Classical.choice", "Quot.sound"],
+    # Cycle 24 Increment 3 (Batch A six): observed standard-three
+    # footprints from the direct type-check (7 Dec 2026, exit 0).
+    "Continuous.deriv_integral":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "intervalIntegral.integral_deriv_eq_sub":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "riemannZeta_eulerProduct_hasProd":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "hasSum_zeta_two":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "Nat.Primes.not_summable_one_div":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "Chebyshev.theta_le_log4_mul_x":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "Chebyshev.psi_le":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "Chebyshev.psi_le_const_mul_self":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "Chebyshev.psi_ge":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "Nat.exists_prime_lt_and_le_two_mul":
         ["propext", "Classical.choice", "Quot.sound"],
 }
 

@@ -311,7 +311,11 @@ function renderRouteCardHTML(route, sideLabel) {
     '<ol class="proof-steps rc-steps">' + steps + '</ol>' +
     (r.mistakes
       ? '<div class="callout rc-mistakes"><strong>Common mistake:</strong> ' +
-        escHTML(r.mistakes) + '</div>'
+        /* Cycle 24 Increment 3 (app-review Proposal 5):
+           mistakes are plain text on route cards; strip any
+           authored <em> markup before escaping so tags never
+           render literally (MN-PRF-000019 carried <em>). */
+        escHTML(String(r.mistakes).replace(/<\/?em>/gi, "")) + '</div>'
       : '') +
     (r.ancestry && r.ancestry.length
       ? '<p class="rc-ancestry">Its own ancestry: ' +
@@ -580,6 +584,19 @@ function detailAltHTML(p) {
     'like the others.</div>';
 }
 
+/* Cycle 24 Increment 3 (app-review Proposal 3, citation
+ * half): one-click citation for a detail page — MN id, title,
+ * strength/depth and the #proof= deep link. Pure so the Node
+ * suite pins the exact format. */
+function citationText(p) {
+  var status = (p.gate === "UNDER_CHALLENGE")
+    ? "MATHNET Under Challenge"
+    : "MATHNET Established Proven Result";
+  return p.mnId + " — " + p.title +
+    " (" + status + ", Strength " +
+    p.strength + "/100, Depth " + p.depth + "/6) #proof=" + p.id;
+}
+
 function detailHTML(p, state) {
   var backLabel = detailOrigin === 'graph' ? '← Back to Graph'
     : (detailOrigin === 'journey' ? '← Back to Proof Journey'
@@ -595,7 +612,9 @@ function detailHTML(p, state) {
     p.mnId + ' · ' + escHTML(p.field) + ' · Proof Journey Level ' +
     p.level + ' · Evidence ' + p.strength + '/100</p>' +
     '<h2>' + escHTML(p.title) + '</h2>' +
-    '<div class="badges">' + badgeHTML(p) + '</div></div>' +
+    '<div class="badges">' + badgeHTML(p) + '</div>' +
+    '<p class="cite-row"><button class="copy-btn" ' +
+    'data-copy-citation="' + p.id + '">Copy citation</button></p></div>' +
     '<h3 class="block">In plain English</h3>' + plainHTML(p) +
     '<h3 class="block">Proof Journey — Levels 0–4 (five levels)</h3>' +
     journeyHTML(p, state) +
@@ -658,6 +677,11 @@ function wireCommon(container, p) {
   container.querySelectorAll('[data-copy-src]').forEach(function (b) {
     b.addEventListener('click', function () {
       copyText(p.formal.leanSource, b);
+    });
+  });
+  container.querySelectorAll('[data-copy-citation]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      copyText(citationText(p), b);
     });
   });
   container.querySelectorAll('[data-pin-path]').forEach(function (b) {
@@ -858,6 +882,7 @@ if (typeof module !== "undefined" && module.exports) {
     ancestryHTML: ancestryHTML, historyHTML: historyHTML,
     computationHTML: computationHTML, plainHTML: plainHTML,
     inspectorHTML: inspectorHTML, detailHTML: detailHTML,
+    citationText: citationText,
     strengthBar: strengthBar, LAYER_META: LAYER_META,
     routeBadgeHTML: routeBadgeHTML,
     renderRouteCardHTML: renderRouteCardHTML,

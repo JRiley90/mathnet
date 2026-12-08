@@ -16,6 +16,17 @@
 [data-theme="light"] body{background:var(--bg);color:var(--ink)}
 [data-theme="light"] header.top{background:radial-gradient(900px 300px at 20% -80px,rgba(14,116,144,.07),transparent 60%),var(--bg)}
 [data-theme="light"] nav.tabs{background:rgba(247,246,242,.94)}
+/* Cycle 24 Increment 3 (app-review Proposal 5): mobile tab
+   scroll cue — at 390px the tab strip scrolls horizontally;
+   a right-edge fade signals that more tabs sit off-screen.
+   nav.tabs is position:sticky (already a containing block),
+   so the ::after anchors to it without a position override.
+   pointer-events:none keeps the last visible tab tappable
+   through the fade. */
+@media (max-width:640px){
+  nav.tabs::after{content:"";position:absolute;top:0;right:0;bottom:0;width:32px;pointer-events:none;background:linear-gradient(to right,rgba(5,7,8,0),rgba(5,7,8,.92))}
+  [data-theme="light"] nav.tabs::after{background:linear-gradient(to right,rgba(247,246,242,0),rgba(247,246,242,.94))}
+}
 [data-theme="light"] .tab[aria-selected="true"]{background:rgba(14,116,144,.08)}
 [data-theme="light"] .graph-box{background:var(--stage-bg)}
 [data-theme="light"] .graph-stage{background:radial-gradient(700px 380px at 55% 40%,rgba(14,116,144,.06),transparent 65%),var(--stage-bg)}
