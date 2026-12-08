@@ -192,6 +192,21 @@ class TestParseAxioms(unittest.TestCase):
             "[propext, Classical.choice, Quot.sound]\n"
             "'Nat.exists_prime_lt_and_le_two_mul' depends on "
             "axioms: [propext, Classical.choice, Quot.sound]\n"
+            # Cycle 24 Increment 4 (PNT + Dirichlet): five
+            # more declarations, standard axioms only.
+            "'Nat.isEquivalent_primeCounting' depends on "
+            "axioms: [propext, Classical.choice, Quot.sound]\n"
+            "'Chebyshev.isEquivalent_theta_id' depends on "
+            "axioms: [propext,\nClassical.choice, "
+            "Quot.sound]\n"
+            "'Chebyshev.isEquivalent_psi_id' depends on "
+            "axioms: [propext, Classical.choice, Quot.sound]\n"
+            "'Nat.forall_exists_prime_gt_and_modEq' depends "
+            "on axioms: [propext, Classical.choice, "
+            "Quot.sound]\n"
+            "'Nat.isEquivalent_card_prime_modEq' depends on "
+            "axioms: [propext,\nClassical.choice, "
+            "Quot.sound]\n"
         )
         result = parse_axioms(out)
         self.assertEqual(set(result), set(EXPECTED_DECLS))
@@ -525,12 +540,19 @@ class TestPerDeclMaxAxiomGate(unittest.TestCase):
         # in the Cycle 20 direct type-check (6 Dec 2026, exit 0).
         # The two declarations below the full standard set are
         # the load-bearing cases.
-        # Cycle 24 Inc 3: 50 declarations (40 + Batch A's 10);
-        # derived from the bounds map so the count cannot go
-        # stale silently.
+        # Cycle 24 Inc 4: 55 declarations (50 + PNT/Dirichlet's
+        # 5); derived from the bounds map so the count cannot
+        # go stale silently.
         self.assertEqual(len(EXPECTED_DECLS),
                          len(VERIFY_MAX_AXIOMS))
-        self.assertEqual(len(EXPECTED_DECLS), 50)
+        self.assertEqual(len(EXPECTED_DECLS), 55)
+        for decl in ("Nat.isEquivalent_primeCounting",
+                     "Chebyshev.isEquivalent_theta_id",
+                     "Chebyshev.isEquivalent_psi_id",
+                     "Nat.forall_exists_prime_gt_and_modEq",
+                     "Nat.isEquivalent_card_prime_modEq"):
+            self.assertEqual(set(VERIFY_MAX_AXIOMS[decl]),
+                             set(ALLOWED_AXIOMS))
         self.assertEqual(
             VERIFY_MAX_AXIOMS["Function.cantor_surjective"], [])
         self.assertEqual(

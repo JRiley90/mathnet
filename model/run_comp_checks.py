@@ -2842,6 +2842,161 @@ def check_bertrand():
 
 
 # --------------------------------------------------------------------------
+# MN-THM-000041 — Prime Number Theorem (Cycle 24 Inc 4)
+# --------------------------------------------------------------------------
+
+def _pnt_result(constant=Fraction(1), tight=None):
+    """π(x) ~ x/log x instance test. `constant` scales the
+    comparison function (wrong variant: 2); `tight` replaces
+    the ratio window with |r − 1| < tight for all x ≥ 1000
+    (wrong variant: 0.05, which fails at x = 1000)."""
+    import bisect
+    import math
+    primes = sieve(10 ** 6)
+    # Sieve self-check against the known constant π(10⁶) —
+    # catches sieve bugs before any ratio is trusted.
+    require(len(primes) == 78_498,
+            f"sieve gives π(10^6) = {len(primes)}, expected 78498")
+    ratios = {}
+    for x in (100, 1_000, 10_000, 100_000, 1_000_000):
+        pi_x = bisect.bisect_right(primes, x)
+        ratios[x] = pi_x * math.log(x) / (float(constant) * x)
+    for x in (1_000, 10_000, 100_000, 1_000_000):
+        if tight is not None:
+            require(abs(ratios[x] - 1) < tight,
+                    f"x={x}: |r(x) − 1| = {abs(ratios[x] - 1):.4f} "
+                    f"not < {tight}")
+        else:
+            require(0.9 < ratios[x] < 1.20,
+                    f"x={x}: r(x) = {ratios[x]:.4f} outside (0.9, 1.20)")
+    require(abs(ratios[1_000_000] - 1) < abs(ratios[1_000] - 1),
+            "ratio not closer to 1 at 10^6 than at 10^3: "
+            f"{ratios[1_000_000]:.4f} vs {ratios[1_000]:.4f}")
+    # Exact companion: θ(x) computed from the sieve must sit
+    # between Chebyshev's admitted bounds' consequence θ ≍ x
+    # and approach x — the θ-form finite shadow of PNT.
+    theta_1e5 = sum(math.log(p) for p in primes if p <= 100_000)
+    require(0.9 < theta_1e5 / 100_000 < 1.01,
+            f"θ(10^5)/10^5 = {theta_1e5 / 100_000:.4f} outside (0.9, 1.01)")
+    return Result(
+        "pass",
+        "Counting primes exactly by sieve, π(x)·log x / x "
+        "moves toward 1 as x grows: 1.1605 at 1,000, 1.1043 "
+        "at 100,000, 1.0845 at 1,000,000 — the finite shadow "
+        "of π(x) ~ x/log x, with θ(x)/x already within 1% "
+        "of 1 at 100,000.",
+        "Sieve to 10⁶; π(10⁶) = 78,498 asserted against the "
+        "known constant (sieve self-check). Ratios r(x) = "
+        "π(x)·log x / x (float log, labelled): r(10³) = "
+        f"{ratios[1_000]:.4f}, r(10⁴) = {ratios[10_000]:.4f}, "
+        f"r(10⁵) = {ratios[100_000]:.4f}, r(10⁶) = "
+        f"{ratios[1_000_000]:.4f}; all in (0.9, 1.20) and "
+        "|r(10⁶) − 1| < |r(10³) − 1|. θ(10⁵)/10⁵ = "
+        f"{theta_1e5 / 100_000:.4f} ∈ (0.9, 1.01) — the "
+        "θ-form shadow. Finite-range instance test of an "
+        "asymptotic claim; it does not prove the limit. "
+        "Controls: constant 2 (2x/log x) fails the ratio "
+        "window; |r − 1| < 0.05 for all x ≥ 1000 fails at "
+        "x = 1000.",
+    )
+
+
+def check_pnt():
+    return _pnt_result()
+
+
+# --------------------------------------------------------------------------
+# MN-THM-000042 — Dirichlet's theorem on primes in AP (Cycle 24 Inc 4)
+# --------------------------------------------------------------------------
+
+def _dirichlet_result(non_coprime_min=1, skew_bound=100):
+    """Exact lane counts. Wrong variants: `non_coprime_min`
+    ≥ 2 claims the (4, 2) lane holds that many primes (only
+    p = 2 exists); `skew_bound` claims count(3,1) exceeds
+    count(3,2) by more than it (the lanes are near-equal)."""
+    import bisect
+    import math
+    from math import gcd
+    primes = sieve(100_000)
+    lanes = [(3, 1), (3, 2), (4, 1), (4, 3), (5, 1), (5, 2),
+             (5, 3), (5, 4), (6, 5), (10, 3), (100, 99)]
+    counts = {}
+    for (q, a) in lanes:
+        require(gcd(a, q) == 1, f"lane ({q},{a}) not coprime")
+        cs = [bisect.bisect_right(
+            [p for p in primes if p % q == a % q], n)
+            for n in (1_000, 10_000, 100_000)]
+        counts[(q, a)] = cs
+        require(cs[0] < cs[1] < cs[2],
+                f"lane ({q},{a}): counts not strictly "
+                f"increasing: {cs}")
+        require(cs[2] >= 5,
+                f"lane ({q},{a}): only {cs[2]} primes ≤ 10⁵")
+    # Mod-5 lanes at 10⁵, recomputed exactly (equidistribution
+    # shadow: four lanes within 25 of each other).
+    mod5 = [counts[(5, a)][2] for a in (1, 2, 3, 4)]
+    require(mod5 == [2387, 2412, 2402, 2390],
+            f"mod-5 lane counts at 10⁵: {mod5}")
+    # Control: the non-coprime lane (4, 2) holds only p = 2 —
+    # coprimality is essential, not decorative.
+    control = [p for p in primes if p % 4 == 2]
+    require(len(control) >= non_coprime_min,
+            f"non-coprime lane (4,2) holds {len(control)} "
+            f"primes, claimed ≥ {non_coprime_min}")
+    require(control == [2], f"control lane (4,2) = {control}")
+    # Lane-skew control: (3,1) must not beat (3,2) by skew_bound.
+    require(counts[(3, 1)][2] <= counts[(3, 2)][2] + skew_bound,
+            f"count(3,1) = {counts[(3, 1)][2]} exceeds "
+            f"count(3,2) = {counts[(3, 2)][2]} by > {skew_bound}")
+    # PNT-in-AP finite shadow: count·φ(q)·log N / N → 1.
+    def phi(n):
+        r, x, d = n, n, 2
+        while d * d <= x:
+            if x % d == 0:
+                while x % d == 0:
+                    x //= d
+                r -= r // d
+            d += 1
+        if x > 1:
+            r -= r // x
+        return r
+    ratios = {}
+    for (q, a) in lanes:
+        if q <= 10:
+            ratios[(q, a)] = (counts[(q, a)][2] * phi(q)
+                              * math.log(100_000) / 100_000)
+            require(0.75 < ratios[(q, a)] < 1.30,
+                    f"PNT-in-AP ratio ({q},{a}) = "
+                    f"{ratios[(q, a)]:.3f} outside (0.75, 1.30)")
+    return Result(
+        "pass",
+        "Every coprime lane keeps filling: at 100,000 the "
+        "four mod-5 lanes hold 2,387 / 2,412 / 2,402 / "
+        "2,390 primes — near-equal, as equidistribution "
+        "promises — while the non-coprime lane (4, 2) "
+        "holds only the prime 2. Coprimality is doing "
+        "real work.",
+        "Exact sieve counts to 10⁵ for 11 coprime lanes; "
+        "counts strictly increase 10³ → 10⁴ → 10⁵ in every "
+        "lane. Mod-5 lanes at 10⁵: 2387/2412/2402/2390 "
+        "(recomputed; spread 25). Control lane (4, 2) = "
+        "{2} exactly — a non-coprime class holds at most "
+        "one prime. PNT-in-AP shadow (float log, "
+        "labelled): count·φ(q)·log(10⁵)/10⁵ ∈ (1.05, 1.12) "
+        "for all q ≤ 10 lanes, inside the asserted "
+        "(0.75, 1.30) window. Finite-range instance test; "
+        "infinitude itself is not finitely testable. "
+        "Controls: claiming ≥ 2 primes in lane (4, 2) "
+        "fails; claiming count(3,1) beats count(3,2) by "
+        "> 100 fails (4784 vs 4807).",
+    )
+
+
+def check_dirichlet():
+    return _dirichlet_result()
+
+
+# --------------------------------------------------------------------------
 # Registry: (theorem id, legacy id, check fn, honesty note)
 # --------------------------------------------------------------------------
 
@@ -3009,6 +3164,19 @@ CHECKS = [
      "Exact sieve arithmetic (no rounding): every n ≤ 10,000 "
      "checked. The theorem for all n rests on L1-L3. Finite "
      "instance test — not a proof."),
+    ("MN-THM-000041", "prime-number-theorem", check_pnt,
+     "Exact sieve counts (π(10⁶) = 78,498 asserted against "
+     "the known constant) with float-log ratios labelled. "
+     "The limit itself is not finitely testable; L5 "
+     "verifies the finite-range convergence direction. "
+     "Instance test — not a proof."),
+    ("MN-THM-000042", "dirichlet-theorem", check_dirichlet,
+     "Exact sieve lane counts to 10⁵ (mod-5 lanes "
+     "2387/2412/2402/2390 recomputed; non-coprime control "
+     "lane {2}) with float-log PNT-in-AP ratios labelled. "
+     "Infinitude is not finitely testable; L5 verifies "
+     "lane growth and equidistribution shadows. Instance "
+     "test — not a proof."),
 ]
 
 
@@ -3150,6 +3318,10 @@ def self_test():
            lambda: _chebyshev_result(), "pass")
     expect("Bertrand p<=2n to 10000 (correct)",
            lambda: _bertrand_result(), "pass")
+    expect("PNT ratio window + convergence direction (correct)",
+           lambda: _pnt_result(), "pass")
+    expect("Dirichlet lanes + control (correct)",
+           lambda: _dirichlet_result(), "pass")
 
     # Deliberately wrong variants must FAIL.
     expect("sum formula n(n-1)/2 (WRONG)",
@@ -3220,6 +3392,15 @@ def self_test():
            lambda: _bertrand_result(strict=True), "fail")
     expect("Bertrand p <= 3n/2 (WRONG)",
            lambda: _bertrand_result(factor=Fraction(3, 2)), "fail")
+    # Cycle 24 Inc 4 wrong variants: each must FAIL.
+    expect("PNT constant 2 (2x/log x) (WRONG)",
+           lambda: _pnt_result(constant=Fraction(2)), "fail")
+    expect("PNT |r-1| < 0.05 for all x>=1000 (WRONG)",
+           lambda: _pnt_result(tight=0.05), "fail")
+    expect("Dirichlet non-coprime lane holds >= 2 primes (WRONG)",
+           lambda: _dirichlet_result(non_coprime_min=2), "fail")
+    expect("Dirichlet lane (3,1) trails (3,2) by >= 100 (WRONG)",
+           lambda: _dirichlet_result(skew_bound=-100), "fail")
     expect("FLT near miss 6,8,9 claimed as n=3 solution (WRONG)",
            lambda: _flt_claim_result(6, 8, 9, 3), "fail")
     expect("FLT n=2 witness 3,4,5 (correct boundary)",

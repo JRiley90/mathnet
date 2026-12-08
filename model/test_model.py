@@ -922,7 +922,7 @@ check("T15 challenge_log schema on every theorem (L6)",
 _L5_NA_ALLOWLIST = {"MN-THM-000013", "MN-THM-000032",
                     "MN-THM-000034"}
 _COMP_SCRIPT_SHA256_PIN = (
-    "81a89ae5ed4c7e23f7279d32cbc279ef9e21db207c0d9120db55a9e1508cc0a2")
+    "9814cae76a3f2b9e98b886d866fc97381e07471a00fece9031f0ce23315c7bc0")
 _t16_bad = []
 try:
     _comp_path = _repo_root / "model" / "comp-checks-run.json"

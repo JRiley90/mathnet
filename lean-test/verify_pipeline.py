@@ -360,6 +360,12 @@ EXPECTED_DECLS = [
     "Chebyshev.psi_le_const_mul_self",
     "Chebyshev.psi_ge",
     "Nat.exists_prime_lt_and_le_two_mul",
+    # Cycle 24 Increment 4 (PNT + Dirichlet):
+    "Nat.isEquivalent_primeCounting",
+    "Chebyshev.isEquivalent_theta_id",
+    "Chebyshev.isEquivalent_psi_id",
+    "Nat.forall_exists_prime_gt_and_modEq",
+    "Nat.isEquivalent_card_prime_modEq",
 ]
 TEST_DECLS = [
     "two_plus_two",
@@ -545,6 +551,19 @@ VERIFY_MAX_AXIOMS = {
     "Chebyshev.psi_ge":
         ["propext", "Classical.choice", "Quot.sound"],
     "Nat.exists_prime_lt_and_le_two_mul":
+        ["propext", "Classical.choice", "Quot.sound"],
+    # Cycle 24 Increment 4 (PNT + Dirichlet): bounds are the
+    # standard-three set; the Inc 4 direct type-check (8 Dec 2026)
+    # observes the actual footprints before the pipeline run.
+    "Nat.isEquivalent_primeCounting":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "Chebyshev.isEquivalent_theta_id":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "Chebyshev.isEquivalent_psi_id":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "Nat.forall_exists_prime_gt_and_modEq":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "Nat.isEquivalent_card_prime_modEq":
         ["propext", "Classical.choice", "Quot.sound"],
 }
 

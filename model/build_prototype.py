@@ -8,8 +8,12 @@ as the template.
 
   python3 build_prototype.py
 
-Writes: generated-prototype-v25.html (next to this file; Cycle 24
-Increment 2 deepens the Riemann Hypothesis record — verified
+Writes: generated-prototype-v27.html (next to this file; Cycle 24
+Increment 4 admits the Prime Number Theorem and Dirichlet's
+theorem on primes in arithmetic progressions (40 -> 42) and
+replaces the white-box Banzai avatar with the transparent
+cut-out everywhere he appears; Increment 3 admitted Batch A;
+Increment 2 deepened the Riemann Hypothesis record — verified
 Level 3 checking account, community-certification L3/L4 honesty
 branch, arithmetic-consequence sources; Increment 1 added the
 copyright/licence footer and the public proof submission
@@ -149,7 +153,7 @@ _HERE = Path(__file__).resolve().parent
 # so the generator works from ANY working directory.
 MODEL = str(_HERE / "mathnet-model-v1.json")
 TEMPLATE = str((_HERE / "../../../your_files/mathnet-mathematical-intelligence-network/mathnet-mathematical-intelligence-network.html").resolve())
-OUT = "generated-prototype-v26.html"
+OUT = "generated-prototype-v27.html"
 
 m = json.load(open(MODEL))
 html = open(TEMPLATE).read()
@@ -1081,6 +1085,9 @@ short["poincare-conjecture-3d"] = "Poincaré Conjecture (3D)"
 short["prime-reciprocals"] = "Divergence of Σ 1/p"
 short["chebyshev-bounds"] = "Chebyshev Bounds"
 short["euler-product"] = "Euler Product Formula"
+# Cycle 24 Inc 4: Dirichlet's full title is too wide for
+# the narrow stage (full title stays on the record).
+short["dirichlet-theorem"] = "Dirichlet's Theorem"
 short_js = "var SHORT_LABEL = " + json.dumps(short, ensure_ascii=False) + ";"
 # SHORT_LABEL is a single line — replace that line only (a block patch to the
 # next section header would delete the whole graph-logic section).
@@ -2641,9 +2648,12 @@ patch_once("document.querySelectorAll('.tab').forEach(function(t){\n"
 #     "Jensen's inequality" is classical content and stays);
 #   * model/ai-breakthroughs.json (14 documented milestones,
 #     each introduced by a Banzai speech bubble; R18 guards);
-#   * model/assets/banzai-avatar.webp (Jake's Banzai — the
-#     super-realistic version, no ring, not the cartoon),
-#     embedded ONCE as a CSS data URI and reused by class.
+#   * model/assets/banzai-cutout.png (Jake's Banzai — the
+#     super-realistic version, no ring, not the cartoon, as a
+#     TRANSPARENT CUT-OUT: Jake, 8 Dec 2026 ~3:53am — never in
+#     a white box, never on a background plate, everywhere he
+#     appears in the app), embedded ONCE as a CSS data URI and
+#     reused by class.
 # Positioning (Jake ~1:27pm): title "MATHNET — The Mathematical
 # Intelligence Network", subtitle "A living map of only what
 # has been proven." (Jake's "and human checked" is held back:
@@ -2665,14 +2675,14 @@ import base64 as _b64
 _lab = json.load(open(_HERE / "research-preprints.json", encoding="utf-8"))
 _lab_items = _lab["items"]
 _ai = json.load(open(_HERE / "ai-breakthroughs.json", encoding="utf-8"))
-_avatar_path = _HERE / "assets" / "banzai-avatar.webp"
+_avatar_path = _HERE / "assets" / "banzai-cutout.png"
 if _avatar_path.exists():
     _avatar_b64 = _b64.b64encode(_avatar_path.read_bytes()).decode("ascii")
 else:
-    # Repo/CI fallback: the avatar also ships as base64 text so the
+    # Repo/CI fallback: the cut-out also ships as base64 text so the
     # repository stays text-only and reproducible anywhere.
     _avatar_b64 = "".join(
-        (_HERE / "assets" / "banzai-avatar.b64.txt").read_text(
+        (_HERE / "assets" / "banzai-cutout.b64.txt").read_text(
             encoding="ascii").split())
 assert len(_lab_items) == 39, f"expected 39 lab items, got {len(_lab_items)}"
 assert all(i["verification"]["human_refereed"] is False for i in _lab_items), \
@@ -3072,7 +3082,7 @@ patch_once("  <footer>", _lab_html + _ai_html + "  <footer>",
 _css = """
   /* ---------- Cycle 19 integration ---------- */
   .brand{display:flex;align-items:center;gap:16px}
-  .banzai-avatar{display:inline-block;width:56px;height:56px;border-radius:12px;border:1px solid var(--line);background-image:url("data:image/webp;base64,__AVATAR_B64__");background-size:cover;background-position:center;flex:none}
+  .banzai-avatar{display:inline-block;width:56px;height:56px;background-image:url("data:image/png;base64,__AVATAR_B64__");background-size:contain;background-repeat:no-repeat;background-position:center bottom;flex:none}
   .brand .subtitle{font-family:var(--serif);color:var(--cyan);font-size:1.15rem;margin:2px 0 0}
   .status-bar{border-top:1px solid var(--line-soft)}
   .status-inner{max-width:1180px;margin:0 auto;padding:7px 20px;display:flex;flex-wrap:wrap;gap:4px 18px;font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--silver)}

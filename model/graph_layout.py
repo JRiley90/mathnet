@@ -224,6 +224,9 @@ def compute_depths(model):
 
 _SHORT_TITLES = {
     "poincare-conjecture-3d": "Poincaré Conjecture (3D)",
+    # Cycle 24 Increment 4: Dirichlet's full title is too wide
+    # for the narrow stage (full title stays on the record).
+    "dirichlet-theorem": "Dirichlet's Theorem",
 }
 
 
@@ -859,6 +862,93 @@ def place_edge_labels(edges, nodes_xy, kinds, labels, m, w, h):
         placed_buckets.setdefault(int(((pb[1] + pb[3]) / 2) // 64),
                                   []).append(pb)
         out[(frm, to, dep_id)] = (c[0], c[1], lx, ly)
+    # Cycle 24 Inc 4 post-pass: a label whose best candidate
+    # still violated (or whose stage clamp traded an
+    # out-of-stage box for an overlap) is re-searched against
+    # ALL placed labels with the extended candidate set.
+    # Only a viol == 0 re-placement is accepted, so the pass
+    # can only remove (d)/(e) violations, never add one.
+    _by_key = {(f, t, d): (f, t, lb, d)
+               for (f, t, lb, d) in edges}
+
+    def _viol_full(key, lx, ly):
+        _f, _t, label, _d = _by_key[key]
+        eb = edge_label_box(lx, ly, label, m)
+        ieb = inflate(eb)
+        viol = 0
+        if eb[0] < 0 or eb[2] > w or eb[1] < 0 or eb[3] > h:
+            viol += 1
+        for b in boxes.values():
+            if boxes_overlap(ieb, b):
+                viol += 1
+        for (_cid, cx, cy, r) in cores:
+            if box_circle(ieb, cx, cy, r):
+                viol += 1
+        for k2, (_cx, _cy, lx2, ly2) in out.items():
+            if k2 == key:
+                continue
+            pb2 = inflate(edge_label_box(
+                lx2, ly2, _by_key[k2][2], m))
+            if boxes_overlap(ieb, pb2):
+                viol += 1
+        return viol
+
+    def _ext_candidates(key):
+        frm, to, label, dep_id = _by_key[key]
+        p0, p1 = nodes_xy[frm], nodes_xy[to]
+        c = routed[key]
+        dx, dy = p1[0] - p0[0], p1[1] - p0[1]
+        chord = math.hypot(dx, dy) or 1.0
+        mx, my = (p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2
+        bow = ((c[0] - mx) * (-dy / chord)
+               + (c[1] - my) * (dx / chord))
+        bow_sign = 1.0 if bow >= 0 else -1.0
+        lw = label_width(label, m["w_edge"])
+        ext = []
+        offs = [0.0]
+        for k in range(1, 26):
+            offs += [10.0 * k, -10.0 * k]
+        for i in range(49):
+            t = 0.02 + 0.02 * i
+            pt = bezier_point(p0, c, p1, t)
+            tx = (2 * (1 - t) * (c[0] - p0[0])
+                  + 2 * t * (p1[0] - c[0]))
+            ty = (2 * (1 - t) * (c[1] - p0[1])
+                  + 2 * t * (p1[1] - c[1]))
+            tl = math.hypot(tx, ty) or 1.0
+            qx, qy = -ty / tl, tx / tl
+            if qx * (-dy / chord) + qy * (dx / chord) < 0:
+                qx, qy = -qx, -qy
+            for off in offs:
+                o = off * bow_sign
+                x, y = pt[0] + o * qx, pt[1] + o * qy
+                pref = abs(t - 0.5) * 100 + abs(off)
+                ext.append((pref, t, x, y))
+                cx2 = max(lw / 2 + 1, min(w - lw / 2 - 1, x))
+                cy2 = max(-m["edge_box"][0] + 1,
+                          min(h - m["edge_box"][1] - 1, y))
+                if cx2 != x or cy2 != y:
+                    ext.append((pref + 0.5, t, cx2, cy2))
+        ext.sort(key=lambda v: (v[0], v[1], v[2], v[3]))
+        return [(x, y) for (_p, _t, x, y) in ext]
+
+    for _pass in range(3):
+        _bad = [k for k in sorted(out)
+                if _viol_full(k, out[k][2], out[k][3]) > 0]
+        if not _bad:
+            break
+        _progress = False
+        for key in _bad:
+            if _viol_full(key, out[key][2], out[key][3]) == 0:
+                continue
+            for (lx, ly) in _ext_candidates(key):
+                if _viol_full(key, lx, ly) == 0:
+                    _c0 = out[key]
+                    out[key] = (_c0[0], _c0[1], lx, ly)
+                    _progress = True
+                    break
+        if not _progress:
+            break
     return out
 
 

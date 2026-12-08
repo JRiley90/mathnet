@@ -806,3 +806,310 @@ break_r31.py 10/10 and break_t21.py 2/2 (see
 deployed in this pass — upload, CI and the live
 check remain the parent's step, per the verdict's
 clearance.
+
+## 4. Increment 4 — PNT + Dirichlet deep pair (40 → 42) + Banzai cut-out fix — VERIFIED (disk)
+
+The deep pair (prep: `cycle24-work/batch-a-prep.md` §§1–2,
+both READY) admits the Prime Number Theorem as
+MN-THM-000041 and Dirichlet's theorem on primes in
+arithmetic progressions as MN-THM-000042. The increment
+also carries Jake's Banzai cut-out fix (8 Dec 2026,
+3:53am: Banzai is always the transparent cut-out, never
+in a white box or on a background plate, everywhere in
+the app). Disk only — the parent handles Gemini's
+verdict turn, upload, CI, live check, and deploy. Staged
+8 Dec 2026; v27 built and PRE-FLIGHT passed the same
+day.
+
+### 4.1 Verification before integration
+
+- **Declarations at the pin** (Mathlib fc4f59e, grep- and
+  doc-gen4-verified live, HTTP 200): PNT π-form
+  `Nat.isEquivalent_primeCounting`
+  (LSeries/WeakPNT.lean:143), θ-form
+  `Chebyshev.isEquivalent_theta_id` (:102), ψ-form
+  `Chebyshev.isEquivalent_psi_id` (:90, limit form
+  `tendsto_psi_div_atTop` :84); Dirichlet
+  `Nat.forall_exists_prime_gt_and_modEq`
+  (LSeries/PrimesInAP.lean:463), infinitude form
+  `Nat.infinite_setOfPred_prime_and_modEq` (:475),
+  PNT-in-AP `Nat.isEquivalent_card_prime_modEq`
+  (WeakPNT.lean:166). Sources MN-SRC-000114…000117
+  (Wikipedia PNT, MIT 18.785 Lecture 16 (2025),
+  Wikipedia Dirichlet, MIT 18.785 Lecture 17 (2015))
+  live-checked HTTP 200; deep URLs only (T21).
+- **Edges traced in Mathlib source, not assumed.**
+  PNT→Chebyshev `depends_on`: the Wiener–Ikehara side
+  condition is `Chebyshev.sum_range_vonMangoldt_le`
+  (Chebyshev.lean:500, from `psi_le_const_mul_self`
+  :484), spent at WeakPNT.lean:66; ψ − θ = o(x)
+  (Chebyshev.lean:656); π-form from θ-form by Abel
+  summation. PNT→Euler Product and Dirichlet→Euler
+  Product `depends_on`: L-function nonvanishing on
+  Re s ≥ 1 (Nonvanishing.lean:301) applies
+  `LSeries_eulerProduct_exp_log` to ζ, L(·, χ),
+  L(·, χ²); MN-THM-000036 records the ζ case, and the
+  edge notes say so. Dirichlet→Totient `depends_on`:
+  the traced role is φ(q) as character count /
+  |(ZMod q)ˣ| and the 1/φ(q) constants, not the
+  totient congruence itself; the edge note says so.
+  **No PNT→RH edge and no RH→PNT edge** (PNT needs
+  only ζ ≠ 0 on Re s = 1; RH would sharpen the error
+  term to ψ(x) = x + O(√x log²x) — stated in text
+  only). **No Dirichlet→PNT edge** (traced:
+  PrimesInAP's infinitude proof uses
+  `not_summable_residueClass_prime_div`, not
+  PNT-in-AP; PNT-in-AP is recorded as Dirichlet's
+  strengthening formalisation, proved via
+  Wiener–Ikehara independently).
+- **Lean pipeline**: VerifyClassics gained 2 imports
+  (`LSeries.WeakPNT`, `LSeries.PrimesInAP`), 5
+  examples, 5 `#print axioms`. Direct type-check exit
+  0 (5m22s), all five new declarations standard-three
+  axioms only. Full pipeline PASS — 72 checks, 0
+  failures, run `run-20261208T120426692481Z.json`
+  (SHA 58d2deb5…, VerifyClassics duration 350.2s);
+  55 declarations, explicit tight bounds for all 55.
+- **Comp-checks (L5)**: numbers recomputed
+  independently before coding (π(10⁶) = 78,498; PNT
+  ratios r(10³) = 1.1605, r(10⁴) = 1.1320,
+  r(10⁵) = 1.1043, r(10⁶) = 1.0845; mod-5 lanes at
+  10⁵ = 2387/2412/2402/2390; control lane (4, 2) =
+  {2} only; PNT-in-AP ratios at 10⁵ in (1.05, 1.12);
+  counts (3, 1) = 4784 vs (3, 2) = 4807). Self-test
+  caught every wrong variant. Main run: 39 pass,
+  3 not_applicable, 0 fail (42 results).
+
+### 4.2 What changed
+
+- **Records** (staged by `cycle24-work/stage_inc4.py`
+  from the v26 base, two phases, ONE regeneration):
+  theorems 40 → 42, proofs 73 → 77 (MN-PRF-000074…077:
+  Hadamard/de la Vallée Poussin 1896 main +
+  Erdős–Selberg 1949 independent for PNT; Dirichlet
+  1837 main + Selberg 1949 elementary independent for
+  Dirichlet), formal proofs 53 → 58 (MN-FML-000054…058:
+  PNT π/θ/ψ forms documenting the ψ → θ → π
+  equivalence chain; Dirichlet ∀n∃p>n form + PNT-in-AP
+  strengthening), verification runs 54 → 59
+  (MN-VRF-000055…059 minted from the pipeline PASS
+  run), dependencies 95 → 104 (MN-DEP-000096…104),
+  sources 113 → 117 (MN-SRC-000114…117;
+  MN-SRC-000008 supports += both theorems),
+  contributors 53 → 57 (MN-CON-000054…057: Hadamard,
+  de la Vallée Poussin, Selberg, Legendre; Dirichlet
+  MN-CON-000010, Gauss MN-CON-000005, Erdős
+  MN-CON-000053 already present). Chain 501 → 534,
+  cumulative `cd13487717c0` → `a50fea571bf3`. Model
+  SHA-256 `8f8297ec351a…`. Status bar recomputed:
+  42 Established · depth 5.0 of 6 · strength 76/100
+  (both new theorems 75/5 — L4 absent, honestly).
+- **Honesty notes** (R32-guarded): PNT's π-form is
+  derived from θ ~ x; Mathlib's PNT is the ψ/θ form
+  via Wiener–Ikehara — the equivalence chain is stated
+  plainly; Chebyshev's elementary bounds alone do not
+  suffice (θ ≍ x is not θ ~ x); PNT needs nonvanishing
+  on Re s = 1 only, RH's √x log²x error term is text
+  only. Dirichlet holds only for gcd(a, q) = 1 (the
+  (4, 2) lane holds only p = 2); L(1, χ) ≠ 0 is the
+  heart; PNT-in-AP is labelled the strengthening, and
+  infinitude alone does not assert equidistribution.
+  Euler 1775 (a = 1 case) and Legendre's conjecture
+  are in the author notes; Selberg's elementary routes
+  carry no separate formalisation and say so.
+- **Banzai cut-out**: `model/assets/banzai-cutout.png`
+  (154×168 RGBA, 53,699 bytes, true alpha 0–255,
+  LANCZOS-downscaled from
+  `cycle24-work/diagrams/banzai-cutout.png` 923×1010,
+  visually verified on a dark panel) embedded as the
+  single PNG data URI; `.banzai-avatar` has no border
+  and no border-radius, `background-size:contain`,
+  centred bottom; all three usages (brand header,
+  breakthrough `.ai-head`, `.banzai-row`) share the
+  class. The retired white-box avatar (320×320 RGB
+  webp) is preserved at
+  `cycle24-work/retired-banzai-avatar-whitebox.webp`
+  and R32 asserts its base64 head and any
+  `data:image/webp` are absent from the shipped HTML.
+- **Queue, pathways, scope, glossary**: candidate
+  queue 35 → 33 (PNT + Dirichlet removed, renumbered;
+  no other entry cited them by rank or title —
+  verified, with a loud assert if that stops being
+  true; the GRH-Dirichlet entry's glossary note
+  updated). MN-PTH-000003 gains 000041, 000042 before
+  MN-THM-000032. Scope note → "Forty-two classical
+  theorems … Cycle 24 Increment 4", NQE 8.7 quarantine
+  sentence verbatim. Glossary gains `L(s, χ)` and
+  `~[atTop]` (also_covers ∼, ≍, IsEquivalent) with
+  examples occurring verbatim in the new records
+  (R28c). Query synonyms gain the PNT/Dirichlet alias
+  sets; technique buckets: PNT → Counting /
+  Combinatorial, Dirichlet → Modular / Algebraic.
+- **Geometry at 42 (MN-BL-19)**: canonical
+  `compute_layout` ran first (1525.4s): desktop
+  hard = 6 (f = 6), narrow hard = 50 (e = 1, f = 49)
+  — canonical cannot reach hard = 0 unaided at 42,
+  disclosed. Solver-assist with the same gl
+  primitives: desktop warm-started from the v26 layout
+  (hard 2 → anneal → 0). Narrow: v26 narrow layout
+  y-scaled ×2.0 with the two new nodes at
+  neighbour-centroid y (descent hard 7); repair
+  stalled at pairs = 4 (bertrand→chebyshev blocked by
+  PNT, fta→c-prime by Dirichlet, sqrt-p→c-prime by
+  c-div, wilson→c-prime by harmonic); a teleport phase
+  reached pairs = 0 but moved c-prime/chebyshev far
+  from their slots; the accepted solution (v5,
+  full-route trial scoring — coarse scoring overstates
+  crossings and rejects moves the emit routing
+  accepts) reaches pairs = 0 with c-prime and
+  chebyshev-bounds unmoved (PNT (40, −20), Dirichlet
+  (−40, −40), c-div (−40, +280) from the pairs = 4
+  state, harmonic teleported then beautified back to
+  (377, 1698) near its (369, 1634) slot). Final:
+  desktop hard = 0, narrow hard = 0, cache-hit
+  equality asserted; before/after in
+  `cycle24-work/layout-inc4.json`. Solver scripts:
+  `solve_narrow_inc4.py`, `_v2`, `_v4`, `_v5`, `_v6`
+  (v3 superseded by v5/v6; all SHA-pinned in the
+  pack).
+
+### 4.3 Checks
+
+- Generator suite R0–R32 ALL PASS on v27 (R32 new:
+  Inc 4 honesty fragments + Banzai cut-out; R23
+  extended with Inc 4 alias queries; R28c covers the
+  two new glossary entries).
+- PRE-FLIGHT OK: all 7 checks passed (verbatim in
+  `cycle24-work/preflight-inc4.txt`).
+- Break-proofs 10/10 caught
+  (`cycle24-work/breakproofs/break_r32.py`, log
+  verbatim in the pack): R32-1…6 (Wiener–Ikehara,
+  gcd(a, q) = 1, retired webp head, border-radius,
+  strengthening, do not suffice), R23-1/2 (pnt /
+  pnt in ap synonyms), R28c-1/2 (glossary examples).
+- v27: `model/generated-prototype-v27.html`,
+  1,865,994 bytes, SHA-256
+  `c0dbbb6324cb9332796edaf2a4f8a6df3f87b22f94cbca6c4ad5b5e71bb8bfc8`.
+
+### 4.4 Deviations and integration fixes
+
+1. **Queue-suggested PNT→Completeness edge declined.**
+   The candidate queue proposed PNT depends_on
+   MN-THM-000024 (Completeness); too generic — the
+   c-limit `uses_definition` edge covers asymptotic
+   equivalence. Recorded here as the deviation.
+2. **SHORT_LABEL for Dirichlet** (build fail:
+   narrow label out of viewBox, full title 566 units
+   wide in a 560 stage). `short["dirichlet-theorem"] =
+   "Dirichlet's Theorem"` added in build_prototype.py,
+   mirroring graph_layout's `_SHORT_TITLES`; full title
+   stays on the record.
+3. **place_edge_labels post-pass** (R26 synthetic46
+   narrow e = 1: crt→bezout vs wilson→euclid-lemma
+   label overlap). A label whose best candidate still
+   violated (or whose stage clamp traded out-of-stage
+   for overlap) is now re-searched against ALL placed
+   labels with the extended candidate set; only
+   viol == 0 re-placements are accepted, so the pass
+   can only remove (d)/(e) violations. Synthetic46
+   a-e = 0 on both layouts after the fix; the shipped
+   layout cache is byte-unchanged (cache hit verified).
+4. **R12 avatar count** updated from the retired webp
+   data URI to the PNG cut-out (exactly 1 embed; R32
+   separately asserts webp absent and PNG == asset).
+5. **T16 pin re-pinned** to the Inc 4 comp-checks
+   script SHA `9814cae76a3f…` (script changed to add
+   the PNT/Dirichlet checks; run re-recorded).
+6. **Pipeline unit test** fixture gains the five Inc 4
+   declarations; tight-bounds count 50 → 55 with
+   explicit standard-three bounds asserted for the
+   five.
+7. **R23 guard strengthened after break-proof
+   failure**: removing the "prime number theorem" /
+   "dirichlet" synonyms was NOT caught (title-token
+   fallback resolves the derived title queries). The
+   R23 fixture now also asserts alias queries that
+   resolve only through synonyms ("pnt", "hadamard",
+   "how many primes", "pnt in ap", "primes in ap");
+   the revised break-proofs (remove "pnt" / "pnt in
+   ap") are caught. Guard strengthened, not weakened.
+8. **Layout run interruptions**: two stage runs were
+   stopped by the runtime mid-repair (SIGTERM); the
+   checkpoint/resume path (desktop checkpoint hard = 0
+   preserved; canonical result not rerun on resume)
+   carried the work through. A checkpoint-overwrite
+   flaw (a later candidate's repair overwriting an
+   earlier better checkpoint) was found and fixed with
+   a global-best guard.
+
+### 4.5 Honest limits
+
+- L4 absent for both new theorems (no independent
+  re-run of MATHNET's Lean check yet — backlog
+  MN-BL-11); strength 75/5 each, status bar 76/100.
+- The formalised PNT route is Mathlib's modern
+  Wiener–Ikehara route; the 1896 Hadamard/de la
+  Vallée Poussin proof is architecture-labelled in
+  the main proof, not formalised step-for-step. The
+  Erdős–Selberg (PNT) and Selberg (Dirichlet)
+  elementary routes carry no separate formalisation;
+  the statements are verified under the main proofs'
+  formalisations.
+- Canonical `compute_layout` still cannot produce
+  hard = 0 unaided at 42 theorems (desktop f = 6,
+  narrow hard = 50); the shipped layout is
+  solver-assisted as disclosed in §4.2 (MN-BL-19
+  remains the scalability constraint; the R26
+  synthetic46 benchmark reports f = 26/55 honestly
+  with a-e = 0).
+- L5 comp-checks are finite-range instance tests of
+  asymptotic/infinitude claims; they verify the
+  finite shadows (ratio convergence direction, lane
+  growth, equidistribution windows), not the limits.
+
+### 4.6 Gemini verdict fix pass (B1–B3, N1) — VERIFIED (disk)
+
+Gemini's Inc 4 audit (shared Doc, 8 Dec 2026 ~12:35pm GMT)
+returned PASS WITH CHANGES: B1 (Dirichlet L(1, χ) ≠ 0 proof
+split into complex-χ conjugate/3–4–1 vs real-quadratic
+class-number/ζ·L cases — 3–4–1 alone cancels for real
+quadratic χ since ζ³·|L(χ)|⁴·|L(χ²)| has pole order 4;
+Selberg 1949 elementary proof corrected to the
+Σ (log p)/p form, principal character x/φ(q) only after
+orthogonality averaging), B2 (mod-5 lane wording: remainders
+1/2/3/4 hold 2,387 / 2,412 / 2,402 / 2,390 primes to 10⁵ —
+independently recomputed by sieve; 2,412 includes p = 2, so
+"ending 7" is 2,411), B3 (text-only CI fallback
+`model/assets/banzai-cutout.b64.txt`, SHA-256
+a5423bd41ef477a1529c7106eab302207e653797efbd9ebf46d89153cdcaca79,
+71,600 base64 chars at 76/line), N1 (R32 sweeps every
+`.banzai-avatar` CSS rule). B1/B2 applied verbatim in
+`cycle24-work/stage_inc4.py` (SHA-256
+5a962d38b4ab940a6bb56d02d9330d672c582b45b73c2dfded37a8f7d84adfea);
+N1 in `model/test_prototype.py` (SHA-256
+3c15ca09a0c29a2b5967c8aa9255dca65322f6d9146a5c74f723ffff1de21023).
+PNT numbers independently recomputed before staging
+(π(10⁶) = 78,498; ratios 1.1605 / 1.1320 / 1.1043 / 1.0845;
+θ(10⁵)/10⁵ = 0.9969).
+
+Re-staged from `base-model-cycle24inc3.json` via
+`cycle24-work/restage_inc4_fixes.py` (layout cache-reuse:
+projection SHA unchanged, verify_geometry hard = 0 both
+layouts — no layout solver re-run, no Lean re-run, per the
+verdict), --phase2 against the existing PASS latest.json,
+ONE regenerate_chain (501 → 534, cumulative
+cd13487717c0 → 5e6f1597714a). v27 rebuilt:
+`model/generated-prototype-v27.html`, 1,867,624 bytes,
+SHA-256 df9bfb0583a3db22451a9bd88d82b0eec0c07da19bd05cf0d44d7772e5304167;
+model SHA-256 867f91a80a65…; counts unchanged (42 theorems,
+77 proofs, 58 formal, 59 runs, 104 deps, 117 sources,
+57 contributors; status bar 42 · 5.0 of 6 · 76/100).
+
+Checks: PRE-FLIGHT OK 7/7 (`preflight-inc4-fixpass.txt`);
+break_r32.py 10/10 caught; B3 fallback verified — with
+`banzai-cutout.png` removed, `check_committed_html.py`
+exit 0 FRESH (fallback build byte-identical) and
+`test_prototype.py` ALL CHECKS PASS via
+`banzai-cutout.b64.txt`; PNG restored (SHA-256
+acaadb843bc29fbd80f793f2d7589d063c887bc620327d1cab35e0ac5e6bd978).
+Cleared for upload per the verdict.

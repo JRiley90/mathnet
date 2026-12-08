@@ -218,7 +218,7 @@ _HERE = Path(__file__).resolve().parent
 # root and died with "cannot read html/model". The defaults are now
 # resolved from this file's own location, so the suite works from
 # ANY working directory.
-HTML = sys.argv[1] if len(sys.argv) > 1 else str(_HERE / "generated-prototype-v26.html")
+HTML = sys.argv[1] if len(sys.argv) > 1 else str(_HERE / "generated-prototype-v27.html")
 MODEL = sys.argv[2] if len(sys.argv) > 2 else str(_HERE / "mathnet-model-v1.json")
 
 DIM_LABELS = [
@@ -936,9 +936,9 @@ try:
     if _manifesto not in _html_norm:
         r12_ok = False
         r12_detail.append("manifesto text missing or altered")
-    if html.count("data:image/webp;base64,") != 1:
+    if html.count("data:image/png;base64,") != 1:
         r12_ok = False
-        r12_detail.append(f"avatar data URI embedded {html.count('data:image/webp;base64,')} times, expected exactly 1")
+        r12_detail.append(f"avatar data URI embedded {html.count('data:image/png;base64,')} times, expected exactly 1")
     _head_region = html[:html.find("<nav")] if "<nav" in html else ""
     if 'class="banzai-avatar"' not in _head_region \
             or 'aria-label="Banzai, the MATHNET mascot"' not in _head_region:
@@ -2438,6 +2438,16 @@ try:
                 {"q": "chebyshev", "expect": "chebyshev-bounds"},
                 {"q": "prime reciprocals",
                  "expect": "prime-reciprocals"},
+                # Cycle 24 Inc 4: alias queries that resolve
+                # only through the PNT/Dirichlet synonyms.
+                {"q": "pnt", "expect": "prime-number-theorem"},
+                {"q": "hadamard",
+                 "expect": "prime-number-theorem"},
+                {"q": "how many primes",
+                 "expect": "prime-number-theorem"},
+                {"q": "pnt in ap", "expect": "dirichlet-theorem"},
+                {"q": "primes in ap",
+                 "expect": "dirichlet-theorem"},
             ],
             "community": sorted({
                 _p["theorem_id"] for _p in model["proofs"]
@@ -4038,6 +4048,105 @@ try:
         "; ".join(r31_detail[:6]) if r31_detail else
         "six Batch A honesty notes verbatim; citation format "
         "exact; tab fade + Inc 3 glossary present",
+    )
+
+    # --- R32: Increment 4 PNT + Dirichlet honesty + Banzai
+    # cut-out (Cycle 24 Increment 4) ---
+    # The two deep-pair records must carry their honesty
+    # notes verbatim: PNT's π-form via θ ~ x with the
+    # Chebyshev-insufficiency note (θ ≍ x ≠ θ ~ x), the
+    # Wiener–Ikehara formalised route, ζ nonvanishing on
+    # Re s = 1 (not RH), and the RH error-term sharpening
+    # stated as text only; Dirichlet's coprime-only scope,
+    # L(1, χ) ≠ 0 heart, and the PNT-in-AP strengthening
+    # labelled as a strengthening. Banzai must be the
+    # transparent cut-out everywhere: the retired white-box
+    # webp asset's base64 must be absent, the shipped PNG
+    # data URI must equal model/assets/banzai-cutout.png,
+    # and the .banzai-avatar rule must carry no border or
+    # border-radius (no box, no background plate).
+    r32_detail = []
+    _proofs32 = {p.get("mnId"): p for p in proofs
+                 if isinstance(p, dict)}
+    _inc432 = {
+        "MN-THM-000041": ("Wiener–Ikehara", "Re s = 1",
+                          "do not suffice", "1896",
+                          "√x log²x"),
+        "MN-THM-000042": ("L(1, χ) ≠ 0", "1837",
+                          "strengthening",
+                          "gcd(a, q) = 1"),
+    }
+    for _tid32, _frags32 in sorted(_inc432.items()):
+        _p32 = _proofs32.get(_tid32)
+        if _p32 is None:
+            r32_detail.append(f"{_tid32}: Inc 4 record absent")
+            continue
+        _blob32 = json.dumps(_p32, ensure_ascii=False)
+        for _frag32 in _frags32:
+            if _frag32 not in _blob32:
+                r32_detail.append(
+                    f"{_tid32}: honesty fragment {_frag32!r} "
+                    "absent")
+    _OLD_WEBP32 = ("UklGRqZdAABXRUJQVlA4IJpdAABw8gCdASpAAUABPj0"
+                   "aikOiIaEiLNhLOEAHiWdu")
+    if _OLD_WEBP32 in html:
+        r32_detail.append(
+            "retired white-box avatar webp base64 present")
+    if "data:image/webp" in html:
+        r32_detail.append("data:image/webp present in HTML")
+    _cut32 = _HERE / "assets" / "banzai-cutout.png"
+    _cut32_b64 = _HERE / "assets" / "banzai-cutout.b64.txt"
+    if _cut32.exists():
+        import base64 as _b6432
+        _want32 = _b6432.b64encode(
+            _cut32.read_bytes()).decode("ascii")
+    elif _cut32_b64.exists():
+        _want32 = "".join(
+            _cut32_b64.read_text(encoding="ascii").split())
+    else:
+        _want32 = None
+        r32_detail.append("banzai-cutout asset absent")
+    if _want32 is not None:
+        if "data:image/png;base64," + _want32 not in html:
+            r32_detail.append(
+                "shipped PNG data URI != banzai-cutout asset")
+    _rules32 = re.findall(
+        r"[^{}]*\.banzai-avatar[^{]*\{([^}]*)\}", html)
+    if not _rules32:
+        r32_detail.append(".banzai-avatar CSS rule absent")
+    else:
+        for _idx32, _rule32 in enumerate(_rules32):
+            if "border-radius" in _rule32:
+                r32_detail.append(
+                    f".banzai-avatar rule[{_idx32}] carries "
+                    "border-radius (box frame)")
+            if "border:" in _rule32 or "border-" in _rule32:
+                r32_detail.append(
+                    f".banzai-avatar rule[{_idx32}] carries a "
+                    "border (box frame)")
+            if "background-color" in _rule32:
+                r32_detail.append(
+                    f".banzai-avatar rule[{_idx32}] carries "
+                    "background-color (plate)")
+        _base32 = _rules32[0]
+        if "background-size:contain" not in _base32:
+            r32_detail.append(
+                ".banzai-avatar rule lacks "
+                "background-size:contain (cut-out must "
+                "not be cropped to a plate)")
+        if "data:image/png;base64," not in _base32:
+            r32_detail.append(
+                ".banzai-avatar rule lacks PNG data URI")
+    if html.count('class="banzai-avatar"') < 3:
+        r32_detail.append(
+            "banzai-avatar spans missing (header + cards)")
+    check(
+        "R32 Inc 4 honesty fragments + Banzai cut-out "
+        "(Cycle 24 Inc 4)",
+        not r32_detail,
+        "; ".join(r32_detail[:6]) if r32_detail else
+        "PNT/Dirichlet honesty notes verbatim; Banzai is "
+        "the transparent cut-out (no white box, no plate)",
     )
 
 

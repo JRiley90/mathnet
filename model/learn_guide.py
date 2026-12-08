@@ -682,6 +682,39 @@ GLOSSARY = [
      "convention_note": "",
      "example": {"text": "χ_K", "theorem_id": "MN-THM-000032",
                  "occurrence": "model"}},
+    {"category": "D", "symbol": "L(s, χ)", "key": "L(s, χ)",
+     "also_covers": ["DirichletCharacter.LFunction"],
+     "name": "Dirichlet L-function",
+     "read_aloud": "L of s, chi",
+     "meaning": "For a Dirichlet character χ mod q, L(s, χ) = "
+                "Σ χ(n)/n^s sums the character against powers "
+                "of n — the Riemann zeta function ζ(s) is the "
+                "case of the trivial character. Dirichlet's "
+                "theorem turns on L(1, χ) ≠ 0 for every "
+                "non-trivial χ: if some L(1, χ) vanished, a "
+                "whole residue class could run out of primes. "
+                "Lean writes DirichletCharacter.LFunction.",
+     "convention_note": "",
+     "example": {"text": "L(s, χ)", "theorem_id": "MN-THM-000042",
+                 "occurrence": "model"}},
+    {"category": "D", "symbol": "~[atTop]", "key": "~[atTop]",
+     "also_covers": ["∼", "≍", "IsEquivalent"],
+     "name": "Asymptotic equivalence",
+     "read_aloud": "is asymptotic to (as x tends to infinity)",
+     "meaning": "f ~[atTop] g means the ratio f(x)/g(x) tends "
+                "to 1 as x → ∞: the two functions agree to "
+                "within a vanishing relative error, not "
+                "exactly. The Prime Number Theorem "
+                "π(x) ~ x/log x is of this form. The weaker "
+                "relation f ≍ g (same order of magnitude) "
+                "only traps the ratio between two positive "
+                "constants — Chebyshev's bounds give θ(x) ≍ x, "
+                "which is strictly weaker than θ(x) ~ x. Lean "
+                "writes Asymptotics.IsEquivalent Filter.atTop.",
+     "convention_note": "",
+     "example": {"text": "π(⌊x⌋₊) ~[atTop] x / log x",
+                 "theorem_id": "MN-THM-000041",
+                 "occurrence": "model"}},
     {"category": "D", "symbol": "Λ(n)", "key": "Λ", "also_covers": [],
      "name": "Lambda — von Mangoldt function",
      "read_aloud": "capital lambda of n",

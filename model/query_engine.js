@@ -135,7 +135,21 @@ var SYNONYMS = {
   "sum of prime reciprocals": "prime-reciprocals",
   "chebyshev": "chebyshev-bounds",
   "bertrand": "bertrand",
-  "bertrand's postulate": "bertrand"
+  "bertrand's postulate": "bertrand",
+  /* Cycle 24 Increment 4: PNT + Dirichlet. */
+  "prime number theorem": "prime-number-theorem",
+  "pnt": "prime-number-theorem",
+  "how many primes": "prime-number-theorem",
+  "prime counting": "prime-number-theorem",
+  "hadamard": "prime-number-theorem",
+  "de la vallée poussin": "prime-number-theorem",
+  "de la vallee poussin": "prime-number-theorem",
+  "dirichlet": "dirichlet-theorem",
+  "dirichlet's theorem": "dirichlet-theorem",
+  "primes in arithmetic progressions": "dirichlet-theorem",
+  "arithmetic progressions": "dirichlet-theorem",
+  "primes in ap": "dirichlet-theorem",
+  "pnt in ap": "dirichlet-theorem"
 };
 
 function norm(s) {

@@ -1,5 +1,9 @@
--- MATHNET Dimension 3 (strong path): Lean verification of thirty-one classical theorems
--- (Cycle 23: Irrationality of √p, Rolle's Theorem, Mean Value Theorem,
+-- MATHNET Dimension 3 (strong path): Lean verification of forty-two classical theorems
+-- (Cycle 24 Increment 4: Prime Number Theorem + Dirichlet's theorem on
+-- primes in arithmetic progressions added 8 Dec 2026;
+-- Cycle 24 Increment 3: Batch A six — FTC, Euler product, Basel,
+-- Σ1/p divergence, Chebyshev bounds, Bertrand;
+-- Cycle 23: Irrationality of √p, Rolle's Theorem, Mean Value Theorem,
 -- Squeeze Theorem and Extreme Value Theorem added 6 Dec 2026;
 -- Cycle 22: Well-Ordering Principle, Division Algorithm, Completeness of
 -- the Reals, Archimedean Property and Bolzano–Weierstrass;
@@ -55,6 +59,8 @@ import Mathlib.NumberTheory.ZetaValues
 import Mathlib.NumberTheory.SumPrimeReciprocals
 import Mathlib.NumberTheory.Chebyshev
 import Mathlib.NumberTheory.Bertrand
+import Mathlib.NumberTheory.LSeries.WeakPNT
+import Mathlib.NumberTheory.LSeries.PrimesInAP
 
 open Finset
 
@@ -706,6 +712,76 @@ example (n : ℕ) (hn0 : n ≠ 0) :
     ∃ p, Nat.Prime p ∧ n < p ∧ p ≤ 2 * n :=
   Nat.exists_prime_lt_and_le_two_mul n hn0
 
+/- Prime Number Theorem, π form (MN-THM-000041, MN-FML-000054 primary):
+    π(⌊x⌋₊) ~ x / log x as x → ∞.
+    Mathlib declaration: `Nat.isEquivalent_primeCounting`
+    Source: Mathlib/NumberTheory/LSeries/WeakPNT.lean, line 143
+    (verified 8 Dec 2026 against rev fc4f59e). Statement at line 143:
+    theorem isEquivalent_primeCounting :
+        (fun x : ℝ ↦ (primeCounting ⌊x⌋₊ : ℝ)) ~[atTop] fun x ↦ x / Real.log x.
+    Mathlib's proof derives the π-form from the θ-form by Abel summation
+    (Chebyshev.isLittleO_primeCounting_mul_log_sub_theta); the θ-form comes
+    from the ψ-form via ψ − θ = o(x) (Chebyshev.lean:656), and the ψ-form is
+    the q = 1 case of the Wiener–Ikehara application in the same file, whose
+    Tauberian side condition is Chebyshev.sum_range_vonMangoldt_le
+    (Chebyshev.lean:500, from psi_le_const_mul_self :484). The file is named
+    WeakPNT.lean but the statement is the full PNT — not a weak form. -/
+example : Asymptotics.IsEquivalent Filter.atTop
+    (fun x : ℝ ↦ (Nat.primeCounting ⌊x⌋₊ : ℝ))
+    (fun x ↦ x / Real.log x) :=
+  Nat.isEquivalent_primeCounting
+
+/- Prime Number Theorem, θ form (MN-THM-000041, MN-FML-000055):
+    θ x ~ x, where θ x = Σ p ≤ x, log p (Chebyshev.theta).
+    Mathlib declaration: `Chebyshev.isEquivalent_theta_id`
+    Source: Mathlib/NumberTheory/LSeries/WeakPNT.lean, line 102
+    (verified 8 Dec 2026 against rev fc4f59e). The θ-form is the vehicle
+    from which the π-form is derived; Chebyshev's elementary bounds alone
+    give only θ ≍ x, not θ ~ x — the sharpening is the analytic input. -/
+example : Asymptotics.IsEquivalent Filter.atTop Chebyshev.theta id :=
+  Chebyshev.isEquivalent_theta_id
+
+/- Prime Number Theorem, ψ form (MN-THM-000041, MN-FML-000056):
+    ψ x ~ x, where ψ x = Σ n ≤ x, Λ n (Chebyshev.psi).
+    Mathlib declaration: `Chebyshev.isEquivalent_psi_id`
+    Source: Mathlib/NumberTheory/LSeries/WeakPNT.lean, line 90
+    (verified 8 Dec 2026 against rev fc4f59e; the equivalent limit form
+    Chebyshev.tendsto_psi_div_atTop, ψ x / x → 1, is at line 84).
+    The ψ-form is the q = 1 case of the Wiener–Ikehara application
+    (ArithmeticFunction.vonMangoldt.tendsto_sum_modEq_div_atTop). -/
+example : Asymptotics.IsEquivalent Filter.atTop Chebyshev.psi id :=
+  Chebyshev.isEquivalent_psi_id
+
+/- Dirichlet's theorem on primes in arithmetic progressions
+    (MN-THM-000042, MN-FML-000057 primary): for coprime a, q there is a
+    prime p > n with p ≡ a [MOD q], for every n.
+    Mathlib declaration: `Nat.forall_exists_prime_gt_and_modEq`
+    Source: Mathlib/NumberTheory/LSeries/PrimesInAP.lean, line 463
+    (verified 8 Dec 2026 against rev fc4f59e). Statement at line 463:
+    theorem forall_exists_prime_gt_and_modEq (n : ℕ) {q a : ℕ} (hq : q ≠ 0)
+        (h : a.Coprime q) : ∃ p > n, p.Prime ∧ p ≡ a [MOD q].
+    The ∀n∃p>n form is equivalent to infinitude of the class; the
+    infinitude form Nat.infinite_setOfPred_prime_and_modEq is at line 475.
+    Mathlib's proof: Dirichlet characters + nonvanishing of Dirichlet
+    L-functions on Re s ≥ 1 (not_summable_residueClass_prime_div). -/
+example (n : ℕ) {q a : ℕ} (hq : q ≠ 0) (h : a.Coprime q) :
+    ∃ p > n, p.Prime ∧ p ≡ a [MOD q] :=
+  Nat.forall_exists_prime_gt_and_modEq n hq h
+
+/- Prime Number Theorem in arithmetic progressions (MN-THM-000042,
+    MN-FML-000058, the strengthening of Dirichlet's theorem):
+    π(x; q, a) ~ x / (φ(q) · log x) for a coprime to q.
+    Mathlib declaration: `Nat.isEquivalent_card_prime_modEq`
+    Source: Mathlib/NumberTheory/LSeries/WeakPNT.lean, line 166
+    (verified 8 Dec 2026 against rev fc4f59e). Proved from the same
+    Wiener–Ikehara application as the ψ-form PNT (the q = 1 case),
+    independently of the infinitude route in PrimesInAP.lean. -/
+example {q a : ℕ} [NeZero q] (ha : a.Coprime q) :
+    Asymptotics.IsEquivalent Filter.atTop
+      (fun x : ℝ ↦ (#{p ∈ Finset.Ioc 0 ⌊x⌋₊ | p.Prime ∧ p ≡ a [MOD q]} : ℝ))
+      (fun x ↦ x / ((Nat.totient q : ℝ) * Real.log x)) :=
+  Nat.isEquivalent_card_prime_modEq ha
+
 -- Axiom cleanliness audit (each must report only standard axioms, no sorryAx).
 #print axioms Nat.infinite_setOfPred_prime
 #print axioms irrational_sqrt_two
@@ -757,3 +833,8 @@ example (n : ℕ) (hn0 : n ≠ 0) :
 #print axioms Chebyshev.psi_le_const_mul_self
 #print axioms Chebyshev.psi_ge
 #print axioms Nat.exists_prime_lt_and_le_two_mul
+#print axioms Nat.isEquivalent_primeCounting
+#print axioms Chebyshev.isEquivalent_theta_id
+#print axioms Chebyshev.isEquivalent_psi_id
+#print axioms Nat.forall_exists_prime_gt_and_modEq
+#print axioms Nat.isEquivalent_card_prime_modEq

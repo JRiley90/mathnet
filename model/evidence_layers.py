@@ -172,6 +172,8 @@ TECHNIQUE_BUCKET = {
     "prime-reciprocals": "Direct / Constructive",  # log of Euler product diverges
     "chebyshev-bounds": "Counting / Combinatorial",  # T(x)/S(x) counting comparison
     "bertrand": "Counting / Combinatorial",  # Chebyshev theta counting forces a prime
+    "prime-number-theorem": "Counting / Combinatorial",  # ψ/θ prime-weighing sharpened by analysis
+    "dirichlet-theorem": "Modular / Algebraic",  # Dirichlet characters isolate the class
 }
 
 
