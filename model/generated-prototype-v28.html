@@ -109,7 +109,7 @@
     .edge-label{font-size:16.5px}
     .graph-stage{height:auto;aspect-ratio:560/3058}
     .graph-stage{touch-action:pan-y}
-    .graph-stage.graph-zoomed{touch-action:none}
+    .graph-stage.graph-moving{touch-action:none}
     .node{touch-action:none}
   }
   .edge.dim{opacity:.06}
@@ -427,7 +427,15 @@
 /* ---------- graph v2 ---------- */
 .graph-stage canvas{display:block;width:100%;height:100%}
 .graph-stage{cursor:grab;height:auto;min-height:320px;touch-action:pan-y}
-.graph-stage.graph-zoomed{touch-action:none}
+/* Fix pass 2 (live check 8 Dec 6:02pm): page-scroll-first at
+   every zoom level. One-finger vertical touch always scrolls
+   the page (pan-y, incl. zoomed/focused states — the old
+   zoomed-state touch capture trapped phone scroll after
+   zoom/focus). Full graph pan + node drag sit behind the
+   explicit Move-graph toggle (.graph-moving); pinch zoom is
+   unaffected (pan-y does not claim pinch gestures). */
+.graph-stage.graph-moving{touch-action:none;cursor:move}
+#graph-move[aria-pressed="true"]{border-color:var(--cyan);color:var(--cyan);background:var(--cyan-soft)}
 .graph-stage:active{cursor:grabbing}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 /* Cycle 21: a focused mirror button must be VISIBLE, not clipped
@@ -764,6 +772,23 @@ header.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1p
 [data-theme="light"] .status-bar{background:rgba(255,255,255,.92)}
 .status-inner{font-size:.78rem;font-variant-numeric:tabular-nums;color:var(--ink-dim)}
 .status-inner b{color:var(--cyan)}
+/* Fix pass 2: anchor scroll clearance + phone sticky height.
+   Desktop sticky chrome = tabs-inner (8+8 padding + 40px tab)
+   + status bar (7+7 padding + up to two 16px rows + gap)
+   ~= 106px, so anchored targets clear it at 140px. At
+   <=640px the status bar collapses to ONE horizontally
+   scrollable line (it wrapped to five lines inside the
+   sticky nav at 390px and covered content): sticky height
+   ~= 56 + 28 + borders ~= 85px, cleared at 104px. R35
+   recomputes both estimates from these rules. */
+[id]{scroll-margin-top:140px}
+@media (max-width:640px){
+  .status-inner{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:6px 12px;gap:14px}
+  .status-inner::-webkit-scrollbar{display:none}
+  .status-inner>span{white-space:nowrap}
+  [id]{scroll-margin-top:104px}
+  .lab-card,.ai-card{scroll-margin-top:104px}
+}
 .live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--phosphor);margin-right:6px;vertical-align:middle;animation:mnPulse 3s ease-in-out infinite}
 @keyframes mnPulse{0%,100%{opacity:.55}50%{opacity:1}}
 
@@ -938,6 +963,7 @@ input[type="search"],input[type="text"],select{background:var(--code-bg)}
           <button id="zoom-in" aria-label="Zoom in">+ Zoom</button>
           <button id="zoom-out" aria-label="Zoom out">− Zoom</button>
           <button id="zoom-reset">Reset view</button>
+          <button id="graph-move" aria-pressed="false" aria-label="Move graph mode: capture touch to pan and drag nodes">Move graph</button>
           <button id="pin-tree" disabled>Pin proof tree</button>
           <label class="concept-toggle"><input type="checkbox" id="toggle-concepts" checked /> Concept links</label>
           <label class="concept-toggle"><input type="checkbox" id="toggle-atmosphere" checked /> Atmosphere</label>
@@ -3165,8 +3191,8 @@ var CANVAS_THEME = {
     bg: "#EDF2F0", bgCenter: "#F5F9F7",
     gridMinor: "rgba(14,111,69,0.04)",
     gridMajor: "rgba(14,111,69,0.08)",
-    rainGlyph: "rgba(14,111,69,0.035)",
-    rainHead: "rgba(9,101,115,0.07)",
+    rainGlyph: "rgba(14,111,69,0.06)",
+    rainHead: "rgba(9,101,115,0.10)",
     cyan: "#096573", cyanFill: "#FFFFFF",
     cyanHalo: "rgba(9,101,115,0.14)",
     phosphor: "#0E6F45", silver: "#425464",
@@ -3210,6 +3236,17 @@ function evidenceArcSegments(layers, gate){
 function atmoShouldRun(s){
   if (!s || s.hidden || s.defer || s.reducedMotion) return false;
   return !!(s.atmosphere || s.revealActive);
+}
+/* Touch scroll intent (fix pass 2, live-check scroll trap):
+   a one-finger touch drag whose vertical travel dominates is
+   a page-scroll gesture, never a graph pan — at every zoom
+   level. Pure so R35 pins the threshold; the pointer
+   handlers apply it whenever Move mode is off (the CSS
+   touch-action:pan-y lets the browser take the scroll over
+   natively, and this guard covers environments where the
+   takeover does not fire). */
+function scrollIntent(dx, dy){
+  return Math.abs(dy) > 6 && Math.abs(dy) > Math.abs(dx);
 }
 /* Deduction pulse phase: 0.35 cycles/sec, seeded per edge
    so beads do not march in lockstep. */
@@ -3440,7 +3477,8 @@ var PURE = { bezierPoint: bezierPoint, bezierDistance: bezierDistance,
   drawnSetWithoutConcepts: drawnSetWithoutConcepts,
   CANVAS_THEME: CANVAS_THEME, RAIN_SYMBOLS: RAIN_SYMBOLS,
   evidenceArcSegments: evidenceArcSegments,
-  atmoShouldRun: atmoShouldRun, pulsePhase: pulsePhase,
+  atmoShouldRun: atmoShouldRun, scrollIntent: scrollIntent,
+  pulsePhase: pulsePhase,
   revealAlpha: revealAlpha, rainColumn: rainColumn };
 if (typeof module !== 'undefined' && module.exports){
   module.exports = PURE;
@@ -3477,6 +3515,20 @@ var collapsedFields = {};
    default; the toolbar toggle hides concept nodes, edges and
    labels so the theorem DAG reads cleanly at 40+ nodes. */
 var showConcepts = true;
+/* Fix pass 2: Move-graph mode. Off (default) = page-scroll-
+   first: one-finger vertical touch scrolls the page at every
+   zoom level, horizontal touch pans, pinch zooms, taps
+   select. On = the stage captures touch (touch-action:none)
+   for full pan + node drag. Toggled by #graph-move. */
+var moveMode = false;
+function setMoveMode(on){
+  moveMode = !!on;
+  if (stage) stage.classList.toggle('graph-moving', moveMode);
+  var btn = document.getElementById('graph-move');
+  if (btn) btn.setAttribute('aria-pressed',
+    moveMode ? 'true' : 'false');
+}
+function getMoveMode(){ return moveMode; }
 var hoverPillField = null, focusPillField = null;
 var clustersEl = null, chipBtns = {}, allBtns = {};
 /* Cycle 23 dependency knockout: the simulated-removed node
@@ -4934,6 +4986,8 @@ function initPointer(){
   canvas.addEventListener('pointerdown', function(e){
     canvas.setPointerCapture(e.pointerId);
     var pt = pointerPos(e);
+    pt.type = e.pointerType;
+    pt.scrolling = false;
     pointers[e.pointerId] = pt;
     var ids = Object.keys(pointers);
     if (ids.length === 2){
@@ -4971,8 +5025,30 @@ function initPointer(){
   }
   canvas.addEventListener('pointermove', function(e){
     var pt = pointerPos(e);
-    if (pointers[e.pointerId]) pointers[e.pointerId] = pt;
+    if (pointers[e.pointerId]){
+      pt.type = pointers[e.pointerId].type;
+      pt.scrolling = pointers[e.pointerId].scrolling;
+      pointers[e.pointerId] = pt;
+    }
     var ids = Object.keys(pointers);
+    /* Page-scroll escape (fix pass 2): a single touch drag
+       with vertical intent belongs to the page scroll, not
+       the graph — unless Move mode is on. The browser
+       normally takes the gesture over under
+       touch-action:pan-y and fires pointercancel; this guard
+       covers the rest, so a zoomed graph can never trap the
+       scroll. Two-pointer pinch is exempt (handled below). */
+    if (ids.length === 1 && pt.type === 'touch' && !moveMode &&
+        (dragNode || panStart)){
+      var startPt = dragNode ? dragStart : panStart;
+      if (pt.scrolling ||
+          scrollIntent(pt.x - startPt.x, pt.y - startPt.y)){
+        pt.scrolling = true;
+        dragNode = null; panStart = null; pillDown = null;
+        suppressClick = true;
+        return;
+      }
+    }
     if (pinch && pinch.d0 > 1 && ids.length === 2){
       var a = pointers[ids[0]], b = pointers[ids[1]];
       var d = Math.hypot(a.x - b.x, a.y - b.y);
@@ -5091,7 +5167,14 @@ function initPointer(){
 }
 
 /* ---------------- init ---------------- */
+var initDone = false;
 function init(){
+  /* Idempotent: a second init would double-wire every
+     listener (fix pass 2 — a double-fired toggle cancels
+     itself). DOMContentLoaded fires once per document;
+     this guard keeps that contract structural. */
+  if (initDone) return;
+  initDone = true;
   stage = document.getElementById('graph-stage');
   canvas = document.getElementById('graph-canvas');
   if (!stage || !canvas || !LAYOUT) return;
@@ -5107,6 +5190,10 @@ function init(){
   if (zi) zi.addEventListener('click', function(){ zoomBy(1.25); });
   if (zo) zo.addEventListener('click', function(){ zoomBy(1 / 1.25); });
   if (zr) zr.addEventListener('click', resetView);
+  var gm = document.getElementById('graph-move');
+  if (gm) gm.addEventListener('click', function(){
+    setMoveMode(!moveMode);
+  });
   var wasNarrow = narrow;
   window.addEventListener('resize', function(){
     if (isNarrow() !== wasNarrow){ wasNarrow = isNarrow(); loadLayout(); }
@@ -5172,7 +5259,9 @@ window.MathnetGraph = { init: init, redraw: draw, zoomBy: zoomBy,
   setShowConcepts: setShowConcepts,
   /* Theme Increment: atmosphere + first-visit reveal. */
   setAtmosphere: setAtmosphere, getAtmosphere: getAtmosphere,
-  startReveal: startReveal,
+  startReveal: startReveal, kickAtmo: kickAtmo,
+  /* Fix pass 2: Move-graph toggle (page-scroll-first). */
+  setMoveMode: setMoveMode, getMoveMode: getMoveMode,
   clusterHiddenCount: clusterHiddenCountNow,
   clusterSummary: clusterSummaryNow,
   pure: PURE };
@@ -7020,6 +7109,10 @@ function showView(name){
     if (t.getAttribute('data-view')===name) t.setAttribute('aria-current','page'); else t.removeAttribute('aria-current');
   });
   if (name!=="detail") setHash('#view=' + name);
+  if (name === "universe" && window.MathnetGraph){
+    MathnetGraph.scheduleDraw();
+    if (MathnetGraph.kickAtmo) MathnetGraph.kickAtmo();
+  }
   if (name!=="detail") { if (backFromDetail) { backFromDetail = false; window.scrollTo({top:detailReturnScroll}); } else { window.scrollTo({top:0}); } }
 }
 document.querySelectorAll('.tab').forEach(function(t){
@@ -7072,7 +7165,27 @@ function setHash(h){
 }
 function applyHash(){
   var r = parseHash(location.hash);
-  if (!r){ showView('universe'); return; }
+  if (!r){
+    var wantHash = location.hash;
+    var aid = wantHash ? wantHash.slice(1) : '';
+    var anchorEl = aid ? document.getElementById(aid) : null;
+    if (anchorEl){
+      var owner = anchorEl;
+      while (owner && !(owner.classList &&
+             owner.classList.contains('view')))
+        owner = owner.parentNode;
+      if (owner && !owner.classList.contains('active')){
+        showView(owner.id.replace(/^view-/, ''));
+        setHash(wantHash);
+      }
+      anchorEl.scrollIntoView();
+      anchorEl.classList.add('flash');
+      setTimeout(function(){
+        anchorEl.classList.remove('flash'); }, 1800);
+      return;
+    }
+    showView('universe'); return;
+  }
   if (r.view === 'detail'){
     var pid = resolveProofRef(r.proofRef, PROOFS);
     if (pid){ openDetail(pid, 'explore'); return; }
