@@ -218,7 +218,7 @@ _HERE = Path(__file__).resolve().parent
 # root and died with "cannot read html/model". The defaults are now
 # resolved from this file's own location, so the suite works from
 # ANY working directory.
-HTML = sys.argv[1] if len(sys.argv) > 1 else str(_HERE / "generated-prototype-v25.html")
+HTML = sys.argv[1] if len(sys.argv) > 1 else str(_HERE / "generated-prototype-v26.html")
 MODEL = sys.argv[2] if len(sys.argv) > 2 else str(_HERE / "mathnet-model-v1.json")
 
 DIM_LABELS = [
@@ -2137,7 +2137,83 @@ try:
         if _frag not in html:
             r21_ok = False
             r21_detail.append(f"structural fragment {_frag!r} absent")
-    check("R21 graph structural contract + cones vs Python BFS",
+    # Cycle 24 Increment 3 (app-review Proposal 4, MN-BL-19):
+    # Concept-links toggle present and checked by default (so
+    # R13/R16 verify the full 40-node geometry at load), the
+    # setShowConcepts API wired, and the pure alpha hierarchy
+    # pinned exactly (concept 0.30 / theorem 0.62 / aggregated
+    # theorem 0.35) with concept filtering exercised.
+    if 'id="toggle-concepts"' not in html:
+        r21_ok = False
+        r21_detail.append("toggle-concepts checkbox absent")
+    elif 'id="toggle-concepts" checked' not in html:
+        r21_ok = False
+        r21_detail.append(
+            "toggle-concepts not checked by default")
+    for _frag in ("setShowConcepts", "Concept links",
+                  "conceptEdgeAlpha", "withoutConcepts"):
+        if _frag not in html:
+            r21_ok = False
+            r21_detail.append(f"concept-toggle fragment "
+                              f"{_frag!r} absent")
+    import shutil as _sh21b
+    import subprocess as _sp21b
+    import tempfile as _tf21b
+    _node21b = _sh21b.which("node")
+    if not _node21b:
+        r21_ok = False
+        r21_detail.append("node not on PATH for concept checks")
+    else:
+        _js21b = (
+            "const G=require(process.argv[2]);"
+            "const fails=[];"
+            "const meta={a:{kind:'theorem'},b:{kind:'theorem'},"
+            "c:{kind:'concept'}};"
+            "if(G.conceptEdgeAlpha(true,false)!==0.30)"
+            "fails.push('concept alpha != 0.30');"
+            "if(G.conceptEdgeAlpha(false,false)!==0.62)"
+            "fails.push('theorem alpha != 0.62');"
+            "if(G.conceptEdgeAlpha(false,true)!==0.35)"
+            "fails.push('aggregated theorem alpha != 0.35');"
+            "if(G.conceptEdgeAlpha(true,true)!==0.30)"
+            "fails.push('aggregated concept alpha != 0.30');"
+            "const bc={fromKey:'a',toKey:'c',"
+            "refs:[{from:'a',to:'c'}]};"
+            "const bt={fromKey:'a',toKey:'b',"
+            "refs:[{from:'a',to:'b'}]};"
+            "if(!G.bundleIsConcept(bc,meta))"
+            "fails.push('concept bundle misread');"
+            "if(G.bundleIsConcept(bt,meta))"
+            "fails.push('theorem bundle misread as concept');"
+            "const kept=G.withoutConcepts([bc,bt],meta);"
+            "if(kept.length!==1||kept[0]!==bt)"
+            "fails.push('withoutConcepts kept wrong bundles');"
+            "const ds=G.drawnSetWithoutConcepts("
+            "{a:true,b:true,c:true},meta);"
+            "if(ds.c||!ds.a||!ds.b)"
+            "fails.push('drawnSetWithoutConcepts wrong');"
+            "console.log(JSON.stringify(fails));")
+        try:
+            with _tf21b.TemporaryDirectory() as _td21b:
+                _jp21b = Path(_td21b) / "inc3_graph.js"
+                _jp21b.write_text(_js21b, encoding="utf-8")
+                _r21b = _sp21b.run(
+                    [_node21b, str(_jp21b),
+                     str(_HERE / "graph_v2.js")],
+                    capture_output=True, text=True)
+            if _r21b.returncode != 0:
+                r21_ok = False
+                r21_detail.append("node concept checks failed: "
+                                  + _r21b.stderr[-300:])
+            else:
+                for _f21b in json.loads(_r21b.stdout):
+                    r21_ok = False
+                    r21_detail.append(_f21b)
+        except Exception as _e21b:
+            r21_ok = False
+            r21_detail.append(f"concept harness error: {_e21b}")
+    check("R21 graph structural contract + cones vs Python BFS "
+          "+ concept-link hierarchy (Cycle 24 Inc 3)",
           r21_ok, "; ".join(r21_detail[:6])
           if r21_detail else "cones + pin rows match BFS")
 
@@ -2261,7 +2337,14 @@ try:
                   "What uses <theorem>?",
                   "What does the Fundamental Theorem of "
                   "Arithmetic depend on?",
-                  "qDeps", "qDependents", "searchTheorems"):
+                  "qDeps", "qDependents", "searchTheorems",
+                  # Cycle 24 Inc 3 (app-review Proposal 2):
+                  # knockout + landmarks catalogue + engine fns.
+                  "What breaks if <theorem> is removed?",
+                  "Community-certified landmarks",
+                  "qLandmarks", "qKnockout",
+                  "Independent proof routes outside the "
+                  "recorded chain may still exist."):
         if _frag not in html:
             r23_ok = False
             r23_detail.append(f"query catalogue fragment {_frag!r} "
@@ -2309,9 +2392,136 @@ try:
                 r23_ok = False
                 r23_detail.append(f"node {_test} failed: "
                                   f"{(_r.stdout + _r.stderr)[-300:]}")
-    check("R23 query engine catalogue + Node suites + queue embed",
+        # Cycle 24 Increment 3 (app-review Proposal 2): every
+        # theorem in the model must resolve through
+        # matchTheorem from an unaccented title query. The
+        # query list is derived from the model here, so the
+        # guard cannot go stale when theorems are admitted.
+        # qLandmarks must carry the not-locally-checked
+        # boundary; qKnockout("bezout") must match the graph
+        # simulator's blastRadius count exactly.
+        import unicodedata as _ud23
+        def _unaccent23(s):
+            return "".join(
+                c for c in _ud23.normalize("NFKD", s)
+                if not _ud23.combining(c))
+        # Cycle 24 Inc 3 fix pass (Gemini N1): the fixture
+        # is the REAL parsed PROOFS/EDGES/CONCEPTS from the
+        # shipped HTML (R0), so any schema mismatch in the
+        # embedded PROOFS[*].formal.basis fails R23 here
+        # instead of passing against a synthetic shape.
+        _fix23 = {
+            "proofs": proofs,
+            "edges": [{"from": _f23, "to": _t23}
+                      for _f23, _t23 in
+                      (edge_endpoints(e) for e in edges)],
+            "concepts": [{"id": c["id"], "label": c["label"]}
+                         for c in concepts],
+            "queries": [{
+                "q": _unaccent23(
+                    t["title"].split(" — ")[0]).lower(),
+                "expect": t["legacy_id"],
+            } for t in model["theorems"]] + [
+                {"q": "sandwich theorem", "expect": "squeeze"},
+                {"q": "poincare",
+                 "expect": "poincare-conjecture-3d"},
+                {"q": "riemann", "expect": "riemann-hypothesis"},
+                {"q": "chinese remainder", "expect": "crt"},
+                {"q": "cauchy schwarz",
+                 "expect": "cauchy-schwarz"},
+                {"q": "flt", "expect": "fermat-last-theorem"},
+                {"q": "basel", "expect": "basel-problem"},
+                {"q": "bertrand", "expect": "bertrand"},
+                {"q": "ftc",
+                 "expect": "fundamental-theorem-of-calculus"},
+                {"q": "euler product", "expect": "euler-product"},
+                {"q": "chebyshev", "expect": "chebyshev-bounds"},
+                {"q": "prime reciprocals",
+                 "expect": "prime-reciprocals"},
+            ],
+            "community": sorted({
+                _p["theorem_id"] for _p in model["proofs"]
+                for _f in model["formal_proofs"]
+                if _f.get("verification_basis")
+                == "community_certification"
+                and _f.get("proof_id") == _p["id"]}),
+        }
+        _js23 = (
+            "const QE=require(process.argv[2]);"
+            "const G=require(process.argv[3]);"
+            "const fs=require('fs');"
+            "const fix=JSON.parse(fs.readFileSync("
+            "process.argv[4],'utf8'));"
+            "const data={proofs:fix.proofs,edges:fix.edges,"
+            "concepts:fix.concepts,targetQueue:[]};"
+            "const fails=[];"
+            "fix.queries.forEach(function(q){"
+            "const hit=QE.matchTheorem(data,q.q);"
+            "if(!hit||hit.id!==q.expect)"
+            "fails.push('query '+JSON.stringify(q.q)+' -> '"
+            "+(hit?hit.id:'null')+' expected '+q.expect);});"
+            "const lm=QE.qLandmarks(data);"
+            "const lmText=lm.lines.join(' ');"
+            "if(lmText.indexOf('not type-checked locally')<0)"
+            "fails.push('qLandmarks lacks not-locally-checked');"
+            "if(lmText.indexOf('no human has read')<0)"
+            "fails.push('qLandmarks lacks no-human-reading');"
+            "fix.community.forEach(function(id){"
+            "if(lmText.indexOf(id)<0)"
+            "fails.push('qLandmarks omits '+id);});"
+            "const meta={};"
+            "fix.proofs.forEach(function(p){"
+            "meta[p.id]={kind:'theorem'};});"
+            "fix.concepts.forEach(function(c){"
+            "meta[c.id]={kind:'concept'};});"
+            "const ko=QE.qKnockout(data,'bezout');"
+            "const br=G.blastRadius('bezout',fix.edges,meta);"
+            "if(!ko||!br||ko.affectedCount!==br.affectedCount)"
+            "fails.push('qKnockout bezout '+(ko&&ko.affectedCount)"
+            "+' != blastRadius '+(br&&br.affectedCount));"
+            "const koText=ko?ko.lines.join(' '):'';"
+            "if(koText.indexOf('Independent proof routes outside "
+            "the recorded chain may still exist.')<0)"
+            "fails.push('qKnockout lacks scope caveat');"
+            "const d1=QE.answerQuery(data,"
+            "'what breaks if bezout is removed?');"
+            "if(!d1||d1.kind!=='knockout')"
+            "fails.push('knockout dispatch failed');"
+            "const d2=QE.answerQuery(data,"
+            "'community-certified landmarks');"
+            "if(!d2||d2.kind!=='landmarks')"
+            "fails.push('landmarks dispatch failed');"
+            "console.log(JSON.stringify(fails));")
+        import tempfile as _tf23
+        try:
+            with _tf23.TemporaryDirectory() as _td23:
+                _fp23 = Path(_td23) / "fixture.json"
+                _jp23 = Path(_td23) / "inc3_query.js"
+                _fp23.write_text(json.dumps(_fix23),
+                                 encoding="utf-8")
+                _jp23.write_text(_js23, encoding="utf-8")
+                _r23b = _sp23.run(
+                    [_node23, str(_jp23),
+                     str(_HERE / "query_engine.js"),
+                     str(_HERE / "graph_v2.js"), str(_fp23)],
+                    capture_output=True, text=True)
+            if _r23b.returncode != 0:
+                r23_ok = False
+                r23_detail.append("node inc3 query failed: "
+                                  + _r23b.stderr[-300:])
+            else:
+                for _f23 in json.loads(_r23b.stdout):
+                    r23_ok = False
+                    r23_detail.append(_f23)
+        except Exception as _e23b:
+            r23_ok = False
+            r23_detail.append(f"inc3 query harness error: {_e23b}")
+    check("R23 query engine catalogue + Node suites + queue embed "
+          "+ Inc 3 derived resolution (Cycle 24 Inc 3)",
           r23_ok, "; ".join(r23_detail[:6])
-          if r23_detail else "catalogue + 6 Node suites pass")
+          if r23_detail else "catalogue + 6 Node suites pass; "
+          "every theorem resolves from an unaccented query; "
+          "qLandmarks/qKnockout agree with the graph")
 
     # --- R24: light-mode contrast + toggle (Cycle 20) ---
     r24_ok, r24_detail = True, []
@@ -3192,6 +3402,35 @@ try:
         r28c_detail.append("Learn nav tab absent")
     if "journey|learn|lean" not in html:
         r28c_detail.append("hash regex lacks learn view")
+    # Cycle 24 Increment 3 (app-review Proposal 1): the L3
+    # row and the View-in-Lean row must carry the
+    # community-certified limb, and the L4 status cell must
+    # name every community-certified theorem by MN id
+    # (derived from the model, so a future landmark admission
+    # extends the guard by itself).
+    _comm28 = sorted({
+        _p["theorem_id"] for _p in model["proofs"]
+        for _f in model["formal_proofs"]
+        if _f.get("verification_basis") == "community_certification"
+        and _f.get("proof_id") == _p["id"]})
+    def _seg28(anchor, width, last=False):
+        _i = (_learn_html.rfind(anchor) if last
+              else _learn_html.find(anchor))
+        return _learn_html[_i:_i + width] if _i >= 0 else ""
+    _l3_seg28 = _seg28("Machine formal verification (Lean)", 1600)
+    if "community-certified landmarks" not in _l3_seg28:
+        r28c_detail.append(
+            "L3 row lacks the community-certified limb")
+    _vil_seg28 = _seg28("View in Lean", 1600, last=True)
+    if "community-certified landmarks" not in _vil_seg28:
+        r28c_detail.append(
+            "View-in-Lean row lacks the community-certified "
+            "limb")
+    _l4_seg28 = _seg28("Independent re-verification", 2400)
+    for _cid28 in _comm28:
+        if _cid28 not in _l4_seg28:
+            r28c_detail.append(
+                f"L4 status cell omits community id {_cid28}")
     sys.path.insert(0, str(_HERE))
     try:
         import learn_guide as _lg28
@@ -3250,7 +3489,7 @@ try:
         _all_text28 += "\n" + _c.get("definition", "")
     _SYMBOL_CHARS28 = set(
         "∀∃∄∈∉⊆⊂⊊⊄⊇∪⋃∩⋂∅∖∣∤≡≢≠≤≥<>→⇒⟹⟺↔↦∘√∑Σ∏∞πφζσ"
-        "εδ αβγλθχΛ∎□∴∵∠△⊥∥⟨⟩‖⌊⌋⌈⌉·×÷−±²³¹⁰⁴⁵⁶⁷⁸⁹°½…′∧∨"
+        "εδ αβγλθψχΛ∎□∴∵∠△⊥∥⟨⟩‖⌊⌋⌈⌉·×÷−±²³¹⁰⁴⁵⁶⁷⁸⁹°½…′∧∨∫"
         "₀₁₂₃₄₅₆₇₈₉ₙℕℤℚℝℂ𝕜𝓝𝒟≃≅≈∝⊕⊗✓".replace(" ", ""))
     _found28 = {ch for ch in _all_text28
                 if ch in _SYMBOL_CHARS28}
@@ -3601,6 +3840,14 @@ try:
             r30_detail.append(
                 f"{_tid30}: L3 lacks the statement-declaration "
                 "step for a community-certified proof")
+        # Cycle 24 Increment 3 (app-review Proposal 5): the
+        # local-pipeline pilot title must never head a
+        # community-certified L3/L4 — Mathlib holds these
+        # statements, not these proofs.
+        if "How Mathlib actually proves it" in _l34:
+            r30_detail.append(
+                f"{_tid30}: community L3/L4 carries the "
+                "local-pipeline pilot title")
     _rh30 = _proofs30.get("MN-THM-000032")
     if _rh30 is None:
         r30_detail.append("MN-THM-000032: proof record absent")
@@ -3629,15 +3876,168 @@ try:
                 r30_detail.append(
                     "affirmative 'human checked' claim in RH L3")
                 break
+    # Cycle 24 Increment 3 (app-review Proposal 5): the
+    # Pigeonhole route card must never render a literal
+    # <em> tag (MN-PRF-000019.mistakes carried authored <em>
+    # markup that escHTML printed verbatim). Rendered through
+    # the shipped detail_v20.js in Node — the real code path,
+    # not a re-implementation.
+    _p19 = next((p for p in model["proofs"]
+                 if p["id"] == "MN-PRF-000019"), None)
+    if _p19 is None:
+        r30_detail.append("MN-PRF-000019 absent from model")
+    else:
+        import shutil as _sh30
+        import subprocess as _sp30
+        import tempfile as _tf30
+        _node30 = _sh30.which("node")
+        if not _node30:
+            r30_detail.append("node not on PATH for route-card "
+                              "check")
+        else:
+            _route30 = {
+                "title": _p19["title"],
+                "author": "test", "date": _p19.get("date", ""),
+                "routeClass": _p19["route_class"],
+                "technique": _p19.get("technique", ""),
+                "steps": _p19["proof"],
+                "mistakes": _p19.get("mistakes", ""),
+                "ancestry": [], "evidenceNote": "",
+                "formalId": _p19.get("formalisation"),
+                "verified": False,
+            }
+            _js30 = (
+                "global.escHTML=function(s){return String(s)"
+                ".replace(/&/g,'&amp;').replace(/</g,'&lt;')"
+                ".replace(/>/g,'&gt;');};"
+                "const D=require(process.argv[2]);"
+                "const fs=require('fs');"
+                "const route=JSON.parse(fs.readFileSync("
+                "process.argv[3],'utf8'));"
+                "const card=D.renderRouteCardHTML(route,'');"
+                "const fails=[];"
+                "if(card.indexOf('<em>')>=0)"
+                "fails.push('literal <em> in route card');"
+                "if(card.indexOf('&lt;em&gt;')>=0)"
+                "fails.push('escaped <em> in route card');"
+                "console.log(JSON.stringify(fails));")
+            try:
+                with _tf30.TemporaryDirectory() as _td30:
+                    _rp30 = Path(_td30) / "route.json"
+                    _jp30 = Path(_td30) / "inc3_card.js"
+                    _rp30.write_text(json.dumps(_route30),
+                                     encoding="utf-8")
+                    _jp30.write_text(_js30, encoding="utf-8")
+                    _r30b = _sp30.run(
+                        [_node30, str(_jp30),
+                         str(_HERE / "detail_v20.js"),
+                         str(_rp30)],
+                        capture_output=True, text=True)
+                if _r30b.returncode != 0:
+                    r30_detail.append(
+                        "node route-card failed: "
+                        + _r30b.stderr[-300:])
+                else:
+                    for _f30b in json.loads(_r30b.stdout):
+                        r30_detail.append(_f30b)
+            except Exception as _e30b:
+                r30_detail.append(
+                    f"route-card harness error: {_e30b}")
     check(
         "R30 community-certification L3/L4 honesty + RH "
-        "deepening (Cycle 24 Inc 2)",
+        "deepening + pilot-title ban + route-card strip "
+        "(Cycle 24 Inc 2-3)",
         not r30_detail,
         "; ".join(r30_detail[:6]) if r30_detail else
         f"{len(_comm30)} community theorems carry the "
         "not-locally-checked boundary; RH L3 verified "
         "fragments present; zero affirmative 'human checked' "
         "in RH L3",
+    )
+
+    # --- R31: Increment 3 Batch A honesty + app-review
+    # additions (Cycle 24 Increment 3) ---
+    # The six Batch A records must carry their honesty notes
+    # verbatim (prep-mandated): Basel n=0 junk value, FTC
+    # Gregory-1668 credit, Chebyshev weaker-constants +
+    # Erdős-1932 attribution, Euler Re s > 1 boundary,
+    # Bertrand n=1 coverage, Σ1/p Erdős-route labelling. The
+    # citation button must render the exact citation format
+    # (Node, shipped code), the mobile tab fade cue must be
+    # present, and the Inc 3 glossary entries must render.
+    r31_detail = []
+    _proofs31 = {p.get("mnId"): p for p in proofs
+                 if isinstance(p, dict)}
+    _batch31 = {
+        "MN-THM-000035": ("Gregory", "1668"),
+        "MN-THM-000036": ("Re s > 1",),
+        "MN-THM-000037": ("n = 0 term",),
+        "MN-THM-000038": ("Erdős",),
+        "MN-THM-000039": ("weaker than Chebyshev", "0.92129",
+                          "1.1056", "Erdős's 1932"),
+        "MN-THM-000040": ("n = 1", "p = 2"),
+    }
+    for _tid31, _frags31 in sorted(_batch31.items()):
+        _p31 = _proofs31.get(_tid31)
+        if _p31 is None:
+            r31_detail.append(f"{_tid31}: Batch A record absent")
+            continue
+        _blob31 = json.dumps(_p31, ensure_ascii=False)
+        for _frag31 in _frags31:
+            if _frag31 not in _blob31:
+                r31_detail.append(
+                    f"{_tid31}: honesty fragment {_frag31!r} "
+                    "absent")
+    for _frag31 in ('data-copy-citation', "Copy citation",
+                    "MATHNET Established Proven Result",
+                    "nav.tabs::after",
+                    "linear-gradient(to right",
+                    "Chebyshev theta function",
+                    "Chebyshev psi function",
+                    "Prime-counting function",
+                    "HasSum (Lean)", "HasProd (Lean)"):
+        if _frag31 not in html:
+            r31_detail.append(f"Inc 3 fragment {_frag31!r} absent")
+    import shutil as _sh31
+    import subprocess as _sp31
+    import tempfile as _tf31
+    _node31 = _sh31.which("node")
+    if not _node31:
+        r31_detail.append("node not on PATH for citation check")
+    else:
+        _js31 = (
+            "const D=require(process.argv[2]);"
+            "const p={mnId:'MN-THM-000040',id:'bertrand',"
+            "title:\"Bertrand's Postulate\",strength:75,depth:5};"
+            "const got=D.citationText(p);"
+            "const want=\"MN-THM-000040 — Bertrand's Postulate "
+            "(MATHNET Established Proven Result, Strength "
+            "75/100, Depth 5/6) #proof=bertrand\";"
+            "console.log(JSON.stringify(got===want?[]:"
+            "['citation format drift: '+got]));")
+        try:
+            with _tf31.TemporaryDirectory() as _td31:
+                _jp31 = Path(_td31) / "inc3_cite.js"
+                _jp31.write_text(_js31, encoding="utf-8")
+                _r31b = _sp31.run(
+                    [_node31, str(_jp31),
+                     str(_HERE / "detail_v20.js")],
+                    capture_output=True, text=True)
+            if _r31b.returncode != 0:
+                r31_detail.append("node citation failed: "
+                                  + _r31b.stderr[-300:])
+            else:
+                for _f31b in json.loads(_r31b.stdout):
+                    r31_detail.append(_f31b)
+        except Exception as _e31b:
+            r31_detail.append(f"citation harness error: {_e31b}")
+    check(
+        "R31 Batch A honesty fragments + citation + tab cue "
+        "+ glossary (Cycle 24 Inc 3)",
+        not r31_detail,
+        "; ".join(r31_detail[:6]) if r31_detail else
+        "six Batch A honesty notes verbatim; citation format "
+        "exact; tab fade + Inc 3 glossary present",
     )
 
 

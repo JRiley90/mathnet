@@ -2479,6 +2479,369 @@ def check_extreme_value():
 
 
 # --------------------------------------------------------------------------
+# MN-THM-000035 — Fundamental Theorem of Calculus (Cycle 24 Inc 3)
+# --------------------------------------------------------------------------
+
+def _simpson(f, a, b, n):
+    """Composite Simpson rule with n (even) subintervals, float."""
+    h = (b - a) / n
+    total = f(a) + f(b)
+    for i in range(1, n):
+        total += (4 if i % 2 else 2) * f(a + i * h)
+    return total * h / 3
+
+
+def _ftc_result(sign=1, endpoint="b"):
+    # FTC-2 on f(x) = x^3 - 2x over [-1, 2]: antiderivative
+    # F(x) = x^4/4 - x^2 gives F(2) - F(-1) = 0 - (-3/4) = 3/4
+    # exactly; Simpson with 2000 subintervals must match to 1e-9
+    # (float comparison, labelled).
+    f = lambda x: x ** 3 - 2 * x
+    exact = Fraction(3, 4)
+    approx = _simpson(f, -1.0, 2.0, 2000)
+    require(abs(approx - sign * float(exact)) < 1e-9,
+            f"FTC-2 cubic: Simpson {approx} != {sign} * 3/4 "
+            f"within 1e-9 (float tolerance)")
+    # FTC-2 on e^x over [0, 1]: exact value e - 1 (float, labelled).
+    approx_e = _simpson(math.exp, 0.0, 1.0, 2000)
+    require(abs(approx_e - sign * (math.e - 1)) < 1e-9,
+            f"FTC-2 exp: Simpson {approx_e} != {sign} * (e - 1) "
+            f"within 1e-9 (float tolerance)")
+    # FTC-1: G(x) = integral_0^x e^t dt by Simpson; central
+    # difference at x = 0.7 must recover e^0.7 (tolerance 1e-5,
+    # labelled: central-difference error is O(h^2)).
+    def g(x):
+        return _simpson(math.exp, 0.0, x, 400)
+    x0, h = 0.7, 1e-3
+    deriv_est = (g(x0 + h) - g(x0 - h)) / (2 * h)
+    target = math.exp(x0 if endpoint == "b" else 0.0)
+    require(abs(deriv_est - target) < 1e-5,
+            f"FTC-1: central difference {deriv_est} != e^{x0 if endpoint == 'b' else 0} "
+            f"= {target} within 1e-5 (float tolerance)")
+    return Result(
+        "pass",
+        "Checked both directions on concrete functions: the area "
+        "under x³−2x from −1 to 2 came out 3/4 by numerical "
+        "integration, exactly F(2)−F(−1); and the rate of change of "
+        "the accumulated area under eˣ at 0.7 came out e^0.7 — "
+        "differentiation undoes integration.",
+        "FTC-2: Simpson's rule, 2,000 subintervals (float; "
+        "tolerance 1e-9 labelled). f(x)=x³−2x on [−1,2]: Simpson "
+        f"{approx:.12f} vs exact 3/4 (F(x)=x⁴/4−x², F(2)−F(−1)). "
+        f"f(x)=eˣ on [0,1]: Simpson {approx_e:.12f} vs e−1. "
+        "FTC-1: G(x)=∫₀ˣ eᵗ dt by Simpson (400 subintervals); "
+        f"central difference at x=0.7, h=1e-3: {deriv_est:.9f} vs "
+        f"e^0.7={math.exp(0.7):.9f} (tolerance 1e-5, labelled "
+        "float/central-difference error). Controls: sign-flipped "
+        "F(a)−F(b) fails both FTC-2 equalities; recovering f(0) "
+        "instead of f(0.7) fails FTC-1.",
+    )
+
+
+def check_ftc():
+    return _ftc_result()
+
+
+# --------------------------------------------------------------------------
+# MN-THM-000036 — Euler Product for ζ(s) (Cycle 24 Inc 3)
+# --------------------------------------------------------------------------
+
+def _euler_product_result(sign=-1, primes_only=True):
+    primes = sieve(1000)
+    factors = primes if primes_only else list(range(2, 1001))
+    # s = 2: exact Fraction partial products P_N = prod (1 + sign/p^2)^-1
+    # (sign=-1 is the theorem's (1 - p^-2)^-1), strictly increasing
+    # along the primes, bounded above by pi^2/6 (float pi, labelled).
+    prod = Fraction(1)
+    prev = Fraction(1)
+    for p in factors:
+        prod *= Fraction(p * p, p * p + sign)
+        if primes_only:
+            require(prod > prev,
+                    f"s=2: partial product not increasing at p={p}")
+            prev = prod
+    p1000 = prod
+    zeta2 = math.pi ** 2 / 6
+    require(float(p1000) < zeta2,
+            f"s=2: P_1000 = {float(p1000)} not < pi^2/6 = {zeta2} "
+            f"(float pi, labelled)")
+    require(zeta2 - float(p1000) < 0.01,
+            f"s=2: pi^2/6 - P_1000 = {zeta2 - float(p1000)} >= 0.01")
+    # Exact finite identity behind the product: over primes <= 7,
+    # prod_p (sum_{k=0}^{12} p^-2k) equals the sum of m^-2 over
+    # 7-smooth m with all exponents <= 12 (unique factorisation).
+    lhs = Fraction(1)
+    for p in (2, 3, 5, 7):
+        lhs *= sum(Fraction(1, p ** (2 * k)) for k in range(13))
+    rhs = Fraction(0)
+    for a in range(13):
+        for b in range(13):
+            for c in range(13):
+                for d in range(13):
+                    m = 2 ** a * 3 ** b * 5 ** c * 7 ** d
+                    rhs += Fraction(1, m * m)
+    require(lhs == rhs,
+            "7-smooth identity: product of geometric sums != sum "
+            "over 7-smooth m of m^-2 (exact fractions)")
+    # s = 3: P_1000 in (1.201, 1.203) exactly (zeta(3) = 1.2020569...).
+    prod3 = Fraction(1)
+    for p in primes:
+        prod3 *= Fraction(p ** 3, p ** 3 - 1)
+    require(Fraction(1201, 1000) < prod3 < Fraction(1203, 1000),
+            f"s=3: P_1000 = {float(prod3)} outside (1.201, 1.203)")
+    # s = 1: the product diverges (zeta has a pole at s = 1):
+    # prod_{p<=1000} (1 - 1/p)^-1 > 10 exactly.
+    prod1 = Fraction(1)
+    for p in primes:
+        prod1 *= Fraction(p, p - 1)
+    require(prod1 > 10,
+            f"s=1: product to 1000 = {float(prod1)} should exceed 10")
+    return Result(
+        "pass",
+        "Multiplied the prime factors (1−1/p²)⁻¹ together with "
+        "exact fractions: the product climbs steadily and by "
+        "p = 1000 sits just below π²/6 = 1.6449…, the Basel sum — "
+        "the primes alone rebuild ζ(2). At s = 3 it lands in "
+        "(1.201, 1.203); at s = 1 it blows past 10, where ζ has "
+        "its pole.",
+        "Exact Fraction arithmetic throughout; π enters only as "
+        "the labelled float bound π²/6. s=2: partial products "
+        "strictly increasing at every prime ≤ 1000 (168 primes); "
+        f"P_1000 = {float(p1000):.9f} < π²/6 = {zeta2:.9f}, gap "
+        f"{zeta2 - float(p1000):.2e} < 0.01. Exact identity: "
+        "∏_{p≤7} Σ_{k≤12} p^(−2k) = Σ m⁻² over 7-smooth m "
+        "(exponents ≤ 12), verified as exact fractions — the "
+        "finite shadow of the product expansion. s=3: "
+        f"P_1000 = {float(prod3):.9f} ∈ (1.201, 1.203) exactly. "
+        f"s=1: ∏_{{p≤1000}} (1−1/p)⁻¹ = {float(prod1):.4f} > 10 "
+        "exactly (divergence at the pole). Controls: sign-flipped "
+        "factors (1+p⁻²)⁻¹ give a product < 1, failing the "
+        "π²/6 approach; factors over all integers ≥ 2 tend to 2, "
+        "failing the upper bound.",
+    )
+
+
+def check_euler_product():
+    return _euler_product_result()
+
+
+# --------------------------------------------------------------------------
+# MN-THM-000037 — Basel Problem (Cycle 24 Inc 3)
+# --------------------------------------------------------------------------
+
+def _basel_result(target_divisor=6):
+    sums = {}
+    s = Fraction(0)
+    wanted = {100, 1000, 2000}
+    for n in range(1, 2001):
+        s += Fraction(1, n * n)
+        if n in wanted:
+            sums[n] = s
+    target = math.pi ** 2 / target_divisor
+    require(sums[2000] > Fraction(8, 5),
+            f"S_2000 = {float(sums[2000])} should exceed 8/5")
+    for n in (100, 1000, 2000):
+        gap = target - float(sums[n])
+        require(0 < gap < 1 / n,
+                f"N={n}: pi^2/{target_divisor} - S_N = {gap} not in "
+                f"(0, 1/{n}) (float pi, labelled; exact tail bound "
+                f"sum_{{n>N}} 1/n^2 < 1/N)")
+    return Result(
+        "pass",
+        "Added up 1 + 1/4 + 1/9 + … with exact fractions: by "
+        "2,000 terms the total is 1.6444…, closing in on "
+        "π²/6 = 1.6449… from below, with the gap provably smaller "
+        "than 1/2000.",
+        "Exact Fraction partial sums S_N. "
+        + "; ".join(f"S_{n} = {float(sums[n]):.9f}" for n in (100, 1000, 2000))
+        + f". π²/6 = {math.pi ** 2 / 6:.9f} (float π, labelled). "
+        "For each N: 0 < π²/6 − S_N < 1/N, where the 1/N bound is "
+        "the exact telescoping tail bound Σ_{n>N} 1/n² < "
+        "Σ_{n>N} 1/(n(n−1)) = 1/N. S_2000 > 8/5 exactly. "
+        "Controls: target π²/5 fails the gap bound; claiming "
+        "S_N > π²/6 fails the sign of the gap.",
+    )
+
+
+def check_basel():
+    return _basel_result()
+
+
+# --------------------------------------------------------------------------
+# MN-THM-000038 — Divergence of Σ 1/p (Cycle 24 Inc 3)
+# --------------------------------------------------------------------------
+
+def _prime_reciprocals_result(s_bound=2, t_bound=Fraction(3, 5)):
+    primes_1e4 = sieve(10_000)
+    primes_1e5 = sieve(100_000)
+    # S(10^4) exactly (1229 primes).
+    s_1e4 = sum(Fraction(1, p) for p in primes_1e4)
+    require(s_1e4 > s_bound,
+            f"S(10^4) = {float(s_1e4)} should exceed {s_bound}")
+    # Growth block (10^4, 10^5]: dyadic counting bound — in each
+    # dyadic sub-block (a, b] every term exceeds 1/b, so the block
+    # sum exceeds (count)/b exactly; the four sub-blocks total
+    # more than 1/10 (exact rational inequality, counts from the
+    # sieve).
+    block = [p for p in primes_1e5 if p > 10_000]
+    require(len(block) == 8363,
+            f"primes in (10^4, 10^5]: counted {len(block)}, expected 8363")
+    edges = [(10_000, 20_000), (20_000, 40_000), (40_000, 80_000),
+             (80_000, 100_000)]
+    block_bound = Fraction(0)
+    block_counts = []
+    for lo, hi in edges:
+        cnt = sum(1 for p in block if lo < p <= hi)
+        block_counts.append(cnt)
+        block_bound += Fraction(cnt, hi)
+    require(block_bound > Fraction(1, 10),
+            f"dyadic block bound {float(block_bound)} should exceed 1/10")
+    # Control: T(x) = sum 1/p^2 converges. T(1000) exact, plus the
+    # exact tail bound sum_{p>1000} 1/p^2 < sum_{n>1000} 1/n^2 < 1/1000.
+    t_1000 = sum(Fraction(1, p * p) for p in sieve(1000))
+    require(t_1000 + Fraction(1, 1000) < t_bound,
+            f"T(10^5) <= T(1000) + 1/1000 = "
+            f"{float(t_1000 + Fraction(1, 1000))} not < {float(t_bound)}")
+    return Result(
+        "pass",
+        "Added up 1/2 + 1/3 + 1/5 + … over the primes: by 10,000 "
+        "the total passed 2, and the next block of primes added "
+        "more than another tenth — the total keeps growing. The "
+        "squared version 1/p², by contrast, stays under 0.46 "
+        "forever.",
+        f"Exact fractions. S(10^4) = Σ_{{p≤10^4}} 1/p = "
+        f"{float(s_1e4):.6f} > 2 (1,229 primes). Block "
+        "(10^4, 10^5]: 8,363 primes; dyadic counting bound — "
+        "sub-block counts " +
+        "/".join(str(c) for c in block_counts) +
+        " over (10^4,2·10^4]/(2·10^4,4·10^4]/(4·10^4,8·10^4]/"
+        "(8·10^4,10^5], each term > 1/(block top), giving block "
+        f"sum > {float(block_bound):.4f} > 1/10 exactly; hence "
+        "S(10^5) > S(10^4) + 1/10. Control: "
+        f"T(1000) = Σ 1/p² = {float(t_1000):.6f} exactly, and "
+        "Σ_{p>1000} 1/p² < Σ_{n>1000} 1/n² < 1/1000 (exact "
+        "telescoping bound), so T(10^5) < 0.46 < 3/5 — the "
+        "squared sum converges while Σ 1/p diverges. Controls: "
+        "claiming S(10^4) > 3 fails; claiming T(10^5) < 2/5 "
+        "fails.",
+    )
+
+
+def check_prime_reciprocals():
+    return _prime_reciprocals_result()
+
+
+# --------------------------------------------------------------------------
+# MN-THM-000039 — Chebyshev Bounds (Cycle 24 Inc 3)
+# --------------------------------------------------------------------------
+
+def _chebyshev_result(primorial_base=4, lcm_base=2):
+    primes = sieve(2000)
+    # primorial(n) <= base^n for all n <= 2000 (exact integers;
+    # primorial is constant between primes, so checking prime
+    # steps plus the endpoints covers every n).
+    primorial = 1
+    prime_set = set(primes)
+    for n in range(1, 2001):
+        if n in prime_set:
+            primorial *= n
+        require(primorial <= primorial_base ** n,
+                f"primorial({n}) = {primorial} > {primorial_base}^{n}")
+    # lcm(1..n) >= base^n for 7 <= n <= 300 (exact), and the
+    # exponentiated psi_ge: lcm(1..n) * (n+1) >= 2^n.
+    lcm_val = 1
+    for n in range(1, 301):
+        lcm_val = lcm_val * n // math.gcd(lcm_val, n)
+        if n >= 7:
+            require(lcm_val >= lcm_base ** n,
+                    f"lcm(1..{n}) < {lcm_base}^{n}")
+        require(lcm_val * (n + 1) >= 2 ** n,
+                f"psi_ge exponentiated fails at n={n}: "
+                f"lcm(1..n)*(n+1) < 2^n")
+    # theta(x)/x in (0.9, 1.01) at x = 1000, 5000, 10000
+    # (float logarithms, labelled).
+    theta_lines = []
+    for x in (1000, 5000, 10000):
+        theta = sum(math.log(p) for p in sieve(x))
+        ratio = theta / x
+        require(0.9 < ratio < 1.01,
+                f"theta({x})/{x} = {ratio} outside (0.9, 1.01) "
+                f"(float logs, labelled)")
+        require(theta <= math.log(4) * x,
+                f"theta({x}) > (log 4)*{x} (float logs, labelled)")
+        theta_lines.append(f"θ({x})/{x} = {ratio:.4f}")
+    return Result(
+        "pass",
+        "Weighed the primes with logarithms: θ(x), the sum of "
+        "log p over primes up to x, stays within a whisker of x "
+        "itself (θ(10000)/10000 = 0.99…), and the exact integer "
+        "shadows check out — the primorial never beats 4ⁿ and "
+        "lcm(1..n) always beats 2ⁿ.",
+        "Exact integer checks: primorial(n) ≤ 4ⁿ for every "
+        "n ≤ 2000 (the exponentiated θ bound); lcm(1..n) ≥ 2ⁿ "
+        "for 7 ≤ n ≤ 300, and lcm(1..n)·(n+1) ≥ 2ⁿ for n ≤ 300 "
+        "(ψ(n) ≥ n·log 2 − log(n+1) exponentiated, since "
+        "e^ψ(n) = lcm(1..n)). Float checks (logarithms, "
+        "labelled): " + "; ".join(theta_lines) +
+        ", each in (0.9, 1.01) and θ(x) ≤ (log 4)·x. Controls: "
+        "primorial ≤ 2ⁿ fails at n=7 (210 > 128); lcm ≥ 3ⁿ "
+        "fails (lcm(1..7) = 420 < 2187).",
+    )
+
+
+def check_chebyshev():
+    return _chebyshev_result()
+
+
+# --------------------------------------------------------------------------
+# MN-THM-000040 — Bertrand's Postulate (Cycle 24 Inc 3)
+# --------------------------------------------------------------------------
+
+def _bertrand_result(strict=False, factor=Fraction(2)):
+    primes = sieve(20_000)
+    import bisect
+    worst_gap = 0
+    min_count = None
+    for n in range(1, 10_001):
+        i = bisect.bisect_right(primes, n)
+        require(i < len(primes), f"n={n}: no prime above n in sieve")
+        p = primes[i]
+        limit = factor * n
+        ok = p < limit if strict else p <= limit
+        require(ok,
+                f"n={n}: least prime above n is {p}, not "
+                f"{'<' if strict else '<='} {float(limit)}")
+        worst_gap = max(worst_gap, p - n)
+        if n >= 10:
+            j = bisect.bisect_right(primes, 2 * n)
+            count = j - i
+            min_count = count if min_count is None else min(min_count, count)
+            require(count >= 2,
+                    f"n={n}: only {count} primes in (n, 2n] "
+                    f"(observed strengthening, n>=10)")
+    return Result(
+        "pass",
+        "For every n from 1 to 10,000 there is always a prime "
+        "between n and 2n — no exceptions. From n = 10 on there "
+        "are always at least two, and the widest prime gap seen "
+        "was far inside the doubling bound.",
+        "Sieve to 20,000 (2,262 primes); for each n = 1..10,000 "
+        "the least prime > n was located by binary search and "
+        f"checked ≤ 2n. Largest gap p − n observed: {worst_gap} "
+        "(at small n; the bound allows gap ≤ n). Observed "
+        f"strengthening: for n ≥ 10 the count of primes in "
+        f"(n, 2n] is at least 2 (minimum seen: {min_count}) — "
+        "recorded as an observation to 10,000, not part of "
+        "Bertrand's statement. Controls: strict p < 2n for all "
+        "n ≥ 1 fails at n=1 (p=2); p ≤ 3n/2 fails at n=1 (p=2).",
+    )
+
+
+def check_bertrand():
+    return _bertrand_result()
+
+
+# --------------------------------------------------------------------------
 # Registry: (theorem id, legacy id, check fn, honesty note)
 # --------------------------------------------------------------------------
 
@@ -2618,6 +2981,34 @@ CHECKS = [
      "proof."),
     ("MN-THM-000034", "poincare-conjecture-3d",
      check_poincare_conjecture, POINCARE_NOTE),
+    ("MN-THM-000035", "fundamental-theorem-of-calculus", check_ftc,
+     "Numerical integration (Simpson's rule, float; tolerances "
+     "1e-9 / 1e-5 labelled) on two concrete functions per "
+     "direction, against exact antiderivative values. Finite "
+     "instance test — not a proof."),
+    ("MN-THM-000036", "euler-product", check_euler_product,
+     "Exact fraction arithmetic (no rounding); π enters only as "
+     "a labelled float bound. Partial products to p=1000 at "
+     "s=1,2,3 plus the exact 7-smooth expansion identity. "
+     "Finite instance test — not a proof."),
+    ("MN-THM-000037", "basel-problem", check_basel,
+     "Exact fraction partial sums to N=2000; π enters only as a "
+     "labelled float comparison against the exact 1/N tail "
+     "bound. Finite instance test — not a proof."),
+    ("MN-THM-000038", "prime-reciprocals", check_prime_reciprocals,
+     "Exact fraction sums and counting bounds to 10^5, with the "
+     "convergent Σ1/p² control. Divergence itself is not "
+     "finitely testable; L5 verifies the growth witnesses. "
+     "Instance test — not a proof."),
+    ("MN-THM-000039", "chebyshev-bounds", check_chebyshev,
+     "Exact integer checks (primorial ≤ 4ⁿ to 2000; "
+     "lcm(1..n) ≥ 2ⁿ to 300) plus float θ(x)/x spot values "
+     "(logarithms labelled). Finite instance test — not a "
+     "proof."),
+    ("MN-THM-000040", "bertrand", check_bertrand,
+     "Exact sieve arithmetic (no rounding): every n ≤ 10,000 "
+     "checked. The theorem for all n rests on L1-L3. Finite "
+     "instance test — not a proof."),
 ]
 
 
@@ -2747,6 +3138,18 @@ def self_test():
            lambda: _squeeze_result(bad=False), "pass")
     expect("extreme values min -1 max 8 (correct)",
            lambda: _evt_result(), "pass")
+    expect("FTC both directions (correct)",
+           lambda: _ftc_result(), "pass")
+    expect("Euler product s=2,3,1 (correct)",
+           lambda: _euler_product_result(), "pass")
+    expect("Basel target pi^2/6 (correct)",
+           lambda: _basel_result(), "pass")
+    expect("prime reciprocals growth + control (correct)",
+           lambda: _prime_reciprocals_result(), "pass")
+    expect("Chebyshev primorial 4^n, lcm 2^n (correct)",
+           lambda: _chebyshev_result(), "pass")
+    expect("Bertrand p<=2n to 10000 (correct)",
+           lambda: _bertrand_result(), "pass")
 
     # Deliberately wrong variants must FAIL.
     expect("sum formula n(n-1)/2 (WRONG)",
@@ -2795,6 +3198,28 @@ def self_test():
     expect("extreme value minimum claimed -2 (WRONG)",
            lambda: _evt_result(min_claim=Fraction(-2)),
            "fail")
+    expect("FTC-2 sign flip F(a)-F(b) (WRONG)",
+           lambda: _ftc_result(sign=-1), "fail")
+    expect("FTC-1 recovering f(0) not f(0.7) (WRONG)",
+           lambda: _ftc_result(endpoint="a"), "fail")
+    expect("Euler product factors (1+p^-2)^-1 (WRONG)",
+           lambda: _euler_product_result(sign=1), "fail")
+    expect("Euler product over all integers >= 2 (WRONG)",
+           lambda: _euler_product_result(primes_only=False), "fail")
+    expect("Basel target pi^2/5 (WRONG)",
+           lambda: _basel_result(target_divisor=5), "fail")
+    expect("prime reciprocals S(10^4) > 3 claimed (WRONG)",
+           lambda: _prime_reciprocals_result(s_bound=3), "fail")
+    expect("prime reciprocals control T < 2/5 claimed (WRONG)",
+           lambda: _prime_reciprocals_result(t_bound=Fraction(2, 5)), "fail")
+    expect("Chebyshev primorial <= 2^n (WRONG)",
+           lambda: _chebyshev_result(primorial_base=2), "fail")
+    expect("Chebyshev lcm >= 3^n (WRONG)",
+           lambda: _chebyshev_result(lcm_base=3), "fail")
+    expect("Bertrand strict p < 2n for all n>=1 (WRONG)",
+           lambda: _bertrand_result(strict=True), "fail")
+    expect("Bertrand p <= 3n/2 (WRONG)",
+           lambda: _bertrand_result(factor=Fraction(3, 2)), "fail")
     expect("FLT near miss 6,8,9 claimed as n=3 solution (WRONG)",
            lambda: _flt_claim_result(6, 8, 9, 3), "fail")
     expect("FLT n=2 witness 3,4,5 (correct boundary)",

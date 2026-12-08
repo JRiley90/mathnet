@@ -38,6 +38,8 @@ var CATALOGUE = [
   "Shortest path from <theorem A> to <theorem B>",
   "What does <theorem> depend on?",
   "What uses <theorem>?",
+  "What breaks if <theorem> is removed?",
+  "Community-certified landmarks",
   "Most foundational results",
   "Weakest evidence trails",
   "Highest-value missing theorems",
@@ -81,7 +83,59 @@ var SYNONYMS = {
   "euclid lemma": "euclid-lemma",
   "euclid's lemma": "euclid-lemma",
   "fermat little": "fermat",
-  "fermat's little": "fermat"
+  "fermat's little": "fermat",
+  /* Cycle 24 Increment 3 (app-review Proposal 2): aliases
+   * for the 18 Cycle 21-23 theorems, incl. unaccented forms
+   * ("poincare", "bezout" above) and nicknames ("sandwich
+   * theorem"). Longest-phrase matching in matchTheorem keeps
+   * specific phrases ahead of generic ones. */
+  "square root of p": "sqrt-p",
+  "prime square root": "sqrt-p",
+  "irrationality of √p": "sqrt-p",
+  "wilson": "wilson",
+  "wilson's theorem": "wilson",
+  "chinese remainder": "crt",
+  "crt": "crt",
+  "euler totient": "euler",
+  "totient": "euler",
+  "rational root": "rational-root",
+  "cauchy schwarz": "cauchy-schwarz",
+  "cauchy-schwarz": "cauchy-schwarz",
+  "well ordering": "well-ordering",
+  "well-ordering": "well-ordering",
+  "division algorithm": "division-algorithm",
+  "euclidean division": "division-algorithm",
+  "completeness": "completeness",
+  "least upper bound": "completeness",
+  "archimedean": "archimedean",
+  "bolzano weierstrass": "bolzano-weierstrass",
+  "bolzano-weierstrass": "bolzano-weierstrass",
+  "rolle": "rolle",
+  "mean value": "mvt",
+  "mvt": "mvt",
+  "squeeze": "squeeze",
+  "sandwich theorem": "squeeze",
+  "extreme value": "evt",
+  "riemann": "riemann-hypothesis",
+  "riemann hypothesis": "riemann-hypothesis",
+  "fermat last": "fermat-last-theorem",
+  "fermat's last": "fermat-last-theorem",
+  "flt": "fermat-last-theorem",
+  "poincare": "poincare-conjecture-3d",
+  "poincaré": "poincare-conjecture-3d",
+  "3-sphere": "poincare-conjecture-3d",
+  /* Cycle 24 Increment 3 Batch A six. */
+  "fundamental theorem of calculus": "fundamental-theorem-of-calculus",
+  "ftc": "fundamental-theorem-of-calculus",
+  "euler product": "euler-product",
+  "euler's product": "euler-product",
+  "basel": "basel-problem",
+  "basel problem": "basel-problem",
+  "prime reciprocals": "prime-reciprocals",
+  "sum of prime reciprocals": "prime-reciprocals",
+  "chebyshev": "chebyshev-bounds",
+  "bertrand": "bertrand",
+  "bertrand's postulate": "bertrand"
 };
 
 function norm(s) {
@@ -702,6 +756,111 @@ function firstVisibleHit(hits, visibleIds) {
 }
 
 /* --- Dispatcher --- */
+/* --- Query 10 (Cycle 24 Inc 3): community-certified landmarks ---
+ * Lists the theorems whose Lean verification is community
+ * certification rather than MATHNET's local pipeline, with
+ * the not-type-checked-locally and no-human-reading boundary
+ * stated verbatim. Derived from the embedded formal basis,
+ * so the list can never drift from the records. */
+function qLandmarks(data) {
+  var hits = data.proofs.filter(function (p) {
+    return p.formal && p.formal.basis === "community_certification";
+  });
+  var lines = [], citations = [], links = [];
+  if (!hits.length) {
+    lines.push("No community-certified landmarks are currently " +
+      "in the model: every formal proof is type-checked by " +
+      "MATHNET's local pipeline.");
+    return { kind: "landmarks",
+      title: "Community-certified landmarks",
+      lines: lines, links: links, citations: citations };
+  }
+  lines.push(hits.length + " landmark" +
+    (hits.length === 1 ? " is" : "s are") +
+    " community-certified — verified externally by " +
+    "independent multi-kernel replays and statement " +
+    "comparators, not type-checked locally by MATHNET's " +
+    "pipeline:");
+  hits.forEach(function (p) {
+    lines.push("• " + p.title.split(" — ")[0] + " (" + p.mnId +
+      ", strength " + p.strength + "/100, depth " + p.depth +
+      "/6)");
+    citations.push(p.mnId);
+    links.push({ id: p.id, label: p.title.split(" — ")[0] });
+  });
+  lines.push("Machine re-verification is not a human reading: " +
+    "no human has read these formalisations end-to-end for " +
+    "MATHNET, and independent human reviews in L6 remain 0 — " +
+    "which is why the collection is never labelled " +
+    "“human checked”. Each landmark's Formal tab links the " +
+    "external proof repository and names the certifying " +
+    "parties and kernels.");
+  return { kind: "landmarks",
+    title: "Community-certified landmarks",
+    lines: lines, links: links, citations: citations };
+}
+
+/* --- Query 11 (Cycle 24 Inc 3): knockout blast radius ---
+ * "What breaks if X is removed?" — the Ask-box face of the
+ * graph's knockout simulator. Transitive dependents over the
+ * recorded edges (closure over adj.dependents); only
+ * theorems count as affected, exactly as blastRadius counts
+ * them, so the two surfaces can never disagree. */
+function qKnockout(data, frag) {
+  var node = matchNode(data, frag);
+  if (!node) return null;
+  var adj = adjacency(data);
+  var affected = closure(adj, node.id, adj.dependents)
+    .filter(function (id) { return !!byId(data, id); });
+  var directSet = {};
+  (adj.dependents[node.id] || []).forEach(function (id) {
+    if (byId(data, id)) directSet[id] = true;
+  });
+  var direct = affected.filter(function (id) {
+    return !!directSet[id];
+  }).sort();
+  var indirect = affected.filter(function (id) {
+    return !directSet[id];
+  }).sort();
+  var citations = [nodeCitation(data, node.id)];
+  affected.forEach(function (id) {
+    citations.push(nodeCitation(data, id));
+  });
+  var lines = [], links = [];
+  if (node.proof)
+    links.push({ id: node.id, label: "Open proof page" });
+  var name = nodeTitle(data, node.id);
+  if (!affected.length) {
+    lines.push("In MATHNET's recorded proofs, no theorem " +
+      "rests on " + name + ": removing it breaks no recorded " +
+      "proof chain.");
+  } else {
+    lines.push("In MATHNET's recorded proofs, " +
+      affected.length + " theorem" +
+      (affected.length === 1 ? " rests" : "s rest") + " on " +
+      name + " (" + direct.length + " directly, " +
+      indirect.length + " through chains). Removing it " +
+      "would break those recorded routes:");
+    direct.forEach(function (id) {
+      lines.push("• " + nodeTitle(data, id) + " (direct)");
+      links.push({ id: id, label: nodeTitle(data, id) });
+    });
+    indirect.forEach(function (id) {
+      lines.push("• " + nodeTitle(data, id) + " (through a chain)");
+      links.push({ id: id, label: nodeTitle(data, id) });
+    });
+  }
+  lines.push("This is about MATHNET's recorded proof chains, " +
+    "never about the theorems' truth. Independent proof " +
+    "routes outside the recorded chain may still exist.");
+  return { kind: "knockout",
+    title: "What breaks if " + name + " is removed?",
+    lines: lines, links: links, citations: citations,
+    affectedCount: affected.length,
+    directCount: direct.length,
+    indirectCount: indirect.length };
+}
+
 function answerQuery(data, raw) {
   /* Trailing sentence punctuation is not part of any catalogue
    * form: "…depend on?" must dispatch like "…depend on". */
@@ -744,6 +903,17 @@ function answerQuery(data, raw) {
       (m = /^(?:the )?dependents of (.+)$/.exec(q))) {
     return qDependents(data, m[1]) || refusal();
   }
+  /* Knockout (Cycle 24 Inc 3): blast radius of removing a
+   * node from the recorded graph. */
+  if ((m = /^what (?:breaks|loses support) if (.+?)(?: is removed)?$/
+        .exec(q)) ||
+      (m = /^what happens if (.+?) is removed$/.exec(q)) ||
+      (m = /^knockout (.+)$/.exec(q))) {
+    return qKnockout(data, m[1]) || refusal();
+  }
+  /* Community-certified landmarks (Cycle 24 Inc 3). */
+  if (/community[ -]certified|landmarks/.test(q))
+    return qLandmarks(data);
   if (/most foundational|foundational results|most depended/.test(q))
     return qFoundational(data);
   if (/weakest|missing layers|evidence trails/.test(q))
@@ -777,6 +947,7 @@ if (typeof module !== "undefined" && module.exports) {
     qWeakest: qWeakest, qMissing: qMissing,
     qZeroAxiom: qZeroAxiom, qSearch: qSearch,
     qDeps: qDeps, qDependents: qDependents,
+    qLandmarks: qLandmarks, qKnockout: qKnockout,
     matchNode: matchNode, searchTheorems: searchTheorems,
     firstVisibleHit: firstVisibleHit,
     REFUSAL: REFUSAL, CATALOGUE: CATALOGUE, SYNONYMS: SYNONYMS

@@ -78,7 +78,7 @@
     "relationship": "prerequisite"
    },
    {
-    "to": "Rank 8: Chebyshev's bound θ(x) ≤ (log 4)x",
+    "to": "MN-THM-000039 Chebyshev Bounds on θ(x) and ψ(x) (admitted Cycle 24 Inc 3)",
     "relationship": "prerequisite (elementary route; Mathlib route is Wiener–Ikehara)"
    }
   ],
@@ -121,7 +121,7 @@
     "relationship": "prerequisite"
    },
    {
-    "to": "Rank 5: Euler's product formula for ζ(s)",
+    "to": "MN-THM-000036 Euler's Product Formula for ζ(s) (admitted Cycle 24 Inc 3)",
     "relationship": "prerequisite"
    }
   ],
@@ -136,252 +136,6 @@
  },
  {
   "rank": 6,
-  "title": "Fundamental Theorem of Calculus",
-  "declaration": "intervalIntegral.integral_deriv_eq_sub",
-  "file": "Mathlib/MeasureTheory/Integral/IntervalIntegral/FundThmCalculus.lean",
-  "line": 1176,
-  "declaration_status": "verified-at-fc4f59e",
-  "field": "Analysis",
-  "level": 3,
-  "unlocks": "The integration unlock: Taylor integral remainder, Basel-by-integration proofs, all later integral-based arguments.",
-  "sources": [
-   {
-    "party": "Wikipedia",
-    "url": "https://en.wikipedia.org/wiki/Fundamental_theorem_of_calculus"
-   },
-   {
-    "party": "Encyclopedia of Mathematics",
-    "url": "https://www.encyclopediaofmath.org/index.php?title=Fundamental_theorem_of_calculus"
-   }
-  ],
-  "edges": [
-   {
-    "to": "Cycle 23: Mean Value Theorem",
-    "relationship": "prerequisite"
-   },
-   {
-    "to": "MN-THM-000024 Completeness of Real Numbers",
-    "relationship": "prerequisite"
-   }
-  ],
-  "attribution": "Isaac Newton and Gottfried Wilhelm Leibniz (late 17th century); first published rudimentary form by James Gregory, generalised by Isaac Barrow.",
-  "l5_idea": "∫₁² 3x² dx = 8 − 1 = 7 exactly (Fractions); wrong variant F(b) + F(a) = 9 excluded. Endpoints chosen so F(a) ≠ 0.",
-  "batch": "A",
-  "notes": "Part-2 (integral-of-derivative) form with DifferentiableAt + IntervalIntegrable hypotheses; Part-1 companion Continuous.integral_hasStrictDerivAt (FundThmCalculus.lean:656).",
-  "statement": "Part-2 (integral-of-derivative) form with DifferentiableAt + IntervalIntegrable hypotheses; Part-1 companion Continuous.integral_hasStrictDerivAt (FundThmCalculus.lean:656).",
-  "candidate_declaration": "intervalIntegral.integral_deriv_eq_sub (Mathlib/MeasureTheory/Integral/IntervalIntegral/FundThmCalculus.lean:1176) — verified at fc4f59e",
-  "verification_status": "declaration-verified",
-  "wave": "batch-A"
- },
- {
-  "rank": 7,
-  "title": "Basel problem: ζ(2) = π²/6",
-  "declaration": "hasSum_zeta_two",
-  "file": "Mathlib/NumberTheory/ZetaValues.lean",
-  "line": 448,
-  "declaration_status": "verified-at-fc4f59e",
-  "field": "Number theory",
-  "level": 3,
-  "unlocks": "Gives the Euler product a computable value at s = 2; ζ(4) = π⁴/90 companion available for a later micro-admission.",
-  "sources": [
-   {
-    "party": "Wikipedia",
-    "url": "https://en.wikipedia.org/wiki/Basel_problem?oldid=8521950"
-   },
-   {
-    "party": "Schiessl (arXiv:2303.07526)",
-    "url": "https://arxiv.org/pdf/2303.07526"
-   }
-  ],
-  "edges": [
-   {
-    "to": "MN-THM-000014 Divergence of Harmonic Series",
-    "relationship": "related"
-   },
-   {
-    "to": "Cycle 23: Squeeze Theorem",
-    "relationship": "prerequisite (elementary cotangent route)"
-   },
-   {
-    "to": "MN-THM-000012 Binomial Theorem",
-    "relationship": "prerequisite (Euler cot proof route)"
-   }
-  ],
-  "attribution": "Posed by Pietro Mengoli, 1644; solved by Leonhard Euler, 1735.",
-  "l5_idea": "Partial sum to N = 1000 as exact Fraction + tail trap 1/(N+1) < tail < 1/N; with 223/71 < π < 22/7, π²/6 ∈ (1.64415, 1.64626) and wrong variant π²/5 > 1.97298 excluded exactly.",
-  "batch": "A",
-  "notes": "HasSum over ℕ includes the n = 0 term (0 by Lean convention); present as Σ_{n≥1}. Field placement Number theory (zeta home) is a recorded judgement call.",
-  "statement": "HasSum over ℕ includes the n = 0 term (0 by Lean convention); present as Σ_{n≥1}. Field placement Number theory (zeta home) is a recorded judgement call.",
-  "candidate_declaration": "hasSum_zeta_two (Mathlib/NumberTheory/ZetaValues.lean:448) — verified at fc4f59e",
-  "verification_status": "declaration-verified",
-  "wave": "batch-A"
- },
- {
-  "rank": 8,
-  "title": "Euler's product formula for ζ(s)",
-  "declaration": "riemannZeta_eulerProduct",
-  "file": "Mathlib/NumberTheory/EulerProduct/DirichletLSeries.lean",
-  "line": 104,
-  "declaration_status": "verified-at-fc4f59e",
-  "field": "Number theory",
-  "level": 4,
-  "unlocks": "Conceptual prerequisite for Dirichlet L-series (Rank 2) and the Euler route to Σ1/p (Rank 7); with Rank 4 makes ζ(2) computable two ways.",
-  "sources": [
-   {
-    "party": "Wikipedia",
-    "url": "https://en.wikipedia.org/wiki/Euler_product"
-   },
-   {
-    "party": "Hughes (LMS lecture notes)",
-    "url": "https://personal.maths.manchester.ac.uk/jm/wiki/uploads/LMS/Hughes-lectures.pdf"
-   }
-  ],
-  "edges": [
-   {
-    "to": "MN-THM-000005 Fundamental Theorem of Arithmetic",
-    "relationship": "prerequisite"
-   },
-   {
-    "to": "MN-THM-000010 Sum of a Geometric Series",
-    "relationship": "prerequisite"
-   },
-   {
-    "to": "MN-THM-000001 Infinitude of Primes",
-    "relationship": "related"
-   }
-  ],
-  "attribution": "Leonhard Euler, 1737.",
-  "l5_idea": "At s = 2: finite product over p ≤ 100 as exact Fraction (≈1.64195); missing factor ≤ ∏_{n>100}(1−1/n²)⁻¹ = 101/100 exactly (telescoping), trapping ζ(2); wrong variant omitting p = 2 (×3/4 ≈ 1.23146) falls outside.",
-  "batch": "A",
-  "notes": "Tendsto-of-finite-products form over primesBelow n, 1 < Re(s); HasProd (:91) and tprod (:98) companions. Product identity only — says nothing about ζ zeros; wording must not imply anything about RH.",
-  "statement": "Tendsto-of-finite-products form over primesBelow n, 1 < Re(s); HasProd (:91) and tprod (:98) companions. Product identity only — says nothing about ζ zeros; wording must not imply anything about RH.",
-  "candidate_declaration": "riemannZeta_eulerProduct (Mathlib/NumberTheory/EulerProduct/DirichletLSeries.lean:104) — verified at fc4f59e",
-  "verification_status": "declaration-verified",
-  "wave": "batch-A"
- },
- {
-  "rank": 9,
-  "title": "Bertrand's postulate",
-  "declaration": "Nat.exists_prime_lt_and_le_two_mul",
-  "file": "Mathlib/NumberTheory/Bertrand.lean",
-  "line": 225,
-  "declaration_status": "verified-at-fc4f59e",
-  "field": "Number theory",
-  "level": 3,
-  "unlocks": "Elementary prime-gap control; showcases the Chebyshev-bound + binomial proof pattern.",
-  "sources": [
-   {
-    "party": "Wikipedia",
-    "url": "https://en.wikipedia.org/wiki/Proof_of_Bertrand%27s_postulate"
-   },
-   {
-    "party": "Michael Nielsen",
-    "url": "https://michaelnielsen.org/blog/bertrands-postulate/comment-page-1/"
-   }
-  ],
-  "edges": [
-   {
-    "to": "MN-THM-000012 Binomial Theorem",
-    "relationship": "prerequisite"
-   },
-   {
-    "to": "Rank 8: Chebyshev's bound θ(x) ≤ (log 4)x",
-    "relationship": "prerequisite"
-   }
-  ],
-  "attribution": "Conjectured by Joseph Bertrand, 1845; first proved by Pafnuty Chebyshev; elementary proof by Paul Erdős, 1932.",
-  "l5_idea": "Witness n = 100 → p = 101; verify all n ≤ 1000 by sieve; wrong variant '(n, n+10] always contains a prime' fails at n = 114 (next prime 127 > 124).",
-  "batch": "A",
-  "notes": "Mathlib form p ≤ 2n with n ≠ 0 (n = 1 witness p = 2). 'Postulate' is a historical name for a proved theorem — do not imply unproved.",
-  "statement": "Mathlib form p ≤ 2n with n ≠ 0 (n = 1 witness p = 2). 'Postulate' is a historical name for a proved theorem — do not imply unproved.",
-  "candidate_declaration": "Nat.exists_prime_lt_and_le_two_mul (Mathlib/NumberTheory/Bertrand.lean:225) — verified at fc4f59e",
-  "verification_status": "declaration-verified",
-  "wave": "batch-A"
- },
- {
-  "rank": 10,
-  "title": "Divergence of the sum of the reciprocals of the primes",
-  "declaration": "not_summable_one_div_on_primes",
-  "file": "Mathlib/NumberTheory/SumPrimeReciprocals.lean",
-  "line": 102,
-  "declaration_status": "verified-at-fc4f59e",
-  "field": "Number theory",
-  "level": 3,
-  "unlocks": "Strengthens Euclid quantitatively; gateway to Mertens-type statements.",
-  "sources": [
-   {
-    "party": "Wikipedia",
-    "url": "https://en.wikipedia.org/wiki/Divergence_of_the_sum_of_the_reciprocals_of_the_primes"
-   },
-   {
-    "party": "Conrad (University of Connecticut)",
-    "url": "https://kconrad.math.uconn.edu/math3240s20/handouts/infinitudeofprimes.pdf"
-   }
-  ],
-  "edges": [
-   {
-    "to": "MN-THM-000014 Divergence of Harmonic Series",
-    "relationship": "prerequisite"
-   },
-   {
-    "to": "Rank 5: Euler's product formula for ζ(s)",
-    "relationship": "prerequisite (Euler route)"
-   },
-   {
-    "to": "MN-THM-000001 Infinitude of Primes",
-    "relationship": "generalises"
-   }
-  ],
-  "attribution": "Leonhard Euler, 1737.",
-  "l5_idea": "Σ_{p≤100} 1/p ≈ 1.80282 > 1.8 and Σ_{p≤1000} 1/p > 2 as exact Fractions; contrast Σ1/p² < 1 (partial ≈ 0.45043 + tail < 1/100). Wrong variant 'converges like Σ1/p²' excluded by threshold crossings.",
-  "batch": "A",
-  "notes": "Non-summability of an indicator function (contrapositive-flavoured); present positive partial-sums form. No Mertens rate claimed.",
-  "statement": "Non-summability of an indicator function (contrapositive-flavoured); present positive partial-sums form. No Mertens rate claimed.",
-  "candidate_declaration": "not_summable_one_div_on_primes (Mathlib/NumberTheory/SumPrimeReciprocals.lean:102) — verified at fc4f59e",
-  "verification_status": "declaration-verified",
-  "wave": "batch-A"
- },
- {
-  "rank": 11,
-  "title": "Chebyshev's bound θ(x) ≤ (log 4)x",
-  "declaration": "Chebyshev.theta_le_log4_mul_x",
-  "file": "Mathlib/NumberTheory/Chebyshev.lean",
-  "line": 190,
-  "declaration_status": "verified-at-fc4f59e",
-  "field": "Number theory",
-  "level": 3,
-  "unlocks": "Co-admitted support for Ranks 1 and 6; the honest elementary bridge to the PNT (constant log 4 vs sharp 1).",
-  "sources": [
-   {
-    "party": "Chapman (University of Exeter)",
-    "url": "https://empslocal.ex.ac.uk/people/staff/rjchapma/etc/bertrand.pdf"
-   },
-   {
-    "party": "Shoup (textbook Ch. 5, mirror host)",
-    "url": "https://nscpolteksby.ac.id/ebook/files/Ebook/Computer%20Engineering/A%20Computational%20Introduction%20to%20Number%20Theory%20and%20Algebra%20(2008)/6.%20Chapter%205%20-%20The%20distribution%20of%20primes.pdf"
-   }
-  ],
-  "edges": [
-   {
-    "to": "MN-THM-000012 Binomial Theorem",
-    "relationship": "prerequisite"
-   },
-   {
-    "to": "MN-THM-000001 Infinitude of Primes",
-    "relationship": "related"
-   }
-  ],
-  "attribution": "Pafnuty Chebyshev (1850s prime-distribution memoirs; θ(x) = O(x) bounds of 1852 — standard dating, see dossier caveat).",
-  "l5_idea": "Integer form: primorial 2·3·5·7 = 210 ≤ 4^10 exactly (θ(10) ≤ 10 log 4); wrong variant θ(x) ≤ x/2 fails at x = 10 (θ(10) = log 210 ≈ 5.347 > 5).",
-  "batch": "A",
-  "notes": "Upper θ bound only. Constant log 4 not sharp — app text should say so (bridge to Rank 1).",
-  "statement": "Upper θ bound only. Constant log 4 not sharp — app text should say so (bridge to Rank 1).",
-  "candidate_declaration": "Chebyshev.theta_le_log4_mul_x (Mathlib/NumberTheory/Chebyshev.lean:190) — verified at fc4f59e",
-  "verification_status": "declaration-verified",
-  "wave": "batch-A"
- },
- {
-  "rank": 12,
   "title": "Law of quadratic reciprocity",
   "declaration": "legendreSym.quadratic_reciprocity",
   "file": "Mathlib/NumberTheory/LegendreSymbol/QuadraticReciprocity.lean",
@@ -389,7 +143,7 @@
   "declaration_status": "verified-at-fc4f59e",
   "field": "Number theory",
   "level": 3,
-  "unlocks": "Opens the Legendre/Jacobi cluster; feeds the −1-is-a-square step behind Rank 10.",
+  "unlocks": "Opens the Legendre/Jacobi cluster; feeds the −1-is-a-square step behind the Sum of Two Squares entry in this queue.",
   "sources": [
    {
     "party": "Wikipedia",
@@ -420,7 +174,7 @@
   "wave": "batch-B"
  },
  {
-  "rank": 13,
+  "rank": 7,
   "title": "Sum of two squares theorem",
   "declaration": "Nat.eq_sq_add_sq_iff",
   "file": "Mathlib/NumberTheory/SumTwoSquares.lean",
@@ -428,7 +182,7 @@
   "declaration_status": "verified-at-fc4f59e",
   "field": "Number theory",
   "level": 3,
-  "unlocks": "Opens the Gaussian-integers cluster; squares machinery reused by Rank 11.",
+  "unlocks": "Opens the Gaussian-integers cluster; squares machinery reused by the Law of Quadratic Reciprocity entry in this queue.",
   "sources": [
    {
     "party": "Wikipedia",
@@ -453,7 +207,7 @@
     "relationship": "prerequisite"
    },
    {
-    "to": "Rank 9: Law of quadratic reciprocity",
+    "to": "Law of Quadratic Reciprocity (this queue)",
     "relationship": "related"
    }
   ],
@@ -467,7 +221,7 @@
   "wave": "batch-B"
  },
  {
-  "rank": 14,
+  "rank": 8,
   "title": "Lagrange's four-square theorem",
   "declaration": "Nat.sum_four_squares",
   "file": "Mathlib/NumberTheory/SumFourSquares.lean",
@@ -475,7 +229,7 @@
   "declaration_status": "verified-at-fc4f59e",
   "field": "Number theory",
   "level": 3,
-  "unlocks": "Waring g(2) = 4 statement; descent-proof showcase alongside Rank 12.",
+  "unlocks": "Waring g(2) = 4 statement; descent-proof showcase alongside the Sum of Two Squares entry in this queue.",
   "sources": [
    {
     "party": "Wikipedia",
@@ -488,7 +242,7 @@
   ],
   "edges": [
    {
-    "to": "Rank 10: Sum of two squares theorem",
+    "to": "Sum of Two Squares (this queue)",
     "relationship": "prerequisite"
    },
    {
@@ -514,7 +268,7 @@
   "wave": "batch-B"
  },
  {
-  "rank": 15,
+  "rank": 9,
   "title": "Fermat's Last Theorem for n = 4",
   "declaration": "fermatLastTheoremFour",
   "file": "Mathlib/NumberTheory/FLT/Four.lean",
@@ -561,7 +315,7 @@
   "wave": "batch-B"
  },
  {
-  "rank": 16,
+  "rank": 10,
   "title": "Taylor's theorem (Lagrange remainder)",
   "declaration": "taylor_mean_remainder_lagrange",
   "file": "Mathlib/Analysis/Calculus/Taylor.lean",
@@ -600,7 +354,7 @@
   "wave": "batch-B"
  },
  {
-  "rank": 17,
+  "rank": 11,
   "title": "Exponential limit eᵗ = lim (1 + t/n)ⁿ",
   "declaration": "Real.tendsto_one_add_div_pow_exp",
   "file": "Mathlib/Analysis/SpecialFunctions/Complex/LogBounds.lean",
@@ -651,7 +405,7 @@
   "wave": "batch-B"
  },
  {
-  "rank": 18,
+  "rank": 12,
   "title": "Heine–Cantor theorem",
   "declaration": "IsCompact.uniformContinuousOn_of_continuous",
   "file": "Mathlib/Topology/UniformSpace/HeineCantor.lean",
@@ -698,7 +452,7 @@
   "wave": "batch-B"
  },
  {
-  "rank": 19,
+  "rank": 13,
   "title": "Banach fixed-point theorem",
   "declaration": "ContractingWith.exists_fixedPoint",
   "file": "Mathlib/Topology/MetricSpace/Contracting.lean",
@@ -737,7 +491,7 @@
   "wave": "batch-B"
  },
  {
-  "rank": 20,
+  "rank": 14,
   "title": "Lagrange's theorem (group theory)",
   "declaration": "Subgroup.card_subgroup_dvd_card",
   "file": "Mathlib/GroupTheory/Coset/Card.lean",
@@ -776,7 +530,7 @@
   "wave": "batch-C"
  },
  {
-  "rank": 21,
+  "rank": 15,
   "title": "Fundamental theorem of algebra",
   "declaration": "Complex.exists_root",
   "file": "Mathlib/Analysis/Complex/Polynomial/Basic.lean",
@@ -827,7 +581,7 @@
   "wave": "batch-C"
  },
  {
-  "rank": 22,
+  "rank": 16,
   "title": "Cayley–Hamilton theorem",
   "declaration": "Matrix.aeval_self_charpoly",
   "file": "Mathlib/LinearAlgebra/Matrix/Charpoly/Basic.lean",
@@ -862,7 +616,7 @@
   "wave": "batch-C"
  },
  {
-  "rank": 23,
+  "rank": 17,
   "title": "Rank–nullity theorem",
   "declaration": "LinearMap.finrank_range_add_finrank_ker",
   "file": "Mathlib/LinearAlgebra/FiniteDimensional/Lemmas.lean",
@@ -897,7 +651,7 @@
   "wave": "batch-C"
  },
  {
-  "rank": 24,
+  "rank": 18,
   "title": "Schröder–Bernstein theorem",
   "declaration": "Function.Embedding.antisymm",
   "file": "Mathlib/SetTheory/Cardinal/SchroederBernstein.lean",
@@ -932,7 +686,7 @@
   "wave": "batch-C"
  },
  {
-  "rank": 25,
+  "rank": 19,
   "title": "Thales' theorem",
   "declaration": "EuclideanGeometry.Sphere.angle_eq_pi_div_two_iff_mem_sphere_of_isDiameter",
   "file": "Mathlib/Geometry/Euclidean/Angle/Sphere.lean",
@@ -982,10 +736,10 @@
    "edges": "Would model the Book VI similarity dependency for MN-THM-000004."
   },
   "wave": "deferred",
-  "rank": 26
+  "rank": 20
  },
  {
-  "rank": 27,
+  "rank": 21,
   "title": "Smooth 4D Poincaré Conjecture (disproof claim)",
   "statement": "Claimed: there exists a smooth homotopy 4-sphere not diffeomorphic to S⁴ (smooth 4D Poincaré is false).",
   "candidate_declaration": "No Mathlib statement home for the negation (smooth Prop exists: ContinuousMap.HomotopyEquiv.NonemptyDiffeomorphSphere, Mathlib/Geometry/Manifold/PoincareConjecture.lean:41 — comment: open for n=4). OpenAI Lean target = negation of smooth 4D Poincaré only.",
@@ -1002,7 +756,7 @@
   "declaration_status": "candidate-unverified"
  },
  {
-  "rank": 28,
+  "rank": 22,
   "title": "Navier–Stokes: Forced Blow-Up (Clay C/D)",
   "statement": "Claimed: smooth finite-energy initial data (fluid at rest) + smooth force produce a finite-time singularity on ℝ³ and 𝕋³ (Fefferman C and D).",
   "candidate_declaration": "No Mathlib declaration at fc4f59e (grep empty). OpenAI Lean encoding of C/D in project definitions (no vetted home).",
@@ -1019,7 +773,7 @@
   "declaration_status": "candidate-unverified"
  },
  {
-  "rank": 29,
+  "rank": 23,
   "title": "Navier–Stokes: Unforced Blow-Up (negates A/B)",
   "statement": "Claimed: unforced finite-time blowup on ℝ³ and 𝕋³ from a backward discretely self-similar profile (rate (T−t)^{−1/4} in Ḣ¹).",
   "candidate_declaration": "No Mathlib declaration at fc4f59e. Alpöge–Buckmaster Lean proves conditional implications only (profile ⇒ BreakdownOnSpace/Torus; certificate-in-formal-sense ⇒ weak profile).",
@@ -1036,7 +790,7 @@
   "declaration_status": "candidate-unverified"
  },
  {
-  "rank": 30,
+  "rank": 24,
   "title": "Yang–Mills Existence (Clay, Jaffe–Witten standard)",
   "statement": "For any compact simple gauge group G, a non-trivial quantum Yang–Mills theory exists on ℝ⁴ (Wightman-strength axioms) — mass gap Δ > 0 separately open.",
   "candidate_declaration": "No Mathlib declaration at fc4f59e (grep empty). OpenAI JointExistence (ChallengeSpec.lean:186–188, yang-mills-group/OpenAI-YM-20261028): subsequential-limit existence, weaker than Jaffe–Witten.",
@@ -1053,7 +807,7 @@
   "declaration_status": "candidate-unverified"
  },
  {
-  "rank": 31,
+  "rank": 25,
   "title": "Faltings's Theorem (Mordell Conjecture)",
   "statement": "A curve of genus ≥ 2 over a number field has finitely many rational points.",
   "candidate_declaration": "Axiom formalisation (~89k lines; Vojta/Bombieri route; announced 12 Nov 2026). No Mathlib declaration verified at pin.",
@@ -1070,7 +824,7 @@
   "declaration_status": "candidate-unverified"
  },
  {
-  "rank": 32,
+  "rank": 26,
   "title": "Ramanujan τ Conjecture",
   "statement": "|τ(p)| ≤ 2p^{11/2} for Ramanujan's tau function (weight-12 case of Deligne's Weil bound).",
   "candidate_declaration": "Axiom formalisation (~111k lines; Eichler–Selberg + Weil II; 29 Nov 2026 release).",
@@ -1087,7 +841,7 @@
   "declaration_status": "candidate-unverified"
  },
  {
-  "rank": 33,
+  "rank": 27,
   "title": "Weyl Bound for Dirichlet L-Functions",
   "statement": "Petrow–Young Weyl-strength subconvexity bound for Dirichlet L-functions.",
   "candidate_declaration": "Axiom formalisation (~338k lines).",
@@ -1104,7 +858,7 @@
   "declaration_status": "candidate-unverified"
  },
  {
-  "rank": 34,
+  "rank": 28,
   "title": "Topological Reconstruction of Varieties",
   "statement": "Kollár–Lieblich–Olsson–Sawin Theorem 1.4.3: varieties reconstructible from topological data.",
   "candidate_declaration": "Axiom formalisation (~304k lines).",
@@ -1121,7 +875,7 @@
   "declaration_status": "candidate-unverified"
  },
  {
-  "rank": 35,
+  "rank": 29,
   "title": "Chowla + Twin Primes over 𝔽_q[T]",
   "statement": "Function-field Chowla conjecture and twin primes over 𝔽_q[T].",
   "candidate_declaration": "Axiom formalisation (~74k lines).",
@@ -1138,7 +892,7 @@
   "declaration_status": "candidate-unverified"
  },
  {
-  "rank": 36,
+  "rank": 30,
   "title": "Absolute Profinite Rigidity of PSL(2,ℤ[ω])",
   "statement": "PSL(2,ℤ[ω]) is determined by its profinite completion.",
   "candidate_declaration": "Axiom formalisation (~531k lines).",
@@ -1155,7 +909,7 @@
   "declaration_status": "candidate-unverified"
  },
  {
-  "rank": 37,
+  "rank": 31,
   "title": "5-Transitive Groups",
   "statement": "Classification consequence: 5-transitive groups are Sₙ/Aₙ (n≥5) or Mathieu groups.",
   "candidate_declaration": "Axiom formalisation (~33k lines; rests on Axiom classification).",
@@ -1172,7 +926,7 @@
   "declaration_status": "candidate-unverified"
  },
  {
-  "rank": 38,
+  "rank": 32,
   "title": "Nikolov–Segal Theorem",
   "statement": "Finitely generated profinite groups have bounded generation properties (Nikolov–Segal).",
   "candidate_declaration": "Axiom formalisation (~145k lines; rests on Axiom classification).",
@@ -1189,7 +943,7 @@
   "declaration_status": "candidate-unverified"
  },
  {
-  "rank": 39,
+  "rank": 33,
   "title": "Ore Conjecture",
   "statement": "Every element of a finite nonabelian simple group is a commutator.",
   "candidate_declaration": "Axiom formalisation (~1.5M lines, largest; rests on Axiom classification).",
@@ -1206,7 +960,7 @@
   "declaration_status": "candidate-unverified"
  },
  {
-  "rank": 40,
+  "rank": 34,
   "title": "Schreier Conjecture",
   "statement": "Outer automorphism groups of finite simple groups are solvable.",
   "candidate_declaration": "Axiom formalisation (45 new lines; classification consequence).",
@@ -1223,7 +977,7 @@
   "declaration_status": "candidate-unverified"
  },
  {
-  "rank": 41,
+  "rank": 35,
   "title": "Classification of Finite Simple Groups",
   "statement": "Every finite simple group is cyclic, alternating, of Lie type, or one of 26 sporadics.",
   "candidate_declaration": "Axiom classification formalisation (announced 26 Oct 2026, 'first complete computer-checked proof', README 'sorry-free'; Tau Ceti definitions ~5,600 crucial lines, 900+ files, 250K+ lines imported).",

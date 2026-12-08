@@ -922,7 +922,7 @@ check("T15 challenge_log schema on every theorem (L6)",
 _L5_NA_ALLOWLIST = {"MN-THM-000013", "MN-THM-000032",
                     "MN-THM-000034"}
 _COMP_SCRIPT_SHA256_PIN = (
-    "f711df2b817cab0b0c95c4d45274cf63919b6de64bd45a3a7a720880ea6d13c3")
+    "81a89ae5ed4c7e23f7279d32cbc279ef9e21db207c0d9120db55a9e1508cc0a2")
 _t16_bad = []
 try:
     _comp_path = _repo_root / "model" / "comp-checks-run.json"
@@ -1158,6 +1158,31 @@ except OSError as _e:
     _t19_bad.append(f"target-queue.json unreadable: {_e}")
 check("T19 target queue disjoint from admitted theorems",
       not _t19_bad, "; ".join(_t19_bad[:6]))
+
+# --- T21: no bare-homepage source URLs (Cycle 24 Inc 3 fix pass) ---
+# Gemini's Increment 3 audit (fix B3) caught source records
+# pointing at bare homepages instead of the deep document the
+# record cites. Every source_url on sources, theorems and
+# proofs must be an http(s) URL with a non-root path.
+from urllib.parse import urlparse as _urlparse21
+_t21_bad = []
+def _t21_scan21(_rid, _urls):
+    for _u in _urls:
+        if not isinstance(_u, str) or not _u:
+            _t21_bad.append(f"{_rid}: empty source_url")
+            continue
+        _p = _urlparse21(_u)
+        if _p.scheme not in ("http", "https") \
+                or _p.path in ("", "/"):
+            _t21_bad.append(
+                f"{_rid}: bare-homepage source_url {_u!r}")
+for _s21 in m["sources"]:
+    _t21_scan21(_s21["id"], [_s21.get("source_url")])
+for _coll21 in ("theorems", "proofs"):
+    for _r21 in m[_coll21]:
+        _t21_scan21(_r21["id"], _r21.get("source_url") or [])
+check("T21 no bare-homepage source URLs",
+      not _t21_bad, "; ".join(_t21_bad[:6]))
 
 print()
 if fails:
