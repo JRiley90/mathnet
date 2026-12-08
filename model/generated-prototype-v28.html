@@ -5837,6 +5837,19 @@ applyFilters();
 
 
 
+/* ---- Evidence layer metadata (C24 load-order fix: must precede the load-time renderCards() call below) ---- */
+var LAYER_META = [
+  ["L1", "L1 — Classical / literature proof", 20],
+  ["L2", "L2 — Structured modern proof", 15],
+  ["L3", "L3 — Machine formal verification (Lean)", 25],
+  ["L4", "L4 — Independent re-verification", 20],
+  ["L5", "L5 — Computational instance checks", 10],
+  ["L6", "L6 — Community challenge log", 10]
+];
+var LEVEL_NAMES = ["Level 0 — Intuition", "Level 1 — Informal proof",
+  "Level 2 — Rigorous proof", "Level 3 — Formal statement",
+  "Level 4 — Lean code"];
+
 /* ================= EXPLORE CARDS ================= */
 function badgeHTML(p){
   return p.badgeLabels.map(function(l,i){ return '<span class="badge '+p.badges[i]+'">'+l+'</span>'; }).join("");
@@ -5848,7 +5861,7 @@ function renderCards(){
   var n=0;
   PROOFS.forEach(function(p){
     if (f!=="all" && p.field!==f) return;
-    var hay=(p.title+" "+p.field+" "+p.statement+" "+p.plain+" "+p.technique+" "+p.source).toLowerCase();
+    var hay=(window.MATHNET_INDEX&&MATHNET_INDEX.searchHay[p.id])||(p.title+" "+p.field+" "+p.statement+" "+p.plain+" "+p.technique+" "+p.source).toLowerCase();
     if (q && hay.indexOf(q)===-1) return;
     n++;
     var card=document.createElement('article'); card.className="card"+(p.formal&&p.formal.basis==="community_certification"?" landmark":"")+(p.gate==="UNDER_CHALLENGE"?" challenged":"");
@@ -5874,7 +5887,7 @@ document.getElementById('search-input').addEventListener('input',renderCards);
 document.getElementById('search-field').addEventListener('change',renderCards);
 var _cardsReset=document.getElementById('cards-reset');
 if(_cardsReset)_cardsReset.addEventListener('click',function(){document.getElementById('search-input').value='';document.getElementById('search-field').value='all';renderCards();});
-renderCards();
+/* renderCards() runs in MATHNET_BOOT step 'render' (boot_v28.js) */
 
 /* ================= DETAIL ================= */
 var detailOrigin = 'explore';
@@ -6022,17 +6035,7 @@ if (typeof module !== "undefined" && module.exports) {
  */
 "use strict";
 
-var LAYER_META = [
-  ["L1", "L1 — Classical / literature proof", 20],
-  ["L2", "L2 — Structured modern proof", 15],
-  ["L3", "L3 — Machine formal verification (Lean)", 25],
-  ["L4", "L4 — Independent re-verification", 20],
-  ["L5", "L5 — Computational instance checks", 10],
-  ["L6", "L6 — Community challenge log", 10]
-];
-var LEVEL_NAMES = ["Level 0 — Intuition", "Level 1 — Informal proof",
-  "Level 2 — Rigorous proof", "Level 3 — Formal statement",
-  "Level 4 — Lean code"];
+/* LAYER_META + LEVEL_NAMES are emitted by the generator before the Explore cards section (C24-LAYER-META-EARLY) so the load-time renderCards() call can read them. */
 
 function layerStatusChip(status) {
   if (status === "present")
@@ -6048,10 +6051,31 @@ function layerStatusChip(status) {
  * not-applicable = dashed hollow, absent = faint track.
  * Pure + Node-tested in R34; the aria-label spells the
  * layers out so the meter is never colour-only. */
+/* Cycle 24 load-order fix: LAYER_META is emitted by the
+ * generator BEFORE the Explore cards section (renderCards()
+ * runs at page load and calls evPipsHTML), but evPipsHTML
+ * must never abort the whole script if an ordering slip
+ * ever leaves it unassigned — degrade to a label-only
+ * meter (no pips) instead of throwing. R35 pins both the
+ * emission order and the rendered pip count. */
+function layerMetaSafe() {
+  return (typeof LAYER_META !== "undefined" &&
+    Array.isArray(LAYER_META) && LAYER_META.length)
+    ? LAYER_META : null;
+}
+
 function evPipsHTML(p) {
   var layers = (p && p.layers) || {};
+  var meta = layerMetaSafe();
+  if (!meta) {
+    return '<span class="ev-pips" role="img" aria-label="' +
+      "Evidence layers unavailable\">" +
+      '<span class="ev-pip na"></span></span>' +
+      '<span class="ev-pips-label">' + p.strength +
+      "/100 \u00B7 " + p.depth + "/6</span>";
+  }
   var names = [];
-  var pips = LAYER_META.map(function (lm) {
+  var pips = meta.map(function (lm) {
     var key = lm[0];
     var st = (layers[key] || {}).status || "absent";
     var cls = "ev-pip";
@@ -6088,7 +6112,10 @@ function strengthBar(p) {
 }
 
 function evidenceTrailHTML(p) {
-  var rows = LAYER_META.map(function (lm) {
+  var meta = layerMetaSafe() || [["L1", "L1", 20],
+    ["L2", "L2", 15], ["L3", "L3", 25], ["L4", "L4", 20],
+    ["L5", "L5", 10], ["L6", "L6", 10]];
+  var rows = meta.map(function (lm) {
     var key = lm[0], L = p.layers[key] || {};
     var extra = "";
     if (key === "L1") {
@@ -7099,7 +7126,255 @@ document.querySelectorAll('.term').forEach(function(term){
   btn.addEventListener('click', function(){ copyText(pre.textContent, btn); });
   head.appendChild(btn);
 });
-applyHash();
+/* MATHNET deterministic boot (Cycle 24 Theme live-check
+ * fix pass; Gemini 100x review Step 1).
+ *
+ * The v28 live failure was a script-order regression:
+ * load-time executions (renderCards, applyHash, labFilter)
+ * ran ad-hoc during script eval, before every var they
+ * read had been assigned, and the throw silently killed
+ * the rest of the script block. This module replaces
+ * ad-hoc ordering with a single deterministic boot:
+ *
+ *   MATHNET_BOOT.run() on DOMContentLoaded executes the
+ *   steps below in explicit order. Listener *registration*
+ *   still happens at eval (closures only, no execution
+ *   dependency); every load-time *execution* runs here,
+ *   after the whole script has been evaluated, with an
+ *   assertion gate between steps. A failed assertion
+ *   stops the boot and shows a visible banner naming the
+ *   step — never a silent dead page.
+ *
+ * Steps: data (parse + freeze + required nodes) ->
+ * hydrate (theme tokens + prefs + filter state) ->
+ * indexes (adjacency + search) -> mount (renderer) ->
+ * render (Explore cards, Lab filter, path steppers) ->
+ * route (hash deep-link).
+ *
+ * The pure core (createBoot) is Node-tested in R35; the
+ * browser half wires it to the page.
+ */
+"use strict";
+
+/* ---------- pure core (Node-testable) ---------- */
+function createBoot(onFail) {
+  var steps = [];
+  var log = [];
+  var ran = false;
+  function register(name, fn) {
+    steps.push({ name: name, fn: fn });
+  }
+  function run() {
+    if (ran) return log.length === steps.length;
+    ran = true;
+    for (var i = 0; i < steps.length; i++) {
+      try {
+        steps[i].fn();
+        log.push(steps[i].name);
+      } catch (e) {
+        if (onFail) onFail(steps[i].name, e);
+        return false;
+      }
+    }
+    return true;
+  }
+  return {
+    register: register,
+    run: run,
+    log: log,
+    stepNames: function () {
+      return steps.map(function (s) { return s.name; });
+    }
+  };
+}
+
+function bootAssert(cond, msg) {
+  if (!cond) throw new Error(msg);
+}
+
+/* ---------- browser half ---------- */
+function showBootBanner(step, err) {
+  window.MATHNET_BOOT_OK = false;
+  try {
+    var banner = document.getElementById("boot-banner");
+    if (!banner) {
+      banner = document.createElement("div");
+      banner.id = "boot-banner";
+      banner.setAttribute("role", "alert");
+      banner.style.cssText =
+        "background:#5b1414;color:#ffe9e9;padding:14px 18px;" +
+        "font:600 15px/1.5 system-ui,sans-serif;" +
+        "border-bottom:3px solid #ff7b7b;position:relative;" +
+        "z-index:9999";
+      if (document.body && document.body.firstChild)
+        document.body.insertBefore(banner, document.body.firstChild);
+      else if (document.body) document.body.appendChild(banner);
+    }
+    banner.textContent =
+      "MATHNET hit a startup problem in step '" + step + "': " +
+      (err && err.message ? err.message : String(err)) +
+      ". Some parts of the page may not work — the evidence " +
+      "records themselves are unaffected. Please reload; if " +
+      "it persists, the fault is in this build, not your device.";
+    banner.hidden = false;
+  } catch (e) { /* banner is best-effort; boot state is set */ }
+  if (window.console && console.error)
+    console.error("MATHNET_BOOT failed at step '" + step + "':", err);
+}
+
+var MATHNET_BOOT = null;
+if (typeof window !== "undefined" &&
+    typeof document !== "undefined") {
+MATHNET_BOOT = createBoot(showBootBanner);
+window.MATHNET_BOOT = MATHNET_BOOT;
+window.MATHNET_BOOT_OK = false;
+window.MATHNET_BOOT_LOG = MATHNET_BOOT.log;
+
+MATHNET_BOOT.register("data", function () {
+  bootAssert(typeof PROOFS !== "undefined" &&
+    Array.isArray(PROOFS) && PROOFS.length > 0,
+    "PROOFS data missing");
+  bootAssert(typeof CONCEPTS !== "undefined" &&
+    Array.isArray(CONCEPTS), "CONCEPTS data missing");
+  bootAssert(typeof EDGES !== "undefined" &&
+    Array.isArray(EDGES), "EDGES data missing");
+  bootAssert(typeof NODES !== "undefined" && NODES &&
+    typeof NODES === "object", "NODES data missing");
+  var thmNodes = Object.keys(NODES).filter(function (k) {
+    return NODES[k] && NODES[k].kind === "theorem";
+  }).length;
+  bootAssert(thmNodes === PROOFS.length,
+    "NODES theorem count " + thmNodes + " != PROOFS " +
+    PROOFS.length);
+  bootAssert(typeof LAYER_META !== "undefined" &&
+    Array.isArray(LAYER_META) && LAYER_META.length === 6,
+    "LAYER_META evidence layers missing");
+  bootAssert(typeof LEVEL_NAMES !== "undefined" &&
+    Array.isArray(LEVEL_NAMES) && LEVEL_NAMES.length === 5,
+    "LEVEL_NAMES missing");
+  ["cards", "graph-stage", "graph-count", "explore-count",
+   "theme-toggle", "ask-input", "ask-btn", "inspector",
+   "view-universe", "view-explore", "view-detail",
+   "search-input", "search-field", "lab-filter-part",
+   "lab-filter-lean", "wow-strip"].forEach(function (id) {
+    bootAssert(document.getElementById(id),
+      "required DOM node #" + id + " missing");
+  });
+  /* Freeze the record data: rendering and interaction
+   * read records, never mutate them (interaction state
+   * lives in detailState / prefs / graph pos copies). */
+  [PROOFS, CONCEPTS, EDGES].forEach(function (arr) {
+    arr.forEach(function (rec) {
+      if (rec && typeof rec === "object") Object.freeze(rec);
+    });
+    Object.freeze(arr);
+  });
+});
+
+MATHNET_BOOT.register("hydrate", function () {
+  var theme = document.documentElement.getAttribute("data-theme");
+  bootAssert(theme === "dark" || theme === "light",
+    "data-theme not hydrated (got " + theme + ")");
+  var cs = window.getComputedStyle(document.documentElement);
+  ["--bg", "--panel", "--cyan", "--phosphor", "--amber",
+   "--red", "--ink"].forEach(function (tok) {
+    bootAssert(cs.getPropertyValue(tok).trim() !== "",
+      "theme token " + tok + " missing in " + theme + " theme");
+  });
+  bootAssert(window.MathnetPrefs &&
+    typeof MathnetPrefs.get === "function",
+    "MathnetPrefs missing");
+  var prefs = MathnetPrefs.get();
+  var wow = document.getElementById("wow-strip");
+  bootAssert(wow.hidden === !!prefs.wowDismissed,
+    "wow strip visibility does not match stored prefs");
+  ["filter-field", "filter-technique", "search-field"]
+    .forEach(function (id) {
+      var el = document.getElementById(id);
+      bootAssert(el && typeof el.value === "string",
+        "filter control #" + id + " not hydrated");
+    });
+});
+
+MATHNET_BOOT.register("indexes", function () {
+  var byId = {}, byMnId = {}, buildsOn = {}, usedBy = {},
+    searchHay = {};
+  PROOFS.forEach(function (p) {
+    byId[p.id] = p;
+    byMnId[p.mnId] = p;
+    buildsOn[p.id] = [];
+    usedBy[p.id] = [];
+    searchHay[p.id] = (p.title + " " + p.field + " " +
+      p.statement + " " + p.plain + " " + p.technique +
+      " " + p.source).toLowerCase();
+  });
+  EDGES.forEach(function (e) {
+    /* EDGES are emitted concept->theorem for the renderer;
+     * theorem->theorem edges keep dependency direction. */
+    if (buildsOn[e.to] && byId[e.from]) buildsOn[e.to].push(e.from);
+    if (usedBy[e.from] && byId[e.to]) usedBy[e.from].push(e.to);
+  });
+  bootAssert(Object.keys(byId).length === PROOFS.length,
+    "byId index size mismatch");
+  bootAssert(Object.keys(searchHay).length === PROOFS.length,
+    "search index size mismatch");
+  window.MATHNET_INDEX = Object.freeze({
+    byId: byId, byMnId: byMnId, buildsOn: buildsOn,
+    usedBy: usedBy, searchHay: searchHay
+  });
+});
+
+MATHNET_BOOT.register("mount", function () {
+  bootAssert(window.MathnetGraph &&
+    typeof MathnetGraph.redraw === "function",
+    "MathnetGraph renderer missing");
+  var stage = document.getElementById("graph-stage");
+  bootAssert(stage.querySelector("canvas"),
+    "graph canvas not mounted");
+  applyFilters();
+  renderInspector(null);
+  var count = document.getElementById("graph-count").textContent;
+  bootAssert(/Showing \d+ of \d+ theorems/.test(count),
+    "graph counter not live after mount: " + count);
+});
+
+MATHNET_BOOT.register("render", function () {
+  renderCards();
+  var cards = document.getElementById("cards")
+    .querySelectorAll(".card").length;
+  bootAssert(cards === PROOFS.length,
+    "Explore rendered " + cards + " cards, expected " +
+    PROOFS.length);
+  labFilter();
+  var labCount = document.getElementById("lab-count").textContent;
+  bootAssert(/^Showing \d+ of \d+ preprints/.test(labCount),
+    "Lab counter not live after render: " + labCount);
+  initPathSteppers();
+});
+
+MATHNET_BOOT.register("route", function () {
+  applyHash();
+  var active = document.querySelectorAll(".view.active").length;
+  bootAssert(active === 1,
+    "exactly one view must be active after routing, got " +
+    active);
+});
+
+function mathnetBootRun() {
+  if (MATHNET_BOOT.run()) {
+    window.MATHNET_BOOT_OK = true;
+    document.documentElement.setAttribute("data-boot", "ok");
+  }
+}
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", mathnetBootRun);
+} else { mathnetBootRun(); }
+}
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = { createBoot: createBoot, bootAssert: bootAssert };
+}
+
 
 /* ================= CYCLE 23: LEARN WIRING ================= */
 document.querySelectorAll('[data-learn-goto]').forEach(function(b){
@@ -7180,8 +7455,7 @@ function initPathSteppers(){
     render(false);
   });
 }
-initPathSteppers();
-labFilter();
+/* initPathSteppers() + labFilter() run in MATHNET_BOOT step 'render' */
 var TARGET_QUEUE = [{"rank": 1, "title": "Weil Conjectures", "statement": "For a smooth projective variety over 𝔽_q: zeta function rational; functional equation; Frobenius eigenvalues |α| = q^{j/2} (Deligne); Betti numbers from characteristic polynomials.", "candidate_declaration": "No Mathlib declaration at fc4f59e (grep empty). LeanEval weil_conjectures (Junyan Xu, Mathlib-only defs) — accepted solution formal-arithmetic-geometry/weil-conjectures (10 Nov 2026, Comparator CI passed); Axiom: LeanEval.AlgebraicGeometry.WeilConjectures.weil_conjectures + Weil.satisfiesWeilEstimate etc.", "unlocks": {"paths": ["Cycle 24 landmark admission"], "edges": "Would depend on finite-field/zeta concepts (new glossary: finite field, zeta function, Frobenius eigenvalues, Betti numbers)."}, "wave": "landmark", "verification_status": "community-verified", "gate": "Statement-home / T20 remedy: (1) upstream Mathlib Weil-conjectures definition + comparator against it (preferred), or (2) T20 guard extension for comparator-checked external statements. Verification gate already met (LeanEval acceptance, two independent formal proofs).", "notes": "Deligne 1974. Axiom's own formalisation self-assessed (build blocked in Honesty audit); community verification rests on the independent accepted solution. Projected strength 95/6-6 with L5 point-count spec.", "declaration_status": "candidate-unverified"}, {"title": "Generalised Riemann Hypothesis for Dirichlet L-functions", "statement": "For every primitive Dirichlet character χ, every zero of its L-function in the critical strip has real part 1/2.", "candidate_declaration": "No Mathlib GRH definition at fc4f59e (grep empty) — statement-home blocked. Alpöge headline theorems LFunction_ne_zero_of_half_lt_re / LFunction_eq_zero_re / LFunction_eq_zero_re_of_isPrimitive (Sernau grh-lean) carry the content.", "declaration_status": "candidate-unverified", "verification_status": "community-verified", "gate": "Statement-home remedy: upstream Mathlib GRH definition + comparator against it, or T20 extension for comparator-checked external statements (WS-I grh-robin-dossier §1). Verification evidence complete (same certification event as RH).", "unlocks": {"paths": ["Cycle 24 landmark admission"], "edges": "Depends on MN-THM-000032 (Riemann Hypothesis) and MN-THM-000001 (primes); Dirichlet characters have glossary support from Cycle 24 Inc 4 (chi + L(s, chi) entries)."}, "wave": "landmark", "rank": 2}, {"title": "Robin's inequality", "statement": "For all n > 5040, σ(n) < e^γ · n · log log n.", "candidate_declaration": "No Mathlib declaration at fc4f59e. robin_inequality (Robin1984 project, kimihiro64/Robin1984) compiles from Alpöge's riemannHypothesis + the formalised Robin equivalence; exact-Fraction L5 feasible (σ(5040)=19344 breaks the bound, σ(5041)=5113 passes).", "declaration_status": "candidate-unverified", "verification_status": "community-verified", "gate": "Statement-home remedy as GRH-Dirichlet, or a Mathlib-side Robin statement + comparator (WS-I grh-robin-dossier §2).", "unlocks": {"paths": ["Cycle 24 landmark admission"], "edges": "Edge robin→riemann-hypothesis (MN-THM-000032) proposed; Robin 1984 equivalence."}, "wave": "landmark", "rank": 3}, {"rank": 4, "title": "Law of quadratic reciprocity", "declaration": "legendreSym.quadratic_reciprocity", "file": "Mathlib/NumberTheory/LegendreSymbol/QuadraticReciprocity.lean", "line": 107, "declaration_status": "verified-at-fc4f59e", "field": "Number theory", "level": 3, "unlocks": "Opens the Legendre/Jacobi cluster; feeds the −1-is-a-square step behind the Sum of Two Squares entry in this queue.", "sources": [{"party": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Law_of_quadratic_reciprocity"}, {"party": "Stanford PBC notes", "url": "https://crypto.stanford.edu/pbc/notes/numbertheory/quadrecip.html"}], "edges": [{"to": "MN-THM-000008 Fermat's Little Theorem", "relationship": "prerequisite"}, {"to": "MN-THM-000017 Wilson's Theorem", "relationship": "related"}], "attribution": "Conjectured by Euler and Legendre; first proved by Carl Friedrich Gauss (Disquisitiones Arithmeticae, 1801).", "l5_idea": "Legendre symbols via Euler criterion pow(a,(p−1)/2,p); identity verified for all odd prime pairs ≤ 1000; wrong variant 'product always +1' fails at p = 3, q = 7 (product −1).", "batch": "B", "notes": "Exponent written with Nat division p/2 * (q/2) — equals ((p−1)/2)((q−1)/2) only for odd p, q; present (p−1)(q−1)/4 form. Prime hypotheses are Fact-instance arguments. Supplementary laws are separate declarations.", "statement": "Exponent written with Nat division p/2 * (q/2) — equals ((p−1)/2)((q−1)/2) only for odd p, q; present (p−1)(q−1)/4 form. Prime hypotheses are Fact-instance arguments. Supplementary laws are separate d", "candidate_declaration": "legendreSym.quadratic_reciprocity (Mathlib/NumberTheory/LegendreSymbol/QuadraticReciprocity.lean:107) — verified at fc4f59e", "verification_status": "declaration-verified", "wave": "batch-B"}, {"rank": 5, "title": "Sum of two squares theorem", "declaration": "Nat.eq_sq_add_sq_iff", "file": "Mathlib/NumberTheory/SumTwoSquares.lean", "line": 212, "declaration_status": "verified-at-fc4f59e", "field": "Number theory", "level": 3, "unlocks": "Opens the Gaussian-integers cluster; squares machinery reused by the Law of Quadratic Reciprocity entry in this queue.", "sources": [{"party": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Proofs_of_Fermat%27s_theorem_on_sums_of_two_squares"}, {"party": "Neary (talk slides, 2021)", "url": "https://raw.githubusercontent.com/dneary/math/03f5f0e64a06a6cbb3c417d5d818ac11b623c2c1/two_squares_presentation.pdf"}], "edges": [{"to": "MN-THM-000017 Wilson's Theorem", "relationship": "prerequisite"}, {"to": "MN-THM-000008 Fermat's Little Theorem", "relationship": "prerequisite"}, {"to": "MN-THM-000022 Well-Ordering Principle", "relationship": "prerequisite"}, {"to": "Law of Quadratic Reciprocity (this queue)", "relationship": "related"}], "attribution": "Albert Girard, 1625 (general observation); Pierre de Fermat, letter to Mersenne 25 December 1640 (prime form); first proof by Leonhard Euler (announced 1747/1749, published 1752–1755).", "l5_idea": "65 = 8²+1² = 7²+4² exactly; 21 = 3·7 has no representation (exhaustive integer search) — wrong variant 'any n with a 1-mod-4 prime factor works' dies on 21.", "batch": "B", "notes": "Iff over primeFactors with padicValNat; headline the prime form (p = 2 or p ≡ 1 mod 4), full iff as the complete statement. Prime form declaration Nat.Prime.sq_add_sq at :36.", "statement": "Iff over primeFactors with padicValNat; headline the prime form (p = 2 or p ≡ 1 mod 4), full iff as the complete statement. Prime form declaration Nat.Prime.sq_add_sq at :36.", "candidate_declaration": "Nat.eq_sq_add_sq_iff (Mathlib/NumberTheory/SumTwoSquares.lean:212) — verified at fc4f59e", "verification_status": "declaration-verified", "wave": "batch-B"}, {"rank": 6, "title": "Lagrange's four-square theorem", "declaration": "Nat.sum_four_squares", "file": "Mathlib/NumberTheory/SumFourSquares.lean", "line": 202, "declaration_status": "verified-at-fc4f59e", "field": "Number theory", "level": 3, "unlocks": "Waring g(2) = 4 statement; descent-proof showcase alongside the Sum of Two Squares entry in this queue.", "sources": [{"party": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Lagrange%27s_four-square_theorem"}, {"party": "Gardner (ETSU, Dudley §19)", "url": "https://faculty.etsu.edu/gardnerr/3120/notes-Dudley/Dudley-Section-19.pdf"}], "edges": [{"to": "Sum of Two Squares (this queue)", "relationship": "prerequisite"}, {"to": "MN-THM-000005 Fundamental Theorem of Arithmetic", "relationship": "prerequisite"}, {"to": "MN-THM-000011 Pigeonhole Principle", "relationship": "prerequisite"}, {"to": "MN-THM-000022 Well-Ordering Principle", "relationship": "prerequisite"}], "attribution": "Stated by Claude Gaspard Bachet, 1621; proved by Joseph-Louis Lagrange, 1770, using Euler's results.", "l5_idea": "Representations for all n ≤ 100 by exact integer search (7 = 4+1+1+1); wrong variant 'three squares suffice' fails at n = 7 (exhaustive search, verified).", "batch": "B", "notes": "Natural-number squares (equivalent to integer form). 'Bachet's conjecture' is a historical name for a proved result.", "statement": "Natural-number squares (equivalent to integer form). 'Bachet's conjecture' is a historical name for a proved result.", "candidate_declaration": "Nat.sum_four_squares (Mathlib/NumberTheory/SumFourSquares.lean:202) — verified at fc4f59e", "verification_status": "declaration-verified", "wave": "batch-B"}, {"rank": 7, "title": "Fermat's Last Theorem for n = 4", "declaration": "fermatLastTheoremFour", "file": "Mathlib/NumberTheory/FLT/Four.lean", "line": 266, "declaration_status": "verified-at-fc4f59e", "field": "Number theory", "level": 3, "unlocks": "Infinite-descent showcase; pairs with reserve FLT n = 3 and the Pythagorean-triples classification.", "sources": [{"party": "Wikipedia", "url": "https://en.wikipedia.org/w/index.php?title=Fermat%27s_Last_Theorem&oldid=1346178883"}, {"party": "Gardner (ETSU, Dudley §17)", "url": "http://faculty.etsu.edu/gardnerr/3120/Beamer-Dudley/Proofs-Dudley-17.pdf"}], "edges": [{"to": "MN-THM-000004 Pythagorean Theorem", "relationship": "prerequisite"}, {"to": "MN-THM-000022 Well-Ordering Principle", "relationship": "prerequisite"}, {"to": "MN-THM-000005 Fundamental Theorem of Arithmetic", "relationship": "prerequisite"}, {"to": "concept: Pythagorean-triples classification (reserve, PythagoreanTriples.lean:516)", "relationship": "prerequisite"}], "attribution": "Pierre de Fermat (c. 1640s; proof published posthumously in the 1670 Arithmetica).", "l5_idea": "Bounded exact search: a⁴ + b⁴ never a perfect square for a, b ≤ 100 (stronger not_fermat_42 form); wrong variant exponent 2 fails: 3² + 4² = 5². Bounded witness, not a proof — present as such.", "batch": "B", "notes": "EXPONENT 4 ONLY. General FermatLastTheorem is a def with no proof term at fc4f59e — never imply MATHNET holds the general theorem. Stronger c² form not_fermat_42 at :256 is what the descent proves; cite both. General FLT admitted Cycle 23 (MN-THM-000033); n=4 remains a distinct elementary record (infinite descent) if admitted — edge to FLT judged then.", "statement": "EXPONENT 4 ONLY. General FermatLastTheorem is a def with no proof term at fc4f59e — never imply MATHNET holds the general theorem. Stronger c² form not_fermat_42 at :256 is what the descent proves; ci", "candidate_declaration": "fermatLastTheoremFour (Mathlib/NumberTheory/FLT/Four.lean:266) — verified at fc4f59e", "verification_status": "declaration-verified", "wave": "batch-B"}, {"rank": 8, "title": "Taylor's theorem (Lagrange remainder)", "declaration": "taylor_mean_remainder_lagrange", "file": "Mathlib/Analysis/Calculus/Taylor.lean", "line": 330, "declaration_status": "verified-at-fc4f59e", "field": "Analysis", "level": 3, "unlocks": "Polynomial approximation with exact error control; spends Cycle 23 MVT/Rolle capital; gateway to series computations.", "sources": [{"party": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Taylor's_theorem"}, {"party": "Bary-Soroker & Leher (arXiv:0801.1271)", "url": "http://arxiv.org/pdf/0801.1271v1"}], "edges": [{"to": "Cycle 23: Mean Value Theorem", "relationship": "prerequisite"}, {"to": "Cycle 23: Rolle's Theorem", "relationship": "prerequisite"}], "attribution": "Brook Taylor, 1715 (earlier version mentioned by James Gregory, 1671); remainder form named for Joseph-Louis Lagrange.", "l5_idea": "e¹ with n = 1: e = 2 + e^ξ/2 > 2; wrong-sign remainder forces e < 2, excluded by exact bound e > 5/2. n = 4: 65/24 + remainder in (1/120, e/120) traps e with e < 2.72 exact.", "batch": "B", "notes": "Headline form uses iteratedDerivWithin/taylorWithinEval; ContDiffOn companion taylor_mean_remainder_lagrange_iteratedDeriv at :348 is textbook-shaped — cite both. ξ over uIoo. Series convergence (analyticity) is not claimed.", "statement": "Headline form uses iteratedDerivWithin/taylorWithinEval; ContDiffOn companion taylor_mean_remainder_lagrange_iteratedDeriv at :348 is textbook-shaped — cite both. ξ over uIoo. Series convergence (anal", "candidate_declaration": "taylor_mean_remainder_lagrange (Mathlib/Analysis/Calculus/Taylor.lean:330) — verified at fc4f59e", "verification_status": "declaration-verified", "wave": "batch-B"}, {"rank": 9, "title": "Exponential limit eᵗ = lim (1 + t/n)ⁿ", "declaration": "Real.tendsto_one_add_div_pow_exp", "file": "Mathlib/Analysis/SpecialFunctions/Complex/LogBounds.lean", "line": 444, "declaration_status": "verified-at-fc4f59e", "field": "Analysis", "level": 2, "unlocks": "Compound-interest/continuous-growth statements; Poisson-limit style corollaries.", "sources": [{"party": "Clinical Biostats", "url": "https://www.clinicalbiostats.com/tutorials/undergraduate-mathematics-calculus-ii/the-exponential-limit-1-x-n-n/"}, {"party": "Tam", "url": "https://vincenttam.gitlab.io/post/2022-09-19-exponential-function-product-rule/"}, {"party": "MacTutor History of Mathematics", "url": "https://mathshistory.st-andrews.ac.uk/HistTopics/e/"}], "edges": [{"to": "MN-THM-000012 Binomial Theorem", "relationship": "prerequisite"}, {"to": "MN-THM-000010 Sum of a Geometric Series", "relationship": "prerequisite"}, {"to": "MN-THM-000024 Completeness of Real Numbers", "relationship": "prerequisite"}, {"to": "Cycle 23: Squeeze Theorem", "relationship": "prerequisite"}], "attribution": "Jacob Bernoulli, 1683 ((1+1/n)ⁿ compound-interest limit between 2 and 3); Leonhard Euler, 1748 (Introductio — e as this limit, unified with the series).", "l5_idea": "(6/5)^10 ≈ 6.19174 > 2.71875 > e (exact series bound), and (1+2/n)ⁿ increases, so wrong variant '(1+2/n)ⁿ → e' fails — limit is e². (11/10)^10 exact Fraction traps e from below.", "batch": "B", "notes": "Mathlib exp is series-defined, so the limit is a genuine theorem about that definition — state the direction. Declaration is a lemma; complex form at :366. Series form expSeries_div_hasSum_exp held as reserve (near-definitional).", "statement": "Mathlib exp is series-defined, so the limit is a genuine theorem about that definition — state the direction. Declaration is a lemma; complex form at :366. Series form expSeries_div_hasSum_exp held as", "candidate_declaration": "Real.tendsto_one_add_div_pow_exp (Mathlib/Analysis/SpecialFunctions/Complex/LogBounds.lean:444) — verified at fc4f59e", "verification_status": "declaration-verified", "wave": "batch-B"}, {"rank": 10, "title": "Heine–Cantor theorem", "declaration": "IsCompact.uniformContinuousOn_of_continuous", "file": "Mathlib/Topology/UniformSpace/HeineCantor.lean", "line": 50, "declaration_status": "verified-at-fc4f59e", "field": "Analysis", "level": 3, "unlocks": "Gateway to uniform-convergence theory (Weierstrass M-test on reserve).", "sources": [{"party": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Heine%E2%80%93Cantor_theorem"}, {"party": "Clinical Biostats", "url": "https://www.clinicalbiostats.com/tutorials/undergraduate-mathematics-real-analysis/proof-of-heine-cantor/"}, {"party": "MacTutor History of Mathematics", "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Heine/"}], "edges": [{"to": "MN-THM-000026 Bolzano–Weierstrass Theorem", "relationship": "prerequisite (sequential route; Mathlib route is Lebesgue-number/compactness)"}, {"to": "Cycle 23: Extreme Value Theorem", "relationship": "related"}, {"to": "MN-THM-000024 Completeness of Real Numbers", "relationship": "prerequisite"}], "attribution": "Eduard Heine, 1872 (first proof in Dirichlet's 1862 lectures, published 1904); compact/metric-space form named jointly for Heine and Georg Cantor.", "l5_idea": "√x on [0,1] with δ = ε²: |√x−√y|² ≤ |x−y| Fraction-verifiable; wrong variant 'continuous on (0,1] suffices' fails for 1/x: |1/10 − 1/11| = 1/110 exactly while |f-gap| = 1.", "batch": "B", "notes": "Uniform-space generality in Mathlib; present metric/interval form. Heine–Borel is a different theorem, not claimed.", "statement": "Uniform-space generality in Mathlib; present metric/interval form. Heine–Borel is a different theorem, not claimed.", "candidate_declaration": "IsCompact.uniformContinuousOn_of_continuous (Mathlib/Topology/UniformSpace/HeineCantor.lean:50) — verified at fc4f59e", "verification_status": "declaration-verified", "wave": "batch-B"}, {"rank": 11, "title": "Banach fixed-point theorem", "declaration": "ContractingWith.exists_fixedPoint", "file": "Mathlib/Topology/MetricSpace/Contracting.lean", "line": 97, "declaration_status": "verified-at-fc4f59e", "field": "Analysis", "level": 4, "unlocks": "Gateway to Picard–Lindelöf ODE existence and iterative-methods records.", "sources": [{"party": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Banach_fixed-point_theorem"}, {"party": "University of Waterloo (PMATH351)", "url": "https://math.uwaterloo.ca/~snew/PMATH351/Chap6Applications.pdf"}], "edges": [{"to": "MN-THM-000024 Completeness of Real Numbers", "relationship": "prerequisite"}, {"to": "MN-THM-000010 Sum of a Geometric Series", "relationship": "prerequisite"}], "attribution": "Stefan Banach, 1922 (Fundamenta Mathematicae).", "l5_idea": "f(x) = x/2 + 1: iterates 0, 1, 3/2, 7/4, 15/8 exact Fractions, error 1/2^(n−1), fixed point 2; wrong variant K = 1 fails — translation x+1 has no fixed point.", "batch": "B", "notes": "Extended-metric form with edist ≠ ∞ side condition (vacuous for metric spaces); completeness from section variables. Uniqueness from companion fixedPoint API, not from :97 alone.", "statement": "Extended-metric form with edist ≠ ∞ side condition (vacuous for metric spaces); completeness from section variables. Uniqueness from companion fixedPoint API, not from :97 alone.", "candidate_declaration": "ContractingWith.exists_fixedPoint (Mathlib/Topology/MetricSpace/Contracting.lean:97) — verified at fc4f59e", "verification_status": "declaration-verified", "wave": "batch-B"}, {"rank": 12, "title": "Lagrange's theorem (group theory)", "declaration": "Subgroup.card_subgroup_dvd_card", "file": "Mathlib/GroupTheory/Coset/Card.lean", "line": 72, "declaration_status": "verified-at-fc4f59e", "field": "Algebra & series", "level": 2, "unlocks": "Element-order results; Cauchy/Sylow queue behind it.", "sources": [{"party": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Lagrange%27s_theorem_(group_theory)"}, {"party": "UCL (MATH0007 notes)", "url": "https://www.homepages.ucl.ac.uk/~ucahmto/0007_2021/4-6-cosets-and-lagranges-theorem.html"}], "edges": [{"to": "MN-THM-000008 Fermat's Little Theorem", "relationship": "generalises"}, {"to": "MN-THM-000019 Euler's Totient Theorem", "relationship": "generalises"}], "attribution": "Joseph-Louis Lagrange, 1771 (permutation special case); general form via Gauss (1801), Cauchy (1844), Jordan (1861). Lagrange did not prove the general statement.", "l5_idea": "S₃ subgroup orders divide 6 by exact enumeration; wrong variant (converse) fails for A₄: 6 | 12 but A₄ has no subgroup of order 6 (brute-force checkable).", "batch": "C", "notes": "Nat.card form (vacuous for infinite groups); state finite-group version. No theorem prerequisite claimed — coset-partition proof is a concept edge; pigeonhole deliberately not claimed.", "statement": "Nat.card form (vacuous for infinite groups); state finite-group version. No theorem prerequisite claimed — coset-partition proof is a concept edge; pigeonhole deliberately not claimed.", "candidate_declaration": "Subgroup.card_subgroup_dvd_card (Mathlib/GroupTheory/Coset/Card.lean:72) — verified at fc4f59e", "verification_status": "declaration-verified", "wave": "batch-C"}, {"rank": 13, "title": "Fundamental theorem of algebra", "declaration": "Complex.exists_root", "file": "Mathlib/Analysis/Complex/Polynomial/Basic.lean", "line": 37, "declaration_status": "verified-at-fc4f59e", "field": "Algebra & series", "level": 3, "unlocks": "Eigenvalue existence and polynomial-factorisation cluster.", "sources": [{"party": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Fundamental_theorem_of_algebra"}, {"party": "nLab", "url": "https://ncatlab.org/nlab/revision/diff/fundamental+theorem+of+algebra/39"}], "edges": [{"to": "MN-THM-000024 Completeness of Real Numbers", "relationship": "prerequisite"}, {"to": "MN-THM-000016 Intermediate Value Theorem", "relationship": "prerequisite (real-closed route)"}, {"to": "MN-THM-000026 Bolzano–Weierstrass Theorem", "relationship": "prerequisite (min-modulus route)"}, {"to": "Cycle 23: Extreme Value Theorem", "relationship": "prerequisite (min-modulus route)"}, {"to": "MN-THM-000020 Rational Root Theorem", "relationship": "generalises"}], "attribution": "Carl Friedrich Gauss, 1799 (first accepted proof; topological gap filled by Ostrowski, 1920); first rigorous proof by Jean-Robert Argand, 1806.", "l5_idea": "Gaussian rationals: (1+i)² − 2(1+i) + 2 = 0 exactly; wrong variant 'every real polynomial has a real root' fails for x²+1 (x²+1 ≥ 1 for rational x).", "batch": "C", "notes": "Hypothesis 0 < degree f ('non-constant'). Disambiguate from MN-THM-000005 (Fundamental Theorem of Arithmetic) in app text. No purely algebraic proof exists — do not claim one. Companion instance Complex.isAlgClosed at :52.", "statement": "Hypothesis 0 < degree f ('non-constant'). Disambiguate from MN-THM-000005 (Fundamental Theorem of Arithmetic) in app text. No purely algebraic proof exists — do not claim one. Companion instance Compl", "candidate_declaration": "Complex.exists_root (Mathlib/Analysis/Complex/Polynomial/Basic.lean:37) — verified at fc4f59e", "verification_status": "declaration-verified", "wave": "batch-C"}, {"rank": 14, "title": "Cayley–Hamilton theorem", "declaration": "Matrix.aeval_self_charpoly", "file": "Mathlib/LinearAlgebra/Matrix/Charpoly/Basic.lean", "line": 222, "declaration_status": "verified-at-fc4f59e", "field": "Algebra & series", "level": 3, "unlocks": "Matrix powers/inverses via charpoly; minimal-polynomial records.", "sources": [{"party": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Cayley%E2%80%93Hamilton_theorem"}, {"party": "Lancaster University (MATH220)", "url": "http://lancaster.ac.uk/~prendivs/accessible/math220/MATH220-Complete-Notes-2017.tex/Ch6.S1.html"}], "edges": [{"to": "MN-THM-000020 Rational Root Theorem", "relationship": "related"}], "attribution": "William Rowan Hamilton, 1853 (special case) and Arthur Cayley, 1858 (statement, small cases); first general proof by Ferdinand Georg Frobenius, 1878.", "l5_idea": "A = [[1,2],[3,4]]: A² − 5A − 2I = 0 exact integer arithmetic; wrong polynomial (x−1)(x−3) for diag(1,2) evaluates to diag(0,−1) ≠ 0.", "batch": "C", "notes": "Sign convention: Mathlib charpoly = det(XI − M) monic; det(A − xI) convention differs by (−1)ⁿ — fix one in app text. Holds over any commutative ring. LinearMap form at Charpoly/Basic.lean:86.", "statement": "Sign convention: Mathlib charpoly = det(XI − M) monic; det(A − xI) convention differs by (−1)ⁿ — fix one in app text. Holds over any commutative ring. LinearMap form at Charpoly/Basic.lean:86.", "candidate_declaration": "Matrix.aeval_self_charpoly (Mathlib/LinearAlgebra/Matrix/Charpoly/Basic.lean:222) — verified at fc4f59e", "verification_status": "declaration-verified", "wave": "batch-C"}, {"rank": 15, "title": "Rank–nullity theorem", "declaration": "LinearMap.finrank_range_add_finrank_ker", "file": "Mathlib/LinearAlgebra/FiniteDimensional/Lemmas.lean", "line": 173, "declaration_status": "verified-at-fc4f59e", "field": "Algebra & series", "level": 2, "unlocks": "Fundamental subspaces; injectivity ⟺ surjectivity in equal finite dimension.", "sources": [{"party": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Rank%E2%80%93nullity_theorem"}, {"party": "Dartmouth (linear algebra companion)", "url": "https://math.dartmouth.edu/~trs/PreTeXtProjects/UGLinearAlgebraCompanion-CLI-old/output/html/sec-rank-nullity.html"}], "edges": [{"to": "concept: basis extension / Steinitz exchange", "relationship": "prerequisite"}], "attribution": "unknown — standard textbook theorem; neither opened source credits a single discoverer.", "l5_idea": "T: ℚ³→ℚ², (x,y,z) ↦ (x+y, y+z): rank 2, nullity 1 (kernel spanned by (1,−1,1)), 2+1 = 3 exact; wrong variant '= number of rows' gives 2 ≠ 3.", "batch": "C", "notes": "Module.Finite + rank-condition section variables (automatic over a field); finrank is Nat dimension. No existing-theorem prerequisite claimed — concept edges only, deliberately.", "statement": "Module.Finite + rank-condition section variables (automatic over a field); finrank is Nat dimension. No existing-theorem prerequisite claimed — concept edges only, deliberately.", "candidate_declaration": "LinearMap.finrank_range_add_finrank_ker (Mathlib/LinearAlgebra/FiniteDimensional/Lemmas.lean:173) — verified at fc4f59e", "verification_status": "declaration-verified", "wave": "batch-C"}, {"rank": 16, "title": "Schröder–Bernstein theorem", "declaration": "Function.Embedding.antisymm", "file": "Mathlib/SetTheory/Cardinal/SchroederBernstein.lean", "line": 97, "declaration_status": "verified-at-fc4f59e", "field": "Set theory & logic", "level": 2, "unlocks": "Cardinal arithmetic (ℝ vs (0,1) style equalities).", "sources": [{"party": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Cantor%E2%80%93Bernstein%E2%80%93Schroeder_theorem"}, {"party": "Bogomolny (cut-the-knot)", "url": "https://www.cut-the-knot.org/WhatIs/Infinity/Bernstein.shtml"}], "edges": [{"to": "MN-THM-000013 Cantor's Theorem", "relationship": "related"}], "attribution": "Stated by Georg Cantor, 1887; first proof by Richard Dedekind, 1887 (unpublished); first published proof by Felix Bernstein, 1898. Schröder's 1898 proof was flawed — do not credit him with a correct proof.", "l5_idea": "Finite brute force: 3-element sets, injections both ways yield a bijection; one-way-only variant fails (2-set injects into 3-set, no bijection). Rational instance: h(x) = x/2 on {2^(−k)} else x is a bijection ℚ∩[0,1] → ℚ∩[0,1), Fraction-checkable.", "batch": "C", "notes": "Conclusion Nonempty (α ≃ β) — existence, not a construction. Name order varies (Cantor–Bernstein–Schröder).", "statement": "Conclusion Nonempty (α ≃ β) — existence, not a construction. Name order varies (Cantor–Bernstein–Schröder).", "candidate_declaration": "Function.Embedding.antisymm (Mathlib/SetTheory/Cardinal/SchroederBernstein.lean:97) — verified at fc4f59e", "verification_status": "declaration-verified", "wave": "batch-C"}, {"rank": 17, "title": "Thales' theorem", "declaration": "EuclideanGeometry.Sphere.angle_eq_pi_div_two_iff_mem_sphere_of_isDiameter", "file": "Mathlib/Geometry/Euclidean/Angle/Sphere.lean", "line": 79, "declaration_status": "verified-at-fc4f59e", "field": "Geometry", "level": 1, "unlocks": "Inscribed-angle theorem queue; circle-geometry cluster anchor.", "sources": [{"party": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Thales_theorem"}, {"party": "AMSI (teacher module)", "url": "https://amsi.org.au/teacher_modules/Circle_Geometry.html"}], "edges": [{"to": "MN-THM-000009 Sum of Angles of a Triangle", "relationship": "prerequisite"}, {"to": "MN-THM-000004 Pythagorean Theorem", "relationship": "related"}], "attribution": "Traditional attribution to Thales of Miletus (early 6th century BC; no writing survives); earliest surviving proof Euclid, Elements III.31 (c. 300 BC).", "l5_idea": "Diameter (−1,0),(1,0), B = (3/5,4/5): dot (8/5,4/5)·(−2/5,4/5) = 0 exactly; wrong variant B = (0,2) off-circle gives dot 3 ≠ 0.", "batch": "C", "notes": "Mathlib form is an iff (Thales + converse together) in general Euclidean space; present forward direction as the theorem. Alias thales_theorem at :104. Level-1 anchor — pull forward freely.", "statement": "Mathlib form is an iff (Thales + converse together) in general Euclidean space; present forward direction as the theorem. Alias thales_theorem at :104. Level-1 anchor — pull forward freely.", "candidate_declaration": "EuclideanGeometry.Sphere.angle_eq_pi_div_two_iff_mem_sphere_of_isDiameter (Mathlib/Geometry/Euclidean/Angle/Sphere.lean:79) — verified at fc4f59e", "verification_status": "declaration-verified", "wave": "batch-C"}, {"title": "Euclid VI.31 (similarity proof of Pythagoras)", "statement": "In a right-angled triangle, the figure on the hypotenuse equals the sum of the similar figures on the other two sides (the Book VI similarity generalisation of I.47).", "candidate_declaration": "candidate unverified — no similar-triangles Pythagoras declaration found by grep at fc4f59e (re-confirmed Cycle 23, cycle23-work/ws-b/euclid-vi31-grep.txt)", "declaration_status": "candidate-unverified", "verification_status": "declaration-missing", "gate": "A Mathlib similar-triangles Pythagoras declaration at the pin.", "unlocks": {"paths": [], "edges": "Would model the Book VI similarity dependency for MN-THM-000004."}, "wave": "deferred", "rank": 18}, {"rank": 19, "title": "Smooth 4D Poincaré Conjecture (disproof claim)", "statement": "Claimed: there exists a smooth homotopy 4-sphere not diffeomorphic to S⁴ (smooth 4D Poincaré is false).", "candidate_declaration": "No Mathlib statement home for the negation (smooth Prop exists: ContinuousMap.HomotopyEquiv.NonemptyDiffeomorphSphere, Mathlib/Geometry/Manifold/PoincareConjecture.lean:41 — comment: open for n=4). OpenAI Lean target = negation of smooth 4D Poincaré only.", "unlocks": {"paths": ["Future landmark review"], "edges": "None. NEVER merge with MN-THM-000034 (3D)."}, "wave": "landmark", "verification_status": "claimed-unverified", "gate": "Independent verification: Lean/Comparator were not run before publication (per OpenAI PR); Nature 5 Dec 2026 'yet to be independently verified'. Gate: successful independent build + comparator vs the Mathlib smooth-Poincaré Prop negation + named-topologist review of the six manuscripts' alignment with the Lean route (Khovanov vs monopole).", "notes": "OpenAI 4 Dec 2026, six manuscripts (lead: exotic four-spheres via Khovanov homology, 177pp) + seventh Lean route (monopole). Kim Morrison public Lean check in progress at cutoff.", "declaration_status": "candidate-unverified"}, {"rank": 20, "title": "Navier–Stokes: Forced Blow-Up (Clay C/D)", "statement": "Claimed: smooth finite-energy initial data (fluid at rest) + smooth force produce a finite-time singularity on ℝ³ and 𝕋³ (Fefferman C and D).", "candidate_declaration": "No Mathlib declaration at fc4f59e (grep empty). OpenAI Lean encoding of C/D in project definitions (no vetted home).", "unlocks": {"paths": ["Future landmark review"], "edges": "None until fidelity established."}, "wave": "landmark", "verification_status": "claimed-unverified", "gate": "Independent statement-fidelity audit by named PDE experts (Lean definitions of solution/smooth/decay/energy vs Fefferman conditions (1)–(11) incl. errata) + comparator vs independently written Fefferman-faithful challenge + human-readable account reconciled with the Lean (informalisation) or journal peer review.", "notes": "OpenAI 8 Sept 2026. Encoded statements rebuild (Buzzard compile, kernel arena, Lean+nanoda reproduction) but Bastounis–Circelli–Hansen (arXiv:2610.08144) prove Lean≠NL translation; Clay 'apparently settled' 11 Sept 2026, register Active, no prize. NL↔Lean correspondence contested. Constantin–Ignatova–Vicol: method does not extend to analytic force / A/B.", "declaration_status": "candidate-unverified"}, {"rank": 21, "title": "Navier–Stokes: Unforced Blow-Up (negates A/B)", "statement": "Claimed: unforced finite-time blowup on ℝ³ and 𝕋³ from a backward discretely self-similar profile (rate (T−t)^{−1/4} in Ḣ¹).", "candidate_declaration": "No Mathlib declaration at fc4f59e. Alpöge–Buckmaster Lean proves conditional implications only (profile ⇒ BreakdownOnSpace/Torus; certificate-in-formal-sense ⇒ weak profile).", "unlocks": {"paths": ["Future landmark review"], "edges": "If verified, would settle A/B negatively (smoothness false)."}, "wave": "landmark", "verification_status": "claimed-unverified", "gate": "Publish the numerical certificate matching hash 3f7a335b84b6c7631742cacc5343dfcd11cf72f5221ff79b2b9268790b4b22c5 + independent 128-bit interval-arithmetic verification + rebuilt patched package + comparator vs Fefferman-faithful A/B-negation challenge + expert review.", "notes": "Alpöge–Buckmaster 20 Nov 2026. Certificate not public; correctness not confirmed. 2 Dec 2026 outside checker passed six statement comparisons on patched revision — still conditional. Smoothness A/B remains OPEN unless this verifies.", "declaration_status": "candidate-unverified"}, {"rank": 22, "title": "Yang–Mills Existence (Clay, Jaffe–Witten standard)", "statement": "For any compact simple gauge group G, a non-trivial quantum Yang–Mills theory exists on ℝ⁴ (Wightman-strength axioms) — mass gap Δ > 0 separately open.", "candidate_declaration": "No Mathlib declaration at fc4f59e (grep empty). OpenAI JointExistence (ChallengeSpec.lean:186–188, yang-mills-group/OpenAI-YM-20261028): subsequential-limit existence, weaker than Jaffe–Witten.", "unlocks": {"paths": ["Future landmark review"], "edges": "None until fidelity resolved."}, "wave": "landmark", "verification_status": "claimed-contested", "gate": "Resolution of the statement-fidelity dispute: community/Clay acceptance that the adopted criterion + additional properties meet Jaffe–Witten, OR strengthened construction (unique infinite-volume limit; nontriviality excluding generalized free fields; contact-term control; all-orders perturbative agreement) + external-kernel replay + released informal proof/human understanding. Full problem additionally requires mass gap Δ > 0 (no current claim).", "notes": "OpenAI 26 Oct 2026 (mass gap out of scope). Gross group 10 Nov 2026 verified the encoding under a weaker criterion (subsequential limit, no vacuum characterisation; no external kernel; 'do not claim to fully understand'). Woit + Nielsen (seven structural reasons) contest Clay-standard fidelity. Clay: Unsolved.", "declaration_status": "candidate-unverified"}, {"rank": 23, "title": "Faltings's Theorem (Mordell Conjecture)", "statement": "A curve of genus ≥ 2 over a number field has finitely many rational points.", "candidate_declaration": "Axiom formalisation (~89k lines; Vojta/Bombieri route; announced 12 Nov 2026). No Mathlib declaration verified at pin.", "unlocks": {"paths": ["Axiom verification wave"], "edges": "Number theory; would need curve/rational-point glossary."}, "wave": "landmark", "verification_status": "self-reviewed", "gate": "LeanEval Comparator acceptance against an outsider-written statement, OR independent rebuild + statement-definition audit by a named party. (Axiom self-assessed; no LeanEval acceptance; no independent build on record as of 1 Dec 2026.)", "notes": "Faltings 1983. Rests on Axiom Stacks library.", "declaration_status": "candidate-unverified"}, {"rank": 24, "title": "Ramanujan τ Conjecture", "statement": "|τ(p)| ≤ 2p^{11/2} for Ramanujan's tau function (weight-12 case of Deligne's Weil bound).", "candidate_declaration": "Axiom formalisation (~111k lines; Eichler–Selberg + Weil II; 29 Nov 2026 release).", "unlocks": {"paths": ["Axiom verification wave"], "edges": "Depends on Weil conjectures (rank 104) once admitted."}, "wave": "landmark", "verification_status": "self-reviewed", "gate": "LeanEval Comparator acceptance against an outsider-written statement, OR independent rebuild + statement-definition audit by a named party. (Axiom self-assessed; no LeanEval acceptance; no independent build on record as of 1 Dec 2026.)", "notes": "Deligne 1974 via Weil. 29 Nov release also included conditional ERH (assumed three published theorems) — ERH itself is NOT among the eleven and stays unproved.", "declaration_status": "candidate-unverified"}, {"rank": 25, "title": "Weyl Bound for Dirichlet L-Functions", "statement": "Petrow–Young Weyl-strength subconvexity bound for Dirichlet L-functions.", "candidate_declaration": "Axiom formalisation (~338k lines).", "unlocks": {"paths": ["Axiom verification wave"], "edges": "Number theory (analytic)."}, "wave": "landmark", "verification_status": "self-reviewed", "gate": "LeanEval Comparator acceptance against an outsider-written statement, OR independent rebuild + statement-definition audit by a named party. (Axiom self-assessed; no LeanEval acceptance; no independent build on record as of 1 Dec 2026.)", "notes": "Petrow–Young, Annals 2020.", "declaration_status": "candidate-unverified"}, {"rank": 26, "title": "Topological Reconstruction of Varieties", "statement": "Kollár–Lieblich–Olsson–Sawin Theorem 1.4.3: varieties reconstructible from topological data.", "candidate_declaration": "Axiom formalisation (~304k lines).", "unlocks": {"paths": ["Axiom verification wave"], "edges": "Geometry/algebraic geometry."}, "wave": "landmark", "verification_status": "self-reviewed", "gate": "LeanEval Comparator acceptance against an outsider-written statement, OR independent rebuild + statement-definition audit by a named party. (Axiom self-assessed; no LeanEval acceptance; no independent build on record as of 1 Dec 2026.)", "notes": "Kollár–Lieblich–Olsson–Sawin 2020.", "declaration_status": "candidate-unverified"}, {"rank": 27, "title": "Chowla + Twin Primes over 𝔽_q[T]", "statement": "Function-field Chowla conjecture and twin primes over 𝔽_q[T].", "candidate_declaration": "Axiom formalisation (~74k lines).", "unlocks": {"paths": ["Axiom verification wave"], "edges": "Number theory (function fields). Integer twin primes remain OPEN — never present this as settling them."}, "wave": "landmark", "verification_status": "self-reviewed", "gate": "LeanEval Comparator acceptance against an outsider-written statement, OR independent rebuild + statement-definition audit by a named party. (Axiom self-assessed; no LeanEval acceptance; no independent build on record as of 1 Dec 2026.)", "notes": "Sawin–Shusterman, Annals 2022.", "declaration_status": "candidate-unverified"}, {"rank": 28, "title": "Absolute Profinite Rigidity of PSL(2,ℤ[ω])", "statement": "PSL(2,ℤ[ω]) is determined by its profinite completion.", "candidate_declaration": "Axiom formalisation (~531k lines).", "unlocks": {"paths": ["Axiom verification wave"], "edges": "Group theory."}, "wave": "landmark", "verification_status": "self-reviewed", "gate": "LeanEval Comparator acceptance against an outsider-written statement, OR independent rebuild + statement-definition audit by a named party. (Axiom self-assessed; no LeanEval acceptance; no independent build on record as of 1 Dec 2026.)", "notes": "Bridson–McReynolds–Reid–Spitler, Annals 2020.", "declaration_status": "candidate-unverified"}, {"rank": 29, "title": "5-Transitive Groups", "statement": "Classification consequence: 5-transitive groups are Sₙ/Aₙ (n≥5) or Mathieu groups.", "candidate_declaration": "Axiom formalisation (~33k lines; rests on Axiom classification).", "unlocks": {"paths": ["Axiom verification wave"], "edges": "Group theory; depends on classification (rank 118) once verified."}, "wave": "landmark", "verification_status": "self-reviewed", "gate": "Named human audit of the Tau Ceti sporadic-group definitions (per Buzzard 12 Nov 2026) + independent rebuild. (Axiom self-assessed; statement correctness currently rests on Axiom's own code proving it.)", "notes": "Classification consequence (also in hypothesis form).", "declaration_status": "candidate-unverified"}, {"rank": 30, "title": "Nikolov–Segal Theorem", "statement": "Finitely generated profinite groups have bounded generation properties (Nikolov–Segal).", "candidate_declaration": "Axiom formalisation (~145k lines; rests on Axiom classification).", "unlocks": {"paths": ["Axiom verification wave"], "edges": "Group theory."}, "wave": "landmark", "verification_status": "self-reviewed", "gate": "Named human audit of the Tau Ceti sporadic-group definitions (per Buzzard 12 Nov 2026) + independent rebuild. (Axiom self-assessed; statement correctness currently rests on Axiom's own code proving it.)", "notes": "Nikolov–Segal, Annals 2007.", "declaration_status": "candidate-unverified"}, {"rank": 31, "title": "Ore Conjecture", "statement": "Every element of a finite nonabelian simple group is a commutator.", "candidate_declaration": "Axiom formalisation (~1.5M lines, largest; rests on Axiom classification).", "unlocks": {"paths": ["Axiom verification wave"], "edges": "Group theory."}, "wave": "landmark", "verification_status": "self-reviewed", "gate": "Named human audit of the Tau Ceti sporadic-group definitions (per Buzzard 12 Nov 2026) + independent rebuild. (Axiom self-assessed; statement correctness currently rests on Axiom's own code proving it.)", "notes": "Liebeck–O'Brien–Shalev–Tiep 2010.", "declaration_status": "candidate-unverified"}, {"rank": 32, "title": "Schreier Conjecture", "statement": "Outer automorphism groups of finite simple groups are solvable.", "candidate_declaration": "Axiom formalisation (45 new lines; classification consequence).", "unlocks": {"paths": ["Axiom verification wave"], "edges": "Group theory."}, "wave": "landmark", "verification_status": "self-reviewed", "gate": "Named human audit of the Tau Ceti sporadic-group definitions (per Buzzard 12 Nov 2026) + independent rebuild. (Axiom self-assessed; statement correctness currently rests on Axiom's own code proving it.)", "notes": "Classification consequence (also in hypothesis form).", "declaration_status": "candidate-unverified"}, {"rank": 33, "title": "Classification of Finite Simple Groups", "statement": "Every finite simple group is cyclic, alternating, of Lie type, or one of 26 sporadics.", "candidate_declaration": "Axiom classification formalisation (announced 26 Oct 2026, 'first complete computer-checked proof', README 'sorry-free'; Tau Ceti definitions ~5,600 crucial lines, 900+ files, 250K+ lines imported).", "unlocks": {"paths": ["Axiom verification wave"], "edges": "Underlying library claim for ranks 114–117."}, "wave": "landmark", "verification_status": "self-reviewed", "gate": "Named human audit of the Tau Ceti sporadic-group definitions (per Buzzard 12 Nov 2026) + independent rebuild. (Axiom self-assessed; statement correctness currently rests on Axiom's own code proving it.)", "notes": "1955–2004 (many authors). Buzzard: no human known to have carefully checked Tau Ceti sporadic definitions.", "declaration_status": "candidate-unverified"}];
 /* MATHNET deterministic graph-AI query engine v1 (Cycle 20).
  *
