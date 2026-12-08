@@ -1,0 +1,119 @@
+EMO_Tables_Bridge.lean:20:12: warning: This simp argument is unused:
+  List.find?_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hpb] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge.lean:23:12: warning: This simp argument is unused:
+  List.find?_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hpb] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge.lean:38:20: warning: This simp argument is unused:
+  List.find?_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hpa] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge.lean:371:26: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  k
+in the target expression
+  ?m.1055 < 3
+
+c c' : Config
+hstate : (c.state, vecOf c.tape) ∈ R2
+hcounts : ∀ (k : Nat), countMark k c.tape ≤ 1
+y : Sym
+hy : c.tape[c.head]? = some y
+s' : State
+w : Sym
+mv : Move
+hl : lookup c.state y = some (s', w, mv)
+hb : 0 ≤ ↑c.head + mv.delta ∧ ↑c.head + mv.delta < ↑c.tape.length
+h : { state := s', tape := c.tape.set c.head w, head := (↑c.head + mv.delta).toNat } = c'
+hr : (c.state, y, s', w, mv) ∈ table
+hc'state : c'.state = s'
+hc'tape : c'.tape = c.tape.set c.head w
+k : Nat
+hkind : w.kind = y.kind
+hdang : (decide True && !y.mark && w.mark && (vecOf c.tape).bit y.kind) = false
+hcount :
+  List.countP (markPred k) (c.tape.set c.head w) + (markPred k y).toNat =
+    List.countP (markPred k) c.tape + (markPred k w).toNat
+hcountM : countMark k (c.tape.set c.head w) + 0 = countMark k c.tape + 1
+hle : countMark k c.tape ≤ 1
+hpw : markPred k w = true
+hwm : w.mark = true
+hwk : w.kind = k
+hym : y.mark = false
+hpy : markPred k y = false
+hbit0 : (vecOf c.tape).bit k = false
+⊢ ?m.1055 < 3
+EMO_Tables_Bridge.lean:604:7: error: unknown tactic
+EMO_Tables_Bridge.lean:1418:4: error: No goals to be solved
+EMO_Tables_Bridge.lean:1428:4: error(lean.unknownIdentifier): Unknown identifier `map_congr'`
+EMO_Tables_Bridge.lean:1446:13: error: Tactic `rfl` failed: Expected the goal to be a binary relation
+
+Hint: Reflexivity tactics can only be used on goals of the form `x ~ x` or `R x x`
+
+case false
+h41 : (List.filter (fun y => (lookupC 41 y).isNone) allSymsC).length = 0
+h42 : (List.filter (fun y => (lookupC 42 y).isNone) allSymsC).length = 0
+p : Nat × Nat
+hp1 : p.fst ∈ allStatesC
+hp2 : p.snd ∈ allSymsC
+hcond : ((baseOfCode p.fst == 15 || baseOfCode p.fst == 16) && (lookupC p.fst p.snd).isNone) = false
+⊢ ¬false = true
+EMO_Tables_Bridge.lean:1469:23: error: Tactic `subst` failed: invalid equality proof, it is not of the form (x = t) or (t = x)
+  stateCode s' = p.fst
+
+h41 : (List.filter (fun y => (lookupC 41 y).isNone) allSymsC).length = 0
+h42 : (List.filter (fun y => (lookupC 42 y).isNone) allSymsC).length = 0
+p : Nat × Nat
+hp1 : p.fst ∈ List.map stateCode allStates
+hp2 : p.snd ∈ allSymsC
+hbase : baseOfCode p.fst = 15 ∨ baseOfCode p.fst = 16
+hnone : (lookupC p.fst p.snd).isNone = true
+hlen : ∀ (s : Nat), s = 41 ∨ s = 42 → (List.filter (fun y => (lookupC s y).isNone) allSymsC).length = 0
+hmem : p.snd ∈ List.filter (fun y => (lookupC p.fst y).isNone) allSymsC
+hpos : (List.filter (fun y => (lookupC p.fst y).isNone) allSymsC).length ≠ 0
+s' : State
+left✝ : s' ∈ allStates
+right✝ : stateCode s' = p.fst
+⊢ p.fst < 43
+EMO_Tables_Bridge.lean:1492:29: warning: This simp argument is unused:
+  Bool.true_and
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Bool.not_false, Bool.and_true, Bool.not_true, Bool.false_eq_true, false_or, Bool.or_eq_true,
+    beq_iff_eq, or_assoc] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge.lean:1506:29: warning: This simp argument is unused:
+  Bool.true_and
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Bool.not_false, Bool.and_true, Bool.not_true, Bool.false_eq_true, false_or, Bool.or_eq_true,
+    beq_iff_eq, or_assoc] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge.lean:1545:34: warning: This simp argument is unused:
+  hpa
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge.lean:1602:26: warning: Variable name `a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+EMO_Tables_Bridge.lean:2051:75: error: unexpected token 'set_option'; expected '#guard_msgs', 'abbrev', 'add_decl_doc', 'axiom', 'binder_predicate', 'builtin_cbv_simproc', 'builtin_cbv_simproc_decl', 'builtin_dsimproc', 'builtin_dsimproc_decl', 'builtin_grind_propagator', 'builtin_initialize', 'builtin_simproc', 'builtin_simproc_decl', 'cbv_simproc', 'cbv_simproc_decl', 'class', 'coinductive', 'declare_simp_like_tactic', 'declare_syntax_cat', 'def', 'dsimproc', 'dsimproc_decl', 'elab', 'elab_rules', 'example', 'grind_propagator', 'inductive', 'infix', 'infixl', 'infixr', 'initialize', 'instance', 'macro', 'macro_rules', 'notation', 'opaque', 'postfix', 'prefix', 'recall', 'recommended_spelling', 'register_error_explanation', 'register_tactic_tag', 'register_try?_tactic', 'simproc', 'simproc_decl', 'structure', 'syntax', 'tactic_extension', 'theorem' or 'unif_hint'
+LEAN_EXIT=1
+WALL_SECONDS=609

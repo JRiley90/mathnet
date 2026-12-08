@@ -1,0 +1,106 @@
+EMO_Tables_Bridge.lean:20:12: warning: This simp argument is unused:
+  List.find?_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hpb] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge.lean:23:12: warning: This simp argument is unused:
+  List.find?_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hpb] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge.lean:38:20: warning: This simp argument is unused:
+  List.find?_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hpa] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge.lean:586:6: error: Type mismatch: After simplification, term
+  hlcount
+ has type
+  ∃ a, stepN l c₀ = some a ∧ countMark k a.tape = 0
+but is expected to have type
+  countMark k cl.tape = 0
+EMO_Tables_Bridge.lean:604:60: error: unsolved goals
+c₀ : Config
+h₀ : Inv c₀
+k i j : Nat
+hij : i < j
+hcount_set :
+  ∀ (m : Nat) (c c' : Config) (r : Row),
+    stepN m c₀ = some c →
+      step c = some c' →
+        r ∈ table →
+          r.fst = c.state →
+            c.tape[c.head]? = some r.snd.fst → isSetK k r → countMark k c.tape = 0 ∧ countMark k c'.tape = 1
+ci ci' : Config
+ri : State × Sym × State × Sym × Move
+hi : stepN i c₀ = some ci
+histep : step ci = some ci'
+hri : ri ∈ table
+his : ri.fst = ci.state
+hiy : ci.tape[ci.head]? = some ri.snd.fst
+hiset : isSetK k ri
+cj cj' : Config
+rj : State × Sym × State × Sym × Move
+hj : stepN j c₀ = some cj
+hjstep : step cj = some cj'
+hrj : rj ∈ table
+hjs : rj.fst = cj.state
+hjy : cj.tape[cj.head]? = some rj.snd.fst
+hjset : isSetK k rj
+hci1 : countMark k ci'.tape = 1
+hcj0 : countMark k cj.tape = 0
+hi1 : stepN (i + 1) c₀ = some ci'
+hex : ∃ l, i < l ∧ Option.map (fun c => countMark k c.tape) (stepN l c₀) = some 0
+l : Nat
+hlle : l ≤ j
+hlmin : ∀ (m : Nat), m < l → ¬(i < m ∧ Option.map (fun c => countMark k c.tape) (stepN m c₀) = some 0)
+hlgt : i < l
+hlcount : Option.map (fun c => countMark k c.tape) (stepN l c₀) = some 0
+cl : Config
+hcl : stepN l c₀ = some cl
+hcl0 : countMark k cl.tape = 0
+hli1 : i + 1 < l
+hlm1_gt : i < l - 1
+hlm1_lt : l - 1 < j
+c₁ : Config
+hc₁ : stepN (l - 1) c₀ = some c₁
+hc1count : countMark k c₁.tape = 1
+hl : l = l - 1 + 1
+⊢ stepN (l - 1 + 1) c₀ = (stepN (l - 1 + 1 - 1) c₀).bind step
+EMO_Tables_Bridge.lean:1499:29: warning: This simp argument is unused:
+  Bool.true_and
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Bool.not_false, Bool.and_true, Bool.not_true, Bool.false_eq_true, false_or, Bool.or_eq_true,
+    beq_iff_eq, or_assoc] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge.lean:1513:29: warning: This simp argument is unused:
+  Bool.true_and
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Bool.not_false, Bool.and_true, Bool.not_true, Bool.false_eq_true, false_or, Bool.or_eq_true,
+    beq_iff_eq, or_assoc] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge.lean:1552:34: warning: This simp argument is unused:
+  hpa
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge.lean:1609:26: warning: Variable name `a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+LEAN_EXIT=1
+WALL_SECONDS=619

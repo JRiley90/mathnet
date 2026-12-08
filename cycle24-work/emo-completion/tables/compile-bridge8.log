@@ -1,0 +1,54 @@
+EMO_Tables_Bridge.lean:20:12: warning: This simp argument is unused:
+  List.find?_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hpb] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge.lean:23:12: warning: This simp argument is unused:
+  List.find?_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hpb] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge.lean:38:20: warning: This simp argument is unused:
+  List.find?_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hpa] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge.lean:576:49: error: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
+EMO_Tables_Bridge.lean:578:9: error: Tactic `rcases` failed: `hlP : ?m.499 l` is not an inductive datatype
+EMO_Tables_Bridge.lean:1498:29: warning: This simp argument is unused:
+  Bool.true_and
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Bool.not_false, Bool.and_true, Bool.not_true, Bool.false_eq_true, false_or, Bool.or_eq_true,
+    beq_iff_eq, or_assoc] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge.lean:1512:29: warning: This simp argument is unused:
+  Bool.true_and
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Bool.not_false, Bool.and_true, Bool.not_true, Bool.false_eq_true, false_or, Bool.or_eq_true,
+    beq_iff_eq, or_assoc] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge.lean:1551:34: warning: This simp argument is unused:
+  hpa
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge.lean:1608:26: warning: Variable name `a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+LEAN_EXIT=1
+WALL_SECONDS=611

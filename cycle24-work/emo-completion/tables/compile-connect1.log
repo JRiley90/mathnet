@@ -1,0 +1,46 @@
+EMO_Tables_Connect.lean:85:18: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  lookup ?s ?y
+in the target expression
+  (match some y with
+    | none => none
+    | some y =>
+      match rule c.state y with
+      | none => none
+      | some (s', w, mv) =>
+        if 0 ≤ ↑c.head + mv.delta ∧ ↑c.head + mv.delta < ↑c.tape.length then
+          some { state := s', tape := c.tape.set c.head w, head := (↑c.head + mv.delta).toNat }
+        else none) =
+    match some y with
+    | none => none
+    | some y =>
+      match lookup c.state y with
+      | none => none
+      | some (s', w, mv) =>
+        if 0 ≤ ↑c.head + mv.delta ∧ ↑c.head + mv.delta < ↑c.tape.length then
+          some { state := s', tape := c.tape.set c.head w, head := (↑c.head + mv.delta).toNat }
+        else none
+
+case some
+c : Config
+y : Sym
+h : c.tape[c.head]? = some y
+⊢ (match some y with
+    | none => none
+    | some y =>
+      match rule c.state y with
+      | none => none
+      | some (s', w, mv) =>
+        if 0 ≤ ↑c.head + mv.delta ∧ ↑c.head + mv.delta < ↑c.tape.length then
+          some { state := s', tape := c.tape.set c.head w, head := (↑c.head + mv.delta).toNat }
+        else none) =
+    match some y with
+    | none => none
+    | some y =>
+      match lookup c.state y with
+      | none => none
+      | some (s', w, mv) =>
+        if 0 ≤ ↑c.head + mv.delta ∧ ↑c.head + mv.delta < ↑c.tape.length then
+          some { state := s', tape := c.tape.set c.head w, head := (↑c.head + mv.delta).toNat }
+        else none
+LEAN_EXIT=1
+WALL_SECONDS=306

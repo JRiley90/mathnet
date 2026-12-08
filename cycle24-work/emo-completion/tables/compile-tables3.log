@@ -1,0 +1,84 @@
+EMO_Tables.lean:55:10: warning: This simp argument is unused:
+  beq_iff_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables.lean:73:52: warning: This simp argument is unused:
+  hpw
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hpz, Bool.toNat]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables.lean:73:57: warning: This simp argument is unused:
+  hpz
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hpw, Bool.toNat]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables.lean:78:32: warning: This simp argument is unused:
+  hpz
+
+Hint: Omit it from the simp argument list.
+  [apply] simp at hih ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables.lean:92:12: warning: This simp argument is unused:
+  List.countP_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables.lean:153:30: warning: This simp argument is unused:
+  List.countP_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [List.filter, hpa, ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables.lean:621:12: warning: This simp argument is unused:
+  hak
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h0]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables.lean:622:21: warning: This simp argument is unused:
+  hak
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables.lean:633:30: warning: This simp argument is unused:
+  hpa
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ih l₂]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables.lean:721:12: warning: This simp argument is unused:
+  hg1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hgs]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables.lean:723:46: warning: This simp argument is unused:
+  hg1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hgs]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables.lean:723:51: warning: This simp argument is unused:
+  hgs
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hg1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

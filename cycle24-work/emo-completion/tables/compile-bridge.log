@@ -1,0 +1,651 @@
+EMO_Tables_Bridge.lean:20:12: warning: This simp argument is unused:
+  List.find?_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hpb] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge.lean:23:12: warning: This simp argument is unused:
+  List.find?_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hpb] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge.lean:38:20: warning: This simp argument is unused:
+  List.find?_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hpa] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge.lean:213:50: error: Application type mismatch: The argument
+  hy
+has type
+  c.tape[c.head]? = some y
+but is expected to have type
+  some y = some (c.state, y, s', w, mv).snd.fst
+in the application
+  And.intro hy
+EMO_Tables_Bridge.lean:233:12: error: `simp` made no progress
+EMO_Tables_Bridge.lean:268:52: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  i ≥ 0
+  g ≥ 0
+  g - i ≥ 1
+  f ≥ 0
+  0 ≤ e ≤ 2
+  d ≥ 0
+  a ≥ 0
+  a + b ≥ 0
+  a + b - d ≤ -1
+where
+ a := ↑c.head
+ b := mv.delta
+ d := ↑c.tape.length
+ e := ↑y.kind
+ f := ↑(List.countP (markPred y.kind) c.tape)
+ g := ↑(countMark y.kind c.tape)
+ i := ↑(countMark y.kind (c.tape.set c.head w))
+EMO_Tables_Bridge.lean:280:76: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  g ≥ 1
+  f ≥ 1
+  0 ≤ e ≤ 2
+  d ≥ 0
+  a ≥ 0
+  a + b ≥ 0
+  a + b - d ≤ -1
+where
+ a := ↑c.head
+ b := mv.delta
+ d := ↑c.tape.length
+ e := ↑y.kind
+ f := ↑(List.countP (markPred y.kind) c.tape)
+ g := ↑(countMark y.kind (c.tape.set c.head w))
+EMO_Tables_Bridge.lean:291:52: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  i ≥ 0
+  g ≥ 0
+  g - i ≥ 1
+  f ≥ 0
+  0 ≤ e ≤ 2
+  d ≥ 0
+  a ≥ 0
+  a + b ≥ 0
+  a + b - d ≤ -1
+where
+ a := ↑c.head
+ b := mv.delta
+ d := ↑c.tape.length
+ e := ↑y.kind
+ f := ↑(List.countP (markPred y.kind) c.tape)
+ g := ↑(countMark y.kind c.tape)
+ i := ↑(countMark y.kind (c.tape.set c.head w))
+EMO_Tables_Bridge.lean:301:18: error: `simp` made no progress
+EMO_Tables_Bridge.lean:308:76: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  f ≥ 0
+  0 ≤ e ≤ 2
+  d ≥ 0
+  a ≥ 0
+  a + b ≥ 0
+  a + b - d ≤ -1
+where
+ a := ↑c.head
+ b := mv.delta
+ d := ↑c.tape.length
+ e := ↑y.kind
+ f := ↑(List.countP (markPred y.kind) c.tape)
+EMO_Tables_Bridge.lean:318:14: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  j ≥ 0
+  i ≥ 0
+  i - j ≥ 1
+  g ≥ 0
+  0 ≤ f ≤ 2
+  e ≥ 0
+  e - f ≥ 1
+  d ≥ 0
+  a ≥ 0
+  a + b ≥ 0
+  a + b - d ≤ -1
+where
+ a := ↑c.head
+ b := mv.delta
+ d := ↑c.tape.length
+ e := ↑y.kind
+ f := ↑k
+ g := ↑(List.countP (markPred k) c.tape)
+ i := ↑(countMark k c.tape)
+ j := ↑(countMark k (c.tape.set c.head w))
+EMO_Tables_Bridge.lean:321:26: error(lean.unknownIdentifier): Unknown identifier `r`
+EMO_Tables_Bridge.lean:321:41: error(lean.unknownIdentifier): Unknown identifier `r`
+EMO_Tables_Bridge.lean:322:29: error(lean.unknownIdentifier): Unknown identifier `r`
+EMO_Tables_Bridge.lean:322:43: error(lean.unknownIdentifier): Unknown identifier `r`
+EMO_Tables_Bridge.lean:322:29: error(lean.unknownIdentifier): Unknown identifier `r`
+EMO_Tables_Bridge.lean:322:43: error(lean.unknownIdentifier): Unknown identifier `r`
+EMO_Tables_Bridge.lean:311:10: error: unsolved goals
+case pos
+c c' : Config
+hstate : (c.state, vecOf c.tape) ∈ R2
+hcounts : ∀ (k : Nat), countMark k c.tape ≤ 1
+y : Sym
+hy : c.tape[c.head]? = some y
+s' : State
+w : Sym
+mv : Move
+hl : lookup c.state y = some (s', w, mv)
+hb : 0 ≤ ↑c.head + mv.delta ∧ ↑c.head + mv.delta < ↑c.tape.length
+h : { state := s', tape := c.tape.set c.head w, head := (↑c.head + mv.delta).toNat } = c'
+hr : (c.state, y, s', w, mv) ∈ table
+hc'state : c'.state = s'
+hc'tape : c'.tape = c.tape.set c.head w
+hkind : w.kind = y.kind
+hdang : (decide True && !y.mark && w.mark && (vecOf c.tape).bit y.kind) = false
+k : Nat
+hk : k < 3
+hcount : List.countP (markPred k) (c.tape.set c.head w) + 0 = List.countP (markPred k) c.tape + 0
+hbit_set : (vecOf (c.tape.set c.head w)).bit k = decide (0 < countMark k (c.tape.set c.head w))
+hbit_old : (vecOf c.tape).bit k = decide (0 < countMark k c.tape)
+hky : ¬k = y.kind
+hpy : markPred k y = false
+hpw : markPred k w = false
+hceq : countMark k (c.tape.set c.head w) = countMark k c.tape
+h1 : (sorry && !sorry) = true
+h2 : (!sorry && sorry) = true
+⊢ (vecOf c.tape).bit k =
+    (if y.mark = true ∧ w.mark = false then (vecOf c.tape).clearBit y.kind
+        else if y.mark = false ∧ w.mark = true then (vecOf c.tape).setBit y.kind else vecOf c.tape).bit
+      k
+
+case neg
+c c' : Config
+hstate : (c.state, vecOf c.tape) ∈ R2
+hcounts : ∀ (k : Nat), countMark k c.tape ≤ 1
+y : Sym
+hy : c.tape[c.head]? = some y
+s' : State
+w : Sym
+mv : Move
+hl : lookup c.state y = some (s', w, mv)
+hb : 0 ≤ ↑c.head + mv.delta ∧ ↑c.head + mv.delta < ↑c.tape.length
+h : { state := s', tape := c.tape.set c.head w, head := (↑c.head + mv.delta).toNat } = c'
+hr : (c.state, y, s', w, mv) ∈ table
+hc'state : c'.state = s'
+hc'tape : c'.tape = c.tape.set c.head w
+hkind : w.kind = y.kind
+hdang : (decide True && !y.mark && w.mark && (vecOf c.tape).bit y.kind) = false
+k : Nat
+hk : k < 3
+hcount : List.countP (markPred k) (c.tape.set c.head w) + 0 = List.countP (markPred k) c.tape + 0
+hbit_set : (vecOf (c.tape.set c.head w)).bit k = decide (0 < countMark k (c.tape.set c.head w))
+hbit_old : (vecOf c.tape).bit k = decide (0 < countMark k c.tape)
+hky : ¬k = y.kind
+hpy : markPred k y = false
+hpw : markPred k w = false
+hceq : countMark k (c.tape.set c.head w) = countMark k c.tape
+h1 : (sorry && !sorry) = true
+h2 : ¬(!sorry && sorry) = true
+⊢ (vecOf c.tape).bit k =
+    (if y.mark = true ∧ w.mark = false then (vecOf c.tape).clearBit y.kind
+        else if y.mark = false ∧ w.mark = true then (vecOf c.tape).setBit y.kind else vecOf c.tape).bit
+      k
+
+case pos
+c c' : Config
+hstate : (c.state, vecOf c.tape) ∈ R2
+hcounts : ∀ (k : Nat), countMark k c.tape ≤ 1
+y : Sym
+hy : c.tape[c.head]? = some y
+s' : State
+w : Sym
+mv : Move
+hl : lookup c.state y = some (s', w, mv)
+hb : 0 ≤ ↑c.head + mv.delta ∧ ↑c.head + mv.delta < ↑c.tape.length
+h : { state := s', tape := c.tape.set c.head w, head := (↑c.head + mv.delta).toNat } = c'
+hr : (c.state, y, s', w, mv) ∈ table
+hc'state : c'.state = s'
+hc'tape : c'.tape = c.tape.set c.head w
+hkind : w.kind = y.kind
+hdang : (decide True && !y.mark && w.mark && (vecOf c.tape).bit y.kind) = false
+k : Nat
+hk : k < 3
+hcount : List.countP (markPred k) (c.tape.set c.head w) + 0 = List.countP (markPred k) c.tape + 0
+hbit_set : (vecOf (c.tape.set c.head w)).bit k = decide (0 < countMark k (c.tape.set c.head w))
+hbit_old : (vecOf c.tape).bit k = decide (0 < countMark k c.tape)
+hky : ¬k = y.kind
+hpy : markPred k y = false
+hpw : markPred k w = false
+hceq : countMark k (c.tape.set c.head w) = countMark k c.tape
+h1 : ¬(sorry && !sorry) = true
+h2 : (!sorry && sorry) = true
+⊢ (vecOf c.tape).bit k =
+    (if y.mark = true ∧ w.mark = false then (vecOf c.tape).clearBit y.kind
+        else if y.mark = false ∧ w.mark = true then (vecOf c.tape).setBit y.kind else vecOf c.tape).bit
+      k
+
+case neg
+c c' : Config
+hstate : (c.state, vecOf c.tape) ∈ R2
+hcounts : ∀ (k : Nat), countMark k c.tape ≤ 1
+y : Sym
+hy : c.tape[c.head]? = some y
+s' : State
+w : Sym
+mv : Move
+hl : lookup c.state y = some (s', w, mv)
+hb : 0 ≤ ↑c.head + mv.delta ∧ ↑c.head + mv.delta < ↑c.tape.length
+h : { state := s', tape := c.tape.set c.head w, head := (↑c.head + mv.delta).toNat } = c'
+hr : (c.state, y, s', w, mv) ∈ table
+hc'state : c'.state = s'
+hc'tape : c'.tape = c.tape.set c.head w
+hkind : w.kind = y.kind
+hdang : (decide True && !y.mark && w.mark && (vecOf c.tape).bit y.kind) = false
+k : Nat
+hk : k < 3
+hcount : List.countP (markPred k) (c.tape.set c.head w) + 0 = List.countP (markPred k) c.tape + 0
+hbit_set : (vecOf (c.tape.set c.head w)).bit k = decide (0 < countMark k (c.tape.set c.head w))
+hbit_old : (vecOf c.tape).bit k = decide (0 < countMark k c.tape)
+hky : ¬k = y.kind
+hpy : markPred k y = false
+hpw : markPred k w = false
+hceq : countMark k (c.tape.set c.head w) = countMark k c.tape
+h1 : ¬(sorry && !sorry) = true
+h2 : ¬(!sorry && sorry) = true
+⊢ (vecOf c.tape).bit k =
+    (if y.mark = true ∧ w.mark = false then (vecOf c.tape).clearBit y.kind
+        else if y.mark = false ∧ w.mark = true then (vecOf c.tape).setBit y.kind else vecOf c.tape).bit
+      k
+EMO_Tables_Bridge.lean:340:12: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  j ≥ 2
+  0 ≤ i ≤ 1
+  g ≥ 0
+  f ≥ 0
+  f - g ≤ 0
+  e ≥ 0
+  d ≥ 0
+  a ≥ 0
+  a + b ≥ 0
+  a + b - d ≤ -1
+where
+ a := ↑c.head
+ b := mv.delta
+ d := ↑c.tape.length
+ e := ↑y.kind
+ f := ↑(markPred k y).toNat
+ g := ↑(List.countP (markPred k) c.tape)
+ i := ↑(countMark k c.tape)
+ j := ↑(countMark k (c.tape.set c.head w))
+EMO_Tables_Bridge.lean:354:14: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  i ≥ 2
+  g ≥ 0
+  0 ≤ f ≤ 1
+  e ≥ 0
+  d ≥ 0
+  a ≥ 0
+  a + b ≥ 0
+  a + b - d ≤ -1
+where
+ a := ↑c.head
+ b := mv.delta
+ d := ↑c.tape.length
+ e := ↑(List.countP (markPred k) c.tape)
+ f := ↑(countMark k c.tape)
+ g := ↑k
+ i := ↑(countMark k (c.tape.set c.head w))
+EMO_Tables_Bridge.lean:362:16: error: `simp` made no progress
+EMO_Tables_Bridge.lean:366:45: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  g ≥ 3
+  0 ≤ f ≤ 1
+  e ≥ 0
+  d ≥ 0
+  a ≥ 0
+  a + b ≥ 0
+  a + b - d ≤ -1
+where
+ a := ↑c.head
+ b := mv.delta
+ d := ↑c.tape.length
+ e := ↑(List.countP (markPred k) c.tape)
+ f := ↑(countMark k c.tape)
+ g := ↑k
+EMO_Tables_Bridge.lean:368:16: error: `simp` made no progress
+EMO_Tables_Bridge.lean:370:14: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  g ≥ 2
+  f ≥ 0
+  e ≥ 0
+  d ≥ 0
+  a ≥ 0
+  a + b ≥ 0
+  a + b - d ≤ -1
+where
+ a := ↑c.head
+ b := mv.delta
+ d := ↑c.tape.length
+ e := ↑(List.countP (markPred k) c.tape)
+ f := ↑k
+ g := ↑(countMark k (c.tape.set c.head w))
+EMO_Tables_Bridge.lean:323:20: warning: This simp argument is unused:
+  h1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h2, bit_clearBit_ne _ hk (Sym.kind_lt_three y) hky, bit_setBit_ne _ hk (Sym.kind_lt_three y) hky]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge.lean:323:24: warning: This simp argument is unused:
+  h2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h1, bit_clearBit_ne _ hk (Sym.kind_lt_three y) hky, bit_setBit_ne _ hk (Sym.kind_lt_three y) hky]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge.lean:323:28: warning: This simp argument is unused:
+  bit_clearBit_ne _ hk (Sym.kind_lt_three y) hky
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h1, h2, bit_setBit_ne _ hk (Sym.kind_lt_three y) hky]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge.lean:324:16: warning: This simp argument is unused:
+  bit_setBit_ne _ hk (Sym.kind_lt_three y) hky
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h1, h2, bit_clearBit_ne _ hk (Sym.kind_lt_three y) hky]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge.lean:512:9: error: unknown tactic
+EMO_Tables_Bridge.lean:511:30: error: unsolved goals
+P : Nat → Prop
+inst✝ : DecidablePred P
+j : Nat
+ih : (∃ m, m ≤ j ∧ P m) → ∃ l, P l ∧ l ≤ j ∧ ∀ (m : Nat), m < l → ¬P m
+m : Nat
+hm : m ≤ j + 1
+hPm : P m
+hno : ∀ (m' : Nat), m' < j + 1 → ¬P m'
+⊢ m = j + 1
+EMO_Tables_Bridge.lean:511:4: error: unsolved goals
+case pos
+P : Nat → Prop
+inst✝ : DecidablePred P
+j : Nat
+ih : (∃ m, m ≤ j ∧ P m) → ∃ l, P l ∧ l ≤ j ∧ ∀ (m : Nat), m < l → ¬P m
+m : Nat
+hm : m ≤ j + 1
+hPm : P m
+hno : ∀ (m' : Nat), m' < j + 1 → ¬P m'
+hm' : m = j + 1
+⊢ ∃ l, P l ∧ l ≤ j + 1 ∧ ∀ (m : Nat), m < l → ¬P m
+EMO_Tables_Bridge.lean:508:14: error: unsolved goals
+case neg
+P : Nat → Prop
+inst✝ : DecidablePred P
+j : Nat
+ih : (∃ m, m ≤ j ∧ P m) → ∃ l, P l ∧ l ≤ j ∧ ∀ (m : Nat), m < l → ¬P m
+m : Nat
+hm : m ≤ j + 1
+hPm : P m
+hno : ¬∀ (m' : Nat), m' < j + 1 → ¬P m'
+⊢ ∃ l, P l ∧ l ≤ j + 1 ∧ ∀ (m : Nat), m < l → ¬P m
+EMO_Tables_Bridge.lean:578:5: error: unknown tactic
+EMO_Tables_Bridge.lean:888:30: error: Application type mismatch: The argument
+  hx
+has type
+  r.snd.snd.snd.fst.xBit ≠ r.snd.fst.xBit
+but is expected to have type
+  ¬(r.snd.snd.snd.fst.xBit = r.snd.fst.xBit ∨ baseOf r.fst = 12)
+in the application
+  absurd h hx
+EMO_Tables_Bridge.lean:889:15: error: Type mismatch
+  h
+has type
+  baseOf r.fst = 13
+but is expected to have type
+  baseOf r.fst = 12 ∨ baseOf r.fst = 13
+EMO_Tables_Bridge.lean:942:22: error: Application type mismatch: The argument
+  fun r x => ?m.29
+has type
+  (r : Row) → (x : ?m.30 r) → ?m.31 r x
+but is expected to have type
+  ∀ (r : Row), ?m.24 (rowCode r) = (!r.snd.fst.mark && r.snd.snd.snd.fst.mark)
+in the application
+  table_count_of_code fun r x => ?m.29
+EMO_Tables_Bridge.lean:942:37: error: `simp` made no progress
+EMO_Tables_Bridge.lean:946:22: error: Application type mismatch: The argument
+  fun r x => ?m.29
+has type
+  (r : Row) → (x : ?m.30 r) → ?m.31 r x
+but is expected to have type
+  ∀ (r : Row), ?m.24 (rowCode r) = (r.snd.fst.mark && !r.snd.snd.snd.fst.mark)
+in the application
+  table_count_of_code fun r x => ?m.29
+EMO_Tables_Bridge.lean:946:37: error: `simp` made no progress
+EMO_Tables_Bridge.lean:950:22: error: Application type mismatch: The argument
+  fun r x => ?m.29
+has type
+  (r : Row) → (x : ?m.30 r) → ?m.31 r x
+but is expected to have type
+  ∀ (r : Row), ?m.24 (rowCode r) = (r.snd.fst.mark && r.snd.snd.snd.fst.mark)
+in the application
+  table_count_of_code fun r x => ?m.29
+EMO_Tables_Bridge.lean:950:37: error: `simp` made no progress
+EMO_Tables_Bridge.lean:955:22: error: Application type mismatch: The argument
+  fun r x => ?m.29
+has type
+  (r : Row) → (x : ?m.30 r) → ?m.31 r x
+but is expected to have type
+  ∀ (r : Row), ?m.24 (rowCode r) = (!r.snd.fst.mark && !r.snd.snd.snd.fst.mark)
+in the application
+  table_count_of_code fun r x => ?m.29
+EMO_Tables_Bridge.lean:955:37: error: `simp` made no progress
+EMO_Tables_Bridge.lean:972:22: error: Application type mismatch: The argument
+  fun r x => ?m.26
+has type
+  (r : Row) → (x : ?m.27 r) → ?m.28 r x
+but is expected to have type
+  ∀ (r : Row), ?m.21 (rowCode r) = decide (r.snd.snd.snd.snd = Move.right)
+in the application
+  table_count_of_code fun r x => ?m.26
+EMO_Tables_Bridge.lean:973:28: error: `simp` made no progress
+EMO_Tables_Bridge.lean:973:28: error: `simp` made no progress
+EMO_Tables_Bridge.lean:973:28: error: `simp` made no progress
+EMO_Tables_Bridge.lean:977:22: error: Application type mismatch: The argument
+  fun r x => ?m.26
+has type
+  (r : Row) → (x : ?m.27 r) → ?m.28 r x
+but is expected to have type
+  ∀ (r : Row), ?m.21 (rowCode r) = decide (r.snd.snd.snd.snd = Move.left)
+in the application
+  table_count_of_code fun r x => ?m.26
+EMO_Tables_Bridge.lean:978:28: error: `simp` made no progress
+EMO_Tables_Bridge.lean:978:28: error: `simp` made no progress
+EMO_Tables_Bridge.lean:978:28: error: `simp` made no progress
+EMO_Tables_Bridge.lean:982:22: error: Application type mismatch: The argument
+  fun r x => ?m.26
+has type
+  (r : Row) → (x : ?m.27 r) → ?m.28 r x
+but is expected to have type
+  ∀ (r : Row), ?m.21 (rowCode r) = decide (r.snd.snd.snd.snd = Move.stay)
+in the application
+  table_count_of_code fun r x => ?m.26
+EMO_Tables_Bridge.lean:983:28: error: `simp` made no progress
+EMO_Tables_Bridge.lean:983:28: error: `simp` made no progress
+EMO_Tables_Bridge.lean:983:28: error: `simp` made no progress
+EMO_Tables_Bridge.lean:1257:28: error: unexpected token '['; expected tactic
+EMO_Tables_Bridge.lean:1257:14: error: unsolved goals
+case FINDSEP.false
+hs : stateCode (State.FINDSEP false) ∈ List.map stateCode allStates
+⊢ (List.filter (fun y => (lookupC (stateCode (State.FINDSEP false)) y).isNone) allSymsC).length =
+    undefOf (stateCode (State.FINDSEP false))
+
+case FINDSEP.true
+hs : stateCode (State.FINDSEP true) ∈ List.map stateCode allStates
+⊢ (List.filter (fun y => (lookupC (stateCode (State.FINDSEP true)) y).isNone) allSymsC).length =
+    undefOf (stateCode (State.FINDSEP true))
+EMO_Tables_Bridge.lean:1255:2: error: Alternative `ROWS` has not been provided
+EMO_Tables_Bridge.lean:1255:2: error: Alternative `ROWMARK` has not been provided
+EMO_Tables_Bridge.lean:1255:2: error: Alternative `FINDV0` has not been provided
+EMO_Tables_Bridge.lean:1255:2: error: Alternative `READX` has not been provided
+EMO_Tables_Bridge.lean:1255:2: error: Alternative `GOC` has not been provided
+EMO_Tables_Bridge.lean:1255:2: error: Alternative `NEXTC` has not been provided
+EMO_Tables_Bridge.lean:1255:2: error: Alternative `FINDVM` has not been provided
+EMO_Tables_Bridge.lean:1255:2: error: Alternative `MARKNEXTV` has not been provided
+EMO_Tables_Bridge.lean:1255:2: error: Alternative `FINDVMEND` has not been provided
+EMO_Tables_Bridge.lean:1255:2: error: Alternative `BTLEFT` has not been provided
+EMO_Tables_Bridge.lean:1255:2: error: Alternative `BTAT` has not been provided
+EMO_Tables_Bridge.lean:1255:2: error: Alternative `RESET` has not been provided
+EMO_Tables_Bridge.lean:1255:2: error: Alternative `RETURN` has not been provided
+EMO_Tables_Bridge.lean:1255:2: error: Alternative `ACC` has not been provided
+EMO_Tables_Bridge.lean:1255:2: error: Alternative `REJ` has not been provided
+EMO_Tables_Bridge.lean:1291:17: error: unsolved goals
+case cons.e_a
+α β : Type
+p : α × β → Bool
+a : α
+l₁ : List α
+ih :
+  ∀ (l₂ : List β),
+    (List.filter p (listProduct l₁ l₂)).length =
+      (List.map (fun a => (List.filter (fun b => p (a, b)) l₂).length) l₁).sum
+l₂ : List β
+⊢ (List.filter (p ∘ fun b => (a, b)) l₂).length = (List.filter (fun b => p (a, b)) l₂).length
+
+case cons.e_a
+α β : Type
+p : α × β → Bool
+a : α
+l₁ : List α
+ih :
+  ∀ (l₂ : List β),
+    (List.filter p (listProduct l₁ l₂)).length =
+      (List.map (fun a => (List.filter (fun b => p (a, b)) l₂).length) l₁).sum
+l₂ : List β
+⊢ (List.filter p (List.flatMap (fun a => List.map (fun b => (a, b)) l₂) l₁)).length =
+    (List.map (fun a => (List.filter (fun b => p (a, b)) l₂).length) l₁).sum
+EMO_Tables_Bridge.lean:1294:56: warning: This simp argument is unused:
+  ih
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [listProduct, List.flatMap_cons, List.filter_append, List.length_append, List.map_cons,
+    List.sum_cons]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge.lean:1317:6: error(lean.unknownIdentifier): Unknown constant `List.length_eq_zero`
+EMO_Tables_Bridge.lean:1312:49: error: unsolved goals
+h41 : (List.filter (fun y => (lookupC 41 y).isNone) allSymsC).length = 0
+h42 : (List.filter (fun y => (lookupC 42 y).isNone) allSymsC).length = 0
+⊢ (List.filter (fun p => (baseOfCode p.fst == 15 || baseOfCode p.fst == 16) && (lookupC p.fst p.snd).isNone)
+        (listProduct allStatesC allSymsC)).length =
+    0
+EMO_Tables_Bridge.lean:1371:2: error: Type mismatch
+  h
+has type
+  (!(!false && true)) = true ∨
+    (((baseOf r.fst = 0 ∨ baseOf r.fst = 3) ∨ baseOf r.fst = 4) ∨ baseOf r.fst = 9) ∨ baseOf r.fst = 7
+but is expected to have type
+  baseOf r.fst = 0 ∨ baseOf r.fst = 3 ∨ baseOf r.fst = 4 ∨ baseOf r.fst = 9 ∨ baseOf r.fst = 7
+EMO_Tables_Bridge.lean:1369:13: warning: This simp argument is unused:
+  Bool.not_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Bool.true_and, Bool.false_or, Bool.or_eq_true, beq_iff_eq] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge.lean:1369:28: warning: This simp argument is unused:
+  Bool.true_and
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Bool.not_true, Bool.false_or, Bool.or_eq_true, beq_iff_eq] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge.lean:1369:43: warning: This simp argument is unused:
+  Bool.false_or
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Bool.not_true, Bool.true_and, Bool.or_eq_true, beq_iff_eq] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge.lean:1385:2: error: Type mismatch
+  h
+has type
+  (!!false) = true ∨
+    ((((baseOf r.fst = 2 ∨ baseOf r.fst = 6) ∨ baseOf r.fst = 8) ∨ baseOf r.fst = 10) ∨ baseOf r.fst = 12) ∨
+      baseOf r.fst = 13
+but is expected to have type
+  baseOf r.fst = 2 ∨ baseOf r.fst = 6 ∨ baseOf r.fst = 8 ∨ baseOf r.fst = 10 ∨ baseOf r.fst = 12 ∨ baseOf r.fst = 13
+EMO_Tables_Bridge.lean:1383:13: warning: This simp argument is unused:
+  Bool.not_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Bool.true_and, Bool.false_or, Bool.or_eq_true, beq_iff_eq] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge.lean:1383:43: warning: This simp argument is unused:
+  Bool.false_or
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Bool.not_true, Bool.true_and, Bool.or_eq_true, beq_iff_eq] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge.lean:1422:34: warning: This simp argument is unused:
+  hpa
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge.lean:1441:10: error(lean.unknownIdentifier): Unknown identifier `decide_and`
+EMO_Tables_Bridge.lean:1442:2: error: No goals to be solved
+EMO_Tables_Bridge.lean:1480:26: warning: Variable name `a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+EMO_Tables_Bridge.lean:1681:28: error: unexpected token '['; expected tactic
+EMO_Tables_Bridge.lean:1681:14: error: unsolved goals
+case FINDSEP.false
+hs : stateCode (State.FINDSEP false) ∈ List.map stateCode allStates
+⊢ ∀ (y : Nat),
+    y ∈ allSymsC → (lookupC (stateCode (State.FINDSEP false)) y == ruleC (stateCode (State.FINDSEP false)) y) = true
+
+case FINDSEP.true
+hs : stateCode (State.FINDSEP true) ∈ List.map stateCode allStates
+⊢ ∀ (y : Nat),
+    y ∈ allSymsC → (lookupC (stateCode (State.FINDSEP true)) y == ruleC (stateCode (State.FINDSEP true)) y) = true
+EMO_Tables_Bridge.lean:1679:2: error: Alternative `ROWS` has not been provided
+EMO_Tables_Bridge.lean:1679:2: error: Alternative `ROWMARK` has not been provided
+EMO_Tables_Bridge.lean:1679:2: error: Alternative `FINDV0` has not been provided
+EMO_Tables_Bridge.lean:1679:2: error: Alternative `READX` has not been provided
+EMO_Tables_Bridge.lean:1679:2: error: Alternative `GOC` has not been provided
+EMO_Tables_Bridge.lean:1679:2: error: Alternative `NEXTC` has not been provided
+EMO_Tables_Bridge.lean:1679:2: error: Alternative `FINDVM` has not been provided
+EMO_Tables_Bridge.lean:1679:2: error: Alternative `MARKNEXTV` has not been provided
+EMO_Tables_Bridge.lean:1679:2: error: Alternative `FINDVMEND` has not been provided
+EMO_Tables_Bridge.lean:1679:2: error: Alternative `BTLEFT` has not been provided
+EMO_Tables_Bridge.lean:1679:2: error: Alternative `BTAT` has not been provided
+EMO_Tables_Bridge.lean:1679:2: error: Alternative `RESET` has not been provided
+EMO_Tables_Bridge.lean:1679:2: error: Alternative `RETURN` has not been provided
+EMO_Tables_Bridge.lean:1679:2: error: Alternative `ACC` has not been provided
+EMO_Tables_Bridge.lean:1679:2: error: Alternative `REJ` has not been provided
+EMO_Tables_Bridge.lean:1814:75: error: unexpected token 'set_option'; expected '#guard_msgs', 'abbrev', 'add_decl_doc', 'axiom', 'binder_predicate', 'builtin_cbv_simproc', 'builtin_cbv_simproc_decl', 'builtin_dsimproc', 'builtin_dsimproc_decl', 'builtin_grind_propagator', 'builtin_initialize', 'builtin_simproc', 'builtin_simproc_decl', 'cbv_simproc', 'cbv_simproc_decl', 'class', 'coinductive', 'declare_simp_like_tactic', 'declare_syntax_cat', 'def', 'dsimproc', 'dsimproc_decl', 'elab', 'elab_rules', 'example', 'grind_propagator', 'inductive', 'infix', 'infixl', 'infixr', 'initialize', 'instance', 'macro', 'macro_rules', 'notation', 'opaque', 'postfix', 'prefix', 'recall', 'recommended_spelling', 'register_error_explanation', 'register_tactic_tag', 'register_try?_tactic', 'simproc', 'simproc_decl', 'structure', 'syntax', 'tactic_extension', 'theorem' or 'unif_hint'
+EMO_Tables_Bridge.lean:1904:54: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+EMO_Tables_Bridge.lean:1932:6: error: unsolved goals
+case refine_3
+y : Sym
+hnone : lookup State.ACC y = none
+⊢ baseOf State.ACC = 15 ∨ baseOf State.ACC = 16
+EMO_Tables_Bridge.lean:1933:32: error: Unexpected term `undefined_halting_countC`; expected single reference to variable
+EMO_Tables_Bridge.lean:1946:6: error: unsolved goals
+case refine_3
+y : Sym
+hnone : lookup State.REJ y = none
+⊢ baseOf State.REJ = 15 ∨ baseOf State.REJ = 16
+EMO_Tables_Bridge.lean:1947:32: error: Unexpected term `undefined_halting_countC`; expected single reference to variable

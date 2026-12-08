@@ -1,0 +1,166 @@
+EMO_Tables.lean:55:10: warning: This simp argument is unused:
+  beq_iff_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables.lean:73:52: warning: This simp argument is unused:
+  hpw
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hpz, Bool.toNat]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables.lean:73:57: warning: This simp argument is unused:
+  hpz
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hpw, Bool.toNat]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables.lean:78:32: warning: This simp argument is unused:
+  hpz
+
+Hint: Omit it from the simp argument list.
+  [apply] simp at hih ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables.lean:92:12: warning: This simp argument is unused:
+  List.countP_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables.lean:153:30: warning: This simp argument is unused:
+  List.countP_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [List.filter, hpa, ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables.lean:621:12: warning: This simp argument is unused:
+  hak
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h0]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables.lean:622:21: warning: This simp argument is unused:
+  hak
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables.lean:633:30: warning: This simp argument is unused:
+  hpa
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ih l₂]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables.lean:721:12: warning: This simp argument is unused:
+  hg1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hgs]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables.lean:723:46: warning: This simp argument is unused:
+  hg1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hgs]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables.lean:723:51: warning: This simp argument is unused:
+  hgs
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hg1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables.lean:1463:49: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+EMO_Tables.lean:1554:55: error: unsolved goals
+n : State × Vec4
+r : Row
+⊢ (decide (r.fst = n.fst) &&
+        !impossibleC (stateCode n.fst, vecCode4 n.snd)
+            (stateCode r.fst, symCode r.snd.fst, stateCode r.snd.snd.fst, symCode r.snd.snd.snd.fst,
+              mvCode r.snd.snd.snd.snd) &&
+      !dangerousC (stateCode n.fst, vecCode4 n.snd)
+          (stateCode r.fst, symCode r.snd.fst, stateCode r.snd.snd.fst, symCode r.snd.snd.snd.fst,
+            mvCode r.snd.snd.snd.snd)) =
+    (decide (r.fst = n.fst) && !impossible n r && !dangerous n r)
+EMO_Tables.lean:1556:4: warning: This simp argument is unused:
+  impossibleC_code
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [enabledC, enabled, codeNode, rowCode, stateCode_beq, dangerousC_code]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables.lean:1556:22: warning: This simp argument is unused:
+  dangerousC_code
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [enabledC, enabled, codeNode, rowCode, stateCode_beq, impossibleC_code]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables.lean:1560:13: warning: Possibly looping simp theorem: `updateBitC.eq_1`
+
+Note: Possibly caused by: `apply_ite`
+
+Hint: You can disable a simp theorem from the default simp set by passing `- theoremName` to `simp`.
+EMO_Tables.lean:1560:25: warning: Possibly looping simp theorem: `updateBit.eq_1`
+
+Note: Possibly caused by: `apply_ite`
+
+Hint: You can disable a simp theorem from the default simp set by passing `- theoremName` to `simp`.
+EMO_Tables.lean:1560:2: error: Tactic `simp` failed with a nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+EMO_Tables.lean:1597:66: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+EMO_Tables.lean:1625:16: error(lean.unknownIdentifier): Unknown identifier `MStar.countP_map_le512`
+EMO_Tables.lean:1626:16: error: No goals to be solved
+EMO_Tables.lean:1677:56: error: Tactic `decide` proved that the proposition
+  entryUnique3C = true
+is false
+EMO_Tables.lean:1683:52: error: Tactic `decide` proved that the proposition
+  sigmaWriteC = true
+is false
+EMO_Tables.lean:1814:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  n₁.snd.fst
+in the target expression
+  ((a1, b1, c1, d1).fst, (a1, b1, c1, d1).snd.fst, (a1, b1, c1, d1).snd.snd.fst) =
+    ((a2, b2, c2, d2).fst, (a2, b2, c2, d2).snd.fst, (a2, b2, c2, d2).snd.snd.fst)
+
+n₁ : State × Bool × Bool × Bool × Bool
+hn₁ : n₁ ∈ R
+n₂ : State × Bool × Bool × Bool × Bool
+hn₂ : n₂ ∈ R
+hst : n₁.fst = n₂.fst
+h1C : codeNode n₁ ∈ RC
+h2C : codeNode n₂ ∈ RC
+h1 : (RC.all fun n₂ => !(codeNode n₁).fst == n₂.fst || (codeNode n₁).snd % 8 == n₂.snd % 8) = true
+hbeq : ((codeNode n₁).fst == (codeNode n₂).fst) = true
+h2 : (codeNode n₁).snd % 8 = (codeNode n₂).snd % 8
+hb : ∀ (b : Nat), b < 3 → Vec4.bit n₁.snd b = Vec4.bit n₂.snd b
+a1 b1 c1 d1 a2 b2 c2 d2 : Bool
+h0 : n₁.snd.fst = n₂.snd.fst
+h1' : n₁.snd.snd.fst = n₂.snd.snd.fst
+h2' : n₁.snd.snd.snd.fst = n₂.snd.snd.snd.fst
+⊢ ((a1, b1, c1, d1).fst, (a1, b1, c1, d1).snd.fst, (a1, b1, c1, d1).snd.snd.fst) =
+    ((a2, b2, c2, d2).fst, (a2, b2, c2, d2).snd.fst, (a2, b2, c2, d2).snd.snd.fst)
+EMO_Tables.lean:1923:2: error: Type mismatch
+  h
+has type
+  (n.snd.bit 0 = true ∧ n.snd.bit 1 = true) ∧ n.snd.bit 2 = true
+but is expected to have type
+  Vec4.bit n.snd 0 = true ∧ Vec4.bit n.snd 1 = true ∧ Vec4.bit n.snd 2 = true

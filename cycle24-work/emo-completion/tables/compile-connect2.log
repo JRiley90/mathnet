@@ -1,0 +1,19 @@
+EMO_Tables_Connect.lean:85:11: error: unsolved goals
+case some
+c : Config
+y : Sym
+h : c.tape[c.head]? = some y
+⊢ (match rule c.state y with
+    | none => none
+    | some (s', w, mv) =>
+      if 0 ≤ ↑c.head + mv.delta ∧ ↑c.head + mv.delta < ↑c.tape.length then
+        some { state := s', tape := c.tape.set c.head w, head := (↑c.head + mv.delta).toNat }
+      else none) =
+    match rule c.state y with
+    | none => none
+    | some (s', w, mv) =>
+      if 0 ≤ ↑c.head + mv.delta ∧ ↑c.head + mv.delta < ↑c.tape.length then
+        some { state := s', tape := c.tape.set c.head w, head := (↑c.head + mv.delta).toNat }
+      else none
+LEAN_EXIT=1
+WALL_SECONDS=67

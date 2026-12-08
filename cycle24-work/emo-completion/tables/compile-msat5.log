@@ -1,0 +1,136 @@
+EMO_Tables_Bridge_MSat.lean:376:18: warning: This simp argument is unused:
+  hmy
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hmw]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge_MSat.lean:376:23: warning: This simp argument is unused:
+  hmw
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hmy]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge_MSat.lean:402:18: warning: This simp argument is unused:
+  hmy
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hmw]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge_MSat.lean:402:23: warning: This simp argument is unused:
+  hmw
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hmy]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge_MSat.lean:411:18: warning: This simp argument is unused:
+  hmy
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hmw]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge_MSat.lean:411:23: warning: This simp argument is unused:
+  hmw
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hmy]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge_MSat.lean:417:18: warning: This simp argument is unused:
+  hmy
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hmw]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge_MSat.lean:417:23: warning: This simp argument is unused:
+  hmw
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hmy]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge_MSat.lean:566:41: warning: Variable name `hI` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hI
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+EMO_Tables_Bridge_MSat.lean:579:37: warning: Variable name `hI` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hI
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+EMO_Tables_Bridge_MSat.lean:856:66: warning: This simp argument is unused:
+  h1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge_MSat.lean:856:70: warning: This simp argument is unused:
+  h2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge_MSat.lean:1161:31: error: Type mismatch
+  h3
+has type
+  (r.snd.fst.kind = 4 ∨ r.snd.fst.kind = 0) ∨ r.snd.fst.kind = 3
+but is expected to have type
+  r.snd.fst.kind = 4 ∨ r.snd.fst.kind = 0 ∨ r.snd.fst.kind = 3
+EMO_Tables_Bridge_MSat.lean:1162:31: error: Type mismatch
+  h4
+has type
+  (r.snd.fst.kind = 6 ∨ r.snd.fst.kind = 5) ∨ r.snd.fst.kind = 2
+but is expected to have type
+  r.snd.fst.kind = 6 ∨ r.snd.fst.kind = 5 ∨ r.snd.fst.kind = 2
+EMO_Tables_Bridge_MSat.lean:1163:31: error: Type mismatch
+  h5
+has type
+  (r.snd.fst.kind = 6 ∨ r.snd.fst.kind = 5) ∨ r.snd.fst.kind = 2 ∧ markBit 2 r.snd.fst = false
+but is expected to have type
+  r.snd.fst.kind = 6 ∨ r.snd.fst.kind = 5 ∨ r.snd.fst.kind = 2 ∧ markBit 2 r.snd.fst = false
+EMO_Tables_Bridge_MSat.lean:1164:31: error: Type mismatch
+  h6
+has type
+  (r.snd.fst.kind = 1 ∨ r.snd.fst.kind = 5) ∨ r.snd.fst.kind = 2 ∧ markBit 2 r.snd.fst = false
+but is expected to have type
+  r.snd.fst.kind = 1 ∨ r.snd.fst.kind = 5 ∨ r.snd.fst.kind = 2 ∧ markBit 2 r.snd.fst = false
+EMO_Tables_Bridge_MSat.lean:1775:14: warning: This simp argument is unused:
+  List.filter_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hpa]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge_MSat.lean:1784:14: warning: This simp argument is unused:
+  List.filter_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hpa']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge_MSat.lean:1802:14: warning: This simp argument is unused:
+  List.filter_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hpa]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge_MSat.lean:1808:14: warning: This simp argument is unused:
+  List.filter_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hpa]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+LEAN_EXIT=1
+WALL_SECONDS=291

@@ -1,0 +1,262 @@
+EMO_Tables_Bridge_MSat.lean:19:9: error: unsolved goals
+case none
+s : State
+y : Sym
+s' : State
+w : Sym
+mv : Move
+hf : List.find? (fun r => decide (r.fst = s ∧ r.snd.fst = y)) table = none
+h :
+  ∃ a a_1 a_2 a_3 b,
+    List.find? (fun r => decide (r.fst = s) && decide (r.snd.fst = y)) table = some (a, a_1, a_2, a_3, b) ∧
+      a_2 = s' ∧ a_3 = w ∧ b = mv
+⊢ (s, y, s', w, mv) ∈ table
+EMO_Tables_Bridge_MSat.lean:19:18: warning: This simp argument is unused:
+  hf
+
+Hint: Omit it from the simp argument list.
+  [apply] simp at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge_MSat.lean:195:8: error: Type mismatch
+  bit_updateBit_self ?m.282 hb ?m.285 ?m.286
+has type
+  (updateBit ?m.282 b ?m.285 ?m.286).bit b =
+    if (?m.285 && !?m.286) = true then false else if (!?m.285 && ?m.286) = true then true else Vec4.bit ?m.282 b
+but is expected to have type
+  (updateBit (updateBit v 0 (markBit 0 r.snd.fst) (markBit 0 r.snd.snd.snd.fst)) 1 (markBit 1 r.snd.fst)
+          (markBit 1 r.snd.snd.snd.fst)).bit
+      1 =
+    if (markBit 1 r.snd.fst && !markBit 1 r.snd.snd.snd.fst) = true then false
+    else if (!markBit 1 r.snd.fst && markBit 1 r.snd.snd.snd.fst) = true then true else v.bit 1
+EMO_Tables_Bridge_MSat.lean:197:8: error: Type mismatch
+  bit_updateBit_self ?m.311 hb ?m.314 ?m.315
+has type
+  (updateBit ?m.311 b ?m.314 ?m.315).bit b =
+    if (?m.314 && !?m.315) = true then false else if (!?m.314 && ?m.315) = true then true else Vec4.bit ?m.311 b
+but is expected to have type
+  (updateBit
+          (updateBit (updateBit v 0 (markBit 0 r.snd.fst) (markBit 0 r.snd.snd.snd.fst)) 1 (markBit 1 r.snd.fst)
+            (markBit 1 r.snd.snd.snd.fst))
+          2 (markBit 2 r.snd.fst) (markBit 2 r.snd.snd.snd.fst)).bit
+      2 =
+    if (markBit 2 r.snd.fst && !markBit 2 r.snd.snd.snd.fst) = true then false
+    else if (!markBit 2 r.snd.fst && markBit 2 r.snd.snd.snd.fst) = true then true else v.bit 2
+EMO_Tables_Bridge_MSat.lean:337:60: error: Application type mismatch: The argument
+  hzy
+has type
+  z ≠ Sym.S neg true false
+but is expected to have type
+  ¬Sym.S neg true false = z
+in the application
+  absurd (Eq.trans hyf (Eq.symm hzf)) hzy
+EMO_Tables_Bridge_MSat.lean:404:29: error(lean.unknownIdentifier): Unknown identifier `hcountMM`
+EMO_Tables_Bridge_MSat.lean:368:18: warning: This simp argument is unused:
+  hmy
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hmw]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge_MSat.lean:368:23: warning: This simp argument is unused:
+  hmw
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hmy]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge_MSat.lean:394:18: warning: This simp argument is unused:
+  hmy
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hmw]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge_MSat.lean:394:23: warning: This simp argument is unused:
+  hmw
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hmy]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge_MSat.lean:403:18: warning: This simp argument is unused:
+  hmy
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hmw]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge_MSat.lean:403:23: warning: This simp argument is unused:
+  hmw
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hmy]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge_MSat.lean:560:11: error: typeclass instance problem is stuck
+  GetElem? (List Sym) ?m.6 Sym (?m.21 i y)
+
+Note: Lean will not try to resolve this typeclass instance problem because the second type argument to `GetElem?` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+EMO_Tables_Bridge_MSat.lean:576:4: error: `simp` made no progress
+EMO_Tables_Bridge_MSat.lean:585:4: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  d ≥ 1
+  0 ≤ a ≤ 3
+where
+ a := ↑b
+ d := ↑(List.countP (markBit b) c.tape)
+EMO_Tables_Bridge_MSat.lean:589:12: error: typeclass instance problem is stuck
+  GetElem? (List Sym) ?m.6 Sym (?m.23 i y)
+
+Note: Lean will not try to resolve this typeclass instance problem because the second type argument to `GetElem?` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+EMO_Tables_Bridge_MSat.lean:600:11: error: typeclass instance problem is stuck
+  GetElem? (List Sym) ?m.6 Sym (?m.23 i y)
+
+Note: Lean will not try to resolve this typeclass instance problem because the second type argument to `GetElem?` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+EMO_Tables_Bridge_MSat.lean:633:10: error(lean.unknownIdentifier): Unknown identifier `symCode_eq`
+EMO_Tables_Bridge_MSat.lean:631:10: error: unsolved goals
+case false
+a b : Sym
+h : ¬a = b
+⊢ ¬symCode a = symCode b
+EMO_Tables_Bridge_MSat.lean:633:22: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [symCode_eq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge_MSat.lean:809:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  symCode r.snd.snd.snd.fst % 2 == 1
+in the target expression
+  (symCode r.snd.snd.snd.fst % 2 != symCode r.snd.fst % 2) = true
+
+r : State × Sym × State × Sym × Move
+hr : r ∈ table
+hk : r.snd.fst.kind = 3
+hv : r.snd.snd.snd.fst.vBit ≠ r.snd.fst.vBit
+h : (!(r.snd.fst.kind == 3 && symCode r.snd.snd.snd.fst % 2 != symCode r.snd.fst % 2) || baseOf r.fst == 17) = true
+hkw : r.snd.snd.snd.fst.kind = 3
+⊢ (symCode r.snd.snd.snd.fst % 2 != symCode r.snd.fst % 2) = true
+EMO_Tables_Bridge_MSat.lean:833:66: warning: This simp argument is unused:
+  h1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge_MSat.lean:833:70: warning: This simp argument is unused:
+  h2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge_MSat.lean:976:13: error: unknown tactic
+EMO_Tables_Bridge_MSat.lean:975:2: error: Missing cases:
+(Nat.succ _), _
+EMO_Tables_Bridge_MSat.lean:976:9: error: unsolved goals
+b : Nat
+hb : b < 20
+x✝ : 0 < 20
+⊢ rowsOfC 0 = rowsExpected 0 ∧ readsOfC 0 = readsExpected 0
+EMO_Tables_Bridge_MSat.lean:1021:20: error: unsolved goals
+case true.false
+b : Nat
+hb : b < 20
+hrows : rowsOfC b = rowsExpected b
+hreads : readsOfC b = readsExpected b
+y : Sym
+a✝ : y ∈ allSyms
+r : State × Sym × State × Sym × Move
+x✝ : r ∈ table
+hp : decide (baseOf r.fst = b) = true
+hq : decide (r.snd.fst = y) = false
+⊢ ¬symCode r.snd.fst = symCode y
+
+case true.true
+b : Nat
+hb : b < 20
+hrows : rowsOfC b = rowsExpected b
+hreads : readsOfC b = readsExpected b
+y : Sym
+a✝ : y ∈ allSyms
+r : State × Sym × State × Sym × Move
+x✝ : r ∈ table
+hp : decide (baseOf r.fst = b) = true
+hq : decide (r.snd.fst = y) = true
+⊢ symCode r.snd.fst = symCode y
+EMO_Tables_Bridge_MSat.lean:1022:52: warning: This simp argument is unused:
+  symCode_beq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [rowCode, baseOfCode_stateCode, beq_nat_decide]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge_MSat.lean:1113:4: error: Application type mismatch: The argument
+  fun r x => rfl
+has type
+  ∀ (r : Row) (x : ?m.593 r), ?m.595 r x = ?m.595 r x
+but is expected to have type
+  ∀ (r : Row),
+    ((!baseOfCode (rowCode r).fst == 3 || kindOf (rowCode r).snd.fst == 1) &&
+                            (!baseOfCode (rowCode r).fst == 13 ||
+                              (kindOf (rowCode r).snd.fst == 4 ||
+                                kindOf (rowCode r).snd.fst == 0 && !betaOf (rowCode r).snd.fst)) &&
+                          (!baseOfCode (rowCode r).fst == 17 ||
+                            (kindOf (rowCode r).snd.fst == 4 || kindOf (rowCode r).snd.fst == 0 ||
+                              kindOf (rowCode r).snd.fst == 3)) &&
+                        (!baseOfCode (rowCode r).fst == 1 ||
+                          (kindOf (rowCode r).snd.fst == 6 || kindOf (rowCode r).snd.fst == 5 ||
+                            kindOf (rowCode r).snd.fst == 2)) &&
+                      (!baseOfCode (rowCode r).fst == 12 ||
+                        (kindOf (rowCode r).snd.fst == 6 || kindOf (rowCode r).snd.fst == 5 ||
+                          kindOf (rowCode r).snd.fst == 2 && !dOf (rowCode r).snd.fst)) &&
+                    (!baseOfCode (rowCode r).fst == 11 ||
+                      (kindOf (rowCode r).snd.fst == 1 || kindOf (rowCode r).snd.fst == 5 ||
+                        kindOf (rowCode r).snd.fst == 2 && !dOf (rowCode r).snd.fst)) &&
+                  (!baseOfCode (rowCode r).fst == 8 ||
+                    kindOf (rowCode r).snd.fst == 0 && !betaOf (rowCode r).snd.fst) &&
+                (!baseOfCode (rowCode r).fst == 15 ||
+                  kindOf (rowCode r).snd.fst == 1 && !alphaOf (rowCode r).snd.fst) &&
+              (!baseOfCode (rowCode r).fst == 2 || kindOf (rowCode r).snd.fst == 2 && dOf (rowCode r).snd.fst) &&
+            (!baseOfCode (rowCode r).fst == 9 || kindOf (rowCode r).snd.fst == 3 && (rowCode r).snd.snd.snd.snd == 2) &&
+          (!(baseOfCode (rowCode r).fst == 13 && kindOf (rowCode r).snd.fst == 4) ||
+            (rowCode r).snd.snd.snd.snd == 1) &&
+        (!(baseOfCode (rowCode r).fst == 17 && kindOf (rowCode r).snd.fst == 4) || (rowCode r).snd.snd.snd.snd == 1)) =
+      ?m.287 r
+in the application
+  table_all_of_code fun r x => rfl
+EMO_Tables_Bridge_MSat.lean:1087:68: error: unsolved goals
+r : State × Sym × State × Sym × Move
+hr : r ∈ table
+⊢ (baseOf r.fst = 3 → r.snd.fst.kind = 1) ∧
+    (baseOf r.fst = 13 → r.snd.fst.kind = 4 ∨ r.snd.fst.kind = 0 ∧ markBit 0 r.snd.fst = false) ∧
+      (baseOf r.fst = 17 → r.snd.fst.kind = 4 ∨ r.snd.fst.kind = 0 ∨ r.snd.fst.kind = 3) ∧
+        (baseOf r.fst = 1 → r.snd.fst.kind = 6 ∨ r.snd.fst.kind = 5 ∨ r.snd.fst.kind = 2) ∧
+          (baseOf r.fst = 12 →
+              r.snd.fst.kind = 6 ∨ r.snd.fst.kind = 5 ∨ r.snd.fst.kind = 2 ∧ markBit 2 r.snd.fst = false) ∧
+            (baseOf r.fst = 11 →
+                r.snd.fst.kind = 1 ∨ r.snd.fst.kind = 5 ∨ r.snd.fst.kind = 2 ∧ markBit 2 r.snd.fst = false) ∧
+              (baseOf r.fst = 8 → r.snd.fst.kind = 0 ∧ markBit 0 r.snd.fst = false) ∧
+                (baseOf r.fst = 15 → r.snd.fst.kind = 1 ∧ markBit 1 r.snd.fst = false) ∧
+                  (baseOf r.fst = 2 → r.snd.fst.kind = 2 ∧ markBit 2 r.snd.fst = true) ∧
+                    (baseOf r.fst = 9 → r.snd.fst.kind = 3 ∧ r.snd.snd.snd.snd = Move.right) ∧
+                      (baseOf r.fst = 13 → r.snd.fst.kind = 4 → r.snd.snd.snd.snd = Move.stay) ∧
+                        (baseOf r.fst = 17 → r.snd.fst.kind = 4 → r.snd.snd.snd.snd = Move.stay)
+EMO_Tables_Bridge_MSat.lean:1752:8: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  c ≥ 0
+  b ≥ 0
+  b - c ≥ 1
+where
+ b := ↑l.length
+ c := ↑(List.filter p l).length
+LEAN_EXIT=1
+WALL_SECONDS=292

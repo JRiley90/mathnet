@@ -1,0 +1,119 @@
+EMO_Tables_Bridge_MSat.lean:376:18: warning: This simp argument is unused:
+  hmy
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hmw]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge_MSat.lean:376:23: warning: This simp argument is unused:
+  hmw
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hmy]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge_MSat.lean:402:18: warning: This simp argument is unused:
+  hmy
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hmw]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge_MSat.lean:402:23: warning: This simp argument is unused:
+  hmw
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hmy]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge_MSat.lean:411:18: warning: This simp argument is unused:
+  hmy
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hmw]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge_MSat.lean:411:23: warning: This simp argument is unused:
+  hmw
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hmy]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge_MSat.lean:417:18: warning: This simp argument is unused:
+  hmy
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hmw]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge_MSat.lean:417:23: warning: This simp argument is unused:
+  hmw
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hmy]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge_MSat.lean:572:4: error: `simp` made no progress
+EMO_Tables_Bridge_MSat.lean:587:4: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  d ≥ 1
+  0 ≤ a ≤ 3
+where
+ a := ↑b
+ d := ↑(countBit b c.tape)
+EMO_Tables_Bridge_MSat.lean:595:4: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  d ≥ 1
+  0 ≤ a ≤ 3
+where
+ a := ↑b
+ d := ↑(List.countP (markBit b) c.tape)
+EMO_Tables_Bridge_MSat.lean:854:66: warning: This simp argument is unused:
+  h1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge_MSat.lean:854:70: warning: This simp argument is unused:
+  h2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge_MSat.lean:1144:9: error: Tactic `cases` failed with a nested error:
+Dependent elimination failed: Failed to solve equation
+  true = Bool.rec (mvCode r.snd.snd.snd.snd == 1) true !(baseOf r.fst == 17 && r.snd.fst.kind == 4)
+at case `Eq.refl`
+EMO_Tables_Bridge_MSat.lean:1762:14: warning: This simp argument is unused:
+  List.filter_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hpa]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge_MSat.lean:1771:14: warning: This simp argument is unused:
+  List.filter_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hpa']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge_MSat.lean:1789:14: warning: This simp argument is unused:
+  List.filter_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hpa]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge_MSat.lean:1795:14: warning: This simp argument is unused:
+  List.filter_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hpa]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+LEAN_EXIT=1
+WALL_SECONDS=297

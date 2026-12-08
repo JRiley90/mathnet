@@ -1,0 +1,124 @@
+EMO_Tables_Bridge_MSat.lean:376:18: warning: This simp argument is unused:
+  hmy
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hmw]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge_MSat.lean:376:23: warning: This simp argument is unused:
+  hmw
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hmy]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge_MSat.lean:402:18: warning: This simp argument is unused:
+  hmy
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hmw]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge_MSat.lean:402:23: warning: This simp argument is unused:
+  hmw
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hmy]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge_MSat.lean:411:18: warning: This simp argument is unused:
+  hmy
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hmw]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge_MSat.lean:411:23: warning: This simp argument is unused:
+  hmw
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hmy]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge_MSat.lean:417:18: warning: This simp argument is unused:
+  hmy
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hmw]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge_MSat.lean:417:23: warning: This simp argument is unused:
+  hmw
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hmy]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge_MSat.lean:568:15: error: unexpected identifier; expected ','
+EMO_Tables_Bridge_MSat.lean:594:4: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  d ≥ 1
+  0 ≤ a ≤ 3
+where
+ a := ↑b
+ d := ↑(List.countP (markBit b) c.tape)
+EMO_Tables_Bridge_MSat.lean:598:16: error: unexpected identifier; expected ','
+EMO_Tables_Bridge_MSat.lean:609:15: error: unexpected identifier; expected ','
+EMO_Tables_Bridge_MSat.lean:853:66: warning: This simp argument is unused:
+  h1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge_MSat.lean:853:70: warning: This simp argument is unused:
+  h2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge_MSat.lean:998:14: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+EMO_Tables_Bridge_MSat.lean:1045:16: error: typeclass instance problem is stuck
+  Decidable ?m.188
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `Decidable` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+EMO_Tables_Bridge_MSat.lean:1043:52: warning: This simp argument is unused:
+  symCode_beq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [rowCode, baseOfCode_stateCode, beq_nat_decide]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge_MSat.lean:1136:9: error: Tactic `cases` failed with a nested error:
+Dependent elimination failed: Failed to solve equation
+  true = Bool.rec (mvCode r.snd.snd.snd.snd == 1) true !(baseOf r.fst == 17 && r.snd.fst.kind == 4)
+at case `Eq.refl`
+EMO_Tables_Bridge_MSat.lean:1755:14: warning: This simp argument is unused:
+  List.filter_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hpa]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge_MSat.lean:1764:14: warning: This simp argument is unused:
+  List.filter_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hpa']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EMO_Tables_Bridge_MSat.lean:1786:8: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  c ≥ 0
+  b ≥ 0
+  b - c ≥ 1
+where
+ b := ↑l.length
+ c := ↑(List.filter p l).length
+LEAN_EXIT=1
+WALL_SECONDS=300
