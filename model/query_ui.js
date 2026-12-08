@@ -8,6 +8,16 @@ function askData() {
     targetQueue: TARGET_QUEUE };
 }
 
+/* Theme Increment: verified starter queries offered under
+ * a refusal (spec (d)4) — each is one of the shipped
+ * ask-examples, so every starter is guaranteed answerable
+ * from the recorded graph. */
+var ASK_STARTERS = [
+  "Explain Cantor's Theorem at level 1",
+  "What does the Fundamental Theorem of Arithmetic depend on?",
+  "Which theorems are most foundational?"
+];
+
 function renderAnswer(ans) {
   var box = document.getElementById('ask-answer');
   if (!box) return;
@@ -15,6 +25,16 @@ function renderAnswer(ans) {
   ans.lines.forEach(function (l) {
     html += '<p>' + escHTML(l) + '</p>';
   });
+  if (ans.kind === 'refusal') {
+    /* The refusal text above stays verbatim (query_engine);
+       starters show what MATHNET can answer. */
+    html = '<div class="ask-refusal">' + html +
+      '<div class="ask-starters">' + ASK_STARTERS.map(
+        function (q) {
+          return '<button data-ask-starter="' + escHTML(q) +
+            '">' + escHTML(q) + '</button>';
+        }).join("") + '</div></div>';
+  }
   if (ans.links && ans.links.length) {
     html += '<div class="chips">' + ans.links.map(function (l) {
       return '<button class="chip" data-ask-goto="' + l.id + '">' +
@@ -26,6 +46,13 @@ function renderAnswer(ans) {
       ans.citations.map(escHTML).join(", ") + '</p>';
   }
   box.innerHTML = html;
+  box.querySelectorAll('[data-ask-starter]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var input = document.getElementById('ask-input');
+      if (input) input.value = b.getAttribute('data-ask-starter');
+      askSubmit(b.getAttribute('data-ask-starter'));
+    });
+  });
   box.querySelectorAll('[data-ask-goto]').forEach(function (b) {
     b.addEventListener('click', function () {
       openDetail(b.getAttribute('data-ask-goto'), 'graph');

@@ -218,7 +218,7 @@ _HERE = Path(__file__).resolve().parent
 # root and died with "cannot read html/model". The defaults are now
 # resolved from this file's own location, so the suite works from
 # ANY working directory.
-HTML = sys.argv[1] if len(sys.argv) > 1 else str(_HERE / "generated-prototype-v27.html")
+HTML = sys.argv[1] if len(sys.argv) > 1 else str(_HERE / "generated-prototype-v28.html")
 MODEL = sys.argv[2] if len(sys.argv) > 2 else str(_HERE / "mathnet-model-v1.json")
 
 DIM_LABELS = [
@@ -470,7 +470,7 @@ try:
     # --- R5: back-nav + scroll-restoration CODE present (code-presence only) ---
     needles = [
         "var detailOrigin = 'explore';",
-        "function openDetail(id, origin) {",
+        "function openDetail(id, origin, level) {",
         "detailOrigin = origin || 'explore';",
         "showView(detailOrigin)",
         "backFromDetail",
@@ -2574,10 +2574,13 @@ try:
             if _fg in _vars24 and _ratio24(_vars24[_fg], _bgc) < 4.5:
                 r24_ok = False
                 r24_detail.append(f"{_fg} chip contrast < 4.5")
-        if "#F1F5F9" not in html or "#1E293B" not in html:
+        # Theme Increment: code wells read --code-ink on
+        # --code-bg in both themes (spec tokens).
+        if "--code-bg" not in _vars24 or "--code-ink" not in _vars24:
             r24_ok = False
-            r24_detail.append("light code colours absent")
-        elif _ratio24("#1E293B", "#F1F5F9") < 4.5:
+            r24_detail.append("light code tokens absent")
+        elif _ratio24(_vars24["--code-ink"],
+                      _vars24["--code-bg"]) < 4.5:
             r24_ok = False
             r24_detail.append("code block contrast < 4.5")
     for _frag in ('id="theme-toggle"', "mathnet-theme",
@@ -2597,19 +2600,30 @@ try:
         return "#%02X%02X%02X" % tuple(
             round(alpha * x + (1 - alpha) * y)
             for x, y in zip(f, b))
-    _dm24 = re.search(r":root\{(.*?)\}", html, re.S)
-    _dvars24 = dict(re.findall(r"(--[\w-]+):\s*(#[0-9A-Fa-f]{6})",
-                               _dm24.group(1))) if _dm24 else {}
-    _lvars24 = {}
-    if _lm24:
-        _lvars24 = dict(re.findall(r"(--[\w-]+):\s*(#[0-9A-Fa-f]{6})",
-                                   _lm24.group(1)))
+    # Theme Increment: the shipped :root is the template
+    # block PLUS the Observatory token block in cycle20.css
+    # (embedded later, wins ties) — merge every :root block
+    # in document order so contrast recomputes the values
+    # the browser actually resolves.
+    def _merge_vars24(blocks):
+        merged = {}
+        for _b in blocks:
+            merged.update(re.findall(
+                r"(--[\w-]+):\s*(#[0-9A-Fa-f]{6})", _b))
+        return merged
+    _dvars24 = _merge_vars24(re.findall(r":root\{(.*?)\}",
+                                        html, re.S))
+    _lvars24 = _merge_vars24(re.findall(
+        r'\[data-theme="light"\]\{(.*?)\}', html, re.S))
     def _rule_color24(pattern):
         # (?<![-\w]) keeps border-color: from posing as color:.
-        mm = re.search(pattern +
-                       r"\{[^}]*?(?<![-\w])color:\s*([^;}]+)",
-                       html)
-        return mm.group(1).strip() if mm else None
+        # Last match wins: cycle20.css is embedded after the
+        # template stylesheet, so its overrides are the
+        # colours the browser resolves.
+        mms = re.findall(pattern +
+                         r"\{[^}]*?(?<![-\w])color:\s*([^;}]+)",
+                         html)
+        return mms[-1].strip() if mms else None
     def _resolve24(val, varmap):
         if val is None:
             return None
@@ -2642,10 +2656,11 @@ try:
         # Light badge/chip backgrounds are translucent cyan
         # over the surface beneath; check the composite over
         # both panel and page background (worst case wins).
-        _lbadge_bgs = [_comp24("#0E7490", 0.07, _lpanel),
-                       _comp24("#0E7490", 0.07, _lbg)]
-        _lchip_bgs = [_comp24("#0E7490", 0.05, _lpanel),
-                      _comp24("#0E7490", 0.05, _lbg)]
+        _lcyan24 = _lvars24.get("--cyan", "#096573")
+        _lbadge_bgs = [_comp24(_lcyan24, 0.08, _lpanel),
+                       _comp24(_lcyan24, 0.08, _lbg)]
+        _lchip_bgs = [_comp24(_lcyan24, 0.08, _lpanel),
+                      _comp24(_lcyan24, 0.08, _lbg)]
         _badges24 = [
             ("badge base", r"\.badge"),
             ("badge human (HUMAN-DISCOVERED)", r"\.badge\.human"),
@@ -2740,28 +2755,92 @@ try:
         # the submit box, page bg elsewhere. Both themes.
         _btn_draw24 = _rule_color24(r"\.btn")
         _btn_bg_ok24 = bool(re.search(
-            r"\.btn\{[^}]*?background:\s*"
-            r"rgba\(56,225,232,\.08\)", html))
+            r"\.btn\{[^}]*?background:\s*var\(--cyan-soft\)",
+            html))
         if not _btn_bg_ok24:
             r24_ok = False
             r24_detail.append(
-                ".btn rgba background literal absent — "
+                ".btn var(--cyan-soft) background absent — "
                 "contrast pair unresolvable")
         else:
-            for _alpha24, _atag24 in ((0.08, "base"),
-                                      (0.14, "hover")):
+            for _alpha24, _atag24 in ((0.09, "base"),
+                                      (0.16, "hover")):
                 if not _pair24(
                         f".btn {_atag24} dark",
                         _resolve24(_btn_draw24, _dvars24),
-                        [_comp24("#38E1E8", _alpha24, _dpanel),
-                         _comp24("#38E1E8", _alpha24, _dbg)]):
+                        [_comp24(_dvars24.get("--cyan", "#38E8F0"),
+                                 _alpha24, _dpanel),
+                         _comp24(_dvars24.get("--cyan", "#38E8F0"),
+                                 _alpha24, _dbg)]):
                     r24_ok = False
+            for _alpha24, _atag24 in ((0.08, "base"),
+                                      (0.14, "hover")):
                 if not _pair24(
                         f".btn {_atag24} light",
                         _resolve24(_btn_draw24, _lvars24),
-                        [_comp24("#38E1E8", _alpha24, _lpanel),
-                         _comp24("#38E1E8", _alpha24, _lbg)]):
+                        [_comp24(_lcyan24, _alpha24, _lpanel),
+                         _comp24(_lcyan24, _alpha24, _lbg)]):
                     r24_ok = False
+        # Theme Increment pairs: every new text surface in
+        # both themes (wow strip, progress, empty states,
+        # refusal, statement callouts, status telemetry).
+        _dstage = _dvars24.get("--stage-bg", "#020606")
+        _lstage = _lvars24.get("--stage-bg", "#EDF2F0")
+        for _label, _fgvar, _dbgs, _lbgs in [
+                ("ink on stage", "--ink", [_dstage], [_lstage]),
+                ("ink-dim on stage", "--ink-dim",
+                 [_dstage], [_lstage]),
+                ("silver on stage", "--silver",
+                 [_dstage], [_lstage]),
+                ("cyan telemetry on bg-elev", "--cyan",
+                 [_dvars24.get("--bg-elev", "#050D0C")],
+                 [_lvars24.get("--bg-elev", "#FFFFFF")]),
+                ("phosphor on panel", "--phosphor",
+                 [_dpanel, _dpanel2, _dbg], [_lpanel, _lpanel2, _lbg]),
+                ("amber on panel", "--amber",
+                 [_dpanel, _dpanel2], [_lpanel, _lpanel2]),
+                ("red on panel", "--red",
+                 [_dpanel, _dpanel2], [_lpanel, _lpanel2]),
+                ("human-ink on panel", "--human-ink",
+                 [_dpanel], [_lpanel]),
+                ("code-ink on code-bg", "--code-ink",
+                 [_dvars24.get("--code-bg", "#040B0A")],
+                 [_lvars24.get("--code-bg", "#EDF3F1")]),
+                ("teal label on panel", "--teal",
+                 [_dpanel, _dpanel2], [_lpanel, _lpanel2])]:
+            if not _pair24(_label + " dark",
+                           _dvars24.get(_fgvar), _dbgs):
+                r24_ok = False
+            if not _pair24(_label + " light",
+                           _lvars24.get(_fgvar), _lbgs):
+                r24_ok = False
+        for _label, _sel, _dbgs, _lbgs in [
+                ("wow-chip text", r"\.wow-chip",
+                 [_dpanel2], [_lpanel2]),
+                ("wow-label", r"\.wow-label",
+                 [_dpanel], [_lpanel]),
+                ("progress pill", r"\.progress-pill",
+                 [_dbg], [_lbg]),
+                ("graph-empty text", r"\.graph-empty",
+                 [_dpanel], [_lpanel]),
+                ("ask-starter", r"\.ask-starters button",
+                 [_dpanel2], [_lpanel2]),
+                ("reset-prefs", r"\.reset-prefs",
+                 [_dbg], [_lbg]),
+                ("math-statement", r"\.math-statement",
+                 [_dvars24.get("--code-bg", "#040B0A")],
+                 [_lvars24.get("--code-bg", "#EDF3F1")])]:
+            _draw = _rule_color24(_sel)
+            if not _pair24(_label + " dark",
+                           _resolve24(_draw, _dvars24), _dbgs):
+                r24_ok = False
+            _lraw = _rule_color24(
+                r'\[data-theme="light"\] ' + _sel)
+            if not _pair24(_label + " light",
+                           _resolve24(
+                               _lraw if _lraw is not None
+                               else _draw, _lvars24), _lbgs):
+                r24_ok = False
     check("R24 light-mode WCAG AA contrast + toggle persistence",
           r24_ok, "; ".join(r24_detail[:6])
           if r24_detail else "all light pairs >= 4.5")
@@ -4128,6 +4207,11 @@ try:
                 r32_detail.append(
                     f".banzai-avatar rule[{_idx32}] carries "
                     "background-color (plate)")
+            if _idx32 > 0 and re.search(
+                    r"(?<![-\w])background\s*:", _rule32):
+                r32_detail.append(
+                    f".banzai-avatar rule[{_idx32}] uses background: "
+                    "shorthand (wipes base background-image)")
         _base32 = _rules32[0]
         if "background-size:contain" not in _base32:
             r32_detail.append(
@@ -4149,6 +4233,261 @@ try:
         "the transparent cut-out (no white box, no plate)",
     )
 
+
+    # --- R34: Theme Increment integrity (Cycle 24, Gemini
+    # "Verified Matrix Observatory" spec Rank 4) ---
+    # Token pins (merged :root / light blocks, cascade order),
+    # single-file offline (no CDN), reduced-motion in CSS +
+    # JS, pre-baked halo stamps (no ctx.shadowBlur), semantic
+    # colour invariants, NODES micro-arc data vs PROOFS/model,
+    # wow strip / prefs / empty-state wiring, Node-tested
+    # pure paint decisions, and the layout cache pinned
+    # byte-identical to Increment 4 (theme is paint-only;
+    # R13/R16 verify hard=0 geometry on top of this pin).
+    r34_detail = []
+    def _merge34(blocks):
+        merged = {}
+        for _b in blocks:
+            merged.update(re.findall(
+                r"(--[\w-]+):\s*(#[0-9A-Fa-f]{6})", _b))
+        return merged
+    _d34 = _merge34(re.findall(r":root\{(.*?)\}", html, re.S))
+    _l34 = _merge34(re.findall(
+        r'\[data-theme="light"\]\{(.*?)\}', html, re.S))
+    _pins34 = [
+        ("dark", _d34, {"--bg": "#030807", "--panel": "#071110",
+                        "--panel2": "#0C1A19",
+                        "--stage-bg": "#020606",
+                        "--cyan": "#38E8F0",
+                        "--phosphor": "#34F59A",
+                        "--amber": "#F2C15A", "--red": "#FF7B7B",
+                        "--silver": "#A9BEC4", "--ink": "#E6F4F1",
+                        "--code-bg": "#040B0A"}),
+        ("light", _l34, {"--bg": "#F4F7F6", "--panel": "#FFFFFF",
+                         "--panel2": "#EAF0EE",
+                         "--stage-bg": "#EDF2F0",
+                         "--cyan": "#096573",
+                         "--phosphor": "#0E6F45",
+                         "--amber": "#8F4700", "--red": "#A61B1B",
+                         "--silver": "#425464", "--ink": "#0B1A18",
+                         "--code-bg": "#EDF3F1"}),
+    ]
+    for _tname, _tvars, _tpins in _pins34:
+        for _k, _want in sorted(_tpins.items()):
+            _got = (_tvars.get(_k) or "").upper()
+            if _got != _want:
+                r34_detail.append(
+                    f"{_tname} token {_k}={_got or 'absent'} "
+                    f"!= {_want}")
+    for _frag in ('<link href="http', "<script src=",
+                  "fonts.googleapis", "url(http", "@import"):
+        if _frag in html:
+            r34_detail.append(f"external resource {_frag!r} present")
+    if re.search(r"<link\b[^>]*\bhref=[\"']https?:", html, re.I):
+        r34_detail.append("external <link href=http...> present")
+    if "prefers-reduced-motion:reduce" not in html:
+        r34_detail.append("reduced-motion CSS guard absent")
+    if "prefers-reduced-motion: reduce" not in html:
+        r34_detail.append("reduced-motion JS check absent")
+    if "ctx.shadowBlur" in html:
+        r34_detail.append("ctx.shadowBlur in draw path (60fps)")
+    if "drawImage(getHaloStamp" not in html:
+        r34_detail.append("pre-baked halo stamp not used")
+    if "drop-shadow(0 4px 10px" not in html:
+        r34_detail.append("Banzai drop-shadow cut-out rule absent")
+    for _frag, _label in [
+            ("challenged ? th.amber", "amber challenge nodes"),
+            (".lab-card{border-left:3px solid var(--amber)}",
+             "Lab amber spine"),
+            (".card.challenged{border-left-color:var(--amber)}",
+             "challenged card amber spine"),
+            ("evidenceArcSegments", "micro-arc painter"),
+            ("paintStep0", "Step 0 atmosphere"),
+            ('id="toggle-atmosphere"', "atmosphere toggle"),
+            ('id="wow-strip"', "wow strip"),
+            ('id="wow-landmark"', "wow landmark chip"),
+            ("setKnockout('bezout')", "wow knockout chip"),
+            ("openDetail('sqrt2', 'journey', 0)",
+             "wow beginner chip"),
+            ('id="graph-empty"', "graph empty state"),
+            ('id="reset-prefs"', "prefs reset"),
+            ('id="explore-progress"', "explore progress pill"),
+            ('id="journey-progress"', "journey progress pill"),
+            ("mathnet_prefs_v1", "prefs storage key"),
+            (".ev-pip.lean", "pip lean style"),
+            ("live-dot", "telemetry live dot"),
+            ("ask-chevron", "ask chevron")]:
+        if _frag not in html:
+            r34_detail.append(f"{_label} absent ({_frag!r})")
+    # Layout cache pinned: theme is paint-only.
+    import hashlib as _hl34
+    _lc34 = _HERE / "layout-cache.json"
+    _lc_sha34 = (_hl34.sha256(_lc34.read_bytes()).hexdigest()
+                 if _lc34.exists() else "absent")
+    if _lc_sha34 != ("a8f55ddda6219943fefeb28ad3446dc0f5b128c673"
+                     "b8c41f5a057cbfcae1cfd0"):
+        r34_detail.append(
+            f"layout-cache.json changed ({_lc_sha34[:12]}…) — "
+            "theme increment must not move geometry")
+    # NODES micro-arc data vs PROOFS layers + model community.
+    _nodes34 = extract_js_array(html, "NODES")
+    _proofs34 = {p.get("id"): p for p in proofs
+                 if isinstance(p, dict)}
+    _community34 = {
+        t["legacy_id"] for t in model["theorems"]
+        if any(f.get("verification_basis")
+               == "community_certification"
+               and any(pp["id"] == f["proof_id"]
+                       and pp["theorem_id"] == t["id"]
+                       for pp in model["proofs"])
+               for f in model["formal_proofs"])}
+    if not isinstance(_nodes34, dict):
+        r34_detail.append("NODES unparseable for micro-arc check")
+    else:
+        for _lid, _node in sorted(_nodes34.items()):
+            if not isinstance(_node, dict) or \
+                    _node.get("kind") != "theorem":
+                continue
+            _p34 = _proofs34.get(_lid)
+            if _p34 is None:
+                r34_detail.append(f"NODES {_lid} has no PROOFS entry")
+                continue
+            _want_layers = {
+                _k: (_p34.get("layers", {}).get(_k, {})
+                     .get("status", "absent"))
+                for _k in ("L1", "L2", "L3", "L4", "L5", "L6")}
+            if _node.get("layers") != _want_layers:
+                r34_detail.append(
+                    f"NODES {_lid} layers != PROOFS layers")
+            if bool(_node.get("community")) != \
+                    (_lid in _community34):
+                r34_detail.append(
+                    f"NODES {_lid} community flag != model")
+    # Node: pure paint decisions + prefs + pips + starters.
+    import shutil as _sh34
+    import subprocess as _sp34
+    import tempfile as _tf34
+    _node34 = _sh34.which("node")
+    if not _node34:
+        r34_detail.append("node not on PATH for R34 checks")
+    else:
+        _tq34 = extract_js_array(html, "TARGET_QUEUE") or []
+        _data34 = {"proofs": proofs, "edges": edges,
+                   "concepts": concepts, "targetQueue": _tq34}
+        _js34 = (
+            "const G=require(process.argv[2]);"
+            "const P=require(process.argv[3]);"
+            "const D=require(process.argv[4]);"
+            "const Q=require(process.argv[5]);"
+            "const data=require(process.argv[6]);"
+            "const fails=[];"
+            "if(G.CANVAS_THEME.dark.cyan!=='#38E8F0')"
+            "fails.push('canvas dark cyan');"
+            "if(G.CANVAS_THEME.light.cyan!=='#096573')"
+            "fails.push('canvas light cyan');"
+            "if(G.CANVAS_THEME.dark.phosphor!=='#34F59A')"
+            "fails.push('canvas dark phosphor');"
+            "const wantSym=['\u2200','\u2203','\u22A2','\u220E',"
+            "'\u03B6','\u03C0','\u2211','\u220F','\u2208',"
+            "'\u2115','\u2124','\u211A','\u211D','\u2102',"
+            "'\u2192','\u2194','\u221A','\u221E','\u2264',"
+            "'\u2261','\u039B','\u03B8','\u03C8','\u03C6'];"
+            "if(JSON.stringify(G.RAIN_SYMBOLS)!==JSON.stringify(wantSym))"
+            "fails.push('rain symbols != glossary set');"
+            "const seg=G.evidenceArcSegments({L1:'present',"
+            "L2:'present',L3:'present',L4:'absent',L5:'present',"
+            "L6:'present'},'ESTABLISHED');"
+            "if(seg.map(x=>x.state).join(',')!=='on,on,lean,off,on,on')"
+            "fails.push('arc segments established');"
+            "const seg2=G.evidenceArcSegments({L1:'present',"
+            "L2:'present',L3:'present',L4:'present',"
+            "L5:'not_applicable',L6:'present'},'UNDER_CHALLENGE');"
+            "if(seg2.map(x=>x.state).join(',')!=='warn,warn,warn,warn,na,warn')"
+            "fails.push('arc segments challenged');"
+            "const base={atmosphere:true,reducedMotion:false,"
+            "hidden:false,defer:false,revealActive:false};"
+            "if(!G.atmoShouldRun(base))fails.push('atmo base');"
+            "if(G.atmoShouldRun({...base,hidden:true}))"
+            "fails.push('atmo hidden');"
+            "if(G.atmoShouldRun({...base,defer:true}))"
+            "fails.push('atmo defer');"
+            "if(G.atmoShouldRun({...base,reducedMotion:true}))"
+            "fails.push('atmo reduced-motion');"
+            "if(G.atmoShouldRun({...base,atmosphere:false}))"
+            "fails.push('atmo off');"
+            "if(!G.atmoShouldRun({...base,atmosphere:false,"
+            "revealActive:true}))fails.push('atmo reveal');"
+            "if(Math.abs(G.pulsePhase(1000,0)-0.35)>1e-9)"
+            "fails.push('pulse phase');"
+            "if(G.revealAlpha(100,200)!==1||G.revealAlpha(300,200)!==0.15)"
+            "fails.push('reveal alpha');"
+            "const rc=G.rainColumn(3,5000,800);"
+            "if(rc.speed<10||rc.speed>20)fails.push('rain speed');"
+            "const sp=P.sanitizePrefs({defaultLevel:9,"
+            "visitedIds:['a','a',7,'b'],collapsedFields:'x',"
+            "theme:'blue'});"
+            "if(sp.defaultLevel!==2)fails.push('prefs level clamp');"
+            "if(JSON.stringify(sp.visitedIds)!=='[\"a\",\"b\"]')"
+            "fails.push('prefs visited dedupe');"
+            "if(sp.theme!==null)fails.push('prefs theme sanitize');"
+            "if(P.sanitizePrefs(null).atmosphere!==true)"
+            "fails.push('prefs defaults');"
+            "const mp=P.mergePrefs({visitedIds:['x']},"
+            "{defaultLevel:0,evil:1});"
+            "if(mp.defaultLevel!==0||mp.visitedIds[0]!=='x'||mp.evil)"
+            "fails.push('prefs merge');"
+            "const pips=D.evPipsHTML({strength:75,depth:5,"
+            "gate:'ESTABLISHED',layers:{L1:{status:'present'},"
+            "L2:{status:'present'},L3:{status:'present'},"
+            "L4:{status:'absent'},L5:{status:'present'},"
+            "L6:{status:'present'}}});"
+            "if((pips.match(/ev-pip lean/g)||[]).length!==1)"
+            "fails.push('pips lean count');"
+            "if((pips.match(/ev-pip on/g)||[]).length!==4)"
+            "fails.push('pips on count');"
+            "const pips2=D.evPipsHTML({strength:50,depth:3,"
+            "gate:'UNDER_CHALLENGE',layers:{L1:{status:'present'},"
+            "L2:{status:'present'},L3:{status:'present'},"
+            "L4:{status:'absent'},L5:{status:'not_applicable'},"
+            "L6:{status:'present'}}});"
+            "if((pips2.match(/ev-pip warn/g)||[]).length!==4)"
+            "fails.push('pips warn count');"
+            "if((pips2.match(/ev-pip na/g)||[]).length!==1)"
+            "fails.push('pips na count');"
+            "['Explain Cantor\\'s Theorem at level 1',"
+            "'What does the Fundamental Theorem of Arithmetic depend on?',"
+            "'Which theorems are most foundational?'].forEach(q=>{"
+            "const a=Q.answerQuery(data,q);"
+            "if(!a||a.kind==='refusal')fails.push('starter refused: '+q);});"
+            "console.log(JSON.stringify(fails));")
+        try:
+            with _tf34.TemporaryDirectory() as _td34:
+                _jp34 = Path(_td34) / "r34.js"
+                _jp34.write_text(_js34, encoding="utf-8")
+                _dp34 = Path(_td34) / "data.json"
+                _dp34.write_text(json.dumps(_data34),
+                                 encoding="utf-8")
+                _r34 = _sp34.run(
+                    [_node34, str(_jp34),
+                     str(_HERE / "graph_v2.js"),
+                     str(_HERE / "prefs_v28.js"),
+                     str(_HERE / "detail_v20.js"),
+                     str(_HERE / "query_engine.js"),
+                     str(_dp34)],
+                    capture_output=True, text=True)
+            if _r34.returncode != 0:
+                r34_detail.append("node R34 checks failed: "
+                                  + _r34.stderr[-300:])
+            else:
+                for _f34 in json.loads(_r34.stdout):
+                    r34_detail.append(_f34)
+        except Exception as _e34:
+            r34_detail.append(f"R34 harness error: {_e34}")
+    check("R34 Theme Increment integrity (Cycle 24 Theme)",
+          not r34_detail,
+          "; ".join(r34_detail[:6]) if r34_detail else
+          "Observatory tokens pinned, offline, reduced-motion, "
+          "micro-arcs/orbits from model data, layout untouched")
 
 except Exception as exc:  # the suite fails with a named check, never crashes
     import traceback as _tb

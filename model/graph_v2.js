@@ -630,6 +630,103 @@ function chainPillFields(pills, chainIdSet){
   return out.sort();
 }
 
+/* ---- Theme Increment (Cycle 24, Gemini "Verified Matrix
+   Observatory" spec Rank 2): canvas palette + pure paint
+   decisions. CANVAS_THEME hex/rgba values are the spec's
+   Rank 2 constants verbatim; theme() below still reads the
+   CSS tokens for the semantic colours so CSS and canvas can
+   never drift apart. Pure helpers are Node-tested in R34. */
+var CANVAS_THEME = {
+  dark: {
+    bg: "#020606", bgCenter: "#051412",
+    gridMinor: "rgba(52,245,154,0.035)",
+    gridMajor: "rgba(52,245,154,0.075)",
+    rainGlyph: "rgba(52,245,154,0.048)",
+    rainHead: "rgba(56,232,240,0.095)",
+    cyan: "#38E8F0", cyanFill: "#041315",
+    cyanHalo: "rgba(56,232,240,0.22)",
+    phosphor: "#34F59A", silver: "#A9BEC4",
+    silverFill: "#0A1518",
+    amber: "#F2C15A", amberHalo: "rgba(242,193,90,0.24)",
+    red: "#FF7B7B", ink: "#E6F4F1", inkDim: "#9AB8B2",
+    desc: "#7FB2E5",
+    edgeThm: "rgba(56,232,240,0.62)",
+    edgeCon: "rgba(169,190,196,0.30)",
+    edgeBundle: "rgba(56,232,240,0.35)",
+    labelHalo: "#020606"
+  },
+  light: {
+    bg: "#EDF2F0", bgCenter: "#F5F9F7",
+    gridMinor: "rgba(14,111,69,0.04)",
+    gridMajor: "rgba(14,111,69,0.08)",
+    rainGlyph: "rgba(14,111,69,0.035)",
+    rainHead: "rgba(9,101,115,0.07)",
+    cyan: "#096573", cyanFill: "#FFFFFF",
+    cyanHalo: "rgba(9,101,115,0.14)",
+    phosphor: "#0E6F45", silver: "#425464",
+    silverFill: "#F8FAF9",
+    amber: "#8F4700", amberHalo: "rgba(143,71,0,0.16)",
+    red: "#A61B1B", ink: "#0B1A18", inkDim: "#2B423E",
+    desc: "#2F5D8A",
+    edgeThm: "rgba(9,101,115,0.62)",
+    edgeCon: "rgba(66,84,100,0.30)",
+    edgeBundle: "rgba(9,101,115,0.35)",
+    labelHalo: "#EDF2F0"
+  }
+};
+/* Proof-symbol rain alphabet: ONLY symbols from MATHNET's
+   own glossary (spec (c)1) — no decorative gibberish. */
+var RAIN_SYMBOLS = ["\u2200","\u2203","\u22A2","\u220E","\u03B6",
+  "\u03C0","\u2211","\u220F","\u2208","\u2115","\u2124","\u211A",
+  "\u211D","\u2102","\u2192","\u2194","\u221A","\u221E","\u2264",
+  "\u2261","\u039B","\u03B8","\u03C8","\u03C6"];
+/* 6-layer evidence micro-arc states for one theorem node.
+   layers: {L1..L6: "present"|"absent"|"not_applicable"}.
+   L3 present paints phosphor (Lean PASS); other present
+   layers paint cyan; an UNDER_CHALLENGE gate paints every
+   present segment amber; not_applicable paints a dashed
+   silver segment; absent leaves the faint track only. */
+function evidenceArcSegments(layers, gate){
+  var keys = ["L1","L2","L3","L4","L5","L6"];
+  return keys.map(function(k){
+    var st = layers ? layers[k] : "absent";
+    if (st === "not_applicable") return { key: k, state: "na" };
+    if (st !== "present") return { key: k, state: "off" };
+    if (gate === "UNDER_CHALLENGE") return { key: k, state: "warn" };
+    return { key: k, state: k === "L3" ? "lean" : "on" };
+  });
+}
+/* Atmosphere loop gate (Cycle 22 zero-spin contract): the
+   rain/pulse/reveal rAF loop runs only while the document
+   is visible, the stage can paint, reduced-motion is off,
+   and either Atmosphere is on or the one-shot reveal is
+   active. Pure so R34 pins every stop condition. */
+function atmoShouldRun(s){
+  if (!s || s.hidden || s.defer || s.reducedMotion) return false;
+  return !!(s.atmosphere || s.revealActive);
+}
+/* Deduction pulse phase: 0.35 cycles/sec, seeded per edge
+   so beads do not march in lockstep. */
+function pulsePhase(nowMs, seed){
+  var ph = (nowMs / 1000) * 0.35 + (seed || 0);
+  return ph - Math.floor(ph);
+}
+/* First-visit scanline reveal: nodes at or above the scan
+   line are locked on; below it they sit dimmed. */
+function revealAlpha(screenY, scanY){
+  return screenY <= scanY ? 1 : 0.15;
+}
+/* Deterministic rain column parameters (seeded, stateless:
+   the head position derives from the clock, so any draw()
+   renders the correct frame with no accumulated state). */
+function rainColumn(c, nowMs, stageH){
+  var seed = (c * 2654435761) % 1000 / 1000;
+  var speed = 10 + seed * 10; /* 10-20 px/s */
+  var span = stageH + 180;
+  var headY = ((nowMs / 1000) * speed + seed * 997) % span - 90;
+  return { seed: seed, speed: speed, headY: headY };
+}
+
 /* Bounding box of everything drawn (drawn node centres + pill
    rects), expanded by `pad`. With nothing collapsed this is
    exactly visibleBox(). Null when nothing is drawn. */
@@ -834,7 +931,11 @@ var PURE = { bezierPoint: bezierPoint, bezierDistance: bezierDistance,
   isConceptNode: isConceptNode, bundleIsConcept: bundleIsConcept,
   conceptEdgeAlpha: conceptEdgeAlpha,
   withoutConcepts: withoutConcepts,
-  drawnSetWithoutConcepts: drawnSetWithoutConcepts };
+  drawnSetWithoutConcepts: drawnSetWithoutConcepts,
+  CANVAS_THEME: CANVAS_THEME, RAIN_SYMBOLS: RAIN_SYMBOLS,
+  evidenceArcSegments: evidenceArcSegments,
+  atmoShouldRun: atmoShouldRun, pulsePhase: pulsePhase,
+  revealAlpha: revealAlpha, rainColumn: rainColumn };
 if (typeof module !== 'undefined' && module.exports){
   module.exports = PURE;
   return; /* Node: pure functions only, no DOM wiring */
@@ -960,13 +1061,186 @@ function theme(){
     var val = cs.getPropertyValue(name);
     return (val && val.trim()) ? val.trim() : fallback;
   }
-  return { cyan: v('--cyan', '#22d3ee'), silver: v('--silver', '#c0c8d4'),
-           amber: v('--amber', '#e8c476'),
-           red: v('--red', '#e88a8a'),
-           ink: v('--ink', '#e8edf4'), bg: v('--stage-bg', '#0b1220'),
-           line: v('--line', '#3a4a63'), desc: v('--desc', '#7fb2e5'),
-           muted: v('--muted', '#8fa3bf') };
+  /* Theme Increment: semantic colours still read the CSS
+     tokens (single source of truth); atmosphere-only values
+     (grid, rain, fills, descendant tint) come from the
+     spec's CANVAS_THEME constants for the active theme. */
+  var name = document.documentElement.getAttribute('data-theme')
+    === 'light' ? 'light' : 'dark';
+  var ct = CANVAS_THEME[name];
+  return { name: name, ct: ct,
+           cyan: v('--cyan', ct.cyan), silver: v('--silver', ct.silver),
+           amber: v('--amber', ct.amber),
+           red: v('--red', ct.red),
+           phosphor: v('--phosphor', ct.phosphor),
+           ink: v('--ink', ct.ink), bg: v('--stage-bg', ct.bg),
+           line: v('--line', '#3a4a63'), desc: ct.desc,
+           muted: v('--ink-dim', ct.inkDim) };
 }
+
+/* ---- Theme Increment atmosphere machinery ----
+   Paint Step 0 (vignette + proof-symbol rain in screen
+   space, coordinate grid tile in world space) sits strictly
+   behind edges/nodes/labels. The rAF loop obeys the Cycle
+   22 zero-spin contract via atmoShouldRun(): it stops the
+   moment the document hides, the stage defers (0x0), the
+   Atmosphere toggle goes off, or reduced-motion applies.
+   No shadow-blur anywhere: node halos are pre-baked
+   offscreen stamps, the grid is a cached 200px tile. */
+var atmosphereOn = true;
+var atmoRaf = null;
+var revealState = { active: false, t0: 0, t: 1 };
+var _gridTileCache = {};
+var _vignetteCache = { key: "", grad: null };
+var _haloStamps = {};
+
+function hexToRgba(hex, a){
+  var h = String(hex || "").replace("#", "");
+  if (h.length !== 6) return "rgba(56,232,240," + a + ")";
+  return "rgba(" + parseInt(h.slice(0, 2), 16) + "," +
+    parseInt(h.slice(2, 4), 16) + "," +
+    parseInt(h.slice(4, 6), 16) + "," + a + ")";
+}
+function getHaloStamp(colour){
+  if (_haloStamps[colour]) return _haloStamps[colour];
+  var c = document.createElement('canvas');
+  c.width = 64; c.height = 64;
+  var g = c.getContext('2d');
+  var grad = g.createRadialGradient(32, 32, 4, 32, 32, 32);
+  grad.addColorStop(0, hexToRgba(colour, 0.35));
+  grad.addColorStop(1, hexToRgba(colour, 0));
+  g.fillStyle = grad;
+  g.fillRect(0, 0, 64, 64);
+  _haloStamps[colour] = c;
+  return c;
+}
+function getGridPattern(th){
+  var hit = _gridTileCache[th.name];
+  if (hit) return hit;
+  var tile = document.createElement('canvas');
+  tile.width = 200; tile.height = 200;
+  var g = tile.getContext('2d');
+  g.lineWidth = 1;
+  g.strokeStyle = th.ct.gridMinor;
+  g.beginPath();
+  [40, 80, 120, 160].forEach(function(o){
+    g.moveTo(o + 0.5, 0); g.lineTo(o + 0.5, 200);
+    g.moveTo(0, o + 0.5); g.lineTo(200, o + 0.5);
+  });
+  g.stroke();
+  g.strokeStyle = th.ct.gridMajor;
+  g.beginPath();
+  g.moveTo(0.5, 0); g.lineTo(0.5, 200);
+  g.moveTo(0, 0.5); g.lineTo(200, 0.5);
+  /* "+" crosshair at the major intersection (tile corners
+     wrap, so draw all four). */
+  [[0, 0], [200, 0], [0, 200], [200, 200]].forEach(function(pt){
+    g.moveTo(pt[0] - 3, pt[1]); g.lineTo(pt[0] + 3, pt[1]);
+    g.moveTo(pt[0], pt[1] - 3); g.lineTo(pt[0], pt[1] + 3);
+  });
+  g.stroke();
+  var pat = ctx.createPattern(tile, 'repeat');
+  _gridTileCache[th.name] = pat;
+  return pat;
+}
+function paintStep0(s, th, nowMs){
+  /* Screen space: stage background + radial vignette +
+     proof-symbol rain (Step 0, behind everything). */
+  ctx.fillStyle = th.bg;
+  ctx.fillRect(0, 0, s.w, s.h);
+  var key = th.name + ":" + Math.round(s.w) + "x" + Math.round(s.h);
+  if (_vignetteCache.key !== key){
+    var grad = ctx.createRadialGradient(
+      s.w / 2, s.h / 2, 0, s.w / 2, s.h / 2,
+      Math.max(s.w, s.h) * 0.75);
+    grad.addColorStop(0, th.ct.bgCenter);
+    grad.addColorStop(1, th.ct.bg);
+    _vignetteCache = { key: key, grad: grad };
+  }
+  ctx.fillStyle = _vignetteCache.grad;
+  ctx.fillRect(0, 0, s.w, s.h);
+  if (!atmosphereOn || reducedMotion) return;
+  ctx.font = '12px monospace';
+  ctx.textAlign = 'center';
+  var cols = 16;
+  for (var c = 0; c < cols; c++){
+    var col = rainColumn(c, nowMs, s.h);
+    var x = (c + 0.5) * s.w / cols + (col.seed - 0.5) * 18;
+    var step = Math.floor(col.headY / 16);
+    for (var i = 0; i < 8; i++){
+      var y = col.headY - i * 16;
+      if (y < -12 || y > s.h + 12) continue;
+      var gi = ((col.seed * 997 | 0) + step - i) % RAIN_SYMBOLS.length;
+      if (gi < 0) gi += RAIN_SYMBOLS.length;
+      ctx.fillStyle = i === 0 ? th.ct.rainHead : th.ct.rainGlyph;
+      ctx.fillText(RAIN_SYMBOLS[gi], x, y);
+    }
+  }
+}
+function paintGrid(s, th){
+  /* World space (called after the world transform is set):
+     the cached 200-unit tile repeats across the visible
+     world rect, so the lattice is coordinate-anchored. */
+  var x0 = -view.x / view.k, y0 = -view.y / view.k;
+  var w = s.w / view.k, h = s.h / view.k;
+  ctx.fillStyle = getGridPattern(th);
+  ctx.fillRect(x0, y0, w, h);
+}
+function revealScanY(s){
+  return revealState.t * s.h;
+}
+function finishReveal(){
+  if (!revealState.active) return;
+  revealState.active = false;
+  revealState.t = 1;
+  if (window.onRevealDone) window.onRevealDone();
+  scheduleDraw();
+}
+function startReveal(){
+  if (reducedMotion || revealState.active) return;
+  revealState = { active: true, t0: performance.now(), t: 0 };
+  kickAtmo();
+}
+function atmoTick(){
+  atmoRaf = null;
+  var r = stageRect();
+  var run = atmoShouldRun({
+    atmosphere: atmosphereOn, reducedMotion: reducedMotion,
+    hidden: document.hidden,
+    defer: drawDecision(r.w, r.h) === 'defer',
+    revealActive: revealState.active });
+  if (!run){
+    /* Zero-spin: a deferred stage records its redraw debt
+       exactly like draw() does; ResizeObserver /
+       IntersectionObserver / visibilitychange re-kick on return. */
+        if (drawDecision(r.w, r.h) === 'defer')
+      needsRedraw = drawDeferAction().needsRedraw;
+    return;
+  }
+  if (revealState.active){
+    revealState.t = clampNum(
+      (performance.now() - revealState.t0) / 850, 0, 1);
+    if (revealState.t >= 1){ finishReveal(); }
+  }
+  draw();
+  kickAtmo();
+}
+function kickAtmo(){
+  if (atmoRaf !== null || !ctx) return;
+  var r = stageRect();
+  if (!atmoShouldRun({
+    atmosphere: atmosphereOn, reducedMotion: reducedMotion,
+    hidden: document.hidden,
+    defer: drawDecision(r.w, r.h) === 'defer',
+    revealActive: revealState.active })) return;
+  atmoRaf = requestAnimationFrame(atmoTick);
+}
+function setAtmosphere(on){
+  atmosphereOn = !!on;
+  if (atmosphereOn) kickAtmo();
+  else scheduleDraw(); /* repaint once without the rain */
+}
+function getAtmosphere(){ return atmosphereOn; }
 
 function nodeVisible(id){ return !visibleSet || !!visibleSet[id]; }
 function edgeVisible(e){
@@ -1074,11 +1348,16 @@ function draw(){
     canvas.style.height = s.h + 'px';
   }
   var th = theme();
+  var nowMs = performance.now();
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  ctx.fillStyle = th.bg;
-  ctx.fillRect(0, 0, s.w, s.h);
+  /* Paint Step 0 (Theme Increment): vignette + proof-symbol
+     rain in screen space, then the coordinate grid tile in
+     world space — all strictly behind edges and nodes. */
+  paintStep0(s, th, nowMs);
   ctx.setTransform(dpr * view.k, 0, 0, dpr * view.k,
                    dpr * view.x, dpr * view.y);
+  paintGrid(s, th);
+  var scanY = revealState.active ? revealScanY(s) : null;
   var sets = chainSets();
   var fonts = layout.fonts;
   var coreR = layout.core_r;
@@ -1184,6 +1463,20 @@ function draw(){
     ctx.stroke();
     ctx.setLineDash([]);
     ctx.globalAlpha = 1;
+    /* Theme Increment deduction pulse: one phosphor bead
+       glides prerequisite -> dependent along each chain
+       edge (0.35 cycles/sec) while Atmosphere is on. */
+    if (inChain && !koClass && atmosphereOn && !reducedMotion){
+      var seed = ((Math.abs(b.from.x * 7 + b.to.y * 13) % 100) / 100);
+      var pt = bezierPoint(b.to, ctrl, b.from,
+                           pulsePhase(nowMs, seed));
+      ctx.beginPath();
+      ctx.arc(pt.x, pt.y, 2.2 / view.k * fitK, 0, Math.PI * 2);
+      ctx.fillStyle = th.phosphor;
+      ctx.globalAlpha = 0.95;
+      ctx.fill();
+      ctx.globalAlpha = 1;
+    }
   });
 
   /* Cycle 23 knockout concept rule: a concept that is a
@@ -1220,37 +1513,94 @@ function draw(){
       ? knockoutNodeClass(id, knockoutBR, knockoutId, NODES) : null;
     var baseAlpha = koClass ? koNodeAlpha(id, koClass)
                             : (dim ? 0.25 : 1);
+    /* Theme Increment reveal: below the scanline the
+       universe is still locking on (dimmed); above it, full. */
+    if (scanY !== null)
+      baseAlpha *= revealAlpha(toScreen(n.x, n.y).y, scanY);
     ctx.globalAlpha = baseAlpha;
     if (isThm){
       /* Cycle 20b Q4: cyan is the Established glow. An
          UNDER_CHALLENGE theorem renders amber — halo, ring and
          core — and never cyan. */
-      var challenged = (NODES[id] || {}).gate === 'UNDER_CHALLENGE';
+      var meta = NODES[id] || {};
+      var challenged = meta.gate === 'UNDER_CHALLENGE';
       var nodeCol = challenged ? th.amber :
         (!koClass && inDesc ? th.desc : th.cyan);
-      var grad = ctx.createRadialGradient(n.x, n.y, r * 0.4, n.x, n.y, 30);
-      grad.addColorStop(0, nodeCol);
-      grad.addColorStop(1, 'transparent');
-      ctx.globalAlpha *= 0.35;
-      ctx.fillStyle = grad;
-      ctx.beginPath(); ctx.arc(n.x, n.y, 30, 0, Math.PI * 2); ctx.fill();
+      /* Pre-baked halo stamp (one drawImage; no per-frame
+         gradient or shadowBlur — 60fps at 100+ nodes). */
+      ctx.drawImage(getHaloStamp(nodeCol), n.x - 30, n.y - 30, 60, 60);
       ctx.globalAlpha = baseAlpha;
       ctx.beginPath(); ctx.arc(n.x, n.y, r, 0, Math.PI * 2);
-      ctx.fillStyle = th.bg; ctx.fill();
+      ctx.fillStyle = th.ct.cyanFill; ctx.fill();
       ctx.strokeStyle = id === selectedId ? th.ink : nodeCol;
       ctx.lineWidth = 2 / view.k * fitK;
       ctx.stroke();
       ctx.beginPath(); ctx.arc(n.x, n.y, r * 0.35, 0, Math.PI * 2);
       ctx.fillStyle = nodeCol; ctx.fill();
+      /* 6-layer evidence micro-arc (r + 4): six 50-degree
+         segments, L3 phosphor, present cyan, challenged
+         amber, not-applicable dashed silver, absent track. */
+      var segs = evidenceArcSegments(meta.layers, meta.gate);
+      var arcR = r + 4;
+      ctx.lineWidth = 2.2 / view.k * fitK;
+      for (var si = 0; si < 6; si++){
+        var a0 = -Math.PI / 2 + si * Math.PI / 3 + 0.0873;
+        var a1 = a0 + 0.8727;
+        ctx.beginPath(); ctx.arc(n.x, n.y, arcR, a0, a1);
+        ctx.strokeStyle = th.line;
+        ctx.globalAlpha = baseAlpha * 0.55;
+        ctx.stroke();
+        var st = segs[si].state;
+        if (st !== 'off'){
+          ctx.beginPath(); ctx.arc(n.x, n.y, arcR, a0, a1);
+          ctx.strokeStyle = st === 'lean' ? th.phosphor
+            : st === 'warn' ? th.amber
+            : st === 'na' ? th.silver : th.cyan;
+          if (st === 'na')
+            ctx.setLineDash([2 / view.k * fitK, 2 / view.k * fitK]);
+          ctx.globalAlpha = baseAlpha;
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
+      }
+      ctx.globalAlpha = baseAlpha;
+      /* Community-certified landmark orbital ring (r + 8). */
+      if (meta.community){
+        ctx.beginPath(); ctx.arc(n.x, n.y, r + 8, 0, Math.PI * 2);
+        ctx.strokeStyle = th.cyan;
+        ctx.globalAlpha = baseAlpha * 0.55;
+        ctx.lineWidth = 1.4 / view.k * fitK;
+        ctx.setLineDash([4 / view.k * fitK, 4 / view.k * fitK]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        /* Reveal ripple around landmarks in the last fifth. */
+        if (revealState.active && revealState.t > 0.8){
+          var rp = (revealState.t - 0.8) / 0.2;
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, r + 8 + rp * 20, 0, Math.PI * 2);
+          ctx.globalAlpha = baseAlpha * (1 - rp) * 0.6;
+          ctx.stroke();
+        }
+        ctx.globalAlpha = baseAlpha;
+      }
     } else {
       ctx.beginPath();
       ctx.moveTo(n.x, n.y - r); ctx.lineTo(n.x + r, n.y);
       ctx.lineTo(n.x, n.y + r); ctx.lineTo(n.x - r, n.y);
       ctx.closePath();
-      ctx.fillStyle = th.bg; ctx.fill();
+      ctx.fillStyle = th.ct.silverFill; ctx.fill();
       ctx.strokeStyle = id === selectedId ? th.ink : th.silver;
       ctx.lineWidth = 1.6 / view.k * fitK;
       ctx.stroke();
+      /* Faceted inner diamond (shape-based accessibility). */
+      var ir = r * 0.55;
+      ctx.beginPath();
+      ctx.moveTo(n.x, n.y - ir); ctx.lineTo(n.x + ir, n.y);
+      ctx.lineTo(n.x, n.y + ir); ctx.lineTo(n.x - ir, n.y);
+      ctx.closePath();
+      ctx.globalAlpha = baseAlpha * 0.55;
+      ctx.stroke();
+      ctx.globalAlpha = baseAlpha;
     }
     /* Knockout marking (Cycle 23): the root takes a dashed
        red ring (theorem circle and concept diamond alike);
@@ -1328,8 +1678,15 @@ function draw(){
     ctx.globalAlpha = knockoutBR ? (pillAffected ? 1 : 0.65)
                                  : (dimPill ? 0.3 : 1);
     roundRectPath(ctx, r.x0, r.y0, r.w, r.h, r.h / 2);
-    ctx.fillStyle = th.bg;
+    ctx.fillStyle = th.ct.silverFill;
     ctx.fill();
+    /* Top specular highlight line (frosted capsule). */
+    ctx.beginPath();
+    ctx.moveTo(r.x0 + r.h / 2, r.y0 + 1.5);
+    ctx.lineTo(r.x0 + r.w - r.h / 2, r.y0 + 1.5);
+    ctx.strokeStyle = th.ct.cyanHalo;
+    ctx.lineWidth = 1 / view.k * fitK;
+    ctx.stroke();
     var hot = hoverPillField === p.field || focusPillField === p.field;
     ctx.strokeStyle = pillAffected ? th.amber :
       ((hot || (sets && chainPills[p.field])) ? th.cyan : th.silver);
@@ -1412,7 +1769,21 @@ function draw(){
     ctx.lineWidth = plw;
     ctx.stroke();
   }
+  /* Step 5c (Theme Increment reveal): the lattice scanline
+     itself, in screen space, above the locked-on universe. */
+  if (scanY !== null){
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var sg = ctx.createLinearGradient(0, 0, s.w, 0);
+    sg.addColorStop(0, 'transparent');
+    sg.addColorStop(0.5, th.phosphor);
+    sg.addColorStop(1, 'transparent');
+    ctx.globalAlpha = 0.5;
+    ctx.fillStyle = sg;
+    ctx.fillRect(0, scanY - 1, s.w, 2);
+    ctx.globalAlpha = 1;
+  }
   stage.classList.toggle('graph-zoomed', view.k > fitK * 1.01);
+  kickAtmo();
 }
 
 /* ---------------- camera animation ---------------- */
@@ -2244,10 +2615,16 @@ function init(){
      through the rAF scheduler, all guarded by drawDecision. */
   window.addEventListener('scroll', scheduleDraw, { passive: true });
   document.addEventListener('visibilitychange', function(){
-    if (!document.hidden) scheduleDraw();
+    if (!document.hidden){ scheduleDraw(); kickAtmo(); }
   });
+  /* Reveal is interruptible at 0ms: any tap or key finishes
+     it so power users never wait (spec (f)1). */
+  stage.addEventListener('pointerdown', finishReveal);
+  window.addEventListener('keydown', finishReveal);
+  window.addEventListener('wheel', finishReveal, { passive: true });
+  kickAtmo();
   if (window.MutationObserver){
-    new MutationObserver(scheduleDraw).observe(
+    new MutationObserver(function(){ scheduleDraw(); kickAtmo(); }).observe(
       document.documentElement,
       { attributes: true, attributeFilter: ['data-theme'] });
   }
@@ -2287,6 +2664,9 @@ window.MathnetGraph = { init: init, redraw: draw, zoomBy: zoomBy,
   getKnockout: getKnockout,
   /* Cycle 24 Increment 3 (Proposal 4): concept-link toggle. */
   setShowConcepts: setShowConcepts,
+  /* Theme Increment: atmosphere + first-visit reveal. */
+  setAtmosphere: setAtmosphere, getAtmosphere: getAtmosphere,
+  startReveal: startReveal,
   clusterHiddenCount: clusterHiddenCountNow,
   clusterSummary: clusterSummaryNow,
   pure: PURE };

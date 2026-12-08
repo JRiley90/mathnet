@@ -8,7 +8,7 @@ as the template.
 
   python3 build_prototype.py
 
-Writes: generated-prototype-v27.html (next to this file; Cycle 24
+Writes: generated-prototype-v28.html (next to this file; Cycle 24
 Increment 4 admits the Prime Number Theorem and Dirichlet's
 theorem on primes in arithmetic progressions (40 -> 42) and
 replaces the white-box Banzai avatar with the transparent
@@ -153,7 +153,7 @@ _HERE = Path(__file__).resolve().parent
 # so the generator works from ANY working directory.
 MODEL = str(_HERE / "mathnet-model-v1.json")
 TEMPLATE = str((_HERE / "../../../your_files/mathnet-mathematical-intelligence-network/mathnet-mathematical-intelligence-network.html").resolve())
-OUT = "generated-prototype-v27.html"
+OUT = "generated-prototype-v28.html"
 
 m = json.load(open(MODEL))
 html = open(TEMPLATE).read()
@@ -591,6 +591,23 @@ def _graph_block(layout_js, graph_js):
                         # (cyan only when ESTABLISHED; amber when
                         # UNDER_CHALLENGE).
                         "gate": _STATS[_t["id"]]["gate"],
+                        # Theme Increment: the canvas 6-layer
+                        # micro-arc + landmark orbital ring
+                        # read these derived fields (model
+                        # itself is untouched).
+                        "layers": {
+                            _k: _STATS[_t["id"]]["layers"][_k]
+                            ["status"]
+                            for _k in ("L1", "L2", "L3", "L4",
+                                       "L5", "L6")},
+                        "community": any(
+                            _f.get("verification_basis")
+                            == "community_certification"
+                            and any(_p["id"] == _f["proof_id"]
+                                    and _p["theorem_id"]
+                                    == _t["id"]
+                                    for _p in m["proofs"])
+                            for _f in m["formal_proofs"]),
                         "mnId": _t["id"]}
     for _c in m["concepts"]:
         _nodes[_c["id"]] = {"title": _c["label"],
@@ -616,6 +633,11 @@ def _graph_block(layout_js, graph_js):
             for _t in m["theorems"]}
     _wiring = (_HERE / "graph_wiring.js").read_text(
         encoding="utf-8")
+    # Theme Increment: on-device prefs load after graph_v2
+    # (so its DOMContentLoaded restore runs after graph init)
+    # and before the wiring that reads them.
+    _prefs_js = (_HERE / "prefs_v28.js").read_text(
+        encoding="utf-8")
     return ("/* ================= GRAPH ================= */\n"
             + concepts_js + "\n"
             + "var LAYOUT = " + layout_js + ";\n"
@@ -629,6 +651,7 @@ def _graph_block(layout_js, graph_js):
             + ";\n"
             + short_js + "\n"
             + graph_js + "\n"
+            + _prefs_js + "\n"
             + _wiring + "\n")
 
 
@@ -2606,8 +2629,16 @@ patch_once("document.querySelectorAll('.tab').forEach(function(t){\n"
            "  function done(){\n"
            "    if (!btn) return;\n"
            "    var old = btn.textContent;\n"
-           "    btn.textContent = 'Copied';\n"
-           "    setTimeout(function(){ btn.textContent = old; }, 1600);\n"
+           "    btn.textContent = '\u2713 Copied';\n"
+           "    btn.classList.add('copied');\n"
+           "    var live = document.getElementById('copy-live');\n"
+           "    if (!live){ live = document.createElement('span');\n"
+           "      live.id = 'copy-live'; live.className = 'sr-only';\n"
+           "      live.setAttribute('aria-live', 'polite');\n"
+           "      document.body.appendChild(live); }\n"
+           "    live.textContent = 'Copied to clipboard';\n"
+           "    setTimeout(function(){ btn.textContent = old;\n"
+           "      btn.classList.remove('copied'); }, 1400);\n"
            "  }\n"
            "  function fallback(){\n"
            "    var ta = document.createElement('textarea');\n"
@@ -3289,7 +3320,8 @@ _status20 = (
     f'<span>Average Evidence Depth: <b>{_MEAN_DEPTH:.1f} of 6 '
     f'layers</b></span>'
     f'<span>Mean Strength: <b>{_MEAN_STRENGTH}/100</b></span>'
-    f'<span>Last formal verification: <b>'
+    f'<span><span class="live-dot" aria-hidden="true"></span>'
+    f'Last formal verification: <b>'
     f'{_last_vrf_s}</b></span>'
     f'</div></div>')
 html = re.sub(r'<div class="status-bar".*?</div></div>',
@@ -3364,6 +3396,9 @@ _toolbar20 = (
     '          <label class="concept-toggle">'
     '<input type="checkbox" id="toggle-concepts" checked /> '
     'Concept links</label>\n'
+    '          <label class="concept-toggle">'
+    '<input type="checkbox" id="toggle-atmosphere" checked /> '
+    'Atmosphere</label>\n'
     '          <span class="graph-count" id="graph-count" '
     'aria-live="polite"></span>\n'
     '        </div>\n        ')
@@ -3460,6 +3495,7 @@ _labels20 = (
     'recorded graph only — no generation, no guessing. Every '
     'answer names the records it came from.</p>\n'
     '      <div class="ask-row">\n'
+    '        <span class="ask-chevron" aria-hidden="true">&gt;</span>\n'
     '        <input type="text" id="ask-input" '
     'placeholder="e.g. What does the Fundamental Theorem of '
     'Arithmetic depend on?" aria-label="Ask MATHNET a question '
@@ -3548,7 +3584,8 @@ def _path_step_html(_s, _i):
             f'<div class="path-step-body">{_head}{_prf_txt}'
             f'{_link_txt}'
             f'<p>{_esc(_s.get("note", ""))}</p></div></li>')
-_gp_html = ['<h3 class="block">Guided paths</h3>']
+_gp_html = ['<p class="progress-pill" id="journey-progress"></p>',
+            '<h3 class="block">Guided paths</h3>']
 for _g in m.get("guided_paths", []):
     _gp_html.append(
         f'<div class="guided-path" id="path-{_g["id"]}" '
@@ -3851,6 +3888,7 @@ _theme_js = (
     "==='light'?'dark':'light';"
     "document.documentElement.setAttribute('data-theme',cur);"
     "try{localStorage.setItem('mathnet-theme',cur);}catch(e){}"
+    "if(window.MathnetPrefs)MathnetPrefs.set({theme:cur});"
     "label();if(window.MathnetGraph)MathnetGraph.redraw();});})();")
 _query_js = (_HERE / "query_engine.js").read_text(encoding="utf-8")
 _query_ui = (_HERE / "query_ui.js").read_text(encoding="utf-8")
@@ -4097,6 +4135,100 @@ patch_once("/* ================= CYCLE 19 INTEGRATION: LAB FILTERS + COPY ======
            "\n"
            "/* ================= CYCLE 19 INTEGRATION: LAB FILTERS + COPY ================= */",
            "C23-LEARN-WIRING")
+
+# ---- Theme Increment (Cycle 24): wow strip, empty states,
+# progress pills, card pips/classes, footer prefs reset.
+# Presentation + on-device personalisation only; model and
+# layout geometry are untouched (R13/R16/R34 guard this).
+patch_once(
+    '        <div class="graph-stage" id="graph-stage">',
+    '        <div class="wow-strip" id="wow-strip">\n'
+    '          <span class="wow-label">Quick start</span>\n'
+    '          <button class="wow-chip" id="wow-landmark">'
+    'Inspect a landmark \u2014 Riemann Hypothesis</button>\n'
+    '          <button class="wow-chip" id="wow-knockout">'
+    'Simulate knockout \u2014 remove B\u00e9zout\u2019s Identity'
+    '</button>\n'
+    '          <button class="wow-chip" id="wow-beginner">'
+    'New to proofs? Start here</button>\n'
+    '          <button class="wow-dismiss" id="wow-dismiss" '
+    'aria-label="Dismiss quick start">\u00d7</button>\n'
+    '        </div>\n'
+    '        <div class="graph-empty" id="graph-empty" hidden>\n'
+    '          <strong>No theorems match the current filters.</strong>\n'
+    '          <p class="ge-filters" id="graph-empty-filters"></p>\n'
+    '          <button class="btn" id="graph-empty-reset">'
+    'Reset all filters</button>\n'
+    '        </div>\n'
+    '        <div class="graph-stage" id="graph-stage">',
+    "THEME-WOW-STRIP")
+patch_once(
+    '<p id="explore-count" class="section-sub" aria-live="polite"></p>',
+    '<p class="progress-pill" id="explore-progress"></p>\n'
+    '    <p id="explore-count" class="section-sub" '
+    'aria-live="polite"></p>',
+    "THEME-EXPLORE-PROGRESS")
+patch_once(
+    '<div class="empty-note hidden" id="cards-empty">No proven '
+    'record matches that search. MATHNET only lists results with '
+    'traceable proofs, so an empty result is an honest answer '
+    '\u2014 try a different word.</div>',
+    '<div class="empty-note hidden" id="cards-empty">'
+    '<div class="cards-empty-card">'
+    '<strong>No proven record matches that search.</strong>'
+    '<p class="ge-filters" id="cards-empty-filters"></p>'
+    '<p>MATHNET only lists results with traceable proofs, so '
+    'an empty result is an honest answer \u2014 try a different '
+    'word.</p>'
+    '<button class="btn" id="cards-reset">Reset search</button>'
+    '</div></div>',
+    "THEME-CARDS-EMPTY")
+patch_once(
+    'var card=document.createElement(\'article\'); card.className="card";',
+    'var card=document.createElement(\'article\'); '
+    'card.className="card"'
+    '+(p.formal&&p.formal.basis==="community_certification"'
+    '?" landmark":"")'
+    '+(p.gate==="UNDER_CHALLENGE"?" challenged":"");',
+    "THEME-CARD-CLASS")
+patch_once(
+    "'<p class=\"meta\">'+p.mnId+' \u00b7 '+p.source+'<br>Author: '"
+    "+p.author+' \u00b7 '+p.when+'<br>Evidence Strength '"
+    "+p.strength+'/100 \u00b7 Layer Depth '+p.depth+' of 6</p>'+",
+    "'<p class=\"meta\">'+p.mnId+' \u00b7 '+p.source+'<br>Author: '"
+    "+p.author+' \u00b7 '+p.when+'<br>Evidence Strength '"
+    "+p.strength+'/100 \u00b7 Layer Depth '+p.depth+' of 6</p>'+"
+    "'<p class=\"ev-pips-row\">'+evPipsHTML(p)+"
+    "((window.MathnetPrefs&&MathnetPrefs.isVisited(p.mnId))"
+    "?'<span class=\"visited-chip\">\u2713 Explored</span>':'')"
+    "+'</p>'+",
+    "THEME-CARD-PIPS")
+patch_once(
+    "  document.getElementById('cards-empty').classList.toggle('hidden', n>0);",
+    "  document.getElementById('cards-empty').classList.toggle('hidden', n>0);\n"
+    "  var _cef=document.getElementById('cards-empty-filters');\n"
+    "  if(_cef&&n===0){var _parts=[];"
+    "if(q)_parts.push('Search: \u201c'+q+'\u201d');"
+    "if(f!==\"all\")_parts.push('Area: '+f);"
+    "_cef.textContent=_parts.length?('0 theorems match '"
+    "+_parts.join(' + ')+'.'):'';}",
+    "THEME-CARDS-EMPTY-SUMMARY")
+patch_once(
+    "document.getElementById('search-field').addEventListener('change',renderCards);",
+    "document.getElementById('search-field').addEventListener('change',renderCards);\n"
+    "var _cardsReset=document.getElementById('cards-reset');\n"
+    "if(_cardsReset)_cardsReset.addEventListener('click',function(){"
+    "document.getElementById('search-input').value='';"
+    "document.getElementById('search-field').value='all';"
+    "renderCards();});",
+    "THEME-CARDS-RESET")
+patch_once(
+    'respective licences.</p>\n    </div>',
+    'respective licences.</p>\n    </div>\n'
+    '    <p class="footer-prefs">'
+    '<button class="reset-prefs" id="reset-prefs">'
+    'Reset local progress &amp; preferences</button></p>',
+    "THEME-FOOTER-RESET")
 
 open(_HERE / (OUT + ".tmp"), "w").write(html)
 print(f"WROTE {OUT}.tmp ({len(html.encode('utf-8'))} bytes; {len(html)} chars)")

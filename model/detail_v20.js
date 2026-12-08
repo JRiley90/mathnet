@@ -42,12 +42,43 @@ function layerStatusChip(status) {
   return '<span class="status no">Absent</span>';
 }
 
+/* Theme Increment: 6-pip evidence meter (spec (d)2).
+ * One pip per layer L1..L6: present = cyan (L3 = phosphor,
+ * the Lean PASS colour), under-challenge gate = amber,
+ * not-applicable = dashed hollow, absent = faint track.
+ * Pure + Node-tested in R34; the aria-label spells the
+ * layers out so the meter is never colour-only. */
+function evPipsHTML(p) {
+  var layers = (p && p.layers) || {};
+  var names = [];
+  var pips = LAYER_META.map(function (lm) {
+    var key = lm[0];
+    var st = (layers[key] || {}).status || "absent";
+    var cls = "ev-pip";
+    var word = "absent";
+    if (st === "not_applicable") { cls += " na"; word = "not applicable"; }
+    else if (st === "present") {
+      word = "present";
+      if (p.gate === "UNDER_CHALLENGE") cls += " warn";
+      else if (key === "L3") { cls += " lean"; word = "present (Lean)"; }
+      else cls += " on";
+    }
+    names.push(key + " " + word);
+    return '<span class="' + cls + '" title="' + key + ": " +
+      word + '"></span>';
+  }).join("");
+  return '<span class="ev-pips" role="img" aria-label="' +
+    "Evidence layers: " + names.join(", ") + '">' + pips +
+    '</span><span class="ev-pips-label">' + p.strength +
+    "/100 \u00B7 " + p.depth + "/6</span>";
+}
+
 function strengthBar(p) {
   return '<div class="strength"><div class="strength-head">' +
     '<span>Evidence Strength</span><b>' + p.strength + '/100</b></div>' +
     '<div class="strength-track"><div class="strength-fill" style="width:' +
     p.strength + '%"></div></div>' +
-    '<p class="strength-sub">Layer Depth ' + p.depth + ' of 6 · ' +
+    '<p class="strength-sub">' + evPipsHTML(p) + '<br>Layer Depth ' + p.depth + ' of 6 · ' +
     (p.gate === "ESTABLISHED"
       ? "Established gate passed (L1 + L2 + L3 present, no open challenges)."
       : p.gate === "UNDER_CHALLENGE"
@@ -505,7 +536,7 @@ function computationHTML(p) {
 }
 
 function plainHTML(p) {
-  return '<div class="formal"><span class="flabel">The statement</span>' +
+  return '<div class="formal math-statement"><span class="flabel">The statement</span>' +
     p.statement + '</div>' +
     '<div class="prose"><p>' + escHTML(p.plain) + '</p></div>' +
     '<dl class="kv"><dt>Technique</dt><dd>' + escHTML(p.technique) +
@@ -540,6 +571,7 @@ function inspectorHTML(p, state) {
     ' · Level ' + p.level + '</p>' +
     '<h3>' + escHTML(p.title.split(" — ")[0]) + '</h3>' +
     '<div class="badges">' + badgeHTML(p) + '</div>' +
+    '<p class="ev-pips-row">' + evPipsHTML(p) + '</p>' +
     '<div class="insp-tabs" role="tablist">' + tabs + '</div>' +
     '<div class="insp-body">' + body + '</div>' +
     '<div class="spacer"></div>' +
@@ -613,6 +645,7 @@ function detailHTML(p, state) {
     p.level + ' · Evidence ' + p.strength + '/100</p>' +
     '<h2>' + escHTML(p.title) + '</h2>' +
     '<div class="badges">' + badgeHTML(p) + '</div>' +
+    '<p class="ev-pips-row">' + evPipsHTML(p) + '</p>' +
     '<p class="cite-row"><button class="copy-btn" ' +
     'data-copy-citation="' + p.id + '">Copy citation</button></p></div>' +
     '<h3 class="block">In plain English</h3>' + plainHTML(p) +
@@ -652,6 +685,9 @@ function wireJourney(container, p, state, rerender) {
     b.addEventListener('click', function () {
       state.level = parseInt(b.getAttribute('data-level'), 10);
       state.revealed = state.stepMode ? 1 : 99;
+      /* Theme Increment: remember the reader's level. */
+      if (window.MathnetPrefs) MathnetPrefs.set(
+        { defaultLevel: state.level });
       rerender();
     });
   });
@@ -748,7 +784,7 @@ function renderInspector(p) {
   wireCommon(panel, p);
 }
 
-function openDetail(id, origin) {
+function openDetail(id, origin, level) {
   detailOrigin = origin || 'explore';
   var p = null;
   PROOFS.forEach(function (x) { if (x.id === id) p = x; });
@@ -757,7 +793,13 @@ function openDetail(id, origin) {
   if (window.MathnetGraph) MathnetGraph.selectNode(id);
   if (!keepReturnScroll) detailReturnScroll = window.scrollY;
   keepReturnScroll = false;
-  detailState = { level: 2, stepMode: false, revealed: 99 };
+  /* Theme Increment: explicit level wins (wow strip opens
+     sqrt2 at Level 0); otherwise the remembered default. */
+  var startLevel = (typeof level === "number") ? level
+    : (window.MathnetPrefs
+        ? MathnetPrefs.get().defaultLevel : 2);
+  detailState = { level: startLevel, stepMode: false, revealed: 99 };
+  if (window.MathnetPrefs) MathnetPrefs.markVisited(p.mnId);
   var view = document.getElementById('view-detail');
   function render() {
     view.innerHTML = detailHTML(p, detailState);
@@ -769,6 +811,9 @@ function openDetail(id, origin) {
     if (p.widget) mountWidget(p.widget);
   }
   render();
+  /* Theme Increment: one 450ms verification sweep on open. */
+  view.classList.add('mn-sweep');
+  setTimeout(function () { view.classList.remove('mn-sweep'); }, 500);
   showView('detail');
   setHash('#proof=' + id);
   window.scrollTo({ top: 0 });
@@ -882,7 +927,7 @@ if (typeof module !== "undefined" && module.exports) {
     ancestryHTML: ancestryHTML, historyHTML: historyHTML,
     computationHTML: computationHTML, plainHTML: plainHTML,
     inspectorHTML: inspectorHTML, detailHTML: detailHTML,
-    citationText: citationText,
+    citationText: citationText, evPipsHTML: evPipsHTML,
     strengthBar: strengthBar, LAYER_META: LAYER_META,
     routeBadgeHTML: routeBadgeHTML,
     renderRouteCardHTML: renderRouteCardHTML,

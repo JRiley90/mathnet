@@ -1113,3 +1113,188 @@ exit 0 FRESH (fallback build byte-identical) and
 `banzai-cutout.b64.txt`; PNG restored (SHA-256
 acaadb843bc29fbd80f793f2d7589d063c887bc620327d1cab35e0ac5e6bd978).
 Cleared for upload per the verdict.
+
+### 4.7 Upload, CI, deploy, live check — INCREMENT 4 CLOSED
+
+Uploaded 8 Dec 2026 (5 pushes, sweep since `8ae5a47d`;
+model+anchor+prototype together in the final push; head
+`68ba741d7e10c9b1d2621404e89c00f1c19dcb97`; sync record
+56 entries). CI #77 GREEN — run 48066529010, 1m34s,
+observed via device browser at
+github.com/JRiley90/mathnet/actions (head 68ba741d).
+
+Deployed v27 byte-for-byte via artifact edit
+(slug mathnet-mathematical-intelligence-network);
+deployed index.html verified 1,867,624 bytes, SHA-256
+df9bfb0583a3db22451a9bd88d82b0eec0c07da19bd05cf0d44d7772e5304167,
+cmp identical to disk; shared — public link serves v27.
+
+Live check 6/6 PASS (artifact inspection, build
+4c5eb229-e07c-4d8d-b8df-42e7c08fb6b9, 8 Dec 2026):
+(1) status bar 42 Established · 5.0 of 6 · 76/100;
+(2) MN-THM-000041 shows π(10⁶) = 78,498;
+(3) MN-THM-000042 carries the corrected real-quadratic
+wording (3–4–1 cancels there; class-number/ζ·L separate
+argument) and Four-lanes counts 2,387/2,412/2,402/2,390
+with p = 2 in the 2 mod 5 lane;
+(4) Banzai transparent cut-out, no white box/plate —
+header directly observed at desktop + 390px; all other
+instances share the same transparent .banzai-avatar asset
+(non-header views verified via shared asset/CSS, no
+screenshot capture in the inspection bundle);
+(5) Ask "pnt" and "hadamard" each return exactly
+MN-THM-000041 (traced deterministically through the
+shipped query engine; no interactive Ask capture);
+(6) 390px layout pass, 0px overflow, no overlap
+(tab strip scrolls horizontally by design).
+
+Closure recorded in the shared Doc (export-verified,
+shared-doc-export12.txt line 4859) and MEMORY.md.
+NEXT: Theme Increment — Gemini's "Verified Matrix
+Observatory" spec (shared Doc theme section; export
+shared-doc-export11.txt lines 3208+), built guarded
+(contrast, geometry hard=0 unchanged, 60fps,
+reduced-motion, light mode, evidence colours keep
+meanings), then Gemini audit → CI → deploy → live check
+incl. 390px.
+
+## 5. Theme Increment — "Verified Matrix Observatory" (Gemini spec) — BUILT (disk), audit Go due
+
+Spec: Gemini, shared Doc export 11 lines 3208–3630 (8 Dec
+2026 ~6:40am). Jake's direction (8 Dec 6:32am): "like the
+Matrix but everything clear to see and professional".
+Base: v27 live (42 theorems, SHA df9bfb05…; model
+867f91a8…, chain 534, cumulative 5e6f1597714a). Disk
+only — no upload/deploy; Gemini's audit Go gates the rest.
+
+### 5.1 What was built (v28)
+
+- Palettes: Obsidian Lattice dark + Archival Vellum light,
+  spec hex verbatim as CSS tokens (cycle20.css top block
+  replaces the Inc 3 stage tokens); legacy tokens mapped
+  from recomputed contrast (--teal #2DD4BF/#0B6B5E,
+  --cyan-dim #1B6B73/#5E97A1, --bg2 #050D0C/#EAF0EE);
+  offline system font stacks; tabular numerals.
+- Graph (paint-only, zero geometry change): Paint Step 0
+  (stage bg, cached vignette, 16-column proof-symbol rain
+  from the 24-symbol glossary set, seeded stateless
+  columns 10–20px/s), world-anchored 40/200px grid tile,
+  Atmosphere toggle (zero-spin rAF; stops on hidden tab,
+  deferred layout, reduced-motion; redraw debt honoured),
+  pre-baked 64px halo stamps (no shadow-blur), 6-layer
+  evidence micro-arcs (r+4; L3 phosphor-lean, present
+  cyan, challenged amber, n/a dashed grey) and dashed
+  landmark orbital rings (r+8) from derived NODES
+  layers/community data, concept inner diamonds,
+  fibre-optic deduction pulses (prerequisite→dependent,
+  in-chain only), 850ms scanline first-visit reveal
+  (nodes below the scanline at 0.15 alpha), paint order
+  preserved (Step 0 prepended).
+- Surfaces: obsidian-glass cards with cyan evidence spine
+  (amber when challenged), landmark gradient edge,
+  statement math callouts, manifesto plaque (text
+  verbatim), Lab amber quarantine stripe + spine, frosted
+  status bar with live-dot telemetry, phosphor tab
+  underlines, code-well inputs with ask chevron,
+  :focus-visible cyan, copy feedback ("✓ Copied" +
+  aria-live), 160ms view transitions, strength sweep,
+  44px touch floor ≤640px, global reduced-motion guard.
+- Personalisation (on-device only, model/prefs_v28.js):
+  localStorage mathnet_prefs_v1 — theme mirror,
+  atmosphere, concept links, remembered journey level,
+  collapsed fields, visited theorems, wow dismissal,
+  seen-reveal; sanitize/merge pure-tested; footer reset
+  restores defaults live. Progress pills derive totals
+  from PROOFS.length (never hardcoded). Evidence pips
+  (evPipsHTML) on cards, inspector and detail; visited
+  "✓ Explored" chips; wow quick-start strip (Riemann
+  evidence tab, Bézout knockout, √2 journey level 0);
+  graph/cards empty states with filter summaries and
+  resets; refusal starter chips (all three verified
+  answerable by R34 against the real catalogue).
+- Build: OUT → generated-prototype-v28.html; NODES gains
+  derived layers + community flags (same derivations as
+  the Learn stats; model untouched); prefs embedded
+  between graph and wiring; THEME-* patch block adds the
+  wow strip, empty states, pills, card classes/pips and
+  footer reset. Stage: cycle24-work/stage_theme.py
+  (model SHA + layout projection + hard=0 asserts, then
+  build). R27 init-order harness now runs with
+  reduced-motion on (it asserts DOM state, not animation;
+  keeps the rAF spin guard meaningful).
+
+### 5.2 Guards
+
+- R24 extended: merged :root/light token blocks (cascade
+  order — the Observatory block overrides the template),
+  .btn pairs via --cyan-soft/--cyan-hover composites,
+  code pairs via --code-ink/--code-bg, badge/chip
+  composites from the light cyan token, plus every new
+  text surface (wow, pills, empty states, refusal,
+  statements, telemetry) in both themes — all ≥ 4.5:1.
+- New R34 Theme Integrity: spec token hex pins (both
+  themes), zero external resources, reduced-motion in
+  CSS + JS, halo-stamp draw + no ctx.shadowBlur, Banzai
+  drop-shadow present, semantic colour invariants
+  (challenged→amber, Lab amber spine), NODES layers/
+  community vs PROOFS + model, wow/prefs/empty-state
+  wiring, Node tests (CANVAS_THEME, 24 rain symbols,
+  arc states, atmo stop matrix, pulse/reveal/rain
+  bounds, prefs sanitize/merge, pip classes, refusal
+  starters on real data), layout-cache SHA pinned
+  byte-identical to Inc 4 (a8f55ddd…).
+- Break-proofs: break_r34.py 13/13 caught (10 R34 + 2 R24
+  + symbol-set drift; log break-r34.log).
+- PRE-FLIGHT OK: all 7 checks passed
+  (preflight-theme.txt; anchor history vs Inc 4 base:
+  model_changed=False, chain 534→534).
+
+### 5.3 Artefact + deviations
+
+v28: model/generated-prototype-v28.html, 1,917,890 bytes,
+SHA-256 3f7943b8b0baf39053d977cd54298530b9f701463aadce09bb954ab93f03f2d2.
+Evidence pack Doc "MATHNET Cycle 24 Theme Increment —
+Evidence Pack" (1Ya8D8V7NLrlOpz-yHqC9gJQJXJ4J5nBPOCi1KQfKSWs),
+export-verified (tail + fragments). GO DUE appended to
+the shared Doc (export 13 verified, no glue).
+
+Deviations from spec (full reasoning in the pack):
+canvas label fonts stay generic stacks (R13/R16 glyph
+metrics); atmosphere default ON in light too; rain
+opacities from Rank 2; inspector journey stays level 0;
+pill silverFill #0A1518/#F8FAF9; .banzai-bubble-av does
+not exist (real .banzai-avatar styled; spec border:none
+not used — R32 white-box guard); pips 14px per (d)2;
+challenged pips amber incl. L3; legacy token mappings
+computed; header.top selector; R27 harness RM on.
+
+NEXT: Gemini audit Go (cloud browser, best model) →
+fix pass if PASS WITH CHANGES → upload sweep since head
+68ba741d → CI observed green → deploy byte-for-byte →
+live check (incl. 390px, atmosphere toggle, wow chips,
+cut-out, light mode). Then Increment 5 (Jake's proved
+works → Lab).
+
+### 5.4 Fix pass (Gemini verdict PASS WITH CHANGES, 8 Dec 2026 ~1:58pm GMT)
+
+Gemini caught two real browser-runtime bugs static guards missed:
+- **B1 (showstopper):** the theme's `.banzai-avatar{background:transparent;…}`
+  override used the CSS `background` shorthand, which resets
+  `background-image` to none — Banzai would have been invisible
+  everywhere. Fix: shorthand removed (filter only); R32 hardened to
+  reject any `background:` shorthand in override rules; new break-proof
+  R32-SH caught (`.banzai-avatar rule[4] uses background: shorthand`).
+- **B2:** atmosphere rAF loop died permanently after the first tab
+  switch (draw() never re-kicked it). Fix: `kickAtmo()` at end of
+  `draw()`, guarded `kickAtmo`/`atmoTick` per verdict, `paintGrid(s, th)`
+  drops the per-frame layout read. Zero-spin preserved.
+- **N1:** R34 attribute-order-independent `<link href=http…>` check;
+  wheel interrupts the reveal.
+
+Rebuilt v28: 1,918,158 bytes, SHA-256
+`25be0543b3abde1007eccdd64d2f90c5ad895ae8c0c327c21c4fe2d5bcb81ce7`.
+PRE-FLIGHT OK 7/7 (`cycle24-work/preflight-theme-fixpass.txt`,
+--base-model/--base-anchor cycle24inc4). Break-proofs 14/14 caught
+(`cycle24-work/breakproofs/break-r34-fixpass.log`, incl. R32-SH).
+Model/chain/layout untouched. Upload sweep since head 68ba741d next;
+CI observation + deploy + live check are the parent's steps.

@@ -240,6 +240,55 @@ function refreshGraphCount() {
     (hidden ? ' (' + hidden + ' in collapsed clusters)' : '') +
     (_searchHits
       ? ' matching “' + _searchQuery + '”' : '');
+  refreshGraphEmpty(drawn);
+}
+
+/* Theme Increment (spec (d)4): a filtered-to-zero graph
+ * gets a named empty-state card (active filters listed,
+ * one-tap reset) — never a blank canvas. */
+function activeFilterSummary() {
+  var parts = [];
+  var labels = {
+    'filter-field': 'Field', 'filter-technique': 'Technique',
+    'filter-strength': 'Evidence strength',
+    'filter-formal': 'Formalisation',
+    'filter-depth': 'Foundational depth'
+  };
+  Object.keys(labels).forEach(function (fid) {
+    var el = document.getElementById(fid);
+    if (el && el.value !== 'all') {
+      var txt = el.options[el.selectedIndex]
+        ? el.options[el.selectedIndex].textContent : el.value;
+      parts.push(labels[fid] + ': ' + txt);
+    }
+  });
+  if (_searchHits) parts.push('Search: “' + _searchQuery + '”');
+  return parts;
+}
+function refreshGraphEmpty(drawn) {
+  var box = document.getElementById('graph-empty');
+  if (!box) return;
+  var parts = activeFilterSummary();
+  if (drawn === 0 && parts.length) {
+    var txt = document.getElementById('graph-empty-filters');
+    if (txt) txt.textContent =
+      '0 theorems match ' + parts.join(' + ') + '.';
+    box.hidden = false;
+  } else {
+    box.hidden = true;
+  }
+}
+function resetAllGraphFilters() {
+  ['filter-field', 'filter-technique', 'filter-strength',
+   'filter-formal', 'filter-depth'].forEach(function (fid) {
+    var el = document.getElementById(fid);
+    if (el) el.value = 'all';
+  });
+  var search = document.getElementById('graph-search');
+  if (search) search.value = '';
+  _searchQuery = '';
+  _searchHits = null;
+  applyFilters();
 }
 
 window.onClusterChange = function () {
@@ -278,8 +327,72 @@ if (_toggleConcepts) {
     if (window.MathnetGraph &&
         typeof MathnetGraph.setShowConcepts === 'function')
       MathnetGraph.setShowConcepts(_toggleConcepts.checked);
+    if (window.MathnetPrefs) MathnetPrefs.set(
+      { showConcepts: _toggleConcepts.checked });
   });
 }
+
+/* Theme Increment: Atmosphere toggle (proof-symbol rain +
+ * deduction pulses). Persisted on-device; reduced-motion
+ * default-off is applied by prefsInit. */
+var _toggleAtmo = document.getElementById('toggle-atmosphere');
+if (_toggleAtmo) {
+  _toggleAtmo.addEventListener('change', function () {
+    if (window.MathnetGraph &&
+        typeof MathnetGraph.setAtmosphere === 'function')
+      MathnetGraph.setAtmosphere(_toggleAtmo.checked);
+    if (window.MathnetPrefs) MathnetPrefs.set(
+      { atmosphere: _toggleAtmo.checked, atmosphereSet: true });
+  });
+}
+
+/* Theme Increment: persist collapsed fields whenever the
+ * drawn counts change (cluster chips live in graph_v2; the
+ * clusterChange notification is the single refresh path). */
+var _origClusterChange = window.onClusterChange;
+window.onClusterChange = function () {
+  if (_origClusterChange) _origClusterChange();
+  if (window.MathnetPrefs && window.MathnetGraph &&
+      typeof MathnetGraph.getCollapsedFields === 'function') {
+    var cf = MathnetGraph.getCollapsedFields();
+    MathnetPrefs.set({ collapsedFields: Object.keys(cf) });
+  }
+};
+
+/* Theme Increment wow strip (spec (f)2): three one-click
+ * first-session actions + remembered dismissal. */
+var _wowLandmark = document.getElementById('wow-landmark');
+if (_wowLandmark) _wowLandmark.addEventListener('click',
+  function () {
+    if (!window.MathnetGraph) return;
+    if (typeof inspectorState !== 'undefined')
+      inspectorState.tab = 'evidence';
+    MathnetGraph.focusNode('riemann-hypothesis');
+    MathnetGraph.selectNode('riemann-hypothesis');
+  });
+var _wowKnockout = document.getElementById('wow-knockout');
+if (_wowKnockout) _wowKnockout.addEventListener('click',
+  function () {
+    if (!window.MathnetGraph) return;
+    MathnetGraph.setKnockout('bezout');
+    MathnetGraph.focusNode('bezout');
+  });
+var _wowBeginner = document.getElementById('wow-beginner');
+if (_wowBeginner) _wowBeginner.addEventListener('click',
+  function () {
+    openDetail('sqrt2', 'journey', 0);
+  });
+var _wowDismiss = document.getElementById('wow-dismiss');
+if (_wowDismiss) _wowDismiss.addEventListener('click',
+  function () {
+    var strip = document.getElementById('wow-strip');
+    if (strip) strip.hidden = true;
+    if (window.MathnetPrefs) MathnetPrefs.set(
+      { wowDismissed: true });
+  });
+var _graphEmptyReset = document.getElementById('graph-empty-reset');
+if (_graphEmptyReset) _graphEmptyReset.addEventListener('click',
+  resetAllGraphFilters);
 
 var _searchEl = document.getElementById('graph-search');
 if (_searchEl) {

@@ -290,7 +290,13 @@ function buildPage(opts) {
     searchTheorems: qe.searchTheorems,
     firstVisibleHit: qe.firstVisibleHit,
     matchMedia(q) {
-      return { matches: narrow && /max-width: 860px/.test(q),
+      /* Theme Increment: reduced-motion is ON in this
+         harness. It asserts init-order DOM/counter state,
+         never animation; RM is a supported environment
+         and stops the atmosphere rAF loop deterministically
+         (flushRAF's spin guard stays meaningful). */
+      return { matches: /prefers-reduced-motion/.test(q) ||
+                 (narrow && /max-width: 860px/.test(q)),
                addEventListener() {} };
     },
     requestAnimationFrame(cb) {
