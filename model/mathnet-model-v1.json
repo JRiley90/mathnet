@@ -5,14 +5,14 @@
  "created": "2026-12-05",
  "created_by": "Muse (Banzai) — MATHNET Step 1, Gemini Brief 002 top-ranked next step",
  "spec": "workspace/commercial/mathnet/02-technical-specification.md (FROZEN 5 Dec 2026, §3.1–§3.2). This file is the single source of truth for the prototype's collection data. The prototype HTML is generated from this model by build_prototype.py; do not hand-edit the prototype data after this.",
- "scope_note": "Proven, checkable world proofs only. Forty classical theorems (Cycle 23: square root of prime irrationality, Wave 4 analysis admissions — Rolle's Theorem, Mean Value Theorem, Squeeze Theorem, Extreme Value Theorem — and three landmarks on community-certified formal proofs: the Riemann Hypothesis (Alpöge, Nov 2026), Fermat's Last Theorem (Wiles; Anthropic formalisation, Sept 2026), and the Poincaré Conjecture in dimension 3 (Perelman; two independent formalisations, autumn 2026); Cycle 24 Increment 3 Batch A admissions on locally type-checked Mathlib formalisations: Fundamental Theorem of Calculus, Euler's Product Formula for ζ(s), Basel Problem, Divergence of Σ 1/p, Chebyshev Bounds, Bertrand's Postulate; six-layer evidence model, Proof Journey Levels 0-4, guided paths). NQE Theorem 8.7 is NOT in this model (pulled out by Jake, 5 Dec 2026, awaiting human review). No conjecture, open problem or unproven claim is content here.",
+ "scope_note": "Proven, checkable world proofs only. Forty-two classical theorems (Cycle 23: square root of prime irrationality, Wave 4 analysis admissions — Rolle's Theorem, Mean Value Theorem, Squeeze Theorem, Extreme Value Theorem — and three landmarks on community-certified formal proofs: the Riemann Hypothesis (Alpöge, Nov 2026), Fermat's Last Theorem (Wiles; Anthropic formalisation, Sept 2026), and the Poincaré Conjecture in dimension 3 (Perelman; two independent formalisations, autumn 2026); Cycle 24 Increment 3 Batch A admissions on locally type-checked Mathlib formalisations: Fundamental Theorem of Calculus, Euler's Product Formula for ζ(s), Basel Problem, Divergence of Σ 1/p, Chebyshev Bounds, Bertrand's Postulate; Cycle 24 Increment 4 deep pair: Prime Number Theorem, Dirichlet's Theorem on Primes in Arithmetic Progressions; six-layer evidence model, Proof Journey Levels 0-4, guided paths). NQE Theorem 8.7 is NOT in this model (pulled out by Jake, 5 Dec 2026, awaiting human review). No conjecture, open problem or unproven claim is content here.",
  "environment": {
   "lean_toolchain": "4.36.0",
   "lake": "5.0.0",
   "mathlib_version": "v4.36.0",
   "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
   "verify_file": "lean-test/leantest/Leantest/VerifyClassics.lean",
-  "verify_file_sha256": "589c2cfeafb369f92a38304324530d007955bdde76790baaab8536ff63e48214",
+  "verify_file_sha256": "0b5338d709bb82c538f5b795af654b1dbe449450de14dbb590e8f1f1756a87fc",
   "test_file_sha256": "6aba60dad63505614c2eb0abfdb2f24d1fb4f2edda94a11206a6536cb3c71e9a",
   "verification_boundary": "Type-checked locally against Mathlib v4.36.0 (fc4f59e) pre-built .olean cache with exit 0 and standard axiom closure (propext, Classical.choice, Quot.sound); upstream proofs not recompiled from source.",
   "test_file": "lean-test/Test.lean"
@@ -265,7 +265,9 @@
     "MN-THM-000037",
     "MN-THM-000038",
     "MN-THM-000039",
-    "MN-THM-000040"
+    "MN-THM-000040",
+    "MN-THM-000041",
+    "MN-THM-000042"
    ],
    "source_type": "repo",
    "revision_history": [
@@ -351,6 +353,13 @@
      "date": "2026-12-08",
      "by": "MN-AGT-000001",
      "reason": "Cycle 24 Increment 3 fix pass: Gemini verdict B1-B4 applied (Chebyshev T/S maths, Erdos steps, deep source URLs, Basel author + FTC statement); re-staged from v25 base, layout cache reused",
+     "changes": "Changed field(s): supports_theorems"
+    },
+    {
+     "version": 13,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4 fix pass: PNT + Dirichlet admissions (40 -> 42) with Gemini B1/B2 corrections applied",
      "changes": "Changed field(s): supports_theorems"
     }
    ]
@@ -3294,6 +3303,118 @@
      "changes": "Created."
     }
    ]
+  },
+  {
+   "id": "MN-SRC-000114",
+   "type": "other",
+   "title": "Wikipedia — Prime number theorem",
+   "authors": [
+    "unknown"
+   ],
+   "publication_reference": "Wikipedia, 'Prime number theorem' — pi(x) ~ x/log x (natural log); conjectured by Legendre (1797/98) and Gauss (1792/93); proved independently by Hadamard and de la Vallée Poussin, 1896, via complex analysis extending Riemann (1859), the key step being zeta(1 + it) != 0; elementary Erdos-Selberg proofs (1949) noted",
+   "source_url": "https://en.wikipedia.org/wiki/Prime_number_theorem",
+   "date": "unknown",
+   "peer_reviewed": "no",
+   "source_party": "Wikipedia community",
+   "verified_live": "2026-12-08 (Cycle 24 Increment 4: source identified in cycle24-work/batch-a-prep.md and re-verified live (HTTP 200) at admission; the Mathlib declaration it supports was verified at pin fc4f59e — grep of the pinned source + doc-gen4 page)",
+   "supports_theorems": [
+    "MN-THM-000041"
+   ],
+   "source_type": "wiki",
+   "note": "Encyclopedia exposition with references, not peer-reviewed; used for the statement, the Legendre/Gauss conjecture history, the 1896 proof credit and both proof routes.",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4: admitted with the Prime Number Theorem (MN-THM-000041).",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-SRC-000115",
+   "type": "other",
+   "title": "MIT 18.785 — Lecture 16 (Prime Number Theorem)",
+   "authors": [
+    "unknown"
+   ],
+   "publication_reference": "MIT 18.785 Number Theory I, Lecture 16 (Fall 2025) — pi(x) = #{primes p <= x}, pi(x) ~ x/log x (ratio tends to 1); Hadamard and de la Vallée Poussin independently, 1896; route via zeta zeros (no zeros on Re s >= 1); the elementary Erdos-Selberg proofs (1940s) noted as separate",
+   "source_url": "https://math.mit.edu/classes/18.785/2025/LectureNotes16.pdf",
+   "date": "2025",
+   "peer_reviewed": "no",
+   "source_party": "MIT (18.785 Number Theory I)",
+   "verified_live": "2026-12-08 (Cycle 24 Increment 4: source identified in cycle24-work/batch-a-prep.md and re-verified live (HTTP 200) at admission; the Mathlib declaration it supports was verified at pin fc4f59e — grep of the pinned source + doc-gen4 page)",
+   "supports_theorems": [
+    "MN-THM-000041"
+   ],
+   "source_type": "lecture_notes",
+   "note": "University lecture notes, not peer-reviewed; the recorded main route's textbook source (zeta-zero route).",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4: admitted with the Prime Number Theorem (MN-THM-000041).",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-SRC-000116",
+   "type": "other",
+   "title": "Wikipedia — Dirichlet's theorem on arithmetic progressions",
+   "authors": [
+    "unknown"
+   ],
+   "publication_reference": "Wikipedia, 'Dirichlet's theorem on arithmetic progressions' — infinitely many primes congruent to a (mod d) for coprime a, d; Dirichlet, 1837; route: Dirichlet L-series, L(1, chi) != 0 for non-trivial chi; Selberg's 1949 elementary proof also noted; conjectured by Legendre (general form), Euler had the a = 1 case in 1775",
+   "source_url": "https://en.wikipedia.org/wiki/Dirichlet%27s_theorem_on_arithmetic_progressions",
+   "date": "unknown",
+   "peer_reviewed": "no",
+   "source_party": "Wikipedia community",
+   "verified_live": "2026-12-08 (Cycle 24 Increment 4: source identified in cycle24-work/batch-a-prep.md and re-verified live (HTTP 200) at admission; the Mathlib declaration it supports was verified at pin fc4f59e — grep of the pinned source + doc-gen4 page)",
+   "supports_theorems": [
+    "MN-THM-000042"
+   ],
+   "source_type": "wiki",
+   "note": "Encyclopedia exposition with references, not peer-reviewed; used for the statement, the Legendre/Euler history, the 1837 credit and both proof routes.",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4: admitted with Dirichlet's Theorem on Primes in Arithmetic Progressions (MN-THM-000042).",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-SRC-000117",
+   "type": "other",
+   "title": "MIT 18.785 — Lecture 17 (Dirichlet's theorem)",
+   "authors": [
+    "unknown"
+   ],
+   "publication_reference": "MIT 18.785 Number Theory I, Lecture 17 (Fall 2015), Theorem 17.1 (Dirichlet 1837): gcd(a, m) = 1 implies infinitely many primes p congruent to a mod m; route: characters isolate the class, log L(s, chi) analysis, L(1, chi) != 0 the key claim; Dirichlet proved more — equidistribution with Dirichlet density 1/phi(m) (weaker than PNT-in-AP natural density)",
+   "source_url": "https://math.mit.edu/classes/18.785/2015fa/LectureNotes17.pdf",
+   "date": "2015",
+   "peer_reviewed": "no",
+   "source_party": "MIT (18.785 Number Theory I)",
+   "verified_live": "2026-12-08 (Cycle 24 Increment 4: source identified in cycle24-work/batch-a-prep.md and re-verified live (HTTP 200) at admission; the Mathlib declaration it supports was verified at pin fc4f59e — grep of the pinned source + doc-gen4 page)",
+   "supports_theorems": [
+    "MN-THM-000042"
+   ],
+   "source_type": "lecture_notes",
+   "note": "University lecture notes, not peer-reviewed; the recorded main route's textbook source (characters + L(1, chi) != 0).",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4: admitted with Dirichlet's Theorem on Primes in Arithmetic Progressions (MN-THM-000042).",
+     "changes": "Created."
+    }
+   ]
   }
  ],
  "contributors": [
@@ -4248,6 +4369,78 @@
      "changes": "Created."
     }
    ]
+  },
+  {
+   "id": "MN-CON-000054",
+   "name": "Jacques Hadamard",
+   "role": [
+    "author"
+   ],
+   "affiliation": "19th–20th century",
+   "source_url": "https://en.wikipedia.org/wiki/Jacques_Hadamard",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4: admitted with the Prime Number Theorem (MN-THM-000041) — proved it in 1896 via zeta(1 + it) != 0.",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-CON-000055",
+   "name": "Charles Jean de la Vallée Poussin",
+   "role": [
+    "author"
+   ],
+   "affiliation": "19th–20th century",
+   "source_url": "https://en.wikipedia.org/wiki/Charles_Jean_de_la_Vall%C3%A9e_Poussin",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4: admitted with the Prime Number Theorem (MN-THM-000041) — proved it independently in 1896.",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-CON-000056",
+   "name": "Atle Selberg",
+   "role": [
+    "author"
+   ],
+   "affiliation": "20th century",
+   "source_url": "https://en.wikipedia.org/wiki/Atle_Selberg",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4: admitted with the Prime Number Theorem (MN-THM-000041) and Dirichlet's Theorem (MN-THM-000042) — elementary proofs of both, 1949.",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-CON-000057",
+   "name": "Adrien-Marie Legendre",
+   "role": [
+    "author"
+   ],
+   "affiliation": "18th–19th century",
+   "source_url": "https://en.wikipedia.org/wiki/Adrien-Marie_Legendre",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4: admitted with the Prime Number Theorem (MN-THM-000041) and Dirichlet's Theorem (MN-THM-000042) — conjectured both (PNT 1797/98; primes in arithmetic progressions, general form).",
+     "changes": "Created."
+    }
+   ]
   }
  ],
  "ai_agents": [
@@ -4571,8 +4764,8 @@
    "y": 759
   },
   "MN-THM-000004": {
-   "x": 690.5,
-   "y": 907
+   "x": 730.5,
+   "y": 1035
   },
   "MN-THM-000005": {
    "x": 235.5,
@@ -4615,7 +4808,7 @@
    "y": 575
   },
   "MN-THM-000014": {
-   "x": 859.5,
+   "x": 811.5,
    "y": 202
   },
   "MN-THM-000016": {
@@ -4671,16 +4864,16 @@
    "y": 2047
   },
   "MN-THM-000029": {
-   "x": 891.5,
-   "y": 2231
+   "x": 791.5,
+   "y": 2103
   },
   "MN-THM-000030": {
    "x": 860.5,
    "y": 1127
   },
   "MN-THM-000031": {
-   "x": 891.5,
-   "y": 1863
+   "x": 911.5,
+   "y": 1799
   },
   "MN-THM-000032": {
    "x": 173.5,
@@ -4696,7 +4889,7 @@
   },
   "MN-THM-000035": {
    "x": 868.5,
-   "y": 2463
+   "y": 2767
   },
   "MN-THM-000036": {
    "x": 275.5,
@@ -4717,6 +4910,14 @@
   "MN-THM-000040": {
    "x": 95.5,
    "y": 3075
+  },
+  "MN-THM-000041": {
+   "x": 141.5,
+   "y": 3823
+  },
+  "MN-THM-000042": {
+   "x": 161.5,
+   "y": 3539
   }
  },
  "theorems": [
@@ -4769,7 +4970,9 @@
    "dependents": [
     "MN-THM-000032",
     "MN-THM-000038",
-    "MN-THM-000040"
+    "MN-THM-000040",
+    "MN-THM-000041",
+    "MN-THM-000042"
    ],
    "field": "Number theory",
    "technique_main": "Construction, with contradiction in the modern telling",
@@ -4823,6 +5026,13 @@
      "date": "2026-12-08",
      "by": "MN-AGT-000001",
      "reason": "Cycle 24 Increment 3 fix pass: Gemini verdict B1-B4 applied (Chebyshev T/S maths, Erdos steps, deep source URLs, Basel author + FTC statement); re-staged from v25 base, layout cache reused",
+     "changes": "Changed field(s): computational_checks, dependents"
+    },
+    {
+     "version": 7,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4 fix pass: PNT + Dirichlet admissions (40 -> 42) with Gemini B1/B2 corrections applied",
      "changes": "Changed field(s): computational_checks, dependents"
     }
    ],
@@ -4939,8 +5149,8 @@
     "summary": "Counted exactly 168 primes up to 1,000, and checked Euclid's trick six times: multiply the first few primes together and add 1, and the result always has a brand-new prime factor.",
     "detail": "Sieve of Eratosthenes to 1,000, cross-checked against independent trial division for every n in 2..1000: pi(1000)=168. Euclid construction for k=1..6 (N = product of first k primes, +1; each N leaves remainder 1 modulo each of the first k primes, and its smallest prime factor — found by trial division and re-verified prime — is not among them): k=1: 2+1=3, new prime factor 3; k=2: 6+1=7, new prime factor 7; k=3: 30+1=31, new prime factor 31; k=4: 210+1=211, new prime factor 211; k=5: 2310+1=2311, new prime factor 2311; k=6: 30030+1=30031, new prime factor 59.",
     "note": "Exact arithmetic (integers, no rounding). Infinitude itself is not finitely testable; L5 verifies pi(1000)=168 and Euclid's construction on the first six primes. Instance test — not a proof.",
-    "run_sha256": "d7df34e479673ee6e7047dc4dcb47f235e73ca872e6168f500af5523dd0eb281",
-    "script_sha256": "81a89ae5ed4c7e23f7279d32cbc279ef9e21db207c0d9120db55a9e1508cc0a2"
+    "run_sha256": "257e92e6a9a6e21fce2bcb09978c21fe102e1a01d50114b136318691c349cf76",
+    "script_sha256": "9814cae76a3f2b9e98b886d866fc97381e07471a00fece9031f0ce23315c7bc0"
    }
   },
   {
@@ -5077,6 +5287,13 @@
      "by": "MN-AGT-000001",
      "reason": "Cycle 24 Increment 3 fix pass: Gemini verdict B1-B4 applied (Chebyshev T/S maths, Erdos steps, deep source URLs, Basel author + FTC statement); re-staged from v25 base, layout cache reused",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 11,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4 fix pass: PNT + Dirichlet admissions (40 -> 42) with Gemini B1/B2 corrections applied",
+     "changes": "Changed field(s): computational_checks"
     }
    ],
    "levels": {
@@ -5172,8 +5389,8 @@
     "summary": "Checked every fraction with denominator up to 5,000: none of them squares to exactly 2.",
     "detail": "Exhaustive exact-integer search: for every q in 1..5000 and every p in 1..(floor(sqrt(2)*q)+1), verified p^2 != 2*q^2 (17,683,705 (p,q) pairs tested). No fraction p/q with q <= 5000 squares to 2.",
     "note": "Exact arithmetic (integers, no rounding). Irrationality itself is not finitely testable; L5 verifies exhaustively that no fraction with denominator <= 5,000 squares to 2. Instance test — not a proof.",
-    "run_sha256": "d7df34e479673ee6e7047dc4dcb47f235e73ca872e6168f500af5523dd0eb281",
-    "script_sha256": "81a89ae5ed4c7e23f7279d32cbc279ef9e21db207c0d9120db55a9e1508cc0a2"
+    "run_sha256": "257e92e6a9a6e21fce2bcb09978c21fe102e1a01d50114b136318691c349cf76",
+    "script_sha256": "9814cae76a3f2b9e98b886d866fc97381e07471a00fece9031f0ce23315c7bc0"
    }
   },
   {
@@ -5284,6 +5501,13 @@
      "date": "2026-12-08",
      "by": "MN-AGT-000001",
      "reason": "Cycle 24 Increment 3 fix pass: Gemini verdict B1-B4 applied (Chebyshev T/S maths, Erdos steps, deep source URLs, Basel author + FTC statement); re-staged from v25 base, layout cache reused",
+     "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 8,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4 fix pass: PNT + Dirichlet admissions (40 -> 42) with Gemini B1/B2 corrections applied",
      "changes": "Changed field(s): computational_checks"
     }
    ],
@@ -5400,8 +5624,8 @@
     "summary": "Added up 1+2+...+n the slow way for every n up to 10,000 and matched it against the shortcut formula n(n+1)/2 every time.",
     "detail": "For every n in 0..10000: running total computed by direct addition equals n(n+1)/2 exactly (10,001 values, exact integer arithmetic; n(n+1) is always even, so the division is exact).",
     "note": "Exact arithmetic (integers/fractions, no rounding). Finite-range instance test — it tests examples, it does not prove the theorem.",
-    "run_sha256": "d7df34e479673ee6e7047dc4dcb47f235e73ca872e6168f500af5523dd0eb281",
-    "script_sha256": "81a89ae5ed4c7e23f7279d32cbc279ef9e21db207c0d9120db55a9e1508cc0a2"
+    "run_sha256": "257e92e6a9a6e21fce2bcb09978c21fe102e1a01d50114b136318691c349cf76",
+    "script_sha256": "9814cae76a3f2b9e98b886d866fc97381e07471a00fece9031f0ce23315c7bc0"
    }
   },
   {
@@ -5516,6 +5740,13 @@
      "date": "2026-12-08",
      "by": "MN-AGT-000001",
      "reason": "Cycle 24 Increment 3 fix pass: Gemini verdict B1-B4 applied (Chebyshev T/S maths, Erdos steps, deep source URLs, Basel author + FTC statement); re-staged from v25 base, layout cache reused",
+     "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 8,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4 fix pass: PNT + Dirichlet admissions (40 -> 42) with Gemini B1/B2 corrections applied",
      "changes": "Changed field(s): computational_checks"
     }
    ],
@@ -5632,8 +5863,8 @@
     "summary": "Checked 2,713 right-angled triangles exactly (integer side-length triples and fraction-coordinate triangles): the squares of the two shorter sides always add up to the square of the longest side, exactly.",
     "detail": "Three exact families: (1) 1,225 Euclid-formula integer triples (a=m^2-n^2, b=2mn, c=m^2+n^2) for 2<=m<=50, 1<=n<m; (2) 1,200 rational-coordinate triangles with the right angle at the origin (directions (u,v) in [-3,3]^2 minus (0,0), leg scales in {1/2, 1, 3/2, 2, 5/3}); (3) 288 translated copies (right angle at (1/3,2/5), (-2/7,1/4) or (5/2,-3/2)). In families (2)-(3) the right angle was certified by an exact Fraction dot product equal to 0, recomputed from the coordinates, and AB^2+AC^2=BC^2 verified exactly from coordinates. Discrimination control: the non-right triangle (0,0),(3,0),(1,2) correctly does NOT satisfy the equality.",
     "note": "Exact arithmetic (fractions/integers, no rounding); right angles certified by exact dot products recomputed from coordinates. Finite instance test — not a proof.",
-    "run_sha256": "d7df34e479673ee6e7047dc4dcb47f235e73ca872e6168f500af5523dd0eb281",
-    "script_sha256": "81a89ae5ed4c7e23f7279d32cbc279ef9e21db207c0d9120db55a9e1508cc0a2"
+    "run_sha256": "257e92e6a9a6e21fce2bcb09978c21fe102e1a01d50114b136318691c349cf76",
+    "script_sha256": "9814cae76a3f2b9e98b886d866fc97381e07471a00fece9031f0ce23315c7bc0"
    }
   },
   {
@@ -5757,6 +5988,13 @@
      "by": "MN-AGT-000001",
      "reason": "Cycle 24 Increment 3 fix pass: Gemini verdict B1-B4 applied (Chebyshev T/S maths, Erdos steps, deep source URLs, Basel author + FTC statement); re-staged from v25 base, layout cache reused",
      "changes": "Changed field(s): computational_checks, dependents"
+    },
+    {
+     "version": 8,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4 fix pass: PNT + Dirichlet admissions (40 -> 42) with Gemini B1/B2 corrections applied",
+     "changes": "Changed field(s): computational_checks"
     }
    ],
    "levels": {
@@ -5852,8 +6090,8 @@
     "summary": "Checked every number up to 10,000: each one breaks into primes in exactly one way (two different factoring methods always agreed).",
     "detail": "Every n in 2..10,000 factorised twice by independent methods — (a) trial division by successive integers, (b) recursion on a sieve-built smallest-prime-factor table — and the two factorisations required to be identical (9,999 numbers). For each n also verified: factors multiply back to n, every factor is prime (independent trial-division primality test), and factors are in nondecreasing order.",
     "note": "Exact arithmetic (integers/fractions, no rounding). Finite-range instance test — it tests examples, it does not prove the theorem.",
-    "run_sha256": "d7df34e479673ee6e7047dc4dcb47f235e73ca872e6168f500af5523dd0eb281",
-    "script_sha256": "81a89ae5ed4c7e23f7279d32cbc279ef9e21db207c0d9120db55a9e1508cc0a2"
+    "run_sha256": "257e92e6a9a6e21fce2bcb09978c21fe102e1a01d50114b136318691c349cf76",
+    "script_sha256": "9814cae76a3f2b9e98b886d866fc97381e07471a00fece9031f0ce23315c7bc0"
    }
   },
   {
@@ -5981,6 +6219,13 @@
      "by": "MN-AGT-000001",
      "reason": "Cycle 24 Increment 3 fix pass: Gemini verdict B1-B4 applied (Chebyshev T/S maths, Erdos steps, deep source URLs, Basel author + FTC statement); re-staged from v25 base, layout cache reused",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 9,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4 fix pass: PNT + Dirichlet admissions (40 -> 42) with Gemini B1/B2 corrections applied",
+     "changes": "Changed field(s): computational_checks"
     }
    ],
    "levels": {
@@ -6091,8 +6336,8 @@
     "summary": "Checked a million combinations: whenever a prime divides a product, it always divides one of the two numbers being multiplied.",
     "detail": "All 25 primes p<100, all a,b in 0..199: 1,000,000 (p,a,b) combinations tested exactly; in the 130,187 combinations where p|ab, p divided a or b every time. Discrimination control: for composite modulus 6 the implication correctly fails (6|2*3 but 6 divides neither 2 nor 3).",
     "note": "Exact arithmetic (integers/fractions, no rounding). Finite-range instance test — it tests examples, it does not prove the theorem.",
-    "run_sha256": "d7df34e479673ee6e7047dc4dcb47f235e73ca872e6168f500af5523dd0eb281",
-    "script_sha256": "81a89ae5ed4c7e23f7279d32cbc279ef9e21db207c0d9120db55a9e1508cc0a2"
+    "run_sha256": "257e92e6a9a6e21fce2bcb09978c21fe102e1a01d50114b136318691c349cf76",
+    "script_sha256": "9814cae76a3f2b9e98b886d866fc97381e07471a00fece9031f0ce23315c7bc0"
    }
   },
   {
@@ -6207,6 +6452,13 @@
      "by": "MN-AGT-000001",
      "reason": "Cycle 24 Increment 3 fix pass: Gemini verdict B1-B4 applied (Chebyshev T/S maths, Erdos steps, deep source URLs, Basel author + FTC statement); re-staged from v25 base, layout cache reused",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 7,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4 fix pass: PNT + Dirichlet admissions (40 -> 42) with Gemini B1/B2 corrections applied",
+     "changes": "Changed field(s): computational_checks"
     }
    ],
    "levels": {
@@ -6312,8 +6564,8 @@
     "summary": "For every pair of numbers up to 300, found integers x and y (positive, negative or zero) making ax+by exactly equal to the pair's greatest common divisor.",
     "detail": "Extended Euclidean algorithm run on all 90,601 pairs (a,b) with 0<=a,b<=300 (zeros included; gcd(0,0)=0 by the standard convention). For each pair: a*x+b*y=g verified exactly, g cross-checked against math.gcd, and g verified to divide both a and b.",
     "note": "Exact arithmetic (integers/fractions, no rounding). Finite-range instance test — it tests examples, it does not prove the theorem.",
-    "run_sha256": "d7df34e479673ee6e7047dc4dcb47f235e73ca872e6168f500af5523dd0eb281",
-    "script_sha256": "81a89ae5ed4c7e23f7279d32cbc279ef9e21db207c0d9120db55a9e1508cc0a2"
+    "run_sha256": "257e92e6a9a6e21fce2bcb09978c21fe102e1a01d50114b136318691c349cf76",
+    "script_sha256": "9814cae76a3f2b9e98b886d866fc97381e07471a00fece9031f0ce23315c7bc0"
    }
   },
   {
@@ -6425,6 +6677,13 @@
      "by": "MN-AGT-000001",
      "reason": "Cycle 24 Increment 3 fix pass: Gemini verdict B1-B4 applied (Chebyshev T/S maths, Erdos steps, deep source URLs, Basel author + FTC statement); re-staged from v25 base, layout cache reused",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 7,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4 fix pass: PNT + Dirichlet admissions (40 -> 42) with Gemini B1/B2 corrections applied",
+     "changes": "Changed field(s): computational_checks"
     }
    ],
    "levels": {
@@ -6530,8 +6789,8 @@
     "summary": "For every prime under 500 and every a from 1 to p-1, a^(p-1) leaves remainder 1 when divided by p — checked every case.",
     "detail": "All 95 primes p<500 (sieve, each re-verified prime by trial division), all a in 1..p-1: pow(a, p-1, p)==1 verified for 21,441 (p,a) pairs. Discrimination control: composite modulus 15 correctly fails (2^14 mod 15 = 4, not 1).",
     "note": "Exact arithmetic (integers/fractions, no rounding). Finite-range instance test — it tests examples, it does not prove the theorem.",
-    "run_sha256": "d7df34e479673ee6e7047dc4dcb47f235e73ca872e6168f500af5523dd0eb281",
-    "script_sha256": "81a89ae5ed4c7e23f7279d32cbc279ef9e21db207c0d9120db55a9e1508cc0a2"
+    "run_sha256": "257e92e6a9a6e21fce2bcb09978c21fe102e1a01d50114b136318691c349cf76",
+    "script_sha256": "9814cae76a3f2b9e98b886d866fc97381e07471a00fece9031f0ce23315c7bc0"
    }
   },
   {
@@ -6635,6 +6894,13 @@
      "by": "MN-AGT-000001",
      "reason": "Cycle 24 Increment 3 fix pass: Gemini verdict B1-B4 applied (Chebyshev T/S maths, Erdos steps, deep source URLs, Basel author + FTC statement); re-staged from v25 base, layout cache reused",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 7,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4 fix pass: PNT + Dirichlet admissions (40 -> 42) with Gemini B1/B2 corrections applied",
+     "changes": "Changed field(s): computational_checks"
     }
    ],
    "levels": {
@@ -6735,8 +7001,8 @@
     "summary": "Measured the three angles of 780 triangles (floating-point measurement): they always add up to 180 degrees (π radians), to within a billionth of a radian.",
     "detail": "780 deterministic triangles (integer coordinates A=(0,0), B=(a,b), C=(c,d) with a in 1..5, b in 0..3, c in 0..3, d in 1..5; plus a half/third-fraction coordinate family). Non-degeneracy (non-collinearity) certified exactly by integer/Fraction cross products before float conversion. Angles via atan2(|cross|, dot); largest observed |angle sum - pi| = 4.441e-16 radians, required < 1e-9.",
     "note": "Floating-point instance check (tolerance 1e-9 radians; angles via atan2). Triangle non-degeneracy certified exactly before float conversion. Finite instance test — not a proof.",
-    "run_sha256": "d7df34e479673ee6e7047dc4dcb47f235e73ca872e6168f500af5523dd0eb281",
-    "script_sha256": "81a89ae5ed4c7e23f7279d32cbc279ef9e21db207c0d9120db55a9e1508cc0a2"
+    "run_sha256": "257e92e6a9a6e21fce2bcb09978c21fe102e1a01d50114b136318691c349cf76",
+    "script_sha256": "9814cae76a3f2b9e98b886d866fc97381e07471a00fece9031f0ce23315c7bc0"
    }
   },
   {
@@ -6842,6 +7108,13 @@
      "by": "MN-AGT-000001",
      "reason": "Cycle 24 Increment 3 fix pass: Gemini verdict B1-B4 applied (Chebyshev T/S maths, Erdos steps, deep source URLs, Basel author + FTC statement); re-staged from v25 base, layout cache reused",
      "changes": "Changed field(s): computational_checks, dependents"
+    },
+    {
+     "version": 7,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4 fix pass: PNT + Dirichlet admissions (40 -> 42) with Gemini B1/B2 corrections applied",
+     "changes": "Changed field(s): computational_checks"
     }
    ],
    "levels": {
@@ -6942,8 +7215,8 @@
     "summary": "Added up geometric series term by term with exact fractions for five different ratios: the totals always matched the shortcut formula exactly.",
     "detail": "Ratios r in {1/2, 2/3, -1/3, 5/4, -3/2}, n (number of terms) in 0..60: term-by-term Fraction sum of r^0+...+r^(n-1) required to equal (1-r^n)/(1-r) exactly — 305 (r,n) cases, all exact, including negative and greater-than-1 ratios.",
     "note": "Exact arithmetic (integers/fractions, no rounding). Finite-range instance test — it tests examples, it does not prove the theorem.",
-    "run_sha256": "d7df34e479673ee6e7047dc4dcb47f235e73ca872e6168f500af5523dd0eb281",
-    "script_sha256": "81a89ae5ed4c7e23f7279d32cbc279ef9e21db207c0d9120db55a9e1508cc0a2"
+    "run_sha256": "257e92e6a9a6e21fce2bcb09978c21fe102e1a01d50114b136318691c349cf76",
+    "script_sha256": "9814cae76a3f2b9e98b886d866fc97381e07471a00fece9031f0ce23315c7bc0"
    }
   },
   {
@@ -7048,6 +7321,13 @@
      "by": "MN-AGT-000001",
      "reason": "Cycle 24 Increment 3 fix pass: Gemini verdict B1-B4 applied (Chebyshev T/S maths, Erdos steps, deep source URLs, Basel author + FTC statement); re-staged from v25 base, layout cache reused",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 7,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4 fix pass: PNT + Dirichlet admissions (40 -> 42) with Gemini B1/B2 corrections applied",
+     "changes": "Changed field(s): computational_checks"
     }
    ],
    "levels": {
@@ -7148,8 +7428,8 @@
     "summary": "Checked every possible way of putting 4 items into 3 boxes, 5 into 4, and 6 into 5: some box always ended up with at least two items.",
     "detail": "Exhaustive enumeration of all assignments: 4 items->3 boxes (81 assignments), 5->4 (1,024), 6->5 (15,625) — every assignment has a box with >=2 items. Larger counting check: 101 items into 100 boxes — greedy one-per-box assignment exhausts all 100 boxes after 100 items, leaving no unused box for item 101. Sharpness control: 100 items into 100 boxes can avoid collision (identity assignment), so the threshold is exactly items > boxes.",
     "note": "Exact (integer counting). Exhaustive over all assignments for 4->3, 5->4 and 6->5, plus a counting check at 100 boxes and a sharpness control. Instance test — not a proof.",
-    "run_sha256": "d7df34e479673ee6e7047dc4dcb47f235e73ca872e6168f500af5523dd0eb281",
-    "script_sha256": "81a89ae5ed4c7e23f7279d32cbc279ef9e21db207c0d9120db55a9e1508cc0a2"
+    "run_sha256": "257e92e6a9a6e21fce2bcb09978c21fe102e1a01d50114b136318691c349cf76",
+    "script_sha256": "9814cae76a3f2b9e98b886d866fc97381e07471a00fece9031f0ce23315c7bc0"
    }
   },
   {
@@ -7254,6 +7534,13 @@
      "by": "MN-AGT-000001",
      "reason": "Cycle 24 Increment 3 fix pass: Gemini verdict B1-B4 applied (Chebyshev T/S maths, Erdos steps, deep source URLs, Basel author + FTC statement); re-staged from v25 base, layout cache reused",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 7,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4 fix pass: PNT + Dirichlet admissions (40 -> 42) with Gemini B1/B2 corrections applied",
+     "changes": "Changed field(s): computational_checks"
     }
    ],
    "levels": {
@@ -7354,8 +7641,8 @@
     "summary": "Multiplied out (x+y)^n step by step up to n=20: the coefficients always matched the binomial coefficients exactly.",
     "detail": "Polynomial multiplication with exact integer coefficients for n=0..20: coefficients of (x+y)^n required to equal C(n,k) (math.comb) at every n; Pascal's recurrence C(n+1,k)=C(n,k-1)+C(n,k) verified on the multiplied-out coefficients themselves (210 recurrence checks); numeric evaluation (x+y)^n = sum C(n,k) x^k y^(n-k) verified exactly for (x,y) in [(2, 3), (-3, 5), (7, -2), (1, 1), (0, 4)] at every n (105 evaluations).",
     "note": "Exact arithmetic (integers/fractions, no rounding). Finite-range instance test — it tests examples, it does not prove the theorem.",
-    "run_sha256": "d7df34e479673ee6e7047dc4dcb47f235e73ca872e6168f500af5523dd0eb281",
-    "script_sha256": "81a89ae5ed4c7e23f7279d32cbc279ef9e21db207c0d9120db55a9e1508cc0a2"
+    "run_sha256": "257e92e6a9a6e21fce2bcb09978c21fe102e1a01d50114b136318691c349cf76",
+    "script_sha256": "9814cae76a3f2b9e98b886d866fc97381e07471a00fece9031f0ce23315c7bc0"
    }
   },
   {
@@ -7465,6 +7752,13 @@
      "by": "MN-AGT-000001",
      "reason": "Cycle 24 Increment 3 fix pass: Gemini verdict B1-B4 applied (Chebyshev T/S maths, Erdos steps, deep source URLs, Basel author + FTC statement); re-staged from v25 base, layout cache reused",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 7,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4 fix pass: PNT + Dirichlet admissions (40 -> 42) with Gemini B1/B2 corrections applied",
+     "changes": "Changed field(s): computational_checks"
     }
    ],
    "levels": {
@@ -7565,8 +7859,8 @@
     "summary": "Not applicable — this theorem is about infinite sets, so testing finite examples cannot check it. It is machine-checked in the Lean layer (L3) instead.",
     "detail": "No finite instance check was run, deliberately: any finite test would test a different (finite) statement and could mislead. Coverage for this theorem comes from L1 (literature), L2 (structured proof) and L3 (Lean, zero axioms).",
     "note": "Transfinite set-theoretic statement — finite instance testing is not applicable; machine-checked constructively in L3 with zero axioms.",
-    "run_sha256": "d7df34e479673ee6e7047dc4dcb47f235e73ca872e6168f500af5523dd0eb281",
-    "script_sha256": "81a89ae5ed4c7e23f7279d32cbc279ef9e21db207c0d9120db55a9e1508cc0a2"
+    "run_sha256": "257e92e6a9a6e21fce2bcb09978c21fe102e1a01d50114b136318691c349cf76",
+    "script_sha256": "9814cae76a3f2b9e98b886d866fc97381e07471a00fece9031f0ce23315c7bc0"
    }
   },
   {
@@ -7669,6 +7963,13 @@
      "by": "MN-AGT-000001",
      "reason": "Cycle 24 Increment 3 fix pass: Gemini verdict B1-B4 applied (Chebyshev T/S maths, Erdos steps, deep source URLs, Basel author + FTC statement); re-staged from v25 base, layout cache reused",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 6,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4 fix pass: PNT + Dirichlet admissions (40 -> 42) with Gemini B1/B2 corrections applied",
+     "changes": "Changed field(s): computational_checks"
     }
    ],
    "levels": {
@@ -7769,8 +8070,8 @@
     "summary": "Added up 1 + 1/2 + 1/3 + ... with exact fractions: the total passed 6 by the 1,024th term, and every doubling block added at least a half — so the total keeps growing without bound.",
     "detail": "Exact Fraction partial sums H_n to n=1,024. For each k=1..10: block sum over n in (2^(k-1), 2^k] verified >= 1/2 exactly (the block has 2^(k-1) terms, each >= 1/2^k), and H_{2^k} >= 1 + k/2 verified exactly. Decimal renderings of the exact fractions: k=1: block=0.5000 (>=1/2), H_2=1.5000 (>= 1.5); k=2: block=0.5833 (>=1/2), H_4=2.0833 (>= 2.0); k=3: block=0.6345 (>=1/2), H_8=2.7179 (>= 2.5); k=4: block=0.6629 (>=1/2), H_16=3.3807 (>= 3.0); k=5: block=0.6778 (>=1/2), H_32=4.0585 (>= 3.5); k=6: block=0.6854 (>=1/2), H_64=4.7439 (>= 4.0); k=7: block=0.6893 (>=1/2), H_128=5.4331 (>= 4.5); k=8: block=0.6912 (>=1/2), H_256=6.1243 (>= 5.0); k=9: block=0.6922 (>=1/2), H_512=6.8165 (>= 5.5); k=10: block=0.6927 (>=1/2), H_1024=7.5092 (>= 6.0).",
     "note": "Exact arithmetic (fractions, no rounding). Divergence is a statement about all partial sums; L5 verifies the block-growth pattern (>= 1/2 per doubling) exactly for the first ten doublings. Instance test — not a proof.",
-    "run_sha256": "d7df34e479673ee6e7047dc4dcb47f235e73ca872e6168f500af5523dd0eb281",
-    "script_sha256": "81a89ae5ed4c7e23f7279d32cbc279ef9e21db207c0d9120db55a9e1508cc0a2"
+    "run_sha256": "257e92e6a9a6e21fce2bcb09978c21fe102e1a01d50114b136318691c349cf76",
+    "script_sha256": "9814cae76a3f2b9e98b886d866fc97381e07471a00fece9031f0ce23315c7bc0"
    }
   },
   {
@@ -7874,6 +8175,13 @@
      "by": "MN-AGT-000001",
      "reason": "Cycle 24 Increment 3 fix pass: Gemini verdict B1-B4 applied (Chebyshev T/S maths, Erdos steps, deep source URLs, Basel author + FTC statement); re-staged from v25 base, layout cache reused",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 6,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4 fix pass: PNT + Dirichlet admissions (40 -> 42) with Gemini B1/B2 corrections applied",
+     "changes": "Changed field(s): computational_checks"
     }
    ],
    "levels": {
@@ -7974,8 +8282,8 @@
     "summary": "Checked 65,536 pairs of fractions: the average of two numbers is never less than the square root of their product, with equality only when the two numbers are equal.",
     "detail": "Exact rational grid: a,b ranging over all 256 distinct fractions p/q with 0<=p<=20, 1<=q<=20 (65,536 ordered pairs, including 0). Verified (a+b)^2 >= 4ab exactly for every pair; equality holds exactly on the 256 diagonal pairs a=b and is strict otherwise. A floating-point cross-check sqrt(ab) <= (a+b)/2 (tolerance 1e-12) agreed on the same grid.",
     "note": "Exact arithmetic (fractions). Tested the squared form (a+b)^2 >= 4ab, which for a,b >= 0 is equivalent to sqrt(ab) <= (a+b)/2 because both sides are non-negative and squaring preserves order; a floating-point square-root cross-check (tolerance 1e-12) agreed on the same grid. Finite instance test — not a proof.",
-    "run_sha256": "d7df34e479673ee6e7047dc4dcb47f235e73ca872e6168f500af5523dd0eb281",
-    "script_sha256": "81a89ae5ed4c7e23f7279d32cbc279ef9e21db207c0d9120db55a9e1508cc0a2"
+    "run_sha256": "257e92e6a9a6e21fce2bcb09978c21fe102e1a01d50114b136318691c349cf76",
+    "script_sha256": "9814cae76a3f2b9e98b886d866fc97381e07471a00fece9031f0ce23315c7bc0"
    }
   },
   {
@@ -8084,6 +8392,13 @@
      "by": "MN-AGT-000001",
      "reason": "Cycle 24 Increment 3 fix pass: Gemini verdict B1-B4 applied (Chebyshev T/S maths, Erdos steps, deep source URLs, Basel author + FTC statement); re-staged from v25 base, layout cache reused",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 6,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4 fix pass: PNT + Dirichlet admissions (40 -> 42) with Gemini B1/B2 corrections applied",
+     "changes": "Changed field(s): computational_checks"
     }
    ],
    "levels": {
@@ -8184,8 +8499,8 @@
     "summary": "Used bisection (repeatedly halving the interval) on three example functions: each time it narrowed in on a point where the function crosses the target value, with the sign change holding at every step.",
     "detail": "Exact rational bisection (80 iterations, exact sign tests, sign change asserted at every step, final width exactly (b-a)/2^80): x^2-2 on [0,2] brackets sqrt(2) with lo^2<2<hi^2; x^3-x-1 on [1,2] brackets its root. Floating-point bisection: cos(x)-x on [0,1], 51 iterations to final float bracket [0.7390851332151607, 0.7390851332151607] (width 0.000e+00, <=1e-15; the bracket collapses to the float fixed point where cos(x)==x exactly in double precision), |f(mid)|=0.000e+00 (<1e-12). Discrimination control: the discontinuous jump function (-1 below 1/2, +1 at/above 1/2) keeps its sign change under bisection yet never equals 0 — continuity is essential, which is why these instances test IVT but cannot prove it.",
     "note": "Exact rational bisection for x^2-2 and x^3-x-1; floating-point bisection for cos(x)-x. Instance testing only: the theorem's proof rests on completeness of the real numbers (L1-L3); L5 tests instances and does not prove the theorem.",
-    "run_sha256": "d7df34e479673ee6e7047dc4dcb47f235e73ca872e6168f500af5523dd0eb281",
-    "script_sha256": "81a89ae5ed4c7e23f7279d32cbc279ef9e21db207c0d9120db55a9e1508cc0a2"
+    "run_sha256": "257e92e6a9a6e21fce2bcb09978c21fe102e1a01d50114b136318691c349cf76",
+    "script_sha256": "9814cae76a3f2b9e98b886d866fc97381e07471a00fece9031f0ce23315c7bc0"
    }
   },
   {
@@ -8278,6 +8593,13 @@
      "date": "2026-12-08",
      "by": "MN-AGT-000001",
      "reason": "Cycle 24 Increment 3 fix pass: Gemini verdict B1-B4 applied (Chebyshev T/S maths, Erdos steps, deep source URLs, Basel author + FTC statement); re-staged from v25 base, layout cache reused",
+     "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 5,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4 fix pass: PNT + Dirichlet admissions (40 -> 42) with Gemini B1/B2 corrections applied",
      "changes": "Changed field(s): computational_checks"
     }
    ],
@@ -8384,8 +8706,8 @@
     "summary": "For every n from 2 to 80, (n-1)! leaves remainder n-1 on division by n exactly when n is prime — the biconditional held in every case.",
     "detail": "Exact integer arithmetic: (n-1)! mod n computed for all n in 2..80 (22 primes, 57 composites, primality by independent trial division). Primes all give n-1; composites never do. Stronger composite pattern also verified: composite n != 4 gives (n-1)! mod n == 0, while n=4 gives 3! mod 4 == 2 (the unique exception).",
     "note": "Exact arithmetic (integers/fractions, no rounding). Finite-range instance test — it tests examples, it does not prove the theorem.",
-    "run_sha256": "d7df34e479673ee6e7047dc4dcb47f235e73ca872e6168f500af5523dd0eb281",
-    "script_sha256": "81a89ae5ed4c7e23f7279d32cbc279ef9e21db207c0d9120db55a9e1508cc0a2"
+    "run_sha256": "257e92e6a9a6e21fce2bcb09978c21fe102e1a01d50114b136318691c349cf76",
+    "script_sha256": "9814cae76a3f2b9e98b886d866fc97381e07471a00fece9031f0ce23315c7bc0"
    }
   },
   {
@@ -8478,6 +8800,13 @@
      "date": "2026-12-08",
      "by": "MN-AGT-000001",
      "reason": "Cycle 24 Increment 3 fix pass: Gemini verdict B1-B4 applied (Chebyshev T/S maths, Erdos steps, deep source URLs, Basel author + FTC statement); re-staged from v25 base, layout cache reused",
+     "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 5,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4 fix pass: PNT + Dirichlet admissions (40 -> 42) with Gemini B1/B2 corrections applied",
      "changes": "Changed field(s): computational_checks"
     }
    ],
@@ -8584,8 +8913,8 @@
     "summary": "For every pair of coprime moduli up to 20 and every choice of remainders, built a number meeting both congruences and confirmed by exhaustive search that it is the only one below the product of the moduli.",
     "detail": "Bezout construction x = a*v*n + b*u*m (u*m+v*n=1 from extended Euclid) verified on 26,348 systems over 216 coprime pairs (m,n in 2..20); uniqueness verified by exhaustive scan of [0, m*n) for every system. Sunzi's system x=2 (mod 3), x=3 (mod 5), x=2 (mod 7) solved by iterating the pair construction gives 23 (mod 105). Discrimination control: the non-coprime system x=1 (mod 4), x=2 (mod 6) has no solution at all (parity conflict), confirmed by exhaustive scan — coprimality is essential.",
     "note": "Exact arithmetic (integers/fractions, no rounding). Finite-range instance test — it tests examples, it does not prove the theorem.",
-    "run_sha256": "d7df34e479673ee6e7047dc4dcb47f235e73ca872e6168f500af5523dd0eb281",
-    "script_sha256": "81a89ae5ed4c7e23f7279d32cbc279ef9e21db207c0d9120db55a9e1508cc0a2"
+    "run_sha256": "257e92e6a9a6e21fce2bcb09978c21fe102e1a01d50114b136318691c349cf76",
+    "script_sha256": "9814cae76a3f2b9e98b886d866fc97381e07471a00fece9031f0ce23315c7bc0"
    }
   },
   {
@@ -8638,7 +8967,9 @@
     "MN-THM-000008",
     "MN-THM-000007"
    ],
-   "dependents": [],
+   "dependents": [
+    "MN-THM-000042"
+   ],
    "field": "Number theory",
    "technique_main": "Permutation of the reduced residue system by multiplication by a (cancellation via invertibility from Bézout) — generalises Fermat's little theorem; the group-theoretic proof via Lagrange's theorem is recorded as an independent route",
    "badges": [
@@ -8678,6 +9009,13 @@
      "by": "MN-AGT-000001",
      "reason": "Cycle 24 Increment 3 fix pass: Gemini verdict B1-B4 applied (Chebyshev T/S maths, Erdos steps, deep source URLs, Basel author + FTC statement); re-staged from v25 base, layout cache reused",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 5,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4 fix pass: PNT + Dirichlet admissions (40 -> 42) with Gemini B1/B2 corrections applied",
+     "changes": "Changed field(s): computational_checks, dependents"
     }
    ],
    "levels": {
@@ -8778,8 +9116,8 @@
     "summary": "For every modulus up to 80 and every a sharing no factor with it, a raised to the totient power leaves remainder 1 — checked every case.",
     "detail": "phi(n) computed by direct gcd counting; pow(a, phi(n), n) == 1 verified for 1,965 coprime (a,n) pairs with 2<=n<=80. Fermat special case included: for prime p, phi(p)=p-1 by the same count. Negative control: the non-coprime pair a=2, n=4 gives 2^phi(4)=2^2 mod 4 = 0, not 1 — the coprimality hypothesis cannot be dropped.",
     "note": "Exact arithmetic (integers/fractions, no rounding). Finite-range instance test — it tests examples, it does not prove the theorem.",
-    "run_sha256": "d7df34e479673ee6e7047dc4dcb47f235e73ca872e6168f500af5523dd0eb281",
-    "script_sha256": "81a89ae5ed4c7e23f7279d32cbc279ef9e21db207c0d9120db55a9e1508cc0a2"
+    "run_sha256": "257e92e6a9a6e21fce2bcb09978c21fe102e1a01d50114b136318691c349cf76",
+    "script_sha256": "9814cae76a3f2b9e98b886d866fc97381e07471a00fece9031f0ce23315c7bc0"
    }
   },
   {
@@ -8871,6 +9209,13 @@
      "date": "2026-12-08",
      "by": "MN-AGT-000001",
      "reason": "Cycle 24 Increment 3 fix pass: Gemini verdict B1-B4 applied (Chebyshev T/S maths, Erdos steps, deep source URLs, Basel author + FTC statement); re-staged from v25 base, layout cache reused",
+     "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 5,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4 fix pass: PNT + Dirichlet admissions (40 -> 42) with Gemini B1/B2 corrections applied",
      "changes": "Changed field(s): computational_checks"
     }
    ],
@@ -8972,8 +9317,8 @@
     "summary": "Across thousands of small integer polynomials, every rational root found by exhaustive search had its numerator dividing the constant term and its denominator dividing the leading coefficient — no exceptions.",
     "detail": "All 2,052 polynomials of degree 1-3 with coefficients in -3..3 and non-zero end coefficients. Rational roots searched exhaustively over p/q with |p|<=12, 1<=q<=12 by exact Fraction evaluation (5,648 root occurrences); each root in lowest terms verified p | a0 and q | an and membership in the theorem's candidate list (10,488 candidates evaluated). Discrimination: 9,908 candidates were not roots — the theorem filters candidates, it does not promise roots (e.g. x^2-2 has candidates +-1, +-2 and no rational root).",
     "note": "Exact arithmetic (integers/fractions, no rounding). Finite-range instance test — it tests examples, it does not prove the theorem.",
-    "run_sha256": "d7df34e479673ee6e7047dc4dcb47f235e73ca872e6168f500af5523dd0eb281",
-    "script_sha256": "81a89ae5ed4c7e23f7279d32cbc279ef9e21db207c0d9120db55a9e1508cc0a2"
+    "run_sha256": "257e92e6a9a6e21fce2bcb09978c21fe102e1a01d50114b136318691c349cf76",
+    "script_sha256": "9814cae76a3f2b9e98b886d866fc97381e07471a00fece9031f0ce23315c7bc0"
    }
   },
   {
@@ -9067,6 +9412,13 @@
      "date": "2026-12-08",
      "by": "MN-AGT-000001",
      "reason": "Cycle 24 Increment 3 fix pass: Gemini verdict B1-B4 applied (Chebyshev T/S maths, Erdos steps, deep source URLs, Basel author + FTC statement); re-staged from v25 base, layout cache reused",
+     "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 5,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4 fix pass: PNT + Dirichlet admissions (40 -> 42) with Gemini B1/B2 corrections applied",
      "changes": "Changed field(s): computational_checks"
     }
    ],
@@ -9173,8 +9525,8 @@
     "summary": "For thousands of pairs of small integer vectors, the squared dot product never exceeded the product of the squared lengths, with equality exactly when one vector is a multiple of the other.",
     "detail": "Exact integer arithmetic on 5,884,851 ordered pairs of vectors of lengths 2-4 with entries in -3..3: (sum u_i v_i)^2 <= (sum u_i^2)(sum v_i^2) verified for every pair; the gap verified to equal Lagrange's identity (1/2) sum_{i,j} (u_i v_j - u_j v_i)^2 exactly; equality held on exactly the 12,531 linearly dependent pairs (including zero-vector and negative-multiple cases) and was strict on the other 5,872,320. Rational instances: u=(1/2,-3/4,2), v=(2,1/3,-1) gives (u.v)^2 < |u|^2|v|^2 strictly; v=-3u gives equality — both checked exactly with Fractions.",
     "note": "Exact arithmetic (integers/fractions, no rounding). Tested the squared finite-sum form (sum u_i v_i)^2 <= (sum u_i^2)(sum v_i^2), equivalent to |<u,v>| <= ||u|| ||v|| for the dot product since both sides are non-negative; the general inner-product statement rests on L1-L3. Finite instance test — not a proof.",
-    "run_sha256": "d7df34e479673ee6e7047dc4dcb47f235e73ca872e6168f500af5523dd0eb281",
-    "script_sha256": "81a89ae5ed4c7e23f7279d32cbc279ef9e21db207c0d9120db55a9e1508cc0a2"
+    "run_sha256": "257e92e6a9a6e21fce2bcb09978c21fe102e1a01d50114b136318691c349cf76",
+    "script_sha256": "9814cae76a3f2b9e98b886d866fc97381e07471a00fece9031f0ce23315c7bc0"
    }
   },
   {
@@ -9257,6 +9609,13 @@
      "date": "2026-12-08",
      "by": "MN-AGT-000001",
      "reason": "Cycle 24 Increment 3 fix pass: Gemini verdict B1-B4 applied (Chebyshev T/S maths, Erdos steps, deep source URLs, Basel author + FTC statement); re-staged from v25 base, layout cache reused",
+     "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 4,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4 fix pass: PNT + Dirichlet admissions (40 -> 42) with Gemini B1/B2 corrections applied",
      "changes": "Changed field(s): computational_checks"
     }
    ],
@@ -9363,8 +9722,8 @@
     "summary": "For each test predicate (squares beating a bound, remainder classes, primality) and for 200 deterministic finite sets, the least witness found by search always satisfied the predicate with every smaller number failing it.",
     "detail": "Bounded-search least witnesses verified exactly (witness satisfies the predicate; every smaller n fails it) for 17 decidable predicates: n*n > 0: least witness 1; n*n > 1: least witness 2; n*n > 2: least witness 2; n*n > 5: least witness 3; n*n > 10: least witness 4; n*n > 50: least witness 8; n*n > 100: least witness 11; n*n > 500: least witness 23; n*n > 999: least witness 32; n*n > 1000: least witness 32; n*n > 10000: least witness 101; n % 7 == 3: least witness 3; n prime (trial division): least witness 2; n prime and n > 100: least witness 101; n*n % 100 == 36: least witness 6; n % 13 == 5 and n*n > 200: least witness 18; n % 11 == 0 and n > 0: least witness 11. Set form: 200 deterministic pseudo-random finite subsets of 0..59 (fixed-seed LCG) given as characteristic predicates — least element exists, equals the set minimum, and is <= every member. Discrimination control: the everywhere-false predicate and n<0 correctly have no least witness — non-emptiness is essential.",
     "note": "Exact arithmetic (integers, no rounding). Least witnesses verified for decidable predicates and deterministic finite sets on bounded ranges; the principle itself (every non-empty set of naturals) is not finitely testable. Instance test — not a proof.",
-    "run_sha256": "d7df34e479673ee6e7047dc4dcb47f235e73ca872e6168f500af5523dd0eb281",
-    "script_sha256": "81a89ae5ed4c7e23f7279d32cbc279ef9e21db207c0d9120db55a9e1508cc0a2"
+    "run_sha256": "257e92e6a9a6e21fce2bcb09978c21fe102e1a01d50114b136318691c349cf76",
+    "script_sha256": "9814cae76a3f2b9e98b886d866fc97381e07471a00fece9031f0ce23315c7bc0"
    }
   },
   {
@@ -9448,6 +9807,13 @@
      "date": "2026-12-08",
      "by": "MN-AGT-000001",
      "reason": "Cycle 24 Increment 3 fix pass: Gemini verdict B1-B4 applied (Chebyshev T/S maths, Erdos steps, deep source URLs, Basel author + FTC statement); re-staged from v25 base, layout cache reused",
+     "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 4,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4 fix pass: PNT + Dirichlet admissions (40 -> 42) with Gemini B1/B2 corrections applied",
      "changes": "Changed field(s): computational_checks"
     }
    ],
@@ -9549,8 +9915,8 @@
     "summary": "For every m up to 600 and every divisor n up to 60, the quotient and remainder always rebuild m exactly with the remainder smaller than the divisor — and no other pair does.",
     "detail": "Exhaustive exact-integer check on 36,060 (m,n) pairs (0<=m<=600, 1<=n<=60): m == n*q + r and r < n for q=m//n, r=m%n. Uniqueness verified in the window q' in q-2..q+2 (174,810 window pairs; r' = r + n*(q-q') exactly, so q'<=q-1 forces r'>=n and q'>=q+1 forces r'<0), plus a full scan of every q' in 0..m+1 for 3,630 smaller pairs. Discrimination control: with r<=n instead of r<n uniqueness correctly fails (m=12, n=3: both (4,0) and (3,3) satisfy the equation) — the strict bound is essential.",
     "note": "Exact arithmetic (integers, no rounding). Exhaustive over 0<=m<=600, 1<=n<=60 with window and full-scan uniqueness checks. Finite-range instance test — it tests examples, it does not prove the theorem.",
-    "run_sha256": "d7df34e479673ee6e7047dc4dcb47f235e73ca872e6168f500af5523dd0eb281",
-    "script_sha256": "81a89ae5ed4c7e23f7279d32cbc279ef9e21db207c0d9120db55a9e1508cc0a2"
+    "run_sha256": "257e92e6a9a6e21fce2bcb09978c21fe102e1a01d50114b136318691c349cf76",
+    "script_sha256": "9814cae76a3f2b9e98b886d866fc97381e07471a00fece9031f0ce23315c7bc0"
    }
   },
   {
@@ -9641,6 +10007,13 @@
      "date": "2026-12-08",
      "by": "MN-AGT-000001",
      "reason": "Cycle 24 Increment 3 fix pass: Gemini verdict B1-B4 applied (Chebyshev T/S maths, Erdos steps, deep source URLs, Basel author + FTC statement); re-staged from v25 base, layout cache reused",
+     "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 4,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4 fix pass: PNT + Dirichlet admissions (40 -> 42) with Gemini B1/B2 corrections applied",
      "changes": "Changed field(s): computational_checks"
     }
    ],
@@ -9747,8 +10120,8 @@
     "summary": "Bisection with exact fractions bracketed the least upper bound of {x : x² < 2} to within 2/2⁴⁰, with the lower end always inside the set and the upper end always a true upper bound; the set {1 − 1/n} has least upper bound exactly 1, and finite sets have sup equal to their max.",
     "detail": "S1={x>=0 : x*x<2}: 40 exact bisection steps on [0,2] maintaining lo*lo<2<=hi*hi and hi-lo=2/2^k exactly at every step (lo increased on 22 steps); final bracket width 2/2^40. lo is not an upper bound: the explicit rational y=lo+(2-lo*lo)/(2*hi+2) satisfies y>lo and y*y<2 exactly. hi is an upper bound: verified on 10,050 sampled rationals p/q (x*x<2 forces x<=hi; x>hi forces x*x>=2 by exact monotonicity of squaring). Companion {x>=0 : x*x<4} (sup=2): same bisection brackets 2 with lo*lo<4 strict throughout — the <= invariant is caught here, where bisection hits the boundary point 2 (2*2=4 is not < 4). S2={1-1/n}: 1 is an upper bound (1-1/n<1 exactly, n=1..1000) and 1-1/N is not (witness n=N+1), N=1..100; leastness verified on sampled rationals u<1. S3: 4 finite sets, sup==max exactly (max is a member, an upper bound, and any smaller candidate is beaten by max itself).",
     "note": "Exact rational arithmetic (Fractions, no rounding). Bisection brackets suprema on instances ({x*x<2}, {x*x<4}, {1-1/n}, finite sets) with exact width and bound properties; completeness itself (every non-empty bounded-above set of reals) is not finitely testable. Instance test — not a proof.",
-    "run_sha256": "d7df34e479673ee6e7047dc4dcb47f235e73ca872e6168f500af5523dd0eb281",
-    "script_sha256": "81a89ae5ed4c7e23f7279d32cbc279ef9e21db207c0d9120db55a9e1508cc0a2"
+    "run_sha256": "257e92e6a9a6e21fce2bcb09978c21fe102e1a01d50114b136318691c349cf76",
+    "script_sha256": "9814cae76a3f2b9e98b886d866fc97381e07471a00fece9031f0ce23315c7bc0"
    }
   },
   {
@@ -9836,6 +10209,13 @@
      "date": "2026-12-08",
      "by": "MN-AGT-000001",
      "reason": "Cycle 24 Increment 3 fix pass: Gemini verdict B1-B4 applied (Chebyshev T/S maths, Erdos steps, deep source URLs, Basel author + FTC statement); re-staged from v25 base, layout cache reused",
+     "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 4,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4 fix pass: PNT + Dirichlet admissions (40 -> 42) with Gemini B1/B2 corrections applied",
      "changes": "Changed field(s): computational_checks"
     }
    ],
@@ -9942,8 +10322,8 @@
     "summary": "For every test rational — negatives, fractions, million-scale values, integers — floor(x)+1 was always the least integer strictly above x, and 1/n could always be made smaller than any given epsilon.",
     "detail": "Exact Fraction arithmetic on 841 rationals (p/q grid, integers, 10^6-scale values, k-1/2^k and k+1/2^k forms for k=0..30): n=floor(x)+1 (exact floor via numerator//denominator) satisfies x<n and n-1<=x (minimality), and the natural-number witness max(0, floor(x)+1) is the least natural exceeding x. Epsilon form: 450 cases (eps=1/k for k=1..50, least n=k+1 with 1/n<eps verified exactly, plus general rational eps). Multiplicative form: 16 (x,y) pairs with n*x>y minimal. Discrimination control: n=floor(x) correctly fails for integer x (x<n is false when n=x).",
     "note": "Exact rational arithmetic (Fractions, no rounding). Least-integer and epsilon forms verified on a wide rational grid including 10^6-scale values; the property for all reals rests on L1-L3. Finite instance test — not a proof.",
-    "run_sha256": "d7df34e479673ee6e7047dc4dcb47f235e73ca872e6168f500af5523dd0eb281",
-    "script_sha256": "81a89ae5ed4c7e23f7279d32cbc279ef9e21db207c0d9120db55a9e1508cc0a2"
+    "run_sha256": "257e92e6a9a6e21fce2bcb09978c21fe102e1a01d50114b136318691c349cf76",
+    "script_sha256": "9814cae76a3f2b9e98b886d866fc97381e07471a00fece9031f0ce23315c7bc0"
    }
   },
   {
@@ -10032,6 +10412,13 @@
      "date": "2026-12-08",
      "by": "MN-AGT-000001",
      "reason": "Cycle 24 Increment 3 fix pass: Gemini verdict B1-B4 applied (Chebyshev T/S maths, Erdos steps, deep source URLs, Basel author + FTC statement); re-staged from v25 base, layout cache reused",
+     "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 4,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4 fix pass: PNT + Dirichlet admissions (40 -> 42) with Gemini B1/B2 corrections applied",
      "changes": "Changed field(s): computational_checks"
     }
    ],
@@ -10133,8 +10520,8 @@
     "summary": "Extracted convergent and monotone subsequences from bounded example sequences with exact fractions: the even terms of (−1)ⁿ + 1/(n+1) close in on 1 with an exact 1/(2k+1) error, the peak argument produced monotone subsequences from two test sequences, and 1 − 1/(n+1) climbs to its least upper bound 1.",
     "detail": "(a) x_n=(-1)^n+1/(n+1), n=0..99: |x_n|<=2 exactly; even subsequence |x_{2k}-1|==1/(2k+1) exactly with tail bounds |x_{2k}-1|<=1/(2K+1) for k>=K verified exactly; odd subsequence |x_{2k+1}+1|==1/(2k+2). (b) Peak-argument extraction (peaks form a non-increasing subsequence; the greedy smallest-larger walk from a non-peak forms a strictly increasing one), indices strictly increasing and values monotone verified exactly: seq1 ((7n)%11)/3 - 1/(n+1): 4 peaks (non-increasing subsequence), greedy strictly-increasing subsequence of length 20, all terms within [-1, 1907/573]; seq2 fixed-seed pseudo-random: 10 peaks (non-increasing subsequence), greedy strictly-increasing subsequence of length 9, all terms within [-999/200, 5]. (c) x_n=1-1/(n+1): strictly increasing, bounded by 1, |x_n-1|==1/(n+1) exactly; sup=1 instance property (1 an upper bound; 1-1/N beaten by x_N); eps-tail thresholds verified for eps=1/k, k=1..50.",
     "note": "Exact rational arithmetic (Fractions, no rounding). Finite computation exercises the peak-argument extraction algorithm and exact convergence bounds on instances; it does not verify the infinitary statement (every bounded sequence has a convergent subsequence), which rests on L1-L3. Instance test — not a proof.",
-    "run_sha256": "d7df34e479673ee6e7047dc4dcb47f235e73ca872e6168f500af5523dd0eb281",
-    "script_sha256": "81a89ae5ed4c7e23f7279d32cbc279ef9e21db207c0d9120db55a9e1508cc0a2"
+    "run_sha256": "257e92e6a9a6e21fce2bcb09978c21fe102e1a01d50114b136318691c349cf76",
+    "script_sha256": "9814cae76a3f2b9e98b886d866fc97381e07471a00fece9031f0ce23315c7bc0"
    }
   },
   {
@@ -10217,6 +10604,13 @@
      "date": "2026-12-08",
      "by": "MN-AGT-000001",
      "reason": "Cycle 24 Increment 3 fix pass: Gemini verdict B1-B4 applied (Chebyshev T/S maths, Erdos steps, deep source URLs, Basel author + FTC statement); re-staged from v25 base, layout cache reused",
+     "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 3,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4 fix pass: PNT + Dirichlet admissions (40 -> 42) with Gemini B1/B2 corrections applied",
      "changes": "Changed field(s): computational_checks"
     }
    ],
@@ -10318,8 +10712,8 @@
     "summary": "For each of the primes 2, 3, 5, 7, 11 and 13, checked every denominator up to 2,000: no fraction with that denominator squares to the prime.",
     "detail": "Exact-integer search: for p in [2, 3, 5, 7, 11, 13] (each verified prime by trial division) and every b in 1..2000, p*b^2 is not a perfect square (math.isqrt exact test; 12,000 (p,b) pairs), so no a/b with b <= 2000 satisfies a^2 = p*b^2. Independent cross-check by the direct a-loop for b <= 50 (19,211 (a,b) pairs): a^2 != p*b^2 throughout. Control: 4*1^2 = 2^2 is correctly recognised as a square, so the test discriminates.",
     "note": "Exact arithmetic (integers, no rounding). Irrationality itself is not finitely testable; L5 verifies exhaustively that no fraction with denominator <= 2,000 squares to any of the primes 2, 3, 5, 7, 11, 13, by two independent exact methods. Instance test — not a proof.",
-    "run_sha256": "d7df34e479673ee6e7047dc4dcb47f235e73ca872e6168f500af5523dd0eb281",
-    "script_sha256": "81a89ae5ed4c7e23f7279d32cbc279ef9e21db207c0d9120db55a9e1508cc0a2"
+    "run_sha256": "257e92e6a9a6e21fce2bcb09978c21fe102e1a01d50114b136318691c349cf76",
+    "script_sha256": "9814cae76a3f2b9e98b886d866fc97381e07471a00fece9031f0ce23315c7bc0"
    }
   },
   {
@@ -10405,6 +10799,13 @@
      "date": "2026-12-08",
      "by": "MN-AGT-000001",
      "reason": "Cycle 24 Increment 3 fix pass: Gemini verdict B1-B4 applied (Chebyshev T/S maths, Erdos steps, deep source URLs, Basel author + FTC statement); re-staged from v25 base, layout cache reused",
+     "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 3,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4 fix pass: PNT + Dirichlet admissions (40 -> 42) with Gemini B1/B2 corrections applied",
      "changes": "Changed field(s): computational_checks"
     }
    ],
@@ -10506,8 +10907,8 @@
     "summary": "On f(x) = x² − 3x + 2 over [1, 2] both endpoints are 0 and the derivative 2x − 3 is exactly 0 at c = 3/2, strictly inside the interval; a cubic instance g(x) = x³ − 3x on [−1, 2] has its interior stationary point at c = 1.",
     "detail": "Exact Fractions throughout. f(1)=f(2)=0 exactly; derivative formula certified by the exact expansion f(x+h)-f(x) = h(2x-3) + h^2 on a rational grid (x=k/7, four h values), so 2x-3 is the exact linear coefficient. c=3/2: 1<3/2<2 and 2*(3/2)-3=0 exactly, f(3/2)=-1/4; f' strictly increasing on the grid (exact slope 2), so c is unique. Second instance g(x)=x^3-3x on [-1,2]: g(-1)=g(2)=2, exact expansion with g'(x)=3x^2-3, interior root c=1 (g'(1)=0); the other root c=-1 is the endpoint and is correctly excluded. Control: f'(4/3)=-1/3 != 0, so a wrong claimed root fails.",
     "note": "Exact rational arithmetic (Fractions, no rounding). Stationary points verified exactly on polynomial instances with derivative formulas certified by exact h-expansions; the theorem for all differentiable functions rests on L1-L3 (extreme values + Fermat's interior-extremum argument). Finite instance test — not a proof.",
-    "run_sha256": "d7df34e479673ee6e7047dc4dcb47f235e73ca872e6168f500af5523dd0eb281",
-    "script_sha256": "81a89ae5ed4c7e23f7279d32cbc279ef9e21db207c0d9120db55a9e1508cc0a2"
+    "run_sha256": "257e92e6a9a6e21fce2bcb09978c21fe102e1a01d50114b136318691c349cf76",
+    "script_sha256": "9814cae76a3f2b9e98b886d866fc97381e07471a00fece9031f0ce23315c7bc0"
    }
   },
   {
@@ -10592,6 +10993,13 @@
      "by": "MN-AGT-000001",
      "reason": "Cycle 24 Increment 3 fix pass: Gemini verdict B1-B4 applied (Chebyshev T/S maths, Erdos steps, deep source URLs, Basel author + FTC statement); re-staged from v25 base, layout cache reused",
      "changes": "Changed field(s): computational_checks, dependents"
+    },
+    {
+     "version": 3,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4 fix pass: PNT + Dirichlet admissions (40 -> 42) with Gemini B1/B2 corrections applied",
+     "changes": "Changed field(s): computational_checks"
     }
    ],
    "levels": {
@@ -10692,8 +11100,8 @@
     "summary": "Three exact instances: x² on [1, 3] has slope 4 matched by derivative 2c at c = 2; x² on [−1, 2] has slope 1 matched at c = 1/2; x³ − 3x on [−1, 2] has slope 0 matched at c = 1.",
     "detail": "Exact Fractions throughout; derivative formulas certified by exact h-expansions on a rational grid as in the Rolle check. f(x)=x^2 on [1,3]: slope=(9-1)/(3-1)=4, c=2, f'(c)=4 exactly; f(x)=x^2 on [-1,2]: slope=(4-1)/(2--1)=1, c=1/2, f'(c)=1 exactly; f(x)=x^3-3x on [-1,2]: slope=(2-2)/(2--1)=0, c=1, f'(c)=0 exactly. Control: claiming c=5/2 on the first instance gives 2c=5 != 4 and fails.",
     "note": "Exact rational arithmetic (Fractions, no rounding). Slope-equality points verified exactly on polynomial instances; the theorem for all continuous/differentiable functions rests on L1-L3 via Rolle's theorem. Finite instance test — not a proof.",
-    "run_sha256": "d7df34e479673ee6e7047dc4dcb47f235e73ca872e6168f500af5523dd0eb281",
-    "script_sha256": "81a89ae5ed4c7e23f7279d32cbc279ef9e21db207c0d9120db55a9e1508cc0a2"
+    "run_sha256": "257e92e6a9a6e21fce2bcb09978c21fe102e1a01d50114b136318691c349cf76",
+    "script_sha256": "9814cae76a3f2b9e98b886d866fc97381e07471a00fece9031f0ce23315c7bc0"
    }
   },
   {
@@ -10771,6 +11179,13 @@
      "date": "2026-12-08",
      "by": "MN-AGT-000001",
      "reason": "Cycle 24 Increment 3 fix pass: Gemini verdict B1-B4 applied (Chebyshev T/S maths, Erdos steps, deep source URLs, Basel author + FTC statement); re-staged from v25 base, layout cache reused",
+     "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 3,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4 fix pass: PNT + Dirichlet admissions (40 -> 42) with Gemini B1/B2 corrections applied",
      "changes": "Changed field(s): computational_checks"
     }
    ],
@@ -10867,8 +11282,8 @@
     "summary": "With gₙ = 1 − 1/n, hₙ = 1 + 1/n and fₙ = (n² + n + 1)/(n² + 2n), the squeeze gₙ ≤ fₙ ≤ hₙ held exactly for every n up to 500 and |fₙ − 1| = (n−1)/(n(n+2)) ≤ 1/n, so fₙ is forced to 1 with the outer sequences.",
     "detail": "Exact Fractions for n=1..500: g_n<=f_n<=h_n exactly; |g_n-1|=|h_n-1|=1/n exactly; |f_n-1|=(n-1)/(n(n+2))<=1/n exactly. Tail form verified: for eps=1/k (k=1..50), |f_n-1|<eps for every n>=k up to 500. Controls: 1+2/n exceeds h_n by exactly 1/n (the wrong variant fails the upper bound); at n=2 the squeeze is strict (1/2 < 7/8 < 3/2). Note: the candidate f_n=(n^2+3)/(n^2+2n) sometimes suggested for this instance violates g_n<=f_n for n>=6 (at n=10, f_n=103/120 < g_n=9/10) and was rejected by this exact check in favour of the f_n above.",
     "note": "Exact rational arithmetic (Fractions, no rounding). Squeeze inequalities and exact tail bounds verified for n=1..500 on one sequence triple; convergence for all sequences rests on L1-L3. Finite instance test — not a proof.",
-    "run_sha256": "d7df34e479673ee6e7047dc4dcb47f235e73ca872e6168f500af5523dd0eb281",
-    "script_sha256": "81a89ae5ed4c7e23f7279d32cbc279ef9e21db207c0d9120db55a9e1508cc0a2"
+    "run_sha256": "257e92e6a9a6e21fce2bcb09978c21fe102e1a01d50114b136318691c349cf76",
+    "script_sha256": "9814cae76a3f2b9e98b886d866fc97381e07471a00fece9031f0ce23315c7bc0"
    }
   },
   {
@@ -10956,6 +11371,13 @@
      "date": "2026-12-08",
      "by": "MN-AGT-000001",
      "reason": "Cycle 24 Increment 3 fix pass: Gemini verdict B1-B4 applied (Chebyshev T/S maths, Erdos steps, deep source URLs, Basel author + FTC statement); re-staged from v25 base, layout cache reused",
+     "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 3,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4 fix pass: PNT + Dirichlet admissions (40 -> 42) with Gemini B1/B2 corrections applied",
      "changes": "Changed field(s): computational_checks"
     }
    ],
@@ -11057,8 +11479,8 @@
     "summary": "f(x) = x² − 4x + 3 on [0, 5] attains its minimum −1 at x = 2 and its maximum 8 at the endpoint x = 5, certified by the exact factorisations f(x) + 1 = (x − 2)² and 8 − f(x) = (5 − x)(x + 1).",
     "detail": "Exact Fractions. Completing the square: f(x)=(x-2)^2-1 identically (verified on the tenths grid 0..5 and by coefficient expansion), so f(x)>=-1 everywhere with equality only at x=2, f(2)=-1. Maximum: 8-f(x)=(5-x)(x+1)>=0 exactly on [0,5] (factor signs verified on a finer grid with outside controls), equality only at x=5, f(5)=8; f(0)=3. Grid minimiser/maximiser unique. Controls: claiming minimum -2 fails attainment (f(2)=-1); claiming maximum 3 fails since f(5)=8.",
     "note": "Exact rational arithmetic (Fractions, no rounding). Extrema on one polynomial instance certified by exact factorisations whose sign arguments cover the whole interval; attainment for all continuous functions on compact sets rests on L1-L3 (completeness). Finite instance test — not a proof.",
-    "run_sha256": "d7df34e479673ee6e7047dc4dcb47f235e73ca872e6168f500af5523dd0eb281",
-    "script_sha256": "81a89ae5ed4c7e23f7279d32cbc279ef9e21db207c0d9120db55a9e1508cc0a2"
+    "run_sha256": "257e92e6a9a6e21fce2bcb09978c21fe102e1a01d50114b136318691c349cf76",
+    "script_sha256": "9814cae76a3f2b9e98b886d866fc97381e07471a00fece9031f0ce23315c7bc0"
    }
   },
   {
@@ -11156,6 +11578,13 @@
      "date": "2026-12-08",
      "by": "MN-AGT-000001",
      "reason": "Cycle 24 Increment 3 fix pass: Gemini verdict B1-B4 applied (Chebyshev T/S maths, Erdos steps, deep source URLs, Basel author + FTC statement); re-staged from v25 base, layout cache reused",
+     "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 4,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4 fix pass: PNT + Dirichlet admissions (40 -> 42) with Gemini B1/B2 corrections applied",
      "changes": "Changed field(s): computational_checks"
     }
    ],
@@ -11282,8 +11711,8 @@
     "summary": "Not applicable — the Riemann Hypothesis quantifies over all nontrivial zeros of ζ in ℂ, so no finite computation can instance-check it. Coverage comes from L1 (literature), L2 (architecture of the formal proof), L3 (community-certified formal proof) and L4 (independent machine re-verification).",
     "detail": "RH quantifies universally over all nontrivial zeros of ζ in ℂ. No exact finite instance procedure exists: zero locations are not exactly decidable quantities, numerical zero verification is interval arithmetic rather than exact arithmetic, and verifying finitely many zeros verifies a different (finite) statement. Finite checks of equivalent statements (Robin's inequality instances, Schoenfeld's bound at sampled x) instance those theorems, not RH's statement, and are recorded under those theorems when admitted. Coverage is L1 + L2 (architecture) + L3 (community certification) + L4 (machine re-verification).",
     "note": "Not applicable in principle: universal statement over infinitely many complex zeros with no exact finite instance test (cf. Cantor MN-THM-000013). Allowlisted for MN-THM-000032 in T16/R19 and evidence_layers.py.",
-    "run_sha256": "d7df34e479673ee6e7047dc4dcb47f235e73ca872e6168f500af5523dd0eb281",
-    "script_sha256": "81a89ae5ed4c7e23f7279d32cbc279ef9e21db207c0d9120db55a9e1508cc0a2"
+    "run_sha256": "257e92e6a9a6e21fce2bcb09978c21fe102e1a01d50114b136318691c349cf76",
+    "script_sha256": "9814cae76a3f2b9e98b886d866fc97381e07471a00fece9031f0ce23315c7bc0"
    }
   },
   {
@@ -11369,6 +11798,13 @@
      "date": "2026-12-08",
      "by": "MN-AGT-000001",
      "reason": "Cycle 24 Increment 3 fix pass: Gemini verdict B1-B4 applied (Chebyshev T/S maths, Erdos steps, deep source URLs, Basel author + FTC statement); re-staged from v25 base, layout cache reused",
+     "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 3,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4 fix pass: PNT + Dirichlet admissions (40 -> 42) with Gemini B1/B2 corrections applied",
      "changes": "Changed field(s): computational_checks"
     }
    ],
@@ -11483,8 +11919,8 @@
     "summary": "Exact bounded searches: no solutions for n=3 (c≤100), n=4 (c≤50), n=5 (c≤30); near miss 6³+8³=728 vs 9³=729; n=2 witnesses mark the boundary.",
     "detail": "Exact integer arithmetic. Exhaustive searches with 1≤a≤b<c: n=3, c≤100 — no solutions; n=4, c≤50 — no solutions; n=5, c≤30 — no solutions. Near miss: 6³+8³=728, 9³=729 (difference 1). Wrong-variant exclusions: 3³+4³=91≠125=5³; no solution with n≥3 and a,b,c≤10 (inside the n=3 search). Boundary witnesses (n=2 has solutions): (3,4,5), (6,8,10), (5,12,13), (9,12,15), (8,15,17). Modular instance facts: cubes mod 9 ∈ {0,1,8}; fourth powers mod 16 ∈ {0,1}. Contrast: 1729 = 1³+12³ = 9³+10³. Instances only, never the universal statement.",
     "note": "Exact integer arithmetic (no rounding). Bounded exhaustive searches (n=3 c≤100, n=4 c≤50, n=5 c≤30) plus near-miss, boundary-witness and modular instance facts; the theorem for all n≥3 rests on L1-L3 (Wiles; community-certified formalisation). Finite instance test — not a proof.",
-    "run_sha256": "d7df34e479673ee6e7047dc4dcb47f235e73ca872e6168f500af5523dd0eb281",
-    "script_sha256": "81a89ae5ed4c7e23f7279d32cbc279ef9e21db207c0d9120db55a9e1508cc0a2"
+    "run_sha256": "257e92e6a9a6e21fce2bcb09978c21fe102e1a01d50114b136318691c349cf76",
+    "script_sha256": "9814cae76a3f2b9e98b886d866fc97381e07471a00fece9031f0ce23315c7bc0"
    }
   },
   {
@@ -11574,6 +12010,13 @@
      "date": "2026-12-08",
      "by": "MN-AGT-000001",
      "reason": "Cycle 24 Increment 3 fix pass: Gemini verdict B1-B4 applied (Chebyshev T/S maths, Erdos steps, deep source URLs, Basel author + FTC statement); re-staged from v25 base, layout cache reused",
+     "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 3,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4 fix pass: PNT + Dirichlet admissions (40 -> 42) with Gemini B1/B2 corrections applied",
      "changes": "Changed field(s): computational_checks"
     }
    ],
@@ -11683,8 +12126,8 @@
     "summary": "Not applicable — the statement quantifies over arbitrary closed simply connected 3-manifolds, so no finite computation can instance-check it. Coverage comes from L1 (Perelman; Kleiner–Lott; Morgan–Tian), L2 (structured Ricci-flow proof), L3 (community-certified formal proofs) and L4 (independent machine re-verification).",
     "detail": "The statement quantifies over arbitrary closed simply connected 3-manifolds. No exact finite instance procedure decides homeomorphism to S³ for arbitrary manifolds in MATHNET's comp-check sense; checking finitely many triangulations verifies a different (finite) statement. Finite object checks (triangulated S³ homology, Poincaré homology sphere group, Ricci flow on round S³) instance specific finite complexes, not the universal claim.",
     "note": "Not applicable in principle: universal statement over arbitrary closed simply connected 3-manifolds with no exact finite instance test in MATHNET's comp-check sense (cf. Cantor MN-THM-000013). Allowlisted for MN-THM-000034 in T16/R19 and evidence_layers.py.",
-    "run_sha256": "d7df34e479673ee6e7047dc4dcb47f235e73ca872e6168f500af5523dd0eb281",
-    "script_sha256": "81a89ae5ed4c7e23f7279d32cbc279ef9e21db207c0d9120db55a9e1508cc0a2"
+    "run_sha256": "257e92e6a9a6e21fce2bcb09978c21fe102e1a01d50114b136318691c349cf76",
+    "script_sha256": "9814cae76a3f2b9e98b886d866fc97381e07471a00fece9031f0ce23315c7bc0"
    }
   },
   {
@@ -11766,6 +12209,13 @@
      "by": "MN-AGT-000001",
      "reason": "Cycle 24 Increment 3: admitted (Batch A) — Fundamental Theorem of Calculus.",
      "changes": "Created."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4 fix pass: PNT + Dirichlet admissions (40 -> 42) with Gemini B1/B2 corrections applied",
+     "changes": "Changed field(s): computational_checks"
     }
    ],
    "levels": {
@@ -11851,8 +12301,8 @@
     "summary": "Checked both directions on concrete functions: the area under x³−2x from −1 to 2 came out 3/4 by numerical integration, exactly F(2)−F(−1); and the rate of change of the accumulated area under eˣ at 0.7 came out e^0.7 — differentiation undoes integration.",
     "detail": "FTC-2: Simpson's rule, 2,000 subintervals (float; tolerance 1e-9 labelled). f(x)=x³−2x on [−1,2]: Simpson 0.750000000000 vs exact 3/4 (F(x)=x⁴/4−x², F(2)−F(−1)). f(x)=eˣ on [0,1]: Simpson 1.718281828459 vs e−1. FTC-1: G(x)=∫₀ˣ eᵗ dt by Simpson (400 subintervals); central difference at x=0.7, h=1e-3: 2.013753043 vs e^0.7=2.013752707 (tolerance 1e-5, labelled float/central-difference error). Controls: sign-flipped F(a)−F(b) fails both FTC-2 equalities; recovering f(0) instead of f(0.7) fails FTC-1.",
     "note": "Numerical integration (Simpson's rule, float; tolerances 1e-9 / 1e-5 labelled) on two concrete functions per direction, against exact antiderivative values. Finite instance test — not a proof.",
-    "run_sha256": "d7df34e479673ee6e7047dc4dcb47f235e73ca872e6168f500af5523dd0eb281",
-    "script_sha256": "81a89ae5ed4c7e23f7279d32cbc279ef9e21db207c0d9120db55a9e1508cc0a2"
+    "run_sha256": "257e92e6a9a6e21fce2bcb09978c21fe102e1a01d50114b136318691c349cf76",
+    "script_sha256": "9814cae76a3f2b9e98b886d866fc97381e07471a00fece9031f0ce23315c7bc0"
    }
   },
   {
@@ -11912,7 +12362,10 @@
     "MN-THM-000005",
     "MN-THM-000010"
    ],
-   "dependents": [],
+   "dependents": [
+    "MN-THM-000041",
+    "MN-THM-000042"
+   ],
    "field": "Number theory",
    "technique_main": "Expand each factor (1 − p^{−s})^{−1} as a geometric series and multiply out: unique prime factorisation makes every n^{−s} appear exactly once, and absolute convergence for Re s > 1 kills the tail — Euler's sieve removal is recorded as an independent route",
    "badges": [
@@ -11931,6 +12384,13 @@
      "by": "MN-AGT-000001",
      "reason": "Cycle 24 Increment 3: admitted (Batch A) — Euler's Product Formula for ζ(s).",
      "changes": "Created."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4 fix pass: PNT + Dirichlet admissions (40 -> 42) with Gemini B1/B2 corrections applied",
+     "changes": "Changed field(s): computational_checks, dependents"
     }
    ],
    "levels": {
@@ -12016,8 +12476,8 @@
     "summary": "Multiplied the prime factors (1−1/p²)⁻¹ together with exact fractions: the product climbs steadily and by p = 1000 sits just below π²/6 = 1.6449…, the Basel sum — the primes alone rebuild ζ(2). At s = 3 it lands in (1.201, 1.203); at s = 1 it blows past 10, where ζ has its pole.",
     "detail": "Exact Fraction arithmetic throughout; π enters only as the labelled float bound π²/6. s=2: partial products strictly increasing at every prime ≤ 1000 (168 primes); P_1000 = 1.644725190 < π²/6 = 1.644934067, gap 2.09e-04 < 0.01. Exact identity: ∏_{p≤7} Σ_{k≤12} p^(−2k) = Σ m⁻² over 7-smooth m (exponents ≤ 12), verified as exact fractions — the finite shadow of the product expansion. s=3: P_1000 = 1.202056822 ∈ (1.201, 1.203) exactly. s=1: ∏_{p≤1000} (1−1/p)⁻¹ = 12.3510 > 10 exactly (divergence at the pole). Controls: sign-flipped factors (1+p⁻²)⁻¹ give a product < 1, failing the π²/6 approach; factors over all integers ≥ 2 tend to 2, failing the upper bound.",
     "note": "Exact fraction arithmetic (no rounding); π enters only as a labelled float bound. Partial products to p=1000 at s=1,2,3 plus the exact 7-smooth expansion identity. Finite instance test — not a proof.",
-    "run_sha256": "d7df34e479673ee6e7047dc4dcb47f235e73ca872e6168f500af5523dd0eb281",
-    "script_sha256": "81a89ae5ed4c7e23f7279d32cbc279ef9e21db207c0d9120db55a9e1508cc0a2"
+    "run_sha256": "257e92e6a9a6e21fce2bcb09978c21fe102e1a01d50114b136318691c349cf76",
+    "script_sha256": "9814cae76a3f2b9e98b886d866fc97381e07471a00fece9031f0ce23315c7bc0"
    }
   },
   {
@@ -12093,6 +12553,13 @@
      "by": "MN-AGT-000001",
      "reason": "Cycle 24 Increment 3: admitted (Batch A) — Basel Problem: ζ(2) = π²/6.",
      "changes": "Created."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4 fix pass: PNT + Dirichlet admissions (40 -> 42) with Gemini B1/B2 corrections applied",
+     "changes": "Changed field(s): computational_checks"
     }
    ],
    "levels": {
@@ -12178,8 +12645,8 @@
     "summary": "Added up 1 + 1/4 + 1/9 + … with exact fractions: by 2,000 terms the total is 1.6444…, closing in on π²/6 = 1.6449… from below, with the gap provably smaller than 1/2000.",
     "detail": "Exact Fraction partial sums S_N. S_100 = 1.634983900; S_1000 = 1.643934567; S_2000 = 1.644434192. π²/6 = 1.644934067 (float π, labelled). For each N: 0 < π²/6 − S_N < 1/N, where the 1/N bound is the exact telescoping tail bound Σ_{n>N} 1/n² < Σ_{n>N} 1/(n(n−1)) = 1/N. S_2000 > 8/5 exactly. Controls: target π²/5 fails the gap bound; claiming S_N > π²/6 fails the sign of the gap.",
     "note": "Exact fraction partial sums to N=2000; π enters only as a labelled float comparison against the exact 1/N tail bound. Finite instance test — not a proof.",
-    "run_sha256": "d7df34e479673ee6e7047dc4dcb47f235e73ca872e6168f500af5523dd0eb281",
-    "script_sha256": "81a89ae5ed4c7e23f7279d32cbc279ef9e21db207c0d9120db55a9e1508cc0a2"
+    "run_sha256": "257e92e6a9a6e21fce2bcb09978c21fe102e1a01d50114b136318691c349cf76",
+    "script_sha256": "9814cae76a3f2b9e98b886d866fc97381e07471a00fece9031f0ce23315c7bc0"
    }
   },
   {
@@ -12254,6 +12721,13 @@
      "by": "MN-AGT-000001",
      "reason": "Cycle 24 Increment 3: admitted (Batch A) — Divergence of Σ 1/p over the Primes.",
      "changes": "Created."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4 fix pass: PNT + Dirichlet admissions (40 -> 42) with Gemini B1/B2 corrections applied",
+     "changes": "Changed field(s): computational_checks"
     }
    ],
    "levels": {
@@ -12334,8 +12808,8 @@
     "summary": "Added up 1/2 + 1/3 + 1/5 + … over the primes: by 10,000 the total passed 2, and the next block of primes added more than another tenth — the total keeps growing. The squared version 1/p², by contrast, stays under 0.46 forever.",
     "detail": "Exact fractions. S(10^4) = Σ_{p≤10^4} 1/p = 2.483060 > 2 (1,229 primes). Block (10^4, 10^5]: 8,363 primes; dyadic counting bound — sub-block counts 1033/1941/3634/1755 over (10^4,2·10^4]/(2·10^4,4·10^4]/(4·10^4,8·10^4]/(8·10^4,10^5], each term > 1/(block top), giving block sum > 0.1631 > 1/10 exactly; hence S(10^5) > S(10^4) + 1/10. Control: T(1000) = Σ 1/p² = 0.452120 exactly, and Σ_{p>1000} 1/p² < Σ_{n>1000} 1/n² < 1/1000 (exact telescoping bound), so T(10^5) < 0.46 < 3/5 — the squared sum converges while Σ 1/p diverges. Controls: claiming S(10^4) > 3 fails; claiming T(10^5) < 2/5 fails.",
     "note": "Exact fraction sums and counting bounds to 10^5, with the convergent Σ1/p² control. Divergence itself is not finitely testable; L5 verifies the growth witnesses. Instance test — not a proof.",
-    "run_sha256": "d7df34e479673ee6e7047dc4dcb47f235e73ca872e6168f500af5523dd0eb281",
-    "script_sha256": "81a89ae5ed4c7e23f7279d32cbc279ef9e21db207c0d9120db55a9e1508cc0a2"
+    "run_sha256": "257e92e6a9a6e21fce2bcb09978c21fe102e1a01d50114b136318691c349cf76",
+    "script_sha256": "9814cae76a3f2b9e98b886d866fc97381e07471a00fece9031f0ce23315c7bc0"
    }
   },
   {
@@ -12400,7 +12874,8 @@
     "MN-THM-000005"
    ],
    "dependents": [
-    "MN-THM-000040"
+    "MN-THM-000040",
+    "MN-THM-000041"
    ],
    "field": "Number theory",
    "technique_main": "Chebyshev's T(x)/S(x) identities with Stirling bounds, trapping θ(x)/x in [0.92129…, 1.1056…] — the elementary primorial/lcm proof with weaker log 2 / log 4 constants (Mathlib's route) is recorded as an independent route",
@@ -12420,6 +12895,13 @@
      "by": "MN-AGT-000001",
      "reason": "Cycle 24 Increment 3: admitted (Batch A) — Chebyshev Bounds on θ(x) and ψ(x).",
      "changes": "Created."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4 fix pass: PNT + Dirichlet admissions (40 -> 42) with Gemini B1/B2 corrections applied",
+     "changes": "Changed field(s): computational_checks, dependents"
     }
    ],
    "levels": {
@@ -12505,8 +12987,8 @@
     "summary": "Weighed the primes with logarithms: θ(x), the sum of log p over primes up to x, stays within a whisker of x itself (θ(10000)/10000 = 0.99…), and the exact integer shadows check out — the primorial never beats 4ⁿ and lcm(1..n) always beats 2ⁿ.",
     "detail": "Exact integer checks: primorial(n) ≤ 4ⁿ for every n ≤ 2000 (the exponentiated θ bound); lcm(1..n) ≥ 2ⁿ for 7 ≤ n ≤ 300, and lcm(1..n)·(n+1) ≥ 2ⁿ for n ≤ 300 (ψ(n) ≥ n·log 2 − log(n+1) exponentiated, since e^ψ(n) = lcm(1..n)). Float checks (logarithms, labelled): θ(1000)/1000 = 0.9562; θ(5000)/5000 = 0.9823; θ(10000)/10000 = 0.9896, each in (0.9, 1.01) and θ(x) ≤ (log 4)·x. Controls: primorial ≤ 2ⁿ fails at n=7 (210 > 128); lcm ≥ 3ⁿ fails (lcm(1..7) = 420 < 2187).",
     "note": "Exact integer checks (primorial ≤ 4ⁿ to 2000; lcm(1..n) ≥ 2ⁿ to 300) plus float θ(x)/x spot values (logarithms labelled). Finite instance test — not a proof.",
-    "run_sha256": "d7df34e479673ee6e7047dc4dcb47f235e73ca872e6168f500af5523dd0eb281",
-    "script_sha256": "81a89ae5ed4c7e23f7279d32cbc279ef9e21db207c0d9120db55a9e1508cc0a2"
+    "run_sha256": "257e92e6a9a6e21fce2bcb09978c21fe102e1a01d50114b136318691c349cf76",
+    "script_sha256": "9814cae76a3f2b9e98b886d866fc97381e07471a00fece9031f0ce23315c7bc0"
    }
   },
   {
@@ -12578,6 +13060,13 @@
      "by": "MN-AGT-000001",
      "reason": "Cycle 24 Increment 3: admitted (Batch A) — Bertrand's Postulate.",
      "changes": "Created."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4 fix pass: PNT + Dirichlet admissions (40 -> 42) with Gemini B1/B2 corrections applied",
+     "changes": "Changed field(s): computational_checks"
     }
    ],
    "levels": {
@@ -12658,8 +13147,335 @@
     "summary": "For every n from 1 to 10,000 there is always a prime between n and 2n — no exceptions. From n = 10 on there are always at least two, and the widest prime gap seen was far inside the doubling bound.",
     "detail": "Sieve to 20,000 (2,262 primes); for each n = 1..10,000 the least prime > n was located by binary search and checked ≤ 2n. Largest gap p − n observed: 36 (at small n; the bound allows gap ≤ n). Observed strengthening: for n ≥ 10 the count of primes in (n, 2n] is at least 2 (minimum seen: 3) — recorded as an observation to 10,000, not part of Bertrand's statement. Controls: strict p < 2n for all n ≥ 1 fails at n=1 (p=2); p ≤ 3n/2 fails at n=1 (p=2).",
     "note": "Exact sieve arithmetic (no rounding): every n ≤ 10,000 checked. The theorem for all n rests on L1-L3. Finite instance test — not a proof.",
-    "run_sha256": "d7df34e479673ee6e7047dc4dcb47f235e73ca872e6168f500af5523dd0eb281",
-    "script_sha256": "81a89ae5ed4c7e23f7279d32cbc279ef9e21db207c0d9120db55a9e1508cc0a2"
+    "run_sha256": "257e92e6a9a6e21fce2bcb09978c21fe102e1a01d50114b136318691c349cf76",
+    "script_sha256": "9814cae76a3f2b9e98b886d866fc97381e07471a00fece9031f0ce23315c7bc0"
+   }
+  },
+  {
+   "id": "MN-THM-000041",
+   "legacy_id": "prime-number-theorem",
+   "discipline": "number theory",
+   "title": "The Prime Number Theorem",
+   "informal_statement": "π(x), the number of primes ≤ x, satisfies π(⌊x⌋₊) ~[atTop] x / log x: the ratio π(x) / (x/log x) tends to 1 as x → ∞ (log is the natural logarithm). Equivalently θ(x) ~ x and ψ(x) ~ x for Chebyshev's functions.",
+   "plain": "Primes thin out as numbers grow, but at an exact rate: among numbers near x, roughly 1 in log x is prime, so π(x) ≈ x/log x — at x = 1,000,000 there are 78,498 primes against x/log x ≈ 72,382, and the ratio π(x)·log x/x slides toward 1 (1.1605 at 1,000; 1.0845 at 1,000,000). Gauss and Legendre guessed the law in the 1790s; Hadamard and de la Vallée Poussin proved it in 1896 by showing ζ(1 + it) ≠ 0 — nonvanishing on the line Re s = 1, not the full Riemann Hypothesis. Chebyshev's elementary bounds (MN-THM-000039) trap θ(x)/x between constants but alone do not suffice to pin it to 1; the analytic input does. RH would sharpen the error term to ψ(x) = x + O(√x log²x) — stated here as text only, with no dependence edge: PNT neither needs RH nor is used by it in this collection's traced routes.",
+   "formal_statement": "π(⌊x⌋₊) ~[atTop] x / log x, i.e. (fun x : ℝ ↦ (Nat.primeCounting ⌊x⌋₊ : ℝ)) ~[Filter.atTop] fun x ↦ x / Real.log x; equivalently Chebyshev.theta ~[atTop] id and Chebyshev.psi ~[atTop] id",
+   "definitions": [
+    {
+     "term": "π(x) (prime-counting function)",
+     "definition": "π(x) = #{primes p ≤ x} (Nat.primeCounting). Not the circle constant π — the (x) marks the counting function.",
+     "source_id": "MN-SRC-000115"
+    },
+    {
+     "term": "θ(x), ψ(x) (Chebyshev functions)",
+     "definition": "θ(x) = Σ_{p≤x} log p weighs primes; ψ(x) = Σ_{n≤x} Λ(n) weighs prime powers (Λ(p^k) = log p, else 0). PNT's working forms are θ(x) ~ x and ψ(x) ~ x.",
+     "source_id": "MN-SRC-000115"
+    },
+    {
+     "term": "~[atTop] (asymptotic equivalence)",
+     "definition": "f ~[atTop] g means f(x)/g(x) → 1 as x → ∞: agreement to within vanishing relative error, not exact equality.",
+     "source_id": "MN-SRC-000114"
+    }
+   ],
+   "assumptions": [
+    "Asymptotic statement as x → ∞; no finite-x claim is made (the error term is not part of the admitted statement)"
+   ],
+   "difficulty": "advanced",
+   "level": 4,
+   "author": [
+    "MN-CON-000054",
+    "MN-CON-000055",
+    "MN-CON-000057",
+    "MN-CON-000005"
+   ],
+   "author_note": "Conjectured by Legendre (1797/98) and Gauss (1792/93); proved by Hadamard and de la Vallée Poussin, independently, 1896 — the main route. Erdős and Selberg's elementary proof (1949) is the independent route. Mathlib's formalisation follows the analytic route in Wiener–Ikehara Tauberian form.",
+   "date": "1792/93 (Gauss, conjectured); 1896 (Hadamard; de la Vallée Poussin, proved); 1949 (Erdős–Selberg)",
+   "publication_reference": [
+    "MN-SRC-000114",
+    "MN-SRC-000115"
+   ],
+   "source_url": [
+    "https://en.wikipedia.org/wiki/Prime_number_theorem",
+    "https://math.mit.edu/classes/18.785/2025/LectureNotes16.pdf"
+   ],
+   "formalisation_status": "formalised_and_verified",
+   "verification_status": "verified",
+   "human_review_status": "unreviewed",
+   "status": "PROVED",
+   "status_sources": [
+    "MN-SRC-000114",
+    "MN-SRC-000115",
+    "MN-SRC-000008"
+   ],
+   "status_sources_note": "PROVED rests on the Wikipedia article (statement, conjecture history, both routes), the MIT 18.785 Lecture 16 notes (statement and ζ-zero route) and the Mathlib formalisation — three sources from three distinct parties.",
+   "prerequisites": [
+    "MN-THM-000001",
+    "MN-THM-000036",
+    "MN-THM-000039"
+   ],
+   "dependents": [],
+   "field": "Number theory",
+   "technique_main": "Weigh the primes (ψ, θ); ζ(1 + it) ≠ 0 via the Euler product's logarithm forces ψ(x) ~ x (Wiener–Ikehara in Mathlib); ψ → θ → π by prime-power removal and Abel summation",
+   "badges": [
+    "human",
+    "repro"
+   ],
+   "badgeLabels": [
+    "Human-discovered",
+    "Independently reproduced"
+   ],
+   "checkTag": "lean",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4: admitted (deep pair) — Prime Number Theorem.",
+     "changes": "Created."
+    }
+   ],
+   "levels": {
+    "0": {
+     "objectives": [
+      "See the 1/log x density law",
+      "Meet π(x) against x/log x"
+     ],
+     "steps": [
+      {
+       "title": "Primes thin out, predictably",
+       "body": "Near 1,000 about 1 in 7 numbers is prime; near 1,000,000 about 1 in 14. π(1,000,000) = 78,498 against x/log x ≈ 72,382.",
+       "why": "The ratio slides toward 1: 1.1605 at 1,000, 1.0845 at 1,000,000."
+      },
+      {
+       "title": "A guess from tables",
+       "body": "Gauss, as a teenager in 1792/93, and Legendre in 1797/98 read the law off prime tables — a century before proof.",
+       "why": "Conjecture first, proof 1896."
+      }
+     ],
+     "misconceptions": "Reading π(x) ~ x/log x as π(x) = x/log x: at 1,000,000 the two differ by 6,116 — the theorem is about the ratio tending to 1, not equality.",
+     "provenance": "authored from plain + main proof (Cycle 24 Inc 4)"
+    },
+    "1": {
+     "objectives": [
+      "Weigh primes with θ and ψ",
+      "See why Chebyshev is not enough"
+     ],
+     "steps": [
+      {
+       "title": "Weigh, don't count",
+       "body": "θ(x) = Σ_{p≤x} log p and ψ(x) = Σ_{n≤x} Λ(n) turn counting into weighing, where ζ(s) can act.",
+       "why": "θ(x) ~ x is PNT in working dress."
+      },
+      {
+       "title": "Chebyshev traps, analysis pins",
+       "body": "Chebyshev: 0.92129…x < θ(x) < 1.1056…x eventually — θ(x) ≍ x. Pinning the constant to exactly 1 needs ζ(1 + it) ≠ 0.",
+       "why": "θ ≍ x is not θ ~ x; the elementary bounds alone do not suffice."
+      }
+     ],
+     "misconceptions": "Thinking PNT needs the Riemann Hypothesis: only nonvanishing on Re s = 1 is spent. RH would sharpen the error term to O(√x log²x).",
+     "provenance": "authored from plain + main proof (Cycle 24 Inc 4)"
+    },
+    "2": {
+     "objectives": [
+      "Run the analytic argument",
+      "State the equivalence chain"
+     ],
+     "steps": [
+      {
+       "title": "No zeros on Re s = 1",
+       "body": "The Euler product's logarithm gives the 3–4–1 inequality, forcing ζ(1 + it) ≠ 0 for all real t.",
+       "why": "Hadamard / de la Vallée Poussin, 1896; MN-THM-000036 spent."
+      },
+      {
+       "title": "Tauberian step",
+       "body": "Boundary behaviour of −ζ′/ζ at s = 1 converts to ψ(x) ~ x (Wiener–Ikehara in Mathlib), with Chebyshev's ψ(x) ≤ (log 4 + 4)·x as side condition.",
+       "why": "MN-THM-000039, traced at WeakPNT.lean:66."
+      },
+      {
+       "title": "ψ → θ → π",
+       "body": "ψ − θ = O(√x log x) gives θ(x) ~ x; Abel summation unwraps the weights to π(⌊x⌋₊) ~[atTop] x / log x.",
+       "why": "Nat.isEquivalent_primeCounting, WeakPNT.lean:143."
+      }
+     ],
+     "misconceptions": "Calling the statement 'weak' because the Mathlib file is WeakPNT.lean: the statement is the full PNT.",
+     "provenance": "main-proof"
+    }
+   },
+   "challenge_log": {
+    "log_status": "open",
+    "independent_human_reviews": 0,
+    "open_critical_challenges": 0,
+    "entries": []
+   },
+   "computational_checks": {
+    "status": "pass",
+    "summary": "Counting primes exactly by sieve, π(x)·log x / x moves toward 1 as x grows: 1.1605 at 1,000, 1.1043 at 100,000, 1.0845 at 1,000,000 — the finite shadow of π(x) ~ x/log x, with θ(x)/x already within 1% of 1 at 100,000.",
+    "detail": "Sieve to 10⁶; π(10⁶) = 78,498 asserted against the known constant (sieve self-check). Ratios r(x) = π(x)·log x / x (float log, labelled): r(10³) = 1.1605, r(10⁴) = 1.1320, r(10⁵) = 1.1043, r(10⁶) = 1.0845; all in (0.9, 1.20) and |r(10⁶) − 1| < |r(10³) − 1|. θ(10⁵)/10⁵ = 0.9969 ∈ (0.9, 1.01) — the θ-form shadow. Finite-range instance test of an asymptotic claim; it does not prove the limit. Controls: constant 2 (2x/log x) fails the ratio window; |r − 1| < 0.05 for all x ≥ 1000 fails at x = 1000.",
+    "note": "Exact sieve counts (π(10⁶) = 78,498 asserted against the known constant) with float-log ratios labelled. The limit itself is not finitely testable; L5 verifies the finite-range convergence direction. Instance test — not a proof.",
+    "run_sha256": "257e92e6a9a6e21fce2bcb09978c21fe102e1a01d50114b136318691c349cf76",
+    "script_sha256": "9814cae76a3f2b9e98b886d866fc97381e07471a00fece9031f0ce23315c7bc0"
+   }
+  },
+  {
+   "id": "MN-THM-000042",
+   "legacy_id": "dirichlet-theorem",
+   "discipline": "number theory",
+   "title": "Dirichlet's Theorem on Primes in Arithmetic Progressions",
+   "informal_statement": "For every n and every pair (q, a) with q ≠ 0 and gcd(a, q) = 1, there is a prime p > n with p ≡ a [MOD q] — equivalently, every coprime residue class mod q contains infinitely many primes. Strengthening (PNT in AP): π(x; q, a) ~ x / (φ(q) · log x), so the φ(q) coprime classes share the primes equally.",
+   "plain": "The primes do not favour any allowed lane: among the four coprime classes mod 5, the counts up to 100,000 are 2,387 / 2,412 / 2,402 / 2,390 — near-equal, and every lane keeps filling forever. Dirichlet proved this in 1837 by inventing Dirichlet characters χ and the L-functions L(s, χ) = Σ χ(n)/n^s: characters isolate one class, and the crux L(1, χ) ≠ 0 stops any class from starving. Coprimality is essential — gcd(a, q) = 1 or the lane holds at most one prime (the class 2 mod 4 holds only p = 2). The equal-shares law π(x; q, a) ~ x/(φ(q)·log x) is the PNT-in-AP strengthening, recorded as a companion formalisation; Dirichlet's 1837 theorem is the infinitude itself.",
+   "formal_statement": "∀ (n : ℕ) {q a : ℕ}, q ≠ 0 → a.Coprime q → ∃ p > n, Nat.Prime p ∧ p ≡ a [MOD q]; equivalently Set.Infinite {p : ℕ | Nat.Prime p ∧ p ≡ a [MOD q]}; strengthening: (fun x : ℝ ↦ (#{p ∈ Finset.Ioc 0 ⌊x⌋₊ | Nat.Prime p ∧ p ≡ a [MOD q]} : ℝ)) ~[Filter.atTop] fun x ↦ x / (φ(q) · Real.log x)",
+   "definitions": [
+    {
+     "term": "residue class a mod q",
+     "definition": "The lane {n : n ≡ a [MOD q]} of numbers leaving remainder a on division by q. Dirichlet's theorem concerns lanes with gcd(a, q) = 1.",
+     "source_id": "MN-SRC-000117"
+    },
+    {
+     "term": "Dirichlet character χ mod q",
+     "definition": "A periodic, completely multiplicative function mod q sending coprime classes to roots of unity and non-coprime numbers to 0. There are exactly φ(q) of them; orthogonality averages them to isolate one class.",
+     "source_id": "MN-SRC-000117"
+    },
+    {
+     "term": "L(s, χ) (Dirichlet L-function)",
+     "definition": "L(s, χ) = Σ χ(n)/n^s for Re s > 1, continued analytically; ζ(s) is the trivial-character case. The theorem's heart is L(1, χ) ≠ 0 for non-trivial χ.",
+     "source_id": "MN-SRC-000117"
+    }
+   ],
+   "assumptions": [
+    "q ≠ 0 and gcd(a, q) = 1 (a.Coprime q in Lean's form); non-coprime classes hold at most one prime"
+   ],
+   "difficulty": "advanced",
+   "level": 4,
+   "author": [
+    "MN-CON-000010",
+    "MN-CON-000057",
+    "MN-CON-000003"
+   ],
+   "author_note": "Proved by Dirichlet, 1837 — the main route (characters + L(1, χ) ≠ 0). Conjectured by Legendre in general form; Euler had the a = 1 case in 1775. Selberg's elementary proof (1949) is the independent route. Mathlib formalises Dirichlet's route; the PNT-in-AP strengthening is recorded as MN-FML-000058.",
+   "date": "1775 (Euler, a = 1 case); 1837 (Dirichlet, proved); 1949 (Selberg, elementary)",
+   "publication_reference": [
+    "MN-SRC-000116",
+    "MN-SRC-000117"
+   ],
+   "source_url": [
+    "https://en.wikipedia.org/wiki/Dirichlet%27s_theorem_on_arithmetic_progressions",
+    "https://math.mit.edu/classes/18.785/2015fa/LectureNotes17.pdf"
+   ],
+   "formalisation_status": "formalised_and_verified",
+   "verification_status": "verified",
+   "human_review_status": "unreviewed",
+   "status": "PROVED",
+   "status_sources": [
+    "MN-SRC-000116",
+    "MN-SRC-000117",
+    "MN-SRC-000008"
+   ],
+   "status_sources_note": "PROVED rests on the Wikipedia article (statement, history, both routes), the MIT 18.785 Lecture 17 notes (Theorem 17.1 and the character route) and the Mathlib formalisation — three sources from three distinct parties.",
+   "prerequisites": [
+    "MN-THM-000001",
+    "MN-THM-000019",
+    "MN-THM-000036"
+   ],
+   "dependents": [],
+   "field": "Number theory",
+   "technique_main": "Dirichlet characters isolate the class (1/φ(q) averaging); L(1, χ) ≠ 0 (Euler-product nonvanishing for complex χ, plus class-number or ζ·L non-negativity for real quadratic χ) keeps the class's prime-reciprocal sum divergent",
+   "badges": [
+    "human",
+    "repro"
+   ],
+   "badgeLabels": [
+    "Human-discovered",
+    "Independently reproduced"
+   ],
+   "checkTag": "lean",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4: admitted (deep pair) — Dirichlet's Theorem on Primes in Arithmetic Progressions.",
+     "changes": "Created."
+    }
+   ],
+   "levels": {
+    "0": {
+     "objectives": [
+      "See the lanes fill equally",
+      "Meet the coprime condition"
+     ],
+     "steps": [
+      {
+       "title": "Four lanes mod 5",
+       "body": "Primes with remainder 1, 2, 3, 4 mod 5 (the four coprime classes mod 5): up to 100,000 they hold 2,387 / 2,412 / 2,402 / 2,390 primes (above 5, these are the primes ending in 1, 7, 3, 9; p = 2 sits in the 2 mod 5 lane) — no lane starves, none hogs.",
+       "why": "Equal shares 1/φ(5) = 1/4 each, forever."
+      },
+      {
+       "title": "The forbidden lane",
+       "body": "Numbers ≡ 2 mod 4 are all even: the lane holds only p = 2. Dirichlet's theorem needs gcd(a, q) = 1.",
+       "why": "Coprimality is essential."
+      }
+     ],
+     "misconceptions": "Claiming every residue class has infinitely many primes: 2 mod 4 has exactly one.",
+     "provenance": "authored from plain + main proof (Cycle 24 Inc 4)"
+    },
+    "1": {
+     "objectives": [
+      "Isolate a class with characters",
+      "Find the crux L(1, χ) ≠ 0"
+     ],
+     "steps": [
+      {
+       "title": "Characters as sieves",
+       "body": "φ(q) characters χ mod q; averaging (1/φ(q))·Σ χ(a⁻¹)χ(n) picks out n ≡ a [MOD q] exactly.",
+       "why": "Orthogonality does the isolating; φ(q) is the character count."
+      },
+      {
+       "title": "The starvation test",
+       "body": "If L(1, χ) = 0 for some χ ≠ trivial, its pole-cancellation could starve a class. Dirichlet: L(1, χ) ≠ 0 always (complex χ by pairing/3–4–1; real quadratic χ by a separate ζ·L or class-number argument).",
+       "why": "3–4–1 alone cancels on real quadratic χ, so both cases must be closed."
+      }
+     ],
+     "misconceptions": "Treating infinitude as equidistribution: equal shares are the PNT-in-AP strengthening, stronger than Dirichlet's 1837 statement.",
+     "provenance": "authored from plain + main proof (Cycle 24 Inc 4)"
+    },
+    "2": {
+     "objectives": [
+      "Run Dirichlet's argument",
+      "State the strengthening"
+     ],
+     "steps": [
+      {
+       "title": "Isolate and weigh",
+       "body": "residueClass Λ: the class's Λ-weight is (1/φ(q))·Σ χ(a⁻¹)·(χΛ); its L-series is the matching combination of −L′/L terms.",
+       "why": "MN-THM-000019's φ(q) and MN-THM-000036's product, spent."
+      },
+      {
+       "title": "Nonvanishing",
+       "body": "L(1, χ) ≠ 0 keeps the principal pole (1/φ(q))/(s−1) uncancelled, so Σ_{p≡a} 1/p diverges — infinitely many primes in the class.",
+       "why": "Mathlib: not_summable_residueClass_prime_div."
+      },
+      {
+       "title": "Strengthening",
+       "body": "PNT in AP: π(x; q, a) ~ x/(φ(q)·log x) — equal shares, via Wiener–Ikehara, independently of the infinitude route.",
+       "why": "Nat.isEquivalent_card_prime_modEq, WeakPNT.lean:166."
+      }
+     ],
+     "misconceptions": "Dropping q ≠ 0 / coprimality from the statement: Lean's hq and a.Coprime q are the theorem's hypotheses.",
+     "provenance": "main-proof"
+    }
+   },
+   "challenge_log": {
+    "log_status": "open",
+    "independent_human_reviews": 0,
+    "open_critical_challenges": 0,
+    "entries": []
+   },
+   "computational_checks": {
+    "status": "pass",
+    "summary": "Every coprime lane keeps filling: at 100,000 the four mod-5 lanes hold 2,387 / 2,412 / 2,402 / 2,390 primes — near-equal, as equidistribution promises — while the non-coprime lane (4, 2) holds only the prime 2. Coprimality is doing real work.",
+    "detail": "Exact sieve counts to 10⁵ for 11 coprime lanes; counts strictly increase 10³ → 10⁴ → 10⁵ in every lane. Mod-5 lanes at 10⁵: 2387/2412/2402/2390 (recomputed; spread 25). Control lane (4, 2) = {2} exactly — a non-coprime class holds at most one prime. PNT-in-AP shadow (float log, labelled): count·φ(q)·log(10⁵)/10⁵ ∈ (1.05, 1.12) for all q ≤ 10 lanes, inside the asserted (0.75, 1.30) window. Finite-range instance test; infinitude itself is not finitely testable. Controls: claiming ≥ 2 primes in lane (4, 2) fails; claiming count(3,1) beats count(3,2) by > 100 fails (4784 vs 4807).",
+    "note": "Exact sieve lane counts to 10⁵ (mod-5 lanes 2387/2412/2402/2390 recomputed; non-coprime control lane {2}) with float-log PNT-in-AP ratios labelled. Infinitude is not finitely testable; L5 verifies lane growth and equidistribution shadows. Instance test — not a proof.",
+    "run_sha256": "257e92e6a9a6e21fce2bcb09978c21fe102e1a01d50114b136318691c349cf76",
+    "script_sha256": "9814cae76a3f2b9e98b886d866fc97381e07471a00fece9031f0ce23315c7bc0"
    }
   }
  ],
@@ -21546,6 +22362,508 @@
      "changes": "Created."
     }
    ]
+  },
+  {
+   "id": "MN-PRF-000074",
+   "theorem_id": "MN-THM-000041",
+   "title": "Hadamard and de la Vallée Poussin's analytic proof (1896) — the main proof, in Mathlib's Wiener–Ikehara form",
+   "route_class": "main",
+   "proof": [
+    "<strong>Weigh the primes.</strong> Count them with logarithmic weights: ψ(x) = Σ_{n≤x} Λ(n) and θ(x) = Σ_{p≤x} log p (MN-THM-000039). Chebyshev trapped ψ(x)/x and θ(x)/x between positive constants — θ(x) ≍ x — but his elementary bounds alone do not suffice to pin the constant to 1: θ ≍ x is not θ ~ x. The sharpening is analytic.",
+    "<strong>ζ has no zeros on Re s = 1.</strong> The Riemann zeta function continues analytically past Re s > 1 (where the Euler product of MN-THM-000036 defines it), and the 3–4–1 inequality — applied to the Euler product's logarithm — shows ζ(1 + it) ≠ 0 for every real t. This is the Hadamard / de la Vallée Poussin key step of 1896: PNT needs nonvanishing on the line Re s = 1 only, not the Riemann Hypothesis (which concerns the zeros strictly inside the strip).",
+    "<strong>Nonvanishing gives ψ(x) ~ x.</strong> A Tauberian theorem converts the boundary behaviour of −ζ′(s)/ζ(s) at s = 1 into the summatory asymptotic ψ(x) ~ x. Mathlib's formalised route takes this step as the Wiener–Ikehara Tauberian theorem applied to the residue-class L-function machinery (the q = 1 case), with Chebyshev's bound ψ(x) ≤ (log 4 + 4)·x as the Tauberian side condition — the traced depends_on edge to MN-THM-000039.",
+    "<strong>ψ → θ → π.</strong> Prime powers above the first contribute ψ(x) − θ(x) = O(√x log x), so θ(x) ~ x follows. Abel summation then unwraps the logarithmic weights: π(x)·log x − θ(x) = o(x), giving π(⌊x⌋₊) ~[atTop] x / log x. The equivalence chain ψ ~ x ⟺ θ ~ x ⟺ π(x) ~ x/log x is the theorem's working form: Mathlib proves the ψ-form first and derives the π-form from it."
+   ],
+   "mistakes": "Claiming PNT needs the Riemann Hypothesis: it needs only ζ(1 + it) ≠ 0 (nonvanishing on the boundary line Re s = 1). RH would sharpen the error term to ψ(x) = x + O(√x log²x) — a stronger statement, not a prerequisite. Equally: Chebyshev's θ(x) ≍ x does not prove PNT; trapping θ(x)/x between 0.92129… and 1.1056… leaves the constant unpinned. And the file name WeakPNT.lean misleads: the statement proved is the full PNT, not a weak form.",
+   "technique": "ζ nonvanishing on Re s = 1 (Euler-product 3–4–1 argument) + Tauberian step to ψ(x) ~ x, then ψ → θ → π by prime-power removal and Abel summation",
+   "author": [
+    "MN-CON-000054",
+    "MN-CON-000055"
+   ],
+   "author_note": "Hadamard and de la Vallée Poussin, independently, 1896 — the first proofs, completing Riemann's 1859 programme. Conjectured by Legendre (1797/98) and Gauss (1792/93). Mathlib formalises the analytic route in Tauberian form (Wiener–Ikehara, from the PrimeNumberTheoremAnd project); the Erdős–Selberg elementary proof of 1949 is the independent route.",
+   "date": "1896",
+   "publication_reference": [
+    "MN-SRC-000114",
+    "MN-SRC-000115"
+   ],
+   "source_url": [
+    "https://en.wikipedia.org/wiki/Prime_number_theorem",
+    "https://math.mit.edu/classes/18.785/2025/LectureNotes16.pdf"
+   ],
+   "formalisation": "MN-FML-000054",
+   "verification_status": "verified",
+   "human_review_status": "unreviewed",
+   "status": "PROVED",
+   "evidence": {
+    "established_proof_in_literature": {
+     "value": "present",
+     "evidence_ref": "MN-SRC-000114",
+     "note": "Wikipedia (MN-SRC-000114) and MIT 18.785 Lecture 16 (MN-SRC-000115): π(x) ~ x/log x, proved independently by Hadamard and de la Vallée Poussin in 1896 via ζ zeros (no zeros on Re s ≥ 1); conjectured by Legendre and Gauss."
+    },
+    "peer_reviewed_publication": {
+     "value": "absent",
+     "evidence_ref": null,
+     "note": "The result predates the modern peer-review system, and this record's verified sources are encyclopedia articles and university texts — no peer-reviewed journal publication is claimed. Its authority is the literature record itself."
+    },
+    "formal_lean_verification": {
+     "value": "present",
+     "evidence_ref": "MN-VRF-000055",
+     "note": "Formalised in Mathlib as Nat.isEquivalent_primeCounting (Mathlib/NumberTheory/LSeries/WeakPNT.lean:143), with the θ-form Chebyshev.isEquivalent_theta_id (:102) and ψ-form Chebyshev.isEquivalent_psi_id (:90) as companion formalisations. Mathlib's route: Wiener–Ikehara Tauberian theorem applied to the residue-class L-function (q = 1 case), Chebyshev's sum_range_vonMangoldt_le as side condition, ψ − θ = o(x), then Abel summation to the π-form — the depends_on edges to MN-THM-000039 and MN-THM-000036 are traced in that chain. The statement is the full PNT (π(⌊x⌋₊) ~[atTop] x / log x), not a weak form, despite the file name WeakPNT.lean."
+    },
+    "independent_reproduction": {
+     "value": "present",
+     "evidence_ref": "MN-PRF-000075",
+     "note": "The Erdős–Selberg elementary proof (MN-PRF-000075, 1949) reaches ψ(x) ~ x with no complex analysis — a genuinely independent route. (No independent re-run of MATHNET's own Lean check exists yet — backlog MN-BL-11.)"
+    },
+    "ai_contribution": {
+     "value": "absent",
+     "evidence_ref": null,
+     "note": "None in the discovery — a classical human proof. AI formalisation of a classic like this would be translation work, not a new discovery, and none is claimed here."
+    }
+   },
+   "ai_contribution": {
+    "ai_discovery": {
+     "value": "none",
+     "agent_id": null,
+     "evidence_ref": null,
+     "note": "Absent — human discovery."
+    },
+    "ai_formalisation": {
+     "value": "none",
+     "agent_id": null,
+     "evidence_ref": null,
+     "note": "Formalised versions exist in Lean/Mathlib — translation of an existing result, not a new discovery."
+    },
+    "ai_verification": {
+     "value": "evidenced",
+     "agent_id": "MN-AGT-000001",
+     "evidence_ref": "MN-VRF-000055",
+     "note": "The Cycle 24 Increment 4 pipeline run type-checked the recorded example against Nat.isEquivalent_primeCounting (WeakPNT.lean:143) in VerifyClassics.lean (Mathlib v4.36.0 pre-built cache), executed by a Muse AI subagent (Banzai) — an AI-run check of existing Mathlib formalisations, not an AI discovery and not an independent human review."
+    }
+   },
+   "ancestry_logical": [
+    {
+     "title": "Chebyshev Bounds on θ(x) and ψ(x)",
+     "kind": "theorem",
+     "theorem_id": "MN-THM-000039",
+     "desc": "The ψ/θ weighing machinery and the Tauberian side condition ψ(x) ≤ (log 4 + 4)·x — traced in Mathlib (sum_range_vonMangoldt_le, WeakPNT.lean:66). Chebyshev's bounds alone do not suffice: θ ≍ x ≠ θ ~ x."
+    },
+    {
+     "title": "Euler's Product Formula for ζ(s)",
+     "kind": "theorem",
+     "theorem_id": "MN-THM-000036",
+     "desc": "The Euler product's logarithm drives the nonvanishing argument on Re s = 1 (Mathlib: LSeries_eulerProduct_exp_log, Nonvanishing.lean:301) — the analytic heart of the proof."
+    },
+    {
+     "title": "Infinitude of Primes",
+     "kind": "theorem",
+     "theorem_id": "MN-THM-000001",
+     "desc": "PNT strengthens infinitude to an exact rate: π(x) ~ x/log x, so π(x) → ∞ at a known speed."
+    },
+    {
+     "title": "Prime number",
+     "kind": "concept",
+     "concept_id": "c-prime",
+     "desc": "π(x) counts the primes ≤ x."
+    },
+    {
+     "title": "Limits & convergence",
+     "kind": "concept",
+     "concept_id": "c-limit",
+     "desc": "~[atTop] is asymptotic equivalence: the ratio tends to 1."
+    },
+    {
+     "title": "Theorem — Prime Number Theorem",
+     "kind": "theorem",
+     "theorem_id": "MN-THM-000041",
+     "desc": "The conclusion."
+    }
+   ],
+   "ancestry_historical": [
+    {
+     "when": "1792/93",
+     "title": "Gauss's conjecture",
+     "desc": "π(x) ≈ x/log x guessed from prime tables (MN-SRC-000114)."
+    },
+    {
+     "when": "1797/98",
+     "title": "Legendre's conjecture",
+     "desc": "The same asymptotic, published (MN-SRC-000114)."
+    },
+    {
+     "when": "1859",
+     "title": "Riemann's programme",
+     "desc": "ζ(s) and its zeros put in charge of the primes."
+    },
+    {
+     "when": "1896",
+     "title": "Hadamard; de la Vallée Poussin",
+     "desc": "Independent proofs via ζ(1 + it) ≠ 0."
+    },
+    {
+     "when": "1949",
+     "title": "Erdős–Selberg elementary proof",
+     "desc": "No complex analysis — the independent route."
+    }
+   ],
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4: admitted (deep pair) — Prime Number Theorem.",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-PRF-000075",
+   "theorem_id": "MN-THM-000041",
+   "title": "Erdős–Selberg elementary proof (1949)",
+   "route_class": "independent_route",
+   "proof": [
+    "<strong>Selberg's formula.</strong> Selberg proved the asymptotic identity Σ_{p≤x} log²p + Σ_{pq≤x} log p · log q = 2x·log x + O(x) by elementary convolution arguments on Λ — no ζ function, no complex analysis.",
+    "<strong>Erdős's deduction.</strong> From Selberg's formula, Erdős extracted that θ(x)/x cannot stay away from 1: if lim sup θ(x)/x > 1 or lim inf < 1, the formula's two sides contradict each other at carefully chosen scales. Hence θ(x) ~ x, and Abel summation gives π(x) ~ x/log x as in the main route's last step."
+   ],
+   "mistakes": "Calling the Erdős–Selberg proof 'easy' because it is 'elementary': elementary here means free of complex analysis, not short — the argument is intricate, and Selberg's formula is the hard-won step. Also: the elementary proof proves the same ψ(x) ~ x; it does not give RH-strength error terms.",
+   "technique": "Selberg's convolution identity + Erdős's lim sup/lim inf squeeze on θ(x)/x",
+   "author": [
+    "MN-CON-000053",
+    "MN-CON-000056"
+   ],
+   "author_note": "Selberg (1949) proved the key asymptotic formula; Erdős (1949) deduced PNT from it — the famous elementary proof, contemporary with Selberg's own completion. Recorded as the independent route; Mathlib formalises the analytic (Wiener–Ikehara) route instead.",
+   "date": "1949",
+   "publication_reference": [
+    "MN-SRC-000114"
+   ],
+   "source_url": [
+    "https://en.wikipedia.org/wiki/Prime_number_theorem"
+   ],
+   "formalisation": null,
+   "verification_status": "verified",
+   "human_review_status": "unreviewed",
+   "status": "PROVED",
+   "evidence": {
+    "established_proof_in_literature": {
+     "value": "present",
+     "evidence_ref": "MN-SRC-000114",
+     "note": "Wikipedia (MN-SRC-000114): the elementary Erdős–Selberg proofs of the 1940s reach PNT without complex analysis; MIT Lecture 16 notes them as separate from the ζ-zero route."
+    },
+    "peer_reviewed_publication": {
+     "value": "absent",
+     "evidence_ref": null,
+     "note": "The result predates the modern peer-review system, and this record's verified sources are encyclopedia articles and university texts — no peer-reviewed journal publication is claimed. Its authority is the literature record itself."
+    },
+    "formal_lean_verification": {
+     "value": "absent",
+     "evidence_ref": null,
+     "note": "No separate formalisation is claimed for this route: the statement is verified under the main proof's formalisations (MN-FML-000054…56). Mathlib's proof is the analytic Wiener–Ikehara route, not the Erdős–Selberg route."
+    },
+    "independent_reproduction": {
+     "value": "present",
+     "evidence_ref": "MN-PRF-000074",
+     "note": "The analytic route (MN-PRF-000074) and this elementary route share only the ψ/θ weighing and the final Abel summation; their engines (ζ nonvanishing vs Selberg's identity) are independent."
+    },
+    "ai_contribution": {
+     "value": "absent",
+     "evidence_ref": null,
+     "note": "None in the discovery — a classical human proof. AI formalisation of a classic like this would be translation work, not a new discovery, and none is claimed here."
+    }
+   },
+   "ai_contribution": {
+    "ai_discovery": {
+     "value": "none",
+     "agent_id": null,
+     "evidence_ref": null,
+     "note": "Absent — human discovery."
+    },
+    "ai_formalisation": {
+     "value": "none",
+     "agent_id": null,
+     "evidence_ref": null,
+     "note": "Formalised versions exist in Lean/Mathlib — translation of an existing result, not a new discovery."
+    },
+    "ai_verification": {
+     "value": "none",
+     "agent_id": null,
+     "evidence_ref": null,
+     "note": "No separate AI verification run is claimed for this route: the statement is verified under the main proof's formalisation, and this route's correspondence to Mathlib's proof is recorded in the formal record's notes."
+    }
+   },
+   "ancestry_logical": [
+    {
+     "title": "Chebyshev Bounds on θ(x) and ψ(x)",
+     "kind": "theorem",
+     "theorem_id": "MN-THM-000039",
+     "desc": "Selberg's formula is built from the same Λ-convolutions Chebyshev weighed; the elementary proof sharpens θ ≍ x to θ ~ x."
+    },
+    {
+     "title": "Theorem — Prime Number Theorem",
+     "kind": "theorem",
+     "theorem_id": "MN-THM-000041",
+     "desc": "The conclusion."
+    }
+   ],
+   "ancestry_historical": [
+    {
+     "when": "1949",
+     "title": "Selberg's formula",
+     "desc": "The convolution identity Σ log²p + Σ log p log q = 2x log x + O(x)."
+    },
+    {
+     "when": "1949",
+     "title": "Erdős's deduction",
+     "desc": "θ(x) ~ x squeezed out of the formula; PNT follows."
+    }
+   ],
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4: admitted (deep pair) — Prime Number Theorem.",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-PRF-000076",
+   "theorem_id": "MN-THM-000042",
+   "title": "Dirichlet's character proof (1837) — the main proof",
+   "route_class": "main",
+   "proof": [
+    "<strong>Isolate the class with characters.</strong> There are exactly φ(q) Dirichlet characters χ mod q, and orthogonality averages them into a sieve for one residue class: the indicator of n ≡ a [MOD q] (for gcd(a, q) = 1) is (1/φ(q))·Σ_χ χ(a⁻¹)·χ(n). Weighting by Λ(n) turns the prime sum over the class into a combination of character-twisted sums — the traced role of φ(q) is this character count (MN-THM-000019), the 1/φ(q) averaging constant.",
+    "<strong>Pass to L-functions.</strong> Each twisted sum is governed by a Dirichlet L-function L(s, χ) = Σ χ(n)/n^s, whose Euler product (MN-THM-000036 is the ζ case) gives −L′(s, χ)/L(s, χ) = Σ χ(n)Λ(n)/n^s. The principal character contributes the pole at s = 1 — the class's share (1/φ(q)) of the primes' total weight.",
+    "<strong>L(1, χ) ≠ 0 is the heart.</strong> If some non-trivial χ had L(1, χ) = 0, its logarithmic derivative would cancel the principal pole and a whole residue class could starve. Proving L(1, χ) ≠ 0 splits into two cases: (1) for complex χ (χ² non-principal), the 3–4–1 inequality on the Euler products of ζ, L(·, χ) and L(·, χ²) — or Dirichlet's 1837 conjugate-pairing argument on χ and χ⁻¹ — rules out a zero; (2) for real quadratic χ (χ² principal), 3–4–1 cancels out (pole order 3 + 1 = 4 matches a zero of order 4), so a separate argument is needed — Dirichlet (1837) used the class-number formula, while Landau's method (used in Mathlib's Nonvanishing.lean) shows the non-negative-coefficient product ζ(s)·L(s, χ) diverges at s = 1/2 and so cannot continue past s = 1. Hence Σ_{p≤x, p≡a [MOD q]} 1/p grows like (1/φ(q))·log log x (and Σ_{p≡a [MOD q]} p⁻ˢ diverges as s → 1⁺), forcing infinitely many primes in the class. Mathlib takes this exact route: not_summable_residueClass_prime_div (PrimesInAP.lean) rests on L-function nonvanishing on Re s ≥ 1 (LSeries_eulerProduct_exp_log, Nonvanishing.lean:301)."
+   ],
+   "mistakes": "Dropping the coprimality hypothesis: if gcd(a, q) = d > 1, every n ≡ a [MOD q] is divisible by d, so the class holds at most one prime (the lane (4, 2) holds only p = 2). Dirichlet's theorem is for coprime classes only — gcd(a, q) = 1 is essential, not decorative. Also: the infinitude statement alone does not assert equidistribution; the equal shares 1/φ(q) are the PNT-in-AP strengthening (MN-FML-000058), a stronger theorem.",
+   "technique": "Character orthogonality isolates the class; L(1, χ) ≠ 0 (complex χ via conjugate/3–4–1 Euler-product argument; real quadratic χ via class-number or ζ·L non-negativity) keeps its prime-reciprocal sum divergent",
+   "author": [
+    "MN-CON-000010"
+   ],
+   "author_note": "Dirichlet, 1837 — the founding theorem of analytic number theory. Conjectured by Legendre in general form; Euler had the a = 1 case in 1775. Selberg's elementary proof (1949) is the independent route. Mathlib formalises Dirichlet's own route (characters + L-function nonvanishing).",
+   "date": "1837",
+   "publication_reference": [
+    "MN-SRC-000116",
+    "MN-SRC-000117"
+   ],
+   "source_url": [
+    "https://en.wikipedia.org/wiki/Dirichlet%27s_theorem_on_arithmetic_progressions",
+    "https://math.mit.edu/classes/18.785/2015fa/LectureNotes17.pdf"
+   ],
+   "formalisation": "MN-FML-000057",
+   "verification_status": "verified",
+   "human_review_status": "unreviewed",
+   "status": "PROVED",
+   "evidence": {
+    "established_proof_in_literature": {
+     "value": "present",
+     "evidence_ref": "MN-SRC-000116",
+     "note": "Wikipedia (MN-SRC-000116) and MIT 18.785 Lecture 17 (MN-SRC-000117, Theorem 17.1): gcd(a, m) = 1 implies infinitely many primes p ≡ a mod m; Dirichlet, 1837; characters isolate the class and L(1, χ) ≠ 0 is the key claim."
+    },
+    "peer_reviewed_publication": {
+     "value": "absent",
+     "evidence_ref": null,
+     "note": "The result predates the modern peer-review system, and this record's verified sources are encyclopedia articles and university texts — no peer-reviewed journal publication is claimed. Its authority is the literature record itself."
+    },
+    "formal_lean_verification": {
+     "value": "present",
+     "evidence_ref": "MN-VRF-000058",
+     "note": "Formalised in Mathlib as Nat.forall_exists_prime_gt_and_modEq (Mathlib/NumberTheory/LSeries/PrimesInAP.lean:463), with the infinitude form Nat.infinite_setOfPred_prime_and_modEq at :475 and the PNT-in-AP strengthening Nat.isEquivalent_card_prime_modEq (WeakPNT.lean:166) as companion formalisation MN-FML-000058. Mathlib's proof: residueClass Λ machinery, LFunctionResidueClassAux continuity via Dirichlet L-function nonvanishing on Re s ≥ 1 (LSeries_eulerProduct_exp_log, Nonvanishing.lean:301), and not_summable_residueClass_prime_div — the depends_on edges to MN-THM-000036 (Euler product) and MN-THM-000019 (φ(q) character count) are traced in that chain. Coprimality is explicit (a.Coprime q, q ≠ 0); Lean also covers the vacuous a = 0, q = 1 congruence — encoding, not a mathematical difference."
+    },
+    "independent_reproduction": {
+     "value": "present",
+     "evidence_ref": "MN-PRF-000077",
+     "note": "Selberg's elementary proof (MN-PRF-000077, 1949) avoids L-functions entirely — a genuinely independent route. (No independent re-run of MATHNET's own Lean check exists yet — backlog MN-BL-11.)"
+    },
+    "ai_contribution": {
+     "value": "absent",
+     "evidence_ref": null,
+     "note": "None in the discovery — a classical human proof. AI formalisation of a classic like this would be translation work, not a new discovery, and none is claimed here."
+    }
+   },
+   "ai_contribution": {
+    "ai_discovery": {
+     "value": "none",
+     "agent_id": null,
+     "evidence_ref": null,
+     "note": "Absent — human discovery."
+    },
+    "ai_formalisation": {
+     "value": "none",
+     "agent_id": null,
+     "evidence_ref": null,
+     "note": "Formalised versions exist in Lean/Mathlib — translation of an existing result, not a new discovery."
+    },
+    "ai_verification": {
+     "value": "evidenced",
+     "agent_id": "MN-AGT-000001",
+     "evidence_ref": "MN-VRF-000058",
+     "note": "The Cycle 24 Increment 4 pipeline run type-checked the recorded example against Nat.forall_exists_prime_gt_and_modEq (PrimesInAP.lean:463) in VerifyClassics.lean (Mathlib v4.36.0 pre-built cache), executed by a Muse AI subagent (Banzai) — an AI-run check of existing Mathlib formalisations, not an AI discovery and not an independent human review."
+    }
+   },
+   "ancestry_logical": [
+    {
+     "title": "Euler's Totient Theorem",
+     "kind": "theorem",
+     "theorem_id": "MN-THM-000019",
+     "desc": "φ(q) counts the Dirichlet characters mod q — the 1/φ(q) averaging constant that isolates the class, and the PNT-in-AP constant. The traced role is the character count / |(ZMod q)ˣ|, not the totient congruence itself."
+    },
+    {
+     "title": "Euler's Product Formula for ζ(s)",
+     "kind": "theorem",
+     "theorem_id": "MN-THM-000036",
+     "desc": "The Euler products of ζ and L(·, χ) give −L′/L = Σ χΛ/n^s and drive the L-function nonvanishing proof (Mathlib: LSeries_eulerProduct_exp_log, Nonvanishing.lean:301, with real quadratic χ handled via ζ·L); MN-THM-000036 is the ζ case."
+    },
+    {
+     "title": "Infinitude of Primes",
+     "kind": "theorem",
+     "theorem_id": "MN-THM-000001",
+     "desc": "Dirichlet strengthens infinitude to every coprime residue class."
+    },
+    {
+     "title": "Prime number",
+     "kind": "concept",
+     "concept_id": "c-prime",
+     "desc": "The conclusion is primes in the class a mod q."
+    },
+    {
+     "title": "Theorem — Dirichlet's Theorem on Primes in Arithmetic Progressions",
+     "kind": "theorem",
+     "theorem_id": "MN-THM-000042",
+     "desc": "The conclusion."
+    }
+   ],
+   "ancestry_historical": [
+    {
+     "when": "1775",
+     "title": "Euler's a = 1 case",
+     "desc": "Infinitely many primes ≡ 1 mod q (MN-SRC-000116)."
+    },
+    {
+     "when": "1837",
+     "title": "Dirichlet's theorem",
+     "desc": "Characters + L(1, χ) ≠ 0; analytic number theory begins."
+    },
+    {
+     "when": "1949",
+     "title": "Selberg's elementary proof",
+     "desc": "No L-functions — the independent route."
+    }
+   ],
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4: admitted (deep pair) — Dirichlet's Theorem on Primes in Arithmetic Progressions.",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-PRF-000077",
+   "theorem_id": "MN-THM-000042",
+   "title": "Selberg's elementary proof (1949)",
+   "route_class": "independent_route",
+   "proof": [
+    "<strong>Elementary Selberg identity.</strong> Selberg (1949) proved an elementary analogue of his convolution formula for character-twisted sums — avoiding complex analysis and L-functions — showing Σ_{p≤x} χ(p)·(log p)/p = O(1) for every non-trivial character χ, while the principal character sum Σ_{p≤x, gcd(p,q)=1} (log p)/p equals log x + O(1) (and in his subsequent elementary PNT-in-AP proof, Σ_{n≤x} χ(n)Λ(n) = o(x) against ψ(x) ~ x).",
+    "<strong>Every coprime lane fills.</strong> Averaging with character orthogonality (1/φ(q))·Σ_χ χ(a⁻¹)·χ(n) (shared bookkeeping, not complex analysis) divides the principal contribution by φ(q), giving Σ_{p≤x, p≡a [MOD q]} (log p)/p = (1/φ(q))·log x + O(1) — hence infinitely many primes p ≡ a [MOD q] for gcd(a, q) = 1."
+   ],
+   "mistakes": "Presenting Selberg's proof as 'Dirichlet without characters': the character orthogonality that isolates the class is retained — what is eliminated is the complex-analytic L-function machinery. 'Elementary' means no complex analysis, not easy.",
+   "technique": "Selberg's elementary bounds on character-twisted Λ-sums + orthogonality",
+   "author": [
+    "MN-CON-000056"
+   ],
+   "author_note": "Selberg, 1949 — the elementary proof of Dirichlet's theorem, companion to the Erdős–Selberg elementary PNT. Recorded as the independent route; Mathlib formalises Dirichlet's analytic route instead.",
+   "date": "1949",
+   "publication_reference": [
+    "MN-SRC-000116"
+   ],
+   "source_url": [
+    "https://en.wikipedia.org/wiki/Dirichlet%27s_theorem_on_arithmetic_progressions"
+   ],
+   "formalisation": null,
+   "verification_status": "verified",
+   "human_review_status": "unreviewed",
+   "status": "PROVED",
+   "evidence": {
+    "established_proof_in_literature": {
+     "value": "present",
+     "evidence_ref": "MN-SRC-000116",
+     "note": "Wikipedia (MN-SRC-000116) notes Selberg's 1949 elementary proof of Dirichlet's theorem alongside the L-series route."
+    },
+    "peer_reviewed_publication": {
+     "value": "absent",
+     "evidence_ref": null,
+     "note": "The result predates the modern peer-review system, and this record's verified sources are encyclopedia articles and university texts — no peer-reviewed journal publication is claimed. Its authority is the literature record itself."
+    },
+    "formal_lean_verification": {
+     "value": "absent",
+     "evidence_ref": null,
+     "note": "No separate formalisation is claimed for this route: the statement is verified under the main proof's formalisations (MN-FML-000057/58). Mathlib's proof is Dirichlet's analytic route, not Selberg's."
+    },
+    "independent_reproduction": {
+     "value": "present",
+     "evidence_ref": "MN-PRF-000076",
+     "note": "The analytic route (MN-PRF-000076) and this elementary route share the character orthogonality but differ in engine: L(1, χ) ≠ 0 via Euler products vs Selberg's elementary convolution bounds."
+    },
+    "ai_contribution": {
+     "value": "absent",
+     "evidence_ref": null,
+     "note": "None in the discovery — a classical human proof. AI formalisation of a classic like this would be translation work, not a new discovery, and none is claimed here."
+    }
+   },
+   "ai_contribution": {
+    "ai_discovery": {
+     "value": "none",
+     "agent_id": null,
+     "evidence_ref": null,
+     "note": "Absent — human discovery."
+    },
+    "ai_formalisation": {
+     "value": "none",
+     "agent_id": null,
+     "evidence_ref": null,
+     "note": "Formalised versions exist in Lean/Mathlib — translation of an existing result, not a new discovery."
+    },
+    "ai_verification": {
+     "value": "none",
+     "agent_id": null,
+     "evidence_ref": null,
+     "note": "No separate AI verification run is claimed for this route: the statement is verified under the main proof's formalisation, and this route's correspondence to Mathlib's proof is recorded in the formal record's notes."
+    }
+   },
+   "ancestry_logical": [
+    {
+     "title": "Euler's Totient Theorem",
+     "kind": "theorem",
+     "theorem_id": "MN-THM-000019",
+     "desc": "Orthogonality averaging over the φ(q) characters is shared bookkeeping; the 1/φ(q) constant appears in both routes."
+    },
+    {
+     "title": "Theorem — Dirichlet's Theorem on Primes in Arithmetic Progressions",
+     "kind": "theorem",
+     "theorem_id": "MN-THM-000042",
+     "desc": "The conclusion."
+    }
+   ],
+   "ancestry_historical": [
+    {
+     "when": "1949",
+     "title": "Selberg's elementary proof",
+     "desc": "Dirichlet's theorem without L-functions."
+    }
+   ],
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4: admitted (deep pair) — Dirichlet's Theorem on Primes in Arithmetic Progressions.",
+     "changes": "Created."
+    }
+   ]
   }
  ],
  "formal_proofs": [
@@ -23679,6 +24997,196 @@
      "changes": "Created."
     }
    ]
+  },
+  {
+   "id": "MN-FML-000054",
+   "proof_id": "MN-PRF-000074",
+   "lean_source": "example : Asymptotics.IsEquivalent Filter.atTop\n    (fun x : ℝ ↦ (Nat.primeCounting ⌊x⌋₊ : ℝ))\n    (fun x ↦ x / Real.log x) :=\n  Nat.isEquivalent_primeCounting",
+   "mathlib_declaration": "Nat.isEquivalent_primeCounting",
+   "mathlib_file": "Mathlib/NumberTheory/LSeries/WeakPNT.lean",
+   "mathlib_line": 143,
+   "mathlib_line_note": "Statement at line 143: theorem isEquivalent_primeCounting : (fun x : ℝ ↦ (primeCounting ⌊x⌋₊ : ℝ)) ~[atTop] fun x ↦ x / Real.log x. The real-variable floor form is the standard PNT. Mathlib derives it from the θ-form by Abel summation (isLittleO_primeCounting_mul_log_sub_theta); the θ-form from the ψ-form via ψ − θ = o(x) (Chebyshev.lean:656); the ψ-form is the q = 1 case of the Wiener–Ikehara application (tendsto_sum_modEq_div_atTop), whose Tauberian side condition is Chebyshev.sum_range_vonMangoldt_le (Chebyshev.lean:500, from psi_le_const_mul_self :484) — spent at WeakPNT.lean:66, tracing the depends_on edge to MN-THM-000039. The file name WeakPNT.lean notwithstanding, the statement is the full PNT.",
+   "lean_version": "4.36.0",
+   "mathlib_version": "v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)",
+   "dependencies": [
+    "Mathlib v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)"
+   ],
+   "verification_logs": [
+    "MN-VRF-000055"
+   ],
+   "verification_status": "verified",
+   "axioms_used": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "author": [
+    "MN-AGT-000001"
+   ],
+   "author_note": "Formalisation written by a Muse AI subagent (Banzai) as an application of the named Mathlib declaration — translation of an existing result, not a discovery. Axioms observed [propext, Classical.choice, Quot.sound] in the direct type-check and the Cycle 24 Increment 4 pipeline run against the pinned Mathlib v4.36.0 cache (2026-12-08).",
+   "date": "2026-12-08",
+   "status": "FORMALLY VERIFIED",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4: admitted (deep pair) — Prime Number Theorem.",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-FML-000055",
+   "proof_id": "MN-PRF-000074",
+   "lean_source": "example : Asymptotics.IsEquivalent Filter.atTop Chebyshev.theta id :=\n  Chebyshev.isEquivalent_theta_id",
+   "mathlib_declaration": "Chebyshev.isEquivalent_theta_id",
+   "mathlib_file": "Mathlib/NumberTheory/LSeries/WeakPNT.lean",
+   "mathlib_line": 102,
+   "mathlib_line_note": "Statement at line 102: theorem isEquivalent_theta_id : θ ~[atTop] id, where θ = Chebyshev.theta (θ x = Σ p ≤ x, log p). The θ-form is the vehicle from which the π-form is derived; it is proved from the ψ-form via isLittleO_psi_sub_theta_id (Chebyshev.lean:656). Chebyshev's elementary bounds (MN-THM-000039) give only θ ≍ x; θ ~ x is the analytic sharpening.",
+   "lean_version": "4.36.0",
+   "mathlib_version": "v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)",
+   "dependencies": [
+    "Mathlib v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)"
+   ],
+   "verification_logs": [
+    "MN-VRF-000056"
+   ],
+   "verification_status": "verified",
+   "axioms_used": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "author": [
+    "MN-AGT-000001"
+   ],
+   "author_note": "Formalisation written by a Muse AI subagent (Banzai) as an application of the named Mathlib declaration — translation of an existing result, not a discovery. Axioms observed [propext, Classical.choice, Quot.sound] in the direct type-check and the Cycle 24 Increment 4 pipeline run against the pinned Mathlib v4.36.0 cache (2026-12-08).",
+   "date": "2026-12-08",
+   "status": "FORMALLY VERIFIED",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4: admitted (deep pair) — Prime Number Theorem.",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-FML-000056",
+   "proof_id": "MN-PRF-000074",
+   "lean_source": "example : Asymptotics.IsEquivalent Filter.atTop Chebyshev.psi id :=\n  Chebyshev.isEquivalent_psi_id",
+   "mathlib_declaration": "Chebyshev.isEquivalent_psi_id",
+   "mathlib_file": "Mathlib/NumberTheory/LSeries/WeakPNT.lean",
+   "mathlib_line": 90,
+   "mathlib_line_note": "Statement at line 90: theorem isEquivalent_psi_id : ψ ~[atTop] id, where ψ = Chebyshev.psi (ψ x = Σ n ≤ x, Λ n); the equivalent limit form tendsto_psi_div_atTop (ψ x / x → 1) is at line 84. The ψ-form is the q = 1 case of ArithmeticFunction.vonMangoldt.tendsto_sum_modEq_div_atTop, proved by WienerIkehara.tendsto_sum_div applied to LFunctionResidueClassAux with C = log 4 + 4 — Chebyshev's ψ bound spent as the Tauberian side condition.",
+   "lean_version": "4.36.0",
+   "mathlib_version": "v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)",
+   "dependencies": [
+    "Mathlib v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)"
+   ],
+   "verification_logs": [
+    "MN-VRF-000057"
+   ],
+   "verification_status": "verified",
+   "axioms_used": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "author": [
+    "MN-AGT-000001"
+   ],
+   "author_note": "Formalisation written by a Muse AI subagent (Banzai) as an application of the named Mathlib declaration — translation of an existing result, not a discovery. Axioms observed [propext, Classical.choice, Quot.sound] in the direct type-check and the Cycle 24 Increment 4 pipeline run against the pinned Mathlib v4.36.0 cache (2026-12-08).",
+   "date": "2026-12-08",
+   "status": "FORMALLY VERIFIED",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4: admitted (deep pair) — Prime Number Theorem.",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-FML-000057",
+   "proof_id": "MN-PRF-000076",
+   "lean_source": "example (n : ℕ) {q a : ℕ} (hq : q ≠ 0) (h : a.Coprime q) :\n    ∃ p > n, p.Prime ∧ p ≡ a [MOD q] :=\n  Nat.forall_exists_prime_gt_and_modEq n hq h",
+   "mathlib_declaration": "Nat.forall_exists_prime_gt_and_modEq",
+   "mathlib_file": "Mathlib/NumberTheory/LSeries/PrimesInAP.lean",
+   "mathlib_line": 463,
+   "mathlib_line_note": "Statement at line 463: theorem forall_exists_prime_gt_and_modEq (n : ℕ) {q a : ℕ} (hq : q ≠ 0) (h : a.Coprime q) : ∃ p > n, p.Prime ∧ p ≡ a [MOD q]. The ∀n∃p>n form is equivalent to infinitude of the class; the infinitude form Nat.infinite_setOfPred_prime_and_modEq is at line 475. hq : q ≠ 0 is explicit where sources build in a positive modulus; Lean also covers a = 0, q = 1 (vacuous congruence) and unreduced a — encoding, not a mathematical difference. Mathlib's proof: residueClass Λ machinery, LFunctionResidueClassAux continuity from Dirichlet L-function nonvanishing on Re s ≥ 1, and not_summable_residueClass_prime_div as the analytic heart. Deprecated aliases (infinite_setOf_*, since 2026-07-09) are not used.",
+   "lean_version": "4.36.0",
+   "mathlib_version": "v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)",
+   "dependencies": [
+    "Mathlib v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)"
+   ],
+   "verification_logs": [
+    "MN-VRF-000058"
+   ],
+   "verification_status": "verified",
+   "axioms_used": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "author": [
+    "MN-AGT-000001"
+   ],
+   "author_note": "Formalisation written by a Muse AI subagent (Banzai) as an application of the named Mathlib declaration — translation of an existing result, not a discovery. Axioms observed [propext, Classical.choice, Quot.sound] in the direct type-check and the Cycle 24 Increment 4 pipeline run against the pinned Mathlib v4.36.0 cache (2026-12-08).",
+   "date": "2026-12-08",
+   "status": "FORMALLY VERIFIED",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4: admitted (deep pair) — Dirichlet's Theorem on Primes in Arithmetic Progressions.",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-FML-000058",
+   "proof_id": "MN-PRF-000076",
+   "lean_source": "example {q a : ℕ} [NeZero q] (ha : a.Coprime q) :\n    Asymptotics.IsEquivalent Filter.atTop\n      (fun x : ℝ ↦ (#{p ∈ Finset.Ioc 0 ⌊x⌋₊ | p.Prime ∧ p ≡ a [MOD q]} : ℝ))\n      (fun x ↦ x / ((Nat.totient q : ℝ) * Real.log x)) :=\n  Nat.isEquivalent_card_prime_modEq ha",
+   "mathlib_declaration": "Nat.isEquivalent_card_prime_modEq",
+   "mathlib_file": "Mathlib/NumberTheory/LSeries/WeakPNT.lean",
+   "mathlib_line": 166,
+   "mathlib_line_note": "Statement at line 166: theorem isEquivalent_card_prime_modEq {q a : ℕ} [NeZero q] (ha : a.Coprime q) : (fun x : ℝ ↦ (#{p ∈ Ioc 0 ⌊x⌋₊ | p.Prime ∧ p ≡ a [MOD q]} : ℝ)) ~[atTop] fun x ↦ x / (φ q * Real.log x) — the Prime Number Theorem in arithmetic progressions, the strengthening of Dirichlet's theorem: the φ(q) coprime classes share the primes equally. Proved from the same Wiener–Ikehara application as the ψ-form PNT (tendsto_sum_log_prime_modEq_div_atTop), independently of the infinitude route in PrimesInAP.lean: PNT-in-AP implies Dirichlet's theorem, but Mathlib's Dirichlet proof does not route through it, so no Dirichlet→PNT depends_on edge is drawn.",
+   "lean_version": "4.36.0",
+   "mathlib_version": "v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)",
+   "dependencies": [
+    "Mathlib v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)"
+   ],
+   "verification_logs": [
+    "MN-VRF-000059"
+   ],
+   "verification_status": "verified",
+   "axioms_used": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "author": [
+    "MN-AGT-000001"
+   ],
+   "author_note": "Formalisation written by a Muse AI subagent (Banzai) as an application of the named Mathlib declaration — translation of an existing result, not a discovery. Axioms observed [propext, Classical.choice, Quot.sound] in the direct type-check and the Cycle 24 Increment 4 pipeline run against the pinned Mathlib v4.36.0 cache (2026-12-08).",
+   "date": "2026-12-08",
+   "status": "FORMALLY VERIFIED",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4: admitted (deep pair) — Dirichlet's Theorem on Primes in Arithmetic Progressions.",
+     "changes": "Created."
+    }
+   ]
   }
  ],
  "verification_runs": [
@@ -25452,6 +26960,171 @@
      "date": "2026-12-07",
      "by": "MN-AGT-000001",
      "reason": "Cycle 24 Increment 3 admission: minted from the pipeline PASS run record.",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-VRF-000055",
+   "formal_proof_id": "MN-FML-000054",
+   "formal_proof_version": 1,
+   "environment": {
+    "lean_toolchain": "4.36.0",
+    "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "manifest": "VerifyClassics.lean, SHA-256 0b5338d709bb82c538f5b795af654b1dbe449450de14dbb590e8f1f1756a87fc",
+    "worker": "local MATHNET replay, Muse AI subagent (Banzai)"
+   },
+   "build_result": "success",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "assumptions": [],
+   "log": "Cycle 24 Increment 4 pipeline run run-20261208T120426692481Z.json (SHA-256 58d2deb5b9b53e06…): PASS, 72 checks, 0 failures. VerifyClassics.lean exit 0 in 350.2s; all 55 declarations type-checked against the Mathlib v4.36.0 pre-built cache, including the new Nat.isEquivalent_primeCounting (Prime Number Theorem, π-form) with axioms [propext, Classical.choice, Quot.sound] only. Type-checked locally against Mathlib v4.36.0 pre-built .olean cache, upstream proofs not recompiled from source. Run record in lean-test/runs/run-20261208T120426692481Z.json (+ latest.json, byte-identical). The run was executed by the Cycle 24 Increment 4 staging subagent under Jake's blanket Lean approval; the run file pins the VerifyClassics SHA and the 55 declarations it verified.",
+   "log_hash": "not recorded as a separate hash — see lean-test/runs/run-20261208T120426692481Z.json",
+   "timestamp": "2026-12-08T11:58:33.397143+00:00",
+   "worker_id": "muse-subagent-banzai",
+   "duration_seconds": 350.2,
+   "status": "FORMALLY VERIFIED",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4 admission: minted from the pipeline PASS run record.",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-VRF-000056",
+   "formal_proof_id": "MN-FML-000055",
+   "formal_proof_version": 1,
+   "environment": {
+    "lean_toolchain": "4.36.0",
+    "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "manifest": "VerifyClassics.lean, SHA-256 0b5338d709bb82c538f5b795af654b1dbe449450de14dbb590e8f1f1756a87fc",
+    "worker": "local MATHNET replay, Muse AI subagent (Banzai)"
+   },
+   "build_result": "success",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "assumptions": [],
+   "log": "Cycle 24 Increment 4 pipeline run run-20261208T120426692481Z.json (SHA-256 58d2deb5b9b53e06…): PASS, 72 checks, 0 failures. VerifyClassics.lean exit 0 in 350.2s; all 55 declarations type-checked against the Mathlib v4.36.0 pre-built cache, including the new Chebyshev.isEquivalent_theta_id (Prime Number Theorem, θ-form) with axioms [propext, Classical.choice, Quot.sound] only. Type-checked locally against Mathlib v4.36.0 pre-built .olean cache, upstream proofs not recompiled from source. Run record in lean-test/runs/run-20261208T120426692481Z.json (+ latest.json, byte-identical). The run was executed by the Cycle 24 Increment 4 staging subagent under Jake's blanket Lean approval; the run file pins the VerifyClassics SHA and the 55 declarations it verified.",
+   "log_hash": "not recorded as a separate hash — see lean-test/runs/run-20261208T120426692481Z.json",
+   "timestamp": "2026-12-08T11:58:33.397143+00:00",
+   "worker_id": "muse-subagent-banzai",
+   "duration_seconds": 350.2,
+   "status": "FORMALLY VERIFIED",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4 admission: minted from the pipeline PASS run record.",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-VRF-000057",
+   "formal_proof_id": "MN-FML-000056",
+   "formal_proof_version": 1,
+   "environment": {
+    "lean_toolchain": "4.36.0",
+    "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "manifest": "VerifyClassics.lean, SHA-256 0b5338d709bb82c538f5b795af654b1dbe449450de14dbb590e8f1f1756a87fc",
+    "worker": "local MATHNET replay, Muse AI subagent (Banzai)"
+   },
+   "build_result": "success",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "assumptions": [],
+   "log": "Cycle 24 Increment 4 pipeline run run-20261208T120426692481Z.json (SHA-256 58d2deb5b9b53e06…): PASS, 72 checks, 0 failures. VerifyClassics.lean exit 0 in 350.2s; all 55 declarations type-checked against the Mathlib v4.36.0 pre-built cache, including the new Chebyshev.isEquivalent_psi_id (Prime Number Theorem, ψ-form) with axioms [propext, Classical.choice, Quot.sound] only. Type-checked locally against Mathlib v4.36.0 pre-built .olean cache, upstream proofs not recompiled from source. Run record in lean-test/runs/run-20261208T120426692481Z.json (+ latest.json, byte-identical). The run was executed by the Cycle 24 Increment 4 staging subagent under Jake's blanket Lean approval; the run file pins the VerifyClassics SHA and the 55 declarations it verified.",
+   "log_hash": "not recorded as a separate hash — see lean-test/runs/run-20261208T120426692481Z.json",
+   "timestamp": "2026-12-08T11:58:33.397143+00:00",
+   "worker_id": "muse-subagent-banzai",
+   "duration_seconds": 350.2,
+   "status": "FORMALLY VERIFIED",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4 admission: minted from the pipeline PASS run record.",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-VRF-000058",
+   "formal_proof_id": "MN-FML-000057",
+   "formal_proof_version": 1,
+   "environment": {
+    "lean_toolchain": "4.36.0",
+    "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "manifest": "VerifyClassics.lean, SHA-256 0b5338d709bb82c538f5b795af654b1dbe449450de14dbb590e8f1f1756a87fc",
+    "worker": "local MATHNET replay, Muse AI subagent (Banzai)"
+   },
+   "build_result": "success",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "assumptions": [],
+   "log": "Cycle 24 Increment 4 pipeline run run-20261208T120426692481Z.json (SHA-256 58d2deb5b9b53e06…): PASS, 72 checks, 0 failures. VerifyClassics.lean exit 0 in 350.2s; all 55 declarations type-checked against the Mathlib v4.36.0 pre-built cache, including the new Nat.forall_exists_prime_gt_and_modEq (Dirichlet's theorem on primes in arithmetic progressions) with axioms [propext, Classical.choice, Quot.sound] only. Type-checked locally against Mathlib v4.36.0 pre-built .olean cache, upstream proofs not recompiled from source. Run record in lean-test/runs/run-20261208T120426692481Z.json (+ latest.json, byte-identical). The run was executed by the Cycle 24 Increment 4 staging subagent under Jake's blanket Lean approval; the run file pins the VerifyClassics SHA and the 55 declarations it verified.",
+   "log_hash": "not recorded as a separate hash — see lean-test/runs/run-20261208T120426692481Z.json",
+   "timestamp": "2026-12-08T11:58:33.397143+00:00",
+   "worker_id": "muse-subagent-banzai",
+   "duration_seconds": 350.2,
+   "status": "FORMALLY VERIFIED",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4 admission: minted from the pipeline PASS run record.",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-VRF-000059",
+   "formal_proof_id": "MN-FML-000058",
+   "formal_proof_version": 1,
+   "environment": {
+    "lean_toolchain": "4.36.0",
+    "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "manifest": "VerifyClassics.lean, SHA-256 0b5338d709bb82c538f5b795af654b1dbe449450de14dbb590e8f1f1756a87fc",
+    "worker": "local MATHNET replay, Muse AI subagent (Banzai)"
+   },
+   "build_result": "success",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "assumptions": [],
+   "log": "Cycle 24 Increment 4 pipeline run run-20261208T120426692481Z.json (SHA-256 58d2deb5b9b53e06…): PASS, 72 checks, 0 failures. VerifyClassics.lean exit 0 in 350.2s; all 55 declarations type-checked against the Mathlib v4.36.0 pre-built cache, including the new Nat.isEquivalent_card_prime_modEq (Prime Number Theorem in arithmetic progressions — Dirichlet strengthening) with axioms [propext, Classical.choice, Quot.sound] only. Type-checked locally against Mathlib v4.36.0 pre-built .olean cache, upstream proofs not recompiled from source. Run record in lean-test/runs/run-20261208T120426692481Z.json (+ latest.json, byte-identical). The run was executed by the Cycle 24 Increment 4 staging subagent under Jake's blanket Lean approval; the run file pins the VerifyClassics SHA and the 55 declarations it verified.",
+   "log_hash": "not recorded as a separate hash — see lean-test/runs/run-20261208T120426692481Z.json",
+   "timestamp": "2026-12-08T11:58:33.397143+00:00",
+   "worker_id": "muse-subagent-banzai",
+   "duration_seconds": 350.2,
+   "status": "FORMALLY VERIFIED",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4 admission: minted from the pipeline PASS run record.",
      "changes": "Created."
     }
    ]
@@ -27609,6 +29282,204 @@
      "changes": "Created."
     }
    ]
+  },
+  {
+   "id": "MN-DEP-000096",
+   "from_id": "MN-THM-000041",
+   "from_kind": "theorem",
+   "to_id": "MN-THM-000001",
+   "to_kind": "theorem",
+   "relationship": "generalises",
+   "date_established": "1792/93 / 1896",
+   "author": "MN-AGT-000001",
+   "source": "MN-SRC-000114",
+   "confidence": "traced",
+   "notes": "π(x) ~ x/log x strengthens infinitude to an exact rate: π(x) → ∞ at a known speed.",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4: deep-pair dependency edge.",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-DEP-000097",
+   "from_id": "MN-THM-000041",
+   "from_kind": "theorem",
+   "to_id": "MN-THM-000039",
+   "to_kind": "theorem",
+   "relationship": "depends_on",
+   "date_established": "1852 / 1896",
+   "author": "MN-AGT-000001",
+   "source": "MN-SRC-000008",
+   "confidence": "traced",
+   "notes": "Traced in Mathlib: the Wiener–Ikehara application's Tauberian side condition is Chebyshev.sum_range_vonMangoldt_le (Chebyshev.lean:500, from psi_le_const_mul_self :484), spent at WeakPNT.lean:66; ψ − θ = o(x) (Chebyshev.lean:656) carries ψ-form to θ-form, and the π-form is derived from θ ~ x by Abel summation. Chebyshev's elementary bounds alone do not suffice (θ ≍ x ≠ θ ~ x) — the analytic input sharpens ≍ to ~.",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4: deep-pair dependency edge.",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-DEP-000098",
+   "from_id": "MN-THM-000041",
+   "from_kind": "theorem",
+   "to_id": "MN-THM-000036",
+   "to_kind": "theorem",
+   "relationship": "depends_on",
+   "date_established": "1737 / 1896",
+   "author": "MN-AGT-000001",
+   "source": "MN-SRC-000008",
+   "confidence": "traced",
+   "notes": "Traced in Mathlib: L-function nonvanishing on Re s ≥ 1 (Nonvanishing.lean:301) applies the L-series Euler product in log form (LSeries_eulerProduct_exp_log) to ζ, L(·, χ), L(·, χ²); that nonvanishing feeds continuousOn_LFunctionResidueClassAux and hence the Wiener–Ikehara step. MN-THM-000036 records the ζ case of the product. Classically: the 3–4–1 argument on the Euler product's logarithm gives ζ(1 + it) ≠ 0.",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4: deep-pair dependency edge.",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-DEP-000099",
+   "from_id": "MN-THM-000041",
+   "from_kind": "theorem",
+   "to_id": "c-prime",
+   "to_kind": "concept",
+   "relationship": "uses_definition",
+   "date_established": "1792/93",
+   "author": "MN-AGT-000001",
+   "source": "MN-SRC-000114",
+   "confidence": "traced",
+   "notes": "π(x) counts the primes ≤ x.",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4: deep-pair dependency edge.",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-DEP-000100",
+   "from_id": "MN-THM-000041",
+   "from_kind": "theorem",
+   "to_id": "c-limit",
+   "to_kind": "concept",
+   "relationship": "uses_definition",
+   "date_established": "1896",
+   "author": "MN-AGT-000001",
+   "source": "MN-SRC-000115",
+   "confidence": "traced",
+   "notes": "~[atTop] is asymptotic equivalence: π(x)/(x/log x) → 1.",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4: deep-pair dependency edge.",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-DEP-000101",
+   "from_id": "MN-THM-000042",
+   "from_kind": "theorem",
+   "to_id": "MN-THM-000001",
+   "to_kind": "theorem",
+   "relationship": "generalises",
+   "date_established": "1837",
+   "author": "MN-AGT-000001",
+   "source": "MN-SRC-000116",
+   "confidence": "traced",
+   "notes": "Infinitude in every coprime residue class strengthens infinitude outright.",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4: deep-pair dependency edge.",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-DEP-000102",
+   "from_id": "MN-THM-000042",
+   "from_kind": "theorem",
+   "to_id": "MN-THM-000019",
+   "to_kind": "theorem",
+   "relationship": "depends_on",
+   "date_established": "1837",
+   "author": "MN-AGT-000001",
+   "source": "MN-SRC-000008",
+   "confidence": "traced",
+   "notes": "Traced role: φ(q) counts the Dirichlet characters mod q (equivalently |(ZMod q)ˣ|); the 1/φ(q) averaging constant isolates the class (PrimesInAP.lean:220) and 1/φ(q) is the PNT-in-AP constant. The totient congruence a^φ(n) ≡ 1 itself is not spent — the cardinality fact is.",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4: deep-pair dependency edge.",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-DEP-000103",
+   "from_id": "MN-THM-000042",
+   "from_kind": "theorem",
+   "to_id": "MN-THM-000036",
+   "to_kind": "theorem",
+   "relationship": "depends_on",
+   "date_established": "1737 / 1837",
+   "author": "MN-AGT-000001",
+   "source": "MN-SRC-000008",
+   "confidence": "traced",
+   "notes": "Traced in Mathlib: L-function nonvanishing on Re s ≥ 1 (Nonvanishing.lean:301) uses LSeries_eulerProduct_exp_log on ζ, L(·, χ), L(·, χ²) for complex χ / t ≠ 0 (and handles real quadratic χ at s = 1 separately via ζ·L), powering not_summable_residueClass_prime_div. MN-THM-000036 records the ζ case.",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4: deep-pair dependency edge.",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-DEP-000104",
+   "from_id": "MN-THM-000042",
+   "from_kind": "theorem",
+   "to_id": "c-prime",
+   "to_kind": "concept",
+   "relationship": "uses_definition",
+   "date_established": "1837",
+   "author": "MN-AGT-000001",
+   "source": "MN-SRC-000116",
+   "confidence": "traced",
+   "notes": "The conclusion is primes in the class a mod q.",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4: deep-pair dependency edge.",
+     "changes": "Created."
+    }
+   ]
   }
  ],
  "pathways": [
@@ -27719,6 +29590,8 @@
     "MN-THM-000038",
     "MN-THM-000039",
     "MN-THM-000040",
+    "MN-THM-000041",
+    "MN-THM-000042",
     "MN-THM-000032",
     "MN-THM-000033",
     "MN-THM-000034"
@@ -27807,6 +29680,13 @@
      "by": "MN-AGT-000001",
      "reason": "Cycle 24 Increment 3 fix pass: Gemini verdict B1-B4 applied (Chebyshev T/S maths, Erdos steps, deep source URLs, Basel author + FTC statement); re-staged from v25 base, layout cache reused",
      "changes": "Changed field(s): steps"
+    },
+    {
+     "version": 12,
+     "date": "2026-12-08",
+     "by": "MN-AGT-000001",
+     "reason": "Cycle 24 Increment 4 fix pass: PNT + Dirichlet admissions (40 -> 42) with Gemini B1/B2 corrections applied",
+     "changes": "Changed field(s): steps"
     }
    ]
   },
@@ -27876,9 +29756,9 @@
  ],
  "record_manifest": {
   "theorems": {
-   "count": 40,
+   "count": 42,
    "first_id": "MN-THM-000001",
-   "last_id": "MN-THM-000040",
+   "last_id": "MN-THM-000042",
    "ids": [
     "MN-THM-000001",
     "MN-THM-000002",
@@ -27919,14 +29799,16 @@
     "MN-THM-000037",
     "MN-THM-000038",
     "MN-THM-000039",
-    "MN-THM-000040"
+    "MN-THM-000040",
+    "MN-THM-000041",
+    "MN-THM-000042"
    ],
    "contiguous_from_1": true
   },
   "proofs": {
-   "count": 73,
+   "count": 77,
    "first_id": "MN-PRF-000001",
-   "last_id": "MN-PRF-000073",
+   "last_id": "MN-PRF-000077",
    "ids": [
     "MN-PRF-000001",
     "MN-PRF-000002",
@@ -28000,14 +29882,18 @@
     "MN-PRF-000070",
     "MN-PRF-000071",
     "MN-PRF-000072",
-    "MN-PRF-000073"
+    "MN-PRF-000073",
+    "MN-PRF-000074",
+    "MN-PRF-000075",
+    "MN-PRF-000076",
+    "MN-PRF-000077"
    ],
    "contiguous_from_1": true
   },
   "formal_proofs": {
-   "count": 53,
+   "count": 58,
    "first_id": "MN-FML-000001",
-   "last_id": "MN-FML-000053",
+   "last_id": "MN-FML-000058",
    "ids": [
     "MN-FML-000001",
     "MN-FML-000002",
@@ -28061,14 +29947,19 @@
     "MN-FML-000050",
     "MN-FML-000051",
     "MN-FML-000052",
-    "MN-FML-000053"
+    "MN-FML-000053",
+    "MN-FML-000054",
+    "MN-FML-000055",
+    "MN-FML-000056",
+    "MN-FML-000057",
+    "MN-FML-000058"
    ],
    "contiguous_from_1": true
   },
   "verification_runs": {
-   "count": 54,
+   "count": 59,
    "first_id": "MN-VRF-000001",
-   "last_id": "MN-VRF-000054",
+   "last_id": "MN-VRF-000059",
    "ids": [
     "MN-VRF-000001",
     "MN-VRF-000002",
@@ -28123,14 +30014,19 @@
     "MN-VRF-000051",
     "MN-VRF-000052",
     "MN-VRF-000053",
-    "MN-VRF-000054"
+    "MN-VRF-000054",
+    "MN-VRF-000055",
+    "MN-VRF-000056",
+    "MN-VRF-000057",
+    "MN-VRF-000058",
+    "MN-VRF-000059"
    ],
    "contiguous_from_1": true
   },
   "sources": {
-   "count": 113,
+   "count": 117,
    "first_id": "MN-SRC-000001",
-   "last_id": "MN-SRC-000113",
+   "last_id": "MN-SRC-000117",
    "ids": [
     "MN-SRC-000001",
     "MN-SRC-000002",
@@ -28244,14 +30140,18 @@
     "MN-SRC-000110",
     "MN-SRC-000111",
     "MN-SRC-000112",
-    "MN-SRC-000113"
+    "MN-SRC-000113",
+    "MN-SRC-000114",
+    "MN-SRC-000115",
+    "MN-SRC-000116",
+    "MN-SRC-000117"
    ],
    "contiguous_from_1": true
   },
   "dependencies": {
-   "count": 95,
+   "count": 104,
    "first_id": "MN-DEP-000001",
-   "last_id": "MN-DEP-000095",
+   "last_id": "MN-DEP-000104",
    "ids": [
     "MN-DEP-000001",
     "MN-DEP-000002",
@@ -28347,14 +30247,23 @@
     "MN-DEP-000092",
     "MN-DEP-000093",
     "MN-DEP-000094",
-    "MN-DEP-000095"
+    "MN-DEP-000095",
+    "MN-DEP-000096",
+    "MN-DEP-000097",
+    "MN-DEP-000098",
+    "MN-DEP-000099",
+    "MN-DEP-000100",
+    "MN-DEP-000101",
+    "MN-DEP-000102",
+    "MN-DEP-000103",
+    "MN-DEP-000104"
    ],
    "contiguous_from_1": true
   },
   "contributors": {
-   "count": 53,
+   "count": 57,
    "first_id": "MN-CON-000001",
-   "last_id": "MN-CON-000053",
+   "last_id": "MN-CON-000057",
    "ids": [
     "MN-CON-000001",
     "MN-CON-000002",
@@ -28408,7 +30317,11 @@
     "MN-CON-000050",
     "MN-CON-000051",
     "MN-CON-000052",
-    "MN-CON-000053"
+    "MN-CON-000053",
+    "MN-CON-000054",
+    "MN-CON-000055",
+    "MN-CON-000056",
+    "MN-CON-000057"
    ],
    "contiguous_from_1": true
   },
@@ -28478,248 +30391,260 @@
  "revision_chain": [
   {
    "record_id": "MN-THM-000001",
-   "version": 6,
+   "version": 7,
    "prev_revision_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-   "record_sha256": "208de60427ebed3b436f06b583349fca4b2740b72e8244e0b4be0ae6bc4a08cc"
+   "record_sha256": "17093bb52a68030ac001cd284ef21de1dfc1b7920ab181e4f952a507028ac310"
   },
   {
    "record_id": "MN-THM-000002",
-   "version": 10,
-   "prev_revision_sha256": "208de60427ebed3b436f06b583349fca4b2740b72e8244e0b4be0ae6bc4a08cc",
-   "record_sha256": "e887fa3a49ca47e57d1feb5fa2f6a4bcb2d269d0a643c2e2b6b1291181aa0ec6"
+   "version": 11,
+   "prev_revision_sha256": "17093bb52a68030ac001cd284ef21de1dfc1b7920ab181e4f952a507028ac310",
+   "record_sha256": "94e54c58303d14edba7566fd867a67e4b9910c88f246fdaac625c6c4d501ab4d"
   },
   {
    "record_id": "MN-THM-000003",
-   "version": 7,
-   "prev_revision_sha256": "e887fa3a49ca47e57d1feb5fa2f6a4bcb2d269d0a643c2e2b6b1291181aa0ec6",
-   "record_sha256": "1b673fc5d1f36b6539f0f4da4e70876f8a8db2fda32fa97b86adbaa0f6057bc3"
+   "version": 8,
+   "prev_revision_sha256": "94e54c58303d14edba7566fd867a67e4b9910c88f246fdaac625c6c4d501ab4d",
+   "record_sha256": "873c6bcba337bb57f50169b05ea5bb87223a8f66874aeecb4b5e16e2d68769c9"
   },
   {
    "record_id": "MN-THM-000004",
-   "version": 7,
-   "prev_revision_sha256": "1b673fc5d1f36b6539f0f4da4e70876f8a8db2fda32fa97b86adbaa0f6057bc3",
-   "record_sha256": "4192f7496fa6619aec558257b267d8e45d2d5d69bdf9c24b24df42d0a412ddbd"
+   "version": 8,
+   "prev_revision_sha256": "873c6bcba337bb57f50169b05ea5bb87223a8f66874aeecb4b5e16e2d68769c9",
+   "record_sha256": "67b4d34dca26aba0cdab98fca7551f0f3d3404e3b4d52fd35234f45a810d408a"
   },
   {
    "record_id": "MN-THM-000005",
-   "version": 7,
-   "prev_revision_sha256": "4192f7496fa6619aec558257b267d8e45d2d5d69bdf9c24b24df42d0a412ddbd",
-   "record_sha256": "295b0317e3fd4d76acf9f33b068a217e1594c111bdab155fac741864f74f4eff"
+   "version": 8,
+   "prev_revision_sha256": "67b4d34dca26aba0cdab98fca7551f0f3d3404e3b4d52fd35234f45a810d408a",
+   "record_sha256": "88836bdb9d2af622c4a6ff6c1178fae72c0ea82fcb1fb97713a3b079935db83e"
   },
   {
    "record_id": "MN-THM-000006",
-   "version": 8,
-   "prev_revision_sha256": "295b0317e3fd4d76acf9f33b068a217e1594c111bdab155fac741864f74f4eff",
-   "record_sha256": "176f71d65470890c2243c942f374e2b9fd314416c4d7a1304449079cf51e88f3"
+   "version": 9,
+   "prev_revision_sha256": "88836bdb9d2af622c4a6ff6c1178fae72c0ea82fcb1fb97713a3b079935db83e",
+   "record_sha256": "341c6b1220634a437492df10089b8a37e176bfaa4c964bd2aa536c36e689416e"
   },
   {
    "record_id": "MN-THM-000007",
-   "version": 6,
-   "prev_revision_sha256": "176f71d65470890c2243c942f374e2b9fd314416c4d7a1304449079cf51e88f3",
-   "record_sha256": "6782ab582002b97d361cddebea59a7df652c3ad0141de4be8b55bac358736916"
+   "version": 7,
+   "prev_revision_sha256": "341c6b1220634a437492df10089b8a37e176bfaa4c964bd2aa536c36e689416e",
+   "record_sha256": "6db053e7f348adc96dca29835fcacec1d1bca023e0fb8243afba9b97f7552fd6"
   },
   {
    "record_id": "MN-THM-000008",
-   "version": 6,
-   "prev_revision_sha256": "6782ab582002b97d361cddebea59a7df652c3ad0141de4be8b55bac358736916",
-   "record_sha256": "cf297e1e97e6165299b9602c5bc28317b660f9d6037dffaf828361276d22ef49"
+   "version": 7,
+   "prev_revision_sha256": "6db053e7f348adc96dca29835fcacec1d1bca023e0fb8243afba9b97f7552fd6",
+   "record_sha256": "1ff3c0472ce295aaeacd3befcf12a637146db2e59784d2f2a0bc69d249bcbd9a"
   },
   {
    "record_id": "MN-THM-000009",
-   "version": 6,
-   "prev_revision_sha256": "cf297e1e97e6165299b9602c5bc28317b660f9d6037dffaf828361276d22ef49",
-   "record_sha256": "48d2efbda87b4a74e048c75a01982e4858b1ea8d3d97870ffd799d71fc445374"
+   "version": 7,
+   "prev_revision_sha256": "1ff3c0472ce295aaeacd3befcf12a637146db2e59784d2f2a0bc69d249bcbd9a",
+   "record_sha256": "633f0f9cdae98fe78a671fcaa20a3c0c13505a50fef676d1458374aead52325d"
   },
   {
    "record_id": "MN-THM-000010",
-   "version": 6,
-   "prev_revision_sha256": "48d2efbda87b4a74e048c75a01982e4858b1ea8d3d97870ffd799d71fc445374",
-   "record_sha256": "61077aa9897134bf8ac43be189960b3cc1aa3f7aca69cdd2b4dea31735dc81a5"
+   "version": 7,
+   "prev_revision_sha256": "633f0f9cdae98fe78a671fcaa20a3c0c13505a50fef676d1458374aead52325d",
+   "record_sha256": "bb8939ac09f7404a5ad81eefa493824a550125e5b71171c4b7e5737f1f91d6a7"
   },
   {
    "record_id": "MN-THM-000011",
-   "version": 6,
-   "prev_revision_sha256": "61077aa9897134bf8ac43be189960b3cc1aa3f7aca69cdd2b4dea31735dc81a5",
-   "record_sha256": "3a18a1588c2ebcf35da8bcfeff836052d3e6d4e77eccb7edfa5cd3b5190d1789"
+   "version": 7,
+   "prev_revision_sha256": "bb8939ac09f7404a5ad81eefa493824a550125e5b71171c4b7e5737f1f91d6a7",
+   "record_sha256": "507920388b139d56044f22b30ce7c0cf2aef309ceb1378c21dac16a636bf953e"
   },
   {
    "record_id": "MN-THM-000012",
-   "version": 6,
-   "prev_revision_sha256": "3a18a1588c2ebcf35da8bcfeff836052d3e6d4e77eccb7edfa5cd3b5190d1789",
-   "record_sha256": "5e9130f8d846d90e8ade486033e6746c0f000cca1577e27db1ed8f9ebe57680e"
+   "version": 7,
+   "prev_revision_sha256": "507920388b139d56044f22b30ce7c0cf2aef309ceb1378c21dac16a636bf953e",
+   "record_sha256": "4dda9afb3c607ad1a82f9da8726989d223faecc2bdf22c86ca45a03f1c70a23f"
   },
   {
    "record_id": "MN-THM-000013",
-   "version": 6,
-   "prev_revision_sha256": "5e9130f8d846d90e8ade486033e6746c0f000cca1577e27db1ed8f9ebe57680e",
-   "record_sha256": "3fd6c958a34e348a79970966022ff444af3532b1f61fce960941b7482c2f10e1"
+   "version": 7,
+   "prev_revision_sha256": "4dda9afb3c607ad1a82f9da8726989d223faecc2bdf22c86ca45a03f1c70a23f",
+   "record_sha256": "a7c980fb88e75d32f43a207b11a88b885b0ef686e106eea311edcee2d3c52539"
   },
   {
    "record_id": "MN-THM-000014",
-   "version": 5,
-   "prev_revision_sha256": "3fd6c958a34e348a79970966022ff444af3532b1f61fce960941b7482c2f10e1",
-   "record_sha256": "dd10370c008ab1debff67917f4d26ecbd8afa0f949259b8c02670de26203105e"
+   "version": 6,
+   "prev_revision_sha256": "a7c980fb88e75d32f43a207b11a88b885b0ef686e106eea311edcee2d3c52539",
+   "record_sha256": "9ab9f2c248612ae1de2b3f953c438f44aa4d8867398290fa518597e814c1f779"
   },
   {
    "record_id": "MN-THM-000015",
-   "version": 5,
-   "prev_revision_sha256": "dd10370c008ab1debff67917f4d26ecbd8afa0f949259b8c02670de26203105e",
-   "record_sha256": "afa9bbe22198aac3b4b93c538936b64d9664b0f286d50fc3ba27b5ce3bbe3467"
+   "version": 6,
+   "prev_revision_sha256": "9ab9f2c248612ae1de2b3f953c438f44aa4d8867398290fa518597e814c1f779",
+   "record_sha256": "d32b55924852d3188ba955f01ed4c987fb1b723da5729c6cd6ac64a461ec9349"
   },
   {
    "record_id": "MN-THM-000016",
-   "version": 5,
-   "prev_revision_sha256": "afa9bbe22198aac3b4b93c538936b64d9664b0f286d50fc3ba27b5ce3bbe3467",
-   "record_sha256": "b2df48177b462cf4a146ba95918ce04714bbdeff76dae00fd11e80a503e6e57e"
+   "version": 6,
+   "prev_revision_sha256": "d32b55924852d3188ba955f01ed4c987fb1b723da5729c6cd6ac64a461ec9349",
+   "record_sha256": "3b6e336b95784d5c95979d74b896a25e020bc49aa5cd94f7ddd80faaac7a1d65"
   },
   {
    "record_id": "MN-THM-000017",
-   "version": 4,
-   "prev_revision_sha256": "b2df48177b462cf4a146ba95918ce04714bbdeff76dae00fd11e80a503e6e57e",
-   "record_sha256": "ee47d842c454edf040c0218830afe6f8780405f093c6441351b7b75e25d05f1c"
+   "version": 5,
+   "prev_revision_sha256": "3b6e336b95784d5c95979d74b896a25e020bc49aa5cd94f7ddd80faaac7a1d65",
+   "record_sha256": "81d834ab6d612e5bc744df4b829bc62bc0d8d08109dfeef59f0dca74a684449c"
   },
   {
    "record_id": "MN-THM-000018",
-   "version": 4,
-   "prev_revision_sha256": "ee47d842c454edf040c0218830afe6f8780405f093c6441351b7b75e25d05f1c",
-   "record_sha256": "daae0acc3f394ba6f242827daceaab8960942a61c2770e5b86a8523b826cf13a"
+   "version": 5,
+   "prev_revision_sha256": "81d834ab6d612e5bc744df4b829bc62bc0d8d08109dfeef59f0dca74a684449c",
+   "record_sha256": "e697cf2c5fea96dd2326131a39a5988b9adceffa09c5402df5d58fbd02b81846"
   },
   {
    "record_id": "MN-THM-000019",
-   "version": 4,
-   "prev_revision_sha256": "daae0acc3f394ba6f242827daceaab8960942a61c2770e5b86a8523b826cf13a",
-   "record_sha256": "0c0c3c24da5ed7f392b507d8b7f7c542ee843ead3784027070846bb463487f90"
+   "version": 5,
+   "prev_revision_sha256": "e697cf2c5fea96dd2326131a39a5988b9adceffa09c5402df5d58fbd02b81846",
+   "record_sha256": "568079e2f8df2388775d5f6af4197ee2466e6ef2750c2fa2288d6b2c810eba4b"
   },
   {
    "record_id": "MN-THM-000020",
-   "version": 4,
-   "prev_revision_sha256": "0c0c3c24da5ed7f392b507d8b7f7c542ee843ead3784027070846bb463487f90",
-   "record_sha256": "f60cc79b1033e1f7894031e16662d1b8513ac290b6f87ed1a5559d15ee672600"
+   "version": 5,
+   "prev_revision_sha256": "568079e2f8df2388775d5f6af4197ee2466e6ef2750c2fa2288d6b2c810eba4b",
+   "record_sha256": "0dfcd43178bcac371197c70e42bd40a773d1689fc3a572f17ce1b1715e347c58"
   },
   {
    "record_id": "MN-THM-000021",
-   "version": 4,
-   "prev_revision_sha256": "f60cc79b1033e1f7894031e16662d1b8513ac290b6f87ed1a5559d15ee672600",
-   "record_sha256": "84b2f5ac1c2c75c0a0ca2011ededade0a7e537dbed4293d00431cde616533b5f"
+   "version": 5,
+   "prev_revision_sha256": "0dfcd43178bcac371197c70e42bd40a773d1689fc3a572f17ce1b1715e347c58",
+   "record_sha256": "1dcba60d3f80b2d3a47fa3ed584067608b54859f98f679cd3e8230b8f26fcad4"
   },
   {
    "record_id": "MN-THM-000022",
-   "version": 3,
-   "prev_revision_sha256": "84b2f5ac1c2c75c0a0ca2011ededade0a7e537dbed4293d00431cde616533b5f",
-   "record_sha256": "2db37aaded3eb54ce35d475e0f090be80476307893bb900cc60c8ce22d23cbbd"
+   "version": 4,
+   "prev_revision_sha256": "1dcba60d3f80b2d3a47fa3ed584067608b54859f98f679cd3e8230b8f26fcad4",
+   "record_sha256": "899966c14b366f011d53625f017e2acd0fc0638e923b4d3ed7801ccaf1fd3f4e"
   },
   {
    "record_id": "MN-THM-000023",
-   "version": 3,
-   "prev_revision_sha256": "2db37aaded3eb54ce35d475e0f090be80476307893bb900cc60c8ce22d23cbbd",
-   "record_sha256": "e667f4297e708f31a1b557ec02307724a3aef4b10d1e0896824ed3806d457081"
+   "version": 4,
+   "prev_revision_sha256": "899966c14b366f011d53625f017e2acd0fc0638e923b4d3ed7801ccaf1fd3f4e",
+   "record_sha256": "e02092241be894f27da512de95bb184c3ea88eaa0d53003530710ab0c1710300"
   },
   {
    "record_id": "MN-THM-000024",
-   "version": 3,
-   "prev_revision_sha256": "e667f4297e708f31a1b557ec02307724a3aef4b10d1e0896824ed3806d457081",
-   "record_sha256": "735a361e568b2a7a10ed56230ee5beac706536be13f6c51223ea1aa69650a598"
+   "version": 4,
+   "prev_revision_sha256": "e02092241be894f27da512de95bb184c3ea88eaa0d53003530710ab0c1710300",
+   "record_sha256": "b1bade26d6c61a3cfce984da1aeeb41dc4b653770fe452009ea8273d88c24fb3"
   },
   {
    "record_id": "MN-THM-000025",
-   "version": 3,
-   "prev_revision_sha256": "735a361e568b2a7a10ed56230ee5beac706536be13f6c51223ea1aa69650a598",
-   "record_sha256": "c5d7504471b7bb17ecd61874b50d6747b3828487e502a7950fbe2d92d53bd692"
+   "version": 4,
+   "prev_revision_sha256": "b1bade26d6c61a3cfce984da1aeeb41dc4b653770fe452009ea8273d88c24fb3",
+   "record_sha256": "ccd6f0de883a35111a0701bce42dd1f1435197bfbda3defb7892cac1bf5dc97e"
   },
   {
    "record_id": "MN-THM-000026",
-   "version": 3,
-   "prev_revision_sha256": "c5d7504471b7bb17ecd61874b50d6747b3828487e502a7950fbe2d92d53bd692",
-   "record_sha256": "88cd9c7712cfddce701d976635967db07d53eb1c8c0fb6fcaaaedf3ad85ee219"
+   "version": 4,
+   "prev_revision_sha256": "ccd6f0de883a35111a0701bce42dd1f1435197bfbda3defb7892cac1bf5dc97e",
+   "record_sha256": "b28da28c883ac76803485f8486805bd4d384e0dd3558f99e535d5360ebd4130a"
   },
   {
    "record_id": "MN-THM-000027",
-   "version": 2,
-   "prev_revision_sha256": "88cd9c7712cfddce701d976635967db07d53eb1c8c0fb6fcaaaedf3ad85ee219",
-   "record_sha256": "47a4b30615073385df5c01113d93a6c4cd66b4ff9d338bef414b9d789e44a8e6"
+   "version": 3,
+   "prev_revision_sha256": "b28da28c883ac76803485f8486805bd4d384e0dd3558f99e535d5360ebd4130a",
+   "record_sha256": "b2f1a0f05f3f0fad53f36a7d3e99a0d4475fd86608393d48052d0957d622774c"
   },
   {
    "record_id": "MN-THM-000028",
-   "version": 2,
-   "prev_revision_sha256": "47a4b30615073385df5c01113d93a6c4cd66b4ff9d338bef414b9d789e44a8e6",
-   "record_sha256": "63e42f23638e5259f2b6d034ee4da12286aa8160e46596ddccbc3f3b5ce463d8"
+   "version": 3,
+   "prev_revision_sha256": "b2f1a0f05f3f0fad53f36a7d3e99a0d4475fd86608393d48052d0957d622774c",
+   "record_sha256": "6ee2be9fda8d6ab269ea80043b57938408ed4d1a8af2d24b62893ee077bcef9c"
   },
   {
    "record_id": "MN-THM-000029",
-   "version": 2,
-   "prev_revision_sha256": "63e42f23638e5259f2b6d034ee4da12286aa8160e46596ddccbc3f3b5ce463d8",
-   "record_sha256": "34a9bb44177b5bc27e5d7fd888f3de93e0ae1cf802ee7d1c9e1b06809535d348"
+   "version": 3,
+   "prev_revision_sha256": "6ee2be9fda8d6ab269ea80043b57938408ed4d1a8af2d24b62893ee077bcef9c",
+   "record_sha256": "2be5211f057874bb33c4afb605b4816e8e83e5d63cbbc49ebce596f602ae3456"
   },
   {
    "record_id": "MN-THM-000030",
-   "version": 2,
-   "prev_revision_sha256": "34a9bb44177b5bc27e5d7fd888f3de93e0ae1cf802ee7d1c9e1b06809535d348",
-   "record_sha256": "40794be58f2d880acc8399e99816ccc360d8b8e81179513e79e6f2a72bf35d0d"
+   "version": 3,
+   "prev_revision_sha256": "2be5211f057874bb33c4afb605b4816e8e83e5d63cbbc49ebce596f602ae3456",
+   "record_sha256": "b71d30814045e1e08abf166c85aa705353903af6f23cb3668662c29871d83f16"
   },
   {
    "record_id": "MN-THM-000031",
-   "version": 2,
-   "prev_revision_sha256": "40794be58f2d880acc8399e99816ccc360d8b8e81179513e79e6f2a72bf35d0d",
-   "record_sha256": "f1229ea6d4f1f5b1550799c9d517963f6a901b72b389abe9aa5b49505d8a6f8e"
+   "version": 3,
+   "prev_revision_sha256": "b71d30814045e1e08abf166c85aa705353903af6f23cb3668662c29871d83f16",
+   "record_sha256": "8986b5e156bdac6214ac68f6a5035ae82a193570cb2f8f5039efebd6d3b499da"
   },
   {
    "record_id": "MN-THM-000032",
-   "version": 3,
-   "prev_revision_sha256": "f1229ea6d4f1f5b1550799c9d517963f6a901b72b389abe9aa5b49505d8a6f8e",
-   "record_sha256": "fb41e7fcfd22eeed78088981dee657948f89ed9d6e1ba5fedd067c8dfb15f600"
+   "version": 4,
+   "prev_revision_sha256": "8986b5e156bdac6214ac68f6a5035ae82a193570cb2f8f5039efebd6d3b499da",
+   "record_sha256": "28369528458224a92e51d116e867123c769207c9b31200e6cc46c03dd2ad5648"
   },
   {
    "record_id": "MN-THM-000033",
-   "version": 2,
-   "prev_revision_sha256": "fb41e7fcfd22eeed78088981dee657948f89ed9d6e1ba5fedd067c8dfb15f600",
-   "record_sha256": "9b3fceb79b78e7a66329181f10d7f70f148748cad01d6a7ce7fa5cfac4fe9124"
+   "version": 3,
+   "prev_revision_sha256": "28369528458224a92e51d116e867123c769207c9b31200e6cc46c03dd2ad5648",
+   "record_sha256": "06f3947154cc92d8f48a5cda0925f92d2c401d1168b3638c9d81ee081e9a79fe"
   },
   {
    "record_id": "MN-THM-000034",
-   "version": 2,
-   "prev_revision_sha256": "9b3fceb79b78e7a66329181f10d7f70f148748cad01d6a7ce7fa5cfac4fe9124",
-   "record_sha256": "56afa4f216e83822a8ddf08a57fcfcb04f583cec2fd361dfc4d90b733596e964"
+   "version": 3,
+   "prev_revision_sha256": "06f3947154cc92d8f48a5cda0925f92d2c401d1168b3638c9d81ee081e9a79fe",
+   "record_sha256": "cf21dfac7508f662cfab3fc292f430e17183057b186a79dd66d08d50217be87f"
   },
   {
    "record_id": "MN-THM-000035",
-   "version": 1,
-   "prev_revision_sha256": "56afa4f216e83822a8ddf08a57fcfcb04f583cec2fd361dfc4d90b733596e964",
-   "record_sha256": "1df81f5afbbe8bc1b710f4cdba0cfef073e772d400070d20c9f89a0a5fe2b20c"
+   "version": 2,
+   "prev_revision_sha256": "cf21dfac7508f662cfab3fc292f430e17183057b186a79dd66d08d50217be87f",
+   "record_sha256": "e96f092a1bb3df7c7aa59b81a59f1818168e565420cb5207d354207c5d1b88bd"
   },
   {
    "record_id": "MN-THM-000036",
-   "version": 1,
-   "prev_revision_sha256": "1df81f5afbbe8bc1b710f4cdba0cfef073e772d400070d20c9f89a0a5fe2b20c",
-   "record_sha256": "a3bd8f6cd00df6fd5545115eafed3d49f049c0acf1025f79a299c3d9f171278b"
+   "version": 2,
+   "prev_revision_sha256": "e96f092a1bb3df7c7aa59b81a59f1818168e565420cb5207d354207c5d1b88bd",
+   "record_sha256": "642f616c638e3dcb3f2155f0d3d0c5fd39754f3fd8f4e69772d7b9944acef29c"
   },
   {
    "record_id": "MN-THM-000037",
-   "version": 1,
-   "prev_revision_sha256": "a3bd8f6cd00df6fd5545115eafed3d49f049c0acf1025f79a299c3d9f171278b",
-   "record_sha256": "649e3985087ae22db957774d73f2baa7b7c8a82ce25cf0fd0a4df17a97a4c4e2"
+   "version": 2,
+   "prev_revision_sha256": "642f616c638e3dcb3f2155f0d3d0c5fd39754f3fd8f4e69772d7b9944acef29c",
+   "record_sha256": "a5b24822b4ad02e3632a08118ad83de04f817d83fe714a50e02f1d7abfb9fd8f"
   },
   {
    "record_id": "MN-THM-000038",
-   "version": 1,
-   "prev_revision_sha256": "649e3985087ae22db957774d73f2baa7b7c8a82ce25cf0fd0a4df17a97a4c4e2",
-   "record_sha256": "d3a8684cc4411f1eb3e3830063623ed5b1c1bdf019f63afe334fe7b77948cff3"
+   "version": 2,
+   "prev_revision_sha256": "a5b24822b4ad02e3632a08118ad83de04f817d83fe714a50e02f1d7abfb9fd8f",
+   "record_sha256": "6bd305710e5fefe1ed8dc377d16b7063b8bdf6f9e1c4181436449f95059de4d6"
   },
   {
    "record_id": "MN-THM-000039",
-   "version": 1,
-   "prev_revision_sha256": "d3a8684cc4411f1eb3e3830063623ed5b1c1bdf019f63afe334fe7b77948cff3",
-   "record_sha256": "cd3e3f4d326de114b720bdd93f834333e651e37ada730680d951d286263a3529"
+   "version": 2,
+   "prev_revision_sha256": "6bd305710e5fefe1ed8dc377d16b7063b8bdf6f9e1c4181436449f95059de4d6",
+   "record_sha256": "5809b6af3fd5af2ea01bd2b092ac617e6b7c56aba5fbdee6f8d6d122ee586231"
   },
   {
    "record_id": "MN-THM-000040",
+   "version": 2,
+   "prev_revision_sha256": "5809b6af3fd5af2ea01bd2b092ac617e6b7c56aba5fbdee6f8d6d122ee586231",
+   "record_sha256": "a083209927bcc4cc29ccf90c13212184dd0256d995a783f80b7751e0d35e2e30"
+  },
+  {
+   "record_id": "MN-THM-000041",
    "version": 1,
-   "prev_revision_sha256": "cd3e3f4d326de114b720bdd93f834333e651e37ada730680d951d286263a3529",
-   "record_sha256": "d1e6c71e1de27a6bb627ae4541b0ac2be7017883f848053ac49cf504d6fd3eed"
+   "prev_revision_sha256": "a083209927bcc4cc29ccf90c13212184dd0256d995a783f80b7751e0d35e2e30",
+   "record_sha256": "174fb5a94ec010a259d6bdaf49f8825e9db86e2754a1df7b28efd74369d7d7a6"
+  },
+  {
+   "record_id": "MN-THM-000042",
+   "version": 1,
+   "prev_revision_sha256": "174fb5a94ec010a259d6bdaf49f8825e9db86e2754a1df7b28efd74369d7d7a6",
+   "record_sha256": "44d057cdfb00885acd6b9363d4e023530933cd5958348427b9a2653a4e98e21a"
   },
   {
    "record_id": "MN-PRF-000001",
    "version": 1,
-   "prev_revision_sha256": "d1e6c71e1de27a6bb627ae4541b0ac2be7017883f848053ac49cf504d6fd3eed",
+   "prev_revision_sha256": "44d057cdfb00885acd6b9363d4e023530933cd5958348427b9a2653a4e98e21a",
    "record_sha256": "8e61b22ee23239a3d2644dd065d378429f4523ec3c90068fbd9b9b1d1ddd962f"
   },
   {
@@ -29155,9 +31080,33 @@
    "record_sha256": "72a99174c60201e16c91022235d8b02b496d2df3da3e7c6fa9f353054b72536f"
   },
   {
-   "record_id": "MN-FML-000001",
+   "record_id": "MN-PRF-000074",
    "version": 1,
    "prev_revision_sha256": "72a99174c60201e16c91022235d8b02b496d2df3da3e7c6fa9f353054b72536f",
+   "record_sha256": "b93c94accd2f99b286b746e00206912bdce1190596b5096b5a6cab4d281b84bf"
+  },
+  {
+   "record_id": "MN-PRF-000075",
+   "version": 1,
+   "prev_revision_sha256": "b93c94accd2f99b286b746e00206912bdce1190596b5096b5a6cab4d281b84bf",
+   "record_sha256": "2ac2a196a524e917341ccb2adea5b6d3f70c7d51da391bf6ea306f8d07fc86ef"
+  },
+  {
+   "record_id": "MN-PRF-000076",
+   "version": 1,
+   "prev_revision_sha256": "2ac2a196a524e917341ccb2adea5b6d3f70c7d51da391bf6ea306f8d07fc86ef",
+   "record_sha256": "bc77225e14a92af94494dc908849dbd2ad73c1f437729bd980ef935a092b87f1"
+  },
+  {
+   "record_id": "MN-PRF-000077",
+   "version": 1,
+   "prev_revision_sha256": "bc77225e14a92af94494dc908849dbd2ad73c1f437729bd980ef935a092b87f1",
+   "record_sha256": "8177a542e36737ae04c44b3f874d6019d819e370e806cde8f285e48d2e17dc8f"
+  },
+  {
+   "record_id": "MN-FML-000001",
+   "version": 1,
+   "prev_revision_sha256": "8177a542e36737ae04c44b3f874d6019d819e370e806cde8f285e48d2e17dc8f",
    "record_sha256": "e057ac3e583860de1c42f21367c005fbc2031f183bf73efc4ce1ef4f43d0dc7b"
   },
   {
@@ -29473,9 +31422,39 @@
    "record_sha256": "126275b6533fe563c5ced8a36b962e6934389342fcd20077939ae215569158fa"
   },
   {
-   "record_id": "MN-VRF-000001",
+   "record_id": "MN-FML-000054",
    "version": 1,
    "prev_revision_sha256": "126275b6533fe563c5ced8a36b962e6934389342fcd20077939ae215569158fa",
+   "record_sha256": "b937356ae4a66a84b4f28544a4f4219d803512047a5c19f9460c560d90c534da"
+  },
+  {
+   "record_id": "MN-FML-000055",
+   "version": 1,
+   "prev_revision_sha256": "b937356ae4a66a84b4f28544a4f4219d803512047a5c19f9460c560d90c534da",
+   "record_sha256": "a1c8f86ebd6e8a143accf33832b79d18ce6b74772d5ccf446efa03a5bdfac4fe"
+  },
+  {
+   "record_id": "MN-FML-000056",
+   "version": 1,
+   "prev_revision_sha256": "a1c8f86ebd6e8a143accf33832b79d18ce6b74772d5ccf446efa03a5bdfac4fe",
+   "record_sha256": "b2a48cf58169d176f4af9df078924593f8085d1f821e81a829feeed2aa6bd877"
+  },
+  {
+   "record_id": "MN-FML-000057",
+   "version": 1,
+   "prev_revision_sha256": "b2a48cf58169d176f4af9df078924593f8085d1f821e81a829feeed2aa6bd877",
+   "record_sha256": "b2988c1851e7cb85661720a549eae1131ffb0a631c14923155e19ac8decda9b3"
+  },
+  {
+   "record_id": "MN-FML-000058",
+   "version": 1,
+   "prev_revision_sha256": "b2988c1851e7cb85661720a549eae1131ffb0a631c14923155e19ac8decda9b3",
+   "record_sha256": "8a6ad951e9e199eff9895d60801fcbd861f5931427a5330c4de43d55c12dce5e"
+  },
+  {
+   "record_id": "MN-VRF-000001",
+   "version": 1,
+   "prev_revision_sha256": "8a6ad951e9e199eff9895d60801fcbd861f5931427a5330c4de43d55c12dce5e",
    "record_sha256": "95e9881e981e7ba36414fac7813290e574853fe2c2d1a64c1c2572d47cd77fd7"
   },
   {
@@ -29797,9 +31776,39 @@
    "record_sha256": "461bb7c6f1f0905740ab5c446aec325311035668817f0cfacefd487ef9d8cabe"
   },
   {
-   "record_id": "MN-SRC-000001",
+   "record_id": "MN-VRF-000055",
    "version": 1,
    "prev_revision_sha256": "461bb7c6f1f0905740ab5c446aec325311035668817f0cfacefd487ef9d8cabe",
+   "record_sha256": "f0381e5dea6307e2215fcd4ce9c5e5b1b6918ce4435d95aa0278c3936899f6ec"
+  },
+  {
+   "record_id": "MN-VRF-000056",
+   "version": 1,
+   "prev_revision_sha256": "f0381e5dea6307e2215fcd4ce9c5e5b1b6918ce4435d95aa0278c3936899f6ec",
+   "record_sha256": "8f4f391908edaa9f5d32ab0cc8ebda25addfcf3f31e13c294ef6410aba24c74f"
+  },
+  {
+   "record_id": "MN-VRF-000057",
+   "version": 1,
+   "prev_revision_sha256": "8f4f391908edaa9f5d32ab0cc8ebda25addfcf3f31e13c294ef6410aba24c74f",
+   "record_sha256": "1fe53fffd3795e4d6efc2a137a882eee9a8c1a109360bc51b61d2379ca6b106b"
+  },
+  {
+   "record_id": "MN-VRF-000058",
+   "version": 1,
+   "prev_revision_sha256": "1fe53fffd3795e4d6efc2a137a882eee9a8c1a109360bc51b61d2379ca6b106b",
+   "record_sha256": "afa61e59fbeae8614ed9ace63e8cf84e8ce3d8cb33e9e7e6870515b60461cf6e"
+  },
+  {
+   "record_id": "MN-VRF-000059",
+   "version": 1,
+   "prev_revision_sha256": "afa61e59fbeae8614ed9ace63e8cf84e8ce3d8cb33e9e7e6870515b60461cf6e",
+   "record_sha256": "03558cb3007e4b85a74d79913f6f55e92780cfa8d0e00a4835c533316ad720a8"
+  },
+  {
+   "record_id": "MN-SRC-000001",
+   "version": 1,
+   "prev_revision_sha256": "03558cb3007e4b85a74d79913f6f55e92780cfa8d0e00a4835c533316ad720a8",
    "record_sha256": "1573097c592c4a1d080aa71d4086293ddc1e8e0f38258e1e9c9696bbfa5feac1"
   },
   {
@@ -29840,14 +31849,14 @@
   },
   {
    "record_id": "MN-SRC-000008",
-   "version": 12,
+   "version": 13,
    "prev_revision_sha256": "13231b6c1c9d8b6f4a547cb9b4b2ae3bad025adb586a38b891f12f2b9f6ddb77",
-   "record_sha256": "939c90672f72f2994e8f7e28c8686977c5f92e6f17ca85fa94c240a8a5984605"
+   "record_sha256": "8e8cc5dd526a5759e6da69f5ba4e469a6f27475b01265caeb94639b1765d571f"
   },
   {
    "record_id": "MN-SRC-000009",
    "version": 1,
-   "prev_revision_sha256": "939c90672f72f2994e8f7e28c8686977c5f92e6f17ca85fa94c240a8a5984605",
+   "prev_revision_sha256": "8e8cc5dd526a5759e6da69f5ba4e469a6f27475b01265caeb94639b1765d571f",
    "record_sha256": "3581bf76dbf3b3e9aec031ad84c925e725e31078914bc3c6345eb277022cb4bd"
   },
   {
@@ -30475,9 +32484,33 @@
    "record_sha256": "9b92f8e588fbaf8fc25c01a9ad3fb2ba5d866d7ce727aa8f4365082ae667354b"
   },
   {
-   "record_id": "MN-DEP-000001",
+   "record_id": "MN-SRC-000114",
    "version": 1,
    "prev_revision_sha256": "9b92f8e588fbaf8fc25c01a9ad3fb2ba5d866d7ce727aa8f4365082ae667354b",
+   "record_sha256": "3567c68c5537dbf67e3626ab4c03c5f577daec6e1bc16b2661ab9fe2046b1e7b"
+  },
+  {
+   "record_id": "MN-SRC-000115",
+   "version": 1,
+   "prev_revision_sha256": "3567c68c5537dbf67e3626ab4c03c5f577daec6e1bc16b2661ab9fe2046b1e7b",
+   "record_sha256": "658590728279a02da5a08f1647e45fa1f7a92364265e8a14d353a0cccff2ec28"
+  },
+  {
+   "record_id": "MN-SRC-000116",
+   "version": 1,
+   "prev_revision_sha256": "658590728279a02da5a08f1647e45fa1f7a92364265e8a14d353a0cccff2ec28",
+   "record_sha256": "8d35639828a531a7dd4f4bfa6694c8bd352b88c7ffee56aacfc9f8def90b6de9"
+  },
+  {
+   "record_id": "MN-SRC-000117",
+   "version": 1,
+   "prev_revision_sha256": "8d35639828a531a7dd4f4bfa6694c8bd352b88c7ffee56aacfc9f8def90b6de9",
+   "record_sha256": "3f0a1dfeb2a7e8457c788fba9a4fabf9292580193abddd1bbb427c9118484430"
+  },
+  {
+   "record_id": "MN-DEP-000001",
+   "version": 1,
+   "prev_revision_sha256": "3f0a1dfeb2a7e8457c788fba9a4fabf9292580193abddd1bbb427c9118484430",
    "record_sha256": "f4a77e158d3508d1ed1d3d8a9c2541d83df7185c34a5054a815ab335ce7ebf7f"
   },
   {
@@ -31045,9 +33078,63 @@
    "record_sha256": "c947b979a6fa11ce76061c034dc31b71fb517681374800618bd6943cf972f8e3"
   },
   {
-   "record_id": "MN-CON-000001",
+   "record_id": "MN-DEP-000096",
    "version": 1,
    "prev_revision_sha256": "c947b979a6fa11ce76061c034dc31b71fb517681374800618bd6943cf972f8e3",
+   "record_sha256": "c266bebd10ddea07fa10d9dc9235624863ee17597466146da5b676533dcc564d"
+  },
+  {
+   "record_id": "MN-DEP-000097",
+   "version": 1,
+   "prev_revision_sha256": "c266bebd10ddea07fa10d9dc9235624863ee17597466146da5b676533dcc564d",
+   "record_sha256": "840a7c15a6f58aa97ba3ec1d790dca4eca6876e85c449e460c776a1d816cd494"
+  },
+  {
+   "record_id": "MN-DEP-000098",
+   "version": 1,
+   "prev_revision_sha256": "840a7c15a6f58aa97ba3ec1d790dca4eca6876e85c449e460c776a1d816cd494",
+   "record_sha256": "c774efa657bb011632ff2ddea8cd6258b7613b91546cd7a42a3eef7035ed9b02"
+  },
+  {
+   "record_id": "MN-DEP-000099",
+   "version": 1,
+   "prev_revision_sha256": "c774efa657bb011632ff2ddea8cd6258b7613b91546cd7a42a3eef7035ed9b02",
+   "record_sha256": "ad910a5e49de615406a260ad4bc49129ef67ce301056be27d88c708eac21f9fd"
+  },
+  {
+   "record_id": "MN-DEP-000100",
+   "version": 1,
+   "prev_revision_sha256": "ad910a5e49de615406a260ad4bc49129ef67ce301056be27d88c708eac21f9fd",
+   "record_sha256": "bf043d28e11470d745a307d86c52c2be27989c2e4eb61ab8553a22e97968812b"
+  },
+  {
+   "record_id": "MN-DEP-000101",
+   "version": 1,
+   "prev_revision_sha256": "bf043d28e11470d745a307d86c52c2be27989c2e4eb61ab8553a22e97968812b",
+   "record_sha256": "623ad2d0a5fa1f282be249faca8f8ba2f5b0ae784ab7c94c59b548762b17af05"
+  },
+  {
+   "record_id": "MN-DEP-000102",
+   "version": 1,
+   "prev_revision_sha256": "623ad2d0a5fa1f282be249faca8f8ba2f5b0ae784ab7c94c59b548762b17af05",
+   "record_sha256": "f95274592e9111423237b6a13dbfdde15df14bbc98ac84b0d041c2086c8ca153"
+  },
+  {
+   "record_id": "MN-DEP-000103",
+   "version": 1,
+   "prev_revision_sha256": "f95274592e9111423237b6a13dbfdde15df14bbc98ac84b0d041c2086c8ca153",
+   "record_sha256": "626e504850ba3e125d0111821bfd975e7f505e2ac1d3d89ba27aaf2066c18041"
+  },
+  {
+   "record_id": "MN-DEP-000104",
+   "version": 1,
+   "prev_revision_sha256": "626e504850ba3e125d0111821bfd975e7f505e2ac1d3d89ba27aaf2066c18041",
+   "record_sha256": "da719784e2bee18a868a966ad80a8b9a1841ddafe590aab5637e8c0d8bfb1b8c"
+  },
+  {
+   "record_id": "MN-CON-000001",
+   "version": 1,
+   "prev_revision_sha256": "da719784e2bee18a868a966ad80a8b9a1841ddafe590aab5637e8c0d8bfb1b8c",
    "record_sha256": "81afe4aa9891bfe42ba83df16c48b5ee3611ff1cb50c7c8a7b7e8a97e415c79b"
   },
   {
@@ -31363,9 +33450,33 @@
    "record_sha256": "6a8a8d37ce6cf97751821e3a4114579b40617565a66fe8c16091be648c6d0550"
   },
   {
+   "record_id": "MN-CON-000054",
+   "version": 1,
+   "prev_revision_sha256": "6a8a8d37ce6cf97751821e3a4114579b40617565a66fe8c16091be648c6d0550",
+   "record_sha256": "7bb269e15dfb746de4de0d94e35705b8054b49ef7acba3e5b01849eabe77d026"
+  },
+  {
+   "record_id": "MN-CON-000055",
+   "version": 1,
+   "prev_revision_sha256": "7bb269e15dfb746de4de0d94e35705b8054b49ef7acba3e5b01849eabe77d026",
+   "record_sha256": "8296da1447a4d90deb23b695880c5ce21e5703916fb774d79cbbc9fbf3b54f67"
+  },
+  {
+   "record_id": "MN-CON-000056",
+   "version": 1,
+   "prev_revision_sha256": "8296da1447a4d90deb23b695880c5ce21e5703916fb774d79cbbc9fbf3b54f67",
+   "record_sha256": "a253d027eb3a7a14b1bc7423a38cf9ba4bd2adea8087940ce0a84ec65966d084"
+  },
+  {
+   "record_id": "MN-CON-000057",
+   "version": 1,
+   "prev_revision_sha256": "a253d027eb3a7a14b1bc7423a38cf9ba4bd2adea8087940ce0a84ec65966d084",
+   "record_sha256": "7ee1c88496764c871f8ad10d4d342450e0d36d84834a0415afa18e4c2a4e5ab8"
+  },
+  {
    "record_id": "MN-PTH-000001",
    "version": 3,
-   "prev_revision_sha256": "6a8a8d37ce6cf97751821e3a4114579b40617565a66fe8c16091be648c6d0550",
+   "prev_revision_sha256": "7ee1c88496764c871f8ad10d4d342450e0d36d84834a0415afa18e4c2a4e5ab8",
    "record_sha256": "3e679a587ccef83e0f50df712eb813b25406f729c1c3887450716d6e2a5e071e"
   },
   {
@@ -31376,14 +33487,14 @@
   },
   {
    "record_id": "MN-PTH-000003",
-   "version": 11,
+   "version": 12,
    "prev_revision_sha256": "befe8b2774efabb6880f449f8bf6fe83bacd51cc2350f12d4e9bc6843f754191",
-   "record_sha256": "a9439c15cc1075b913bc64fbc85d0c8ff75ed4ee474351a00a35fe6e389d642a"
+   "record_sha256": "f26a12edd5d774bffef68cb47e350fb1344868be005df254488ea0408686da1a"
   },
   {
    "record_id": "MN-PTH-000004",
    "version": 5,
-   "prev_revision_sha256": "a9439c15cc1075b913bc64fbc85d0c8ff75ed4ee474351a00a35fe6e389d642a",
+   "prev_revision_sha256": "f26a12edd5d774bffef68cb47e350fb1344868be005df254488ea0408686da1a",
    "record_sha256": "4d563ab84c9b4c48971d367cbea82b11b404e45430e2f4cb836f5fd3fcb3d071"
   },
   {
