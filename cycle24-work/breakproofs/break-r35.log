@@ -1,0 +1,47 @@
+R35-1 (delete LAYER_META block): CAUGHT (suite exit 1)
+    FAIL R25 Cycle 21 Part A live-test fix bundle — journey level 0 name: '"Level 0 —' absent; journey level 1 name: '"Level 1 —' absent; journey level 2 name: '"Level 2 —' absent; journey level 3 name: '"Level 3 —' absent; journey level 4 name: '"Level 4 —' absent
+    FAIL R35 load-time execution guard (Cycle 24 Theme live-check fix) — LAYER_META/LEVEL_NAMES/boot render step missing; load-time harness failed: FAIL load-no-console-error :: MATHNET_BOOT failed at step 'data': Error: LAYER_META evidence layers missing; FAIL explore-cards-rendered :: cards=0 expected 42; FAIL explore-pips-real :: pips=0 expected 252 (degraded fallback renders 1 pip per card); FAIL explore-pips-lean :: lean pips=0 expected 42 from PROOFS data; harness PERF line missing
+R35-2 (remove boot render step): CAUGHT (suite exit 1)
+    FAIL R35 load-time execution guard (Cycle 24 Theme live-check fix) — LAYER_META/LEVEL_NAMES/boot render step missing; boot step registration order broken: [1808663, 1810401, 1811456, 1812482, -1, 1813492]; load-time harness failed: FAIL boot-pipeline-ok :: ok=true log=["data","hydrate","indexes","mount","render-x","route"] banner=false
+R35-3 (reorder boot steps render/route): CAUGHT (suite exit 1)
+    FAIL R35 load-time execution guard (Cycle 24 Theme live-check fix) — boot step registration order broken: [1808663, 1810401, 1811456, 1812482, 1813489, 1813002]; load-time harness failed: FAIL boot-pipeline-ok :: ok=true log=["data","hydrate","indexes","mount","route","render"] banner=false
+R35-4 (remove tab click wiring): CAUGHT (suite exit 1)
+    FAIL R35 load-time execution guard (Cycle 24 Theme live-check fix) — load-time harness failed: FAIL tabs-switch :: tab explore did not activate its view
+R35-5 (neuter theme toggle flip): CAUGHT (suite exit 1)
+    FAIL R35 load-time execution guard (Cycle 24 Theme live-check fix) — load-time harness failed: FAIL theme-toggle-flips :: before=dark after=dark; FAIL theme-toggle-persists :: localStorage mathnet-theme=light data-theme=dark
+R35-6 (renderCards calls missing pips fn): CAUGHT (suite exit 1)
+    FAIL R35 load-time execution guard (Cycle 24 Theme live-check fix) — load-time harness failed: FAIL load-no-console-error :: MATHNET_BOOT failed at step 'render': ReferenceError: evPipsHTMLMissing is not defined; FAIL explore-cards-rendered :: cards=0 expected 42; FAIL explore-pips-real :: pips=0 expected 252 (degraded fallback renders 1 pip per card); FAIL explore-pips-lean :: lean pips=0 expected 42 from PROOFS data
+R35-7 (wow knockout targets missing node): CAUGHT (suite exit 1)
+    FAIL R27 Cycle 22 live-fix init-order counter/cluster refresh contract — graph_wiring.js not embedded verbatim in shipped HTML (harness would test stale bytes)
+    FAIL R34 Theme Increment integrity (Cycle 24 Theme) — wow knockout chip absent ("setKnockout('bezout')")
+    FAIL R35 load-time execution guard (Cycle 24 Theme live-check fix) — load-time harness failed: FAIL wow-knockout :: banner=hidden=true text="Dependency knockout — recorded-graph impactExit simulation" errors=
+R35-9 (remove :focus-visible outline): NOT CAUGHT (suite exit 0)
+R35-10 (graph touch-action pan-y -> none): NOT CAUGHT (suite exit 0)
+--- resumed run (runtime interruption; R35-9/10 guard pins strengthened) ---
+R35-9 (remove global :focus-visible outline): CAUGHT (suite exit 1)
+    FAIL R35 load-time execution guard (Cycle 24 Theme live-check fix) — global :focus-visible outline absent
+R35-10 (graph touch-action pan-y -> none): CAUGHT (suite exit 1)
+    FAIL R35 load-time execution guard (Cycle 24 Theme live-check fix) — graph stage pan-y rule absent: .graph-stage{touch-action:pan-y} (phone scroll starting on the graph would stick)
+R35-11 (pad page past weight budget): NOT CAUGHT (suite exit -15)
+R35-12 (busy-wait 20ms in draw()): CAUGHT (suite exit 1)
+    FAIL R27 Cycle 22 live-fix init-order counter/cluster refresh contract — graph_v2.js not embedded verbatim in shipped HTML (harness would test stale bytes)
+    FAIL R35 load-time execution guard (Cycle 24 Theme live-check fix) — perf frameAvgMs=23ms exceeds budget 16ms
+R35-13 (Ask always answers nonsense query): CAUGHT (suite exit 1)
+    FAIL R35 load-time execution guard (Cycle 24 Theme live-check fix) — load-time harness failed: FAIL ask-answers-from-records :: FTA dependency answer missing record derivation; FAIL ask-link-lands :: no ask-goto chip rendered
+R35-14 (break #proof= deep-link route): CAUGHT (suite exit 1)
+    FAIL R25 Cycle 21 Part A live-test fix bundle — hash node run failed: oad (node:internal/modules/cjs/loader:261:19)
+    FAIL R35 load-time execution guard (Cycle 24 Theme live-check fix) — load-time harness failed: FAIL deep-links-land :: hash=#proof=MN-THM-000041 view=detail errors= | hash=#proof=sqrt2 view=detail errors=
+R35-15 (explore field filter ignores field): CAUGHT (suite exit 1)
+    FAIL R35 load-time execution guard (Cycle 24 Theme live-check fix) — load-time harness failed: FAIL explore-field-filter :: field Number theory: cards=42 want=19 filed=false
+R35-16 (detail chips all open Cantor): CAUGHT (suite exit 1)
+    FAIL R35 load-time execution guard (Cycle 24 Theme live-check fix) — load-time harness failed: FAIL every-chip-link-lands :: verified=0 bad=primes->riemann-hypothesis,primes->prime-reciprocals,primes->bertrand,primes->prime-number-theorem
+R35-17 (remove boot theme-token assertion): NOT CAUGHT (suite exit 0)
+R35-18 (remove boot failure banner): CAUGHT (suite exit 1)
+    FAIL R35 load-time execution guard (Cycle 24 Theme live-check fix) — load-time harness failed: FAIL boot-failure-banner :: ok=false banner=missing errors=
+R35 resumed break-proofs: 8/10 caught
+--- re-prove run (R32 regex scoped to styles; R35 token pin = assertion condition) ---
+R35-11 (pad page past weight budget): CAUGHT (suite exit 1)
+    FAIL R35 load-time execution guard (Cycle 24 Theme live-check fix) — page weight 2628611 exceeds budget 2600000 (visuals must lazy-load, not inflate the single file)
+R35-17 (remove boot theme-token assertion): CAUGHT (suite exit 1)
+    FAIL R35 load-time execution guard (Cycle 24 Theme live-check fix) — boot token assertion condition absent ('cs.getPropertyValue(tok).trim() !== ""')
+R35 re-prove break-proofs: 2/2 caught

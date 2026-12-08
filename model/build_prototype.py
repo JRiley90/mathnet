@@ -3541,6 +3541,31 @@ patch_block(r"/\* =+ GRAPH =+ \*/",
 # 21.5 Detail replacement + widgets.
 _widgets_js = (_HERE / "widgets.js").read_text(encoding="utf-8")
 _detail_js = (_HERE / "detail_v20.js").read_text(encoding="utf-8")
+# Cycle 24 load-order fix: renderCards() runs at page load
+# (Explore cards section) and calls evPipsHTML, which reads
+# LAYER_META. detail_v20.js is inlined AFTER that section,
+# so the generator lifts the LAYER_META + LEVEL_NAMES block
+# out of detail_v20.js (single source of truth) and emits
+# it immediately BEFORE the Explore cards section; the
+# detail block carries a pointer comment instead. R35 pins
+# this order in the shipped bytes and executes the page.
+_meta_m = re.search(
+    r"var LAYER_META = \[.*?\];\nvar LEVEL_NAMES = \[.*?\];",
+    _detail_js, re.S)
+assert _meta_m, "LAYER_META block not found in detail_v20.js"
+_layer_meta_js = _meta_m.group(0)
+_detail_js = (_detail_js[:_meta_m.start()]
+              + "/* LAYER_META + LEVEL_NAMES are emitted by "
+              "the generator before the Explore cards "
+              "section (C24-LAYER-META-EARLY) so the "
+              "load-time renderCards() call can read them. */"
+              + _detail_js[_meta_m.end():])
+patch_once("/* ================= EXPLORE CARDS ================= */",
+           "/* ---- Evidence layer metadata (C24 load-order "
+           "fix: must precede the load-time renderCards() "
+           "call below) ---- */\n" + _layer_meta_js + "\n\n"
+           "/* ================= EXPLORE CARDS ================= */",
+           "C24-LAYER-META-EARLY")
 patch_block(r"function openDetail\(id, origin\)\{",
             "/* ================= JOURNEY ================= */",
             _widgets_js + "\n" + _detail_js + "\n\n",
@@ -4229,6 +4254,38 @@ patch_once(
     '<button class="reset-prefs" id="reset-prefs">'
     'Reset local progress &amp; preferences</button></p>',
     "THEME-FOOTER-RESET")
+
+# Cycle 24 boot pipeline (Gemini 100x Step 1): every
+# load-time execution moves into MATHNET_BOOT steps on
+# DOMContentLoaded (model/boot_v28.js) — renderCards,
+# labFilter, initPathSteppers and applyHash no longer run
+# ad-hoc during script eval. Listener registration stays
+# at eval (closures only). Boot assertions + a visible
+# banner replace the silent-dead-page failure mode.
+_boot_js = (_HERE / "boot_v28.js").read_text(encoding="utf-8")
+patch_once(
+    "renderCards();\n\n/* ================= DETAIL ================= */",
+    "/* renderCards() runs in MATHNET_BOOT step 'render' "
+    "(boot_v28.js) */\n\n/* ================= DETAIL ================= */",
+    "C24-BOOT-RENDERCARDS")
+patch_once(
+    "var hay=(p.title+\" \"+p.field+\" \"+p.statement+\" \""
+    "+p.plain+\" \"+p.technique+\" \"+p.source).toLowerCase();",
+    "var hay=(window.MATHNET_INDEX&&"
+    "MATHNET_INDEX.searchHay[p.id])||(p.title+\" \"+p.field+\" \""
+    "+p.statement+\" \"+p.plain+\" \"+p.technique+\" \""
+    "+p.source).toLowerCase();",
+    "C24-BOOT-SEARCHINDEX")
+patch_once(
+    "initPathSteppers();\nlabFilter();\nvar TARGET_QUEUE",
+    "/* initPathSteppers() + labFilter() run in "
+    "MATHNET_BOOT step 'render' */\nvar TARGET_QUEUE",
+    "C24-BOOT-LABFILTER")
+patch_once(
+    "\napplyHash();\n\n/* ================= CYCLE 23: LEARN WIRING ================= */",
+    "\n" + _boot_js +
+    "\n\n/* ================= CYCLE 23: LEARN WIRING ================= */",
+    "C24-BOOT")
 
 open(_HERE / (OUT + ".tmp"), "w").write(html)
 print(f"WROTE {OUT}.tmp ({len(html.encode('utf-8'))} bytes; {len(html)} chars)")

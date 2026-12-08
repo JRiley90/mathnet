@@ -1298,3 +1298,124 @@ PRE-FLIGHT OK 7/7 (`cycle24-work/preflight-theme-fixpass.txt`,
 (`cycle24-work/breakproofs/break-r34-fixpass.log`, incl. R32-SH).
 Model/chain/layout untouched. Upload sweep since head 68ba741d next;
 CI observation + deploy + live check are the parent's steps.
+
+### 5.5 Deploy + live check — FAILED (8 Dec 2026 ~2:41–2:44pm GMT)
+
+CI #80 observed GREEN (run 48083488639, head d0277420, 2m35s).
+v28 deployed byte-for-byte (deployed index.html SHA-256
+25be0543… = disk, 1,918,158 bytes) and shared. Live check
+(artifact inspection 37fd134a) FAILED overall:
+
+- Root cause (confirmed on disk): script-order regression.
+  `renderCards()` is invoked at generated-prototype-v28.html:5877
+  and calls `evPipsHTML(p)`, whose first operation is
+  `LAYER_META.map(...)`; the `var LAYER_META = [...]` assignment
+  sits at line 6025 (model/detail_v20.js:25), later in the same
+  script block. On load LAYER_META is undefined → pageerror
+  "Cannot read properties of undefined (reading 'map')" → the
+  rest of the script block (tab wiring, theme toggle, LEVELS
+  ladder, hash routing, Ask wiring) never executes.
+- Item results: (1) Banzai cut-out PARTIAL — header PASS in
+  light (cut-out + drop shadow, zero white box, desktop + 390px);
+  dark + AI/SI cards not observable (toggle/tabs dead).
+  (2) Rain/pulse resume FAIL — tab switching dead, sequence
+  unperformable; atmosphere machinery itself correctly wired.
+  (3) Themes PARTIAL — Archival Vellum light PASS (legible,
+  0px mobile overflow); Obsidian Lattice dark NOT OBSERVED.
+  (4) Wow strip FAIL/PARTIAL — renders; landmark evidence +
+  beginner detail throw the same .map error; dismissal wired
+  but not interaction-tested. (5) Micro-arcs + orbital rings
+  PASS; 6-pip meters FAIL (cards never render). (6) Console
+  FAIL — 2 pageerrors. Counter PASS: 42 · 5.0 of 6 · 76/100.
+- Action taken: live artifact restored to v21 (v27 build,
+  SHA df9bfb05…) and re-shared so the public link serves the
+  working 42-theorem app; v28 remains a saved version.
+- Fix required (disk, then upload → CI → redeploy → live
+  check): move LAYER_META (+ LEVEL_NAMES) declaration above
+  the EXPLORE CARDS section / before renderCards() runs (or
+  defer renderCards()); harden evPipsHTML with an undefined
+  fallback; add a load-time regression guard (no pageerror;
+  rendered cards == PROOFS.length) with break-proof. Theme
+  Increment is NOT closed; §5 closure pending the fix pass.
+
+### 5.6 Live-check fix pass + deterministic boot (8 Dec 2026 ~2:46–3:20pm GMT)
+
+Fix pass for the §5.5 failure, extended by Jake's 2:51pm
+addendum ("make sure everything on it works properly and
+in depth and it isn't slow or laggy") and Gemini's 100x
+review Step 1 (cycle24-work/100x-review-gemini.md).
+
+- Root-cause fix: the generator lifts the LAYER_META +
+  LEVEL_NAMES block out of detail_v20.js (single source of
+  truth) and emits it before the Explore cards section
+  (C24-LAYER-META-EARLY); evPipsHTML hardened via
+  layerMetaSafe() — an ordering slip now degrades to a
+  label-only meter instead of aborting the script
+  (evidenceTrailHTML hardened the same way).
+- Deterministic boot (model/boot_v28.js): MATHNET_BOOT()
+  runs on DOMContentLoaded in explicit order — data
+  (parse + freeze records + required-node assertions) →
+  hydrate (theme tokens + prefs + filter state) → indexes
+  (adjacency + search; renderCards reads the search index)
+  → mount (renderer + counter) → render (cards, Lab
+  filter, path steppers) → route (hash). Every load-time
+  execution (renderCards, labFilter, initPathSteppers,
+  applyHash) moved out of script eval into boot steps;
+  listener registration stays at eval (closures only).
+  A failed assertion stops the boot and shows a visible
+  #boot-banner naming the step — never a silent dead
+  page. Boot log + MATHNET_BOOT_OK + data-boot="ok" are
+  the machine-readable success state. Wiring's eval-time
+  applyFilters() stays (R27 pre-init counter contract;
+  order-safe by its clusterSummary null guard) and boot
+  'mount' re-runs it authoritatively.
+- New guard R35 (model/test_load_time.js + test_prototype
+  .py): executes the shipped page headlessly (scripts
+  verbatim, DOM from shipped markup, browser eval order)
+  — 50 assertions: first-load counters/headings/controls
+  before interaction; every tab/toggle/zoom/filter/search
+  control responds with exact filed counts; every card
+  opens its record; every chip/Learn/journey/Ask link
+  lands on the record it names (200+ chip landings);
+  Ask answers from records (FTA dependencies, pnt alias)
+  and refuses honestly with working starters; deep links
+  (#proof= slug + MN id, #view=, #lab=, #ai=, invalid
+  fallback, hashchange); keyboard focus reaches controls;
+  atmosphere zero-spin + resume; phone scroll-gesture
+  safety (pointercancel clears pan state); boot order +
+  banner failure path. Static half: :focus-visible
+  outline, touch-action:pan-y + zoomed none, sticky tabs
+  + scroll-margin, zero position:fixed, 390px tab scroll,
+  paint order (Step 0 → nodes → edge labels with halo),
+  anchor/router-link integrity, page-weight budget
+  2,600,000B.
+- Measured performance (harness, shipped bytes; budgets
+  in R35): settle (parse+eval+DCL+reveal) 899ms of
+  6000ms budget; graph first paint 642ms of 4000ms; tab
+  switch max 19ms of 750ms; detail open max 180ms of
+  1500ms; atmosphere frame avg 3.0ms of 16ms. Page
+  weight 1,928,604B of 2,600,000B (headroom 671,396B);
+  visuals wiring must lazy-load inside this budget
+  (Gemini critical-path 1.5MB governs first paint).
+- Rebuilt v28: 1,928,604 bytes, SHA-256 c637b6d3…;
+  model/chain/layout untouched (867f91a8…, 534,
+  5e6f1597714a; hard=0 both layouts). PRE-FLIGHT OK 7/7
+  (preflight-theme-livefix.txt). Break-proofs:
+  break_r35.py 17/17 CAUGHT (boot step removal/reorder,
+  LAYER_META deletion, tab/theme/Ask/deep-link/filter/
+  chip breaks, focus/touch/weight/perf/banner breaks;
+  two first-run misses — focus/touch pins matched
+  component rules instead of the global/stage rules, and
+  the token pin matched its label not its condition —
+  were repaired to exact-rule pins and re-proven; the
+  weight mutation also exposed R32 regex backtracking
+  on brace-free text, now scoped to style blocks) +
+  break_r34.py regression 14/14 CAUGHT — logs in
+  break-r35.log / break-r34-livefix.log.
+- Upload sweep since head d0277420 follows; CI
+  observation + redeploy + live check are the parent's
+  steps. Theme Increment closes only on a passing live
+  check (acceptance: zero console errors; 42 cards with
+  pips; rain resumes after tab switch; dark toggle;
+  Banzai cut-out both modes; wow actions + dismissal;
+  counter 42 · 5.0 · 76 desktop + 390px).

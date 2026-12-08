@@ -69,7 +69,10 @@ def main():
         "model/prefs_v28.js": ["mathnet_prefs_v1",
                                "sanitizePrefs"],
         "model/detail_v20.js": ["evPipsHTML", "math-statement"],
+        "model/boot_v28.js": ["MATHNET_BOOT", "boot-banner",
+                              "MATHNET_BOOT.register(\"data\""],
         "model/build_prototype.py": ["THEME-WOW-STRIP",
+                                     "C24-LAYER-META-EARLY",
                                      "generated-prototype-v28.html"],
     }
     for rel, frags in markers.items():

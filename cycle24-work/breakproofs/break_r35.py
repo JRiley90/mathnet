@@ -1,0 +1,143 @@
+#!/usr/bin/env python3
+"""Cycle 24 Theme live-check fix break-proofs (R35).
+
+HTML mutations run the real suite against a mutated COPY of
+generated-prototype-v28.html. A break-proof passes iff the
+suite exits non-zero AND reports the R35 FAIL line.
+
+Mutations (each reintroduces a defect class R35 exists to
+catch — Jake's 2:51pm sweep + Gemini 100x Step 1 boot):
+  R35-1  delete the LAYER_META block (boot data assertion
+         must fail loudly instead of a silent dead page).
+  R35-2  remove the boot 'render' step registration.
+  R35-3  reorder boot steps (route before render).
+  R35-4  remove tab click wiring.
+  R35-5  neuter the theme toggle's data-theme flip.
+  R35-6  renderCards calls a missing pips function
+         (boot render step must catch + banner).
+  R35-7  wow knockout targets a non-existent node.
+  R35-9  remove the global :focus-visible outline.
+  R35-10 graph stage touch-action pan-y -> none
+         (phone scroll trap).
+  R35-11 pad the page past the weight budget.
+  R35-12 busy-wait 20ms inside draw() (frame budget).
+  R35-13 Ask always answers the nonsense query (refusal
+         fallback instead of record answers).
+  R35-14 break the #proof= deep-link route.
+  R35-15 explore field filter ignores the field.
+  R35-16 detail chips all open Cantor (wrong record).
+  R35-17 remove the boot theme-token assertion.
+  R35-18 remove the boot failure banner.
+"""
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+SRC = ROOT / "model" / "generated-prototype-v28.html"
+OUTDIR = Path(__file__).resolve().parent
+html = SRC.read_text(encoding="utf-8")
+
+
+def run_suite(html_path):
+    return subprocess.run(
+        [sys.executable, str(ROOT / "model" / "test_prototype.py"),
+         str(html_path)],
+        capture_output=True, text=True, cwd=str(ROOT / "model"))
+
+
+def drop_layer_meta(h):
+    m = re.search(
+        r"var LAYER_META = \[.*?\];\nvar LEVEL_NAMES = \[.*?\];",
+        h, re.S)
+    assert m, "LAYER_META block not found"
+    return h[:m.start()] + "/* LAYER_META deleted */" + h[m.end():]
+
+
+def swap_boot_steps(h):
+    a = 'MATHNET_BOOT.register("render"'
+    b = 'MATHNET_BOOT.register("route"'
+    assert a in h and b in h
+    ia, ib = h.index(a), h.index(b)
+    assert ia < ib
+    return (h[:ia] + b + h[ia + len(a):ib] + a +
+            h[ib + len(b):])
+
+
+HTML_MUTATIONS = [
+    ("R35-1", "R35", "delete LAYER_META block", drop_layer_meta),
+    ("R35-2", "R35", "remove boot render step",
+     lambda h: h.replace('MATHNET_BOOT.register("render"',
+                         'MATHNET_BOOT.register("render-x"', 1)),
+    ("R35-3", "R35", "reorder boot steps render/route",
+     swap_boot_steps),
+    ("R35-4", "R35", "remove tab click wiring",
+     lambda h: h.replace(
+         "t.addEventListener('click',function(){ "
+         "showView(t.getAttribute('data-view')); });", "", 1)),
+    ("R35-5", "R35", "neuter theme toggle flip",
+     lambda h: h.replace(
+         "document.documentElement.setAttribute('data-theme',cur);",
+         "", 1)),
+    ("R35-6", "R35", "renderCards calls missing pips fn",
+     lambda h: h.replace("evPipsHTML(p)+",
+                         "evPipsHTMLMissing(p)+", 1)),
+    ("R35-7", "R35", "wow knockout targets missing node",
+     lambda h: h.replace("setKnockout('bezout')",
+                         "setKnockout('no-such-node')", 1)),
+    ("R35-9", "R35", "remove global :focus-visible outline",
+     lambda h: h.replace("\n:focus-visible{outline:",
+                         "\n:focus-visible{outline-x:", 1)),
+    ("R35-10", "R35", "graph touch-action pan-y -> none",
+     lambda h: h.replace(".graph-stage{touch-action:pan-y}",
+                         ".graph-stage{touch-action:none}", 1)),
+    ("R35-11", "R35", "pad page past weight budget",
+     lambda h: h.replace(
+         "</body>", "<!--" + "x" * 700000 + "--></body>", 1)),
+    ("R35-12", "R35", "busy-wait 20ms in draw()",
+     lambda h: h.replace(
+         "function draw(){",
+         "function draw(){var _bt=Date.now();"
+         "while(Date.now()-_bt<20){}", 1)),
+    ("R35-13", "R35", "Ask always answers nonsense query",
+     lambda h: h.replace("answerQuery(askData(), q)",
+                         "answerQuery(askData(), 'zzqqx')", 1)),
+    ("R35-14", "R35", "break #proof= deep-link route",
+     lambda h: h.replace("/^#proof=", "/^#proofx=", 1)),
+    ("R35-15", "R35", "explore field filter ignores field",
+     lambda h: h.replace("p.field!==f", "false", 1)),
+    ("R35-16", "R35", "detail chips all open Cantor",
+     lambda h: h.replace(
+         "openDetail(b.getAttribute('data-goto'), detailOrigin);",
+         "openDetail('cantor', detailOrigin);", 1)),
+    ("R35-17", "R35", "remove boot theme-token assertion",
+     lambda h: h.replace(
+         'bootAssert(cs.getPropertyValue(tok).trim() !== "",',
+         'bootAssert(true,', 1)),
+    ("R35-18", "R35", "remove boot failure banner",
+     lambda h: h.replace('banner.id = "boot-banner";',
+                         'banner.id = "boot-banner-x";', 1)),
+]
+
+results = []
+for name, guard, desc, mutate in HTML_MUTATIONS:
+    mutated = mutate(html)
+    assert mutated != html, f"{name}: mutation did not apply"
+    path = OUTDIR / f"{name.lower()}.html"
+    path.write_text(mutated, encoding="utf-8")
+    proc = run_suite(path)
+    caught = proc.returncode != 0 and f"FAIL {guard}" in proc.stdout
+    fail_lines = [ln for ln in proc.stdout.splitlines()
+                  if ln.startswith("FAIL")]
+    results.append((name, desc, caught))
+    print(f"{name} ({desc}): "
+          f"{'CAUGHT' if caught else 'NOT CAUGHT'} "
+          f"(suite exit {proc.returncode})", flush=True)
+    for ln in fail_lines:
+        print(f"    {ln}", flush=True)
+
+ok = all(r[2] for r in results)
+print(f"R35 break-proofs: {sum(r[2] for r in results)}/"
+      f"{len(results)} caught")
+sys.exit(0 if ok else 1)

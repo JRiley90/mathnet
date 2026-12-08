@@ -4189,8 +4189,10 @@ try:
         if "data:image/png;base64," + _want32 not in html:
             r32_detail.append(
                 "shipped PNG data URI != banzai-cutout asset")
+    _styles32 = "\n".join(re.findall(
+        r"<style[^>]*>(.*?)</style>", html, re.S))
     _rules32 = re.findall(
-        r"[^{}]*\.banzai-avatar[^{]*\{([^}]*)\}", html)
+        r"[^{}]*\.banzai-avatar[^{]*\{([^}]*)\}", _styles32)
     if not _rules32:
         r32_detail.append(".banzai-avatar CSS rule absent")
     else:
@@ -4488,6 +4490,240 @@ try:
           "; ".join(r34_detail[:6]) if r34_detail else
           "Observatory tokens pinned, offline, reduced-motion, "
           "micro-arcs/orbits from model data, layout untouched")
+
+    # --- R35: load-time execution guard (Cycle 24 Theme
+    # live-check fix pass) ---
+    # The v28 live check failed on a script-order regression
+    # (renderCards() ran at load before LAYER_META was
+    # assigned; the pageerror aborted tab wiring, the theme
+    # toggle and hash routing) that every static guard
+    # missed because none executed the page. R35 pins the
+    # emission order statically AND executes the shipped
+    # page headlessly (model/test_load_time.js: scripts
+    # extracted verbatim, DOM built from shipped markup,
+    # browser eval order): zero pageerrors, one Explore
+    # card per theorem with real 6-pip meters, tabs switch,
+    # theme toggle flips + persists, wow actions complete,
+    # dismissal persists across reload, atmosphere stops
+    # when deferred and resumes on return.
+    r35_detail = []
+    _meta35 = html.find("var LAYER_META")
+    _levels35 = html.find("var LEVEL_NAMES")
+    _boot_render35 = html.find('MATHNET_BOOT.register("render"')
+    if _meta35 < 0 or _levels35 < 0 or _boot_render35 < 0:
+        r35_detail.append(
+            "LAYER_META/LEVEL_NAMES/boot render step missing")
+    else:
+        if html.count("var LAYER_META") != 1:
+            r35_detail.append("LAYER_META assigned != 1 time")
+        if _meta35 > _boot_render35:
+            r35_detail.append(
+                "LAYER_META assigned after the boot module "
+                "(boot data step must be able to assert it)")
+        if _levels35 > _boot_render35:
+            r35_detail.append(
+                "LEVEL_NAMES assigned after the boot module")
+    if "typeof LAYER_META" not in html:
+        r35_detail.append(
+            "evPipsHTML undefined-fallback absent")
+    # Deterministic boot pins (Gemini 100x Step 1): the
+    # boot pipeline, its step order, its token assertions
+    # and its failure banner must ship; the ad-hoc
+    # load-time executions it replaced must stay gone.
+    for _frag35, _label35 in [
+            ("MATHNET_BOOT", "boot pipeline"),
+            ("boot-banner", "boot failure banner"),
+            ("required DOM node #", "boot node assertions"),
+            ("theme token ", "boot token assertions"),
+            ('cs.getPropertyValue(tok).trim() !== ""',
+             "boot token assertion condition"),
+            ("MATHNET_BOOT_LOG", "boot step log"),
+            ("renderCards() runs in MATHNET_BOOT",
+             "renderCards boot-owned"),
+            ("labFilter() run in MATHNET_BOOT",
+             "labFilter boot-owned")]:
+        if _frag35 not in html:
+            r35_detail.append(f"{_label35} absent ({_frag35!r})")
+    _steps35 = [html.find(f'MATHNET_BOOT.register("{_s35}"')
+                for _s35 in ("data", "hydrate", "indexes",
+                             "mount", "render", "route")]
+    if any(_i35 < 0 for _i35 in _steps35) or \
+            _steps35 != sorted(_steps35):
+        r35_detail.append(
+            f"boot step registration order broken: {_steps35}")
+    if "\napplyHash();\n" in html:
+        r35_detail.append(
+            "ad-hoc applyHash() load call returned "
+            "(must run in boot step 'route')")
+    if "initPathSteppers();\nlabFilter();" in html:
+        r35_detail.append(
+            "ad-hoc initPathSteppers/labFilter load calls "
+            "returned (must run in boot step 'render')")
+    # Pure boot core: order, stop-on-failure, log.
+    import shutil as _sh35b
+    import subprocess as _sp35b
+    _node35b = _sh35b.which("node")
+    if _node35b:
+        _core35 = _sp35b.run(
+            [_node35b, "-e",
+             "const B=require(process.argv[1]);"
+             "const order=[];"
+             "const b=B.createBoot((s,e)=>order.push('fail:'+s));"
+             "b.register('a',()=>order.push('a'));"
+             "b.register('b',()=>{throw new Error('x')});"
+             "b.register('c',()=>order.push('c'));"
+             "const ok=b.run();"
+             "console.log(JSON.stringify({ok:ok,order:order,"
+             "log:b.log,names:b.stepNames()}));",
+             str(_HERE / "boot_v28.js")],
+            capture_output=True, text=True)
+        try:
+            _core35j = json.loads(_core35.stdout)
+        except Exception:
+            _core35j = None
+        if not _core35j or _core35j.get("ok") is not False or \
+                _core35j.get("order") != ["a", "fail:b"] or \
+                _core35j.get("log") != ["a"] or \
+                _core35j.get("names") != ["a", "b", "c"]:
+            r35_detail.append(
+                f"boot pure core contract broken: "
+                f"{_core35.stdout[-200:]} {_core35.stderr[-200:]}")
+    # Jake's 2:51pm addendum: everything works in depth,
+    # nothing slow or laggy. Static half of the sweep:
+    # keyboard focus visibility, phone scroll safety
+    # (touch-action pass-through, sticky tab bar with
+    # scroll-margin, no fixed overlays), paint order
+    # (labels above shapes), link integrity, and the
+    # page-weight budget the visuals increment must not
+    # silently breach (lazy loading re-baselines it
+    # explicitly, never by drift).
+    if ("\n:focus-visible{outline:2px solid var(--cyan);"
+            "outline-offset:2px}") not in html:
+        r35_detail.append("global :focus-visible outline absent")
+    for _frag35, _why35 in (
+            (".graph-stage{touch-action:pan-y}",
+             "phone scroll starting on the graph would stick"),
+            (".graph-stage{cursor:grab;height:auto;"
+             "min-height:320px;touch-action:pan-y}",
+             "phone scroll starting on the graph would stick")):
+        if _frag35 not in html:
+            r35_detail.append(
+                f"graph stage pan-y rule absent: {_frag35} "
+                f"({_why35})")
+    if ".graph-stage.graph-zoomed{touch-action:none}" not in html:
+        r35_detail.append(
+            "zoomed stage touch-action:none absent "
+            "(zoomed pan would fight page scroll)")
+    if "nav.tabs{position:sticky;top:0" not in html:
+        r35_detail.append("sticky tab bar rule absent")
+    if "position:fixed" in html:
+        r35_detail.append(
+            "position:fixed present (fixed overlay could "
+            "cover content at phone width)")
+    _margins35 = [int(_m) for _m in re.findall(
+        r"scroll-margin-top:(\d+)px", html)]
+    if not _margins35 or min(_margins35) < 100:
+        r35_detail.append(
+            f"scroll-margin-top below sticky bar height: "
+            f"{_margins35}")
+    if ".tabs-inner{flex-wrap:nowrap;overflow-x:auto" not in html:
+        r35_detail.append(
+            "390px tab strip horizontal scroll rule absent")
+    if 'name="viewport" content="width=device-width' not in html:
+        r35_detail.append("viewport meta absent")
+    _p0_35 = html.find("paintStep0(s, th, nowMs);")
+    _p2_35 = html.find("2. node halos")
+    _p4_35 = html.find("4. edge labels LAST")
+    _ps_35 = html.find("ctx.strokeText(g.label")
+    _pf_35 = html.find("ctx.fillText(g.label")
+    if not (0 <= _p0_35 < _p2_35 < _p4_35 < _ps_35 < _pf_35):
+        r35_detail.append(
+            "paint order broken (Step 0 -> nodes -> edge "
+            "labels with halo must stay in that order)")
+    _ids35 = set(re.findall(r'id="([^"]+)"', html))
+    for _a35 in sorted(set(re.findall(r'href="#([^"]+)"', html))):
+        if "=" in _a35:
+            _kind35, _, _item35 = _a35.partition("=")
+            if _kind35 in ("ai", "lab"):
+                if f"{_kind35}-{_item35}" not in _ids35:
+                    r35_detail.append(
+                        f"router link #{_a35} has no target "
+                        f"element")
+            elif _kind35 not in ("view", "proof"):
+                r35_detail.append(
+                    f"unknown router fragment #{_a35}")
+        elif _a35 not in _ids35:
+            r35_detail.append(f"anchor #{_a35} has no target id")
+    _http35 = re.findall(r'href="http://[^"]*"', html)
+    if _http35 != ['href="http://onlinelibrary.wiley.com/doi/'
+                   '10.1002/prot.26257"']:
+        r35_detail.append(
+            f"non-https external hrefs drifted: {_http35[:3]}")
+    _weight35 = len(html.encode("utf-8"))
+    _budget35 = 2600000
+    if _weight35 > _budget35:
+        r35_detail.append(
+            f"page weight {_weight35} exceeds budget "
+            f"{_budget35} (visuals must lazy-load, not "
+            f"inflate the single file)")
+    import shutil as _sh35
+    import subprocess as _sp35
+    _node35 = _sh35.which("node")
+    _harness35 = _HERE / "test_load_time.js"
+    if not _node35:
+        r35_detail.append("node not on PATH for R35")
+    elif not _harness35.exists():
+        r35_detail.append("load-time harness missing")
+    else:
+        _r35 = _sp35.run(
+            [_node35, str(_harness35), str(HTML),
+             str(len(model["theorems"]))],
+            capture_output=True, text=True)
+        if _r35.returncode != 0:
+            _fails35 = [ln for ln in _r35.stdout.splitlines()
+                        if ln.startswith("FAIL")]
+            r35_detail.append(
+                "load-time harness failed: "
+                + ("; ".join(_fails35[:4]) or
+                   (_r35.stdout + _r35.stderr)[-300:]))
+        # Performance budgets (measured by the harness on
+        # the shipped bytes; ~3x headroom over observed
+        # stub timings so CI noise cannot flake them, tight
+        # enough that a real regression trips them).
+        _perf35 = None
+        for _ln35 in _r35.stdout.splitlines():
+            if _ln35.startswith("PERF "):
+                try:
+                    _perf35 = json.loads(_ln35[5:])
+                except Exception:
+                    _perf35 = None
+        if not _perf35:
+            r35_detail.append("harness PERF line missing")
+        else:
+            _budgets35 = {
+                "settleMs": 6000, "firstPaintMs": 4000,
+                "tabSwitchMaxMs": 750,
+                "detailOpenMaxMs": 1500, "frameAvgMs": 16,
+            }
+            for _k35, _b35 in sorted(_budgets35.items()):
+                _v35 = _perf35.get(_k35)
+                if _v35 is None or _v35 > _b35:
+                    r35_detail.append(
+                        f"perf {_k35}={_v35}ms exceeds "
+                        f"budget {_b35}ms")
+    check("R35 load-time execution guard (Cycle 24 Theme "
+          "live-check fix)",
+          not r35_detail,
+          "; ".join(r35_detail[:6]) if r35_detail else
+          f"page executes clean (0 pageerrors, every card/"
+          f"chip/link lands, filters+Ask+deep links ok); "
+          f"weight {_weight35}B of {_budget35}B budget "
+          f"(headroom {_budget35 - _weight35}B); perf "
+          f"settle={_perf35.get('settleMs')}ms "
+          f"firstPaint={_perf35.get('firstPaintMs')}ms "
+          f"tab={_perf35.get('tabSwitchMaxMs')}ms "
+          f"detail={_perf35.get('detailOpenMaxMs')}ms "
+          f"frame={round(_perf35.get('frameAvgMs') or -1, 2)}ms")
 
 except Exception as exc:  # the suite fails with a named check, never crashes
     import traceback as _tb

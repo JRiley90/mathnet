@@ -48,10 +48,31 @@ function layerStatusChip(status) {
  * not-applicable = dashed hollow, absent = faint track.
  * Pure + Node-tested in R34; the aria-label spells the
  * layers out so the meter is never colour-only. */
+/* Cycle 24 load-order fix: LAYER_META is emitted by the
+ * generator BEFORE the Explore cards section (renderCards()
+ * runs at page load and calls evPipsHTML), but evPipsHTML
+ * must never abort the whole script if an ordering slip
+ * ever leaves it unassigned — degrade to a label-only
+ * meter (no pips) instead of throwing. R35 pins both the
+ * emission order and the rendered pip count. */
+function layerMetaSafe() {
+  return (typeof LAYER_META !== "undefined" &&
+    Array.isArray(LAYER_META) && LAYER_META.length)
+    ? LAYER_META : null;
+}
+
 function evPipsHTML(p) {
   var layers = (p && p.layers) || {};
+  var meta = layerMetaSafe();
+  if (!meta) {
+    return '<span class="ev-pips" role="img" aria-label="' +
+      "Evidence layers unavailable\">" +
+      '<span class="ev-pip na"></span></span>' +
+      '<span class="ev-pips-label">' + p.strength +
+      "/100 \u00B7 " + p.depth + "/6</span>";
+  }
   var names = [];
-  var pips = LAYER_META.map(function (lm) {
+  var pips = meta.map(function (lm) {
     var key = lm[0];
     var st = (layers[key] || {}).status || "absent";
     var cls = "ev-pip";
@@ -88,7 +109,10 @@ function strengthBar(p) {
 }
 
 function evidenceTrailHTML(p) {
-  var rows = LAYER_META.map(function (lm) {
+  var meta = layerMetaSafe() || [["L1", "L1", 20],
+    ["L2", "L2", 15], ["L3", "L3", 25], ["L4", "L4", 20],
+    ["L5", "L5", 10], ["L6", "L6", 10]];
+  var rows = meta.map(function (lm) {
     var key = lm[0], L = p.layers[key] || {};
     var extra = "";
     if (key === "L1") {
