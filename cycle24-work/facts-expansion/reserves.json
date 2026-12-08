@@ -1,0 +1,1209 @@
+[
+  {
+    "id": "TMP-R01",
+    "year": 1966,
+    "date": "1966–1972",
+    "category": "firsts",
+    "title": "The first robot that reasoned about its actions",
+    "fact": "Shakey, built at SRI from 1966 to 1972, was the first mobile robot able to reason about its own actions: it could perceive its surroundings, create plans, recover from errors and communicate in ordinary English.",
+    "credit": [
+      "Charles Rosen",
+      "Nils Nilsson",
+      "Peter Hart",
+      "SRI Artificial Intelligence Center team"
+    ],
+    "organisation": "Stanford Research Institute (now SRI International)",
+    "why_interesting": "Perception, planning and action were combined in one mobile machine for the first time.",
+    "banzai_line": "A wheeled box that could see, plan and push blocks around. Shakey shook and reasoned through its rooms.",
+    "story": "Shakey grew out of SRI's Artificial Intelligence Center research, where one machine had to combine computer vision, planning and movement rather than demonstrating each skill alone. Its planning system was STRIPS, and its route-finding work produced the A* search algorithm, still widely used for pathfinding. Life magazine called Shakey the first electronic person in 1970, and the robot now resides in the Computer History Museum.",
+    "numbers": [
+      {
+        "label": "Project years at SRI",
+        "value": "1966–1972",
+        "source_ref": "source"
+      },
+      {
+        "label": "Life magazine called Shakey the first electronic person",
+        "value": "1970",
+        "source_ref": "source"
+      }
+    ],
+    "source": {
+      "title": "Shakey the Robot",
+      "publisher": "SRI International",
+      "year": 2026,
+      "url": "https://www.sri.com/hoi/shakey-the-robot/",
+      "primary": true
+    },
+    "corroborating_source": {
+      "title": "Shakey",
+      "publisher": "Computer History Museum",
+      "year": 2026,
+      "url": "https://www.computerhistory.org/revolution/artificial-intelligence-robotics/13/289",
+      "primary": false
+    }
+  },
+  {
+    "id": "TMP-R02",
+    "year": 1936,
+    "date": "Received 28 May 1936; read 12 November 1936; published 30 November and 23 December 1936",
+    "category": "firsts",
+    "title": "One machine that can imitate every machine",
+    "fact": "In 1936 Alan Turing described a universal machine: given the description of any other computing machine on its tape, it imitates that machine's behaviour. The same paper proved the Entscheidungsproblem — Hilbert's question whether every mathematical statement can be decided mechanically — has no solution.",
+    "credit": [
+      "Alan M. Turing"
+    ],
+    "organisation": "King's College, Cambridge (Proceedings of the London Mathematical Society)",
+    "why_interesting": "The modern computer's core idea — one machine, many programs — appears here as pure mathematics.",
+    "banzai_line": "One imaginary machine that can imitate any other machine. Every computer since is living in its shadow.",
+    "story": "Turing later recalled that the main idea came to him in the summer of 1935, lying in the grass at Grantchester, and he gave Maxwell Newman a completed draft in April 1936. Church had reached a matching conclusion by a different route, so Turing added an appendix showing the two approaches agreed. The universal machine began as a tool for a logic proof, then became the blueprint every stored-program computer follows.",
+    "numbers": [
+      {
+        "label": "Paper received",
+        "value": "28 May 1936",
+        "source_ref": "source"
+      },
+      {
+        "label": "Paper read",
+        "value": "12 November 1936",
+        "source_ref": "source"
+      },
+      {
+        "label": "Published in two parts",
+        "value": "30 November and 23 December 1936",
+        "source_ref": "corroborating_source"
+      },
+      {
+        "label": "Main idea recalled by Turing (summer, Grantchester)",
+        "value": "1935",
+        "source_ref": "corroborating_source"
+      },
+      {
+        "label": "Journal volume dated (series 2, vol. 42)",
+        "value": "1937",
+        "source_ref": "corroborating_source"
+      }
+    ],
+    "source": {
+      "title": "On Computable Numbers, with an Application to the Entscheidungsproblem",
+      "publisher": "Proceedings of the London Mathematical Society (paper text)",
+      "year": 1936,
+      "url": "https://espaces-numeriques.org/wp-content/uploads/2023/06/Turing_Paper_1936.pdf",
+      "primary": true
+    },
+    "corroborating_source": {
+      "title": "On Computable Numbers, with an Application to the Entscheidungsproblem (annotated edition)",
+      "publisher": "ETH Zürich (paper text with preface)",
+      "year": 1937,
+      "url": "https://people.math.ethz.ch/~halorenz/4students/Literatur/TuringComputableNumbers.pdf",
+      "primary": true
+    },
+    "caveats": "The paper was received and read in 1936 and published in two parts that year; the journal volume carrying it is dated 1937, which is why both years appear in citations."
+  },
+  {
+    "id": "TMP-R03",
+    "year": 1964,
+    "date": "1964",
+    "category": "firsts",
+    "title": "English homework, solved by machine",
+    "fact": "Daniel Bobrow's 1964 MIT PhD program STUDENT read high-school algebra word problems written in English, turned them into equations and solved them. One of its examples asks for Tom's customers when advertisements number 45 and customers are twice the square of 20% of advertisements — STUDENT answers 162.",
+    "credit": [
+      "Daniel G. Bobrow"
+    ],
+    "organisation": "MIT Project MAC",
+    "why_interesting": "Sentences became equations with no human translator in between — an early working bridge from language to computation.",
+    "banzai_line": "Homework written in plain English, answered by a machine. STUDENT turned word problems into equations and solved them.",
+    "story": "STUDENT worked by pattern matching: it broke English sentences into kernel sentences, then into mathematical expressions, and solved the resulting equations. It handled typical textbook problems well and broke on atypical ones, because its patterns captured familiar constructions rather than the full structure of English. Bobrow's thesis became Project MAC technical report MAC-TR-1, and the pattern-matching gap it exposed shaped later criticism of shallow language understanding.",
+    "numbers": [
+      {
+        "label": "PhD thesis and program",
+        "value": "1964",
+        "source_ref": "source"
+      },
+      {
+        "label": "Advertisements in Bobrow's example problem",
+        "value": "45",
+        "source_ref": "additional_sources[0]"
+      },
+      {
+        "label": "Percentage in Bobrow's example problem",
+        "value": "20%",
+        "source_ref": "additional_sources[0]"
+      },
+      {
+        "label": "STUDENT's answer to the example problem",
+        "value": "162",
+        "source_ref": "additional_sources[0]"
+      },
+      {
+        "label": "Project MAC technical report (MAC-TR-1)",
+        "value": "MAC-TR-1",
+        "source_ref": "corroborating_source"
+      }
+    ],
+    "source": {
+      "title": "Early Artificial Intelligence Projects",
+      "publisher": "MIT CSAIL",
+      "year": 2026,
+      "url": "https://projects.csail.mit.edu/films/aifilms/AIFilms.html",
+      "primary": false
+    },
+    "corroborating_source": {
+      "title": "In Memoriam: Daniel G. Bobrow",
+      "publisher": "AI Magazine (via The Free Library)",
+      "year": 2017,
+      "url": "https://www.thefreelibrary.com/In+Memoriam%3a+Daniel+G.+Bobrow.-a0523213887",
+      "primary": false
+    },
+    "additional_sources": [
+      {
+        "title": "STUDENT: Solving Algebra Word Problems (Paradigms of AI Programming, ch. 7)",
+        "publisher": "Peter Norvig (book text)",
+        "year": 1992,
+        "url": "https://raw.githubusercontent.com/jjtolton/paip-lisp/main/docs/chapter7.md",
+        "primary": false
+      }
+    ],
+    "caveats": "STUDENT used pattern matching over a restricted subset of English, not general language understanding; it solved a large class of textbook algebra problems within that subset."
+  },
+  {
+    "id": "TMP-R04",
+    "year": 1979,
+    "date": "21 September 1979 (JAMA evaluation)",
+    "category": "surprises",
+    "title": "Blinded experts rated the computer top",
+    "fact": "In a blinded 1979 JAMA evaluation, 8 infectious-disease experts rated antimicrobial choices for 10 meningitis cases without knowing which prescriber was a computer. MYCIN's choices were rated acceptable 65% of the time, above the 5 Stanford faculty specialists, who ranged from 42.5% to 62.5%, and MYCIN never failed to cover a treatable pathogen.",
+    "credit": [
+      "Victor L. Yu",
+      "Lawrence M. Fagan",
+      "Sharon M. Wraith",
+      "William J. Clancey",
+      "A. Carlisle Scott",
+      "John Hannigan",
+      "Robert L. Blum",
+      "Bruce G. Buchanan",
+      "Stanley N. Cohen"
+    ],
+    "organisation": "Stanford University (JAMA)",
+    "why_interesting": "Judged blind, a rule-based program's antibiotic choices beat every human prescriber in the study.",
+    "banzai_line": "Blinded experts rated the computer's antibiotic choices above every human prescriber. The machine never missed a treatable germ.",
+    "story": "MYCIN began as a consultation system for bacterial infections and was extended to meningitis, where choosing antimicrobials before the causative agent is known is genuinely hard. The evaluators came from institutions other than Stanford and assessed 10 prescriptions per prescriber without knowing a computer was among them. A majority of evaluators rated MYCIN's therapy acceptable in 70% of cases, and the blinded design became a model for evaluating clinical decision support.",
+    "numbers": [
+      {
+        "label": "Evaluation published (JAMA)",
+        "value": "1979",
+        "source_ref": "source"
+      },
+      {
+        "label": "Independent evaluators",
+        "value": "8",
+        "source_ref": "source"
+      },
+      {
+        "label": "Human prescribers compared",
+        "value": "9",
+        "source_ref": "source"
+      },
+      {
+        "label": "Meningitis test cases",
+        "value": "10",
+        "source_ref": "source"
+      },
+      {
+        "label": "MYCIN acceptability rating",
+        "value": "65%",
+        "source_ref": "source"
+      },
+      {
+        "label": "Stanford faculty specialists in the study",
+        "value": "5",
+        "source_ref": "source"
+      },
+      {
+        "label": "Faculty acceptability range",
+        "value": "42.5% to 62.5%",
+        "source_ref": "source"
+      },
+      {
+        "label": "MYCIN cases rated acceptable by a majority of evaluators",
+        "value": "70%",
+        "source_ref": "corroborating_source"
+      },
+      {
+        "label": "Cases where MYCIN failed to cover a treatable pathogen",
+        "value": "0",
+        "source_ref": "corroborating_source"
+      }
+    ],
+    "source": {
+      "title": "Antimicrobial Selection by a Computer: A Blinded Evaluation by Infectious Diseases Experts",
+      "publisher": "JAMA (PubMed record)",
+      "year": 1979,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/480542/",
+      "primary": true
+    },
+    "corroborating_source": {
+      "title": "An Evaluation of MYCIN's Advice (JAMA paper reprinted as ch. 31)",
+      "publisher": "Buchanan and Shortliffe, Rule-Based Expert Systems (Columbia University copy)",
+      "year": 1984,
+      "url": "https://impact.dbmi.columbia.edu/~ehs7001/Buchanan-Shortliffe-1984/Chapter-31.pdf",
+      "primary": true
+    },
+    "caveats": "The blinded acceptability figure in the JAMA paper is 65%; higher figures sometimes quoted for MYCIN do not come from this evaluation. The study covers 10 meningitis cases, so it shows specialist-level agreement in one disease area, not general clinical competence."
+  },
+  {
+    "id": "TMP-R05",
+    "year": 1994,
+    "date": "1994",
+    "category": "people",
+    "title": "Computing's top prize for expert knowledge",
+    "fact": "In 1994 Edward Feigenbaum shared the ACM Turing Award with Raj Reddy for pioneering large-scale artificial intelligence systems. The ACM citation credits his rule-based systems, including Heuristic DENDRAL, which identified chemical structures from mass spectra at a professional level of competence.",
+    "credit": [
+      "Edward A. Feigenbaum",
+      "Raj Reddy"
+    ],
+    "organisation": "Stanford University; Carnegie Mellon University (ACM)",
+    "why_interesting": "The award recognised a reversal of AI's founding assumption: intelligence comes from knowledge, not just reasoning machinery.",
+    "banzai_line": "Knowledge is the power, he argued, and built systems that proved it. Computing's highest honour eventually agreed with him.",
+    "story": "Feigenbaum began DENDRAL at Stanford with Joshua Lederberg in 1965, using chemists' own rules of thumb to prune molecule candidates to the handful a real spectrum allowed. His 1977 paper named the trade knowledge engineering and stated its creed: in the knowledge is the power. The 1994 award, shared with Reddy's speech-understanding work, marked applied AI's arrival as commercially significant technology.",
+    "numbers": [
+      {
+        "label": "Turing Award (shared with Raj Reddy)",
+        "value": "1994",
+        "source_ref": "source"
+      },
+      {
+        "label": "DENDRAL begun at Stanford with Joshua Lederberg",
+        "value": "1965",
+        "source_ref": "additional_sources[0]"
+      },
+      {
+        "label": "Paper naming knowledge engineering",
+        "value": "1977",
+        "source_ref": "additional_sources[0]"
+      }
+    ],
+    "source": {
+      "title": "Edward A Feigenbaum — ACM A.M. Turing Award",
+      "publisher": "ACM Awards",
+      "year": 1994,
+      "url": "https://awards.acm.org/award-recipients/feigenbaum_4167235",
+      "primary": true
+    },
+    "corroborating_source": {
+      "title": "Edward A Feigenbaum — A.M. Turing Award Laureate",
+      "publisher": "ACM A.M. Turing Award site",
+      "year": 2026,
+      "url": "https://amturing.acm.org/award_winners/feigenbaum_4167235.cfm?searchterm=business+intelligence+education",
+      "primary": true
+    },
+    "additional_sources": [
+      {
+        "title": "Edward Feigenbaum and the Expert System",
+        "publisher": "CompHist",
+        "year": 2026,
+        "url": "https://www.geschichte-der-informatik.de/articles/edward_feigenbaum_and_the_expert_system/",
+        "primary": false
+      }
+    ]
+  },
+  {
+    "id": "TMP-R06",
+    "year": 1982,
+    "date": "1982–1992",
+    "category": "people",
+    "title": "Japan's ¥54.15 billion logic bet",
+    "fact": "Japan's Fifth Generation Computer Systems project ran from 1982 to 1992 and invested ¥54.15 billion in parallel machines whose basic operation would be logical inference over knowledge bases, programmed in a Prolog-like language. Around 100 young researchers from laboratories and manufacturers built the prototype inference machines.",
+    "credit": [
+      "Kazuhiro Fuchi",
+      "Institute for New Generation Computer Technology (ICOT)",
+      "Ministry of International Trade and Industry (MITI)"
+    ],
+    "organisation": "MITI / ICOT, Japan",
+    "why_interesting": "A government bet a decade and a fortune on one idea of what thinking machines should be — and ordinary chips won.",
+    "banzai_line": "Japan bet a fortune on machines that reason in logic. Ordinary chips quietly outran the whole grand design.",
+    "story": "MITI opened ICOT in April 1982 as the project's core organisation, aiming at knowledge information processing rather than arithmetic. Over 11 years the project produced parallel inference machines, but special-purpose hardware was overtaken by ordinary microprocessors that improved faster than inference machines could be designed. ICOT gave its software away from 1992, and the project's results are now mostly of historical interest.",
+    "numbers": [
+      {
+        "label": "Project period",
+        "value": "1982–1992",
+        "source_ref": "source"
+      },
+      {
+        "label": "Investment under MITI",
+        "value": "¥54.15 billion",
+        "source_ref": "source"
+      },
+      {
+        "label": "Investment in dollars (retrospective's conversion)",
+        "value": "$416.54 million",
+        "source_ref": "source"
+      },
+      {
+        "label": "Young researchers gathered",
+        "value": "around 100",
+        "source_ref": "source"
+      },
+      {
+        "label": "Project duration (IPSJ Computer Museum)",
+        "value": "11 years",
+        "source_ref": "corroborating_source"
+      }
+    ],
+    "source": {
+      "title": "A Retrospective and Prospects of the Fifth Generation Computer Project",
+      "publisher": "IC² Institute, University of Texas at Austin",
+      "year": 1993,
+      "url": "https://repositories.lib.utexas.edu/server/api/core/bitstreams/59d2cad0-608d-4585-83f6-53d4d96a70e0/content",
+      "primary": false
+    },
+    "corroborating_source": {
+      "title": "Start of the 5th Generation Computer Project for Knowledge-Based Information Processing",
+      "publisher": "IPSJ Computer Museum",
+      "year": 2026,
+      "url": "https://museum.ipsj.or.jp/en/computer/other/0002.html",
+      "primary": false
+    },
+    "additional_sources": [
+      {
+        "title": "Dead End: The Fifth Generation Computer Project",
+        "publisher": "CompHist",
+        "year": 2026,
+        "url": "https://www.geschichte-der-informatik.de/articles/dead_end_the_fifth_generation_computer_project/",
+        "primary": false
+      }
+    ],
+    "caveats": "The verified spend is the yen figure above; larger dollar figures in retellings were pledges or exchange-rate conversions, not audited spend. The dollar conversion shown is the retrospective's own."
+  },
+  {
+    "id": "TMP-R07",
+    "year": 2023,
+    "date": "22 March 2023 (letter); 5 May 2023 (PDF snapshot)",
+    "category": "people",
+    "title": "27,565 signatures asking for a pause",
+    "fact": "The Future of Life Institute's open letter Pause Giant AI Experiments called on all AI labs to pause training systems more powerful than GPT-4 for at least 6 months, publicly and verifiably. The PDF snapshot created on 5 May 2023 lists 27,565 signatures.",
+    "credit": [
+      "Future of Life Institute",
+      "Yoshua Bengio",
+      "Stuart Russell",
+      "Elon Musk",
+      "Steve Wozniak",
+      "Yuval Noah Harari"
+    ],
+    "organisation": "Future of Life Institute",
+    "why_interesting": "Researchers, executives and public figures jointly asked their own field to stop for half a year.",
+    "banzai_line": "Thousands signed a letter asking the labs to stop and think. The labs kept building anyway, loudly.",
+    "story": "The letter argued that labs were locked in a race to deploy ever more powerful systems that nobody could reliably understand or control, and asked governments to institute a moratorium if a voluntary pause could not be enacted quickly. Its signatory list mixed AI researchers such as Bengio and Russell with executives and authors such as Musk, Wozniak and Harari. IEEE Spectrum reported the letter stoking fear and controversy across the field.",
+    "numbers": [
+      {
+        "label": "Letter published (PDF header)",
+        "value": "22 March 2023",
+        "source_ref": "source"
+      },
+      {
+        "label": "PDF snapshot created",
+        "value": "5 May 2023",
+        "source_ref": "source"
+      },
+      {
+        "label": "Signatures on the PDF snapshot",
+        "value": "27,565",
+        "source_ref": "source"
+      },
+      {
+        "label": "Pause requested",
+        "value": "at least 6 months",
+        "source_ref": "source"
+      },
+      {
+        "label": "Pause threshold (systems more powerful than GPT-4)",
+        "value": "GPT-4",
+        "source_ref": "source"
+      },
+      {
+        "label": "Online publication date reported by IEEE Spectrum",
+        "value": "29 March",
+        "source_ref": "corroborating_source"
+      }
+    ],
+    "source": {
+      "title": "Pause Giant AI Experiments: An Open Letter",
+      "publisher": "Future of Life Institute",
+      "year": 2023,
+      "url": "https://futureoflife.org/fli_pause-giant-ai-experiments_an-open-letter/",
+      "primary": true
+    },
+    "corroborating_source": {
+      "title": "AI Pause Open Letter Stokes Fear and Controversy",
+      "publisher": "IEEE Spectrum",
+      "year": 2023,
+      "url": "https://spectrum.ieee.org/ai-pause-letter-stokes-fear",
+      "primary": false
+    },
+    "caveats": "The letter's PDF header dates publication to 22 March 2023; IEEE Spectrum dates its online publication to 29 March, when it was publicly announced. The 27,565 count is the 5 May 2023 PDF snapshot, not a final total."
+  },
+  {
+    "id": "TMP-R08",
+    "year": 2017,
+    "date": "11–30 January 2017",
+    "category": "records",
+    "title": "120,000 hands to beat the poker pros",
+    "fact": "In January 2017 Carnegie Mellon's Libratus beat 4 top professional poker players at heads-up no-limit Texas hold'em over 120,000 hands in a 20-day competition, finishing ahead by $1,766,250 in chips. The large hand count was chosen so the result would be statistically significant rather than luck.",
+    "credit": [
+      "Tuomas Sandholm",
+      "Noam Brown",
+      "Dong Kim",
+      "Jimmy Chou",
+      "Daniel McAulay",
+      "Jason Les"
+    ],
+    "organisation": "Carnegie Mellon University",
+    "why_interesting": "Poker hides information and rewards bluffing — Libratus won by improving its own play, not by modelling opponents.",
+    "banzai_line": "Poker needs bluffing, nerve and maths under uncertainty. Libratus ground through a marathon and finished far ahead.",
+    "story": "Two years earlier CMU's Claudico had drawn a similar match over 80,000 hands, a sample too small to settle the question, so the rematch raised the volume to 120,000 hands. Libratus computed its strategy on the Pittsburgh Supercomputing Center's Bridges computer before and during the event, revising its play as the match went on. IEEE Spectrum reported the margin made the win 99.98% certain not to be chance.",
+    "numbers": [
+      {
+        "label": "Hands played",
+        "value": "120,000",
+        "source_ref": "source"
+      },
+      {
+        "label": "Libratus chip lead at the end",
+        "value": "$1,766,250",
+        "source_ref": "source"
+      },
+      {
+        "label": "Competition length",
+        "value": "20 days",
+        "source_ref": "source"
+      },
+      {
+        "label": "Professional opponents",
+        "value": "4",
+        "source_ref": "source"
+      },
+      {
+        "label": "Prize purse split by the human pros",
+        "value": "$200,000",
+        "source_ref": "source"
+      },
+      {
+        "label": "Hands in the earlier Claudico match",
+        "value": "80,000",
+        "source_ref": "corroborating_source"
+      },
+      {
+        "label": "Certainty the win was not chance (IEEE Spectrum)",
+        "value": "99.98%",
+        "source_ref": "corroborating_source"
+      }
+    ],
+    "source": {
+      "title": "Carnegie Mellon Artificial Intelligence Beats Top Poker Pros",
+      "publisher": "Carnegie Mellon University",
+      "year": 2017,
+      "url": "https://www.cmu.edu/news/stories/archives/2017/january/AI-beats-poker-pros.html",
+      "primary": true
+    },
+    "corroborating_source": {
+      "title": "AI Decisively Defeats Human Poker Players",
+      "publisher": "IEEE Spectrum",
+      "year": 2017,
+      "url": "https://spectrum.ieee.org/ai-learns-from-mistakes-to-defeat-human-poker-players",
+      "primary": false
+    },
+    "caveats": "The $1,766,250 is a chip lead in virtual chips, not cash won; the human professionals split a $200,000 prize purse based on their performances."
+  },
+  {
+    "id": "TMP-R09",
+    "year": 2019,
+    "date": "13 April 2019 (OpenAI Five); 30 October 2019 (AlphaStar)",
+    "category": "records",
+    "title": "Esports fell twice in one year",
+    "fact": "On 13 April 2019 OpenAI Five beat OG, the reigning Dota 2 world champions, 2–0 — the first AI system to defeat world champions at an esports game. Later that year DeepMind's AlphaStar reached Grandmaster level at StarCraft II for all 3 races, rated above 99.8% of officially ranked human players.",
+    "credit": [
+      "OpenAI Five team",
+      "AlphaStar team (Oriol Vinyals, David Silver and colleagues)"
+    ],
+    "organisation": "OpenAI; Google DeepMind",
+    "why_interesting": "Team play, hidden information and real-time strategy all yielded to learning systems in a single year.",
+    "banzai_line": "Teamwork, bluffing and split-second strategy in chaotic virtual worlds. Two different games fell to learning machines that year.",
+    "story": "OpenAI Five learned by self-play reinforcement learning over 10 months, experiencing about 45,000 years of simulated Dota play, after losing exhibition matches the previous year. AlphaStar first imitated human games, then improved in a league of competing agents, and played its rated matches on the official Battle.net servers under human-like camera and action limits. OpenAI retired Five as a competitor on the day of the win, and then opened it to the public, where it won 99.4% of over 7,000 games.",
+    "numbers": [
+      {
+        "label": "OpenAI Five Finals match",
+        "value": "13 April 2019",
+        "source_ref": "source"
+      },
+      {
+        "label": "Match score against OG (Dota 2)",
+        "value": "2–0",
+        "source_ref": "additional_sources[0]"
+      },
+      {
+        "label": "OpenAI Five training time",
+        "value": "10 months",
+        "source_ref": "source"
+      },
+      {
+        "label": "Simulated self-play experienced",
+        "value": "about 45,000 years",
+        "source_ref": "source"
+      },
+      {
+        "label": "AlphaStar publication (Nature)",
+        "value": "30 October 2019",
+        "source_ref": "corroborating_source"
+      },
+      {
+        "label": "StarCraft races at Grandmaster level",
+        "value": "3",
+        "source_ref": "corroborating_source"
+      },
+      {
+        "label": "Officially ranked human players below AlphaStar",
+        "value": "99.8%",
+        "source_ref": "additional_sources[1]"
+      },
+      {
+        "label": "Public games won by OpenAI Five",
+        "value": "99.4% of over 7,000",
+        "source_ref": "additional_sources[0]"
+      }
+    ],
+    "source": {
+      "title": "OpenAI Five Defeats Dota 2 World Champions",
+      "publisher": "OpenAI",
+      "year": 2019,
+      "url": "https://openai.com/index/openai-five-defeats-dota-2-world-champions/",
+      "primary": true
+    },
+    "corroborating_source": {
+      "title": "AlphaStar: Grandmaster Level in StarCraft II Using Multi-Agent Reinforcement Learning",
+      "publisher": "Google DeepMind",
+      "year": 2019,
+      "url": "https://deepmind.google/blog/alphastar-grandmaster-level-in-starcraft-ii-using-multi-agent-reinforcement-learning/",
+      "primary": true
+    },
+    "additional_sources": [
+      {
+        "title": "Dota 2 with Large Scale Deep Reinforcement Learning",
+        "publisher": "OpenAI (arXiv)",
+        "year": 2019,
+        "url": "http://arxiv.org/pdf/1912.06680",
+        "primary": true
+      },
+      {
+        "title": "Grandmaster Level in StarCraft II Using Multi-Agent Reinforcement Learning",
+        "publisher": "Nature (PubMed record)",
+        "year": 2019,
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31666705/",
+        "primary": true
+      }
+    ],
+    "caveats": "AlphaStar's Grandmaster rating is a ladder rating above 99.8% of ranked players, not a win over the world champion; OpenAI Five's title win was a best-of-three exhibition against the champions under the event's rules."
+  },
+  {
+    "id": "TMP-R10",
+    "year": 2017,
+    "date": "21 November 2017 (arXiv); AAAI 2018",
+    "category": "maths-ai",
+    "title": "A two-petabyte proof settles Schur five",
+    "fact": "Schur number five asks how far the counting numbers can be coloured with 5 colours before some colour contains a solution to a + b = c. In 2017 Marijn Heule proved the answer is 160 — colourings exist up to 160, every 5-colouring of 1 to 161 contains a monochromatic solution, and the proof is 2 petabytes in size.",
+    "credit": [
+      "Marijn J. H. Heule"
+    ],
+    "organisation": "University of Texas at Austin",
+    "why_interesting": "A century-old problem fell to a proof no human can read, but a verified checker can certify.",
+    "banzai_line": "Colour the numbers five ways without a forbidden sum. The proof that it stops here outweighs libraries.",
+    "story": "Heule encoded the problem into propositional logic and applied massively parallel satisfiability solving, using over 14 CPU years of computation. The resulting unsatisfiability proof was checked by a formally verified proof checker in a little more than 36 CPU years, showing that solver results of any size can now be validated by trustworthy systems. The team also counted exactly 2,447,113,088 valid colourings of 1 to 160.",
+    "numbers": [
+      {
+        "label": "Solution S(5)",
+        "value": "160",
+        "source_ref": "source"
+      },
+      {
+        "label": "First impossible range (every colouring of 1 to 161 fails)",
+        "value": "161",
+        "source_ref": "source"
+      },
+      {
+        "label": "Colours",
+        "value": "5",
+        "source_ref": "source"
+      },
+      {
+        "label": "Proof size",
+        "value": "2 petabytes",
+        "source_ref": "source"
+      },
+      {
+        "label": "Computation to solve",
+        "value": "over 14 CPU years",
+        "source_ref": "source"
+      },
+      {
+        "label": "Computation to check the proof",
+        "value": "36 CPU years",
+        "source_ref": "source"
+      },
+      {
+        "label": "Valid colourings of 1 to 160 counted",
+        "value": "2,447,113,088",
+        "source_ref": "corroborating_source"
+      },
+      {
+        "label": "AAAI conference paper",
+        "value": "2018",
+        "source_ref": "corroborating_source"
+      }
+    ],
+    "source": {
+      "title": "Schur Number Five",
+      "publisher": "arXiv",
+      "year": 2017,
+      "url": "https://arxiv.org/pdf/1711.08076",
+      "primary": true
+    },
+    "corroborating_source": {
+      "title": "Schur Number Five (results, proofs and tools)",
+      "publisher": "University of Texas at Austin",
+      "year": 2018,
+      "url": "https://www.cs.utexas.edu/~marijn/Schur/",
+      "primary": true
+    },
+    "caveats": "The 2 petabytes are the machine proof certificate for the unsatisfiable 161 case, certified by a formally verified checker; the human-readable argument is the encoding and solving method, not the certificate itself."
+  },
+  {
+    "id": "TMP-R11",
+    "year": 2021,
+    "date": "1 December 2021",
+    "category": "maths-ai",
+    "title": "Machine learning points at a knot theorem",
+    "fact": "In 2021 a DeepMind and university team used machine learning to find a new connection between the algebraic and geometric structure of knots, published in Nature. The model learned to predict a knot's algebraic signature from geometric measurements, and attribution techniques pointed mathematicians to a new quantity, the natural slope.",
+    "credit": [
+      "Alex Davies",
+      "Petar Veličković",
+      "András Juhász",
+      "Marc Lackenby",
+      "Geordie Williamson",
+      "Pushmeet Kohli and colleagues"
+    ],
+    "organisation": "Google DeepMind; University of Oxford; University of Sydney",
+    "why_interesting": "The machine spotted the pattern; humans still had to turn the hint into a proved theorem.",
+    "banzai_line": "The machine spotted a pattern in knots nobody had seen. Humans then turned the hint into a theorem.",
+    "story": "The framework trains a model to predict one mathematical quantity from others, then inspects which inputs the model relied on to suggest a candidate relationship. In knot theory that process led Lackenby and Juhász to a proved theorem linking a knot's signature to its geometry through the natural slope. The same framework was applied to representation theory, the second of the 2 areas demonstrated in the paper.",
+    "numbers": [
+      {
+        "label": "Published in Nature",
+        "value": "1 December 2021",
+        "source_ref": "source"
+      },
+      {
+        "label": "Areas of pure mathematics demonstrated",
+        "value": "2",
+        "source_ref": "source"
+      }
+    ],
+    "source": {
+      "title": "Advancing Mathematics by Guiding Human Intuition with AI",
+      "publisher": "Nature (PubMed Central full text)",
+      "year": 2021,
+      "url": "https://pmc.ncbi.nlm.nih.gov:443/articles/PMC8636249/",
+      "primary": true
+    },
+    "corroborating_source": {
+      "title": "Deep Learning and Mathematical Intuition: A Review of Davies et al. 2021",
+      "publisher": "arXiv (review)",
+      "year": 2021,
+      "url": "https://ar5iv.labs.arxiv.org/html/2112.04324",
+      "primary": false
+    },
+    "caveats": "Machine learning guided intuition; it neither stated nor proved the theorems itself. Critics argue the knot-theory pattern might have been found by conventional statistical analysis, so the result is best read as AI-assisted discovery, not AI proof."
+  },
+  {
+    "id": "TMP-R12",
+    "year": 2023,
+    "date": "24 February 2023",
+    "category": "records",
+    "title": "13 billion beats 175 billion",
+    "fact": "Meta's LLaMA-13B, a 13 billion parameter model, outperforms GPT-3 (175B) on most benchmarks in Meta's comparison, despite being about 10 times smaller. LLaMA models from 7B to 65B parameters were trained on publicly available datasets, with the smaller models trained on more tokens than usual.",
+    "credit": [
+      "Hugo Touvron",
+      "Thibaut Lavril",
+      "Gautier Izacard",
+      "Edouard Grave",
+      "Guillaume Lample and colleagues"
+    ],
+    "organisation": "Meta AI",
+    "why_interesting": "Training longer on public data beat simply building bigger — efficiency, not just scale, won.",
+    "banzai_line": "A smaller model, trained longer on public data, beat a giant. Size stopped being the only bragging right.",
+    "story": "Meta aimed for the best performance at a given inference budget, reasoning that a model that is cheaper to run matters more than one that is fastest to train. Training smaller models on more tokens delivered that trade: LLaMA-13B matched or beat GPT-3 on most benchmarks while remaining far cheaper to serve. Meta released the models to the research community, making the result reproducible outside the company.",
+    "numbers": [
+      {
+        "label": "LLaMA model beating GPT-3",
+        "value": "13B",
+        "source_ref": "source"
+      },
+      {
+        "label": "GPT-3 size",
+        "value": "175B",
+        "source_ref": "source"
+      },
+      {
+        "label": "Size advantage (smaller by)",
+        "value": "10 times",
+        "source_ref": "corroborating_source"
+      },
+      {
+        "label": "LLaMA family range",
+        "value": "7B to 65B",
+        "source_ref": "source"
+      }
+    ],
+    "source": {
+      "title": "LLaMA: Open and Efficient Foundation Language Models",
+      "publisher": "Meta AI",
+      "year": 2023,
+      "url": "https://ai.meta.com/research/publications/llama-open-and-efficient-foundation-language-models/",
+      "primary": true
+    },
+    "corroborating_source": {
+      "title": "LLaMA: Open and Efficient Foundation Language Models (paper text)",
+      "publisher": "arXiv (HTML)",
+      "year": 2023,
+      "url": "https://ar5iv.labs.arxiv.org/html/2302.13971v2",
+      "primary": true
+    },
+    "caveats": "Outperforms on most benchmarks in Meta's own comparison table, not on every task; the GPT-3 figures are the published results Meta compared against."
+  },
+  {
+    "id": "TMP-R13",
+    "year": 2021,
+    "date": "11 October 2021",
+    "category": "records",
+    "title": "530 billion parameters, all awake at once",
+    "fact": "In October 2021 Microsoft and NVIDIA trained MT-NLG, a 530 billion parameter monolithic transformer with 105 layers — 3 times the parameters of GPT-3's 175 billion, with every parameter active for every token. It was trained on 270 billion tokens using 560 DGX A100 servers on NVIDIA's Selene supercomputer.",
+    "credit": [
+      "Microsoft DeepSpeed team",
+      "NVIDIA Megatron-LM team"
+    ],
+    "organisation": "Microsoft and NVIDIA",
+    "why_interesting": "The dense-model record: no sparse shortcuts, just half a trillion parameters trained as one network.",
+    "banzai_line": "Every parameter awake for every word, no shortcuts. A supercomputer spent weeks teaching this giant to talk.",
+    "story": "Training one dense model at this scale needed data, pipeline and tensor parallelism combined, so each replica of the model spanned hundreds of GPUs. Microsoft and NVIDIA described MT-NLG as the largest monolithic transformer trained to date, setting new state-of-the-art results in zero-, one- and few-shot settings. Sparse models such as Switch Transformer already held more total parameters at 1.6 trillion, but used only a fraction per token, which is what makes the dense record distinct.",
+    "numbers": [
+      {
+        "label": "Parameters",
+        "value": "530 billion",
+        "source_ref": "source"
+      },
+      {
+        "label": "Layers",
+        "value": "105",
+        "source_ref": "source"
+      },
+      {
+        "label": "Parameter multiple over GPT-3",
+        "value": "3 times",
+        "source_ref": "source"
+      },
+      {
+        "label": "GPT-3 parameters (comparison)",
+        "value": "175 billion",
+        "source_ref": "corroborating_source"
+      },
+      {
+        "label": "Training tokens",
+        "value": "270 billion",
+        "source_ref": "source"
+      },
+      {
+        "label": "Selene servers (DGX A100)",
+        "value": "560",
+        "source_ref": "corroborating_source"
+      },
+      {
+        "label": "Switch Transformer total parameters (sparse comparison)",
+        "value": "1.6 trillion",
+        "source_ref": "corroborating_source"
+      },
+      {
+        "label": "Announcement date",
+        "value": "11 October 2021",
+        "source_ref": "corroborating_source"
+      }
+    ],
+    "source": {
+      "title": "Using DeepSpeed and Megatron to Train Megatron-Turing NLG 530B, A Large-Scale Generative Language Model",
+      "publisher": "Microsoft and NVIDIA (paper text)",
+      "year": 2022,
+      "url": "https://Gwern.net/doc/www/arxiv.org/966b9449c66629e60e48358e60da6586af7ae0ca.pdf",
+      "primary": true
+    },
+    "corroborating_source": {
+      "title": "Nvidia and Microsoft Debut 530-Billion-Parameter AI Model",
+      "publisher": "The Register",
+      "year": 2021,
+      "url": "https://www.theregister.com/software/2021/10/12/nvidia-and-microsoft-debut-530-billion-parameter-ai-model/760546",
+      "primary": false
+    },
+    "caveats": "Largest monolithic (dense) transformer at announcement, not largest model of any kind: sparse models held more total parameters while activating only part of the network per token."
+  },
+  {
+    "id": "TMP-R14",
+    "year": 1998,
+    "date": "1998 (LeCun et al. paper)",
+    "category": "records",
+    "title": "60,000 digits that taught a generation",
+    "fact": "MNIST is a database of handwritten digits with 60,000 training examples and 10,000 test examples, each a 28×28 grayscale image across 10 digit classes. Assembled from NIST handwriting collections, it became the standard first benchmark for pattern recognition and machine learning.",
+    "credit": [
+      "Yann LeCun",
+      "Corinna Cortes",
+      "Christopher J. C. Burges"
+    ],
+    "organisation": "AT&T Labs / NIST source data",
+    "why_interesting": "Small enough to train on a laptop, real enough to rank algorithms — the hello-world of machine learning.",
+    "banzai_line": "Seventy thousand handwritten digits taught generations of students. Every beginner still meets this little dataset first.",
+    "story": "MNIST was built so researchers could test pattern-recognition methods with minimal preprocessing, remixing NIST collections so the test writers differ from the training writers. The 60,000 training patterns came from approximately 250 writers, split between Census Bureau employees and high-school students. Because the split is fixed and the task is clean, decades of methods from convolutional networks onward have reported their first numbers on it.",
+    "numbers": [
+      {
+        "label": "Training examples",
+        "value": "60,000",
+        "source_ref": "source"
+      },
+      {
+        "label": "Test examples",
+        "value": "10,000",
+        "source_ref": "source"
+      },
+      {
+        "label": "Total images",
+        "value": "70,000",
+        "source_ref": "corroborating_source"
+      },
+      {
+        "label": "Image size (grayscale)",
+        "value": "28×28",
+        "source_ref": "corroborating_source"
+      },
+      {
+        "label": "Digit classes",
+        "value": "10",
+        "source_ref": "corroborating_source"
+      },
+      {
+        "label": "LeCun et al. paper (Proceedings of the IEEE)",
+        "value": "1998",
+        "source_ref": "corroborating_source"
+      },
+      {
+        "label": "Writers behind the training set (approximately)",
+        "value": "250",
+        "source_ref": "additional_sources[0]"
+      }
+    ],
+    "source": {
+      "title": "MNIST Handwritten Digit Database (dataset card)",
+      "publisher": "Hugging Face (ylecun/mnist)",
+      "year": 2010,
+      "url": "https://huggingface.co/datasets/ylecun/mnist/blob/main/README.md",
+      "primary": false
+    },
+    "corroborating_source": {
+      "title": "MNIST Image Classification Dataset",
+      "publisher": "Ultralytics Docs",
+      "year": 2026,
+      "url": "https://docs.ultralytics.com/datasets/classify/mnist",
+      "primary": false
+    },
+    "additional_sources": [
+      {
+        "title": "The MNIST Database of Handwritten Digits (LeCun database page text)",
+        "publisher": "Yann LeCun (page text via GitHub copy)",
+        "year": 2026,
+        "url": "https://github.com/clustersdata/hack-university-machine-learning/raw/c5cd5cac321cb70dca2c50a936c4ced1efc72870/huml%2Fday10%2FRandomForestPres%2FData%2FDigits%2FCharacterDocs.pdf",
+        "primary": true
+      }
+    ],
+    "caveats": "The year is the 1998 LeCun et al. paper that established MNIST as the benchmark; the database page and its 60,000/10,000 split were maintained and cited from the page thereafter."
+  },
+  {
+    "id": "TMP-R15",
+    "year": 2020,
+    "date": "31 December 2020 (arXiv)",
+    "category": "records",
+    "title": "825 GiB of text, out in the open",
+    "fact": "The Pile is an 825 GiB English text corpus for training large language models, built by EleutherAI from 22 diverse high-quality subsets drawn from academic and professional sources. Its precise raw size is 825.18 GiB, and the code used to construct it was made publicly available.",
+    "credit": [
+      "Leo Gao",
+      "Stella Biderman",
+      "Sid Black",
+      "Laurence Golding",
+      "Travis Hoppe",
+      "Charles Foster",
+      "Jason Phang",
+      "Horace He",
+      "Anish Thite",
+      "Noa Nabeshima",
+      "Shawn Presser",
+      "Connor Leahy"
+    ],
+    "organisation": "EleutherAI",
+    "why_interesting": "Open training data at frontier scale, documented subset by subset, when the biggest models kept theirs secret.",
+    "banzai_line": "Books, code, papers and web text gathered into one open mountain. Anyone could finally train on serious data.",
+    "story": "EleutherAI argued that dataset diversity improves generalisation, so the Pile mixes filtered web text with academic papers, code, books and professional sources rather than relying on one crawl. The authors showed that GPT-2 and GPT-3 struggled on several Pile components such as academic writing, while models trained on the Pile improved across components and downstream tasks. The paper also documents concerning aspects of the data for prospective users, treating openness as part of the contribution.",
+    "numbers": [
+      {
+        "label": "Corpus size (abstract)",
+        "value": "825 GiB",
+        "source_ref": "source"
+      },
+      {
+        "label": "Precise raw size",
+        "value": "825.18 GiB",
+        "source_ref": "source"
+      },
+      {
+        "label": "Diverse subsets",
+        "value": "22",
+        "source_ref": "source"
+      },
+      {
+        "label": "Models evaluated on the Pile",
+        "value": "GPT-2 and GPT-3",
+        "source_ref": "source"
+      }
+    ],
+    "source": {
+      "title": "The Pile: An 800GB Dataset of Diverse Text for Language Modeling",
+      "publisher": "EleutherAI (arXiv HTML)",
+      "year": 2020,
+      "url": "https://ar5iv.labs.arxiv.org/html/2101.00027v1",
+      "primary": true
+    },
+    "caveats": "825 GiB is the raw corpus size; with the paper's repetition weighting the effective training size is larger. Components carry different licences and terms, which the paper documents per subset."
+  },
+  {
+    "id": "TMP-R16",
+    "year": 2021,
+    "date": "2021 (Patterson et al. estimate)",
+    "category": "records",
+    "title": "Training GPT-3: an estimated 552 tonnes",
+    "fact": "Patterson and colleagues estimated that training GPT-3, a 175 billion parameter model, used 1,287 MWh of energy and emitted 552 tCO2e. The figures are a calculated estimate for the training run, built from hardware, utilisation and carbon-intensity assumptions, not a meter reading from OpenAI.",
+    "credit": [
+      "David Patterson",
+      "Joseph Gonzalez",
+      "Quoc Le",
+      "Chen Liang",
+      "Lluis-Miquel Munguia",
+      "Daniel Rothchild",
+      "David So",
+      "Maud Texier",
+      "Jeff Dean"
+    ],
+    "organisation": "Google and University of California, Berkeley",
+    "why_interesting": "A labelled, reproducible estimate replaced folklore numbers in the argument over AI's energy cost.",
+    "banzai_line": "Training one giant model burned serious electricity. The estimate is labelled, argued over, and still sobering.",
+    "story": "Earlier debate had relied on rough extrapolations, including a much larger figure for a neural architecture search that Patterson's team revised sharply downward. Their method multiplies training compute by hardware efficiency, datacentre overhead and grid carbon intensity, so the same model trained elsewhere would carry a different footprint. The paper also notes a possible offset: a large model that generalises from few examples may avoid retraining for every new task.",
+    "numbers": [
+      {
+        "label": "Estimated training energy",
+        "value": "1,287 MWh",
+        "source_ref": "source"
+      },
+      {
+        "label": "Estimated training emissions",
+        "value": "552 tCO2e",
+        "source_ref": "source"
+      },
+      {
+        "label": "GPT-3 parameters",
+        "value": "175 billion",
+        "source_ref": "source"
+      }
+    ],
+    "source": {
+      "title": "Carbon Emissions and Large Neural Network Training",
+      "publisher": "arXiv",
+      "year": 2021,
+      "url": "https://arxiv.org/pdf/2104.10350",
+      "primary": true
+    },
+    "caveats": "An estimate, not a measurement: it covers the final training run under stated assumptions about hardware, datacentre efficiency and carbon intensity, and excludes experiments, fine-tuning and use. A larger figure often quoted in this debate concerned a different system, a neural architecture search, not GPT-3."
+  },
+  {
+    "id": "TMP-R17",
+    "year": 2021,
+    "date": "March 2021 (FAccT)",
+    "category": "surprises",
+    "title": "The parrot that named a debate",
+    "fact": "In 2021 Bender, Gebru, McMillan-Major and Mitchell introduced the term stochastic parrot for large language models that stitch together linguistic patterns from training data without understanding meaning. Their paper asked whether language models can be too big, weighing environmental cost, bias and deception risks.",
+    "credit": [
+      "Emily M. Bender",
+      "Timnit Gebru",
+      "Angelina McMillan-Major",
+      "Margaret Mitchell (as Shmargaret Shmitchell)"
+    ],
+    "organisation": "University of Washington; Google (FAccT)",
+    "why_interesting": "One metaphor reframed fluent text as pattern repetition — and the field has argued about it ever since.",
+    "banzai_line": "Fluent words stitched from patterns, meaning optional. Four researchers warned the parrot was getting dangerously big.",
+    "story": "The paper recommended weighing environmental and financial costs first, curating and documenting datasets instead of ingesting everything on the web, and encouraging research beyond ever larger models. Before publication it became the subject of a dispute in which Google asked Gebru to retract the paper or remove employee names, and her departure from Google followed in 2020. The term was later named the American Dialect Society's AI-related word of the year for 2023.",
+    "numbers": [
+      {
+        "label": "Paper presented (FAccT)",
+        "value": "2021",
+        "source_ref": "source"
+      },
+      {
+        "label": "Paper length",
+        "value": "14 pages",
+        "source_ref": "source"
+      },
+      {
+        "label": "Gebru's departure from Google after the dispute",
+        "value": "2020",
+        "source_ref": "corroborating_source"
+      },
+      {
+        "label": "AI-related Word of the Year (American Dialect Society)",
+        "value": "2023",
+        "source_ref": "corroborating_source"
+      }
+    ],
+    "source": {
+      "title": "On the Dangers of Stochastic Parrots: Can Language Models Be Too Big?",
+      "publisher": "ACM FAccT (paper text)",
+      "year": 2021,
+      "url": "https://www.cs.hmc.edu/twiki/pub/CS5Spring2026/Reading2/stochastic_parrots_intro.pdf",
+      "primary": true
+    },
+    "corroborating_source": {
+      "title": "Stochastic Parrot",
+      "publisher": "Wikipedia",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Stochastic_parrot",
+      "primary": false
+    },
+    "caveats": "Stochastic parrot is a metaphor from a position paper, not a measurement of understanding; whether it fairly describes modern models remains contested, and the term carries a negative connotation."
+  },
+  {
+    "id": "TMP-R18",
+    "year": 1970,
+    "date": "1970",
+    "category": "surprises",
+    "title": "Almost human is worse than mechanical",
+    "fact": "In a 1970 essay in the Japanese journal Energy, roboticist Masahiro Mori proposed that affinity for a robot rises with human likeness, then plunges into eeriness when likeness nears but misses a living person — the uncanny valley. Movement, he argued, deepens the valley.",
+    "credit": [
+      "Masahiro Mori"
+    ],
+    "organisation": "Tokyo Institute of Technology",
+    "why_interesting": "A design warning from 1970 still shapes how robots, avatars and film characters are made.",
+    "banzai_line": "Almost human is worse than clearly mechanical. Mori drew the dip where affection turns into eeriness.",
+    "story": "Mori illustrated the dip with prosthetic hands: a hand that looks real until its limp, cold grip is felt becomes uncanny, and he pointed to a robot smile at the Osaka exposition as movement making the effect worse. The essay attracted little attention outside Japan until an English translation appeared in 2005, and the English term uncanny valley dates to a 1978 translation by Jasia Reichardt. Mori later described the idea as advice for robot designers rather than a scientific statement.",
+    "numbers": [
+      {
+        "label": "Essay published in Energy",
+        "value": "1970",
+        "source_ref": "source"
+      },
+      {
+        "label": "English term from Jasia Reichardt's translation",
+        "value": "1978",
+        "source_ref": "corroborating_source"
+      },
+      {
+        "label": "English translation of the essay",
+        "value": "2005",
+        "source_ref": "corroborating_source"
+      }
+    ],
+    "source": {
+      "title": "The Uncanny Valley: The Original Essay by Masahiro Mori",
+      "publisher": "IEEE Spectrum (authorised translation)",
+      "year": 2012,
+      "url": "https://spectrum.ieee.org/the-uncanny-valley",
+      "primary": true
+    },
+    "corroborating_source": {
+      "title": "Uncanny Valley",
+      "publisher": "Encyclopaedia Britannica",
+      "year": 2026,
+      "url": "https://www.britannica.com/topic/uncanny-valley",
+      "primary": false
+    },
+    "additional_sources": [
+      {
+        "title": "What Is the Uncanny Valley?",
+        "publisher": "IEEE Spectrum",
+        "year": 2024,
+        "url": "https://spectrum.ieee.org/what-is-the-uncanny-valley?ref=feedtheai.com",
+        "primary": false
+      }
+    ],
+    "caveats": "A hypothesis from an essay, not an experiment: Mori offered no scientific evidence, and later research on the valley's existence and cause is generally inconclusive. It is best read as a design guideline."
+  },
+  {
+    "id": "TMP-R19",
+    "year": 1979,
+    "date": "1979 (Gödel, Escher, Bach)",
+    "category": "surprises",
+    "title": "AI is whatever hasn't been done yet",
+    "fact": "Douglas Hofstadter's 1979 book Gödel, Escher, Bach printed Tesler's Theorem: AI is whatever hasn't been done yet. The aphorism captures the AI effect — each time a machine masters a task once counted as intelligence, the task gets reclassified as mere computation.",
+    "credit": [
+      "Larry Tesler",
+      "Douglas Hofstadter"
+    ],
+    "organisation": "Basic Books (Gödel, Escher, Bach)",
+    "why_interesting": "It predicts the goalposts will move every time AI succeeds — and they keep moving.",
+    "banzai_line": "Every solved problem stops counting as intelligence. The goalposts move, and the theorem smugly predicts they will.",
+    "story": "Hofstadter wrote that the theorem was first proposed to him by Larry Tesler, who later dated his own version — intelligence is whatever machines haven't done yet — to about 1970. The shorter wording is Hofstadter's, printed on page 601 of the book's later edition, so the origin and exact phrasing stay disputed. The pattern it names runs from chess to translation to language models: success converts intelligence into software.",
+    "numbers": [
+      {
+        "label": "Gödel, Escher, Bach published",
+        "value": "1979",
+        "source_ref": "source"
+      },
+      {
+        "label": "Tesler's dating of his own version (about)",
+        "value": "1970",
+        "source_ref": "additional_sources[0]"
+      },
+      {
+        "label": "Page in the cited edition",
+        "value": "601",
+        "source_ref": "corroborating_source"
+      },
+      {
+        "label": "Edition cited for the page reference",
+        "value": "1980",
+        "source_ref": "corroborating_source"
+      }
+    ],
+    "source": {
+      "title": "Gödel, Escher, Bach (quotations, including Tesler's Theorem)",
+      "publisher": "Quotations.pro",
+      "year": 2026,
+      "url": "https://quotations.pro/books/godel-escher-bach",
+      "primary": false
+    },
+    "corroborating_source": {
+      "title": "AI Effect",
+      "publisher": "Wikipedia",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/AI_effect",
+      "primary": false
+    },
+    "additional_sources": [
+      {
+        "title": "Moving the Goalposts: Judging AI Tests Fairly",
+        "publisher": "Terence Kok",
+        "year": 2026,
+        "url": "https://terencekok.com/blog/moving-the-goalposts/",
+        "primary": false
+      }
+    ],
+    "caveats": "An aphorism, not a mathematical theorem, and its wording and origin are disputed: Tesler's own phrasing concerned intelligence, and Hofstadter's shorter version is the one that circulated."
+  }
+]
