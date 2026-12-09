@@ -61,6 +61,13 @@ def _parse_base_args(argv):
 
 def main():
     base_model, base_anchor = _parse_base_args(sys.argv[1:])
+    if not base_model and not base_anchor and not (ROOT / ".git").exists():
+        print(
+            "[FAIL] check_anchor_history: no .git directory in this VM \u2014 "
+            "pass --base-model <path> --base-anchor <path> explicitly",
+            file=sys.stderr,
+        )
+        return 2
     anchor_cmd = [sys.executable, "model/check_anchor_history.py"]
     if base_model and base_anchor:
         anchor_cmd += ["--base-model", base_model,

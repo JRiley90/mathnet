@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark light" />
-<meta name="mathnet-build" content="v28-fp3-fb3502db6365" />
+<meta name="mathnet-build" content="v28-fp3-62cc181958b2" />
 <script>(function(){try{var t=localStorage.getItem("mathnet-theme");if(t!=="light"&&t!=="dark"){t=(window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches)?"light":"dark";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 <link rel="icon" href="data:," />
 <title>MATHNET — Mathematical Intelligence Network</title>
@@ -111,7 +111,6 @@
     .graph-stage{height:auto;aspect-ratio:560/3058}
     .graph-stage{touch-action:pan-y}
     .graph-stage.graph-moving{touch-action:none}
-    .node{touch-action:none}
   }
   .edge.dim{opacity:.06}
   .node.selected circle.core{stroke:#fff;stroke-width:2.2}
@@ -774,21 +773,37 @@ header.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1p
 .status-inner{font-size:.78rem;font-variant-numeric:tabular-nums;color:var(--ink-dim)}
 .status-inner b{color:var(--cyan)}
 /* Fix pass 2: anchor scroll clearance + phone sticky height.
-   Desktop sticky chrome = tabs-inner (8+8 padding + 40px tab)
-   + status bar (7+7 padding + up to two 16px rows + gap)
-   ~= 106px, so anchored targets clear it at 140px. At
-   <=640px the status bar collapses to ONE horizontally
-   scrollable line (it wrapped to five lines inside the
-   sticky nav at 390px and covered content): sticky height
-   ~= 56 + 28 + borders ~= 85px, cleared at 104px. R35
-   recomputes both estimates from these rules. */
-[id]{scroll-margin-top:140px}
+   Rain-resume fix round (9 Dec live re-check, item 7a):
+   the old desktop estimate assumed ONE tab row, but the
+   8 tab labels total ~1330px against a 1140px inner
+   width, so tabs wrap to TWO rows at desktop widths and
+   the status spans wrap to two rows too: sticky chrome
+   ~= tabs (16 + 2*40 + 6 gap) + status (14 + 2*19 + 4)
+   + borders ~= 160px, which hid anchored first lines
+   behind the bar at the old 140px margin. Blocker-fix
+   round (Gemini audit 9 Dec, item 7a): margins are now
+   sized at each band's NARROWEST left-edge width with
+   +10% cross-OS label widths — desktop 901px: tabs 2
+   rows + status 3 rows, sticky ~= 182px, margin 204px;
+   <=900px at 641px: tabs 3 + status 4, sticky ~= 251px,
+   margin 272px; <=640px: status collapses to ONE
+   horizontally scrollable line and tabs scroll on one
+   line, sticky ~= 93px at the 44px touch floor, margin
+   116px. R35 recomputes the wrap-aware sticky height
+   at 901/641/390px from the shipped labels/CSS and
+   asserts margin >= sticky + 16px per band. */
+[id]{scroll-margin-top:204px}
+.lab-card,.ai-card{scroll-margin-top:204px}
+@media (max-width:900px){
+  [id]{scroll-margin-top:272px}
+  .lab-card,.ai-card{scroll-margin-top:272px}
+}
 @media (max-width:640px){
   .status-inner{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:6px 12px;gap:14px}
   .status-inner::-webkit-scrollbar{display:none}
   .status-inner>span{white-space:nowrap}
-  [id]{scroll-margin-top:104px}
-  .lab-card,.ai-card{scroll-margin-top:104px}
+  [id]{scroll-margin-top:116px}
+  .lab-card,.ai-card{scroll-margin-top:116px}
 }
 .live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--phosphor);margin-right:6px;vertical-align:middle;animation:mnPulse 3s ease-in-out infinite}
 @keyframes mnPulse{0%,100%{opacity:.55}50%{opacity:1}}
@@ -3280,7 +3295,11 @@ function revealAlpha(screenY, scanY){
    renders the correct frame with no accumulated state). */
 function rainColumn(c, nowMs, stageH){
   var seed = (c * 2654435761) % 1000 / 1000;
-  var speed = 10 + seed * 10; /* 10-20 px/s */
+  /* 30-54 px/s: visibly falling at normal viewing (the
+     9 Dec live re-check measured the old 10-20 px/s as
+     near-static over 2s pixel comparisons). R35 pins the
+     mean fall speed above a perceptible floor. */
+  var speed = 30 + seed * 24;
   var span = stageH + 180;
   var headY = ((nowMs / 1000) * speed + seed * 997) % span - 90;
   return { seed: seed, speed: speed, headY: headY };
@@ -3775,6 +3794,7 @@ function startReveal(){
   revealState = { active: true, t0: performance.now(), t: 0 };
   kickAtmo();
 }
+var atmoDrawErrors = 0;
 function atmoTick(){
   atmoRaf = null;
   var r = stageRect();
@@ -3796,8 +3816,30 @@ function atmoTick(){
       (performance.now() - revealState.t0) / 850, 0, 1);
     if (revealState.t >= 1){ finishReveal(); }
   }
-  draw();
-  kickAtmo();
+  /* The loop must survive a draw() exception, but never
+     spin on one (Gemini audit 9 Dec, blocker 3): atmoRaf
+     is cleared BEFORE try; a clean draw resets the
+     consecutive-error counter; the finally re-kick fires
+     ONLY when atmoShouldRun(...) is still true AND
+     fewer than 3 consecutive draw() errors have occurred
+     — a persistently throwing draw (e.g. lost canvas
+     context) stops after 3 frames instead of storming
+     at 60fps, and the zero-spin contract holds. The
+     exception still propagates as a page error. */
+  try {
+    draw();
+    atmoDrawErrors = 0;
+  } catch (e) {
+    atmoDrawErrors++;
+    throw e;
+  } finally {
+    var r2 = stageRect();
+    if (atmoDrawErrors < 3 && atmoShouldRun({
+      atmosphere: atmosphereOn, reducedMotion: reducedMotion,
+      hidden: document.hidden,
+      defer: drawDecision(r2.w, r2.h) === 'defer',
+      revealActive: revealState.active })) kickAtmo();
+  }
 }
 function kickAtmo(){
   if (atmoRaf !== null || !ctx) return;
@@ -5226,6 +5268,11 @@ function init(){
   document.addEventListener('visibilitychange', function(){
     if (!document.hidden){ scheduleDraw(); kickAtmo(); }
   });
+  /* bfcache restore (Gemini audit 9 Dec, blocker 3): a
+     mobile back/forward-cache restore fires pageshow
+     without visibilitychange — re-kick the atmosphere
+     loop so the rain resumes after restore too. */
+  window.addEventListener('pageshow', kickAtmo);
   /* Reveal is interruptible at 0ms: any tap or key finishes
      it so power users never wait (spec (f)1). */
   stage.addEventListener('pointerdown', finishReveal);
@@ -5242,12 +5289,18 @@ function init(){
       if (pendingLayout) loadLayout();
       else if (needsRedraw) scheduleDraw();
       else if (layout) scheduleDraw();
+      /* Rain-resume fix (9 Dec live re-check): the observer
+         return paths re-kick the atmosphere loop directly,
+         not only via draw()'s trailing kick — resume must
+         not depend on a single synchronous kick evaluated
+         at view-switch time. */
+      kickAtmo();
     }).observe(stage);
   }
   if (window.IntersectionObserver){
     new IntersectionObserver(function(entries){
       entries.forEach(function(en){
-        if (en.isIntersecting) scheduleDraw();
+        if (en.isIntersecting){ scheduleDraw(); kickAtmo(); }
       });
     }).observe(stage);
   }
@@ -5306,6 +5359,7 @@ if (document.readyState === 'loading'){
 "use strict";
 
 var PREFS_KEY = "mathnet_prefs_v1";
+var WOW_KEY = "mathnet-wow-dismissed";
 var PREFS_DEFAULTS = {
   theme: null,            /* null = follow system / head script */
   atmosphere: true,
@@ -5374,7 +5428,22 @@ if (typeof module !== "undefined" && module.exports) {
       var txt = window.localStorage.getItem(PREFS_KEY);
       if (txt) raw = JSON.parse(txt);
     } catch (e) { raw = null; }
+    /* Wow-dismissal hardening (9 Dec live re-check, item
+       5; Gemini audit blocker 3): decide mirror
+       precedence from the RAW parsed JSON BEFORE
+       sanitizePrefs fills defaults. Older-schema valid
+       JSON (e.g. {"theme":"dark"}) has no wowDismissed
+       key at all — hasOwnProperty distinguishes "key
+       absent" (mirror honoured) from an explicit
+       wowDismissed:false (prefs value stands). */
+    var rawHasWow = !!(raw && typeof raw === "object" &&
+      Object.prototype.hasOwnProperty.call(raw, "wowDismissed"));
     _prefsCache = sanitizePrefs(raw);
+    try {
+      if ((!rawHasWow || !_prefsCache.wowDismissed) &&
+          window.localStorage.getItem(WOW_KEY) === "1")
+        _prefsCache.wowDismissed = true;
+    } catch (e) { /* storage unavailable: prefs value stands */ }
     return _prefsCache;
   }
   function prefsWrite(next) {
@@ -5382,6 +5451,15 @@ if (typeof module !== "undefined" && module.exports) {
     try {
       window.localStorage.setItem(PREFS_KEY,
         JSON.stringify(_prefsCache));
+    } catch (e) { /* storage unavailable: run on cache */ }
+    /* The wow mirror write sits in its OWN try/catch
+       (Gemini audit blocker 3): a prefs-JSON write
+       failure must never prevent the mirror write. */
+    try {
+      if (_prefsCache.wowDismissed)
+        window.localStorage.setItem(WOW_KEY, "1");
+      else
+        window.localStorage.removeItem(WOW_KEY);
     } catch (e) { /* storage unavailable: run on cache */ }
     return _prefsCache;
   }
@@ -5406,10 +5484,14 @@ if (typeof module !== "undefined" && module.exports) {
     get: prefsRead,
     set: prefsSet,
     reset: function () {
-      try {
-        window.localStorage.removeItem(PREFS_KEY);
-        window.localStorage.removeItem("mathnet-theme");
-      } catch (e) { /* nothing stored: nothing to clear */ }
+      /* Each key cleared in its own try/catch so one
+         failing removal cannot strand the wow mirror. */
+      try { window.localStorage.removeItem(PREFS_KEY); }
+      catch (e) { /* nothing stored: nothing to clear */ }
+      try { window.localStorage.removeItem("mathnet-theme"); }
+      catch (e) { /* nothing stored: nothing to clear */ }
+      try { window.localStorage.removeItem(WOW_KEY); }
+      catch (e) { /* nothing stored: nothing to clear */ }
       _prefsCache = sanitizePrefs(null);
       return _prefsCache;
     },
@@ -7128,6 +7210,10 @@ function showView(name){
   if (name === "universe" && window.MathnetGraph){
     MathnetGraph.scheduleDraw();
     if (MathnetGraph.kickAtmo) MathnetGraph.kickAtmo();
+    requestAnimationFrame(function(){
+      if (window.MathnetGraph && MathnetGraph.kickAtmo)
+        MathnetGraph.kickAtmo();
+    });
   }
   if (name!=="detail") { if (backFromDetail) { backFromDetail = false; window.scrollTo({top:detailReturnScroll}); } else { window.scrollTo({top:0}); } }
 }

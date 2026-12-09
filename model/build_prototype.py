@@ -2032,7 +2032,6 @@ patch_once("  #edge-info .ei-rel,#edge-info .ei-src{color:var(--ink-dim);font-si
            "    .edge-label{font-size:13px}\n"
            "    .graph-stage{touch-action:pan-y}\n"
            "    .graph-stage.graph-moving{touch-action:none}\n"
-           "    .node{touch-action:none}\n"
            "  }",
            "C18-CSS")
 # Narrow-width view defaults + pure pinch/point helpers, replacing
@@ -2593,11 +2592,20 @@ patch_once("  if (name!==\"detail\") { if (backFromDetail) { backFromDetail = fa
 # atmosphere loop (the observers also fire, but the live
 # check asked for the explicit kick so rain/pulses resume
 # deterministically on tab return, not observer-timing luck).
+# Rain-resume fix (9 Dec live re-check): the synchronous
+# kick can be evaluated before the stage has layout size
+# (defer) and then nothing retries until an observer
+# happens to fire — add a next-frame retry so resume is
+# independent of kick-vs-layout and observer timing.
 patch_once("  if (name!==\"detail\") setHash('#view=' + name);",
            "  if (name!==\"detail\") setHash('#view=' + name);\n"
            "  if (name === \"universe\" && window.MathnetGraph){\n"
            "    MathnetGraph.scheduleDraw();\n"
            "    if (MathnetGraph.kickAtmo) MathnetGraph.kickAtmo();\n"
+           "    requestAnimationFrame(function(){\n"
+           "      if (window.MathnetGraph && MathnetGraph.kickAtmo)\n"
+           "        MathnetGraph.kickAtmo();\n"
+           "    });\n"
            "  }",
            "C24F2-SHOWVIEW-KICK")
 patch_once("  showView('detail');\n  window.scrollTo({top:0});",

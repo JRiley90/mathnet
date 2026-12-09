@@ -18,6 +18,7 @@
 "use strict";
 
 var PREFS_KEY = "mathnet_prefs_v1";
+var WOW_KEY = "mathnet-wow-dismissed";
 var PREFS_DEFAULTS = {
   theme: null,            /* null = follow system / head script */
   atmosphere: true,
@@ -86,7 +87,22 @@ if (typeof module !== "undefined" && module.exports) {
       var txt = window.localStorage.getItem(PREFS_KEY);
       if (txt) raw = JSON.parse(txt);
     } catch (e) { raw = null; }
+    /* Wow-dismissal hardening (9 Dec live re-check, item
+       5; Gemini audit blocker 3): decide mirror
+       precedence from the RAW parsed JSON BEFORE
+       sanitizePrefs fills defaults. Older-schema valid
+       JSON (e.g. {"theme":"dark"}) has no wowDismissed
+       key at all — hasOwnProperty distinguishes "key
+       absent" (mirror honoured) from an explicit
+       wowDismissed:false (prefs value stands). */
+    var rawHasWow = !!(raw && typeof raw === "object" &&
+      Object.prototype.hasOwnProperty.call(raw, "wowDismissed"));
     _prefsCache = sanitizePrefs(raw);
+    try {
+      if ((!rawHasWow || !_prefsCache.wowDismissed) &&
+          window.localStorage.getItem(WOW_KEY) === "1")
+        _prefsCache.wowDismissed = true;
+    } catch (e) { /* storage unavailable: prefs value stands */ }
     return _prefsCache;
   }
   function prefsWrite(next) {
@@ -94,6 +110,15 @@ if (typeof module !== "undefined" && module.exports) {
     try {
       window.localStorage.setItem(PREFS_KEY,
         JSON.stringify(_prefsCache));
+    } catch (e) { /* storage unavailable: run on cache */ }
+    /* The wow mirror write sits in its OWN try/catch
+       (Gemini audit blocker 3): a prefs-JSON write
+       failure must never prevent the mirror write. */
+    try {
+      if (_prefsCache.wowDismissed)
+        window.localStorage.setItem(WOW_KEY, "1");
+      else
+        window.localStorage.removeItem(WOW_KEY);
     } catch (e) { /* storage unavailable: run on cache */ }
     return _prefsCache;
   }
@@ -118,10 +143,14 @@ if (typeof module !== "undefined" && module.exports) {
     get: prefsRead,
     set: prefsSet,
     reset: function () {
-      try {
-        window.localStorage.removeItem(PREFS_KEY);
-        window.localStorage.removeItem("mathnet-theme");
-      } catch (e) { /* nothing stored: nothing to clear */ }
+      /* Each key cleared in its own try/catch so one
+         failing removal cannot strand the wow mirror. */
+      try { window.localStorage.removeItem(PREFS_KEY); }
+      catch (e) { /* nothing stored: nothing to clear */ }
+      try { window.localStorage.removeItem("mathnet-theme"); }
+      catch (e) { /* nothing stored: nothing to clear */ }
+      try { window.localStorage.removeItem(WOW_KEY); }
+      catch (e) { /* nothing stored: nothing to clear */ }
       _prefsCache = sanitizePrefs(null);
       return _prefsCache;
     },

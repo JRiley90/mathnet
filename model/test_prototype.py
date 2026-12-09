@@ -4424,7 +4424,10 @@ try:
             "if(G.revealAlpha(100,200)!==1||G.revealAlpha(300,200)!==0.15)"
             "fails.push('reveal alpha');"
             "const rc=G.rainColumn(3,5000,800);"
-            "if(rc.speed<10||rc.speed>20)fails.push('rain speed');"
+            # Rain-resume fix (9 Dec live re-check): fall
+            # speed band raised to the perceptible range;
+            # the old 10-20px/s pin shipped near-static rain.
+            "if(rc.speed<30||rc.speed>54)fails.push('rain speed');"
             "const sp=P.sanitizePrefs({defaultLevel:9,"
             "visitedIds:['a','a',7,'b'],collapsedFields:'x',"
             "theme:'blue'});"
@@ -4628,6 +4631,15 @@ try:
         r35_detail.append("Move graph toggle button absent")
     if "function scrollIntent(dx, dy){" not in html:
         r35_detail.append("scrollIntent guard absent")
+    # Rain-resume fix (9 Dec live re-check, item 7b): the
+    # dead SVG-era .node{touch-action:none} rule must stay
+    # gone — touch capture exists only behind Move mode;
+    # canvas-drawn nodes ride the stage pan-y + scrollIntent
+    # path (harness zoomed-escape check executes it).
+    if ".node{touch-action:none}" in html:
+        r35_detail.append(
+            ".node touch-action:none present "
+            "(on-node scroll capture risk)")
     if 'if (name === "universe" && window.MathnetGraph)' \
             not in html or "MathnetGraph.kickAtmo()" not in html:
         r35_detail.append(
@@ -4649,12 +4661,19 @@ try:
         r35_detail.append(
             f"scroll-margin-top below sticky bar height: "
             f"{_margins35}")
-    # Sticky-height assertion at 390px, recomputed from the
-    # shipped CSS: tabs-inner padding + tab min-height +
-    # collapsed one-line status (padding + one text line at
-    # 1.5x the status font-size) + borders must sit below
-    # the <=640px [id] scroll-margin-top, and the desktop
-    # margin must clear tabs + two status rows.
+    # Sticky-height assertion, WRAP-AWARE BAND-EDGE
+    # recompute (9 Dec live re-check item 7a; Gemini
+    # audit blocker 2 / gate G17b): row counts are
+    # estimated from the shipped label text at the
+    # NARROWEST left-edge width of each CSS media band
+    # (901px desktop, 641px mid, 390px phone) with a
+    # +10% cross-OS label-width factor and
+    # max(tab_min, 44px) at <=640px, and each band's
+    # [id] scroll-margin must clear the worst-case
+    # sticky chrome with >=16px headroom. Sampling a
+    # band interior (1280/700px) missed the 901px
+    # 3-status-row and 641px 4-status-row wraps that
+    # clipped anchored first lines at 176/248px.
     def _css_num35(pat, cast=float):
         _mm = re.search(pat, html)
         return cast(_mm.group(1)) if _mm else None
@@ -4667,39 +4686,93 @@ try:
         r"\.status-inner\{flex-wrap:nowrap[^}]*padding:(\d+)px")
     _st_pad_d35 = _css_num35(
         r"\.status-inner\{max-width:1180px[^}]*padding:(\d+)px")
+    # Phone margin must be read from inside the
+    # @media (max-width:640px) block: an unanchored
+    # [id]...lab-card search matches the DESKTOP rule
+    # first and silently leaves the phone band unchecked
+    # (caught by the R35-36 old-margin sabotage, which
+    # must fail all three bands).
     _marg_m35 = _css_num35(
-        r"\[id\]\{scroll-margin-top:(\d+)px\}\s*"
-        r"\.lab-card", int)
+        r"@media \(max-width:640px\)\{[^@]*?"
+        r"\[id\]\{scroll-margin-top:(\d+)px\}", int)
     _marg_d35 = _css_num35(
         r"\[id\]\{scroll-margin-top:(\d+)px\}", int)
+    _marg_mid35 = _css_num35(
+        r"@media \(max-width:900px\)\{\s*"
+        r"\[id\]\{scroll-margin-top:(\d+)px\}", int)
+    _tab_labels35 = re.findall(
+        r'class="tab"[^>]*>([^<]+)</button>', html)
+    _status_spans35 = re.findall(
+        r'<div class="status-inner">(.*?)</div></div>',
+        html, re.S)
+    _status_text35 = re.sub(
+        r"<[^>]+>", " ", _status_spans35[0]) \
+        if _status_spans35 else ""
     if None in (_tab_min35, _tabs_pad35, _st_font35,
-                _st_pad_m35, _st_pad_d35, _marg_m35, _marg_d35):
+                _st_pad_m35, _st_pad_d35, _marg_m35, _marg_d35,
+                _marg_mid35) or len(_tab_labels35) != 8 \
+            or not _status_text35.strip():
         r35_detail.append(
             "sticky-height inputs unparseable: "
             f"tab={_tab_min35} tabsPad={_tabs_pad35} "
             f"stFont={_st_font35} stPadM={_st_pad_m35} "
             f"stPadD={_st_pad_d35} margM={_marg_m35} "
-            f"margD={_marg_d35}")
+            f"margD={_marg_d35} margMid={_marg_mid35} "
+            f"tabLabels={len(_tab_labels35)}")
     else:
-        _tabs_h35 = _tab_min35 * 16 + 2 * _tabs_pad35
+        import math as _math35
+        _tab_h35 = _tab_min35 * 16
         _line35 = _st_font35 * 16 * 1.5
-        _sticky_m35 = _tabs_h35 + 2 * _st_pad_m35 + _line35 + 2
-        _sticky_d35 = _tabs_h35 + 2 * _st_pad_d35 + \
-            2 * _line35 + 4 + 2
+        # Width estimates (conservative): tab label char
+        # ~7.6px at .92rem + 28px padding + 2px border,
+        # 6px flex gap; status mono uppercase char ~8.4px
+        # at .78rem + letter-spacing, 18px gaps, 6 spans.
+        # +10% cross-OS factor: Windows/macOS font metrics
+        # render the same labels wider than the Linux
+        # estimate (G17b).
+        _tabs_w35 = (sum(len(_t) * 7.6 + 30
+                         for _t in _tab_labels35) + 6 * 7) * 1.10
+        _status_w35 = (len(_status_text35) * 8.4 + 18 * 5) * 1.10
+        def _sticky35(viewport):
+            _inner = min(viewport, 1180) - 40
+            _trows = max(1, _math35.ceil(_tabs_w35 / _inner))
+            _srows = max(1, _math35.ceil(_status_w35 / _inner))
+            _tabs_h = 2 * _tabs_pad35 + _trows * _tab_h35 \
+                + (_trows - 1) * 6
+            _st_h = 2 * _st_pad_d35 + _srows * _line35 \
+                + (_srows - 1) * 4
+            return _tabs_h + _st_h + 2, _trows, _srows
+        # Narrowest left-edge width of each media band:
+        # desktop >900px at 901px, mid <=900px at 641px,
+        # phone <=640px at 390px (44px touch floor).
+        _sticky_d35, _tr_d35, _sr_d35 = _sticky35(901)
+        _sticky_mid35, _tr_m35, _sr_m35 = _sticky35(641)
+        _sticky_m35 = (max(_tab_h35, 44) + 2 * _tabs_pad35) \
+            + 2 * _st_pad_m35 + _line35 + 2
         if ".status-inner>span{white-space:nowrap}" not in html \
                 or "overflow-x:auto;scrollbar-width:none" \
                 not in html:
             r35_detail.append(
                 "status one-line collapse rules absent "
                 "(status would wrap inside sticky nav)")
-        if _marg_m35 <= _sticky_m35:
+        if _marg_m35 < _sticky_m35 + 16:
             r35_detail.append(
                 f"390px scroll-margin {_marg_m35}px does not "
-                f"clear sticky chrome ~{_sticky_m35:.0f}px")
-        if _marg_d35 <= _sticky_d35:
+                f"clear sticky chrome ~{_sticky_m35:.0f}px "
+                f"with 16px headroom")
+        if _marg_d35 < _sticky_d35 + 16:
             r35_detail.append(
-                f"desktop scroll-margin {_marg_d35}px does "
-                f"not clear sticky chrome ~{_sticky_d35:.0f}px")
+                f"desktop(901px) scroll-margin {_marg_d35}px "
+                f"does not clear wrap-aware sticky chrome "
+                f"~{_sticky_d35:.0f}px (tab rows {_tr_d35}, "
+                f"status rows {_sr_d35}) with 16px headroom")
+        if _marg_mid35 < _sticky_mid35 + 16:
+            r35_detail.append(
+                f"mid-width(641px) scroll-margin "
+                f"{_marg_mid35}px does not clear wrap-aware "
+                f"sticky chrome ~{_sticky_mid35:.0f}px "
+                f"(tab rows {_tr_m35}, status rows "
+                f"{_sr_m35}) with 16px headroom")
     # Rain perceptibility — CAPTURE-BASED GATE (fix pass 3,
     # RSI-12 redesign). Fix pass 2's gate verified a proxy
     # (composited luminance ratio 1.09:1 + alpha band
@@ -4782,10 +4855,16 @@ try:
                 "  createRadialGradient: function(x0,y0,r0,x1,y1,r1){\n"
                 "    var stops=[]; return { _stops: stops, _g: [x0,y0,r0,x1,y1,r1],\n"
                 "      addColorStop: function(o,c){ stops.push([o,c]); } }; } };\n"
-                "var out = { themes: CANVAS_THEME, frames: {} };\n"
+                "var out = { themes: CANVAS_THEME, frames: {}, disp: {} };\n"
                 "['light','dark'].forEach(function(name){\n"
                 "  var ct = CANVAS_THEME[name];\n"
                 "  var th = { name: name, ct: ct, bg: ct.bg };\n"
+                "  out.disp[name] = [2000, 4000].map(function(now){\n"
+                "    calls = []; _vignetteCache = { key: '', grad: null };\n"
+                "    paintStep0({ w: 390, h: 480 }, th, now);\n"
+                "    return calls.filter(function(c){ return c.t === 'text' && c.fs === ct.rainHead; })\n"
+                "      .map(function(c){ return { x: c.x, y: c.y }; });\n"
+                "  });\n"
                 "  out.frames[name] = [1200, 4200, 9100].map(function(now){\n"
                 "    calls = []; _vignetteCache = { key: '', grad: null };\n"
                 "    paintStep0({ w: 390, h: 480 }, th, now);\n"
@@ -4967,6 +5046,57 @@ try:
                     if _missing_bm35:
                         r35_detail.append(
                             f"rain capture gate: missing bitmaps for {_missing_bm35}")
+                    # Rendered-displacement gate (Gemini
+                    # audit blocker 3 / G17a): assert the
+                    # EXECUTED paintStep0 moves head glyphs
+                    # DOWN >=40px over 2000ms — the
+                    # acceptance property live run 2 failed
+                    # ("best downward shift 0px"). Pure
+                    # rainColumn speed alone is a proxy: an
+                    # ms/s or DPR scaling bug inside
+                    # paintStep0 would pass it while the
+                    # rendered rain barely moves. Heads are
+                    # matched per column x between the
+                    # t=2000ms and t=4000ms recorded frames;
+                    # span wrap (480+180) is unwrapped.
+                    for _tname35 in ("light", "dark"):
+                        _disp35 = _cap35.get("disp", {}).get(
+                            _tname35) or []
+                        if len(_disp35) != 2:
+                            r35_detail.append(
+                                f"{_tname35} rain displacement "
+                                "gate: disp frames missing")
+                            continue
+                        _heads35 = []
+                        for _fr35 in _disp35:
+                            _byx35 = {}
+                            for _c35 in _fr35:
+                                _byx35[round(_c35["x"], 1)] = \
+                                    _c35["y"]
+                            _heads35.append(_byx35)
+                        _deltas35 = []
+                        for _x35, _y035 in _heads35[0].items():
+                            if _x35 not in _heads35[1]:
+                                continue
+                            _d35 = _heads35[1][_x35] - _y035
+                            if _d35 < 0:
+                                _d35 += 480 + 180
+                            _deltas35.append(_d35)
+                        if len(_deltas35) < 6:
+                            r35_detail.append(
+                                f"{_tname35} rain displacement "
+                                f"gate: only {len(_deltas35)} "
+                                "columns measurable (<6)")
+                            continue
+                        _deltas35.sort()
+                        _med35 = _deltas35[len(_deltas35) // 2]
+                        if _med35 < 40:
+                            r35_detail.append(
+                                f"{_tname35} rain rendered "
+                                f"displacement deltaY "
+                                f"{_med35:.0f}px over 2000ms "
+                                f"< 40px floor (columns "
+                                f"{[round(_d) for _d in _deltas35]})")
                     for _tname35 in ("light", "dark"):
                         _ct = _cap35["themes"][_tname35]
                         _bg = _hex35(_ct["bg"])

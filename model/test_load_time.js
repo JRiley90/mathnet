@@ -1217,6 +1217,126 @@ async function main() {
       page.drawCalls() > drawsHidden && page.pendingRaf() > 0,
       `draws hidden=${drawsHidden} after show=${page.drawCalls()} pendingRaf=${page.pendingRaf()}`);
   }
+  // Rain-resume fix (9 Dec live re-check, item 3): motion
+  // must SUSTAIN after a tab return under adverse
+  // orderings, not merely draw once. Ordering modelled:
+  // Universe tab clicked while the stage rect is still
+  // 0-size (synchronous kick evaluated pre-layout), rect
+  // restored afterwards, and NO observer delivery — only
+  // the next-frame kick retry can restart the loop.
+  // Sustained motion = draw calls keep growing across
+  // two consecutive 30-frame windows with a live rAF.
+  {
+    if (exploreTab) exploreTab.click();
+    if (stage) stage._rect = { width: 0, height: 0, left: 0, top: 0, right: 0, bottom: 0, x: 0, y: 0 };
+    page.fireObservers();
+    page.pumpFrames(10);
+    const zeroSpin = page.pendingRaf() === 0;
+    if (universeTab) universeTab.click();
+    if (stage) stage._rect = { width: 1000, height: 600, left: 0, top: 0, right: 1000, bottom: 600, x: 0, y: 0 };
+    page.pumpFrames(30);
+    const callsWinA = page.drawCalls();
+    const rafWinA = page.pendingRaf();
+    page.pumpFrames(30);
+    const callsWinB = page.drawCalls();
+    const rafWinB = page.pendingRaf();
+    check("rain-motion-resumes-after-tab-return",
+      zeroSpin && callsWinB > callsWinA && rafWinA > 0 && rafWinB > 0,
+      `zeroSpin=${zeroSpin} callsA=${callsWinA} callsB=${callsWinB} rafA=${rafWinA} rafB=${rafWinB}`);
+  }
+  // Rain fall speed must be perceptible (9 Dec live
+  // re-check run 2: old 10-20px/s measured near-static).
+  // Pure rainColumn: mean descent over 1s across the 16
+  // columns (mod span) must clear 24px/s, slowest column
+  // 20px/s.
+  {
+    const rc = sandbox.MathnetGraph && sandbox.MathnetGraph.pure &&
+      sandbox.MathnetGraph.pure.rainColumn;
+    let speedOk = false, speedDetail = "rainColumn missing";
+    if (rc) {
+      const span = 480 + 180;
+      const speeds = [];
+      for (let c = 0; c < 16; c++) {
+        const y0 = rc(c, 100000, 480).headY;
+        const y1 = rc(c, 101000, 480).headY;
+        speeds.push(((y1 - y0) % span + span) % span);
+      }
+      const mean = speeds.reduce((a, b) => a + b, 0) / speeds.length;
+      const min = Math.min(...speeds);
+      speedOk = mean >= 24 && min >= 20;
+      speedDetail = `mean=${mean.toFixed(1)}px/s min=${min.toFixed(1)}px/s`;
+    }
+    check("rain-fall-speed-perceptible", speedOk, speedDetail);
+  }
+  // Gemini audit blocker 3 (RSI-21 proxies): execute the
+  // recovery branches the tab-return ordering does not —
+  // (a) ResizeObserver/IntersectionObserver return-path
+  // kick with NO tab click, (b) pageshow (bfcache) kick,
+  // (c) atmoTick draw-error recovery + 3-error storm cap.
+  {
+    if (exploreTab) exploreTab.click();
+    if (stage) stage._rect = { width: 0, height: 0, left: 0, top: 0, right: 0, bottom: 0, x: 0, y: 0 };
+    page.fireObservers();
+    page.pumpFrames(10);
+    const zeroSpinObs = page.pendingRaf() === 0;
+    const drawsObs0 = page.drawCalls();
+    if (stage) stage._rect = { width: 1000, height: 600, left: 0, top: 0, right: 1000, bottom: 600, x: 0, y: 0 };
+    page.fireObservers(); // observer return path ONLY — no tab click
+    page.pumpFrames(30);
+    check("rain-resumes-on-observer-return",
+      zeroSpinObs && page.drawCalls() > drawsObs0 && page.pendingRaf() > 0,
+      `zeroSpin=${zeroSpinObs} draws ${drawsObs0}->${page.drawCalls()} pendingRaf=${page.pendingRaf()}`);
+  }
+  {
+    if (exploreTab) exploreTab.click();
+    if (stage) stage._rect = { width: 0, height: 0, left: 0, top: 0, right: 0, bottom: 0, x: 0, y: 0 };
+    page.fireObservers();
+    page.pumpFrames(10);
+    const zeroSpinPs = page.pendingRaf() === 0;
+    const drawsPs0 = page.drawCalls();
+    if (stage) stage._rect = { width: 1000, height: 600, left: 0, top: 0, right: 1000, bottom: 600, x: 0, y: 0 };
+    page.fireWindow("pageshow"); // bfcache restore ONLY — no observers, no tab click
+    page.pumpFrames(30);
+    check("rain-resumes-on-pageshow",
+      zeroSpinPs && page.drawCalls() > drawsPs0 && page.pendingRaf() > 0,
+      `zeroSpin=${zeroSpinPs} draws ${drawsPs0}->${page.drawCalls()} pendingRaf=${page.pendingRaf()}`);
+    if (universeTab) universeTab.click();
+    page.pumpFrames(5);
+  }
+  {
+    const cv = stage ? stage.querySelector("canvas") : null;
+    const ctx2d = cv ? cv.getContext("2d") : null;
+    let recOk = false, recDetail = "canvas ctx missing";
+    let capOk = false, capDetail = "canvas ctx missing";
+    if (ctx2d) {
+      const origFillText = ctx2d.fillText;
+      // One transient draw() throw: loop must recover.
+      let throwsLeft = 1;
+      ctx2d.fillText = function (...a) {
+        if (throwsLeft-- > 0) throw new Error("injected draw fault");
+        return origFillText.apply(this, a);
+      };
+      const errRec0 = page.pageerrors.length;
+      const drawsRec0 = page.drawCalls();
+      page.pumpFrames(15);
+      recOk = page.pageerrors.length > errRec0 &&
+        page.drawCalls() > drawsRec0 && page.pendingRaf() > 0;
+      recDetail = `errors +${page.pageerrors.length - errRec0} draws ${drawsRec0}->${page.drawCalls()} pendingRaf=${page.pendingRaf()}`;
+      // Persistent draw() throw: storm cap stops the loop
+      // after 3 consecutive errors (no 60fps exception storm).
+      ctx2d.fillText = function () { throw new Error("injected draw fault"); };
+      const errCap0 = page.pageerrors.length;
+      page.pumpFrames(12);
+      const errDelta = page.pageerrors.length - errCap0;
+      capOk = page.pendingRaf() === 0 && errDelta >= 1 && errDelta <= 5;
+      capDetail = `rAF errors +${errDelta} over 12 frames pendingRaf=${page.pendingRaf()}`;
+      ctx2d.fillText = origFillText;
+      page.fireWindow("pageshow"); // revive for later checks
+      page.pumpFrames(10);
+    }
+    check("atmo-recovers-after-one-draw-error", recOk, recDetail);
+    check("atmo-storm-cap-stops-after-3-errors", capOk, capDetail);
+  }
   // Frame cost with the atmosphere running.
   const frameT0 = Date.now();
   page.pumpFrames(60);
@@ -1343,6 +1463,66 @@ async function main() {
     page2.pageerrors.length === 0 && !!strip2 && strip2.hidden === true &&
     !!cards2 && cards2.querySelectorAll(".card").length === EXPECTED,
     `errors=${page2.pageerrors.slice(0, 2).join(" | ")} strip.hidden=${strip2 && strip2.hidden} cards=${cards2 ? cards2.querySelectorAll(".card").length : "missing"}`);
+  // Wow-dismissal hardening (9 Dec live re-check, item
+  // 5): dismissal must survive a corrupt/older prefs
+  // JSON via the dedicated mirror key, and the dismiss
+  // write must set that mirror key.
+  check("wow-dismiss-mirror-key",
+    storage.get("mathnet-wow-dismissed") === "1",
+    `mirror=${storage.get("mathnet-wow-dismissed")}`);
+  {
+    const corrupt = new Map(storage);
+    corrupt.set("mathnet_prefs_v1", "{corrupt-json");
+    const pageW = loadPage(corrupt);
+    await new Promise(r => setImmediate(r));
+    const strip3 = pageW.doc.getElementById("wow-strip");
+    check("wow-dismissal-survives-corrupt-prefs",
+      pageW.pageerrors.length === 0 && !!strip3 && strip3.hidden === true,
+      `errors=${pageW.pageerrors.slice(0, 2).join(" | ")} strip.hidden=${strip3 && strip3.hidden}`);
+  }
+  // Gemini audit blocker 3: older-schema VALID JSON with
+  // no wowDismissed key ({"theme":"dark"}) — the mirror
+  // key must be honoured via the raw hasOwnProperty
+  // check, and without the mirror the strip must show
+  // (proving the mirror, not the theme, hides it).
+  {
+    const older = new Map(storage);
+    older.set("mathnet_prefs_v1", '{"theme":"dark"}');
+    // Snapshot the no-mirror variant BEFORE loading the
+    // mirror page: that load rewrites the prefs JSON in
+    // its map (reveal completion persists seenReveal),
+    // which would smuggle wowDismissed:true across.
+    const olderNoMirror = new Map(older);
+    olderNoMirror.delete("mathnet-wow-dismissed");
+    const pageO = loadPage(older);
+    await new Promise(r => setImmediate(r));
+    const stripO = pageO.doc.getElementById("wow-strip");
+    const pageO2 = loadPage(olderNoMirror);
+    await new Promise(r => setImmediate(r));
+    const stripO2 = pageO2.doc.getElementById("wow-strip");
+    check("wow-dismissal-survives-older-schema-prefs",
+      pageO.pageerrors.length === 0 && !!stripO && stripO.hidden === true &&
+      pageO2.pageerrors.length === 0 && !!stripO2 && stripO2.hidden === false,
+      `withMirror strip.hidden=${stripO && stripO.hidden} errors=${pageO.pageerrors.slice(0, 2).join(" | ")}; noMirror strip.hidden=${stripO2 && stripO2.hidden} errors=${pageO2.pageerrors.slice(0, 2).join(" | ")}`);
+  }
+  // Gemini audit blocker 3: resetPrefs() must clear the
+  // mathnet-wow-dismissed mirror so the strip reappears
+  // on the next load (spec (e)6 clean clearance).
+  {
+    const rst = new Map(storage);
+    const pageR = loadPage(rst);
+    await new Promise(r => setImmediate(r));
+    pageR.sandbox.MathnetPrefs.reset();
+    const cleared = !rst.has("mathnet-wow-dismissed") &&
+      !rst.has("mathnet_prefs_v1");
+    const pageR2 = loadPage(rst);
+    await new Promise(r => setImmediate(r));
+    const stripR = pageR2.doc.getElementById("wow-strip");
+    check("reset-prefs-clears-wow-mirror",
+      cleared && pageR2.pageerrors.length === 0 &&
+      !!stripR && stripR.hidden === false,
+      `cleared=${cleared} mirror=${rst.get("mathnet-wow-dismissed")} strip.hidden=${stripR && stripR.hidden} errors=${pageR2.pageerrors.slice(0, 2).join(" | ")}`);
+  }
 
   /* ---- Phase D: deep links ---- */
   async function deepLink(hash, wantView, wantText) {
@@ -1425,8 +1605,13 @@ async function main() {
     page3.pageerrors.length === 0,
     `ok=${page3.sandbox.MATHNET_BOOT_OK} banner=${banner3 ? JSON.stringify(banner3.textContent.slice(0, 90)) : "missing"} errors=${page3.pageerrors.slice(0, 2).join(" | ")}`);
 
-  check("no-pageerrors-throughout", page.pageerrors.length === 0,
-    page.pageerrors.slice(0, 3).join(" | "));
+  // The atmo error-injection checks above deliberately
+  // throw inside draw(); those exact injected faults are
+  // the only pageerrors allowed — anything else fails.
+  const unexpectedErrors = page.pageerrors.filter(
+    e => !e.includes("injected draw fault"));
+  check("no-pageerrors-throughout", unexpectedErrors.length === 0,
+    unexpectedErrors.slice(0, 3).join(" | "));
 
   console.log("PERF " + JSON.stringify(perf));
   console.log(`R35 load-time: ${pass} pass, ${fail} fail`);

@@ -747,7 +747,11 @@ function revealAlpha(screenY, scanY){
    renders the correct frame with no accumulated state). */
 function rainColumn(c, nowMs, stageH){
   var seed = (c * 2654435761) % 1000 / 1000;
-  var speed = 10 + seed * 10; /* 10-20 px/s */
+  /* 30-54 px/s: visibly falling at normal viewing (the
+     9 Dec live re-check measured the old 10-20 px/s as
+     near-static over 2s pixel comparisons). R35 pins the
+     mean fall speed above a perceptible floor. */
+  var speed = 30 + seed * 24;
   var span = stageH + 180;
   var headY = ((nowMs / 1000) * speed + seed * 997) % span - 90;
   return { seed: seed, speed: speed, headY: headY };
@@ -1242,6 +1246,7 @@ function startReveal(){
   revealState = { active: true, t0: performance.now(), t: 0 };
   kickAtmo();
 }
+var atmoDrawErrors = 0;
 function atmoTick(){
   atmoRaf = null;
   var r = stageRect();
@@ -1263,8 +1268,30 @@ function atmoTick(){
       (performance.now() - revealState.t0) / 850, 0, 1);
     if (revealState.t >= 1){ finishReveal(); }
   }
-  draw();
-  kickAtmo();
+  /* The loop must survive a draw() exception, but never
+     spin on one (Gemini audit 9 Dec, blocker 3): atmoRaf
+     is cleared BEFORE try; a clean draw resets the
+     consecutive-error counter; the finally re-kick fires
+     ONLY when atmoShouldRun(...) is still true AND
+     fewer than 3 consecutive draw() errors have occurred
+     — a persistently throwing draw (e.g. lost canvas
+     context) stops after 3 frames instead of storming
+     at 60fps, and the zero-spin contract holds. The
+     exception still propagates as a page error. */
+  try {
+    draw();
+    atmoDrawErrors = 0;
+  } catch (e) {
+    atmoDrawErrors++;
+    throw e;
+  } finally {
+    var r2 = stageRect();
+    if (atmoDrawErrors < 3 && atmoShouldRun({
+      atmosphere: atmosphereOn, reducedMotion: reducedMotion,
+      hidden: document.hidden,
+      defer: drawDecision(r2.w, r2.h) === 'defer',
+      revealActive: revealState.active })) kickAtmo();
+  }
 }
 function kickAtmo(){
   if (atmoRaf !== null || !ctx) return;
@@ -2693,6 +2720,11 @@ function init(){
   document.addEventListener('visibilitychange', function(){
     if (!document.hidden){ scheduleDraw(); kickAtmo(); }
   });
+  /* bfcache restore (Gemini audit 9 Dec, blocker 3): a
+     mobile back/forward-cache restore fires pageshow
+     without visibilitychange — re-kick the atmosphere
+     loop so the rain resumes after restore too. */
+  window.addEventListener('pageshow', kickAtmo);
   /* Reveal is interruptible at 0ms: any tap or key finishes
      it so power users never wait (spec (f)1). */
   stage.addEventListener('pointerdown', finishReveal);
@@ -2709,12 +2741,18 @@ function init(){
       if (pendingLayout) loadLayout();
       else if (needsRedraw) scheduleDraw();
       else if (layout) scheduleDraw();
+      /* Rain-resume fix (9 Dec live re-check): the observer
+         return paths re-kick the atmosphere loop directly,
+         not only via draw()'s trailing kick — resume must
+         not depend on a single synchronous kick evaluated
+         at view-switch time. */
+      kickAtmo();
     }).observe(stage);
   }
   if (window.IntersectionObserver){
     new IntersectionObserver(function(entries){
       entries.forEach(function(en){
-        if (en.isIntersecting) scheduleDraw();
+        if (en.isIntersecting){ scheduleDraw(); kickAtmo(); }
       });
     }).observe(stage);
   }
