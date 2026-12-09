@@ -1201,6 +1201,22 @@ async function main() {
   check("atmosphere-resumes",
     page.drawCalls() > drawsWhenDeferred && page.pendingRaf() > 0,
     `draws deferred=${drawsWhenDeferred} after return=${page.drawCalls()} pendingRaf=${page.pendingRaf()}`);
+  // Fix pass 3 (RSI-11 recorded-interaction evidence):
+  // rain must resume after a visibility hide/show cycle
+  // (document.hidden true -> false + visibilitychange),
+  // not only after tab switches.
+  {
+    doc.hidden = true;
+    page.fire(doc, "visibilitychange");
+    page.pumpFrames(10);
+    const drawsHidden = page.drawCalls();
+    doc.hidden = false;
+    page.fire(doc, "visibilitychange");
+    page.pumpFrames(15);
+    check("rain-resumes-after-visibility",
+      page.drawCalls() > drawsHidden && page.pendingRaf() > 0,
+      `draws hidden=${drawsHidden} after show=${page.drawCalls()} pendingRaf=${page.pendingRaf()}`);
+  }
   // Frame cost with the atmosphere running.
   const frameT0 = Date.now();
   page.pumpFrames(60);
