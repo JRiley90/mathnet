@@ -4700,17 +4700,486 @@ try:
             r35_detail.append(
                 f"desktop scroll-margin {_marg_d35}px does "
                 f"not clear sticky chrome ~{_sticky_d35:.0f}px")
-    # Light-mode rain must be perceptible (fix pass 2: the
-    # 0.035 alpha was barely visible at the live check) yet
-    # stay atmosphere — labels carry halos, so the bound is
-    # visibility, not text contrast.
-    _rain35 = re.search(
-        r'light:\s*\{[^}]*rainGlyph:\s*"rgba\(14,111,69,'
-        r'([\d.]+)\)"', html, re.S)
-    if not _rain35 or not (0.055 <= float(_rain35.group(1)) <= 0.09):
+    # Rain perceptibility — CAPTURE-BASED GATE (fix pass 3,
+    # RSI-12 redesign). Fix pass 2's gate verified a proxy
+    # (composited luminance ratio 1.09:1 + alpha band
+    # [0.055, 0.09]) and the live capture still showed no
+    # discernible symbols at alpha 0.06/0.10. This gate
+    # verifies the acceptance property itself: it executes
+    # the shipped paintStep0 (extracted verbatim from the
+    # shipped HTML) in Node with a recording canvas, renders
+    # the recorded draw calls to pixels at a 390x480 phone
+    # stage (glyph coverage: model/rain_glyphs.py, DejaVu
+    # Sans Mono 12px — the monospace face canvas resolves),
+    # pixel-samples the stage against its rain-free baseline,
+    # and asserts glyph-pixel presence above measured floors
+    # in BOTH themes. Sabotage proof: alpha 0.06/0.10 (fix
+    # pass 2 values) and 0.035 fail (R35-26/R35-23); old dark
+    # 0.048/0.095 fails (R35-27); neutered fillText fails
+    # (R35-28); head 0.10 fails (R35-29). Composited CR
+    # bands below are a secondary
+    # sanity bound only. Honest limit: rasterisation uses
+    # Linux monospace coverage, not Jake's S25 font; floors
+    # carry ~2x margin under the shipped values and the live
+    # check (dark capture + recorded interactions, RSI-11)
+    # remains the final authority.
+    def _extract35(name, opener):
+        _i = html.find(opener)
+        if _i < 0:
+            return None
+        _j = html.find("{", _i) if "{" in opener or name != "RAIN_SYMBOLS" else html.find("[", _i)
+        if name == "RAIN_SYMBOLS":
+            _j = html.find("[", _i)
+            _open, _close = "[", "]"
+        else:
+            _open, _close = "{", "}"
+        _depth = 0
+        _k = _j
+        while _k < len(html):
+            if html[_k] == _open:
+                _depth += 1
+            elif html[_k] == _close:
+                _depth -= 1
+                if _depth == 0:
+                    return html[_i:_k + 1]
+            _k += 1
+        return None
+    _ct35 = _extract35("CANVAS_THEME", "var CANVAS_THEME = {")
+    _sym35 = _extract35("RAIN_SYMBOLS", "var RAIN_SYMBOLS = [")
+    _rc35 = _extract35("rainColumn", "function rainColumn(")
+    _p035 = _extract35("paintStep0", "function paintStep0(")
+    if not all((_ct35, _sym35, _rc35, _p035)):
         r35_detail.append(
-            "light rain alpha out of visible band: "
-            f"{_rain35.group(1) if _rain35 else 'absent'}")
+            "rain capture gate: shipped paintStep0/CANVAS_THEME/"
+            "RAIN_SYMBOLS/rainColumn extraction failed")
+    else:
+        import shutil as _sh35r
+        import subprocess as _sp35r
+        import sys as _sys35r
+        import tempfile as _tf35r
+        _node35r = _sh35r.which("node")
+        if str(_HERE) not in _sys35r.path:
+            _sys35r.path.insert(0, str(_HERE))
+        try:
+            import rain_glyphs as _rg35
+        except Exception as _e35r:
+            _rg35 = None
+            r35_detail.append(
+                f"rain capture gate: rain_glyphs import failed: {_e35r}")
+        if not _node35r:
+            r35_detail.append("rain capture gate: node not on PATH")
+        elif _rg35 is not None:
+            _js35r = (
+                _ct35 + "\n" + _sym35 + "\n" + _rc35 + "\n" + _p035 + "\n"
+                "var atmosphereOn = true; var reducedMotion = false;\n"
+                "var _vignetteCache = { key: '', grad: null };\n"
+                "var calls = [];\n"
+                "var ctx = { fillStyle: '', font: '', textAlign: '',\n"
+                "  fillRect: function(x,y,w,h){ calls.push({t:'rect',"
+                "fs:String(ctx.fillStyle),x:x,y:y,w:w,h:h}); },\n"
+                "  fillText: function(ch,x,y){ calls.push({t:'text',"
+                "fs:String(ctx.fillStyle),font:ctx.font,ch:ch,x:x,y:y}); },\n"
+                "  createRadialGradient: function(x0,y0,r0,x1,y1,r1){\n"
+                "    var stops=[]; return { _stops: stops, _g: [x0,y0,r0,x1,y1,r1],\n"
+                "      addColorStop: function(o,c){ stops.push([o,c]); } }; } };\n"
+                "var out = { themes: CANVAS_THEME, frames: {} };\n"
+                "['light','dark'].forEach(function(name){\n"
+                "  var ct = CANVAS_THEME[name];\n"
+                "  var th = { name: name, ct: ct, bg: ct.bg };\n"
+                "  out.frames[name] = [1200, 4200, 9100].map(function(now){\n"
+                "    calls = []; _vignetteCache = { key: '', grad: null };\n"
+                "    paintStep0({ w: 390, h: 480 }, th, now);\n"
+                "    var grad = null;\n"
+                "    return { calls: calls.map(function(c){\n"
+                "      if (c.t === 'rect' && c.fs === '[object Object]'){\n"
+                "        return { t: 'grad', stops: _vignetteCache.grad._stops,"
+                " g: _vignetteCache.grad._g, x: c.x, y: c.y, w: c.w, h: c.h }; }\n"
+                "      return c; }) };\n"
+                "  });\n"
+                "});\n"
+                "console.log(JSON.stringify(out));\n")
+            with _tf35r.TemporaryDirectory() as _td35r:
+                _jsp35r = Path(_td35r) / "rain_capture.js"
+                _jsp35r.write_text(_js35r, encoding="utf-8")
+                _r35r = _sp35r.run(
+                    [_node35r, str(_jsp35r)],
+                    capture_output=True, text=True)
+            if _r35r.returncode != 0:
+                r35_detail.append(
+                    "rain capture gate: shipped paintStep0 failed "
+                    f"in Node: {(_r35r.stdout + _r35r.stderr)[-300:]}")
+            else:
+                import math as _m35r
+                _cap35 = json.loads(_r35r.stdout.strip().splitlines()[-1])
+                _SW35, _SH35 = 390, 480
+                def _hex35(h):
+                    h = h.lstrip("#")
+                    return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+                def _rgba35(s):
+                    _p = s[s.index("(") + 1:-1].split(",")
+                    return (int(_p[0]), int(_p[1]), int(_p[2]),
+                            float(_p[3]))
+                def _lum35(rgb):
+                    def _f(c):
+                        c = c / 255
+                        return (c / 12.92 if c <= 0.03928
+                                else ((c + 0.055) / 1.055) ** 2.4)
+                    return (0.2126 * _f(rgb[0]) + 0.7152 * _f(rgb[1])
+                            + 0.0722 * _f(rgb[2]))
+                def _cr35(a, b):
+                    _la, _lb = _lum35(a), _lum35(b)
+                    return ((max(_la, _lb) + 0.05)
+                            / (min(_la, _lb) + 0.05))
+                def _comp35(rgb, a, bg):
+                    return tuple(round(a * rgb[i] + (1 - a) * bg[i])
+                                 for i in range(3))
+                _tgrid35 = {}
+                def _render35(calls, head_only=None):
+                    _img = [[(0, 0, 0)] * _SW35 for _ in range(_SH35)]
+                    for _c in calls:
+                        if _c["t"] == "rect":
+                            _col = _hex35(_c["fs"])
+                            for _y in range(int(_c["y"]),
+                                            int(_c["y"] + _c["h"])):
+                                for _x in range(int(_c["x"]),
+                                                int(_c["x"] + _c["w"])):
+                                    if 0 <= _x < _SW35 and 0 <= _y < _SH35:
+                                        _img[_y][_x] = _col
+                        elif _c["t"] == "grad":
+                            _stops = [(float(o), _hex35(c))
+                                      for o, c in _c["stops"]]
+                            _gx, _gy, _gr0, _gx1, _gy1, _gr1 = _c["g"]
+                            _tkey = (_gx, _gy, _gr1)
+                            if _tkey not in _tgrid35:
+                                _tgrid35[_tkey] = [
+                                    [min(1.0, _m35r.hypot(_x - _gx, _y - _gy)
+                                         / _gr1) if _gr1 else 1.0
+                                     for _x in range(_SW35)]
+                                    for _y in range(_SH35)]
+                            for _y in range(_SH35):
+                                for _x in range(_SW35):
+                                    _t = _tgrid35[_tkey][_y][_x]
+                                    _col = _stops[-1][1]
+                                    for _si in range(len(_stops) - 1):
+                                        _o0, _c0 = _stops[_si]
+                                        _o1, _c1 = _stops[_si + 1]
+                                        if _o0 <= _t <= _o1:
+                                            _u = ((_t - _o0) / (_o1 - _o0)
+                                                  if _o1 > _o0 else 0)
+                                            _col = tuple(
+                                                round(_c0[i] + (_c1[i] - _c0[i]) * _u)
+                                                for i in range(3))
+                                            break
+                                    _img[_y][_x] = _col
+                    _base = [row[:] for row in _img]
+                    for _c in calls:
+                        if _c["t"] != "text":
+                            continue
+                        if head_only is not None and _c["fs"] != head_only:
+                            continue
+                        if _c.get("font") != "12px monospace":
+                            raise ValueError(
+                                f"rain font drifted: {_c.get('font')!r} "
+                                "(gate bitmaps are 12px monospace; "
+                                "recalibrate before shipping)")
+                        _g = _rg35.glyph_pixels(_c["ch"])
+                        if _g is None:
+                            raise ValueError(
+                                f"rain symbol {_c['ch']!r} has no "
+                                "gate bitmap (symbol set drifted)")
+                        _dx, _dy, _gw, _gh, _cov = _g
+                        _rgb = _rgba35(_c["fs"])
+                        _ox = int(round(_c["x"])) + _dx
+                        _oy = int(round(_c["y"])) + _dy
+                        for _yy in range(_gh):
+                            _Y = _oy + _yy
+                            if not (0 <= _Y < _SH35):
+                                continue
+                            for _xx in range(_gw):
+                                _X = _ox + _xx
+                                if not (0 <= _X < _SW35):
+                                    continue
+                                _a = (_cov[_yy * _gw + _xx] / 255.0) * _rgb[3]
+                                if _a <= 0:
+                                    continue
+                                _r0, _g0, _b0 = _img[_Y][_X]
+                                _img[_Y][_X] = (
+                                    round(_a * _rgb[0] + (1 - _a) * _r0),
+                                    round(_a * _rgb[1] + (1 - _a) * _g0),
+                                    round(_a * _rgb[2] + (1 - _a) * _b0))
+                    return _img, _base
+                def _metrics35(img, base):
+                    _glyph = 0
+                    _perc30 = 0
+                    _dsum = 0.0
+                    for _y in range(_SH35):
+                        for _x in range(_SW35):
+                            _r, _g, _b = img[_y][_x]
+                            _r0, _g0, _b0 = base[_y][_x]
+                            _d = _m35r.sqrt((_r - _r0) ** 2
+                                            + (_g - _g0) ** 2
+                                            + (_b - _b0) ** 2)
+                            if _d > 2:
+                                _glyph += 1
+                                _dsum += _d
+                                if _d > 30:
+                                    _perc30 += 1
+                    return (_perc30,
+                            (_dsum / _glyph) if _glyph else 0.0,
+                            _glyph / float(_SW35 * _SH35))
+                # Floors measured from 390×480 capture
+                # evidence under RSI-12 (Gemini Fix A1,
+                # 9 Dec 2026). BOTH themes carry honest
+                # perceptibility floors: shipped light
+                # 0.20/0.32 measures perc30 >1400, meanD
+                # >30, head40 >180, while fix-pass-2 light
+                # 0.06/0.10 (perc30 14, meanD 10.9) fails
+                # by two orders of magnitude. Dark was
+                # raised to 0.11/0.22 by Fix A1: the prior
+                # dark 0.048/0.095 measured perc30 ~19,
+                # meanD ~8.4, head40 0 — the same
+                # ghost-faint defect class as the failed
+                # light alphas — and now FAILS these floors
+                # loudly (sabotage proof R35-27b). Raised
+                # dark measures perc30 ~270, meanD ~17.9,
+                # head40 ~136. Weakened presence floors
+                # must never return: a floor that passes a
+                # ghost-faint asset defeats RSI-12.
+                _floors35 = {
+                    "light": {"perc30": 600, "meanD": 18.0,
+                              "head40": 80, "headThr": 40},
+                    "dark": {"perc30": 120, "meanD": 12.0,
+                             "head40": 35, "headThr": 40},
+                }
+                _crbands35 = {
+                    "light": {"rainGlyph": (1.20, 1.60),
+                              "rainHead": (1.35, 1.90)},
+                    "dark": {"rainGlyph": (1.12, 1.40),
+                             "rainHead": (1.30, 1.85)},
+                }
+                try:
+                    _sym_list35 = json.loads(
+                        _sym35[_sym35.index("["):_sym35.rindex("]") + 1]
+                        .replace("'", '"'))
+                    _missing_bm35 = [
+                        _s for _s in _sym_list35
+                        if _rg35.glyph_pixels(_s) is None]
+                    if _missing_bm35:
+                        r35_detail.append(
+                            f"rain capture gate: missing bitmaps for {_missing_bm35}")
+                    for _tname35 in ("light", "dark"):
+                        _ct = _cap35["themes"][_tname35]
+                        _bg = _hex35(_ct["bg"])
+                        _worst = None
+                        _worst_head40 = None
+                        _max_cov = 0.0
+                        for _fr in _cap35["frames"][_tname35]:
+                            _img, _base = _render35(_fr["calls"])
+                            _p30, _meanD, _covf = _metrics35(_img, _base)
+                            _himg, _ = _render35(
+                                _fr["calls"], head_only=_ct["rainHead"])
+                            _hthr = _floors35[_tname35]["headThr"]
+                            _h40 = 0
+                            for _y in range(_SH35):
+                                for _x in range(_SW35):
+                                    _r, _g, _b = _himg[_y][_x]
+                                    _r0, _g0, _b0 = _base[_y][_x]
+                                    if _m35r.sqrt((_r - _r0) ** 2
+                                                  + (_g - _g0) ** 2
+                                                  + (_b - _b0) ** 2) > _hthr:
+                                        _h40 += 1
+                            _worst = ((_p30, _meanD) if _worst is None
+                                      else (min(_worst[0], _p30),
+                                            min(_worst[1], _meanD)))
+                            _worst_head40 = (
+                                _h40 if _worst_head40 is None
+                                else min(_worst_head40, _h40))
+                            _max_cov = max(_max_cov, _covf)
+                        _fl = _floors35[_tname35]
+                        if _worst[0] < _fl["perc30"]:
+                            r35_detail.append(
+                                f"{_tname35} rain not perceptible in "
+                                f"390px capture: perceptible pixels "
+                                f"(dRGB>30) {_worst[0]} < floor "
+                                f"{_fl['perc30']} (glyph "
+                                f"{_ct['rainGlyph']}, head "
+                                f"{_ct['rainHead']})")
+                        if _worst[1] < _fl["meanD"]:
+                            r35_detail.append(
+                                f"{_tname35} rain glyph contrast too "
+                                f"low in capture: mean dRGB "
+                                f"{_worst[1]:.1f} < floor "
+                                f"{_fl['meanD']}")
+                        if _worst_head40 < _fl["head40"]:
+                            r35_detail.append(
+                                f"{_tname35} rain heads not "
+                                f"perceptible in capture: head "
+                                f"pixels (dRGB>{_fl['headThr']}) "
+                                f"{_worst_head40} "
+                                f"< floor {_fl['head40']}")
+                        if _max_cov > 0.045:
+                            r35_detail.append(
+                                f"{_tname35} rain coverage "
+                                f"{_max_cov:.3f} > 0.045 (rain must "
+                                "stay atmosphere, not a wash)")
+                        # Secondary bound: composited CR bands.
+                        for _key35 in ("rainGlyph", "rainHead"):
+                            _rgba = _rgba35(_ct[_key35])
+                            _cr = _cr35(_comp35(_rgba[:3], _rgba[3], _bg),
+                                        _bg)
+                            _lo, _hi = _crbands35[_tname35][_key35]
+                            if not (_lo <= _cr <= _hi):
+                                r35_detail.append(
+                                    f"{_tname35} {_key35} composited "
+                                    f"CR {_cr:.3f} outside secondary "
+                                    f"band [{_lo}, {_hi}]")
+                        # Label legibility: labels draw over an
+                        # opaque th.bg halo (strokeText before
+                        # fillText, pinned by the paint-order
+                        # check below), so the operative label
+                        # background is ct.bg; rain must not
+                        # defeat labels even where the halo
+                        # thins (ink/muted vs rain-head
+                        # composite >= 4.5; silver edge labels
+                        # >= 4.0 halo-free, >= 4.5 on halo).
+                        _head_rgba = _rgba35(_ct["rainHead"])
+                        _head_comp = _comp35(_head_rgba[:3],
+                                             _head_rgba[3], _bg)
+                        for _lab, _col, _floor in (
+                                ("ink", _ct["ink"], 4.5),
+                                ("inkDim", _ct["inkDim"], 4.5),
+                                ("silver", _ct["silver"], 4.5)):
+                            _c = _cr35(_hex35(_col), _bg)
+                            if _c < _floor:
+                                r35_detail.append(
+                                    f"{_tname35} label {_lab} vs halo "
+                                    f"bg CR {_c:.2f} < {_floor}")
+                        for _lab, _col, _floor in (
+                                ("ink", _ct["ink"], 4.5),
+                                ("inkDim", _ct["inkDim"], 4.5),
+                                ("silver", _ct["silver"], 4.0)):
+                            _c = _cr35(_hex35(_col), _head_comp)
+                            if _c < _floor:
+                                r35_detail.append(
+                                    f"{_tname35} label {_lab} vs "
+                                    f"rain-head composite CR "
+                                    f"{_c:.2f} < {_floor} (rain "
+                                    "would harm label legibility)")
+                except ValueError as _e35v:
+                    r35_detail.append(f"rain capture gate: {_e35v}")
+    # Dark-capture Banzai pixel assertion (fix pass 3,
+    # RSI-11): the live-check bundle had no dark capture,
+    # so the gate pixel-verifies the shipped Banzai
+    # cut-out itself — transparent corners (no white-box
+    # rectangle), a real transparent fraction, and enough
+    # opaque pixels that differ from BOTH theme header
+    # backgrounds (present in dark and light). Stdlib PNG
+    # decode (CI has no PIL guarantee).
+    try:
+        import base64 as _b64_35b
+        import struct as _st35b
+        import zlib as _zl35b
+        _bz_path = _HERE / "assets" / "banzai-cutout.png"
+        if _bz_path.exists():
+            _bz = _bz_path.read_bytes()
+        else:
+            _bz = _b64_35b.b64decode(
+                (_HERE / "assets" / "banzai-cutout.b64.txt")
+                .read_text(encoding="utf-8"))
+        if _b64_35b.b64encode(_bz)[:48].decode() not in html:
+            r35_detail.append(
+                "banzai cut-out asset not embedded in "
+                "shipped HTML")
+        if _bz[:8] != b"\x89PNG\r\n\x1a\n":
+            raise ValueError("banzai asset is not a PNG")
+        _pos = 8
+        _bw = _bh = None
+        _idat = b""
+        while _pos < len(_bz):
+            _ln = _st35b.unpack(">I", _bz[_pos:_pos + 4])[0]
+            _typ = _bz[_pos + 4:_pos + 8]
+            _data = _bz[_pos + 8:_pos + 8 + _ln]
+            if _typ == b"IHDR":
+                _bw, _bh, _bd, _ct = _st35b.unpack(
+                    ">IIBB", _data[:10])
+                if (_bd, _ct) != (8, 6):
+                    raise ValueError(
+                        f"banzai PNG depth/type {_bd}/{_ct} "
+                        "not 8/6 RGBA")
+            elif _typ == b"IDAT":
+                _idat += _data
+            _pos += 12 + _ln
+        _raw = _zl35b.decompress(_idat)
+        _stride = _bw * 4
+        _px = bytearray(_bw * _bh * 4)
+        _prev = bytearray(_stride)
+        _rp = 0
+        for _y in range(_bh):
+            _ft = _raw[_rp]
+            _rp += 1
+            _row = bytearray(_raw[_rp:_rp + _stride])
+            _rp += _stride
+            for _x in range(_stride):
+                _a = _row[_x - 4] if _x >= 4 else 0
+                _b = _prev[_x]
+                _c = _prev[_x - 4] if _x >= 4 else 0
+                if _ft == 1:
+                    _row[_x] = (_row[_x] + _a) & 0xFF
+                elif _ft == 2:
+                    _row[_x] = (_row[_x] + _b) & 0xFF
+                elif _ft == 3:
+                    _row[_x] = (_row[_x] + ((_a + _b) // 2)) & 0xFF
+                elif _ft == 4:
+                    _p = _a + _b - _c
+                    _pa, _pb, _pc = (abs(_p - _a), abs(_p - _b),
+                                     abs(_p - _c))
+                    _pr = (_a if (_pa <= _pb and _pa <= _pc)
+                           else (_b if _pb <= _pc else _c))
+                    _row[_x] = (_row[_x] + _pr) & 0xFF
+            _px[_y * _stride:(_y + 1) * _stride] = _row
+            _prev = _row
+        def _alpha35b(_x, _y):
+            return _px[(_y * _bw + _x) * 4 + 3]
+        _corners = [_alpha35b(0, 0), _alpha35b(_bw - 1, 0),
+                    _alpha35b(0, _bh - 1),
+                    _alpha35b(_bw - 1, _bh - 1)]
+        if any(_a != 0 for _a in _corners):
+            r35_detail.append(
+                f"banzai cut-out corners not transparent "
+                f"{_corners} (white-box rectangle risk)")
+        _transp = sum(1 for _i in range(3, len(_px), 4)
+                      if _px[_i] < 16)
+        _frac = _transp / float(_bw * _bh)
+        if not (0.10 < _frac < 0.85):
+            r35_detail.append(
+                f"banzai transparent fraction {_frac:.3f} "
+                "outside (0.10, 0.85)")
+        _opaque = sum(1 for _i in range(3, len(_px), 4)
+                      if _px[_i] > 200)
+        if _opaque < 2000:
+            r35_detail.append(
+                f"banzai opaque pixels {_opaque} < 2000")
+        import math as _m35b
+        for _bgname, _bg35b in (("dark", (3, 8, 7)),
+                                ("light", (244, 247, 246))):
+            _present = 0
+            for _i in range(0, len(_px), 4):
+                _al = _px[_i + 3] / 255.0
+                if _al <= 0:
+                    continue
+                _d = _m35b.sqrt(sum(
+                    ((_al * _px[_i + _k]
+                      + (1 - _al) * _bg35b[_k]) - _bg35b[_k]) ** 2
+                    for _k in range(3)))
+                if _d > 30:
+                    _present += 1
+            if _present < 1000:
+                r35_detail.append(
+                    f"banzai not present against {_bgname} "
+                    f"header bg: {_present} pixels dRGB>30 "
+                    "< 1000")
+    except Exception as _e35b:
+        r35_detail.append(f"banzai pixel gate: {_e35b}")
     if ".tabs-inner{flex-wrap:nowrap;overflow-x:auto" not in html:
         r35_detail.append(
             "390px tab strip horizontal scroll rule absent")

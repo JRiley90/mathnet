@@ -2541,6 +2541,9 @@ def phase2(m):
 
 
 def main():
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import writer_lock  # RSI-15 mechanical single-writer lock
+    writer_lock.acquire("stage_inc4-pre-fixpass.py")
     m = load()
     if "--phase2" in sys.argv:
         info = phase2(m)

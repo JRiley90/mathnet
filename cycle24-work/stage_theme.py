@@ -28,6 +28,9 @@ def sha(p):
 
 
 def main():
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import writer_lock  # RSI-15 mechanical single-writer lock
+    writer_lock.acquire("stage_theme.py")
     model_path = ROOT / "model" / "mathnet-model-v1.json"
     base_path = ROOT / "cycle24-work" / "base-model-cycle24inc4.json"
     assert sha(model_path) == sha(base_path), (

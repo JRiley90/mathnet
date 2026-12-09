@@ -3321,6 +3321,32 @@ patch_once('<meta name="color-scheme" content="dark" />',
            '"dark";}document.documentElement.setAttribute('
            '"data-theme",t);}catch(e){}})();</script>',
            "C20-THEME-INIT")
+# RSI-14 build marker (Gemini N1 hardening, Fix A1 round,
+# 9 Dec 2026): a deterministic short SHA over every build
+# input, emitted as <meta name="mathnet-build"> so the
+# live-link checker can verify the exact served build from
+# the public URL in one read. The marker hashes the INPUTS
+# (not the output, which would be circular); any source
+# change moves it, and byte-identical rebuilds keep it.
+_BUILD_INPUTS = (
+    "mathnet-model-v1.json", "build_prototype.py",
+    "graph_v2.js", "graph_wiring.js", "cycle20.css",
+    "boot_v28.js", "prefs_v28.js", "detail_v20.js",
+    "widgets.js", "query_engine.js", "query_ui.js",
+    "layout-cache.json", "research-preprints.json",
+    "ai-breakthroughs.json", "evidence_layers.py",
+    "learn_guide.py", "graph_layout.py",
+    "narrow_layout.py")
+_build_sha = hashlib.sha256()
+for _bi in _BUILD_INPUTS:
+    _build_sha.update(_bi.encode("utf-8"))
+    _build_sha.update((_HERE / _bi).read_bytes())
+_BUILD_MARKER = "v28-fp3-" + _build_sha.hexdigest()[:12]
+patch_once('<meta name="color-scheme" content="dark light" />',
+           '<meta name="color-scheme" content="dark light" />\n'
+           f'<meta name="mathnet-build" '
+           f'content="{_BUILD_MARKER}" />',
+           "C24-BUILD-MARKER")
 
 # 21.2 Status bar: six-layer derivation.
 _status20 = (

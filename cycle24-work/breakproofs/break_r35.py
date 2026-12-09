@@ -39,6 +39,30 @@ Fix pass 2 (live check 8 Dec 6:02pm — four defects):
   R35-24 remove showView's atmosphere kick.
   R35-25 dark --bg token swapped to the light value
          (dark-mode capture must catch it).
+Fix pass 3 (live check 8 Dec 10:45pm — rain perceptibility;
+RSI-12 capture-gate redesign):
+  R35-23 light rain glyph alpha back to 0.035 (capture
+         gate + CR secondary bound must catch it).
+  R35-26 light rain back to fix-pass-2 values 0.06/0.10
+         (passed CR maths, failed the live capture — the
+         capture gate must catch it).
+  R35-27 drop dark rain to near-zero 0.01/0.02 from the
+         Fix A1 values 0.11/0.22 (the honest dark
+         perceptibility floors + CR secondary bound must
+         catch near-zero rain).
+  R35-27b restore old ghost-faint dark rain 0.048/0.095
+         (Gemini Fix A1 sabotage: the exact pre-A1 dark
+         alphas measured perc30 ~19 / meanD ~8.4 / head40
+         0 and must now FAIL the honest dark floors
+         120/12.0/35 @40 loudly).
+  R35-30 banzai cut-out embed corrupted (pixel gate must
+         catch the missing embed).
+  R35-31 visibilitychange atmosphere kick removed
+         (rain-resumes-after-visibility must catch it).
+  R35-28 paintStep0 fillText neutered (no glyphs drawn;
+         pixel gate must catch it).
+  R35-29 light rain head alpha back to 0.10 (head
+         perceptibility floor must catch it).
 """
 import re
 import subprocess
@@ -148,8 +172,43 @@ HTML_MUTATIONS = [
          ".status-inner{flex-wrap:wrap;overflow-x:visible", 1)),
     ("R35-23", "R35", "light rain alpha back to 0.035",
      lambda h: h.replace(
-         'rainGlyph: "rgba(14,111,69,0.06)"',
+         'rainGlyph: "rgba(14,111,69,0.20)"',
          'rainGlyph: "rgba(14,111,69,0.035)"', 1)),
+    ("R35-26", "R35", "light rain back to fix-pass-2 0.06/0.10",
+     lambda h: h.replace(
+         'rainGlyph: "rgba(14,111,69,0.20)"',
+         'rainGlyph: "rgba(14,111,69,0.06)"', 1).replace(
+         'rainHead: "rgba(9,101,115,0.32)"',
+         'rainHead: "rgba(9,101,115,0.10)"', 1)),
+    ("R35-27", "R35",
+     "drop dark rain to near-zero (0.01/0.02)",
+     lambda h: h.replace(
+         'rainGlyph: "rgba(52,245,154,0.11)"',
+         'rainGlyph: "rgba(52,245,154,0.01)"', 1).replace(
+         'rainHead: "rgba(56,232,240,0.22)"',
+         'rainHead: "rgba(56,232,240,0.02)"', 1)),
+    ("R35-27b", "R35",
+     "restore old ghost-faint dark rain (0.048/0.095) — RSI-12 sabotage",
+     lambda h: h.replace(
+         'rainGlyph: "rgba(52,245,154,0.11)"',
+         'rainGlyph: "rgba(52,245,154,0.048)"', 1).replace(
+         'rainHead: "rgba(56,232,240,0.22)"',
+         'rainHead: "rgba(56,232,240,0.095)"', 1)),
+    ("R35-28", "R35", "paintStep0 fillText neutered",
+     lambda h: h.replace(
+         "ctx.fillText(RAIN_SYMBOLS[gi], x, y);", "", 1)),
+    ("R35-29", "R35", "light rain head alpha back to 0.10",
+     lambda h: h.replace(
+         'rainHead: "rgba(9,101,115,0.32)"',
+         'rainHead: "rgba(9,101,115,0.10)"', 1)),
+    ("R35-30", "R35", "banzai cut-out embed corrupted",
+     lambda h: h.replace(
+         "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJoAAACoCAYAAAAY",
+         "data:image/png;base64,AAAA", 1)),
+    ("R35-31", "R35", "visibilitychange kick removed",
+     lambda h: h.replace(
+         "if (!document.hidden){ scheduleDraw(); kickAtmo(); }",
+         "if (false){ scheduleDraw(); kickAtmo(); }", 1)),
     ("R35-24", "R35", "remove showView atmosphere kick",
      lambda h: h.replace(
          'if (name === "universe" && window.MathnetGraph){',

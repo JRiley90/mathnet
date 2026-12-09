@@ -1,0 +1,11 @@
+SHIPPED light {'perc30': 1630, 'meanD': 33.72, 'glyphPx': 2948, 'coverage': 0.0157, 'head40': 191, 'rainGlyph': 'rgba(14,111,69,0.20)', 'rainGlyphCR': 1.33, 'rainHead': 'rgba(9,101,115,0.32)', 'rainHeadCR': 1.628}
+SHIPPED dark {'perc30': 270, 'meanD': 17.93, 'glyphPx': 2869, 'coverage': 0.0153, 'head40': 136, 'rainGlyph': 'rgba(52,245,154,0.11)', 'rainGlyphCR': 1.191, 'rainHead': 'rgba(56,232,240,0.22)', 'rainHeadCR': 1.594}
+saved stage-light-390x480.png
+saved stage-dark-390x480.png
+FP2 light {'perc30': 14, 'meanD': 10.89, 'glyphPx': 2735, 'coverage': 0.0146, 'head40': 0, 'rainGlyph': 'rgba(14,111,69,0.06)', 'rainGlyphCR': 1.087, 'rainHead': 'rgba(9,101,115,0.10)', 'rainHeadCR': 1.154}
+FP2 dark {'perc30': 270, 'meanD': 17.93, 'glyphPx': 2869, 'coverage': 0.0153, 'head40': 136, 'rainGlyph': 'rgba(52,245,154,0.11)', 'rainGlyphCR': 1.191, 'rainHead': 'rgba(56,232,240,0.22)', 'rainHeadCR': 1.594}
+PRE-A1-DARK light {'perc30': 1630, 'meanD': 33.72, 'glyphPx': 2948, 'coverage': 0.0157, 'head40': 191, 'rainGlyph': 'rgba(14,111,69,0.20)', 'rainGlyphCR': 1.33, 'rainHead': 'rgba(9,101,115,0.32)', 'rainHeadCR': 1.628}
+PRE-A1-DARK dark {'perc30': 19, 'meanD': 8.43, 'glyphPx': 2612, 'coverage': 0.014, 'head40': 0, 'rainGlyph': 'rgba(52,245,154,0.048)', 'rainGlyphCR': 1.058, 'rainHead': 'rgba(56,232,240,0.095)', 'rainHeadCR': 1.147}
+banzai dark present 10233
+banzai light present 15524
+WROTE /home/hatch/workspace/commercial/mathnet/cycle24-work/fixpass3/capture-measurements.json

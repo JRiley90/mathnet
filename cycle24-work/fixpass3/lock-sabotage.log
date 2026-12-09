@@ -1,0 +1,6 @@
+holder: lock acquired
+second writer attempt: exit=2 aborted=True -> CAUGHT
+  stderr: WRITER LOCK: aborting sabotage-second-writer — another writer holds /home/hatch/workspace/commercial/mathnet/cycle24-work/.writer-lock (pid=3500 owner=lock-sabotage.py (holder)). Single-writer rule (R
+stage_theme.py entry while held: exit=2 -> CAUGHT
+post-release acquire: exit=0 -> OK
+LOCK SABOTAGE: PASS (second writer aborts before touching model/; lock releases cleanly)

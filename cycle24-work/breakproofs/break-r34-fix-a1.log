@@ -1,0 +1,36 @@
+R34-1 (drift dark --cyan token off spec hex): CAUGHT (suite exit 1)
+    FAIL R34 Theme Increment integrity (Cycle 24 Theme) — dark token --cyan=#38E8F1 != #38E8F0
+    FAIL R35 load-time execution guard (Cycle 24 Theme live-check fix) — load-time harness failed: FAIL dark-mode-capture :: theme=dark bg=#030807 cyan=#38E8F1 phosphor=#34F59A draws 360769->389617 banzai=16; perf firstPaintMs=5390ms exceeds budget 4000ms; perf settleMs=6808ms exceeds budget 6000ms
+R34-2 (add Google Fonts CDN link): CAUGHT (suite exit 1)
+    FAIL R34 Theme Increment integrity (Cycle 24 Theme) — external resource '<link href="http' present; external resource 'fonts.googleapis' present; external <link href=http...> present
+    FAIL R35 load-time execution guard (Cycle 24 Theme live-check fix) — perf frameAvgMs=24.466666666666665ms exceeds budget 16ms
+R34-3 (neuter reduced-motion CSS guard): CAUGHT (suite exit 1)
+    FAIL R34 Theme Increment integrity (Cycle 24 Theme) — reduced-motion CSS guard absent
+R34-6 (strip wow-landmark chip id): CAUGHT (suite exit 1)
+    FAIL R34 Theme Increment integrity (Cycle 24 Theme) — wow landmark chip absent ('id="wow-landmark"')
+    FAIL R35 load-time execution guard (Cycle 24 Theme live-check fix) — load-time harness failed: FAIL first-load-controls :: missing: wow-landmark; FAIL wow-landmark :: selectedId=sqrt2 tab=plain errors=; perf detailOpenMaxMs=1616ms exceeds budget 1500ms; perf firstPaintMs=5503ms exceeds budget 4000ms; perf frameAvgMs=31.55ms exceeds budget 16ms; perf settleMs=7624ms exceeds budget 6000ms
+R34-7 (flip one NODES community flag): CAUGHT (suite exit 1)
+    FAIL R34 Theme Increment integrity (Cycle 24 Theme) — NODES riemann-hypothesis community flag != model
+R34-9 (drift Banzai drop-shadow rule): CAUGHT (suite exit 1)
+    FAIL R34 Theme Increment integrity (Cycle 24 Theme) — Banzai drop-shadow cut-out rule absent
+R32-SH (reintroduce background:transparent shorthand on .banzai-avatar override): CAUGHT (suite exit 1)
+    FAIL R32 Inc 4 honesty fragments + Banzai cut-out (Cycle 24 Inc 4) — .banzai-avatar rule[4] uses background: shorthand (wipes base background-image)
+R24-1 (fade light --ink-faint below AA): CAUGHT (suite exit 1)
+    FAIL R24 light-mode WCAG AA contrast + toggle persistence — --ink-faint on --bg: 2.36 < 4.5; chip-rel light: 2.26 < 4.5 on #EBF3F4; chip-rel light: 2.09 < 4.5 on #E1EBEC; learn read-aloud light: 2.54 < 4.5 on #FFFFFF; learn read-aloud light: 2.20 < 4.5 on #EAF0EE; learn read-aloud light: 2.36 < 4.5 on #F4F7F6
+R24-2 (remove .btn --cyan-soft background): CAUGHT (suite exit 1)
+    FAIL R24 light-mode WCAG AA contrast + toggle persistence — .btn var(--cyan-soft) background absent — contrast pair unresolvable
+R34-4 (atmoShouldRun ignores stop conditions): CAUGHT (suite exit 1)
+    FAIL R27 Cycle 22 live-fix init-order counter/cluster refresh contract — graph_v2.js not embedded verbatim in shipped HTML (harness would test stale bytes)
+    FAIL R34 Theme Increment integrity (Cycle 24 Theme) — atmo hidden; atmo defer; atmo reduced-motion
+R34-5 (evidenceArcSegments paints L3 as on): CAUGHT (suite exit 1)
+    FAIL R27 Cycle 22 live-fix init-order counter/cluster refresh contract — graph_v2.js not embedded verbatim in shipped HTML (harness would test stale bytes)
+    FAIL R34 Theme Increment integrity (Cycle 24 Theme) — arc segments established
+R34-8 (sanitizePrefs drops level clamp): CAUGHT (suite exit 1)
+    FAIL R34 Theme Increment integrity (Cycle 24 Theme) — prefs level clamp
+R34-10 (evPipsHTML paints challenged as on): CAUGHT (suite exit 1)
+    FAIL R34 Theme Increment integrity (Cycle 24 Theme) — pips warn count
+    FAIL R35 load-time execution guard (Cycle 24 Theme live-check fix) — perf frameAvgMs=17.083333333333332ms exceeds budget 16ms
+R34-11 (RAIN_SYMBOLS drifts off glossary set): CAUGHT (suite exit 1)
+    FAIL R27 Cycle 22 live-fix init-order counter/cluster refresh contract — graph_v2.js not embedded verbatim in shipped HTML (harness would test stale bytes)
+    FAIL R34 Theme Increment integrity (Cycle 24 Theme) — rain symbols != glossary set
+Theme break-proofs: 14/14 caught

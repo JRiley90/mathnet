@@ -15,9 +15,13 @@ Robin1984 + schoenfeld-rh-lean repos opened live, Schoenfeld 1976
 bibliographic record, sigma arithmetic recomputed).
 """
 import json
+import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import writer_lock  # RSI-15 mechanical single-writer lock
+writer_lock.acquire("stage_inc2.py")
 MODEL = HERE.parent / "model" / "mathnet-model-v1.json"
 m = json.loads(MODEL.read_text(encoding="utf-8"))
 

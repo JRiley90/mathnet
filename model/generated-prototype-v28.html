@@ -4,6 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark light" />
+<meta name="mathnet-build" content="v28-fp3-fb3502db6365" />
 <script>(function(){try{var t=localStorage.getItem("mathnet-theme");if(t!=="light"&&t!=="dark"){t=(window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches)?"light":"dark";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 <link rel="icon" href="data:," />
 <title>MATHNET — Mathematical Intelligence Network</title>
@@ -3165,7 +3166,22 @@ function chainPillFields(pills, chainIdSet){
 /* ---- Theme Increment (Cycle 24, Gemini "Verified Matrix
    Observatory" spec Rank 2): canvas palette + pure paint
    decisions. CANVAS_THEME hex/rgba values are the spec's
-   Rank 2 constants verbatim; theme() below still reads the
+   Rank 2 constants, except the light rain alphas (fix
+   pass 3, RSI-12 redesign): the spec/fix-pass-2 light
+   rain alphas (0.06/0.10) passed luminance-ratio maths
+   yet were not perceptible in live captures, so light
+   rain is 0.20/0.32, derived from 390px capture
+   evidence and pinned by the R35 capture-based
+   perceptibility gate (pixel sampling of the rendered
+   stage), not by CR maths alone. Dark rain is 0.11/0.22
+   (Gemini Fix A1, 9 Dec 2026): the prior dark alphas
+   (0.048/0.095) measured ghost-faint in capture — the
+   same defect class as the failed light 0.06/0.10 — so
+   both light 0.20/0.32 and dark 0.11/0.22 were
+   calibrated from 390×480 capture evidence under
+   RSI-12 and are pinned by honest perceptibility
+   floors in the R35 gate (sabotage proof R35-27b).
+   theme() below still reads the
    CSS tokens for the semantic colours so CSS and canvas can
    never drift apart. Pure helpers are Node-tested in R34. */
 var CANVAS_THEME = {
@@ -3173,8 +3189,8 @@ var CANVAS_THEME = {
     bg: "#020606", bgCenter: "#051412",
     gridMinor: "rgba(52,245,154,0.035)",
     gridMajor: "rgba(52,245,154,0.075)",
-    rainGlyph: "rgba(52,245,154,0.048)",
-    rainHead: "rgba(56,232,240,0.095)",
+    rainGlyph: "rgba(52,245,154,0.11)",
+    rainHead: "rgba(56,232,240,0.22)",
     cyan: "#38E8F0", cyanFill: "#041315",
     cyanHalo: "rgba(56,232,240,0.22)",
     phosphor: "#34F59A", silver: "#A9BEC4",
@@ -3191,8 +3207,8 @@ var CANVAS_THEME = {
     bg: "#EDF2F0", bgCenter: "#F5F9F7",
     gridMinor: "rgba(14,111,69,0.04)",
     gridMajor: "rgba(14,111,69,0.08)",
-    rainGlyph: "rgba(14,111,69,0.06)",
-    rainHead: "rgba(9,101,115,0.10)",
+    rainGlyph: "rgba(14,111,69,0.20)",
+    rainHead: "rgba(9,101,115,0.32)",
     cyan: "#096573", cyanFill: "#FFFFFF",
     cyanHalo: "rgba(9,101,115,0.14)",
     phosphor: "#0E6F45", silver: "#425464",
