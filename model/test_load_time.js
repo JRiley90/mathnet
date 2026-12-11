@@ -33,6 +33,20 @@
 "use strict";
 const fs = require("fs");
 const vm = require("vm");
+const os = require("os");
+/* LOADMAX (RSI-39 perf attribution): sample the
+ * machine's 1-minute load average throughout the
+ * measurement window; the maximum proves whether
+ * the window was quiet (load1max < cores). A
+ * step-start stamp cannot prove in-window quiet. */
+let loadMax1 = 0;
+function sampleLoad() {
+  try {
+    const l = os.loadavg()[0];
+    if (l > loadMax1) loadMax1 = l;
+  } catch (e) { /* load unavailable: stays 0 */ }
+}
+sampleLoad();
 
 const HTML_PATH = process.argv[2];
 const EXPECTED = parseInt(process.argv[3] || "0", 10);
@@ -52,6 +66,7 @@ function check(name, cond, detail) {
 const VOID = new Set(["area", "base", "br", "col", "embed", "hr",
   "img", "input", "link", "meta", "source", "track", "wbr"]);
 function decodeEntities(s) {
+  if (!String(s).includes("&")) return String(s);
   return String(s)
     .replace(/&#x([0-9a-fA-F]+);/g, (_, h) => String.fromCodePoint(parseInt(h, 16)))
     .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(parseInt(d, 10)))
@@ -156,10 +171,19 @@ function descendants(el, out) {
   }
   return out;
 }
+const _selCache = new Map();
 function queryAll(root, sel) {
-  const groups = parseSelector(sel);
+  let groups = _selCache.get(sel);
+  if (!groups) { groups = parseSelector(sel); _selCache.set(sel, groups); }
   const all = descendants(root, []);
   const out = [];
+  // Fast path: single compound selector (the common
+  // case) matches directly without chain walking.
+  if (groups.length === 1 && groups[0].length === 1) {
+    const c = groups[0][0].compound;
+    for (const el of all) if (matchCompound(el, c)) out.push(el);
+    return out;
+  }
   for (const el of all) {
     for (const parts of groups) {
       if (matchChain(el, parts, root)) { out.push(el); break; }
@@ -470,8 +494,17 @@ function loadPage(storageMap, initialHash, htmlOverride) {
   const t0 = Date.now();
   const doc = makeDocument();
   const pageHtml = htmlOverride || html;
+  // U1: inert JSON islands are stripped from the markup
+  // parse (their payload text must never become DOM) and
+  // re-injected as script elements carrying the raw JSON
+  // text, exactly as a browser exposes them.
+  const islands = [];
+  const islandRe = /<script type="application\/json" id="(data-[^"]+)">([\s\S]*?)<\/script>/g;
+  let im;
+  while ((im = islandRe.exec(pageHtml))) islands.push({ id: im[1], text: im[2] });
   const markup = pageHtml
     .replace(/<script>[\s\S]*?<\/script>/g, "")
+    .replace(/<script type="application\/json" id="data-[^"]+">[\s\S]*?<\/script>/g, "")
     .replace(/<style[\s\S]*?<\/style>/g, "");
   parseFragment(doc, markup, doc.documentElement);
   // Re-parent: parser built its own html/head/body under documentElement; normalise.
@@ -486,7 +519,15 @@ function loadPage(storageMap, initialHash, htmlOverride) {
     doc.documentElement.childNodes = [];
     for (const ch of parsedHtml.childNodes.slice()) doc.documentElement.appendChild(ch);
   }
+  for (const isl of islands) {
+    const el = doc.createElement("script");
+    el.setAttribute("type", "application/json");
+    el.setAttribute("id", isl.id);
+    el.textContent = isl.text;
+    doc.body.appendChild(el);
+  }
   perf.parseMs = Date.now() - t0;
+  sampleLoad();
   const stage = doc.getElementById("graph-stage");
   if (stage) stage._rect = { width: 1000, height: 600, left: 0, top: 0, right: 1000, bottom: 600, x: 0, y: 0 };
 
@@ -515,7 +556,7 @@ function loadPage(storageMap, initialHash, htmlOverride) {
     document: doc,
     localStorage, sessionStorage: localStorage,
     navigator: { userAgent: "R35-Node", clipboard: { writeText: t => { clipboardWrites.push(String(t)); return Promise.resolve(); } } },
-    location: { hash: initialHash || "", href: "https://mathnet.test/" + (initialHash || ""), pathname: "/", search: "", protocol: "https:" },
+    location: { hash: initialHash || "", href: "https://mathnet.test/" + (initialHash || ""), pathname: "/", search: "", protocol: "https:", reload() {}, assign() {}, replace() {} },
     history: {
       replaceState(st, t, url) { if (typeof url === "string" && url.startsWith("#")) sandbox.location.hash = url; },
       pushState(st, t, url) { if (typeof url === "string" && url.startsWith("#")) sandbox.location.hash = url; },
@@ -702,15 +743,22 @@ async function main() {
     !!h1 && text(h1).includes("MATHNET") &&
     doc.body.textContent.includes("The Mathematical Intelligence Network"),
     `h1=${JSON.stringify(text(h1))}`);
-  const tabs0 = doc.querySelectorAll(".tab");
+  const railBtns0 = doc.querySelectorAll(".rail-nav .nav-btn");
+  const bottomBtns0 = doc.querySelectorAll(".bottom-bar .nav-btn");
   check("first-load-tabs",
-    tabs0.length >= 6 && tabs0.every(t => text(t).trim().length > 0),
-    `tabs=${tabs0.length} labels=${tabs0.map(t => text(t).trim()).join("/")}`);
+    railBtns0.length === 4 && bottomBtns0.length === 4 &&
+    railBtns0.every(t => text(t).trim().length > 0) &&
+    bottomBtns0.map(t => text(t).trim()).join("/") ===
+      "Universe/Browse/Learn/More",
+    `rail=${railBtns0.length} bottom=${bottomBtns0.length} labels=${bottomBtns0.map(t => text(t).trim()).join("/")}`);
   const controls0 = ["theme-toggle", "search-input", "search-field",
     "graph-search", "filter-field", "filter-technique",
     "toggle-atmosphere", "toggle-concepts", "zoom-in", "zoom-out",
-    "zoom-reset", "ask-input", "ask-btn", "lab-filter-part",
-    "lab-filter-lean", "wow-strip", "wow-landmark", "wow-knockout",
+    "zoom-reset", "ask-input", "ask-btn", "search-pill",
+    "search-icon-btn", "more-btn", "more-btn-mobile", "ticker",
+    "ticker-toggle", "trust-strip", "route-notice",
+    "data-preprints", "data-ai", "data-learn", "data-lean",
+    "wow-strip", "wow-landmark", "wow-knockout",
     "wow-beginner", "wow-dismiss", "graph-count", "explore-count",
     "cards", "inspector", "graph-stage"];
   const missing0 = controls0.filter(id => !byId(id));
@@ -723,6 +771,16 @@ async function main() {
     text(byId("graph-count")) === `Showing ${EXPECTED} of ${EXPECTED} theorems`,
     `graph-count=${JSON.stringify(text(byId("graph-count")))}`);
   const cardsBox = byId("cards");
+  const lazySecs = ["view-journey", "view-learn", "view-lean",
+    "view-lab", "view-ai", "view-contribute"];
+  check("lazy-zero-at-boot",
+    !!cardsBox && cardsBox.children.length === 0 &&
+    lazySecs.every(id => byId(id) && byId(id).children.length === 0) &&
+    sandbox.__islandParseCount === 0,
+    `cards=${cardsBox && cardsBox.children.length} parseCount=${sandbox.__islandParseCount} secs=${lazySecs.map(id => id + ":" + (byId(id) ? byId(id).children.length : "missing")).join(",")}`);
+  const browseBtn0 = doc.querySelector('.rail-nav .nav-btn[data-view="explore"]');
+  if (browseBtn0) browseBtn0.click();
+  page.pumpFrames(2);
   const cards = cardsBox ? cardsBox.querySelectorAll(".card") : [];
   check("explore-cards-rendered", cards.length === EXPECTED,
     `cards=${cards.length} expected ${EXPECTED}`);
@@ -745,8 +803,8 @@ async function main() {
     JSON.stringify(sandbox.MATHNET_BOOT_LOG) ===
       JSON.stringify(["data", "hydrate", "indexes", "mount", "render", "route"]) &&
     doc.documentElement.getAttribute("data-boot") === "ok" &&
-    !byId("boot-banner"),
-    `ok=${sandbox.MATHNET_BOOT_OK} log=${JSON.stringify(sandbox.MATHNET_BOOT_LOG)} banner=${!!byId("boot-banner")}`);
+    !byId("boot-fail-banner"),
+    `ok=${sandbox.MATHNET_BOOT_OK} log=${JSON.stringify(sandbox.MATHNET_BOOT_LOG)} banner=${!!byId("boot-fail-banner")}`);
   check("boot-indexes-frozen",
     !!sandbox.MATHNET_INDEX &&
     Object.keys(sandbox.MATHNET_INDEX.searchHay).length === EXPECTED &&
@@ -762,26 +820,131 @@ async function main() {
     badChips.map(b => b.getAttribute("data-goto")).join(","));
 
   /* ---- Phase B: controls respond ---- */
-  // Tabs (timed).
-  let tabSwitchMaxMs = 0;
-  const tabs = doc.querySelectorAll(".tab");
-  let tabsOk = tabs.length >= 6, tabDetail = `tabs=${tabs.length}`;
-  for (const tab of tabs) {
-    const view = tab.getAttribute("data-view");
+  // Tabs (timed, Fix U1-2a): first-chunk time is the
+  // synchronous click dispatch (first chunk painted);
+  // full-mount time pumps frames until the streamed
+  // mount completes (all chunks + wiring + MOUNT_EXPECT
+  // count assert). tabSwitchMaxMs keeps the 120ms hard
+  // spec on the first-chunk boundary; the full mount is
+  // asserted separately (<=350ms, R40) — never hidden
+  // past the timer.
+  let tabSwitchMaxMs = 0, tabSwitchFullMountMs = 0;
+  let tabsOk = true, tabDetail = "";
+  let fullMountOk = true, fullMountDetail = "";
+  function timeTabSwitch(view, clickFn) {
     const t0 = Date.now();
-    tab.click();
-    page.pumpFrames(2);
-    tabSwitchMaxMs = Math.max(tabSwitchMaxMs, Date.now() - t0);
+    clickFn();
+    const firstMs = Date.now() - t0;
+    let frames = 0;
+    while (frames < 40 &&
+           !(sandbox.MOUNTED && sandbox.MOUNTED[view] === "ok")) {
+      page.pumpFrames(1); frames++;
+    }
+    const fullMs = Date.now() - t0;
+    tabSwitchMaxMs = Math.max(tabSwitchMaxMs, firstMs);
+    tabSwitchFullMountMs = Math.max(tabSwitchFullMountMs, fullMs);
     const viewEl = byId("view-" + view);
-    if (!viewEl || !viewEl.classList.contains("active") ||
+    const exp = sandbox.MOUNT_EXPECT && sandbox.MOUNT_EXPECT[view];
+    const mountedOk = !!(sandbox.MOUNTED &&
+      sandbox.MOUNTED[view] === "ok");
+    const countOk = !exp || (!!viewEl &&
+      viewEl.querySelectorAll(exp.sel).length === exp.count);
+    if (!mountedOk || !countOk) {
+      fullMountOk = false;
+      fullMountDetail = `${view}: mounted=${sandbox.MOUNTED && sandbox.MOUNTED[view]} count=${exp && viewEl ? viewEl.querySelectorAll(exp.sel).length : "n/a"}/${exp ? exp.count : "n/a"} frames=${frames}`;
+    }
+    return viewEl;
+  }
+  const navDests = ["universe", "explore", "learn"];
+  for (const view of navDests) {
+    const tab = doc.querySelector(
+      `.rail-nav .nav-btn[data-view="${view}"]`);
+    const viewEl = timeTabSwitch(view, () => { if (tab) tab.click(); });
+    if (!tab || !viewEl || !viewEl.classList.contains("active") ||
         tab.getAttribute("aria-selected") !== "true") {
-      tabsOk = false; tabDetail = `tab ${view} did not activate its view`; break;
+      tabsOk = false; tabDetail = `nav ${view} did not activate its view`; break;
+    }
+  }
+  // Mid-stream re-entrancy + interaction flush (Fix
+  // U1-2b): Lab streams over ~6 frames. Switch away and
+  // back mid-stream, then fire a filter change before
+  // streaming finishes — the mount must complete
+  // synchronously (no double-append, no orphan rAF, no
+  // false MOUNT_EXPECT failure, filter applied to the
+  // full list).
+  if (tabsOk) {
+    const moreBtn0 = byId("more-btn");
+    if (moreBtn0) moreBtn0.click();
+    const labItem0 = doc.querySelector(
+      '#more-popover .more-item[data-view="lab"]');
+    if (labItem0) labItem0.click();
+    page.pumpFrames(1);
+    const midState = sandbox.MOUNTED && sandbox.MOUNTED.lab;
+    const midCards = doc.querySelectorAll(".lab-card").length;
+    const uniTab0 = doc.querySelector(
+      '.rail-nav .nav-btn[data-view="universe"]');
+    if (uniTab0) uniTab0.click();
+    page.pumpFrames(1);
+    if (moreBtn0) moreBtn0.click();
+    if (labItem0) labItem0.click();
+    page.pumpFrames(1);
+    const labPart0 = byId("lab-filter-part");
+    let flushOk = false, flushDetail = "";
+    if (labPart0) {
+      labPart0.value = "2";
+      page.fire(labPart0, "change");
+      // No frames pumped: flush must be synchronous.
+      const cardsNow = doc.querySelectorAll(".lab-card");
+      const want2 = cardsNow.filter(
+        c => c.getAttribute("data-part") === "2").length;
+      const vis2 = cardsNow.filter(
+        c => !c.classList.contains("hidden")).length;
+      flushOk = sandbox.MOUNTED.lab === "ok" &&
+        cardsNow.length === 39 && vis2 === want2 &&
+        text(byId("lab-count")).startsWith(`Showing ${want2} of `);
+      flushDetail = `mid=${midState}/${midCards} mounted=${sandbox.MOUNTED.lab} cards=${cardsNow.length} vis=${vis2} want=${want2}`;
+      labPart0.value = "all";
+      page.fire(labPart0, "change");
+      page.pumpFrames(3);
+      const cardsAfter = doc.querySelectorAll(".lab-card").length;
+      flushOk = flushOk && cardsAfter === 39 &&
+        sandbox.MOUNTED.lab === "ok" &&
+        page.pageerrors.length === 0;
+      flushDetail += ` after=${cardsAfter} errors=${page.pageerrors.length}`;
+    }
+    check("midstream-reentry-flush",
+      midState === "mounting" && midCards > 0 && midCards < 39 &&
+      flushOk, flushDetail);
+  }
+  const moreDests = ["journey", "lean", "lab", "ai", "contribute"];
+  if (tabsOk) {
+    for (const view of moreDests) {
+      const moreBtn = byId("more-btn");
+      if (moreBtn) moreBtn.click();
+      const item = doc.querySelector(
+        `#more-popover .more-item[data-view="${view}"]`);
+      const viewEl = timeTabSwitch(view, () => { if (item) item.click(); });
+      if (!item || !viewEl || !viewEl.classList.contains("active") ||
+          byId("more-btn").getAttribute("aria-selected") !== "true") {
+        tabsOk = false; tabDetail = `more ${view} did not activate its view`; break;
+      }
     }
   }
   perf.tabSwitchMaxMs = tabSwitchMaxMs;
+  perf.tabSwitchFirstChunkMs = tabSwitchMaxMs;
+  perf.tabSwitchFullMountMs = tabSwitchFullMountMs;
+  check("tab-full-mount", fullMountOk, fullMountDetail);
+  sampleLoad();
   check("tabs-switch", tabsOk, tabDetail);
-  const universeTab = doc.querySelector('.tab[data-view="universe"]');
-  const exploreTab = doc.querySelector('.tab[data-view="explore"]');
+  check("every-destination-2taps",
+    tabsOk && page.pageerrors.length === 0 &&
+    doc.querySelectorAll(".lab-card").length === 39 &&
+    doc.querySelectorAll(".ai-card").length >= 1 &&
+    doc.querySelectorAll(".guided-path").length === 3 &&
+    doc.querySelectorAll(".contrib-card").length === 4,
+    `lab=${doc.querySelectorAll(".lab-card").length} ai=${doc.querySelectorAll(".ai-card").length} paths=${doc.querySelectorAll(".guided-path").length} contrib=${doc.querySelectorAll(".contrib-card").length} errors=${page.pageerrors.slice(0, 2).join(" | ")}`);
+  const universeTab = doc.querySelector('.rail-nav .nav-btn[data-view="universe"]');
+  const exploreTab = doc.querySelector('.rail-nav .nav-btn[data-view="explore"]');
   if (universeTab) universeTab.click();
   page.pumpFrames(5);
 
@@ -898,7 +1061,10 @@ async function main() {
     p.plain + " " + p.technique + " " + p.source).toLowerCase();
   const sInput = byId("search-input");
   const wantCantor = proofs.filter(p => hay(p).includes("cantor")).length;
+  const searchT0 = Date.now();
   if (sInput) { sInput.value = "cantor"; page.fire(sInput, "input"); }
+  perf.searchLatencyMs = Date.now() - searchT0;
+  sampleLoad();
   page.pumpFrames(2);
   const cantorCards = cardsBox.querySelectorAll(".card").length;
   check("explore-search-filter",
@@ -1051,6 +1217,7 @@ async function main() {
     page.pumpFrames(1);
   }
   perf.detailOpenMaxMs = detailOpenMaxMs;
+  sampleLoad();
   check("every-card-opens-its-record", cardSweepOk, cardSweepDetail);
   check("every-chip-link-lands",
     chipsBad.length === 0 && chipsVerified >= 40,
@@ -1159,7 +1326,7 @@ async function main() {
   page.pumpFrames(3);
 
   // Keyboard focus reaches controls.
-  const focusTargets = [...doc.querySelectorAll(".tab"),
+  const focusTargets = [...doc.querySelectorAll(".nav-btn"),
     byId("theme-toggle"), byId("search-input"), byId("graph-search"),
     byId("wow-landmark"), byId("zoom-in")].filter(Boolean);
   let focusOk = focusTargets.length >= 8, focusDetail = `targets=${focusTargets.length}`;
@@ -1459,6 +1626,10 @@ async function main() {
   await new Promise(r => setImmediate(r));
   const strip2 = page2.doc.getElementById("wow-strip");
   const cards2 = page2.doc.getElementById("cards");
+  const browse2 = page2.doc.querySelector(
+    '.rail-nav .nav-btn[data-view="explore"]');
+  if (browse2) browse2.click();
+  page2.pumpFrames(2);
   check("reload-dismissal-persists",
     page2.pageerrors.length === 0 && !!strip2 && strip2.hidden === true &&
     !!cards2 && cards2.querySelectorAll(".card").length === EXPECTED,
@@ -1543,6 +1714,13 @@ async function main() {
   dlResults.push(await deepLink("#lab=RL-001", "lab", null));
   dlResults.push(await deepLink("#ai=AI-001", "ai", null));
   dlResults.push(await deepLink("#proof=no-such-record", "universe", null));
+  dlResults.push(await deepLink("#view=browse", "explore", null));
+  dlResults.push(await deepLink("#view=map", "universe", null));
+  dlResults.push(await deepLink("#view=ask", "universe", null));
+  dlResults.push(await deepLink("#view=graph", "universe", null));
+  dlResults.push(await deepLink("#realm=number-theory", "explore", null));
+  dlResults.push(await deepLink("#realm=Algebra%20%26%20series", "explore", null));
+  dlResults.push(await deepLink("#realm=no-such-realm", "explore", null));
   const dlBad = dlResults.filter(r => !r.ok);
   check("deep-links-land", dlBad.length === 0,
     dlBad.map(r => r.detail).join(" | "));
@@ -1592,16 +1770,174 @@ async function main() {
       `errors=${pgU.pageerrors.slice(0, 2).join(" | ")} universeActive=${vU && vU.classList.contains("active")}`);
   }
 
+  // U1 hash-route specifics: map focuses the stage, ask
+  // focuses the Ask input, realm pre-filters Browse, an
+  // unknown proof shows the friendly notice.
+  {
+    const pgM = loadPage(new Map(), "#view=map");
+    await new Promise(r => setImmediate(r));
+    check("hash-route-map",
+      pgM.pageerrors.length === 0 &&
+      pgM.doc.getElementById("view-universe").classList.contains("active") &&
+      pgM.doc.activeElement === pgM.doc.getElementById("graph-stage"),
+      `errors=${pgM.pageerrors.slice(0, 2).join(" | ")} focus=${pgM.doc.activeElement && pgM.doc.activeElement.getAttribute("id")}`);
+    const pgK = loadPage(new Map(), "#view=ask");
+    await new Promise(r => setImmediate(r));
+    check("hash-route-ask",
+      pgK.pageerrors.length === 0 &&
+      pgK.doc.getElementById("view-universe").classList.contains("active") &&
+      pgK.doc.activeElement === pgK.doc.getElementById("ask-input"),
+      `errors=${pgK.pageerrors.slice(0, 2).join(" | ")} focus=${pgK.doc.activeElement && pgK.doc.activeElement.getAttribute("id")}`);
+    const pgR = loadPage(new Map(), "#realm=geometry");
+    await new Promise(r => setImmediate(r));
+    const wantGeom = proofs.filter(p => p.field === "Geometry").length;
+    check("hash-route-realm",
+      pgR.pageerrors.length === 0 &&
+      pgR.doc.getElementById("search-field").value === "Geometry" &&
+      pgR.doc.querySelectorAll("#cards .card").length === wantGeom,
+      `field=${pgR.doc.getElementById("search-field").value} cards=${pgR.doc.querySelectorAll("#cards .card").length} want=${wantGeom}`);
+    const pgN = loadPage(new Map(), "#proof=no-such-record");
+    await new Promise(r => setImmediate(r));
+    const notice = pgN.doc.getElementById("route-notice");
+    check("hash-route-unknown-proof-notice",
+      pgN.pageerrors.length === 0 && !!notice &&
+      notice.hidden === false &&
+      notice.textContent.includes("No proven record matches") &&
+      notice.textContent.includes("Search proofs") &&
+      notice.textContent.includes("Universe Home"),
+      `notice hidden=${notice && notice.hidden} text=${notice && JSON.stringify(notice.textContent.slice(0, 80))}`);
+  }
+
+  // U1 search keys: "/" and Ctrl+K focus the active
+  // view's search; "/" never steals from a typing field.
+  {
+    if (universeTab) universeTab.click();
+    page.pumpFrames(2);
+    page.fire(doc.body, "keydown", { key: "/" });
+    const slashOk = doc.activeElement === byId("graph-search");
+    page.fire(doc.body, "keydown", { key: "k", ctrlKey: true });
+    const ctrlkOk = doc.activeElement === byId("graph-search");
+    const gs = byId("graph-search");
+    if (gs) gs.focus();
+    page.fire(gs, "keydown", { key: "/" });
+    const noSteal = doc.activeElement === gs;
+    if (exploreTab) exploreTab.click();
+    page.pumpFrames(2);
+    page.fire(doc.body, "keydown", { key: "/" });
+    const browseOk = doc.activeElement === byId("search-input");
+    check("search-keys",
+      slashOk && ctrlkOk && noSteal && browseOk &&
+      page.pageerrors.filter(e => !e.includes("injected draw fault")).length === 0,
+      `slash=${slashOk} ctrlk=${ctrlkOk} noSteal=${noSteal} browse=${browseOk} errors=${page.pageerrors.slice(0, 2).join(" | ")}`);
+  }
+
+  // U1 ticker/trust equality + collapse persistence.
+  {
+    const meanD = proofs.reduce((a, p) => a + p.depth, 0) / proofs.length;
+    const meanS = Math.round(proofs.reduce((a, p) => a + p.strength, 0) / proofs.length);
+    const tickText = text(byId("ticker-text"));
+    const stripText = text(byId("trust-strip"));
+    const detailText = text(byId("trust-detail"));
+    check("ticker-equality",
+      tickText.includes(`${EXPECTED} Established`) &&
+      tickText.includes(`Depth ${meanD.toFixed(1)}/6`) &&
+      tickText.includes(`Strength ${meanS}/100`) &&
+      tickText.includes("Last Lean check:") &&
+      stripText.includes(`${EXPECTED} proven`) &&
+      detailText.includes("Last formal verification:") &&
+      detailText.includes(`Mean Strength: ${meanS}/100`),
+      `ticker=${JSON.stringify(tickText.slice(0, 120))}`);
+    const strip = byId("trust-strip"), tDetail = byId("trust-detail");
+    const trustBefore = tDetail ? tDetail.hidden : null;
+    if (strip) strip.click();
+    const trustMid = tDetail ? tDetail.hidden : null;
+    if (strip) strip.click();
+    check("trust-strip-expand",
+      !!tDetail && trustMid !== trustBefore &&
+      tDetail.hidden === trustBefore,
+      `before=${trustBefore} mid=${trustMid} after=${tDetail && tDetail.hidden}`);
+    const tStore = new Map();
+    const pgT1 = loadPage(tStore);
+    await new Promise(r => setImmediate(r));
+    const tog1 = pgT1.doc.getElementById("ticker-toggle");
+    if (tog1) tog1.click();
+    // Null-guarded so a pre-U1 build (no ticker) records the
+    // FAIL and still reaches the PERF emission — the v28
+    // timing baseline needs the same instrument (Q6 parity).
+    const tickEl1 = pgT1.doc.getElementById("ticker-text");
+    const collapsed1 = !!tickEl1 && tickEl1.hidden === true;
+    const pgT2 = loadPage(tStore);
+    await new Promise(r => setImmediate(r));
+    const tickEl2 = pgT2.doc.getElementById("ticker-text");
+    check("ticker-collapse-persists",
+      collapsed1 &&
+      !!tickEl2 && tickEl2.hidden === true &&
+      pgT2.pageerrors.length === 0,
+      `collapsed=${collapsed1} reloadedHidden=${tickEl2 && tickEl2.hidden}`);
+    // Restore affordance (Fix U1-2c): collapsing leaves a
+    // visible keyboard-accessible "Show telemetry" button
+    // (native <button>, aria-expanded=false) that restores
+    // the ticker — never a Reset-Prefs-only path.
+    const tog2 = pgT2.doc.getElementById("ticker-toggle");
+    const restoreLabel = tog2 ? text(tog2) : "";
+    const restoreExpanded = tog2 ?
+      tog2.getAttribute("aria-expanded") : null;
+    if (tog2) tog2.click();
+    const restored = !!tickEl2 && tickEl2.hidden === false &&
+      !!tog2 && text(tog2) === "Hide" &&
+      tog2.getAttribute("aria-expanded") === "true";
+    check("ticker-restore-affordance",
+      !!tog2 && tog2.tagName === "BUTTON" &&
+      restoreLabel === "Show telemetry" &&
+      restoreExpanded === "false" && restored &&
+      pgT2.pageerrors.length === 0,
+      `label=${JSON.stringify(restoreLabel)} expanded=${restoreExpanded} restored=${restored}`);
+  }
+
+  // U1 corrupt island isolation (Q8): a broken Lab
+  // island fails loud inside Lab only; healthy views
+  // keep working and the banner persists on revisit.
+  {
+    const corruptHtml = html.replace(
+      /(<script type="application\/json" id="data-preprints">)[\s\S]*?(<\/script>)/,
+      "$1{broken-json$2");
+    const pgC = loadPage(new Map(), "#view=lab", corruptHtml);
+    await new Promise(r => setImmediate(r));
+    const labSec = pgC.doc.getElementById("view-lab");
+    const failBox = labSec ? labSec.querySelector(".mount-fail") : null;
+    const uniBtn = pgC.doc.querySelector(
+      '.rail-nav .nav-btn[data-view="universe"]');
+    if (uniBtn) uniBtn.click();
+    pgC.pumpFrames(2);
+    const uniOk = pgC.doc.getElementById("view-universe")
+      .classList.contains("active") &&
+      pgC.doc.getElementById("graph-count").textContent
+        .includes(`Showing ${EXPECTED} of ${EXPECTED}`);
+    const moreC = pgC.doc.getElementById("more-btn");
+    if (moreC) moreC.click();
+    const labItem = pgC.doc.querySelector(
+      '#more-popover .more-item[data-view="lab"]');
+    if (labItem) labItem.click();
+    pgC.pumpFrames(2);
+    const stillFail = !!labSec.querySelector(".mount-fail");
+    check("corrupt-island-isolation",
+      !!failBox && failBox.textContent.includes("could not load") &&
+      uniOk && stillFail && pgC.pageerrors.length === 0,
+      `failBox=${!!failBox} uniOk=${uniOk} stillFail=${stillFail} errors=${pgC.pageerrors.slice(0, 2).join(" | ")}`);
+  }
+
   // Boot failure path: a missing required node must surface
   // the visible banner, not a silent dead page.
   const brokenHtml = html.replace('id="cards"', 'id="cards-x"');
   const page3 = loadPage(new Map(), "", brokenHtml);
   await new Promise(r => setImmediate(r));
-  const banner3 = page3.doc.getElementById("boot-banner");
+  const banner3 = page3.doc.getElementById("boot-fail-banner");
   check("boot-failure-banner",
     page3.sandbox.MATHNET_BOOT_OK === false &&
     !!banner3 && banner3.hidden === false &&
     banner3.textContent.includes("step 'data'") &&
+    banner3.textContent.includes("Reload") &&
+    banner3.textContent.includes("Reset local preferences") &&
     page3.pageerrors.length === 0,
     `ok=${page3.sandbox.MATHNET_BOOT_OK} banner=${banner3 ? JSON.stringify(banner3.textContent.slice(0, 90)) : "missing"} errors=${page3.pageerrors.slice(0, 2).join(" | ")}`);
 
@@ -1613,9 +1949,42 @@ async function main() {
   check("no-pageerrors-throughout", unexpectedErrors.length === 0,
     unexpectedErrors.slice(0, 3).join(" | "));
 
+  // R40-IDX: emit the boot indexes for Python
+  // recomputation, and prove the query-engine fallback
+  // (index deleted) agrees with the delegated path.
+  {
+    const idx = sandbox.MATHNET_INDEX || {};
+    console.log("INDEXJSON " + JSON.stringify({
+      adjOut: idx.adjOut, adjIn: idx.adjIn, anc: idx.anc,
+      desc: idx.desc, depth: idx.depth, facets: idx.facets,
+      tokenIndex: idx.tokenIndex, tokenList: idx.tokenList,
+    }));
+    let parityOk = false, parityDetail = "";
+    try {
+      const data = { proofs: sandbox.PROOFS,
+                     concepts: sandbox.CONCEPTS,
+                     edges: sandbox.EDGES };
+      const withIdx = sandbox.adjacency(data);
+      const saved = sandbox.MATHNET_INDEX;
+      sandbox.MATHNET_INDEX = undefined;
+      const without = sandbox.adjacency(data);
+      sandbox.MATHNET_INDEX = saved;
+      parityOk = JSON.stringify(withIdx.prereqs) ===
+        JSON.stringify(without.prereqs) &&
+        JSON.stringify(withIdx.dependents) ===
+          JSON.stringify(without.dependents);
+      parityDetail = `with=${Object.keys(withIdx.prereqs || {}).length} without=${Object.keys(without.prereqs || {}).length}`;
+    } catch (e) {
+      parityDetail = "parity threw: " + (e && e.message);
+    }
+    check("index-fallback-parity", parityOk, parityDetail);
+  }
+  sampleLoad();
+  perf.loadMax1 = Math.round(loadMax1 * 100) / 100;
+  console.log(`LOADMAX load1max=${perf.loadMax1.toFixed(2)} cores=${os.cpus().length}`);
   console.log("PERF " + JSON.stringify(perf));
   console.log(`R35 load-time: ${pass} pass, ${fail} fail`);
-  process.exit(fail ? 1 : 0);
+  process.exitCode = fail ? 1 : 0;
 }
 main().catch(e => {
   console.log("FAIL harness-crash :: " + (e && e.stack || e));

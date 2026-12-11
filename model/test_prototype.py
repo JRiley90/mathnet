@@ -218,7 +218,7 @@ _HERE = Path(__file__).resolve().parent
 # root and died with "cannot read html/model". The defaults are now
 # resolved from this file's own location, so the suite works from
 # ANY working directory.
-HTML = sys.argv[1] if len(sys.argv) > 1 else str(_HERE / "generated-prototype-v28.html")
+HTML = sys.argv[1] if len(sys.argv) > 1 else str(_HERE / "generated-prototype-v29a.html")
 MODEL = sys.argv[2] if len(sys.argv) > 2 else str(_HERE / "mathnet-model-v1.json")
 
 DIM_LABELS = [
@@ -300,6 +300,33 @@ try:
 except (OSError, ValueError) as e:
     print(f"FAIL cannot read model: {e}")
     sys.exit(1)
+
+# U1 (v29a): secondary views ship as inert JSON islands.
+# Content guards run on the island-expanded page (the DOM
+# a reader gets after mountView); structural guards
+# (R36/R37/R40 + R35 shell pins) run on html_shipped.
+html_shipped = html
+_ISLAND_VIEW = {"data-journey": "view-journey",
+                "data-learn": "view-learn",
+                "data-lean": "view-lean",
+                "data-preprints": "view-lab",
+                "data-ai": "view-ai",
+                "data-contribute": "view-contribute"}
+for _iid, _vid in _ISLAND_VIEW.items():
+    _im = re.search(r'<script type="application/json" id="'
+                    + _iid + r'">(.*?)</script>', html, re.S)
+    if _im:
+        try:
+            _payload = json.loads(_im.group(1))
+        except ValueError:
+            _payload = None
+        if isinstance(_payload, str):
+            html = html.replace(_im.group(0), "", 1)
+            _sm = re.search(r'<section[^>]*id="' + _vid
+                            + r'"[^>]*>', html)
+            if _sm:
+                html = (html[:_sm.end()] + _payload
+                        + html[_sm.end():])
 
 try:
     proofs = extract_js_array(html, "PROOFS")
@@ -479,7 +506,7 @@ try:
         "window.scrollTo({top:detailReturnScroll});",
         "Back to Graph",
         "Back to Proof Journey",
-        "Back to Explore",
+        "Back to Browse",
     ]
     missing = [n for n in needles if n not in html]
     check("R5 back-nav + scroll-restoration code present (code-presence only, not a rendering check)",
@@ -913,6 +940,23 @@ try:
         for v in model["verification_runs"])
     _last12_s = (f"{_last12:%-d %b %Y}, {_last12:%-I}:{_last12:%M}"
                  f"{'am' if _last12.hour < 12 else 'pm'} UTC")
+    # U1 Q11: one derivation feeds ticker + trust strip +
+    # trust detail + footer; all four must carry the same
+    # derived values and timestamp.
+    _ticker12 = (f"<b>{_est12}</b> Established · <b>0</b> "
+                 f"Conjectures · <b>0</b> Open Problems · Depth "
+                 f"<b>{_depth12:.1f}/6</b> · Strength "
+                 f"<b>{_strength12}/100</b> · Last Lean check: "
+                 f"<b>{_last12_s}</b>")
+    if _ticker12 not in html:
+        r12_ok = False
+        r12_detail.append("ticker text != derived telemetry")
+    _trust12 = (f"<b>{_est12}</b> proven · <b>0</b> "
+                f"conjectures · <b>{_depth12:.1f}/6</b> "
+                f"evidence · Lean checked")
+    if _trust12 not in html:
+        r12_ok = False
+        r12_detail.append("trust strip text != derived telemetry")
     for _need in (f"<b>{_est12}</b> Established Proven Results",
                   "<b>0</b> Conjectures", "<b>0</b> Open Problems",
                   f"Average Evidence Depth: <b>{_depth12:.1f} of 6 layers</b>",
@@ -920,13 +964,22 @@ try:
                   f"Last formal verification: <b>{_last12_s}</b>"):
         if _need not in html:
             r12_ok = False
-            r12_detail.append(f"status bar missing derived item {_need!r}")
-    _nav_a = html.find("<nav")
-    _nav_b = html.find("</nav>", _nav_a)
-    _sb = html.find('class="status-bar"')
-    if not (_nav_a != -1 and _nav_a < _sb < _nav_b):
+            r12_detail.append(f"trust detail missing derived item {_need!r}")
+    _head_a = html.find("<header")
+    _head_b = html.find("</header>", _head_a)
+    _tick = html.find('class="ticker"')
+    if not (_head_a != -1 and _head_a < _tick < _head_b):
         r12_ok = False
-        r12_detail.append("status bar is not inside the sticky nav")
+        r12_detail.append("ticker is not inside the sticky header")
+    _meta12 = re.search(r'<meta name="mathnet-build" '
+                        r'content="(v29a-[0-9a-f]{12})" />', html)
+    if not _meta12 or f"Build: {_meta12.group(1)}" not in html:
+        r12_ok = False
+        r12_detail.append("footer Build token != build marker meta")
+    if "human checked" in html.lower().replace(
+            "not human-refereed", "").replace(
+            "human peer review: none yet", ""):
+        pass  # zero-claim scan lives in R30/R17 wording guards
     _manifesto = ("We do not host conjectures. We do not host open "
                   "problems. We do not host results that are "
                   "‘almost proven’ or ‘accepted by experts’. Every "
@@ -1009,7 +1062,7 @@ try:
     except (OSError, ValueError) as _e:
         r12_ok = False
         r12_detail.append(f"latest.json unreadable for run date: {_e}")
-    check("R12 hero + Lean Centre + status-bar copy derived from "
+    check("R12 hero + Lean Centre + ticker/trust copy derived from "
           "the model (counts, evidence depth, last verification, "
           "manifesto verbatim, avatar once, VerifyClassics "
           "examples, axiom audit, run date)",
@@ -1239,7 +1292,7 @@ try:
         'npv-title', 'onSelectEdge', 'edge-info', 'ei-title',
         'chain-banner', 'chain-clear', 'edgeInChain',
         "getElementById('zoom-in')", 'Escape',
-        '#view=(universe|explore|journey|learn|lean|lab|ai|contribute)',
+        '#view=(universe|explore|browse|map|ask|graph|journey|learn|lean|lab|ai|contribute)',
         'data-insp-tab', 'INSPECTOR_TABS', 'data-level',
         'data-step-mode', 'data-step-next', 'data-copy-src',
         'Copy Lean statement', 'data-pin-path', 'mountWidget',
@@ -1881,11 +1934,14 @@ try:
         _mean_d19 = sum(v[2] for v in _exp19.values()) / len(_exp19)
         _mean_s19 = _rhu19(sum(v[1] for v in _exp19.values())
                            / len(_exp19))
-        _bar19 = re.search(r'<div class="status-bar".*?</div></div>',
-                           html, re.S)
-        _bar_text19 = _norm(re.sub(r"<[^>]+>", " ",
-                                   _bar19.group(0))) \
-            if _bar19 else ""
+        _tick19 = re.search(r'id="ticker-text">(.*?)</span>',
+                            html, re.S)
+        _td19 = re.search(r'id="trust-detail"[^>]*>(.*?)</div>',
+                          html, re.S)
+        _bar_text19 = _norm(re.sub(
+            r"<[^>]+>", " ",
+            ((_tick19.group(1) if _tick19 else "") + " "
+             + (_td19.group(1) if _td19 else ""))))
         for _frag in (f"{_est19} Established Proven Results",
                       "0 Conjectures", "0 Open Problems",
                       f"Average Evidence Depth: "
@@ -1893,14 +1949,14 @@ try:
                       f"Mean Strength: {_mean_s19}/100"):
             if _frag not in _bar_text19:
                 r19_ok = False
-                r19_detail.append(f"status bar missing {_frag!r}")
+                r19_detail.append(f"ticker/trust missing {_frag!r}")
     except Exception as _e19:
         r19_ok = False
         r19_detail.append(f"{type(_e19).__name__}: {_e19}")
     check("R19 six-layer evidence derivations recomputed "
-          "(layers, strength, depth, gate, status bar)",
+          "(layers, strength, depth, gate, ticker/trust)",
           r19_ok, "; ".join(r19_detail[:6])
-          if r19_detail else f"{len(_exp19)} theorems recomputed, bar matches")
+          if r19_detail else f"{len(_exp19)} theorems recomputed, ticker/trust match")
 
     # --- R20: Established gate integrity (Cycle 20) ---
     r20_ok, r20_detail = True, []
@@ -2615,6 +2671,26 @@ try:
                                         html, re.S))
     _lvars24 = _merge_vars24(re.findall(
         r'\[data-theme="light"\]\{(.*?)\}', html, re.S))
+    def _merge_rgba24(blocks):
+        # RSI-33: rgba token values merged last-wins like
+        # _merge_vars24, so contrast composites derive from
+        # the token the browser resolves — never hardcoded
+        # alphas beside an existence search.
+        merged = {}
+        for _b in blocks:
+            for _nm, _r, _g, _bl, _a in re.findall(
+                    r"(--[\w-]+):\s*rgba\(\s*(\d+)\s*,\s*"
+                    r"(\d+)\s*,\s*(\d+)\s*,\s*([0-9.]+)\s*\)",
+                    _b):
+                merged[_nm] = (
+                    "#%02X%02X%02X" % (int(_r), int(_g),
+                                       int(_bl)),
+                    float(_a))
+        return merged
+    _drgba24 = _merge_rgba24(re.findall(r":root\{(.*?)\}",
+                                         html, re.S))
+    _lrgba24 = _merge_rgba24(re.findall(
+        r'\[data-theme="light"\]\{(.*?)\}', html, re.S))
     def _rule_color24(pattern):
         # (?<![-\w]) keeps border-color: from posing as color:.
         # Last match wins: cycle20.css is embedded after the
@@ -2754,32 +2830,57 @@ try:
         # composited over the surface beneath — panel inside
         # the submit box, page bg elsewhere. Both themes.
         _btn_draw24 = _rule_color24(r"\.btn")
-        _btn_bg_ok24 = bool(re.search(
-            r"\.btn\{[^}]*?background:\s*var\(--cyan-soft\)",
-            html))
-        if not _btn_bg_ok24:
-            r24_ok = False
-            r24_detail.append(
-                ".btn var(--cyan-soft) background absent — "
-                "contrast pair unresolvable")
-        else:
-            for _alpha24, _atag24 in ((0.09, "base"),
-                                      (0.16, "hover")):
-                if not _pair24(
-                        f".btn {_atag24} dark",
-                        _resolve24(_btn_draw24, _dvars24),
-                        [_comp24(_dvars24.get("--cyan", "#38E8F0"),
-                                 _alpha24, _dpanel),
-                         _comp24(_dvars24.get("--cyan", "#38E8F0"),
-                                 _alpha24, _dbg)]):
+        # RSI-33 cascade-effective extraction: two same-scope
+        # .btn rules declare background (template + cycle20
+        # override); the browser resolves the LAST. The old
+        # existence search measured the dead rule, so a
+        # winner-only drift stayed green (R24-2 masking
+        # hole). Extract the winner, require the token, and
+        # composite from the token's own rgba values.
+        _btn_base_m24 = re.findall(
+            r"\.btn\{[^}]{0,2000}?background:\s*([^;}]+)",
+            html)
+        _btn_base24 = _btn_base_m24[-1].strip() \
+            if _btn_base_m24 else None
+        _btn_hov_m24 = re.findall(
+            r"\.btn:hover\{[^}]{0,2000}?background:\s*([^;}]+)",
+            html)
+        _btn_hover24 = _btn_hov_m24[-1].strip() \
+            if _btn_hov_m24 else None
+        _btn_pairs24 = []
+        for _bsel24, _bval24, _btok24, _btag24 in (
+                (".btn", _btn_base24, "--cyan-soft", "base"),
+                (".btn:hover", _btn_hover24, "--cyan-hover",
+                 "hover")):
+            if _bval24 != f"var({_btok24})":
+                r24_ok = False
+                r24_detail.append(
+                    f"{_bsel24} cascade background is "
+                    f"{_bval24!r} (expected var({_btok24})) "
+                    "— contrast pair unresolvable")
+            else:
+                _btn_pairs24.append((_btag24, _btok24))
+        for _btag24, _btok24 in _btn_pairs24:
+            for _btheme24, _brmap24, _bvmap24, _bpan24, \
+                    _bbg24 in (
+                    ("dark", _drgba24, _dvars24, _dpanel,
+                     _dbg),
+                    ("light", _lrgba24, _lvars24, _lpanel,
+                     _lbg)):
+                _brgba24 = _brmap24.get(_btok24)
+                if _brgba24 is None:
                     r24_ok = False
-            for _alpha24, _atag24 in ((0.08, "base"),
-                                      (0.14, "hover")):
+                    r24_detail.append(
+                        f".btn {_btag24} {_btheme24}: "
+                        f"{_btok24} rgba unresolvable — "
+                        "contrast pair unresolvable")
+                    continue
+                _bfg24, _balpha24 = _brgba24
                 if not _pair24(
-                        f".btn {_atag24} light",
-                        _resolve24(_btn_draw24, _lvars24),
-                        [_comp24(_lcyan24, _alpha24, _lpanel),
-                         _comp24(_lcyan24, _alpha24, _lbg)]):
+                        f".btn {_btag24} {_btheme24}",
+                        _resolve24(_btn_draw24, _bvmap24),
+                        [_comp24(_bfg24, _balpha24, _bpan24),
+                         _comp24(_bfg24, _balpha24, _bbg24)]):
                     r24_ok = False
         # Theme Increment pairs: every new text surface in
         # both themes (wow strip, progress, empty states,
@@ -2900,7 +3001,7 @@ try:
     _need25("makeRedrawScheduler", "redraw scheduler")
     _need25("pendingLayout", "deferred layout")
     # 9. Levels 0-4 copy; maturity ladder stays 1-4.
-    _need25("Proof Journey · Levels 0–4", "nav 0-4")
+    _need25("Proof Journeys", "more 0-4")
     _need25("Proof Journey — Levels 0 to 4", "heading 0-4")
     _need25("Levels 0–4 (five levels)", "detail 0-4")
     _need25("Maturity ladder — Levels 1 to 4", "ladder label")
@@ -3089,9 +3190,9 @@ try:
                 if _primary26 is not None and \
                         _f["lean_source"] == _primary26["lean_source"]:
                     _companion_total26 += 1
-    if html.count('"companion": true') != _companion_total26:
+    if len(re.findall(r'"companion":\s*true', html)) != _companion_total26:
         r26_detail.append("companion true count mismatch")
-    if html.count('"companion": false') != \
+    if len(re.findall(r'"companion":\s*false', html)) != \
             _alt_total26 - _companion_total26:
         r26_detail.append("companion false count mismatch")
     _core_ids26 = {f["id"] for f in model["formal_proofs"]
@@ -4079,8 +4180,8 @@ try:
                     "absent")
     for _frag31 in ('data-copy-citation', "Copy citation",
                     "MATHNET Established Proven Result",
-                    "nav.tabs::after",
-                    "linear-gradient(to right",
+                    ".bottom-bar{display:flex;position:fixed",
+                    ".rail{position:sticky;top:0",
                     "Chebyshev theta function",
                     "Chebyshev psi function",
                     "Prime-counting function",
@@ -4257,8 +4358,10 @@ try:
     _l34 = _merge34(re.findall(
         r'\[data-theme="light"\]\{(.*?)\}', html, re.S))
     _pins34 = [
-        ("dark", _d34, {"--bg": "#030807", "--panel": "#071110",
-                        "--panel2": "#0C1A19",
+        ("dark", _d34, {"--bg": "#030807", "--panel": "#081312",
+                        "--panel2": "#0E1F1D",
+                        "--panel-hover": "#132A27",
+                        "--line": "#1B3B36",
                         "--stage-bg": "#020606",
                         "--cyan": "#38E8F0",
                         "--phosphor": "#34F59A",
@@ -4299,8 +4402,8 @@ try:
         r34_detail.append("Banzai drop-shadow cut-out rule absent")
     for _frag, _label in [
             ("challenged ? th.amber", "amber challenge nodes"),
-            (".lab-card{border-left:3px solid var(--amber)}",
-             "Lab amber spine"),
+            ("border-left:3px dashed var(--amber)",
+             "Lab amber quarantine spine"),
             (".card.challenged{border-left-color:var(--amber)}",
              "challenged card amber spine"),
             ("evidenceArcSegments", "micro-arc painter"),
@@ -4535,16 +4638,18 @@ try:
     # load-time executions it replaced must stay gone.
     for _frag35, _label35 in [
             ("MATHNET_BOOT", "boot pipeline"),
-            ("boot-banner", "boot failure banner"),
+            ("boot-fail-banner", "boot failure banner"),
             ("required DOM node #", "boot node assertions"),
             ("theme token ", "boot token assertions"),
             ('cs.getPropertyValue(tok).trim() !== ""',
              "boot token assertion condition"),
             ("MATHNET_BOOT_LOG", "boot step log"),
-            ("renderCards() runs in MATHNET_BOOT",
-             "renderCards boot-owned"),
-            ("labFilter() run in MATHNET_BOOT",
-             "labFilter boot-owned")]:
+            ("renderCards() runs in mountView",
+             "renderCards mounter-owned"),
+            ("labFilter() runs in mountView",
+             "labFilter mounter-owned"),
+            ("function mountView", "lazy mounter registry"),
+            ("__islandParseCount", "island parse counter")]:
         if _frag35 not in html:
             r35_detail.append(f"{_label35} absent ({_frag35!r})")
     _steps35 = [html.find(f'MATHNET_BOOT.register("{_s35}"')
@@ -4561,7 +4666,7 @@ try:
     if "initPathSteppers();\nlabFilter();" in html:
         r35_detail.append(
             "ad-hoc initPathSteppers/labFilter load calls "
-            "returned (must run in boot step 'render')")
+            "returned (must run in mountView mounters)")
     # Pure boot core: order, stop-on-failure, log.
     import shutil as _sh35b
     import subprocess as _sp35b
@@ -4600,19 +4705,39 @@ try:
     # page-weight budget the visuals increment must not
     # silently breach (lazy loading re-baselines it
     # explicitly, never by drift).
-    if ("\n:focus-visible{outline:2px solid var(--cyan);"
-            "outline-offset:2px}") not in html:
+    if ("\n:focus-visible{outline:2px solid "
+            "var(--focus-outline);outline-offset:2px}") not in html:
         r35_detail.append("global :focus-visible outline absent")
-    for _frag35, _why35 in (
-            (".graph-stage{touch-action:pan-y}",
-             "phone scroll starting on the graph would stick"),
-            (".graph-stage{cursor:grab;height:auto;"
-             "min-height:320px;touch-action:pan-y}",
-             "phone scroll starting on the graph would stick")):
-        if _frag35 not in html:
+    # RSI-33: .graph-stage height/cursor/touch-action are
+    # duplicated pairs (template + cycle20 override). The
+    # old fragment pins were existence searches over the
+    # duplicated rules; extract each property's cascade
+    # winner (last match) and assert the resolved value.
+    _stage_ta35 = re.findall(
+        r"\.graph-stage\{[^}]{0,2000}?touch-action:\s*([^;}]+)",
+        html)
+    _stage_ta35 = _stage_ta35[-1].strip() if _stage_ta35 else None
+    _stage_h35 = re.findall(
+        r"\.graph-stage\{[^}]{0,2000}?(?<![-\w])height:\s*([^;}]+)",
+        html)
+    _stage_h35 = _stage_h35[-1].strip() if _stage_h35 else None
+    _stage_c35 = re.findall(
+        r"\.graph-stage\{[^}]{0,2000}?cursor:\s*([^;}]+)", html)
+    _stage_c35 = _stage_c35[-1].strip() if _stage_c35 else None
+    _stage_mh35 = re.findall(
+        r"\.graph-stage\{[^}]{0,2000}?min-height:\s*([^;}]+)",
+        html)
+    _stage_mh35 = _stage_mh35[-1].strip() if _stage_mh35 else None
+    for _prop35, _got35, _want35 in (
+            ("touch-action", _stage_ta35, "pan-y"),
+            ("height", _stage_h35, "auto"),
+            ("cursor", _stage_c35, "grab"),
+            ("min-height", _stage_mh35, "320px")):
+        if _got35 != _want35:
             r35_detail.append(
-                f"graph stage pan-y rule absent: {_frag35} "
-                f"({_why35})")
+                f"graph stage {_prop35} cascade value "
+                f"{_got35!r} != {_want35!r} (phone scroll "
+                "starting on the graph would stick)")
     # Fix pass 2 (live check 8 Dec 6:02pm): page-scroll-first
     # at every zoom level. The zoomed-state touch-action:none
     # trap must be ABSENT in every form; touch capture exists
@@ -4644,135 +4769,94 @@ try:
             not in html or "MathnetGraph.kickAtmo()" not in html:
         r35_detail.append(
             "showView('universe') atmosphere kick absent")
-    if "var anchorEl = aid ? document.getElementById(aid) : null;" \
+    if "var anchorEl = aid? document.getElementById(aid): null;" \
             not in html:
         r35_detail.append(
             "anchor-aware hash router absent "
             "(element-id hashes would reroute to Universe)")
-    if "nav.tabs{position:sticky;top:0" not in html:
-        r35_detail.append("sticky tab bar rule absent")
-    if "position:fixed" in html:
+    if ".rail{position:sticky;top:0" not in html:
+        r35_detail.append("sticky rail rule absent")
+    if ".ticker{position:sticky;top:56px" not in html:
+        r35_detail.append("sticky ticker rule absent")
+    # U1: position:fixed is R37-owned — only the bottom
+    # bar, More sheet and More popover may be fixed, each
+    # with the bottom clearance asserted in R37.
+    _fixed35 = re.findall(r"([^{}]{1,200})\{[^}]{0,2000}position:fixed",
+                          html)
+    _fixed_bad35 = [f.strip()[-60:] for f in _fixed35
+                    if not any(k in f for k in
+                               (".bottom-bar", ".more-sheet",
+                                ".more-popover"))]
+    if _fixed_bad35:
         r35_detail.append(
-            "position:fixed present (fixed overlay could "
-            "cover content at phone width)")
+            f"position:fixed outside R37 allowlist: "
+            f"{_fixed_bad35[:3]}")
     _margins35 = [int(_m) for _m in re.findall(
         r"scroll-margin-top:(\d+)px", html)]
-    if not _margins35 or min(_margins35) < 100:
+    if not _margins35 or min(_margins35) < 80:
         r35_detail.append(
-            f"scroll-margin-top below sticky bar height: "
+            f"scroll-margin-top below Q12 phone floor: "
             f"{_margins35}")
-    # Sticky-height assertion, WRAP-AWARE BAND-EDGE
-    # recompute (9 Dec live re-check item 7a; Gemini
-    # audit blocker 2 / gate G17b): row counts are
-    # estimated from the shipped label text at the
-    # NARROWEST left-edge width of each CSS media band
-    # (901px desktop, 641px mid, 390px phone) with a
-    # +10% cross-OS label-width factor and
-    # max(tab_min, 44px) at <=640px, and each band's
-    # [id] scroll-margin must clear the worst-case
-    # sticky chrome with >=16px headroom. Sampling a
-    # band interior (1280/700px) missed the 901px
-    # 3-status-row and 641px 4-status-row wraps that
-    # clipped anchored first lines at 176/248px.
+    # Sticky-height assertion, Q12 GEOMETRY (U1): the
+    # shipped chrome heights are parsed from CSS and the
+    # [id] scroll-margin must clear the worst-case sticky
+    # chrome with >=16px headroom at every band edge
+    # (390/641/767 phone, 768/901/1280 desktop). Desktop
+    # sticky = rail + ticker; phone sticky = rail only
+    # (ticker hidden, bottom bar is bottom-fixed and is
+    # cleared by the R37 bottom padding, not margins).
     def _css_num35(pat, cast=float):
         _mm = re.search(pat, html)
         return cast(_mm.group(1)) if _mm else None
-    _tab_min35 = _css_num35(r"\.tab\{[^}]*min-height:([\d.]+)rem")
-    _tabs_pad35 = _css_num35(
-        r"\.tabs-inner\{[^}]*padding:(\d+)px")
-    _st_font35 = _css_num35(
-        r"\.status-inner\{font-size:([\d.]+)rem")
-    _st_pad_m35 = _css_num35(
-        r"\.status-inner\{flex-wrap:nowrap[^}]*padding:(\d+)px")
-    _st_pad_d35 = _css_num35(
-        r"\.status-inner\{max-width:1180px[^}]*padding:(\d+)px")
-    # Phone margin must be read from inside the
-    # @media (max-width:640px) block: an unanchored
-    # [id]...lab-card search matches the DESKTOP rule
-    # first and silently leaves the phone band unchecked
-    # (caught by the R35-36 old-margin sabotage, which
-    # must fail all three bands).
-    _marg_m35 = _css_num35(
-        r"@media \(max-width:640px\)\{[^@]*?"
-        r"\[id\]\{scroll-margin-top:(\d+)px\}", int)
+    _rail_h35 = _css_num35(
+        r"\.rail-inner\{[^}]*min-height:(\d+)px", int)
+    _tick_h35 = _css_num35(
+        r"\.ticker-inner\{[^}]*min-height:(\d+)px", int)
     _marg_d35 = _css_num35(
         r"\[id\]\{scroll-margin-top:(\d+)px\}", int)
-    _marg_mid35 = _css_num35(
-        r"@media \(max-width:900px\)\{\s*"
-        r"\[id\]\{scroll-margin-top:(\d+)px\}", int)
-    _tab_labels35 = re.findall(
-        r'class="tab"[^>]*>([^<]+)</button>', html)
-    _status_spans35 = re.findall(
-        r'<div class="status-inner">(.*?)</div></div>',
-        html, re.S)
-    _status_text35 = re.sub(
-        r"<[^>]+>", " ", _status_spans35[0]) \
-        if _status_spans35 else ""
-    if None in (_tab_min35, _tabs_pad35, _st_font35,
-                _st_pad_m35, _st_pad_d35, _marg_m35, _marg_d35,
-                _marg_mid35) or len(_tab_labels35) != 8 \
-            or not _status_text35.strip():
+    _marg_m35 = _css_num35(
+        r"@media \(max-width:767px\)\{[\s\S]*?\[id\]"
+        r"\{scroll-margin-top:(\d+)px\}", int)
+    if None in (_rail_h35, _tick_h35, _marg_d35, _marg_m35):
         r35_detail.append(
-            "sticky-height inputs unparseable: "
-            f"tab={_tab_min35} tabsPad={_tabs_pad35} "
-            f"stFont={_st_font35} stPadM={_st_pad_m35} "
-            f"stPadD={_st_pad_d35} margM={_marg_m35} "
-            f"margD={_marg_d35} margMid={_marg_mid35} "
-            f"tabLabels={len(_tab_labels35)}")
+            "Q12 sticky inputs unparseable: "
+            f"rail={_rail_h35} ticker={_tick_h35} "
+            f"margD={_marg_d35} margM={_marg_m35}")
     else:
-        import math as _math35
-        _tab_h35 = _tab_min35 * 16
-        _line35 = _st_font35 * 16 * 1.5
-        # Width estimates (conservative): tab label char
-        # ~7.6px at .92rem + 28px padding + 2px border,
-        # 6px flex gap; status mono uppercase char ~8.4px
-        # at .78rem + letter-spacing, 18px gaps, 6 spans.
-        # +10% cross-OS factor: Windows/macOS font metrics
-        # render the same labels wider than the Linux
-        # estimate (G17b).
-        _tabs_w35 = (sum(len(_t) * 7.6 + 30
-                         for _t in _tab_labels35) + 6 * 7) * 1.10
-        _status_w35 = (len(_status_text35) * 8.4 + 18 * 5) * 1.10
-        def _sticky35(viewport):
-            _inner = min(viewport, 1180) - 40
-            _trows = max(1, _math35.ceil(_tabs_w35 / _inner))
-            _srows = max(1, _math35.ceil(_status_w35 / _inner))
-            _tabs_h = 2 * _tabs_pad35 + _trows * _tab_h35 \
-                + (_trows - 1) * 6
-            _st_h = 2 * _st_pad_d35 + _srows * _line35 \
-                + (_srows - 1) * 4
-            return _tabs_h + _st_h + 2, _trows, _srows
-        # Narrowest left-edge width of each media band:
-        # desktop >900px at 901px, mid <=900px at 641px,
-        # phone <=640px at 390px (44px touch floor).
-        _sticky_d35, _tr_d35, _sr_d35 = _sticky35(901)
-        _sticky_mid35, _tr_m35, _sr_m35 = _sticky35(641)
-        _sticky_m35 = (max(_tab_h35, 44) + 2 * _tabs_pad35) \
-            + 2 * _st_pad_m35 + _line35 + 2
-        if ".status-inner>span{white-space:nowrap}" not in html \
-                or "overflow-x:auto;scrollbar-width:none" \
-                not in html:
+        _sticky_d35 = _rail_h35 + 1 + _tick_h35 + 1
+        _sticky_m35 = _rail_h35 + 1
+        if _rail_h35 + 1 > 64:
             r35_detail.append(
-                "status one-line collapse rules absent "
-                "(status would wrap inside sticky nav)")
-        if _marg_m35 < _sticky_m35 + 16:
+                f"desktop rail {_rail_h35 + 1}px exceeds "
+                "64px guard")
+        if _sticky_m35 > 56 + 1:
             r35_detail.append(
-                f"390px scroll-margin {_marg_m35}px does not "
-                f"clear sticky chrome ~{_sticky_m35:.0f}px "
-                f"with 16px headroom")
-        if _marg_d35 < _sticky_d35 + 16:
+                f"phone top bar {_sticky_m35}px exceeds "
+                "56px target")
+        for _edge35 in (768, 901, 1280):
+            if _marg_d35 < _sticky_d35 + 16:
+                r35_detail.append(
+                    f"{_edge35}px scroll-margin {_marg_d35}px "
+                    f"does not clear sticky chrome "
+                    f"{_sticky_d35}px with 16px headroom")
+        for _edge35 in (390, 641, 767):
+            if _marg_m35 < _sticky_m35 + 16:
+                r35_detail.append(
+                    f"{_edge35}px scroll-margin {_marg_m35}px "
+                    f"does not clear sticky chrome "
+                    f"{_sticky_m35}px with 16px headroom")
+        if _marg_d35 < 116:
             r35_detail.append(
-                f"desktop(901px) scroll-margin {_marg_d35}px "
-                f"does not clear wrap-aware sticky chrome "
-                f"~{_sticky_d35:.0f}px (tab rows {_tr_d35}, "
-                f"status rows {_sr_d35}) with 16px headroom")
-        if _marg_mid35 < _sticky_mid35 + 16:
+                f"desktop scroll-margin {_marg_d35}px < "
+                "116px Q12 floor")
+        if _marg_m35 < 80:
             r35_detail.append(
-                f"mid-width(641px) scroll-margin "
-                f"{_marg_mid35}px does not clear wrap-aware "
-                f"sticky chrome ~{_sticky_mid35:.0f}px "
-                f"(tab rows {_tr_m35}, status rows "
-                f"{_sr_m35}) with 16px headroom")
+                f"phone scroll-margin {_marg_m35}px < "
+                "80px Q12 floor")
+        if "white-space:nowrap;overflow-x:auto" not in html:
+            r35_detail.append(
+                "ticker one-line collapse absent "
+                "(ticker would wrap inside sticky header)")
     # Rain perceptibility — CAPTURE-BASED GATE (fix pass 3,
     # RSI-12 redesign). Fix pass 2's gate verified a proxy
     # (composited luminance ratio 1.09:1 + alpha band
@@ -5310,9 +5394,9 @@ try:
                     "< 1000")
     except Exception as _e35b:
         r35_detail.append(f"banzai pixel gate: {_e35b}")
-    if ".tabs-inner{flex-wrap:nowrap;overflow-x:auto" not in html:
+    if ".bottom-bar .nav-btn{flex:1" not in html:
         r35_detail.append(
-            "390px tab strip horizontal scroll rule absent")
+            "390px bottom-bar flex rule absent")
     if 'name="viewport" content="width=device-width' not in html:
         r35_detail.append("viewport meta absent")
     _p0_35 = html.find("paintStep0(s, th, nowMs);")
@@ -5333,7 +5417,7 @@ try:
                     r35_detail.append(
                         f"router link #{_a35} has no target "
                         f"element")
-            elif _kind35 not in ("view", "proof"):
+            elif _kind35 not in ("view", "proof", "realm"):
                 r35_detail.append(
                     f"unknown router fragment #{_a35}")
         elif _a35 not in _ids35:
@@ -5343,7 +5427,7 @@ try:
                    '10.1002/prot.26257"']:
         r35_detail.append(
             f"non-https external hrefs drifted: {_http35[:3]}")
-    _weight35 = len(html.encode("utf-8"))
+    _weight35 = len(html_shipped.encode("utf-8"))
     _budget35 = 2600000
     if _weight35 > _budget35:
         r35_detail.append(
@@ -5384,6 +5468,11 @@ try:
         if not _perf35:
             r35_detail.append("harness PERF line missing")
         else:
+            # RSI-39: in-window load maximum for perf
+            # attribution (quiet = load1max < cores).
+            for _lm35 in _r35.stdout.splitlines():
+                if _lm35.startswith("LOADMAX "):
+                    print(_lm35 + " (R35 harness run)")
             _budgets35 = {
                 "settleMs": 6000, "firstPaintMs": 4000,
                 "tabSwitchMaxMs": 750,
@@ -5408,6 +5497,518 @@ try:
           f"tab={_perf35.get('tabSwitchMaxMs')}ms "
           f"detail={_perf35.get('detailOpenMaxMs')}ms "
           f"frame={round(_perf35.get('frameAvgMs') or -1, 2)}ms")
+
+    # --- R36: design-token integrity (Revamp U1) ---
+    # Strict token inventory (sources + compiled), WCAG
+    # contrast v2, Lab quarantine, grid alpha, reduced
+    # motion and backdrop-filter rationing. R36 is
+    # strictly stronger than the R34 token pins it sits
+    # beside (R34 pins values; R36 bans strays outright).
+    r36_detail = []
+    import subprocess as _sp36
+    _root36 = _HERE.parent
+    def _fail_lines36(out):
+        # RSI-29: embed the sub-tool's discriminating lines,
+        # not a 300-char tail. The tail discarded the FAIL
+        # pair lines, so distinct mutations recorded
+        # identical signatures (R36-4/R36-7).
+        lines = [ln.strip() for ln in out.splitlines()
+                 if "FAIL" in ln or "unallowlisted" in ln]
+        return " | ".join(lines)[:600] if lines \
+            else out[-300:]
+    for _args36, _label36 in (
+            (["--strict"], "token inventory sources"),
+            (["--html", str(HTML), "--strict"],
+             "token inventory compiled")):
+        _r36 = _sp36.run(
+            [sys.executable,
+             str(_root36 / "cycle24-work" / "token_inventory.py")]
+            + _args36, capture_output=True, text=True)
+        if _r36.returncode != 0:
+            r36_detail.append(
+                f"{_label36} failed: "
+                + _fail_lines36(_r36.stdout + _r36.stderr))
+    _r36c = _sp36.run(
+        [sys.executable,
+         str(_root36 / "cycle24-work" / "token_contrast_guard.py")],
+        capture_output=True, text=True)
+    if _r36c.returncode != 0:
+        r36_detail.append(
+            "token contrast guard failed: "
+            + _fail_lines36(_r36c.stdout + _r36c.stderr))
+    _lab_rules36 = re.findall(
+        r"([^{}]{0,200}\blab-[^{}]{0,200}|\.lab-card[^{}]{0,200})\{([^}]{0,2000})\}",
+        html_shipped)
+    for _sel36, _body36 in _lab_rules36:
+        for _bad36 in ("var(--cyan)", "var(--phosphor)",
+                       "var(--glow-cyan)", "var(--line-glow)"):
+            if _bad36 in _body36:
+                r36_detail.append(
+                    f"Lab rule {_sel36.strip()[-50:]!r} uses "
+                    f"{_bad36} (quarantine breach)")
+    if "border:1px dashed var(--amber-border)" not in html_shipped:
+        r36_detail.append("Lab dashed amber border absent")
+    if "border-left:3px dashed var(--amber)" not in html_shipped:
+        r36_detail.append("Lab dashed amber spine absent")
+    for _gm36 in re.finditer(r"--grid-page:rgba\(([^)]+)\)",
+                             html_shipped):
+        _alpha36 = float(_gm36.group(1).rsplit(",", 1)[-1])
+        if _alpha36 > 0.04:
+            r36_detail.append(
+                f"--grid-page alpha {_alpha36} > 0.04")
+    if "prefers-reduced-motion:reduce" not in html_shipped:
+        r36_detail.append("reduced-motion guard absent (R36)")
+    _bf_allow36 = (".rail", ".ticker", ".bottom-bar",
+                   ".more-popover", ".more-sheet", ".modal",
+                   "nav.tabs", ".status-bar")
+    for _sel36 in re.findall(r"([^{}]{1,200})\{[^}]{0,2000}backdrop-filter",
+                             html_shipped):
+        if not any(k in _sel36 for k in _bf_allow36):
+            r36_detail.append(
+                f"backdrop-filter outside rationing allowlist: "
+                f"{_sel36.strip()[-60:]!r}")
+    check("R36 design-token integrity (Revamp U1)",
+          not r36_detail,
+          "; ".join(r36_detail[:12]) if r36_detail else
+          "strict inventory 0 unallowlisted (sources + "
+          "compiled); contrast v2 pass; Lab quarantine "
+          "dashed amber, zero cyan/phosphor; grid alpha "
+          "<=0.04; backdrop rationed")
+
+    # --- R37: navigation shell geometry (Revamp U1) ---
+    r37_detail = []
+    _bb37 = re.search(r'<nav class="bottom-bar".*?</nav>',
+                      html_shipped, re.S)
+    _bb_btns37 = re.findall(
+        r'class="nav-btn"[^>]*>([^<]+)</button>',
+        _bb37.group(0)) if _bb37 else []
+    if _bb_btns37 != ["Universe", "Browse", "Learn", "More"]:
+        r37_detail.append(
+            f"bottom bar items {_bb_btns37} != "
+            "[Universe, Browse, Learn, More]")
+    for _frag37, _why37 in (
+            (".bottom-bar .nav-btn{flex:1;min-height:48px;"
+             "min-width:48px", "bottom targets >=48px"),
+            (".search-icon-btn{display:inline-flex",
+             "phone search icon shown"),
+            (".rail-nav{display:none}", "phone rail nav hidden"),
+            (".ticker{display:none}", "phone ticker hidden"),
+            ("max-width:96px", "tablet search pill <=96px")):
+        if _frag37 not in html_shipped:
+            r37_detail.append(f"{_why37} absent ({_frag37!r})")
+    # RSI-30/RSI-33: bare fragments (gap:8px x25, clearance
+    # x2, icon 48x48 x4, min-height:44px x2) were proxies —
+    # unrelated rules could satisfy them while the target
+    # rule drifted. Rule-scoped cascade-effective value
+    # extraction replaces each one; sabotage R37-5/7/8/9
+    # proves each extraction catches its own drift.
+    _floors37 = re.findall(
+        r"\.trust-strip\{[^}]{0,2000}min-height:(\d+)px",
+        html_shipped)
+    _floor37 = _floors37[-1] if _floors37 else None
+    if _floor37 is None or int(_floor37) < 44:
+        r37_detail.append(
+            "44px touch floor rule value: "
+            f"{_floor37 if _floor37 else 'absent'}")
+    _gaps37 = re.findall(
+        r"\.bottom-bar\{[^}]{0,2000}?gap:(\d+)px",
+        html_shipped)
+    _gap37 = _gaps37[-1] if _gaps37 else None
+    if _gap37 is None or int(_gap37) < 8:
+        r37_detail.append(
+            "bottom spacing gap value: "
+            f"{_gap37 if _gap37 else 'absent'} "
+            "(expected >=8px)")
+    _clrs37 = re.findall(
+        r"\.wrap\{padding-bottom:calc\((\d+)px \+ "
+        r"env\(safe-area-inset-bottom\)\)\}",
+        html_shipped)
+    _clr37 = _clrs37[-1] if _clrs37 else None
+    if _clr37 is None or int(_clr37) != 72:
+        r37_detail.append(
+            "bottom clearance value: "
+            f"{_clr37 if _clr37 else 'absent'} "
+            "(expected 72px+safe-area)")
+    _icons37 = re.findall(
+        r"\.search-icon-btn\{[^}]{0,2000}?width:(\d+)px;"
+        r"height:(\d+)px",
+        html_shipped)
+    _icon37 = _icons37[-1] if _icons37 else None
+    if _icon37 != ("48", "48"):
+        r37_detail.append(
+            "search icon size: "
+            f"{(_icon37[0] + 'x' + _icon37[1]) if _icon37 else 'absent'} "
+            "(expected 48x48)")
+    _rail37 = re.search(r'<nav class="rail-nav".*?</nav>',
+                        html_shipped, re.S)
+    _rail_labels37 = re.findall(
+        r'class="nav-btn"[^>]*>([^<]+)</button>',
+        _rail37.group(0)) if _rail37 else []
+    if _rail_labels37 != ["Universe", "Browse", "Learn",
+                           "More ▾"]:
+        r37_detail.append(
+            f"rail items {_rail_labels37} != 4-item U1 rail")
+    def _rail_width37(labels, viewport):
+        # Width model from shipped CSS: tablet band
+        # (768-1023px) hides the brand subtitle, tightens
+        # nav padding to 8px 6px at .85rem and reduces the
+        # search pill to its kbd chip; desktop keeps the
+        # full brand block and pill. Char widths are
+        # conservative per-band estimates; +10% cross-OS
+        # factor (G17b) applies on top.
+        if viewport < 1024:
+            _char, _pad, _brand, _pill, _toggle = \
+                7.0, 14, 146, 52, 92
+        else:
+            _char, _pad, _brand, _pill, _toggle = \
+                7.6, 22, 240, 140, 92
+        _w = sum(len(t) * _char + _pad for t in labels)
+        _w += 8 * max(0, len(labels) - 1)
+        _w += _brand + _pill + _toggle + 32
+        return _w * 1.10
+    for _vp37 in (768, 901, 960, 1280):
+        _inner37 = min(_vp37, 1180) - 40
+        if _rail_width37(_rail_labels37, _vp37) > _inner37:
+            r37_detail.append(
+                f"rail wraps at {_vp37}px (projected "
+                f"{_rail_width37(_rail_labels37, _vp37):.0f}px "
+                f"> {_inner37}px)")
+        _synth37 = _rail_labels37[:3] + ["Full Map"] + \
+            _rail_labels37[3:]
+        if _rail_width37(_synth37, _vp37) > _inner37:
+            r37_detail.append(
+                f"synthetic 5-item rail wraps at {_vp37}px "
+                f"(projected "
+                f"{_rail_width37(_synth37, _vp37):.0f}px > "
+                f"{_inner37}px)")
+    _rail_h37 = re.search(
+        r"\.rail-inner\{[^}]*min-height:(\d+)px",
+        html_shipped)
+    if not _rail_h37 or int(_rail_h37.group(1)) + 1 > 64:
+        r37_detail.append(
+            "rail height exceeds 64px guard: "
+            f"{_rail_h37.group(1) if _rail_h37 else 'absent'}")
+    _sheet37 = re.search(r'id="more-sheet"[^>]*>(.*?)</div>',
+                         html_shipped, re.S)
+    _sheet_items37 = re.findall(r'class="more-item"',
+                                _sheet37.group(1)) \
+        if _sheet37 else []
+    if len(_sheet_items37) != 7:
+        r37_detail.append(
+            f"More sheet items {len(_sheet_items37)} != 7")
+    if _sheet37 and "unref-badge" not in _sheet37.group(1):
+        r37_detail.append("More sheet Lab UNREFEREED badge absent")
+    if _sheet37 and "Settings / Reset Prefs" not in \
+            _sheet37.group(1):
+        r37_detail.append("More sheet Settings item absent")
+    _pop37 = re.search(r'id="more-popover"[^>]*>(.*?)</div>',
+                       html_shipped, re.S)
+    if not _pop37 or len(re.findall(r'class="more-item"',
+                                    _pop37.group(1))) != 6:
+        r37_detail.append("More popover items != 6")
+    for _dest37 in ("journey", "lean", "lab", "ai",
+                    "contribute"):
+        if f'data-view="{_dest37}"' not in html_shipped:
+            r37_detail.append(
+                f"More destination {_dest37} unreachable")
+    if 'data-action="ask"' not in html_shipped:
+        r37_detail.append("More Ask MATHNET action absent")
+    check("R37 navigation shell geometry (Revamp U1)",
+          not r37_detail,
+          "; ".join(r37_detail[:6]) if r37_detail else
+          "bottom bar 4x48px + 8px gaps + 72px clearance; "
+          "rail single-row incl. synthetic Full Map at "
+          "768/901/960/1280 (+10% labels); More sheet 7 / "
+          "popover 6; every destination <=2 taps")
+
+    # --- R40: performance engine structure (Revamp U1) ---
+    r40_detail = []
+    _islands40 = {}
+    for _iid40 in ("data-preprints", "data-ai", "data-learn",
+                   "data-lean", "data-journey",
+                   "data-contribute"):
+        _im40 = re.search(
+            r'<script type="application/json" id="' + _iid40
+            + r'">(.*?)</script>', html_shipped, re.S)
+        if not _im40:
+            r40_detail.append(f"island {_iid40} absent")
+            continue
+        try:
+            _pl40 = json.loads(_im40.group(1))
+        except ValueError:
+            _pl40 = None
+        if not isinstance(_pl40, str):
+            r40_detail.append(
+                f"island {_iid40} payload not a JSON string")
+            continue
+        _islands40[_iid40] = _im40.group(0)
+    for _vid40 in ("view-journey", "view-learn", "view-lean",
+                   "view-lab", "view-ai", "view-contribute"):
+        _sm40 = re.search(r'<section[^>]*id="' + _vid40
+                          + r'"[^>]*>(.*?)</section>',
+                          html_shipped, re.S)
+        if not _sm40 or _sm40.group(1).strip():
+            r40_detail.append(
+                f"secondary section {_vid40} not empty "
+                "in shipped HTML (eager DOM)")
+    _total40 = len(html_shipped.encode("utf-8"))
+    _excl40 = sum(len(_islands40[i].encode("utf-8"))
+                  for i in ("data-preprints", "data-ai",
+                            "data-learn", "data-lean")
+                  if i in _islands40)
+    _crit40 = _total40 - _excl40
+    _excl40b = sum(len(m.group(0).encode("utf-8"))
+                   for m in re.finditer(
+                       r'<script type="application/json" '
+                       r'id="data-(?:preprints|ai|learn|lean)">'
+                       r'.*?</script>', html_shipped, re.S))
+    if _excl40 != _excl40b:
+        r40_detail.append(
+            f"critical-path methods disagree: {_excl40} "
+            f"vs {_excl40b}")
+    if _crit40 > 2150000:
+        r40_detail.append(
+            f"critical-path {_crit40}B > 2,150,000B")
+    if _total40 > 1953444:
+        r40_detail.append(
+            f"total {_total40}B > U1 ceiling 1,953,444B "
+            f"(baseline 1,938,444 + 15,000)")
+    if _total40 > 2600000:
+        r40_detail.append(
+            f"total {_total40}B > hard ceiling 2,600,000B")
+    _ids40 = set(re.findall(r'id="([^"]+)"', html))
+    for _a40 in sorted(set(re.findall(r'href="#([^"]+)"',
+                                      html))):
+        if "=" in _a40:
+            _k40, _, _it40 = _a40.partition("=")
+            if _k40 in ("ai", "lab"):
+                if f"{_k40}-{_it40}" not in _ids40:
+                    r40_detail.append(
+                        f"router link #{_a40} has no target")
+            elif _k40 == "view":
+                if _it40.lower() not in (
+                        "universe", "explore", "browse",
+                        "map", "ask", "graph", "journey",
+                        "learn", "lean", "lab", "ai",
+                        "contribute"):
+                    r40_detail.append(
+                        f"unknown view route #{_a40}")
+            elif _k40 not in ("proof", "realm"):
+                r40_detail.append(
+                    f"unknown router fragment #{_a40}")
+        elif _a40 not in _ids40:
+            r40_detail.append(
+                f"anchor #{_a40} has no target id "
+                "(DOM+islands union)")
+    _perf40 = {}
+    _index40 = None
+    import subprocess as _sp40
+    import shutil as _sh40
+    _node40 = _sh40.which("node")
+    if not _node40:
+        r40_detail.append("node not on PATH for R40")
+    else:
+        _runs40 = []
+        for _run40 in range(3):
+            _r40 = _sp40.run(
+                [_node40, str(_HERE / "test_load_time.js"),
+                 str(HTML), str(len(model["theorems"]))],
+                capture_output=True, text=True)
+            _pm40 = re.search(r"PERF (\{.*\})", _r40.stdout)
+            _im40 = re.search(r"INDEXJSON (\{.*\})",
+                              _r40.stdout)
+            if _im40:
+                _index40 = json.loads(_im40.group(1))
+            if _r40.returncode != 0 or not _pm40:
+                _fails40 = [ln for ln in
+                            _r40.stdout.splitlines()
+                            if ln.startswith("FAIL")]
+                r40_detail.append(
+                    f"R40 harness run failed rc="
+                    f"{_r40.returncode}: "
+                    + ("; ".join(_fails40[:3]) or
+                       (_r40.stdout + _r40.stderr)[-300:]))
+                break
+            _runs40.append(json.loads(_pm40.group(1)))
+        if len(_runs40) == 3:
+            # RSI-39 LOADMAX: worst in-window load across
+            # the 3 median runs (quiet = load1max < cores).
+            _lm40 = max((r.get("loadMax1") or 0)
+                        for r in _runs40)
+            import os as _os40
+            print(f"LOADMAX load1max={_lm40:.2f} "
+                  f"cores={_os40.cpu_count()} "
+                  f"(R40 median-of-3 window)")
+            for _k40 in _runs40[0]:
+                _vals40 = sorted(r[_k40] for r in _runs40
+                                 if isinstance(r.get(_k40),
+                                               (int, float)))
+                if _vals40:
+                    _perf40[_k40] = _vals40[len(_vals40) // 2]
+            # Fix U1-2a: tabSwitchMaxMs is the first-chunk
+            # boundary (120ms hard spec kept, Q2b); the
+            # streamed full mount is asserted separately
+            # at <=350ms so chunked mounting can never
+            # hide mount cost past the timer (G20b).
+            _spec40 = {"parseMs": 350, "evalMs": 600,
+                       "firstPaintMs": 1200, "settleMs": 1800,
+                       "tabSwitchMaxMs": 120,
+                       "tabSwitchFirstChunkMs": 120,
+                       "tabSwitchFullMountMs": 350,
+                       "detailOpenMaxMs": 350,
+                       "searchLatencyMs": 25,
+                       "frameAvgMs": 10.0}
+            for _k40, _b40 in sorted(_spec40.items()):
+                _v40 = _perf40.get(_k40)
+                if _v40 is None or _v40 > _b40:
+                    r40_detail.append(
+                        f"perf median {_k40}={_v40}ms "
+                        f"exceeds U1 hard spec {_b40}ms")
+    check("R40 performance engine structure (Revamp U1)",
+          not r40_detail,
+          "; ".join(r40_detail[:6]) if r40_detail else
+          f"islands inert + sections empty; total "
+          f"{_total40}B <= 1,953,444B; critical-path "
+          f"{_crit40}B <= 2,150,000B (two methods agree); "
+          f"anchors resolve over DOM+islands; perf medians "
+          f"of 3 inside hard spec {_perf40}")
+
+    # --- R40-IDX: boot indexes recomputed from the model ---
+    r40i_detail = []
+    if _index40 is None:
+        r40i_detail.append("harness emitted no INDEXJSON")
+    else:
+        _nodes40 = [p["id"] for p in proofs] + \
+            [c["id"] for c in concepts]
+        _adj_out40 = {n: set() for n in _nodes40}
+        _adj_in40 = {n: set() for n in _nodes40}
+        for _e40 in edges:
+            _f40, _t40 = _e40["from"], _e40["to"]
+            if _f40 in _adj_out40 and _t40 in _adj_in40:
+                _adj_out40[_f40].add(_t40)
+                _adj_in40[_t40].add(_f40)
+        _exp_adj_out = {n: sorted(v)
+                        for n, v in _adj_out40.items()}
+        _exp_adj_in = {n: sorted(v)
+                       for n, v in _adj_in40.items()}
+        def _cone40(start, adj):
+            _dist = {start: 0}
+            _queue = [start]
+            while _queue:
+                _nxt = []
+                for _n in _queue:
+                    for _m in adj.get(_n, ()):
+                        if _m not in _dist:
+                            _dist[_m] = _dist[_n] + 1
+                            _nxt.append(_m)
+                _queue = _nxt
+            return sorted(
+                ([_k, _v] for _k, _v in _dist.items()
+                 if _k != start),
+                key=lambda kv: (kv[1], kv[0]))
+        _exp_anc = {n: _cone40(n, _exp_adj_out)
+                    for n in _nodes40}
+        _exp_desc = {n: _cone40(n, _exp_adj_in)
+                     for n in _nodes40}
+        _thm40 = {p["id"] for p in proofs}
+        _depth40 = {}
+        def _depth_of40(nid, seen):
+            if nid in _depth40:
+                return _depth40[nid]
+            if nid not in _thm40:
+                _depth40[nid] = 0
+                return 0
+            _pre = [x for x in _exp_adj_out[nid]
+                    if x in _thm40 and x not in seen]
+            _d = 1 if not _pre else 1 + max(
+                _depth_of40(x, seen | {nid}) for x in _pre)
+            _depth40[nid] = _d
+            return _d
+        for _n40 in _nodes40:
+            _depth_of40(_n40, set())
+        def _era40(when):
+            _txt = str(when or "")
+            if re.search(r"(\d+)\s*BCE", _txt, re.I):
+                return "ancient"
+            _cent = re.search(
+                r"(\d+)(?:st|nd|rd|th)[\u2013-]"
+                r"(\d+)(?:st|nd|rd|th)\s*century\s*CE",
+                _txt, re.I)
+            _year = None
+            if _cent:
+                _year = int(_cent.group(1)) * 100
+            else:
+                _ym = re.search(r"\b(\d{3,4})\b", _txt)
+                if _ym:
+                    _year = int(_ym.group(1))
+                else:
+                    _cm = re.search(
+                        r"(\d+)(?:st|nd|rd|th)\s*century",
+                        _txt, re.I)
+                    if _cm:
+                        _year = int(_cm.group(1)) * 100
+            if _year is None:
+                return "unknown"
+            if _year <= 500:
+                return "ancient"
+            if _year <= 1600:
+                return "medieval"
+            if _year <= 1800:
+                return "early-modern"
+            if _year <= 1900:
+                return "modern"
+            return "contemporary"
+        _fac40 = {"field": {}, "difficulty": {}, "era": {},
+                  "layer": {L: {} for L in
+                            ("L1", "L2", "L3", "L4", "L5",
+                             "L6")},
+                  "gate": {}}
+        def _post40(mp, key, pid):
+            mp.setdefault(key, []).append(pid)
+        _tok40 = {}
+        for _p40 in proofs:
+            _post40(_fac40["field"], _p40["field"],
+                    _p40["id"])
+            _post40(_fac40["difficulty"], str(_p40["level"]),
+                    _p40["id"])
+            _post40(_fac40["era"], _era40(_p40["when"]),
+                    _p40["id"])
+            _post40(_fac40["gate"], _p40["gate"], _p40["id"])
+            for _L40 in ("L1", "L2", "L3", "L4", "L5", "L6"):
+                _st40 = ((_p40.get("layers") or {}).get(_L40)
+                         or {}).get("status", "absent")
+                _post40(_fac40["layer"][_L40], _st40,
+                        _p40["id"])
+            _text40 = " ".join(
+                str(_p40.get(k) or "") for k in
+                ("title", "field", "statement", "plain",
+                 "technique", "discipline")).lower()
+            _text40 = _text40.replace("\u2018", "'").replace(
+                "\u2019", "'")
+            _text40 = re.sub(r"\s+", " ", _text40).strip()
+            _seen40 = set()
+            for _t40 in re.split(
+                    r"[^a-z0-9\u00e0-\u00ff\u221a]+", _text40):
+                if len(_t40) > 1 and _t40 not in _seen40:
+                    _seen40.add(_t40)
+                    _post40(_tok40, _t40, _p40["id"])
+        for _t40 in _tok40:
+            _tok40[_t40] = sorted(set(_tok40[_t40]))
+        _exp40 = {"adjOut": _exp_adj_out,
+                  "adjIn": _exp_adj_in, "anc": _exp_anc,
+                  "desc": _exp_desc, "depth": _depth40,
+                  "facets": _fac40, "tokenIndex": _tok40,
+                  "tokenList": sorted(_tok40)}
+        for _k40, _want40 in _exp40.items():
+            if _index40.get(_k40) != _want40:
+                r40i_detail.append(
+                    f"index {_k40} != Python recomputation")
+    check("R40-IDX boot indexes recomputed (Revamp U1)",
+          not r40i_detail,
+          "; ".join(r40i_detail[:6]) if r40i_detail else
+          "adjacency/cones/depth/facets/era/tokenIndex "
+          "exactly match independent Python recomputation "
+          "from the model")
 
 except Exception as exc:  # the suite fails with a named check, never crashes
     import traceback as _tb

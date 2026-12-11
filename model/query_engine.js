@@ -212,6 +212,12 @@ function matchTheorem(data, frag) {
  * to = prerequisite (model convention). prereqsOf walks
  * from->to; dependentsOf walks to->from. */
 function adjacency(data) {
+  var _qidx = (typeof window !== "undefined" && window.MATHNET_INDEX) ? window.MATHNET_INDEX : null;
+  if (_qidx && typeof EDGES !== "undefined" && data && data.edges === EDGES && _qidx.adjOut && _qidx.adjIn){
+    var _edgeByPair = {};
+    data.edges.forEach(function (e) { _edgeByPair[e.from + ">" + e.to] = e; });
+    return { prereqs: _qidx.adjOut, dependents: _qidx.adjIn, edgeByPair: _edgeByPair };
+  }
   var prereqs = {}, dependents = {}, edgeByPair = {};
   data.proofs.forEach(function (p) {
     prereqs[p.id] = []; dependents[p.id] = [];

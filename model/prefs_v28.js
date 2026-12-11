@@ -28,7 +28,8 @@ var PREFS_DEFAULTS = {
   collapsedFields: [],
   visitedIds: [],
   wowDismissed: false,
-  seenReveal: false
+  seenReveal: false,
+  tickerCollapsed: false
 };
 
 function sanitizePrefs(raw) {
@@ -56,6 +57,7 @@ function sanitizePrefs(raw) {
   out.visitedIds = strList(src.visitedIds);
   out.wowDismissed = src.wowDismissed === true;
   out.seenReveal = src.seenReveal === true;
+  out.tickerCollapsed = src.tickerCollapsed === true;
   return out;
 }
 
