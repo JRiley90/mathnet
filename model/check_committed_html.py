@@ -33,7 +33,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-HTML = sys.argv[1] if len(sys.argv) > 1 else "generated-prototype-v28.html"
+HTML = sys.argv[1] if len(sys.argv) > 1 else "generated-prototype-v29a.html"
 
 # A path given on the command line is taken as given (relative to the
 # caller's working directory, exactly as typed — the workflow passes
@@ -65,12 +65,34 @@ print(f"latest.json: {latest.get('result')} — "
       f"{latest.get('run_file')} "
       f"({latest.get('run_finished_utc')})")
 
-suite = subprocess.run([sys.executable, "test_prototype.py", str(html_path)],
-                       capture_output=True, text=True, cwd=str(HERE))
-print(suite.stdout, end="")
-if suite.returncode != 0:
-    print(suite.stderr, end="", file=sys.stderr)
-    print("RESULT: STALE — committed HTML fails the generated suite; "
+# Byte-only freshness (RSI-39 duplicate-measurement fix):
+# rebuild with the suite skipped and compare SHA-256.
+# The generated suite already ran on these exact bytes
+# at ship time (generator MN-BL-02 gate); re-running it
+# here double-counted perf evidence and let load noise
+# flip verdicts. Identical bytes => identical verdict.
+import hashlib
+import os
+
+env = dict(os.environ, MATHNET_SKIP_SUITE="1")
+rebuild = subprocess.run([sys.executable, "build_prototype.py"],
+                         capture_output=True, text=True,
+                         cwd=str(HERE), env=env)
+print(rebuild.stdout, end="")
+tmp_path = HERE / "generated-prototype-v29a.html.tmp"
+if rebuild.returncode != 0 or not tmp_path.is_file():
+    print(rebuild.stderr, end="", file=sys.stderr)
+    print("RESULT: STALE — byte rebuild failed; "
           "regenerate with build_prototype.py before committing.")
     sys.exit(1)
-print(f"RESULT: FRESH — {HTML} matches the model and latest.json.")
+committed_sha = hashlib.sha256(html_path.read_bytes()).hexdigest()
+rebuild_sha = hashlib.sha256(tmp_path.read_bytes()).hexdigest()
+tmp_path.unlink()
+print(f"committed SHA-256: {committed_sha}")
+print(f"rebuild   SHA-256: {rebuild_sha}")
+if committed_sha != rebuild_sha:
+    print("RESULT: STALE — committed HTML differs from a fresh "
+          "rebuild; regenerate with build_prototype.py.")
+    sys.exit(1)
+print(f"RESULT: FRESH — {HTML} is byte-identical to a fresh rebuild "
+      f"and matches latest.json.")

@@ -8,7 +8,8 @@ as the template.
 
   python3 build_prototype.py
 
-Writes: generated-prototype-v28.html (next to this file; Cycle 24
+Writes: generated-prototype-v29a.html (next to this file; Revamp
+U1 navigation shell + lazy islands; Cycle 24
 Increment 4 admits the Prime Number Theorem and Dirichlet's
 theorem on primes in arithmetic progressions (40 -> 42) and
 replaces the white-box Banzai avatar with the transparent
@@ -153,7 +154,7 @@ _HERE = Path(__file__).resolve().parent
 # so the generator works from ANY working directory.
 MODEL = str(_HERE / "mathnet-model-v1.json")
 TEMPLATE = str((_HERE / "../../../your_files/mathnet-mathematical-intelligence-network/mathnet-mathematical-intelligence-network.html").resolve())
-OUT = "generated-prototype-v28.html"
+OUT = "generated-prototype-v29a.html"
 
 m = json.load(open(MODEL))
 html = open(TEMPLATE).read()
@@ -642,12 +643,12 @@ def _graph_block(layout_js, graph_js):
             + concepts_js + "\n"
             + "var LAYOUT = " + layout_js + ";\n"
             + "var NODES = " + json.dumps(_nodes,
-                                          ensure_ascii=False)
+                                          ensure_ascii=False, separators=(",", ":"))
             + ";\n"
             + "var EDGES = " + json.dumps(_edges,
-                                          ensure_ascii=False)
+                                          ensure_ascii=False, separators=(",", ":"))
             + ";\n"
-            + "var POS = " + json.dumps(_pos, ensure_ascii=False)
+            + "var POS = " + json.dumps(_pos, ensure_ascii=False, separators=(",", ":"))
             + ";\n"
             + short_js + "\n"
             + graph_js + "\n"
@@ -894,6 +895,7 @@ def proof_js(t):
         "title": t["title"],
         "proofCount": _proof_count,
         "field": t["field"],  # display field — must match the filter <option> values exactly ("Number theory", "Geometry", "Algebra & series"); t["discipline"] is the lowercase taxonomy value and would break filtering
+        "discipline": t["discipline"],  # U1: taxonomy value for the boot token index only (never a filter value)
         "level": t["level"],
         "statement": t["informal_statement"],
         "plain": t["plain"],
@@ -925,7 +927,7 @@ def proof_js(t):
         "sources": _sources_js, "widget": _widget,
         "formalAlt": _formal_alt,
     }
-    return "  " + json.dumps(obj, ensure_ascii=False) + ","
+    return "  " + json.dumps(obj, ensure_ascii=False, separators=(",", ":")) + ","
 
 
 def _counts_paragraph():
@@ -980,7 +982,7 @@ patch_block(r"var PROOFS = \[", "/* ================= GRAPH ================= */
 
 # ---- 2. CONCEPTS ----
 concepts_js = "var CONCEPTS = [\n" + ",\n".join(
-    "  " + json.dumps({"id": c["id"], "label": c["label"], "sub": c["sub"], "definition": c.get("definition", ""), "note": c.get("note", ""), "x": c["x"], "y": c["y"]}, ensure_ascii=False)
+    "  " + json.dumps({"id": c["id"], "label": c["label"], "sub": c["sub"], "definition": c.get("definition", ""), "note": c.get("note", ""), "x": c["x"], "y": c["y"]}, ensure_ascii=False, separators=(",", ":"))
     for c in m["concepts"]) + "\n];"
 patch_block(r"var CONCEPTS = \[", "var EDGES =", concepts_js + "\n", "CONCEPTS")
 
@@ -1071,8 +1073,8 @@ for d in m["dependencies"]:
     frac, ox, oy = EDGE_POS.get((frm, to), (0.5, 0, -10))
     _src = _src_titles.get(d.get("source", ""), "unknown")
     edge_lines.append(f'  ["{frm}","{to}","{label}",{frac},{ox},{oy},'
-                      f'{json.dumps(_src, ensure_ascii=False)},'
-                      f'{json.dumps(d.get("relationship", ""), ensure_ascii=False)}],')
+                      f'{json.dumps(_src, ensure_ascii=False, separators=(",", ":"))},'
+                      f'{json.dumps(d.get("relationship", ""), ensure_ascii=False, separators=(",", ":"))}],')
 edges_js = "var EDGES = [\n" + "\n".join(edge_lines)[:-1] + "\n];"
 patch_block(r"var EDGES = \[", "var POS =", edges_js + "\n", "EDGES")
 
@@ -1090,7 +1092,7 @@ patch_block(r"var EDGES = \[", "var POS =", edges_js + "\n", "EDGES")
 pos_obj = {LEGACY[t["id"]]: {"x": m["graph_positions"][t["id"]]["x"],
                              "y": m["graph_positions"][t["id"]]["y"]}
            for t in m["theorems"]}
-pos_js = "var POS = " + json.dumps(pos_obj, ensure_ascii=False) + ";"
+pos_js = "var POS = " + json.dumps(pos_obj, ensure_ascii=False, separators=(",", ":")) + ";"
 patch_block(r"var POS = \{", "var SHORT_LABEL", pos_js + "\n", "POS")
 
 # ---- 5. SHORT_LABEL ----
@@ -1111,7 +1113,7 @@ short["euler-product"] = "Euler Product Formula"
 # Cycle 24 Inc 4: Dirichlet's full title is too wide for
 # the narrow stage (full title stays on the record).
 short["dirichlet-theorem"] = "Dirichlet's Theorem"
-short_js = "var SHORT_LABEL = " + json.dumps(short, ensure_ascii=False) + ";"
+short_js = "var SHORT_LABEL = " + json.dumps(short, ensure_ascii=False, separators=(",", ":")) + ";"
 # SHORT_LABEL is a single line — replace that line only (a block patch to the
 # next section header would delete the whole graph-logic section).
 # Cycle 23: the short map can grow (Poincaré), so replace the
@@ -1128,14 +1130,14 @@ _l4_entry = (" { n:%d, name:%s, lede:%s,\n"
              "   scaffold:%s,\n"
              "   visit:%s }" % (
                  _l4copy["n"],
-                 json.dumps(_l4copy["name"], ensure_ascii=False),
-                 json.dumps(_l4copy["lede"], ensure_ascii=False),
+                 json.dumps(_l4copy["name"], ensure_ascii=False, separators=(",", ":")),
+                 json.dumps(_l4copy["lede"], ensure_ascii=False, separators=(",", ":")),
                  json.dumps(_l4copy["skills"],
-                            ensure_ascii=False),
+                            ensure_ascii=False, separators=(",", ":")),
                  json.dumps(_l4copy["scaffold"],
-                            ensure_ascii=False),
+                            ensure_ascii=False, separators=(",", ":")),
                  json.dumps(_l4copy.get("visit", []),
-                            ensure_ascii=False)))
+                            ensure_ascii=False, separators=(",", ":"))))
 html, _n4 = re.subn(r"(visit:\[[^\]]*\] \})\n\];",
                     lambda _mo: _mo.group(1) + ",\n" + _l4_entry
                     + "\n];", html, count=1)
@@ -1262,8 +1264,8 @@ patch_once_idempotent(
 # same latent cut applies to them at narrow width. overflow-x:auto is kept
 # as a fallback for any single unbreakable token wider than the card.
 patch_once_idempotent(
-    "  .term pre{margin:0;padding:16px;overflow-x:auto;font-family:var(--mono);font-size:.84rem;line-height:1.65;color:#cfe6e9}",
-    "  .term pre{margin:0;padding:16px;overflow-x:auto;font-family:var(--mono);font-size:.84rem;line-height:1.65;color:#cfe6e9;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}",
+    "  .term pre{margin:0;padding:16px;overflow-x:auto;font-family:var(--mono);font-size:.84rem;line-height:1.65;color:var(--code-ink)}",
+    "  .term pre{margin:0;padding:16px;overflow-x:auto;font-family:var(--mono);font-size:.84rem;line-height:1.65;color:var(--code-ink);white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}",
     "lean code block wraps at narrow width")
 
 # Post-generation assertions: both v6 fixes must be present in the output.
@@ -1273,7 +1275,7 @@ for needle, label in [
     ("backFromDetail = true; showView(detailOrigin);", "Back sets restore flag"),
     ("window.scrollTo({top:detailReturnScroll});", "scroll restored on Back"),
     ("table.evidence td.note{color:var(--ink-dim);overflow-wrap:anywhere;word-break:break-word}", "evidence cell wrap rule"),
-    ("  .term pre{margin:0;padding:16px;overflow-x:auto;font-family:var(--mono);font-size:.84rem;line-height:1.65;color:#cfe6e9;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}", "lean code block wrap rule"),
+    ("  .term pre{margin:0;padding:16px;overflow-x:auto;font-family:var(--mono);font-size:.84rem;line-height:1.65;color:var(--code-ink);white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}", "lean code block wrap rule"),
 ]:
     assert needle in html, f"V6 FIX CHECK FAIL [{label}]: missing from generated output: {needle[:70]!r}"
 print("v6 fixes confirmed in generated output (scroll restoration + evidence wrap).")
@@ -1421,7 +1423,7 @@ if _res != "PASS":
     # Qualify the footer count: the verification runs are the
     # recorded MN-VRF records, not the latest re-run's outcome.
     _data_model_p = _data_model_p.replace("</p>", _footer_note, 1)
-    _banner = (f'<div id="lean-check-banner" style="background:#8a1f1f;color:#fff;'
+    _banner = (f'<div id="lean-check-banner" style="background:var(--red-solid);color:var(--ink-on-danger);'
                f'padding:14px 18px;font-weight:bold;font-size:1.05rem;">'
                f"Latest automated Lean check: <strong>{_res}</strong> ({_when}) "
                f"— {_banner_status}.{_banner_tail}</div>")
@@ -1669,7 +1671,7 @@ patch_block(r"<pre>'Nat\.infinite_setOfPred_prime' depends on axioms:",
 # CSS: preview card + edge-info panel + invisible edge hit-lines.
 patch_once("  .node.dim{opacity:.18}",
            "  .node.dim{opacity:.18}\n"
-           "  .edge-hit{stroke:rgba(0,0,0,0);stroke-width:26;pointer-events:stroke;cursor:pointer}\n"
+           "  .edge-hit{stroke:transparent;stroke-width:26;pointer-events:stroke;cursor:pointer}\n"
            "  .edge.chain{stroke:var(--cyan);stroke-width:2.5;opacity:1}\n"
            "  .edge-label.chain{fill:var(--cyan);font-weight:700}\n"
            "  #chain-banner{display:flex;align-items:center;gap:12px;margin:10px 0 0;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-size:.92rem}\n"
@@ -1687,10 +1689,10 @@ patch_once("  .node.dim{opacity:.18}",
            "  .formal-lean pre{font-family:var(--mono);font-size:.82rem;white-space:pre-wrap;word-break:break-word;margin:8px 0}\n"
            "  .formal-lean .formal-src{color:var(--ink-faint);font-size:.82rem;margin:4px 0 0}\n"
            "  .node:focus{outline:none}\n"
-           "  .node:focus-visible circle.core{stroke:#fff;stroke-width:3}\n"
+           "  .node:focus-visible circle.core{stroke:var(--ink);stroke-width:3}\n"
            "  .node:focus-visible .halo{stroke:var(--cyan);stroke-width:2.5}\n"
            "  #explore-count{margin:-6px 0 14px}\n"
-           "  #node-preview{position:absolute;z-index:5;width:280px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;box-shadow:0 6px 24px rgba(0,0,0,.45);pointer-events:none}\n"
+           "  #node-preview{position:absolute;z-index:5;width:280px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;box-shadow:0 6px 24px var(--shadow-ink);pointer-events:none}\n"
            "  #node-preview .npv-title{font-family:var(--serif);font-weight:500;font-size:1rem;line-height:1.25}\n"
            "  #node-preview .npv-plain{color:var(--ink-dim);font-size:.85rem;margin-top:4px}\n"
            "  #node-preview .npv-count{color:var(--ink-faint);font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;margin-top:6px}\n"
@@ -2024,8 +2026,8 @@ patch_once("renderGraph();\n\n/* ================= EXPLORE CARDS ===============
 #     live re-verify pending" until then).
 patch_once("  #edge-info .ei-rel,#edge-info .ei-src{color:var(--ink-dim);font-size:.85rem;margin-top:4px}",
            "  #edge-info .ei-rel,#edge-info .ei-src{color:var(--ink-dim);font-size:.85rem;margin-top:4px}\n"
-           "  .node text{paint-order:stroke;stroke:#020304;stroke-width:3.5px;stroke-linejoin:round}\n"
-           "  .node .hit{fill:rgba(0,0,0,0);pointer-events:all}\n"
+           "  .node text{paint-order:stroke;stroke:var(--stage-bg);stroke-width:3.5px;stroke-linejoin:round}\n"
+           "  .node .hit{fill:transparent;pointer-events:all}\n"
            "  @media (max-width:860px){\n"
            "    .node text{font-size:15px}\n"
            "    .node .sub{font-size:12px}\n"
@@ -2332,13 +2334,13 @@ _narrow_js = (
     "var NARROW_VIEWBOX = " + json.dumps(
         {"w": _narrow["vb_w"], "h": _narrow["vb_h"]}) + ";\n"
     "var NARROW_POS = " + json.dumps(_narrow["pos"],
-                                     ensure_ascii=False) + ";\n"
+                                     ensure_ascii=False, separators=(",", ":")) + ";\n"
     "var NARROW_EDGE_POS = " + json.dumps(
         {f"{k[0]}->{k[1]}": list(v)
          for k, v in NARROW_EDGE_POS.items()},
-        ensure_ascii=False) + ";\n"
+        ensure_ascii=False, separators=(",", ":")) + ";\n"
     "var NARROW_EDGE_LABEL = " + json.dumps(_narrow_labels,
-                                            ensure_ascii=False) + ";\n"
+                                            ensure_ascii=False, separators=(",", ":")) + ";\n"
 )
 patch_once("var svg = document.getElementById('graph-svg');",
            _narrow_js + "var svg = document.getElementById('graph-svg');",
@@ -2809,7 +2811,7 @@ patch_once(
     "", "C19I-SCOPE-STRIP-REMOVE")
 patch_once(
     "  .scope-strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}\n"
-    "  .scope-strip span{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--silver);background:rgba(255,255,255,.02)}\n"
+    "  .scope-strip span{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--silver);background:var(--tint-subtle)}\n"
     "  .scope-strip span b{color:var(--cyan);font-weight:600}\n"
     "  .scope-strip span.warn b{color:var(--amber)}\n",
     "", "C19I-SCOPE-CSS-REMOVE")
@@ -3136,35 +3138,32 @@ _css = """
   .brand{display:flex;align-items:center;gap:16px}
   .banzai-avatar{display:inline-block;width:56px;height:56px;background-image:url("data:image/png;base64,__AVATAR_B64__");background-size:contain;background-repeat:no-repeat;background-position:center bottom;flex:none}
   .brand .subtitle{font-family:var(--serif);color:var(--cyan);font-size:1.15rem;margin:2px 0 0}
-  .status-bar{border-top:1px solid var(--line-soft)}
-  .status-inner{max-width:1180px;margin:0 auto;padding:7px 20px;display:flex;flex-wrap:wrap;gap:4px 18px;font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--silver)}
-  .status-inner b{color:var(--cyan);font-weight:600}
-  .manifesto{border:1px solid var(--cyan-dim);border-radius:14px;padding:6px 20px 18px;margin:0 0 22px;background:rgba(56,225,232,.04)}
+  .manifesto{border:1px solid var(--cyan-dim);border-radius:14px;padding:6px 20px 18px;margin:0 0 22px;background:var(--cyan-faint)}
   .manifesto p{font-family:var(--serif);font-size:1.08rem;color:var(--ink);margin:0}
-  .lab-banner{border:1px solid #5c4d21;background:rgba(232,196,118,.07);border-radius:12px;padding:14px 16px;color:var(--ink);margin:0 0 16px}
+  .lab-banner{border:1px solid var(--amber-border);background:var(--lab-bg);border-radius:12px;padding:14px 16px;color:var(--ink);margin:0 0 16px}
   .lab-strip{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
-  .lab-strip span{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid #5c4d21;border-radius:999px;padding:7px 12px;color:var(--amber);background:rgba(232,196,118,.04)}
+  .lab-strip span{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--amber-border);border-radius:999px;padding:7px 12px;color:var(--amber);background:var(--amber-tint)}
   .lab-strip span b{color:var(--ink)}
   .lab-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
   .lab-filters select{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:.88rem;min-height:2.5rem}
-  .lab-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin:0 0 14px}
+  .lab-card{background:var(--lab-bg);border:1px dashed var(--amber-border);border-left:3px dashed var(--amber);border-radius:14px;padding:20px;margin:0 0 14px}
   .lab-head{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}
   .lab-ref{font-family:var(--mono);color:var(--amber);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase}
-  .lab-tag{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid #5c4d21;border-radius:999px;padding:5px 9px;color:var(--amber)}
+  .lab-tag{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--amber-border);border-radius:999px;padding:5px 9px;color:var(--amber)}
   .lab-card h3{font-family:var(--serif);font-weight:500;font-size:1.3rem;margin:6px 0;line-height:1.25}
   .lab-plain{color:var(--ink-dim);margin:0}
   .lab-chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
   .lchip{font-family:var(--mono);font-size:.68rem;letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:5px 9px;color:var(--silver)}
-  .lchip.review{border-color:#5e3d3d;color:var(--red)}
-  .lchip.lean-ok{border-color:var(--cyan-dim);color:var(--cyan)}
-  .lchip.lean-bad{border-color:#5c4d21;color:var(--amber)}
-  .lab-card h4{font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);margin:16px 0 6px}
+  .lchip.review{border-color:var(--red-border);color:var(--red)}
+  .lchip.lean-ok{border-color:var(--amber-border);color:var(--amber)}
+  .lchip.lean-bad{border-color:var(--amber-border);color:var(--amber)}
+  .lab-card h4{font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--amber-ink);margin:16px 0 6px}
   .lab-card p{color:var(--ink-dim);margin:0 0 8px;overflow-wrap:anywhere}
   .lab-card,.ai-card{scroll-margin-top:130px}
   .lab-stmt{font-family:var(--serif);color:var(--ink) !important;white-space:pre-wrap}
   .lab-lean{margin:8px 0}
-  .lab-lean summary{cursor:pointer;color:var(--cyan);font-size:.9rem;padding:6px 0}
-  .lab-lean pre{background:#020304;border:1px solid var(--line);border-radius:10px;padding:12px;font-family:var(--mono);font-size:.8rem;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;overflow-x:auto}
+  .lab-lean summary{cursor:pointer;color:var(--amber);font-size:.9rem;padding:6px 0}
+  .lab-lean pre{background:var(--code-bg);border:1px solid var(--line);border-radius:10px;padding:12px;font-family:var(--mono);font-size:.8rem;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;overflow-x:auto}
   .lab-check{background:var(--panel2);border:1px solid var(--line-soft);border-radius:10px;padding:4px 14px 12px;margin-top:14px}
   .lab-check ul{margin:0;padding-left:18px;color:var(--ink-dim)}
   .lab-src{font-size:.85rem;color:var(--ink-faint)}
@@ -3190,17 +3189,15 @@ _css = """
   .ai-numbers b{color:var(--ink)}
   .ai-numbers a{font-size:.82rem}
   .ai-status{display:inline-block;font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:5px 9px;color:var(--silver);margin:4px 0}
-  .ai-status.st-peer-reviewed{border-color:#2c5c43;color:var(--green)}
-  .ai-status.st-preprint{border-color:#5c4d21;color:var(--amber)}
+  .ai-status.st-peer-reviewed{border-color:var(--green-border);color:var(--green)}
+  .ai-status.st-preprint{border-color:var(--amber-border);color:var(--amber)}
   .ai-status.st-competition-result{border-color:var(--cyan-dim);color:var(--cyan)}
-  .ai-caveats{border:1px solid #5c4d21;background:rgba(232,196,118,.05);border-radius:10px;padding:10px 12px;color:var(--ink-dim);margin:8px 0}
+  .ai-caveats{border:1px solid var(--amber-border);background:var(--amber-tint);border-radius:10px;padding:10px 12px;color:var(--ink-dim);margin:8px 0}
   .ai-sources{font-size:.88rem;color:var(--ink-faint);margin-top:8px}
   .ai-sources p{margin:0 0 4px}
   .ai-src-line{font-size:.85rem}
   .flash{outline:2px solid var(--cyan);outline-offset:2px}
   @media (max-width:640px){
-    .tabs-inner{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}
-    .tab{flex:0 0 auto}
     .banzai-row{flex-direction:column}
     .speech-bubble::before{left:18px;top:-7px;transform:rotate(135deg)}
     .lab-card,.ai-card{padding:16px}
@@ -3227,6 +3224,7 @@ patch_once(
     "  showView(r.view);\n}\nwindow.addEventListener('hashchange', applyHash);",
     "  showView(r.view);\n"
     "  if (r.item){\n"
+    "    if (typeof completeMount === 'function') completeMount(r.view);\n"
     "    var el = document.getElementById(r.item);\n"
     "    if (el){ el.scrollIntoView(); el.classList.add('flash');\n"
     "      setTimeout(function(){ el.classList.remove('flash'); }, 1800);\n"
@@ -3303,8 +3301,8 @@ patch_once("    g.appendChild(hit);",
 patch_once("    g.appendChild(grp);",
            "    gNodes.appendChild(grp);",
            "C19LF-NODE-GROUP")
-patch_once(".edge-label{font-family:var(--mono);font-size:10.5px;fill:#9db8bf;letter-spacing:.04em;paint-order:stroke;stroke:#020304;stroke-width:4px;stroke-linejoin:round}",
-           ".edge-label{font-family:var(--mono);font-size:10.5px;fill:#9db8bf;letter-spacing:.04em;paint-order:stroke;stroke:#020304;stroke-width:4px;stroke-linejoin:round;pointer-events:none}",
+patch_once(".edge-label{font-family:var(--mono);font-size:10.5px;fill:var(--ink-dim);letter-spacing:.04em;paint-order:stroke;stroke:var(--stage-bg);stroke-width:4px;stroke-linejoin:round}",
+           ".edge-label{font-family:var(--mono);font-size:10.5px;fill:var(--ink-dim);letter-spacing:.04em;paint-order:stroke;stroke:var(--stage-bg);stroke-width:4px;stroke-linejoin:round;pointer-events:none}",
            "C19LF-LABEL-PE")
 
 # ---- 21. Cycle 20: six-layer app (Gemini audit Part 2) ----
@@ -3339,7 +3337,7 @@ patch_once('<meta name="color-scheme" content="dark" />',
 _BUILD_INPUTS = (
     "mathnet-model-v1.json", "build_prototype.py",
     "graph_v2.js", "graph_wiring.js", "cycle20.css",
-    "boot_v28.js", "prefs_v28.js", "detail_v20.js",
+    "boot_v28.js", "u1_shell.js", "prefs_v28.js", "detail_v20.js",
     "widgets.js", "query_engine.js", "query_ui.js",
     "layout-cache.json", "research-preprints.json",
     "ai-breakthroughs.json", "evidence_layers.py",
@@ -3349,7 +3347,7 @@ _build_sha = hashlib.sha256()
 for _bi in _BUILD_INPUTS:
     _build_sha.update(_bi.encode("utf-8"))
     _build_sha.update((_HERE / _bi).read_bytes())
-_BUILD_MARKER = "v28-fp3-" + _build_sha.hexdigest()[:12]
+_BUILD_MARKER = "v29a-" + _build_sha.hexdigest()[:12]
 patch_once('<meta name="color-scheme" content="dark light" />',
            '<meta name="color-scheme" content="dark light" />\n'
            f'<meta name="mathnet-build" '
@@ -3581,7 +3579,7 @@ patch_block(r'<h3 class="block">How to read the checking labels</h3>',
 
 # 21.4 Graph JS replacement.
 _layout = _graph_layout.compute_layout_cached(m)
-_layout_js = json.dumps(_layout, ensure_ascii=False)
+_layout_js = json.dumps(_layout, ensure_ascii=False, separators=(",", ":"))
 _graph_js = (_HERE / "graph_v2.js").read_text(encoding="utf-8")
 patch_block(r"/\* =+ GRAPH =+ \*/",
             "/* ================= EXPLORE CARDS ================= */",
@@ -3970,7 +3968,7 @@ _query_ui = (_HERE / "query_ui.js").read_text(encoding="utf-8")
 # _tq_entries was loaded in the Cycle 20 header (PART 1).
 patch_once("labFilter();",
            "labFilter();\nvar TARGET_QUEUE = "
-           + json.dumps(_tq_entries, ensure_ascii=False)
+           + json.dumps(_tq_entries, ensure_ascii=False, separators=(",", ":"))
            + ";\n" + _query_js + "\n" + _query_ui + "\n"
            + _theme_js,
            "C20-QUERY-EMBED")
@@ -4348,8 +4346,8 @@ patch_once(
 _boot_js = (_HERE / "boot_v28.js").read_text(encoding="utf-8")
 patch_once(
     "renderCards();\n\n/* ================= DETAIL ================= */",
-    "/* renderCards() runs in MATHNET_BOOT step 'render' "
-    "(boot_v28.js) */\n\n/* ================= DETAIL ================= */",
+    "/* renderCards() runs in mountView('explore') "
+    "(U1 lazy mounter) */\n\n/* ================= DETAIL ================= */",
     "C24-BOOT-RENDERCARDS")
 patch_once(
     "var hay=(p.title+\" \"+p.field+\" \"+p.statement+\" \""
@@ -4361,8 +4359,8 @@ patch_once(
     "C24-BOOT-SEARCHINDEX")
 patch_once(
     "initPathSteppers();\nlabFilter();\nvar TARGET_QUEUE",
-    "/* initPathSteppers() + labFilter() run in "
-    "MATHNET_BOOT step 'render' */\nvar TARGET_QUEUE",
+    "/* initPathSteppers() runs in mountView('journey'); "
+    "labFilter() runs in mountView('lab') */\nvar TARGET_QUEUE",
     "C24-BOOT-LABFILTER")
 patch_once(
     "\napplyHash();\n\n/* ================= CYCLE 23: LEARN WIRING ================= */",
@@ -4370,11 +4368,451 @@ patch_once(
     "\n\n/* ================= CYCLE 23: LEARN WIRING ================= */",
     "C24-BOOT")
 
+# ---- Revamp U1 (v29a): navigation shell, router, lazy
+# islands (Gemini rulings Q1-Q12). One Python telemetry
+# derivation feeds the desktop ticker, the phone trust
+# strip and the footer, so the three surfaces cannot
+# drift (Q11); R12/R19 recompute the equality.
+_ticker_text = (
+    f'<b>{_EST_COUNT}</b> Established · <b>0</b> Conjectures · '
+    f'<b>0</b> Open Problems · Depth <b>{_MEAN_DEPTH:.1f}/6</b> · '
+    f'Strength <b>{_MEAN_STRENGTH}/100</b> · Last Lean check: '
+    f'<b>{_last_vrf_s}</b>')
+_trust_text = (
+    f'<b>{_EST_COUNT}</b> proven · <b>0</b> conjectures · '
+    f'<b>{_MEAN_DEPTH:.1f}/6</b> evidence · Lean checked')
+_trust_detail = (
+    f'<p><b>{_EST_COUNT}</b> Established Proven Results · '
+    f'<b>0</b> Conjectures · <b>0</b> Open Problems</p>'
+    f'<p>Average Evidence Depth: <b>{_MEAN_DEPTH:.1f} of 6 '
+    f'layers</b> · Mean Strength: <b>{_MEAN_STRENGTH}/100</b></p>'
+    f'<p>Last formal verification: <b>{_last_vrf_s}</b></p>'
+    '<p>We do not host conjectures. We do not host open '
+    'problems. We do not host results that are ‘almost proven’ '
+    'or ‘accepted by experts’. Every node here has a complete, '
+    'inspectable evidence trail. Proposed frameworks stay '
+    'proposed until they earn the right to glow.</p>')
+_more_items_desktop = (
+    '<button class="more-item" data-view="journey">Proof Journeys</button>'
+    '<button class="more-item" data-action="ask">Ask MATHNET</button>'
+    '<button class="more-item" data-view="lean">Lean Centre</button>'
+    '<button class="more-item" data-view="lab">Research Lab'
+    '<span class="unref-badge">Unrefereed</span></button>'
+    '<button class="more-item" data-view="ai">AI/SI Breakthroughs</button>'
+    '<button class="more-item" data-view="contribute">Contribute</button>')
+_more_items_phone = (
+    _more_items_desktop +
+    '<button class="more-item" data-action="reset">'
+    'Settings / Reset Prefs</button>')
+_u1_chrome = (
+    '<header class="top">\n'
+    '  <div class="rail"><div class="rail-inner">'
+    '<div class="rail-brand"><span class="banzai-avatar" role="img" '
+    'aria-label="Banzai, the MATHNET mascot"></span><div>'
+    '<h1 class="title">MATHNET</h1>'
+    '<p class="subtitle">The Mathematical Intelligence Network</p>'
+    '</div></div>'
+    '<nav class="rail-nav" aria-label="Main">'
+    '<button class="nav-btn" data-view="universe" aria-selected="true" '
+    'aria-current="page">Universe</button>'
+    '<button class="nav-btn" data-view="explore" aria-selected="false">Browse</button>'
+    '<button class="nav-btn" data-view="learn" aria-selected="false">Learn</button>'
+    '<button class="nav-btn" id="more-btn" aria-haspopup="true" '
+    'aria-expanded="false">More ▾</button>'
+    '</nav>'
+    '<button class="search-pill" id="search-pill">'
+    '<span class="search-pill-label">Search</span> <kbd>/</kbd></button>'
+    '<button class="search-icon-btn" id="search-icon-btn" aria-label="Search">'
+    '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" '
+    'stroke="currentColor" stroke-width="2" aria-hidden="true">'
+    '<circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>'
+    '</button>'
+    '<button class="theme-toggle" id="theme-toggle" '
+    'aria-label="Toggle light/dark theme">Light mode</button>'
+    '</div></div>\n'
+    '  <div class="ticker" id="ticker"><div class="ticker-inner">'
+    f'<span id="ticker-text">{_ticker_text}</span>'
+    '<button class="ticker-toggle" id="ticker-toggle" '
+    'aria-expanded="true">Hide</button>'
+    '</div></div>\n'
+    '</header>\n'
+    '<div class="more-popover" id="more-popover" hidden>'
+    + _more_items_desktop + '</div>\n'
+    '<nav class="bottom-bar" aria-label="Main">'
+    '<button class="nav-btn" data-view="universe" aria-selected="true" '
+    'aria-current="page">Universe</button>'
+    '<button class="nav-btn" data-view="explore" aria-selected="false">Browse</button>'
+    '<button class="nav-btn" data-view="learn" aria-selected="false">Learn</button>'
+    '<button class="nav-btn" id="more-btn-mobile" aria-haspopup="true" '
+    'aria-expanded="false">More</button>'
+    '</nav>\n'
+    '<div class="more-sheet" id="more-sheet" hidden>'
+    + _more_items_phone + '</div>\n')
+_html_before = html
+html = re.sub(r'<header class="top">.*?</nav>',
+              lambda _mm: _u1_chrome, html, count=1, flags=re.S)
+assert html != _html_before and 'class="rail"' in html, \
+    "U1-CHROME: header/nav replacement failed"
+assert 'class="tab"' not in html.split('<div class="wrap">')[0], \
+    "U1-CHROME: legacy tab buttons remain in chrome"
+patch_once(
+    '<section class="view active" id="view-universe" '
+    'aria-label="Mathematical Universe">\n'
+    '    <h2 class="section">Mathematical Universe</h2>',
+    '<section class="view active" id="view-universe" '
+    'aria-label="Mathematical Universe">\n'
+    f'    <p class="tagline">A living map of only what has been '
+    f'proven. {_EST_COUNT} records here are established results '
+    'with traceable proofs. No conjectures. No open problems. '
+    "Nothing dressed up as proved when it isn't.</p>\n"
+    '    <button class="trust-strip" id="trust-strip" '
+    'aria-expanded="false">' + _trust_text + '</button>\n'
+    '    <div class="trust-detail" id="trust-detail" hidden>'
+    + _trust_detail + '</div>\n'
+    '    <h2 class="section">Mathematical Universe</h2>',
+    "U1-TAGLINE-TRUST")
+patch_once(
+    '<div class="wrap">\n<main>\n',
+    '<div class="wrap">\n<main>\n'
+    '  <div class="route-notice" id="route-notice" hidden></div>\n',
+    "U1-ROUTE-NOTICE")
+patch_once(
+    '</footer>',
+    f'    <p class="footer-build">Build: {_BUILD_MARKER}</p>\n'
+    '  </footer>',
+    "U1-FOOTER-BUILD")
+patch_once("← Back to Explore", "← Back to Browse",
+           "U1-BACK-LABEL")
+
+# U1 router: showView mounts lazy views, syncs the new
+# chrome, keeps the RSI-21 rain kicks verbatim.
+_new_show_view = (
+    "var _viewSecs = null, _navBtns = null, _activeSec = null;\n"
+    "function syncNav(name){\n"
+    "  if (!_navBtns) _navBtns = document.querySelectorAll('.nav-btn[data-view]');\n"
+    "  _navBtns.forEach(function(t){\n"
+    "    var on = t.getAttribute('data-view') === name;\n"
+    "    t.setAttribute('aria-selected', on ? 'true' : 'false');\n"
+    "    if (on) t.setAttribute('aria-current','page');\n"
+    "    else t.removeAttribute('aria-current');\n"
+    "  });\n"
+    "  var inMore = ['journey','lean','lab','ai','contribute']"
+    ".indexOf(name) >= 0;\n"
+    "  ['more-btn','more-btn-mobile'].forEach(function(id){\n"
+    "    var b = document.getElementById(id);\n"
+    "    if (b) b.setAttribute('aria-selected', inMore ? 'true' : 'false');\n"
+    "  });\n"
+    "}\n"
+    "function showView(name){\n"
+    "  if (name === 'graph' || name === 'map') name = 'universe';\n"
+    "  if (name === 'browse') name = 'explore';\n"
+    "  if (name === 'ask') name = 'universe';\n"
+    "  if (name !== 'detail') mountView(name);\n"
+    "  if (!_viewSecs){\n"
+    "    _viewSecs = document.querySelectorAll('.view');\n"
+    "    _viewSecs.forEach(function(v){ v.classList.remove('active'); });\n"
+    "  } else if (_activeSec) _activeSec.classList.remove('active');\n"
+    "  var sec = document.getElementById('view-'+name);\n"
+    "  if (sec) sec.classList.add('active');\n"
+    "  _activeSec = sec;\n"
+    "  syncNav(name);\n"
+    "  if (typeof closeMore === 'function') closeMore();\n"
+    "  if (name!==\"detail\") setHash('#view=' + (name === 'explore' ? 'browse' : name));\n"
+    "  if (name === \"universe\" && window.MathnetGraph){\n"
+    "    MathnetGraph.scheduleDraw();\n"
+    "    if (MathnetGraph.kickAtmo) MathnetGraph.kickAtmo();\n"
+    "    requestAnimationFrame(function(){\n"
+    "      if (window.MathnetGraph && MathnetGraph.kickAtmo)\n"
+    "        MathnetGraph.kickAtmo();\n"
+    "    });\n"
+    "  }\n"
+    "  if (name!==\"detail\") { if (backFromDetail) { backFromDetail = false; window.scrollTo({top:detailReturnScroll}); } else { window.scrollTo({top:0}); } }\n"
+    "}\n"
+    "document.querySelectorAll('.nav-btn[data-view]').forEach(function(t){\n"
+    "  t.addEventListener('click',function(){ showView(t.getAttribute('data-view')); });\n"
+    "});\n")
+_html_before = html
+html = re.sub(
+    r"function showView\(name\)\{.*?\n\}\n"
+    r"document\.querySelectorAll\('\.tab'\)\.forEach\(function\(t\)\{\n"
+    r"  t\.addEventListener\('click',function\(\)\{ showView\(t\.getAttribute\('data-view'\)\); \}\);\n"
+    r"\}\);\n",
+    lambda _mm: _new_show_view, html, count=1, flags=re.S)
+assert html != _html_before and "function syncNav" in html, \
+    "U1-SHOWVIEW: replacement failed"
+patch_once(
+    "m = /^#view=(universe|explore|journey|learn|lean|lab|ai|contribute)$/i.exec(h);\n"
+    "  if (m) return {view:m[1].toLowerCase(), proof:null};",
+    "m = /^#view=(universe|explore|browse|map|ask|graph|journey|learn|lean|lab|ai|contribute)$/i.exec(h);\n"
+    "  if (m) return {view:m[1].toLowerCase(), proof:null};\n"
+    "  m = /^#realm=(.+)$/i.exec(h);\n"
+    "  if (m){ var realm = m[1];\n"
+    "    try { realm = decodeURIComponent(realm); } catch (e) {}\n"
+    "    return {view:'explore', proof:null, realm:realm}; }",
+    "U1-PARSEHASH")
+_new_apply_hash = (
+    "function applyHash(){\n"
+    "  var r = parseHash(location.hash);\n"
+    "  if (!r){\n"
+    "    var wantHash = location.hash;\n"
+    "    var aid = wantHash ? wantHash.slice(1) : '';\n"
+    "    var anchorEl = aid? document.getElementById(aid): null;\n"
+    "    if (!anchorEl && aid){\n"
+    "      var ownerView = anchorOwnerView(aid);\n"
+    "      if (ownerView){ mountView(ownerView, true);\n"
+    "        anchorEl = document.getElementById(aid); }\n"
+    "    }\n"
+    "    if (!anchorEl && aid){\n"
+    "      for (var vi = 0; vi < SECONDARY_VIEWS.length && !anchorEl; vi++){\n"
+    "        mountView(SECONDARY_VIEWS[vi], true);\n"
+    "        anchorEl = document.getElementById(aid);\n"
+    "      }\n"
+    "    }\n"
+    "    if (anchorEl){\n"
+    "      var owner = anchorEl;\n"
+    "      while (owner && !(owner.classList &&\n"
+    "             owner.classList.contains('view')))\n"
+    "        owner = owner.parentNode;\n"
+    "      if (owner && !owner.classList.contains('active')){\n"
+    "        showView(owner.id.replace(/^view-/, ''));\n"
+    "        setHash(wantHash);\n"
+    "      }\n"
+    "      anchorEl.scrollIntoView();\n"
+    "      anchorEl.classList.add('flash');\n"
+    "      setTimeout(function(){\n"
+    "        anchorEl.classList.remove('flash'); }, 1800);\n"
+    "      return;\n"
+    "    }\n"
+    "    showView('universe'); return;\n"
+    "  }\n"
+    "  if (r.view === 'detail'){\n"
+    "    var pid = resolveProofRef(r.proofRef, PROOFS);\n"
+    "    if (pid){ hideRouteNotice(); openDetail(pid, 'explore'); return; }\n"
+    "    showRouteNotice('No proven record matches \"' + r.proofRef +\n"
+    "      '\". MATHNET only lists results with traceable proofs, so ' +\n"
+    "      'an empty result is an honest answer — try a search instead.');\n"
+    "    return;\n"
+    "  }\n"
+    "  if (r.view === 'map' || r.view === 'graph'){\n"
+    "    hideRouteNotice(); showView('universe');\n"
+    "    focusGraphStage(); setHash('#view=map'); return;\n"
+    "  }\n"
+    "  if (r.view === 'ask'){\n"
+    "    hideRouteNotice(); showView('universe');\n"
+    "    focusAsk(); setHash('#view=ask'); return;\n"
+    "  }\n"
+    "  if (r.view === 'explore' || r.view === 'browse'){\n"
+    "    hideRouteNotice(); showView('explore');\n"
+    "    if (r.realm !== undefined){ applyRealm(r.realm);\n"
+    "      setHash('#realm=' + encodeURIComponent(r.realm)); }\n"
+    "    return;\n"
+    "  }\n"
+    "  hideRouteNotice();\n"
+    "  showView(r.view);\n"
+    "  if (r.item){\n"
+    "    if (typeof completeMount === 'function') completeMount(r.view);\n"
+    "    var el = document.getElementById(r.item);\n"
+    "    if (el){ el.scrollIntoView(); el.classList.add('flash');\n"
+    "      setTimeout(function(){ el.classList.remove('flash'); }, 1800);\n"
+    "      setHash(r.hash); }\n"
+    "    else {\n"
+    "      showRouteNotice('No record matches \"' + r.item +\n"
+    "        '\" in this section. Try a search instead.', true);\n"
+    "    }\n"
+    "  }\n"
+    "}\n")
+_html_before = html
+html = re.sub(r"function applyHash\(\)\{.*?\n\}\n"
+              r"window\.addEventListener\('hashchange', applyHash\);",
+              lambda _mm: _new_apply_hash +
+              "window.addEventListener('hashchange', applyHash);",
+              html, count=1, flags=re.S)
+assert html != _html_before and "anchorOwnerView(aid)" in html, \
+    "U1-APPLYHASH: replacement failed"
+
+# U1 wiring moves: eval-time wiring for islanded views
+# becomes mounter-scoped functions (Q7). Definitions stay
+# at eval; execution moves to first mount.
+patch_once(
+    "document.querySelectorAll('.term').forEach(function(term){",
+    "function wireTermCopy(root){\n"
+    "(root || document).querySelectorAll('.term').forEach(function(term){",
+    "U1-WIRE-TERM")
+patch_once(
+    "  head.appendChild(btn);\n});\n/* MATHNET deterministic boot",
+    "  head.appendChild(btn);\n});\n}\n/* MATHNET deterministic boot",
+    "U1-WIRE-TERM-CLOSE")
+patch_once(
+    "document.querySelectorAll('[data-copy]').forEach(function(b){",
+    "function wireDataCopy(root){\n"
+    "(root || document).querySelectorAll('[data-copy]').forEach(function(b){",
+    "U1-WIRE-COPY")
+patch_once(
+    "    if (el) copyText(el.textContent, b);\n  });\n});\n</script>",
+    "    if (el) copyText(el.textContent, b);\n  });\n});\n}\n</script>",
+    "U1-WIRE-COPY-CLOSE")
+patch_once(
+    "/* ================= CYCLE 23: LEARN WIRING ================= */\n"
+    "document.querySelectorAll('[data-learn-goto]')",
+    "/* ================= CYCLE 23: LEARN WIRING ================= */\n"
+    "function wireLearn(root){\n"
+    "(root || document).querySelectorAll('[data-learn-goto]')",
+    "U1-WIRE-LEARN")
+patch_once(
+    "document.querySelectorAll('[data-learn-view]')",
+    "(root || document).querySelectorAll('[data-learn-view]')",
+    "U1-WIRE-LEARN-VIEW")
+patch_once(
+    "document.querySelectorAll('.learn-nav a[href^=\"#learn-\"]')",
+    "(root || document).querySelectorAll('.learn-nav a[href^=\"#learn-\"]')",
+    "U1-WIRE-LEARN-NAV")
+patch_once(
+    "  });\n});\n\n/* ================= CYCLE 19 INTEGRATION: LAB FILTERS + COPY ================= */",
+    "  });\n});\n}\n\n/* ================= CYCLE 19 INTEGRATION: LAB FILTERS + COPY ================= */",
+    "U1-WIRE-LEARN-CLOSE")
+patch_once(
+    "  document.querySelectorAll('.lab-card').forEach(function(c){",
+    "  labCards().forEach(function(c){",
+    "U1-LABFILTER-CACHE")
+patch_once(
+    "    document.querySelectorAll('.lab-card').length + ' preprints';",
+    "    labCards().length + ' preprints';",
+    "U1-LABFILTER-COUNT")
+patch_once(
+    "function labFilter(){",
+    "var _labCardsCache = null;\n"
+    "function labCards(){\n"
+    "  if (!_labCardsCache) _labCardsCache = "
+    "Array.prototype.slice.call("
+    "document.querySelectorAll('.lab-card'));\n"
+    "  return _labCardsCache;\n"
+    "}\n"
+    "function labFilter(){",
+    "U1-LABFILTER-DEF")
+patch_once(
+    "  document.querySelectorAll('.guided-path[data-step-count]')",
+    "  (document.getElementById('view-journey') || document)"
+    ".querySelectorAll('.guided-path[data-step-count]')",
+    "U1-STEPPER-SCOPE")
+patch_once(
+    "document.getElementById('lab-filter-part').addEventListener('change', labFilter);\n"
+    "document.getElementById('lab-filter-lean').addEventListener('change', labFilter);\n",
+    "",
+    "U1-LAB-LISTENERS-MOVED")
+patch_once(
+    "document.querySelectorAll('[data-path-goto]').forEach(function(b){b.addEventListener('click',function(){openDetail(b.getAttribute('data-path-goto'),'journey');});});",
+    "function wirePathGoto(root){(root || document).querySelectorAll('[data-path-goto]').forEach(function(b){b.addEventListener('click',function(){openDetail(b.getAttribute('data-path-goto'),'journey');});});}",
+    "U1-WIRE-PATH")
+patch_once(
+    "var levelsBox=document.getElementById('levels');\n"
+    "levelsBox.innerHTML = LEVELS.map(function(L){",
+    "function renderLevels(){\n"
+    "var levelsBox=document.getElementById('levels');\n"
+    "if(!levelsBox) return;\n"
+    "levelsBox.innerHTML = LEVELS.map(function(L){",
+    "U1-WIRE-LEVELS")
+patch_once(
+    "  });\n});\n\n"
+    "/* ================= VIEW SWITCHING ================= */",
+    "  });\n});\n}\n\n"
+    "/* ================= VIEW SWITCHING ================= */",
+    "U1-WIRE-LEVELS-CLOSE")
+patch_once(
+    "document.querySelectorAll('[data-queue-goto]').forEach(function(b){b.addEventListener('click',function(){openDetail(b.getAttribute('data-queue-goto'),'lean');});});",
+    "function wireQueueGoto(root){(root || document).querySelectorAll('[data-queue-goto]').forEach(function(b){b.addEventListener('click',function(){openDetail(b.getAttribute('data-queue-goto'),'lean');});});}",
+    "U1-WIRE-QUEUE")
+
+# U1 islands: extract each secondary view's inner HTML
+# into an inert JSON island; the shipped section stays
+# empty until first mount (boot asserts this).
+def _u1_class_token_count(fragment, token):
+    _n = 0
+    for _cm in re.finditer(r'class="([^"]*)"', fragment):
+        if token in _cm.group(1).split():
+            _n += 1
+    return _n
+
+
+def _u1_extract_section(view_id):
+    _m = re.search(r'<section[^>]*id="%s"[^>]*>' % view_id, html)
+    assert _m, f"U1-ISLAND: section {view_id} not found"
+    _start = _m.end()
+    _depth = 1
+    _pos = _start
+    while _depth > 0:
+        _next_open = html.find("<section", _pos)
+        _next_close = html.find("</section>", _pos)
+        assert _next_close >= 0, \
+            f"U1-ISLAND: unclosed section {view_id}"
+        if 0 <= _next_open < _next_close:
+            _depth += 1
+            _pos = _next_open + len("<section")
+        else:
+            _depth -= 1
+            if _depth == 0:
+                return _m.group(0), html[_start:_next_close], _next_close
+            _pos = _next_close + len("</section>")
+
+
+_u1_views = [
+    ("journey", "view-journey", "data-journey",
+     ".guided-path", "guided-path"),
+    ("learn", "view-learn", "data-learn",
+     '[id^="learn-part"]', None),
+    ("lean", "view-lean", "data-lean", ".term", "term"),
+    ("lab", "view-lab", "data-preprints",
+     ".lab-card", "lab-card"),
+    ("ai", "view-ai", "data-ai", ".ai-card", "ai-card"),
+    ("contribute", "view-contribute", "data-contribute",
+     ".contrib-card", "contrib-card"),
+]
+_u1_expect = {"explore": {"sel": ".card",
+                           "count": len(m["theorems"])}}
+_u1_islands = ""
+for _vname, _vid, _iid, _sel, _tok in _u1_views:
+    _open_tag, _inner, _close_at = _u1_extract_section(_vid)
+    if _tok is not None:
+        _cnt = _u1_class_token_count(_inner, _tok)
+    else:
+        _cnt = len(re.findall(r'id="learn-part\d+"', _inner))
+    assert _cnt > 0, f"U1-ISLAND: {_vname} expect count is 0"
+    _u1_expect[_vname] = {"sel": _sel, "count": _cnt}
+    _payload = json.dumps(_inner, ensure_ascii=False, separators=(",", ":"))
+    _payload = re.sub(r"</script", r"<\\/script", _payload, flags=re.I)
+    _u1_islands += (
+        f'<script type="application/json" id="{_iid}">'
+        f'{_payload}</script>\n')
+    html = (html[:len(html) - len(html)] + html)
+    _m2 = re.search(r'<section[^>]*id="%s"[^>]*>' % _vid, html)
+    html = (html[:_m2.end()] +
+            html[_m2.end() + len(_inner):])
+    assert f'id="{_vid}"' in html
+patch_once(
+    "</main>",
+    _u1_islands + "</main>",
+    "U1-ISLANDS")
+_u1_js = (_HERE / "u1_shell.js").read_text(encoding="utf-8")
+_u1_js = _u1_js.replace(
+    "__MOUNT_EXPECT_JSON__",
+    json.dumps(_u1_expect, ensure_ascii=False, separators=(",", ":")))
+assert "__MOUNT_EXPECT_JSON__" not in _u1_js
+patch_once(
+    "/* MATHNET deterministic boot",
+    _u1_js + "\n/* MATHNET deterministic boot",
+    "U1-SHELL-JS")
+print("U1 MOUNT_EXPECT:", _u1_expect)
+
 open(_HERE / (OUT + ".tmp"), "w").write(html)
 print(f"WROTE {OUT}.tmp ({len(html.encode('utf-8'))} bytes; {len(html)} chars)")
+if os.environ.get("MATHNET_SKIP_SUITE") == "1":
+    # Byte-only rebuild for freshness comparison and
+    # perf A/B attribution: tmp stays on disk, the
+    # committed output is untouched, no suite runs.
+    print("SKIP-SUITE: tmp left for byte comparison")
+    sys.exit(0)
 print("Checks:")
 print("  MN ids present:", sum(1 for t in m['theorems'] if t['id'] in html), f"/ {len(m['theorems'])}")
-print("  theorem->theorem edge present:", '"from": "sqrt2", "to": "pythagoras"' in html)
+print("  theorem->theorem edge present:", '"from":"sqrt2","to":"pythagoras"' in html)
 _banned = {p: len(re.findall(p, html, re.I)) for p in
            (r"\bNQE\b", r"Theorem\s+8\.7\b", r"Jensen\s+stability",
             r"Theorem\s+8(?![.\d])", r"Nonlinear\s+Quantum\s+Extensions",

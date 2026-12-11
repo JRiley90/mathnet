@@ -1,0 +1,4 @@
+-- This module serves as the root of the `Leantest` library.
+-- Import modules here that should be built as part of the library.
+import Leantest.Basic
+import Leantest.VerifyClassics

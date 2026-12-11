@@ -68,10 +68,10 @@ function bootAssert(cond, msg) {
 function showBootBanner(step, err) {
   window.MATHNET_BOOT_OK = false;
   try {
-    var banner = document.getElementById("boot-banner");
+    var banner = document.getElementById("boot-fail-banner");
     if (!banner) {
       banner = document.createElement("div");
-      banner.id = "boot-banner";
+      banner.id = "boot-fail-banner";
       banner.setAttribute("role", "alert");
       banner.style.cssText =
         "background:#5b1414;color:#ffe9e9;padding:14px 18px;" +
@@ -82,12 +82,41 @@ function showBootBanner(step, err) {
         document.body.insertBefore(banner, document.body.firstChild);
       else if (document.body) document.body.appendChild(banner);
     }
-    banner.textContent =
+    banner.textContent = "";
+    var msg = document.createElement("span");
+    msg.textContent =
       "MATHNET hit a startup problem in step '" + step + "': " +
       (err && err.message ? err.message : String(err)) +
       ". Some parts of the page may not work — the evidence " +
       "records themselves are unaffected. Please reload; if " +
       "it persists, the fault is in this build, not your device.";
+    banner.appendChild(msg);
+    var actions = document.createElement("span");
+    actions.className = "boot-fail-actions";
+    var reloadBtn = document.createElement("button");
+    reloadBtn.type = "button";
+    reloadBtn.textContent = "Reload";
+    reloadBtn.addEventListener("click", function () {
+      window.location.reload();
+    });
+    var resetBtn = document.createElement("button");
+    resetBtn.type = "button";
+    resetBtn.textContent = "Reset local preferences";
+    resetBtn.addEventListener("click", function () {
+      try {
+        if (window.MathnetPrefs && MathnetPrefs.reset)
+          MathnetPrefs.reset();
+        else {
+          window.localStorage.removeItem("mathnet_prefs_v1");
+          window.localStorage.removeItem("mathnet-wow-dismissed");
+          window.localStorage.removeItem("mathnet-theme");
+        }
+      } catch (e) { /* storage unavailable: reload still helps */ }
+      window.location.reload();
+    });
+    actions.appendChild(reloadBtn);
+    actions.appendChild(resetBtn);
+    banner.appendChild(actions);
     banner.hidden = false;
   } catch (e) { /* banner is best-effort; boot state is set */ }
   if (window.console && console.error)
@@ -124,11 +153,14 @@ MATHNET_BOOT.register("data", function () {
   bootAssert(typeof LEVEL_NAMES !== "undefined" &&
     Array.isArray(LEVEL_NAMES) && LEVEL_NAMES.length === 5,
     "LEVEL_NAMES missing");
-  ["cards", "graph-stage", "graph-count", "explore-count",
+  ["cards", "graph-stage", "graph-count",
    "theme-toggle", "ask-input", "ask-btn", "inspector",
    "view-universe", "view-explore", "view-detail",
-   "search-input", "search-field", "lab-filter-part",
-   "lab-filter-lean", "wow-strip"].forEach(function (id) {
+   "view-journey", "view-learn", "view-lean", "view-lab",
+   "view-ai", "view-contribute", "search-input",
+   "search-field", "explore-count", "wow-strip",
+   "data-preprints", "data-ai", "data-learn", "data-lean",
+   "data-journey", "data-contribute"].forEach(function (id) {
     bootAssert(document.getElementById(id),
       "required DOM node #" + id + " missing");
   });
@@ -160,7 +192,7 @@ MATHNET_BOOT.register("hydrate", function () {
   var wow = document.getElementById("wow-strip");
   bootAssert(wow.hidden === !!prefs.wowDismissed,
     "wow strip visibility does not match stored prefs");
-  ["filter-field", "filter-technique", "search-field"]
+  ["filter-field", "filter-technique"]
     .forEach(function (id) {
       var el = document.getElementById(id);
       bootAssert(el && typeof el.value === "string",
@@ -171,28 +203,150 @@ MATHNET_BOOT.register("hydrate", function () {
 MATHNET_BOOT.register("indexes", function () {
   var byId = {}, byMnId = {}, buildsOn = {}, usedBy = {},
     searchHay = {};
+  var allIds = [];
   PROOFS.forEach(function (p) {
     byId[p.id] = p;
     byMnId[p.mnId] = p;
     buildsOn[p.id] = [];
     usedBy[p.id] = [];
+    allIds.push(p.id);
     searchHay[p.id] = (p.title + " " + p.field + " " +
       p.statement + " " + p.plain + " " + p.technique +
       " " + p.source).toLowerCase();
   });
+  CONCEPTS.forEach(function (c) { allIds.push(c.id); });
   EDGES.forEach(function (e) {
-    /* EDGES are emitted concept->theorem for the renderer;
-     * theorem->theorem edges keep dependency direction. */
     if (buildsOn[e.to] && byId[e.from]) buildsOn[e.to].push(e.from);
     if (usedBy[e.from] && byId[e.to]) usedBy[e.from].push(e.to);
   });
+  var adjOut = {}, adjIn = {};
+  allIds.forEach(function (id) { adjOut[id] = []; adjIn[id] = []; });
+  EDGES.forEach(function (e) {
+    if (adjOut[e.from]) adjOut[e.from].push(e.to);
+    if (adjIn[e.to]) adjIn[e.to].push(e.from);
+  });
+  allIds.forEach(function (id) {
+    adjOut[id] = Array.from(new Set(adjOut[id])).sort();
+    adjIn[id] = Array.from(new Set(adjIn[id])).sort();
+  });
+  function bfsCone(start, nextMap) {
+    var dist = {}, queue = [start];
+    dist[start] = 0;
+    while (queue.length) {
+      var cur = queue.shift();
+      (nextMap[cur] || []).forEach(function (n) {
+        if (dist[n] === undefined) {
+          dist[n] = dist[cur] + 1;
+          queue.push(n);
+        }
+      });
+    }
+    return Object.keys(dist).filter(function (id) {
+      return id !== start;
+    }).map(function (id) { return [id, dist[id]]; })
+      .sort(function (a, b) {
+        return a[1] - b[1] || (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0);
+      });
+  }
+  var anc = {}, desc = {}, depth = {};
+  allIds.forEach(function (id) {
+    anc[id] = bfsCone(id, adjOut);
+    desc[id] = bfsCone(id, adjIn);
+  });
+  var conceptSet = {};
+  CONCEPTS.forEach(function (c) { conceptSet[c.id] = true; });
+  function depthOf(id, seen) {
+    if (depth[id] !== undefined) return depth[id];
+    if (conceptSet[id]) { depth[id] = 0; return 0; }
+    if (seen[id]) return 0;
+    seen[id] = true;
+    var prereqs = (adjOut[id] || []).filter(function (x) {
+      return !conceptSet[x];
+    });
+    var d = prereqs.length === 0 ? 1 :
+      1 + Math.max.apply(null, prereqs.map(function (x) {
+        return depthOf(x, seen);
+      }));
+    depth[id] = d;
+    return d;
+  }
+  allIds.forEach(function (id) { depthOf(id, {}); });
+  function eraOf(when) {
+    var txt = String(when || "");
+    var bce = txt.match(/(\d+)\s*BCE/i);
+    if (bce) return "ancient";
+    var cent = txt.match(/(\d+)(?:st|nd|rd|th)[\u2013\-](\d+)(?:st|nd|rd|th)\s*century\s*CE/i);
+    var year = null;
+    if (cent) year = parseInt(cent[1], 10) * 100;
+    else {
+      var ym = txt.match(/\b(\d{3,4})\b/);
+      if (ym) year = parseInt(ym[1], 10);
+      else {
+        var cm = txt.match(/(\d+)(?:st|nd|rd|th)\s*century/i);
+        if (cm) year = parseInt(cm[1], 10) * 100;
+      }
+    }
+    if (year === null) return "unknown";
+    if (year <= 500) return "ancient";
+    if (year <= 1600) return "medieval";
+    if (year <= 1800) return "early-modern";
+    if (year <= 1900) return "modern";
+    return "contemporary";
+  }
+  function idxTokens(txt) {
+    return String(txt == null ? "" : txt).toLowerCase()
+      .replace(/[\u2018\u2019]/g, "'").replace(/\s+/g, " ").trim()
+      .split(/[^a-z0-9\u00e0-\u00ff\u221a]+/)
+      .filter(function (t) { return t.length > 1; });
+  }
+  var facets = { field: {}, difficulty: {}, era: {}, layer: {}, gate: {} };
+  ["L1", "L2", "L3", "L4", "L5", "L6"].forEach(function (L) {
+    facets.layer[L] = {};
+  });
+  var tokenIndex = {};
+  PROOFS.forEach(function (p) {
+    // PROOFS entries are frozen by the data step, so the
+    // era lives in the facet index, not on the record.
+    var era = eraOf(p.when);
+    function post(map, key) {
+      if (!map[key]) map[key] = [];
+      map[key].push(p.id);
+    }
+    post(facets.field, p.field);
+    post(facets.difficulty, String(p.level));
+    post(facets.era, era);
+    post(facets.gate, p.gate);
+    ["L1", "L2", "L3", "L4", "L5", "L6"].forEach(function (L) {
+      var st = (p.layers && p.layers[L] && p.layers[L].status) || "absent";
+      post(facets.layer[L], st);
+    });
+    var seenTok = {};
+    idxTokens([p.title, p.field, p.statement, p.plain,
+      p.technique, p.discipline || ""].join(" "))
+      .forEach(function (t) {
+        if (seenTok[t]) return;
+        seenTok[t] = true;
+        post(tokenIndex, t);
+      });
+  });
+  Object.keys(tokenIndex).forEach(function (t) {
+    tokenIndex[t] = Array.from(new Set(tokenIndex[t])).sort();
+  });
+  var tokenList = Object.keys(tokenIndex).sort();
   bootAssert(Object.keys(byId).length === PROOFS.length,
     "byId index size mismatch");
   bootAssert(Object.keys(searchHay).length === PROOFS.length,
     "search index size mismatch");
+  bootAssert(tokenList.length > 0, "token index empty");
   window.MATHNET_INDEX = Object.freeze({
     byId: byId, byMnId: byMnId, buildsOn: buildsOn,
-    usedBy: usedBy, searchHay: searchHay
+    usedBy: usedBy, searchHay: searchHay,
+    adjOut: adjOut, adjIn: adjIn, anc: anc, desc: desc,
+    depth: depth, facets: facets,
+    tokenIndex: tokenIndex, tokenList: tokenList,
+    NODE_MAP: byId, PREREQ_MAP: adjOut, DEP_MAP: adjIn,
+    ANCESTOR_CONE: anc, DESCENDANT_CONE: desc,
+    SEARCH_CORPUS: searchHay
   });
 });
 
@@ -211,17 +365,19 @@ MATHNET_BOOT.register("mount", function () {
 });
 
 MATHNET_BOOT.register("render", function () {
-  renderCards();
-  var cards = document.getElementById("cards")
-    .querySelectorAll(".card").length;
-  bootAssert(cards === PROOFS.length,
-    "Explore rendered " + cards + " cards, expected " +
-    PROOFS.length);
-  labFilter();
-  var labCount = document.getElementById("lab-count").textContent;
-  bootAssert(/^Showing \d+ of \d+ preprints/.test(labCount),
-    "Lab counter not live after render: " + labCount);
-  initPathSteppers();
+  var cards = document.getElementById("cards");
+  bootAssert(cards && cards.children.length === 0,
+    "Explore cards must stay unrendered until first Browse mount");
+  ["view-journey", "view-learn", "view-lean", "view-lab",
+   "view-ai", "view-contribute"].forEach(function (id) {
+    var el = document.getElementById(id);
+    bootAssert(el && el.children.length === 0,
+      "secondary view #" + id + " must stay unmounted at boot");
+  });
+  bootAssert(typeof window.mountView === "function",
+    "mountView registry missing");
+  bootAssert(window.__islandParseCount === 0,
+    "island parsed before first mount");
 });
 
 MATHNET_BOOT.register("route", function () {
