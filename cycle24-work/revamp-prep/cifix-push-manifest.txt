@@ -1,0 +1,12 @@
+cycle24-work/materialize_ci_template.py
+cycle24-work/check_cleanroom_rebuild.py
+cycle24-work/revamp-prep/u1-slim-pack-addendum.md
+cycle24-work/revamp-prep/gates-cifix-20261211.log
+cycle24-work/revamp-prep/pack-doc-export-cifix.txt
+cycle24-work/revamp-prep/remote-tree-cifix-20261211.json
+cycle24-work/revamp-prep/cifix-push-manifest.txt
+cycle24-work/shared-doc-export53.txt
+cycle-24-log.md
+cycle24-work/rsi-ledger.md
+cycle24-work/fixpass3/PROGRESS.md
+cycle24-work/cycle-24-log-backup-20261211-1615.md

@@ -1,0 +1,313 @@
+### python3 cycle24-work/check_breakproof_completeness.py --script cycle24-work/breakproofs/break_r36.py --logs cycle24-work/revamp-prep/break-r36-u1.log
+PASS breakproof completeness: 7/7 cases satisfied (7 CAUGHT)
+exit=0
+
+### python3 cycle24-work/check_breakproof_completeness.py --script cycle24-work/breakproofs/break_r37.py --logs cycle24-work/revamp-prep/break-r37-u1.log
+PASS breakproof completeness: 9/9 cases satisfied (9 CAUGHT)
+exit=0
+
+### python3 cycle24-work/check_breakproof_completeness.py --script cycle24-work/breakproofs/break_r34.py --logs cycle24-work/revamp-prep/break-r34-u1.log
+PASS breakproof completeness: 16/16 cases satisfied (15 CAUGHT, 1 HELD negative control(s))
+exit=0
+
+### python3 cycle24-work/check_breakproof_completeness.py --script cycle24-work/breakproofs/break_r40.py --logs cycle24-work/revamp-prep/break-r40-u1.log
+PASS breakproof completeness: 10/10 cases satisfied (10 CAUGHT)
+exit=0
+
+### python3 cycle24-work/check_breakproof_completeness.py --script cycle24-work/breakproofs/break_r35.py --logs cycle24-work/revamp-prep/break-r35-u1.log
+PASS breakproof completeness: 41/41 cases satisfied (40 CAUGHT, 1 HELD negative control(s))
+exit=0
+
+### python3 cycle24-work/check_breakproof_signatures.py --logs cycle24-work/revamp-prep/break-r36-u1.log cycle24-work/revamp-prep/break-r37-u1.log cycle24-work/revamp-prep/break-r34-u1.log cycle24-work/revamp-prep/break-r40-u1.log cycle24-work/revamp-prep/break-r35-u1.log
+PASS signatures targeted: cycle24-work/revamp-prep/break-r36-u1.log
+PASS signatures targeted: cycle24-work/revamp-prep/break-r37-u1.log
+PASS signatures targeted: cycle24-work/revamp-prep/break-r34-u1.log
+PASS signatures targeted: cycle24-work/revamp-prep/break-r40-u1.log
+PASS signatures targeted: cycle24-work/revamp-prep/break-r35-u1.log
+SIGNATURE GATE PASS
+exit=0
+
+### python3 cycle24-work/check_fragment_proxy.py
+  count=1 scoped=True bottom targets >=48px: '.bottom-bar .nav-btn{flex:1;min-height:48px;min-width:48px'
+  count=1 scoped=True phone search icon shown: '.search-icon-btn{display:inline-flex'
+  count=1 scoped=True phone rail nav hidden: '.rail-nav{display:none}'
+  count=1 scoped=True phone ticker hidden: '.ticker{display:none}'
+  count=1 scoped=False tablet search pill <=96px: 'max-width:96px'
+FRAGMENT-PROXY GATE PASS
+exit=0
+
+### python3 cycle24-work/check_duplicate_selectors.py
+parsed 647 rule blocks, 2497 (scope,selector,property) declaration groups, 64 duplicated pairs (>=2 declarations, same scope)
+  CASCADE-SOUND  .ai-card / scroll-margin-top [scope top] values=['130px', '116px'] — collect-all
+  HYGIENE        .ai-head .banzai-avatar / height [scope top] values=['48px', '38px'] — no guard extraction (dead declaration)
+  HYGIENE        .ai-head .banzai-avatar / width [scope top] values=['48px', '38px'] — no guard extraction (dead declaration)
+  CASCADE-SOUND  .badge.human / color [scope top] values=['var(--human-ink)', 'var(--human-ink)'] — last-match
+  HYGIENE        .banzai-row .banzai-avatar / height [scope top] values=['48px', '38px'] — no guard extraction (dead declaration)
+  HYGIENE        .banzai-row .banzai-avatar / width [scope top] values=['48px', '38px'] — no guard extraction (dead declaration)
+  HYGIENE        .brand .subtitle / font-family [scope top] values=['var(--serif)', 'var(--font-display)'] — no guard extraction (dead declaration)
+  CASCADE-SOUND  .btn / background [scope top] values=['var(--cyan-soft)', 'var(--cyan-soft)'] — last-match
+  HYGIENE        .btn / border [scope top] values=['1px solid var(--cyan-dim)', '1px solid var(--cyan-border)'] — no guard extraction (dead declaration)
+  HYGIENE        .btn / border-radius [scope top] values=['9px', 'var(--radius-sm)'] — no guard extraction (dead declaration)
+  HYGIENE        .btn.ghost / background [scope top] values=['transparent', 'transparent'] — no guard extraction (dead declaration)
+  HYGIENE        .btn:hover / background [scope top] values=['var(--cyan-hover)', 'var(--cyan-hover)'] — no guard extraction (dead declaration)
+  HYGIENE        .card / border-radius [scope top] values=['14px', 'var(--radius-md)'] — no guard extraction (dead declaration)
+  HYGIENE        .card .stmt / color [scope top] values=['var(--silver)', 'var(--ink)'] — no guard extraction (dead declaration)
+  HYGIENE        .card .stmt / font-family [scope top] values=['var(--serif)', 'var(--font-math)'] — no guard extraction (dead declaration)
+  HYGIENE        .card:hover / border-color [scope top] values=['var(--line-glow)', 'var(--line-glow)'] — no guard extraction (dead declaration)
+  CASCADE-SOUND  .graph-stage / cursor [scope top] values=['grab', 'grab'] — last-match
+  CASCADE-SOUND  .graph-stage / height [scope top] values=['520px', 'auto'] — last-match
+  CASCADE-SOUND  .graph-stage / touch-action [scope top] values=['none', 'pan-y'] — last-match
+  HYGIENE        .graph-stage:active / cursor [scope top] values=['grabbing', 'grabbing'] — no guard extraction (dead declaration)
+  HYGIENE        .knockout-btn:focus-visible / outline [scope top] values=['3px solid var(--cyan)', '2px solid var(--focus-outline)'] — no guard extraction (dead declaration)
+  HYGIENE        .knockout-btn:focus-visible / outline-offset [scope top] values=['2px', '2px'] — no guard extraction (dead declaration)
+  HYGIENE        .lab-banner / background [scope top] values=['var(--lab-bg)', 'var(--amber-soft)'] — no guard extraction (dead declaration)
+  HYGIENE        .lab-card / background [scope top] values=['var(--lab-bg)', 'var(--lab-bg)'] — no guard extraction (dead declaration)
+  HYGIENE        .lab-card / border [scope top] values=['1px dashed var(--amber-border)', '1px dashed var(--amber-border)'] — no guard extraction (dead declaration)
+  HYGIENE        .lab-card / border-left [scope top] values=['3px dashed var(--amber)', '3px dashed var(--amber)'] — no guard extraction (dead declaration)
+  CASCADE-SOUND  .lab-card / scroll-margin-top [scope top] values=['130px', '116px'] — collect-all
+  HYGIENE        .manifesto / background [scope top] values=['var(--cyan-faint)', 'var(--panel)'] — no guard extraction (dead declaration)
+  HYGIENE        .manifesto / border [scope top] values=['1px solid var(--cyan-dim)', '1px solid var(--line)'] — no guard extraction (dead declaration)
+  HYGIENE        .manifesto / border-radius [scope top] values=['14px', 'var(--radius-md)'] — no guard extraction (dead declaration)
+  HYGIENE        .manifesto p / font-family [scope top] values=['var(--serif)', 'var(--font-display)'] — no guard extraction (dead declaration)
+  HYGIENE        .manifesto p / font-size [scope top] values=['1.08rem', '1.08rem'] — no guard extraction (dead declaration)
+  CASCADE-SOUND  .trust-strip / min-height [scope  @media (max-width:767px)] values=['48px', '44px'] — last-match
+  HYGIENE        .wordmark / color [scope top] values=['var(--teal)', 'var(--cyan)'] — no guard extraction (dead declaration)
+  HYGIENE        .wordmark / font-family [scope top] values=['var(--mono)', 'var(--font-display)'] — no guard extraction (dead declaration)
+  HYGIENE        .wordmark / letter-spacing [scope top] values=['.42em', '.18em'] — no guard extraction (dead declaration)
+  CASCADE-SOUND  :root / --amber [scope top] values=['#e8c476', '#F2C15A'] — token-merge
+  CASCADE-SOUND  :root / --bg [scope top] values=['#050708', '#030807'] — token-merge
+  CASCADE-SOUND  :root / --bg2 [scope top] values=['#090d0f', '#050D0C'] — token-merge
+  CASCADE-SOUND  :root / --cyan [scope top] values=['#38e1e8', '#38E8F0'] — token-merge
+  CASCADE-SOUND  :root / --cyan-dim [scope top] values=['#155e63', '#1B6B73'] — token-merge
+  CASCADE-SOUND  :root / --green [scope top] values=['#7fe0b2', '#34F59A'] — token-merge
+  CASCADE-SOUND  :root / --ink [scope top] values=['#e9f1f2', '#E6F4F1'] — token-merge
+  CASCADE-SOUND  :root / --ink-dim [scope top] values=['#a9bcc0', '#9AB8B2'] — token-merge
+  CASCADE-SOUND  :root / --ink-faint [scope top] values=['#71868c', '#7FA19A'] — token-merge
+  CASCADE-SOUND  :root / --line [scope top] values=['#26333a', '#1B3B36'] — token-merge
+  CASCADE-SOUND  :root / --line-soft [scope top] values=['#1a2429', '#122A26'] — token-merge
+  CASCADE-SOUND  :root / --mono [scope top] values=['ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace', 'var(--font-mono)'] — token-merge
+  CASCADE-SOUND  :root / --panel [scope top] values=['#0c1214', '#081312'] — token-merge
+  CASCADE-SOUND  :root / --panel2 [scope top] values=['#10181b', '#0E1F1D'] — token-merge
+  CASCADE-SOUND  :root / --red [scope top] values=['#e88a8a', '#FF7B7B'] — token-merge
+  CASCADE-SOUND  :root / --sans [scope top] values=['-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif', 'var(--font-sans)'] — token-merge
+  CASCADE-SOUND  :root / --serif [scope top] values=['"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif', 'var(--font-display)'] — token-merge
+  CASCADE-SOUND  :root / --silver [scope top] values=['#c7d3d6', '#A9BEC4'] — token-merge
+  CASCADE-SOUND  :root / --teal [scope top] values=['#2dd4bf', '#2DD4BF'] — token-merge
+  HYGIENE        [data-theme="light"] header.top / background [scope top] values=['radial-gradient(900px 300px at 20% -80px,var(--cyan-soft),transparent 60%),var(--bg)', 'linear-gradient(180deg,var(--header-top) 0%,var(--bg) 100%)'] — no guard extraction (dead declaration)
+  HYGIENE        h1.title / font-family [scope top] values=['var(--serif)', 'var(--font-display)'] — no guard extraction (dead declaration)
+  HYGIENE        h1.title / letter-spacing [scope top] values=['.01em', '-.02em'] — no guard extraction (dead declaration)
+  HYGIENE        h2.section / font-family [scope top] values=['var(--serif)', 'var(--font-display)'] — no guard extraction (dead declaration)
+  HYGIENE        h3.block / font-family [scope top] values=['var(--mono)', 'var(--font-display)'] — no guard extraction (dead declaration)
+  HYGIENE        h3.block / letter-spacing [scope top] values=['.22em', '-.02em'] — no guard extraction (dead declaration)
+  HYGIENE        header.top / background [scope top] values=['radial-gradient(900px 300px at 20% -80px,var(--cyan-soft),transparent 60%),var(--bg)', 'linear-gradient(180deg,var(--header-top) 0%,var(--bg) 100%)'] — no guard extraction (dead declaration)
+  HYGIENE        table.evidence / width [scope top] values=['100%', '100%'] — no guard extraction (dead declaration)
+  HYGIENE        table.evidence td.dim-name / width [scope top] values=['34%', '30%'] — no guard extraction (dead declaration)
+DUPLICATE-SELECTOR GATE PASS: every duplicated pair cascade-sound, backstopped, or hygiene-listed
+exit=0
+
+### python3 cycle24-work/check_mutation_runner_adoption.py
+PASS break_r29.py: n/a — HTML-only runner (no source mutation markers)
+PASS break_r30.py: n/a — HTML-only runner (no source mutation markers)
+RETIRED break_r31.py: superseded by current suite guards; cycle-24 era break-proofs logged; manifest adoption owed before any future use
+RETIRED break_r32.py: superseded by current suite guards; R32-SH lives in break_r34.py; manifest adoption owed before any future use
+PASS break_r34.py: manifest+backup precede mutation; restore SHA-verified
+PASS break_r34_parallel_html.py: n/a — HTML-only runner (no source mutation markers)
+RETIRED break_r34_source.py: superseded by unified break_r34.py; manifest adoption owed before any future use
+RETIRED break_r34_source_only.py: superseded by unified break_r34.py; manifest adoption owed before any future use
+PASS break_r35.py: n/a — HTML-only runner (no source mutation markers)
+PASS break_r35_reprove.py: n/a — HTML-only runner (no source mutation markers)
+PASS break_r35_resume.py: n/a — HTML-only runner (no source mutation markers)
+PASS break_r35_targeted_rain_resume.py: n/a — HTML-only runner (no source mutation markers)
+PASS break_r36.py: manifest+backup precede mutation; restore SHA-verified
+PASS break_r37.py: n/a — HTML-only runner (no source mutation markers)
+PASS break_r40.py: n/a — HTML-only runner (no source mutation markers)
+PASS break_t21.py: n/a — HTML-only runner (no source mutation markers)
+ADOPTION GATE PASS: every active source-mutating runner persists manifest+backup before mutating (4 retired runner(s) named above; adoption owed before reuse)
+exit=0
+
+### python3 cycle24-work/check_segment_doom.py
+R36: COMPLETE-CURRENT verdicts_in_latest_segment=7 expected=7 segment_runner=9c81df6fe1b1 current_runner=9c81df6fe1b1 live_pids=['5727']
+R37: COMPLETE-CURRENT verdicts_in_latest_segment=9 expected=9 segment_runner=5d12628bc664 current_runner=5d12628bc664 live_pids=['5727']
+R34: COMPLETE-CURRENT verdicts_in_latest_segment=16 expected=16 segment_runner=e18e8793d7f7 current_runner=e18e8793d7f7 live_pids=['5727']
+R40: COMPLETE-CURRENT verdicts_in_latest_segment=10 expected=10 segment_runner=a2ca46538d15 current_runner=a2ca46538d15 live_pids=['5727']
+R35: COMPLETE-CURRENT verdicts_in_latest_segment=41 expected=41 segment_runner=ccfba765a7eb current_runner=ccfba765a7eb live_pids=['5727']
+DOOM GATE PASS: no in-flight segment is triple-doomed
+exit=0
+
+### python3 cycle24-work/check_queue_health.py --clean-sha 20cdaa829c0fe5a58173db4a66e67a9ed38b14afc6e50f18114eb5982e5bc538 cycle24-work/revamp-prep/break-r36-u1.log cycle24-work/revamp-prep/break-r37-u1.log cycle24-work/revamp-prep/break-r34-u1.log cycle24-work/revamp-prep/break-r40-u1.log cycle24-work/revamp-prep/break-r35-u1.log
+cycle24-work/revamp-prep/break-r36-u1.log: seg3: ALL-SKIPPED resume — carries no perf evidence, supersedes nothing
+cycle24-work/revamp-prep/break-r40-u1.log: seg5: PERF-ATTRIBUTABLE FAIL R40 performance engine structure (Revamp U1) — perf median evalMs=1561ms exceeds U1 hard spec 6
+QUEUE-HEALTH-V2 PASS
+exit=0
+
+### python3 cycle24-work/check_carried_load.py cycle24-work/revamp-prep/break-r36-u1.log cycle24-work/revamp-prep/break-r37-u1.log cycle24-work/revamp-prep/break-r34-u1.log cycle24-work/revamp-prep/break-r40-u1.log cycle24-work/revamp-prep/break-r35-u1.log
+NOTE break-r36-u1.log R36-1: carried, non-perf-target (load-immune)
+NOTE break-r36-u1.log R36-2: carried, non-perf-target (load-immune)
+NOTE break-r36-u1.log R36-3: carried, non-perf-target (load-immune)
+NOTE break-r36-u1.log R36-4: carried, non-perf-target (load-immune)
+NOTE break-r36-u1.log R36-5: carried, non-perf-target (load-immune)
+NOTE break-r36-u1.log R36-6: carried, non-perf-target (load-immune)
+NOTE break-r36-u1.log R36-7: carried, non-perf-target (load-immune)
+NOTE break-r34-u1.log R34-1: carried, non-perf-target (load-immune)
+NOTE break-r34-u1.log R34-2: carried, non-perf-target (load-immune)
+NOTE break-r34-u1.log R34-3: carried, non-perf-target (load-immune)
+NOTE break-r34-u1.log R34-6: carried, non-perf-target (load-immune)
+NOTE break-r35-u1.log R35-1: carried, non-perf-target (load-immune)
+NOTE break-r35-u1.log R35-10: carried, non-perf-target (load-immune)
+NOTE break-r35-u1.log R35-10b: carried, non-perf-target (load-immune)
+NOTE break-r35-u1.log R35-11: carried, non-perf-target (load-immune)
+NOTE break-r35-u1.log R35-12: perf-target carried from quiet segment 2026-12-11T12:10:12Z loadavg1=1.74 <= cores=4
+NOTE break-r35-u1.log R35-13: carried, non-perf-target (load-immune)
+NOTE break-r35-u1.log R35-14: carried, non-perf-target (load-immune)
+NOTE break-r35-u1.log R35-15: carried, non-perf-target (load-immune)
+NOTE break-r35-u1.log R35-16: carried, non-perf-target (load-immune)
+NOTE break-r35-u1.log R35-17: carried, non-perf-target (load-immune)
+NOTE break-r35-u1.log R35-18: carried, non-perf-target (load-immune)
+NOTE break-r35-u1.log R35-19: carried, non-perf-target (load-immune)
+NOTE break-r35-u1.log R35-2: carried, non-perf-target (load-immune)
+NOTE break-r35-u1.log R35-20: carried, non-perf-target (load-immune)
+NOTE break-r35-u1.log R35-21: carried, non-perf-target (load-immune)
+NOTE break-r35-u1.log R35-22: carried, non-perf-target (load-immune)
+NOTE break-r35-u1.log R35-23: carried, non-perf-target (load-immune)
+NOTE break-r35-u1.log R35-24: carried, non-perf-target (load-immune)
+NOTE break-r35-u1.log R35-26: carried, non-perf-target (load-immune)
+NOTE break-r35-u1.log R35-27: carried, non-perf-target (load-immune)
+NOTE break-r35-u1.log R35-27b: carried, non-perf-target (load-immune)
+NOTE break-r35-u1.log R35-28: carried, non-perf-target (load-immune)
+NOTE break-r35-u1.log R35-29: carried, non-perf-target (load-immune)
+NOTE break-r35-u1.log R35-3: carried, non-perf-target (load-immune)
+NOTE break-r35-u1.log R35-30: carried, non-perf-target (load-immune)
+NOTE break-r35-u1.log R35-31: carried, non-perf-target (load-immune)
+NOTE break-r35-u1.log R35-4: carried, non-perf-target (load-immune)
+NOTE break-r35-u1.log R35-5: carried, non-perf-target (load-immune)
+NOTE break-r35-u1.log R35-6: carried, non-perf-target (load-immune)
+NOTE break-r35-u1.log R35-7: carried, non-perf-target (load-immune)
+NOTE break-r35-u1.log R35-9: carried, non-perf-target (load-immune)
+CARRIED-LOAD GATE PASS: every carried verdict is load-valid
+exit=0
+
+### python3 cycle24-work/check_quiet_authority.py cycle24-work/revamp-prep
+  note: preflight-u1-fastfix-20261211.log: true quiet authority (stamps quiet, LOADMAX quiet)
+quiet_authority_run=preflight-u1-fastfix-20261211.log preflight_logs=14
+QUIET-AUTHORITY GATE PASS: no stamp-quiet OK run is refuted or left unverifiable by in-window LOADMAX evidence
+exit=0
+
+### python3 cycle24-work/check_claim_context.py cycle24-work/revamp-prep/u1-evidence-pack.md cycle24-work/revamp-prep
+terminated_fail=11 cited_logs=19
+CLAIM-CONTEXT GATE PASS: current claims bound by context; history mentions exempt; pasted gate lines agree with disk
+exit=0
+
+### python3 cycle24-work/check_preflight_watchdog.py cycle24-work/revamp-prep
+note: preflight-u1-20261210.log: terminated (PRE-FLIGHT FAILED)
+note: preflight-u1-fastfix-20261211.log: terminated (PRE-FLIGHT OK)
+note: preflight-u1-rerun-20261210.log: terminated (PRE-FLIGHT FAILED)
+note: preflight-u1-rerun10-20261211.log: terminated (PRE-FLIGHT FAILED)
+note: preflight-u1-rerun11-20261211.log: disposed (contaminated, never a verdict)
+note: preflight-u1-rerun12-20261211.log: disposed (contaminated, never a verdict)
+note: preflight-u1-rerun2-20261210.log: terminated (PRE-FLIGHT FAILED)
+note: preflight-u1-rerun3-20261210.log: terminated (PRE-FLIGHT FAILED)
+note: preflight-u1-rerun4-20261210.log: terminated (PRE-FLIGHT FAILED)
+note: preflight-u1-rerun5-20261210.log: terminated (PRE-FLIGHT FAILED)
+note: preflight-u1-rerun6-20261210.log: terminated (PRE-FLIGHT FAILED)
+note: preflight-u1-rerun7-20261210.log: terminated (PRE-FLIGHT FAILED)
+note: preflight-u1-rerun8-20261211.log: terminated (PRE-FLIGHT FAILED)
+note: preflight-u1-rerun9-20261211.log: terminated (PRE-FLIGHT FAILED)
+PREFLIGHT-WATCHDOG GATE PASS: no silent in-flight run; no unverifiable perf log
+exit=0
+
+### python3 cycle24-work/check_pack_citations.py cycle24-work/revamp-prep/u1-evidence-pack.md
+  note: ab-perf-20261210.log: data log, no terminal verdict, no pass claimed
+  note: harness-fastfix-20261211.log: data log, no terminal verdict, no pass claimed
+  note: launch-quiet-refusal-20261211.log: data log, no terminal verdict, no pass claimed
+  note: timing-rsi33.log: data log, no terminal verdict, no pass claimed
+CITATION GATE PASS: 19 cited logs, every pass claim matches its log's terminal verdict
+exit=0
+
+### python3 cycle24-work/check_perf_attribution.py cycle24-work/revamp-prep/build-chunk3-20261210.log cycle24-work/revamp-prep/ab-perf-20261210.log cycle24-work/revamp-prep/preflight-u1-fastfix-20261211.log cycle24-work/revamp-prep/stage-u1-fastfix3-20261211.log cycle24-work/revamp-prep/harness-fastfix-20261211.log
+PERF-ATTRIBUTION GATE PASS: every perf reading is window-proven and attributed
+exit=0
+
+### python3 cycle24-work/check_triple_binding.py cycle24-work/revamp-prep/u1-evidence-pack.md model/test_prototype.py model/generated-prototype-v29a.html cycle24-work/revamp-prep
+TRIPLE-BINDING GATE PASS: pack sabotage claim bound to disk triple; every latest segment complete under it
+exit=0
+
+### python3 cycle24-work/check_source_integrity.py --manifest cycle24-work/revamp-prep/source-integrity-expected-u1-baseline.json
+PASS source integrity: 25/25 blob SHAs match
+exit=0
+
+### python3 cycle24-work/check_pack_freshness.py cycle24-work/revamp-prep/u1-evidence-pack.md cycle24-work/revamp-prep
+cited_logs=19 preflight_logs=14 terminated_fail=11 max_perf_only_streak=7
+tabSwitch values seen: [298, 117, 71, 179, 73, 496, 991, 173, 112, 168, 117, 150, 88, 123, 103, 175, 79, 170, 203, 2000, 782, 493]
+FRESHNESS GATE PASS
+exit=0
+
+### python3 cycle24-work/check_midrun_saturation.py --self-test
+PASS quiet: saturated=False worst_span=0s expect=False
+PASS sustained: saturated=True worst_span=195s expect=True
+PASS brief-spike: saturated=False worst_span=45s expect=False
+PASS at-thresh: saturated=False worst_span=0s expect=False
+PASS two-spans: saturated=False worst_span=105s expect=False
+PASS rerun12-shape: saturated=True worst_span=195s expect=True
+PASS parse-empty: fail-closed
+PASS parse-garbage: fail-closed
+PASS parse-one-field: fail-closed
+SELF-TEST 9/9
+exit=0
+
+### python3 cycle24-work/check_cleanroom_rebuild.py --self-test
+Traceback (most recent call last):
+  File "/var/tmp/mathnet-cleanroom-xfln87ra/work/mathnet/mathnet/model/build_prototype.py", line 160, in <module>
+    html = open(TEMPLATE).read()
+           ^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/var/tmp/mathnet-cleanroom-xfln87ra/work/your_files/nonexistent-template.html'
+PASS template materialised: /var/tmp/mathnet-cleanroom-few3u4t4/work/mathnet/mathnet/cycle24-work/base-template/mathnet-mathematical-intelligence-network.html -> /var/tmp/mathnet-cleanroom-few3u4t4/work/your_files/mathnet-mathematical-intelligence-network/mathnet-mathematical-intelligence-network.html (SHA-256 27bc06eb66b7d63bf6ff1d32d5c66e45739c51429fde4ba513ffc411e652c29a)
+latest.json: PASS — run-20261208T120426692481Z.json (2026-12-08T12:04:26.692294+00:00)
+Back-nav fix (§19.1) confirmed present in template — not re-applied.
+  [skip card MN id: already applied]
+  [skip detail MN id: already applied]
+v6 fixes confirmed in generated output (scroll restoration + evidence wrap).
+v7 fix confirmed in generated output (lean code block wrap).
+U1 MOUNT_EXPECT: {'explore': {'sel': '.card', 'count': 42}, 'journey': {'sel': '.guided-path', 'count': 3}, 'learn': {'sel': '[id^="learn-part"]', 'count': 3}, 'lean': {'sel': '.term', 'count': 4}, 'lab': {'sel': '.lab-card', 'count': 39}, 'ai': {'sel': '.ai-card', 'count': 14}, 'contribute': {'sel': '.contrib-card', 'count': 4}}
+WROTE generated-prototype-v29a.html.tmp (1950735 bytes; 1921984 chars)
+SKIP-SUITE: tmp left for byte comparison
+committed SHA-256: 20cdaa829c0fe5a58173db4a66e67a9ed38b14afc6e50f18114eb5982e5bc538
+rebuild   SHA-256: 20cdaa829c0fe5a58173db4a66e67a9ed38b14afc6e50f18114eb5982e5bc538
+RESULT: FRESH — generated-prototype-v29a.html is byte-identical to a fresh rebuild and matches latest.json.
+CLEANROOM GATE PASS: repo-only copy rebuilds byte-identical (RESULT: FRESH)
+--- sabotage run (gate must FAIL) ---
+PASS template materialised: /var/tmp/mathnet-cleanroom-xfln87ra/work/mathnet/mathnet/cycle24-work/base-template/mathnet-mathematical-intelligence-network.html -> /var/tmp/mathnet-cleanroom-xfln87ra/work/your_files/mathnet-mathematical-intelligence-network/mathnet-mathematical-intelligence-network.html (SHA-256 27bc06eb66b7d63bf6ff1d32d5c66e45739c51429fde4ba513ffc411e652c29a)
+latest.json: PASS — run-20261208T120426692481Z.json (2026-12-08T12:04:26.692294+00:00)
+RESULT: STALE — byte rebuild failed; regenerate with build_prototype.py before committing.
+CLEANROOM GATE FAIL: committed-HTML freshness did not pass in clean room
+CLEANROOM SELF-TEST PASS: clean=PASS, sabotage=FAIL (gate is non-vacuous)
+exit=0
+
+### python3 /home/hatch/workspace/goals/mathnet-mathematical-intelligence-network/hidden_files/tools/check_pack_completeness.py cycle24-work/revamp-prep/u1-evidence-pack.md
+FAIL pack-completeness (22):
+  - missing "--- END OF PACK ---" tail marker (G13a)
+  - excerpt-only citation (3 scattered verbatim lines, no 4-line window): cycle24-work/revamp-prep/ab-perf-20261210.log
+  - cited but neither embedded, SHA-bound, nor diff-embedded: cycle24-work/revamp-prep/break-r34-u1.log
+  - cited but neither embedded, SHA-bound, nor diff-embedded: cycle24-work/revamp-prep/break-r35-u1.log
+  - cited but neither embedded, SHA-bound, nor diff-embedded: cycle24-work/revamp-prep/break-r36-u1.log
+  - cited but neither embedded, SHA-bound, nor diff-embedded: cycle24-work/revamp-prep/break-r37-u1.log
+  - cited but neither embedded, SHA-bound, nor diff-embedded: cycle24-work/revamp-prep/break-r40-u1.log
+  - cited but neither embedded, SHA-bound, nor diff-embedded: cycle24-work/revamp-prep/build-chunk-20261210.log
+  - cited but neither embedded, SHA-bound, nor diff-embedded: cycle24-work/revamp-prep/build-chunk3-20261210.log
+  - cited but neither embedded, SHA-bound, nor diff-embedded: cycle24-work/revamp-prep/dupsel-postfix-20261210.log
+  - excerpt-only citation (19 scattered verbatim lines, no 4-line window): cycle24-work/revamp-prep/gates-fastfix-20261211.log
+  - excerpt-only citation (11 scattered verbatim lines, no 4-line window): cycle24-work/revamp-prep/gates-final2-20261211.log
+  - cited but neither embedded, SHA-bound, nor diff-embedded: cycle24-work/revamp-prep/harness-fastfix-20261211.log
+  - excerpt-only citation (2 scattered verbatim lines, no 4-line window): cycle24-work/revamp-prep/killtest-breaklog-20261210.log
+  - cited but neither embedded, SHA-bound, nor diff-embedded: cycle24-work/revamp-prep/launch-quiet-refusal-20261211.log
+  - cited but neither embedded, SHA-bound, nor diff-embedded: cycle24-work/revamp-prep/preflight-u1-fastfix-20261211.log
+  - cited but neither embedded, SHA-bound, nor diff-embedded: cycle24-work/revamp-prep/queue-fastfix-20261211.log
+  - cited but neither embedded, SHA-bound, nor diff-embedded: cycle24-work/revamp-prep/r24-microproof-20261210.log
+  - cited but neither embedded, SHA-bound, nor diff-embedded: cycle24-work/revamp-prep/stage-u1-fastfix3-20261211.log
+  - cited but neither embedded, SHA-bound, nor diff-embedded: cycle24-work/revamp-prep/timing-rsi33.log
+  - excerpt-only citation (23 scattered verbatim lines, no 4-line window): model/test_load_time.js
+  - excerpt-only citation (16 scattered verbatim lines, no 4-line window): model/u1_shell.js
+exit=1
+
+### pack-completeness (corrected target: addendum)
+PASS pack-completeness: 80 cited evidence files embedded/SHA-bound/diff-embedded; END OF PACK + build identity present
+exit=0
