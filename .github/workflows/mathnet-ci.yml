@@ -73,6 +73,17 @@ jobs:
       - name: Generated-HTML suite
         run: python3 model/test_prototype.py
 
+      # CI fix (11 Dec 2026, run #98): build_prototype.py resolves its
+      # TEMPLATE via the operator-VM your_files export path, which a
+      # clean checkout does not have. Materialise that path from the
+      # repo-local template copy (cycle24-work/base-template/, SHA
+      # pinned in the script) so the freshness rebuild uses exactly
+      # the template bytes committed in the repo. Repo-local TEMPLATE
+      # resolution in build_prototype.py lands with the U2 build
+      # (the RSI-14 marker hashes the generator source, so editing
+      # it now would move the marker and void the cleared bytes).
+      - name: Materialise base template (repo-local copy)
+        run: python3 cycle24-work/materialize_ci_template.py
       - name: Committed HTML freshness
         run: python3 model/check_committed_html.py
 
