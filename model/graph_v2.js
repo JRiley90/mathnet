@@ -119,6 +119,11 @@ function clampView(view, layout, stageW, stageH){
    cone (descendants, reverse), BFS, returned as sorted arrays
    excluding the node itself. */
 function cones(id, edges){
+  var _idx = (typeof window !== "undefined" && window.MATHNET_INDEX) ? window.MATHNET_INDEX : null;
+  if (_idx && typeof EDGES !== "undefined" && edges === EDGES && _idx.anc && _idx.desc){
+    return { ancestors: (_idx.anc[id] || []).map(function(e){ return e[0]; }).sort(),
+             descendants: (_idx.desc[id] || []).map(function(e){ return e[0]; }).sort() };
+  }
   function bfs(start, next){
     var seen = {}, out = [], queue = [start];
     seen[start] = true;
@@ -664,7 +669,7 @@ var CANVAS_THEME = {
     silverFill: "#0A1518",
     amber: "#F2C15A", amberHalo: "rgba(242,193,90,0.24)",
     red: "#FF7B7B", ink: "#E6F4F1", inkDim: "#9AB8B2",
-    desc: "#7FB2E5",
+    desc: "#7FB2E5", line: "#1B3B36",
     edgeThm: "rgba(56,232,240,0.62)",
     edgeCon: "rgba(169,190,196,0.30)",
     edgeBundle: "rgba(56,232,240,0.35)",
@@ -682,7 +687,7 @@ var CANVAS_THEME = {
     silverFill: "#F8FAF9",
     amber: "#8F4700", amberHalo: "rgba(143,71,0,0.16)",
     red: "#A61B1B", ink: "#0B1A18", inkDim: "#2B423E",
-    desc: "#2F5D8A",
+    desc: "#2F5D8A", line: "#C5D6D2",
     edgeThm: "rgba(9,101,115,0.62)",
     edgeCon: "rgba(66,84,100,0.30)",
     edgeBundle: "rgba(9,101,115,0.35)",
@@ -804,6 +809,36 @@ function drawnBox(pos, nodesMeta, visibleSet, collapsedFields, pad,
    the root — never a claim about the theorem's truth. */
 function blastRadius(rootId, edges, nodesMeta){
   if (!rootId || !nodesMeta || !nodesMeta[rootId]) return null;
+  var _bidx = (typeof window !== "undefined" && window.MATHNET_INDEX) ? window.MATHNET_INDEX : null;
+  if (_bidx && typeof EDGES !== "undefined" && edges === EDGES && _bidx.desc){
+    var dist = {}; dist[rootId] = 0;
+    (_bidx.desc[rootId] || []).forEach(function(e){ dist[e[0]] = e[1]; });
+    var direct = [], indirect = [], affectedSet = {};
+    var fieldSet = {}, totalTheorems = 0;
+    Object.keys(nodesMeta).forEach(function(id){
+      if (nodesMeta[id] && nodesMeta[id].kind === 'theorem') totalTheorems++;
+    });
+    Object.keys(dist).sort().forEach(function(id){
+      if (id === rootId) return;
+      var meta = nodesMeta[id] || {};
+      if (meta.kind !== 'theorem') return;
+      affectedSet[id] = dist[id];
+      if (dist[id] === 1) direct.push(id); else indirect.push(id);
+      var f = fieldOfNode(id, nodesMeta);
+      if (f) fieldSet[f] = true;
+    });
+    var rootKind = (nodesMeta[rootId] || {}).kind || null;
+    var affectedCount = direct.length + indirect.length;
+    return { root: rootId, rootKind: rootKind,
+             direct: direct, indirect: indirect,
+             affectedSet: affectedSet,
+             affectedCount: affectedCount,
+             directCount: direct.length,
+             indirectCount: indirect.length,
+             survivingCount: totalTheorems - affectedCount -
+               (rootKind === 'theorem' ? 1 : 0),
+             affectedFields: Object.keys(fieldSet).sort() };
+  }
   var dependents = {};
   (edges || []).forEach(function(e){
     if (!dependents[e.to]) dependents[e.to] = [];
@@ -1119,7 +1154,7 @@ function theme(){
            red: v('--red', ct.red),
            phosphor: v('--phosphor', ct.phosphor),
            ink: v('--ink', ct.ink), bg: v('--stage-bg', ct.bg),
-           line: v('--line', '#3a4a63'), desc: ct.desc,
+           line: v('--line', ct.line), desc: ct.desc,
            muted: v('--ink-dim', ct.inkDim) };
 }
 
@@ -1141,7 +1176,7 @@ var _haloStamps = {};
 
 function hexToRgba(hex, a){
   var h = String(hex || "").replace("#", "");
-  if (h.length !== 6) return "rgba(56,232,240," + a + ")";
+  if (h.length !== 6) return hexToRgba(CANVAS_THEME.dark.cyan, a);
   return "rgba(" + parseInt(h.slice(0, 2), 16) + "," +
     parseInt(h.slice(2, 4), 16) + "," +
     parseInt(h.slice(4, 6), 16) + "," + a + ")";
