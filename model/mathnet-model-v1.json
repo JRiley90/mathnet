@@ -3415,6 +3415,87 @@
      "changes": "Created."
     }
    ]
+  },
+  {
+   "id": "MN-SRC-000118",
+   "type": "other",
+   "title": "Rubinstein independent verification of Alpöge GRH proof (original + compact)",
+   "authors": [],
+   "publication_reference": "Michael Rubinstein (Waterloo): independent compile, kernel replay and nanoda acceptance of the original proof (complete 21 Nov 2026) and compact-edition check (26 Nov 2026); partial human-readable guides: 265pp original-proof guide (rev. 9 Dec 2026) and 61pp shortened-proof outline (rev. 11 Dec 2026), both unreviewed",
+   "source_url": "https://mrubinst.github.io/grh-lean-verification/",
+   "second_url": "",
+   "date": "2026-11-21",
+   "peer_reviewed": "no",
+   "source_party": "Michael Rubinstein (University of Waterloo)",
+   "verified_live": true,
+   "supports_theorems": [
+    "MN-THM-000032"
+   ],
+   "source_type": "other",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-12",
+     "by": "MN-AGT-000001",
+     "reason": "RH evidence audit amendments (Muse+Gemini approved 12 Dec 2026).",
+     "changes": "Created."
+    }
+   ],
+   "note": "Second independent verifier alongside Sutherland; guides are partial and unreviewed."
+  },
+  {
+   "id": "MN-SRC-000119",
+   "type": "other",
+   "title": "Clay Mathematics Institute statement on the Riemann Hypothesis proof claim",
+   "authors": [],
+   "publication_reference": "Clay Mathematics Institute, 4 Dec 2026: 'moment of enormous historic significance'; rigorous human understanding still to be established; evaluation unhurried; no prize decision",
+   "source_url": "https://www.claymath.org/millennium/riemann-hypothesis/",
+   "second_url": "",
+   "date": "2026-12-04",
+   "peer_reviewed": "no",
+   "source_party": "Clay Mathematics Institute",
+   "verified_live": true,
+   "supports_theorems": [
+    "MN-THM-000032"
+   ],
+   "source_type": "other",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-12",
+     "by": "MN-AGT-000001",
+     "reason": "RH evidence audit amendments (Muse+Gemini approved 12 Dec 2026).",
+     "changes": "Created."
+    }
+   ],
+   "note": "Prize process separate; qualifying publication + general acceptance not yet met."
+  },
+  {
+   "id": "MN-SRC-000120",
+   "type": "other",
+   "title": "Clay Millennium Prize Problems — Riemann Hypothesis (Active)",
+   "authors": [],
+   "publication_reference": "Clay problem page lists the Riemann Hypothesis as Active (not solved) as of 12 Dec 2026",
+   "source_url": "https://www.claymath.org/millennium/riemann-hypothesis/",
+   "second_url": "",
+   "date": "2026-12-04",
+   "peer_reviewed": "no",
+   "source_party": "Clay Mathematics Institute",
+   "verified_live": true,
+   "supports_theorems": [
+    "MN-THM-000032"
+   ],
+   "source_type": "other",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-12",
+     "by": "MN-AGT-000001",
+     "reason": "RH evidence audit amendments (Muse+Gemini approved 12 Dec 2026).",
+     "changes": "Created."
+    }
+   ],
+   "note": "Active label recorded; no prize decision."
   }
  ],
  "contributors": [
@@ -11514,7 +11595,7 @@
    "author": [
     "MN-CON-000028"
    ],
-   "author_note": "Bernhard Riemann (MN-CON-000029) posed the hypothesis in 1859 (Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse). It was proved in November 2026 by Levent Alpöge (MN-CON-000028, Anthropic), working with Claude (MN-AGT-000002): Alpöge's Remark (20 Nov 2026) states 'I believe I have, working with Claude, discovered a proof of the Riemann Hypothesis' and 'Claude and I have also formalized the arguments without assumptions', with Claude suggesting the theta-lift chain length √X and carrying toy-setting insights to full arguments in tens of cases, under Alpöge's guidance. The Lean FRO and Mathlib Initiative certified the statement and proof on 21 Nov 2026; Andrew Sutherland (MN-CON-000031, MIT) independently verified the original proof and, on 25–26 Nov 2026, the shorter readable (~300,000 lines) and compact (~76,000 lines) editions by Luke Sernau (MN-CON-000030) with Anthropic colleagues and Claude. No complete human-readable proof exists yet (as of 3 Dec 2026); the Clay Mathematics Institute's prize process is separate and undecided.",
+   "author_note": "Bernhard Riemann (MN-CON-000029) posed the hypothesis in 1859 (Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse). It was proved in November 2026 by Levent Alpöge (MN-CON-000028, Anthropic), working with Claude (MN-AGT-000002): Alpöge's Remark (20 Nov 2026) states 'I believe I have, working with Claude, discovered a proof of the Riemann Hypothesis' and 'Claude and I have also formalized the arguments without assumptions', with Claude suggesting the theta-lift chain length √X and carrying toy-setting insights to full arguments in tens of cases, under Alpöge's guidance. The Lean FRO and Mathlib Initiative certified the statement and proof on 21 Nov 2026; Andrew Sutherland (MN-CON-000031, MIT) independently verified the original proof and, on 25–26 Nov 2026, the shorter readable (~300,000 lines) and compact (~76,000 lines) editions by Luke Sernau (MN-CON-000030) with Anthropic colleagues and Claude. FORMALLY VERIFIED — INDEPENDENT MACHINE CHECKING PASSED — HUMAN MATHEMATICAL REVIEW ONGOING: no human has read the proof through, no complete human-readable proof exists yet and there is no peer-reviewed journal publication (as of 12 Dec 2026); Rubinstein's partial guides (265pp original-proof guide rev. 9 Dec 2026; 61pp shortened-proof outline rev. 11 Dec 2026) are unreviewed work in progress. Michael Rubinstein (Waterloo) independently verified the original proof (complete 21 Nov 2026) and the compact edition (26 Nov 2026). The Clay Mathematics Institute stated on 4 Dec 2026 that this is a moment of enormous historic significance while rigorous human understanding is still to be established, evaluation will be unhurried, and the problem remains listed Active with no prize decision. Scope: the generalised statement proved is GRH for Dirichlet L-functions only; Dedekind zeta, Hecke and general automorphic L-functions are not among the checked statements.",
    "date": "20 Nov 2026",
    "publication_reference": [
     "MN-SRC-000080",
@@ -11540,7 +11621,10 @@
     "MN-SRC-000008",
     "MN-SRC-000099",
     "MN-SRC-000100",
-    "MN-SRC-000101"
+    "MN-SRC-000101",
+    "MN-SRC-000118",
+    "MN-SRC-000119",
+    "MN-SRC-000120"
    ],
    "status_sources_note": "PROVED rests on primary sources from distinct parties: Alpöge's Remark and Lean archive (claimant), the Lean FRO + Mathlib Initiative joint certification (21 Nov 2026), Andrew Sutherland's MIT verification logs for the original and shorter proofs (independent compilation, kernel replays, comparator matching, standard axioms only), Sernau's grh-lean editions (distinct formalisation text, same Anthropic circle — corroboration, not independent authorship), Wikipedia (secondary map/reception), and Mathlib's vetted RiemannHypothesis definition (MN-SRC-000008, grepped at fc4f59e). Verification independence rests on the Lean FRO/Mathlib Initiative and Sutherland, not on the claimant circle. No journal publication exists yet; no human has read the proof through. Arithmetic consequences cross-check the statement from outside the zeta definition: composing the proved riemannHypothesis with the independent Robin1984 formalisation (MN-SRC-000100) yields robin_inequality and lagarias_inequality, and Schoenfeld's psi bound (MN-SRC-000099) was Lean-checked as an equivalence (MN-SRC-000101) and derived from Sernau's compact edition in Nov 2026 (MN-SRC-000083).",
    "prerequisites": [
@@ -11555,7 +11639,8 @@
    ],
    "badgeLabels": [
     "AI-assisted proof",
-    "Independently reproduced"
+    "Independently reproduced",
+    "FORMALLY VERIFIED — INDEPENDENT MACHINE CHECKING PASSED — HUMAN MATHEMATICAL REVIEW ONGOING"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -11586,12 +11671,40 @@
      "by": "MN-AGT-000001",
      "reason": "Cycle 24 Increment 4 fix pass: PNT + Dirichlet admissions (40 -> 42) with Gemini B1/B2 corrections applied",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 5,
+     "date": "2026-12-12",
+     "by": "MN-AGT-000001",
+     "reason": "RH evidence audit amendments approved Muse+Gemini 12 Dec 2026: Rubinstein second verifier, Clay 4 Dec 2026 position + Active label, partial guides cited, public label, GRH Dirichlet-only scope. Status/count/classification unchanged.",
+     "changes": "Sources MN-SRC-000118..120 added; independent_reverification parties updated; author_note amended; badge label added."
+    },
+    {
+     "version": 6,
+     "date": "2026-12-12",
+     "by": "MN-AGT-000001",
+     "reason": "RH evidence audit amendments MN-THM-000032 approved Muse+Gemini 12 Dec 2026",
+     "changes": "Changed field(s): author_note, badgeLabels, independent_reverification, status_sources"
+    },
+    {
+     "version": 7,
+     "date": "2026-12-12",
+     "by": "MN-AGT-000001",
+     "reason": "RH amendment revision version fix",
+     "changes": "Changed field(s): author_note, badgeLabels, independent_reverification, status_sources"
+    },
+    {
+     "version": 8,
+     "date": "2026-12-12",
+     "by": "MN-AGT-000001",
+     "reason": "RH amendment revision renumber",
+     "changes": "Record changed."
     }
    ],
    "independent_reverification": {
     "status": "present",
-    "external_party": "Andrew Sutherland (MIT) + Lean FRO/Mathlib Initiative",
-    "note": "Independent re-verification is machine re-verification: Andrew Sutherland (MIT) independently recompiled the proof (sandboxed rebuild reproducing the export byte for byte), replayed every module through the Lean kernel, and obtained acceptance from Lean's default and paranoid kernels and the independent kernels nanoda, con-leche, con-ron and lean4lean, with comparator statement matching and standard axioms only, for the original proof (20–25 Nov 2026) and both Sernau editions (25–26 Nov 2026); the Lean FRO and Mathlib Initiative separately certified the statement and proof on 21 Nov 2026. No human has read the proof through and no complete human-readable proof exists yet (as of 3 Dec 2026); this layer records independent machine checking, not human understanding. MATHNET's collection is therefore still not 'human checked'."
+    "external_party": "Andrew Sutherland (MIT), Michael Rubinstein (Waterloo) + Lean FRO/Mathlib Initiative",
+    "note": "Independent re-verification is machine re-verification: Andrew Sutherland (MIT) and Michael Rubinstein (Waterloo) independently recompiled the proof (sandboxed rebuild reproducing the export byte for byte), replayed every module through the Lean kernel, and obtained acceptance from Lean's default and paranoid kernels and the independent kernels nanoda, con-leche, con-ron and lean4lean, with comparator statement matching and standard axioms only, for the original proof (20–25 Nov 2026) and both Sernau editions (25–26 Nov 2026); the Lean FRO and Mathlib Initiative separately certified the statement and proof on 21 Nov 2026. No human has read the proof through and no complete human-readable proof exists yet (as of 3 Dec 2026); this layer records independent machine checking, not human understanding. MATHNET's collection is therefore still not 'human checked'. Rubinstein's checks of the original proof completed 21 Nov 2026 (independent compile, kernel replay of every module, nanoda acceptance) and his compact-edition check passed 26 Nov 2026."
    },
    "levels": {
     "0": {
@@ -30024,9 +30137,9 @@
    "contiguous_from_1": true
   },
   "sources": {
-   "count": 117,
+   "count": 120,
    "first_id": "MN-SRC-000001",
-   "last_id": "MN-SRC-000117",
+   "last_id": "MN-SRC-000120",
    "ids": [
     "MN-SRC-000001",
     "MN-SRC-000002",
@@ -30144,7 +30257,10 @@
     "MN-SRC-000114",
     "MN-SRC-000115",
     "MN-SRC-000116",
-    "MN-SRC-000117"
+    "MN-SRC-000117",
+    "MN-SRC-000118",
+    "MN-SRC-000119",
+    "MN-SRC-000120"
    ],
    "contiguous_from_1": true
   },
@@ -30577,14 +30693,14 @@
   },
   {
    "record_id": "MN-THM-000032",
-   "version": 4,
+   "version": 8,
    "prev_revision_sha256": "8986b5e156bdac6214ac68f6a5035ae82a193570cb2f8f5039efebd6d3b499da",
-   "record_sha256": "28369528458224a92e51d116e867123c769207c9b31200e6cc46c03dd2ad5648"
+   "record_sha256": "c04c630a1ede88523fde15c011ad1f51196213d84e0c254500efd8ae044c974f"
   },
   {
    "record_id": "MN-THM-000033",
    "version": 3,
-   "prev_revision_sha256": "28369528458224a92e51d116e867123c769207c9b31200e6cc46c03dd2ad5648",
+   "prev_revision_sha256": "c04c630a1ede88523fde15c011ad1f51196213d84e0c254500efd8ae044c974f",
    "record_sha256": "06f3947154cc92d8f48a5cda0925f92d2c401d1168b3638c9d81ee081e9a79fe"
   },
   {
@@ -32508,9 +32624,27 @@
    "record_sha256": "3f0a1dfeb2a7e8457c788fba9a4fabf9292580193abddd1bbb427c9118484430"
   },
   {
-   "record_id": "MN-DEP-000001",
+   "record_id": "MN-SRC-000118",
    "version": 1,
    "prev_revision_sha256": "3f0a1dfeb2a7e8457c788fba9a4fabf9292580193abddd1bbb427c9118484430",
+   "record_sha256": "4d8c9cb7d3fca1e2c5c09d3ad68b47c96c439ecf62a1d955c5fb59f447600b58"
+  },
+  {
+   "record_id": "MN-SRC-000119",
+   "version": 1,
+   "prev_revision_sha256": "4d8c9cb7d3fca1e2c5c09d3ad68b47c96c439ecf62a1d955c5fb59f447600b58",
+   "record_sha256": "367f022b317cf412ca3cdd65662c70f1faa34c11922ae7d933858ed6c8b0da70"
+  },
+  {
+   "record_id": "MN-SRC-000120",
+   "version": 1,
+   "prev_revision_sha256": "367f022b317cf412ca3cdd65662c70f1faa34c11922ae7d933858ed6c8b0da70",
+   "record_sha256": "7c61b945da4298fffcd208e88b75329953051a600304217c01e742a154df0c79"
+  },
+  {
+   "record_id": "MN-DEP-000001",
+   "version": 1,
+   "prev_revision_sha256": "7c61b945da4298fffcd208e88b75329953051a600304217c01e742a154df0c79",
    "record_sha256": "f4a77e158d3508d1ed1d3d8a9c2541d83df7185c34a5054a815ab335ce7ebf7f"
   },
   {

@@ -21,7 +21,7 @@ var PREFS_KEY = "mathnet_prefs_v1";
 var WOW_KEY = "mathnet-wow-dismissed";
 var PREFS_DEFAULTS = {
   theme: null,            /* null = follow system / head script */
-  atmosphere: true,
+  atmosphere: false,
   atmosphereSet: false,   /* true once the user toggles it */
   showConcepts: true,
   defaultLevel: 2,
@@ -189,7 +189,7 @@ if (typeof module !== "undefined" && module.exports) {
     }
     /* Atmosphere: stored choice wins; otherwise ON unless
        reduced-motion (spec (c)1(ii)). */
-    var atmo = p.atmosphereSet ? p.atmosphere : !reduced;
+    var atmo = p.atmosphereSet ? p.atmosphere : false;
     var atmoBox = document.getElementById("toggle-atmosphere");
     if (atmoBox) atmoBox.checked = atmo;
     if (window.MathnetGraph &&

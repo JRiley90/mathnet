@@ -746,7 +746,7 @@ async function main() {
   const railBtns0 = doc.querySelectorAll(".rail-nav .nav-btn");
   const bottomBtns0 = doc.querySelectorAll(".bottom-bar .nav-btn");
   check("first-load-tabs",
-    railBtns0.length === 4 && bottomBtns0.length === 4 &&
+    railBtns0.length === 5 && bottomBtns0.length === 4 &&
     railBtns0.every(t => text(t).trim().length > 0) &&
     bottomBtns0.map(t => text(t).trim()).join("/") ===
       "Universe/Browse/Learn/More",
@@ -974,6 +974,12 @@ async function main() {
     let guard = 0;
     while (doc.documentElement.getAttribute("data-theme") !== "dark" &&
            themeBtn && guard++ < 3) { themeBtn.click(); page.pumpFrames(2); }
+    /* Atmosphere defaults OFF (Jake 12 Dec): enable it
+       explicitly to prove rain still renders on toggle. */
+    const atmoBox0 = byId("toggle-atmosphere");
+    if (atmoBox0 && !atmoBox0.checked) {
+      atmoBox0.checked = true; page.fire(atmoBox0, "change");
+    }
     const drawsDark0 = page.drawCalls();
     page.pumpFrames(10);
     const darkOk = doc.documentElement.getAttribute("data-theme") === "dark" &&
@@ -1252,7 +1258,7 @@ async function main() {
   const lvl4 = detailView.querySelector('[data-level="4"]');
   if (lvl4) lvl4.click();
   page.pumpFrames(2);
-  const lvlOk = !!lvl4 && text(detailView).includes("Level 4");
+  const lvlOk = !!lvl4 && text(detailView).includes("Lean 4 Code (L4)");
   const citeBtn = detailView.querySelector("[data-copy-citation]");
   if (citeBtn) citeBtn.click();
   await new Promise(r => setImmediate(r));
@@ -1261,6 +1267,49 @@ async function main() {
   check("detail-controls",
     lvlOk && citeOk,
     `level4=${lvlOk} citationCopied=${citeOk} writes=${page.clipboardWrites.length}`);
+
+  // U2: Universe Home renders realms/shelves; sheet is
+  // layered (Big Idea before formal); constellation +
+  // knockout present; watch slot empty (Option A).
+  const mirrorBtns = doc.querySelectorAll(".obs-mirror-btn");
+  const chips = doc.querySelectorAll("[data-obs-chip]");
+  check("u2-observatory",
+    !!byId("obs-canvas") && chips.length === 5 &&
+    mirrorBtns.length === 42 &&
+    doc.querySelectorAll("[data-fullmap-btn]").length >= 1,
+    `chips=${chips.length} mirror=${mirrorBtns.length}`);
+  if (chips.length) { chips[0].click(); page.pumpFrames(2); }
+  const crumb = byId("obs-crumb");
+  check("u2-altitude",
+    !!crumb && text(crumb).includes("Numbers"),
+    `crumb=${crumb && text(crumb)}`);
+  const potd = doc.querySelector("[data-obs-proof]");
+  let potdOk = false;
+  if (potd) { potd.click(); page.pumpFrames(3);
+    potdOk = detailView.classList.contains("active"); }
+  check("u2-two-tap", potdOk, `pill=${!!potd}`);
+  sandbox.openDetail("bezout", "universe"); page.pumpFrames(3);
+  const dvText = text(detailView);
+  const bigIdx = dvText.indexOf("The Big Idea");
+  const formalIdx = dvText.indexOf("Formal statement");
+  check("u2-sheet",
+    bigIdx >= 0 && formalIdx > bigIdx &&
+    !!detailView.querySelector("[data-trust-pill]") &&
+    !!detailView.querySelector(".depth-dial") &&
+    !!detailView.querySelector("[data-knockout-local]") &&
+    dvText.includes("Independent proof routes outside the recorded chain may still exist"),
+    `big=${bigIdx} formal=${formalIdx}`);
+  const watchSlot = detailView.querySelector("[data-watch-slot]");
+  check("u2-watch-empty",
+    !!watchSlot && watchSlot.hidden === true &&
+    !detailView.querySelector(".watch-card"),
+    `slot=${!!watchSlot} hidden=${watchSlot && watchSlot.hidden}`);
+  const symBtn = detailView.querySelector(".sym");
+  let symOk = !symBtn;
+  if (symBtn) { symBtn.click(); page.pumpFrames(2);
+    const pop = detailView.querySelector(".sym-pop");
+    symOk = !!pop && pop.hidden === false && text(pop).length > 10; }
+  check("u2-decoder", symOk, `sym=${!!symBtn}`);
 
   // Wow actions (existing contract).
   if (universeTab) universeTab.click();

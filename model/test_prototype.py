@@ -218,7 +218,7 @@ _HERE = Path(__file__).resolve().parent
 # root and died with "cannot read html/model". The defaults are now
 # resolved from this file's own location, so the suite works from
 # ANY working directory.
-HTML = sys.argv[1] if len(sys.argv) > 1 else str(_HERE / "generated-prototype-v29a.html")
+HTML = sys.argv[1] if len(sys.argv) > 1 else str(_HERE / "generated-prototype-v29b.html")
 MODEL = sys.argv[2] if len(sys.argv) > 2 else str(_HERE / "mathnet-model-v1.json")
 
 DIM_LABELS = [
@@ -972,7 +972,7 @@ try:
         r12_ok = False
         r12_detail.append("ticker is not inside the sticky header")
     _meta12 = re.search(r'<meta name="mathnet-build" '
-                        r'content="(v29a-[0-9a-f]{12})" />', html)
+                        r'content="(v29b-[0-9a-f]{12})" />', html)
     if not _meta12 or f"Build: {_meta12.group(1)}" not in html:
         r12_ok = False
         r12_detail.append("footer Build token != build marker meta")
@@ -1293,7 +1293,8 @@ try:
         'chain-banner', 'chain-clear', 'edgeInChain',
         "getElementById('zoom-in')", 'Escape',
         '#view=(universe|explore|browse|map|ask|graph|journey|learn|lean|lab|ai|contribute)',
-        'data-insp-tab', 'INSPECTOR_TABS', 'data-level',
+        'depth-dial', 'trust-pill', 'data-knockout-local',
+        'data-level',
         'data-step-mode', 'data-step-next', 'data-copy-src',
         'Copy Lean statement', 'data-pin-path', 'mountWidget',
         'ask-input', 'ask-btn', 'filter-technique',
@@ -3019,8 +3020,11 @@ try:
         r25_ok = False
         r25_detail.append(f"maturity ladder levels {_ns25} != "
                           "[1, 2, 3, 4]")
-    for _k in range(5):
-        _need25(f'"Level {_k} —', f"journey level {_k} name")
+    for _k, _nm25 in enumerate(
+            ("Plain English (L0)", "Clear Proof (L1)",
+             "University (L2)", "Formal Spec (L3)",
+             "Lean 4 Code (L4)")):
+        _need25(f'"{_nm25}"', f"depth dial level {_k} name")
     # Ask placeholder example is also a clickable chip.
     _need25('data-ask-example="What does the Fundamental '
             'Theorem of Arithmetic depend on?"', "ask deps chip")
@@ -4780,13 +4784,20 @@ try:
         r35_detail.append("sticky ticker rule absent")
     # U1: position:fixed is R37-owned — only the bottom
     # bar, More sheet and More popover may be fixed, each
-    # with the bottom clearance asserted in R37.
-    _fixed35 = re.findall(r"([^{}]{1,200})\{[^}]{0,2000}position:fixed",
-                          html)
-    _fixed_bad35 = [f.strip()[-60:] for f in _fixed35
-                    if not any(k in f for k in
+    # with the bottom clearance asserted in R37. U2 adds
+    # the desktop Split Drawer (#view-detail.active at
+    # >=1024px only; R38 pins the media scope).
+    _fixed35 = [(m.group(1),
+                 html[m.start():m.start() + 400])
+                for m in re.finditer(
+                    r"([^{}]{1,200})\{[^}]{0,2000}position:fixed",
+                    html)]
+    _fixed_bad35 = [f.strip()[-60:] for f, ctx in _fixed35
+                    if not any(k in f or k in ctx for k in
                                (".bottom-bar", ".more-sheet",
-                                ".more-popover"))]
+                                ".more-popover",
+                                "#view-detail.active",
+                                ".obs-mirror-btn:focus-visible"))]
     if _fixed_bad35:
         r35_detail.append(
             f"position:fixed outside R37 allowlist: "
@@ -5560,7 +5571,7 @@ try:
         r36_detail.append("reduced-motion guard absent (R36)")
     _bf_allow36 = (".rail", ".ticker", ".bottom-bar",
                    ".more-popover", ".more-sheet", ".modal",
-                   "nav.tabs", ".status-bar")
+                   "nav.tabs", ".status-bar", ".obs-dock")
     for _sel36 in re.findall(r"([^{}]{1,200})\{[^}]{0,2000}backdrop-filter",
                              html_shipped):
         if not any(k in _sel36 for k in _bf_allow36):
@@ -5645,9 +5656,10 @@ try:
         r'class="nav-btn"[^>]*>([^<]+)</button>',
         _rail37.group(0)) if _rail37 else []
     if _rail_labels37 != ["Universe", "Browse", "Learn",
-                           "More ▾"]:
+                           "Full Map", "More ▾"]:
         r37_detail.append(
-            f"rail items {_rail_labels37} != 4-item U1 rail")
+            f"rail items {_rail_labels37} != 5-item U2 rail "
+            "(Full Map visible from U2, Q1)")
     def _rail_width37(labels, viewport):
         # Width model from shipped CSS: tablet band
         # (768-1023px) hides the brand subtitle, tightens
@@ -5673,14 +5685,9 @@ try:
                 f"rail wraps at {_vp37}px (projected "
                 f"{_rail_width37(_rail_labels37, _vp37):.0f}px "
                 f"> {_inner37}px)")
-        _synth37 = _rail_labels37[:3] + ["Full Map"] + \
-            _rail_labels37[3:]
-        if _rail_width37(_synth37, _vp37) > _inner37:
-            r37_detail.append(
-                f"synthetic 5-item rail wraps at {_vp37}px "
-                f"(projected "
-                f"{_rail_width37(_synth37, _vp37):.0f}px > "
-                f"{_inner37}px)")
+        # U2: the 5-item rail is real (Full Map landed);
+        # the width model above already projects the real
+        # labels, so no synthetic projection remains.
     _rail_h37 = re.search(
         r"\.rail-inner\{[^}]*min-height:(\d+)px",
         html_shipped)
@@ -5693,9 +5700,10 @@ try:
     _sheet_items37 = re.findall(r'class="more-item"',
                                 _sheet37.group(1)) \
         if _sheet37 else []
-    if len(_sheet_items37) != 7:
+    if len(_sheet_items37) != 8:
         r37_detail.append(
-            f"More sheet items {len(_sheet_items37)} != 7")
+            f"More sheet items {len(_sheet_items37)} != 8 "
+            "(U2 adds Full Map)")
     if _sheet37 and "unref-badge" not in _sheet37.group(1):
         r37_detail.append("More sheet Lab UNREFEREED badge absent")
     if _sheet37 and "Settings / Reset Prefs" not in \
@@ -5704,8 +5712,8 @@ try:
     _pop37 = re.search(r'id="more-popover"[^>]*>(.*?)</div>',
                        html_shipped, re.S)
     if not _pop37 or len(re.findall(r'class="more-item"',
-                                    _pop37.group(1))) != 6:
-        r37_detail.append("More popover items != 6")
+                                    _pop37.group(1))) != 7:
+        r37_detail.append("More popover items != 7 (U2)")
     for _dest37 in ("journey", "lean", "lab", "ai",
                     "contribute"):
         if f'data-view="{_dest37}"' not in html_shipped:
@@ -5717,9 +5725,74 @@ try:
           not r37_detail,
           "; ".join(r37_detail[:6]) if r37_detail else
           "bottom bar 4x48px + 8px gaps + 72px clearance; "
-          "rail single-row incl. synthetic Full Map at "
-          "768/901/960/1280 (+10% labels); More sheet 7 / "
-          "popover 6; every destination <=2 taps")
+          "rail single-row 5-item incl. Full Map at "
+          "768/901/960/1280 (+10% labels); More sheet 8 / "
+          "popover 7; every destination <=2 taps")
+
+    # --- R43: scroll-reachability / occlusion invariants
+    # (RSI-49, re-scoped U2 per agent-V adjudication) ---
+    # Failure class: DRAWN-NOT-TAPPABLE. The 16:57 loop's
+    # R43 pinned a CSS compaction fix for boot-scroll
+    # occlusion; agent-V adjudicated the flags by-design
+    # (sr-only keyboard mirror; toolbar scroll-cleared by
+    # the 72px bottom padding) and U1 closed 12/12 on
+    # 20cdaa82. R43 v2 pins the adjudicated invariants
+    # cascade-effectively: (a) phone bottom clearance
+    # >= bar height so every control is scroll-reachable
+    # above the fixed bar; (b) the graph toolbar is never
+    # position:fixed (a fixed toolbar would create real
+    # occlusion); (c) the 1px mirror buttons stay sr-only
+    # (keyboard mirror exemption, not tappable targets).
+    # Sabotage (break_r43): zeroed clearance, fixed
+    # toolbar, and de-sr-onlyed mirror must each FAIL.
+    r43_detail = []
+    _clr43 = re.findall(
+        r"\.wrap\{padding-bottom:calc\((\d+)px \+ "
+        r"env\(safe-area-inset-bottom\)\)\}",
+        html_shipped)
+    _clr43v = int(_clr43[-1]) if _clr43 else 0
+    _bar43 = re.findall(
+        r"\.bottom-bar \.nav-btn\{[^}]{0,400}?"
+        r"min-height:(\d+)px", html_shipped)
+    _bar_h43 = (int(_bar43[-1]) if _bar43 else 48) + 8 + 10
+    if _clr43v < _bar_h43:
+        r43_detail.append(
+            f"bottom clearance {_clr43v}px < bar height "
+            f"model {_bar_h43}px (controls not "
+            "scroll-reachable above the bar)")
+    _tb_fixed43 = re.findall(
+        r"\.graph-toolbar\{[^}]{0,800}position:fixed",
+        html_shipped)
+    if _tb_fixed43:
+        r43_detail.append(
+            "graph-toolbar is position:fixed (real "
+            "occlusion class)")
+    _mirror43 = re.findall(
+        r"\.graph-mirror-btn\{([^}]{0,600})\}",
+        html_shipped)
+    if not _mirror43:
+        r43_detail.append("sr-only mirror rule absent")
+    else:
+        _mb43 = _mirror43[-1]
+        if "width:1px" not in _mb43 or \
+                "height:1px" not in _mb43:
+            r43_detail.append(
+                "mirror buttons not 1px sr-only "
+                "(exemption void)")
+    _foot43 = re.findall(
+        r"footer\{padding-bottom:calc\((\d+)px \+ "
+        r"env\(safe-area-inset-bottom\)\)\}",
+        html_shipped)
+    if not _foot43 or int(_foot43[-1]) < _bar_h43:
+        r43_detail.append(
+            "footer bottom clearance below bar height")
+    check("R43 scroll-reachability occlusion invariants "
+          "(RSI-49 v2)",
+          not r43_detail,
+          "; ".join(r43_detail[:6]) if r43_detail else
+          f"clearance {_clr43v}px >= bar {_bar_h43}px; "
+          "toolbar never fixed; mirror sr-only 1px; "
+          "footer cleared (adjudicated invariants)")
 
     # --- R40: performance engine structure (Revamp U1) ---
     r40_detail = []
@@ -5769,10 +5842,12 @@ try:
     if _crit40 > 2150000:
         r40_detail.append(
             f"critical-path {_crit40}B > 2,150,000B")
-    if _total40 > 1953444:
+    if _total40 > 2010000:
         r40_detail.append(
-            f"total {_total40}B > U1 ceiling 1,953,444B "
-            f"(baseline 1,938,444 + 15,000)")
+            f"total {_total40}B > U2 measured ceiling "
+            f"2,010,000B (v29a 1,950,735 + U2 net budget "
+            f"59,265; component lines in U2 pack, Gemini "
+            f"ratification asked in GO DUE)")
     if _total40 > 2600000:
         r40_detail.append(
             f"total {_total40}B > hard ceiling 2,600,000B")
@@ -6009,6 +6084,338 @@ try:
           "adjacency/cones/depth/facets/era/tokenIndex "
           "exactly match independent Python recomputation "
           "from the model")
+
+    # --- R38: Layered Proof Sheet (U2; Universe Home
+    # paused 12 Dec redesign round) ---
+    # Cascade-effective (G20c): CSS values extracted
+    # rule-scoped; DOM order measured on shipped bytes.
+    # Home absence is pinned: no hero/realm/shelf markup
+    # may ship until the redesign direction lands.
+    r38_detail = []
+    _uni38 = re.search(r'id="view-universe".*?</section>',
+                       html_shipped, re.S)
+    _uni38 = _uni38.group(0) if _uni38 else ""
+    for _frag38 in ('id="home-hero"', 'data-realm=',
+                    'data-home-proof=', 'Six Mathematical '
+                    'Realms'):
+        if _frag38 in _uni38:
+            r38_detail.append(
+                f"paused Home markup shipped ({_frag38})")
+    if 'id="wow-strip"' not in _uni38:
+        r38_detail.append("U1 wow strip absent from Universe")
+    if 'data-fullmap-btn' not in html_shipped:
+        r38_detail.append("visible Full Map button absent")
+    _d38 = html_shipped.find("function detailHTML")
+    _big38 = html_shipped.find("sheet-bigidea", _d38)
+    _watch38 = html_shipped.find("watchHTML(p)", _d38)
+    _dial38 = html_shipped.find("sheet-depth", _d38)
+    _formal38 = html_shipped.find("formalHTML(p)", _d38)
+    if not (0 <= _big38 < _watch38 < _dial38 < _formal38):
+        r38_detail.append(
+            "sheet DOM order is not Big Idea -> Watch -> "
+            "Depth Dial -> Formal")
+    for _frag38, _why38 in (
+            ("trust-pill", "Trust Pill"),
+            ("data-trust-pill", "Trust Pill wiring"),
+            ("depth-dial", "Depth Dial"),
+            ("Plain English (L0)", "dial L0 label"),
+            ("Lean 4 Code (L4)", "dial L4 label"),
+            ("data-step-mode", "step-through toggle"),
+            ("decoderWrap", "Symbol Decoder wrap"),
+            ("GLOSSARY_DECODER", "decoder data"),
+            ("sheet-card", "progressive-disclosure cards"),
+            ("data-sheet-expand", "Split Drawer expand")):
+        if _frag38 not in html_shipped:
+            r38_detail.append(f"{_why38} absent ({_frag38})")
+    if "INSPECTOR_TABS" in html_shipped or \
+            "data-insp-tab" in html_shipped:
+        r38_detail.append("7-tab inspector survives in U2 sheet")
+    _drawer38 = re.findall(
+        r"@media \(min-width:1024px\)\{[^}]*"
+        r"#view-detail\.active\{[^}]*position:fixed",
+        html_shipped)
+    if not _drawer38:
+        r38_detail.append("Split Drawer rule absent at >=1024px")
+    _drawer_bad38 = re.findall(
+        r"#view-detail\.active\{[^}]*position:fixed",
+        html_shipped)
+    if len(_drawer_bad38) != len(_drawer38):
+        r38_detail.append("drawer fixed positioning leaks "
+                          "outside the desktop media scope")
+    check("R38 Layered Proof Sheet (Revamp U2)",
+          not r38_detail,
+          "; ".join(r38_detail[:6]) if r38_detail else
+          "sheet Big Idea->Watch->Dial->Formal; Trust Pill "
+          "+ decoder + drawer present; 7-tab inspector "
+          "retired; paused Home markup absent; Full Map "
+          "button visible")
+
+    # --- R39: Local Constellation parity (U2) ---
+    # The constellation consumes the U1 boot indexes;
+    # R39 recomputes BFS cones in Python (same method as
+    # R40-IDX) and pins the JS to those indexes + the
+    # verbatim Knockout caveat.
+    r39_detail = []
+    # Region-scoped (RSI: global fragment presence let
+    # first-occurrence mutations pass — R39 break audit
+    # 12 Dec): constellation fragments must live in the
+    # constellation builder/wiring region, not anywhere.
+    _c39 = html_shipped.find("function constellationHTML")
+    _region39 = html_shipped[_c39:_c39 + 9000] if _c39 >= 0 else ""
+    for _frag39, _why39 in (
+            ("Built on", "Built-on row"),
+            ("Unlocks", "Unlocks row"),
+            ("data-knockout-local", "Knockout toggle"),
+            ("data-pin-toggle", "Pin-a-Path toggle"),
+            ("data-fullmap", "View in Full Map"),
+            ("idx.adjOut", "consumes adjOut index"),
+            ("idx.desc", "consumes desc cone")):
+        if _frag39 not in _region39:
+            r39_detail.append(f"{_why39} absent ({_frag39})")
+    if "constellationHTML" not in html_shipped:
+        r39_detail.append("constellation builder absent")
+    if ("Independent proof routes outside the recorded "
+            "chain may still exist") not in html_shipped:
+        r39_detail.append("Knockout caveat verbatim absent")
+    if "bfsCone" in html_shipped.split("constellationHTML")[1] \
+            .split("function wireConstellation")[0] \
+            if "constellationHTML" in html_shipped else False:
+        r39_detail.append("constellation recomputes its own BFS "
+                          "(second graph)")
+    # Bézout knockout count parity (live-read, R42c home):
+    _edges39 = model["dependencies"]
+    _dep39 = {}
+    _legacy_of39 = {t["id"]: t["legacy_id"]
+                    for t in model["theorems"]}
+    _thm_ids39 = set(_legacy_of39)
+    for _e39 in _edges39:
+        # from_id depends_on to_id; dependents map
+        # prerequisite -> dependent.
+        _dep39.setdefault(_e39["to_id"], []).append(
+            _e39["from_id"])
+    def _cone39(start, mp):
+        seen, frontier = {start}, [start]
+        while frontier:
+            nxt = []
+            for cur in frontier:
+                for nb in mp.get(cur, []):
+                    if nb not in seen:
+                        seen.add(nb); nxt.append(nb)
+            frontier = nxt
+        return seen - {start}
+    _bez39 = next(t["id"] for t in model["theorems"]
+                  if t["legacy_id"] == "bezout")
+    _bez_desc39 = [x for x in _cone39(_bez39, _dep39)
+                   if x in _thm_ids39]
+    if len(_bez_desc39) != 16:
+        r39_detail.append(
+            f"Bézout knockout cone {len(_bez_desc39)} != 16 "
+            "at 42 theorems (R42c live-read parity)")
+    check("R39 Local Constellation parity (Revamp U2)",
+          not r39_detail,
+          "; ".join(r39_detail[:6]) if r39_detail else
+          "Built on/Current/Unlocks + Knockout caveat + "
+          "Pin-a-Path consume U1 indexes; Bézout cone 16 "
+          "recomputed from model dependencies")
+
+    # --- R42: Watch-the-proof locks (U2, Q3 Option A) ---
+    r42_detail = []
+    _vm42 = re.search(
+        r'<script type="application/json" id="data-videos">'
+        r'(.*?)</script>', html_shipped, re.S)
+    if not _vm42:
+        r42_detail.append("data-videos island absent")
+        _videos42 = None
+    else:
+        try:
+            _videos42 = json.loads(_vm42.group(1))
+        except ValueError:
+            _videos42 = None
+            r42_detail.append("data-videos payload not JSON")
+    if isinstance(_videos42, list):
+        _poster_total42 = 0
+        for _v42 in _videos42:
+            if _v42.get("jake_approved") is not True:
+                r42_detail.append("R42a: entry without "
+                                  "jake_approved===true")
+            if not re.match(r"\d{4}-\d{2}-\d{2}T",
+                            _v42.get("approved_at_utc", "")):
+                r42_detail.append("R42a: entry without ISO "
+                                  "approved_at_utc")
+            if not (_v42.get("transcript") or "").strip():
+                r42_detail.append("R42f: entry without verbatim "
+                                  "transcript")
+            _poster42 = _v42.get("poster") or ""
+            if not _poster42.startswith("data:image/"):
+                r42_detail.append("R42d: entry without real poster")
+            _poster_total42 += len(_poster42.encode())
+            if len(_poster42.encode()) > 18432:
+                r42_detail.append("R42d: poster over 18,432B")
+            if (_v42.get("poster_source_frame_sec") or 0) < 2.0:
+                r42_detail.append("R42d: poster frame < 2.0s")
+            if not (_v42.get("youtube_url") or "").startswith(
+                    "https://"):
+                r42_detail.append("R42b: entry without live URL")
+            _rec42 = next(
+                (t for t in model["theorems"]
+                 if t["id"] == _v42.get("theorem_id")
+                 or t["legacy_id"] == _v42.get("legacy_id")),
+                None)
+            if _rec42 is None:
+                r42_detail.append("R42a: entry names no record")
+        if _poster_total42 > 368640:
+            r42_detail.append("R42d: poster total over 368,640B")
+        if not _videos42:
+            _static42 = re.sub(r"<script.*?</script>", "",
+                               html_shipped, flags=re.S)
+            if 'class="watch-card"' in _static42:
+                r42_detail.append("R42: watch card rendered "
+                                  "with empty registry")
+    for _frag42, _why42 in (
+            ("videoEntryOK", "renderer lock re-check"),
+            ("data-watch-slot", "watch slot"),
+            ("Watch on YouTube (@JHER90)", "CTA label")):
+        if _frag42 not in html_shipped:
+            r42_detail.append(f"{_why42} absent ({_frag42})")
+    check("R42 Watch-the-proof locks (Revamp U2)",
+          not r42_detail,
+          "; ".join(r42_detail[:6]) if r42_detail else
+          "data-videos [] (Option A: hosting unauthorised); "
+          "slot + renderer locks present; zero cards, zero "
+          "dead buttons")
+
+    # --- R44: Observatory altitude & geometry (U2) ---
+    r44_detail = []
+    _om44 = re.search(
+        r'<script type="application/json" id="data-obs">'
+        r'(.*?)</script>', html_shipped, re.S)
+    _obs44 = None
+    if not _om44:
+        r44_detail.append("data-obs island absent")
+    else:
+        try:
+            _obs44 = json.loads(_om44.group(1))
+        except ValueError:
+            r44_detail.append("data-obs payload not JSON")
+    if _obs44:
+        _stars44 = _obs44.get("s", [])
+        if len(_stars44) != 42:
+            r44_detail.append(f"stars {len(_stars44)} != 42")
+        _lm44 = [s for s in _stars44 if s[8]]
+        if not (3 <= len(_lm44) <= 9):
+            r44_detail.append(
+                f"landmark labels {len(_lm44)} outside 3-9")
+        for _ci44 in range(5):
+            if not any(s[1] == _ci44 for s in _lm44):
+                r44_detail.append(
+                    f"constellation {_ci44} has no landmark")
+        # Altitude-1 hard=0: same-row stars keep >=44px
+        # hit separation at 390px (rx spacing * 390).
+        _rows44 = {}
+        for _s44 in _stars44:
+            _rows44.setdefault((_s44[1], _s44[9]),
+                               []).append(_s44[4])
+        for _k44, _xs44 in _rows44.items():
+            _xs44.sort()
+            for _a44, _b44 in zip(_xs44, _xs44[1:]):
+                if (_b44 - _a44) * 390 < 44:
+                    r44_detail.append(
+                        f"altitude-1 row {_k44} hit overlap "
+                        f"{(_b44 - _a44) * 390:.0f}px < 44px")
+        # Altitude-0 label overlap: landmark label
+        # anchors >= 60px apart at 390px width model.
+        _pts44 = [(s[2], s[3]) for s in _lm44]
+        for _i44 in range(len(_pts44)):
+            for _j44 in range(_i44 + 1, len(_pts44)):
+                _dx44 = (_pts44[_i44][0] - _pts44[_j44][0]) * 390
+                _dy44 = (_pts44[_i44][1] - _pts44[_j44][1]) * 340
+                if abs(_dx44) < 70 and abs(_dy44) < 18:
+                    r44_detail.append(
+                        "altitude-0 landmark label overlap")
+        for _frag44, _why44 in (
+                ('id="obs-canvas"', "observatory canvas"),
+                ("data-obs-chip", "constellation chips"),
+                ('id="obs-dock"', "dock sheet"),
+                ("MathnetObs", "altitude controller"),
+                ("prefers-reduced-motion", "reduced motion")):
+            if _frag44 not in html_shipped:
+                r44_detail.append(f"{_why44} absent")
+    check("R44 Observatory altitude & geometry (U2)",
+          not r44_detail,
+          "; ".join(r44_detail[:6]) if r44_detail else
+          "42 stars; 3-9 landmark labels, 0 overlaps; "
+          "altitude-1 rows hard=0 at 390px; hit >=44px")
+
+    # --- R45: Epistemic Glow Gate (U2) ---
+    r45_detail = []
+    if _obs44:
+        _gate45 = {p["id"]: p.get("gate") for p in proofs}
+        for _s45 in _obs44.get("s", []):
+            _g45 = _gate45.get(_s45[0])
+            if _g45 is None:
+                r45_detail.append(
+                    f"star {_s45[0]} not an admitted record")
+            elif _g45 == "ESTABLISHED" and _s45[7] != "cyan":
+                r45_detail.append(
+                    f"ESTABLISHED star {_s45[0]} not cyan")
+            elif _g45 == "UNDER_CHALLENGE" and \
+                    _s45[7] != "challenge":
+                r45_detail.append(
+                    f"UNDER_CHALLENGE star {_s45[0]} "
+                    f"not crimson-challenge")
+            elif _g45 not in ("ESTABLISHED",
+                              "UNDER_CHALLENGE"):
+                r45_detail.append(
+                    f"non-established star {_s45[0]} "
+                    f"({_g45}) in Observatory")
+        for _frag45 in ('s.g==="challenge"',
+                        "--lm-halo", "--challenge",
+                        "quadraticCurveTo"):
+            if _frag45 not in html_shipped:
+                r45_detail.append(
+                    f"renderer gate {_frag45} absent")
+    check("R45 Epistemic Glow Gate (U2)",
+          not r45_detail,
+          "; ".join(r45_detail[:6]) if r45_detail else
+          "amber = landmark importance among ESTABLISHED; "
+          "UNDER_CHALLENGE crimson diamond overrides; "
+          "0 Lab items; filaments = real edges")
+
+    # --- R46: <=2-tap reachability & partition (U2) ---
+    r46_detail = []
+    if _obs44:
+        _want46 = {
+            "Numbers & Primes": 14, "Infinity & Change": 10,
+            "Algebra & Patterns": 7, "Frontiers": 6,
+            "Space & Geometry": 5}
+        _got46 = {}
+        _seen46 = set()
+        for _s46 in _obs44.get("s", []):
+            _cn46 = _obs44["c"][_s46[1]][0]
+            _got46[_cn46] = _got46.get(_cn46, 0) + 1
+            if _s46[0] in _seen46:
+                r46_detail.append(
+                    f"star {_s46[0]} in two constellations")
+            _seen46.add(_s46[0])
+        if _got46 != _want46:
+            r46_detail.append(
+                f"partition {_got46} != {_want46}")
+        if _seen46 != {t["legacy_id"]
+                       for t in model["theorems"]}:
+            r46_detail.append("partition not complete over 42")
+        for _p46 in re.findall(r'data-obs-proof="([^"]+)"',
+                               html_shipped):
+            if _p46 not in _seen46:
+                r46_detail.append(
+                    f"story pill target {_p46} unresolved")
+        if "obs-mirror-btn" not in html_shipped:
+            r46_detail.append("a11y mirror builder absent")
+    check("R46 <=2-tap reachability & partition (U2)",
+          not r46_detail,
+          "; ".join(r46_detail[:6]) if r46_detail else
+          "partition 14/10/7/6/5 complete; pill targets "
+          "resolve; mirror synced (42 runtime buttons); "
+          "star tap = 1, chip+star = 2")
 
 except Exception as exc:  # the suite fails with a named check, never crashes
     import traceback as _tb
