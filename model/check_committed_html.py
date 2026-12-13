@@ -28,12 +28,25 @@ No model file, prototype HTML or GitHub state is changed by this
 script — it only reads them and runs test_prototype.py.
 """
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-HTML = sys.argv[1] if len(sys.argv) > 1 else "generated-prototype-v29b.html"
+# Derive the current output name from the generator so a version bump
+# (OUT = "generated-prototype-vN.html") can never leave this checker
+# comparing a stale committed file against a leftover .tmp (v30 CI
+# #120: checker still defaulted to v29b while the generator wrote
+# v30, so the freshness gate failed on a byte-identical rebuild).
+_out_match = re.search(r'^OUT = "([^"]+)"',
+                       (HERE / "build_prototype.py").read_text(
+                           encoding="utf-8"), re.M)
+if not _out_match:
+    print("FAIL cannot derive OUT from build_prototype.py")
+    sys.exit(1)
+OUT = _out_match.group(1)
+HTML = sys.argv[1] if len(sys.argv) > 1 else OUT
 
 # A path given on the command line is taken as given (relative to the
 # caller's working directory, exactly as typed — the workflow passes
@@ -75,11 +88,12 @@ import hashlib
 import os
 
 env = dict(os.environ, MATHNET_SKIP_SUITE="1")
+tmp_path = HERE / (OUT + ".tmp")
+tmp_path.unlink(missing_ok=True)  # never compare a leftover .tmp
 rebuild = subprocess.run([sys.executable, "build_prototype.py"],
                          capture_output=True, text=True,
                          cwd=str(HERE), env=env)
 print(rebuild.stdout, end="")
-tmp_path = HERE / "generated-prototype-v29b.html.tmp"
 if rebuild.returncode != 0 or not tmp_path.is_file():
     print(rebuild.stderr, end="", file=sys.stderr)
     print("RESULT: STALE — byte rebuild failed; "
