@@ -1,0 +1,83 @@
+/* MATHNET Monograph Phase 1 (v30): academic editorial layer.
+ * Tokens only — colours live in cycle20.css token blocks. */
+:root{--serif:Georgia,Charter,"Source Serif 4","Times New Roman",serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+body{font-family:var(--sans)}
+.wrap{max-width:1160px}
+h1.title{font-family:var(--serif);letter-spacing:.04em}
+.banzai-avatar{display:none}
+header.top{background:var(--bg);border-bottom:1px solid var(--line)}
+.ticker{display:none}
+.mono-mast{padding:28px 0 18px;border-bottom:2px solid var(--ink);margin-bottom:18px}
+.mono-mast h2{font-family:var(--serif);font-size:2rem;line-height:1.15;margin:0 0 8px;color:var(--ink)}
+.mono-scope{font-family:var(--serif);font-size:1.08rem;color:var(--ink-dim);margin:0 0 8px;max-width:68ch}
+.mono-manifesto{font-style:italic;color:var(--ink-dim);margin:0 0 14px;max-width:68ch}
+.mono-ledger{font-family:var(--mono);font-size:.8rem;color:var(--ink-dim);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;display:flex;flex-wrap:wrap;gap:6px 18px}
+.mono-ledger b{color:var(--ink)}
+.mono-facets{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:16px 0}
+.mono-facets label{display:flex;flex-direction:column;gap:4px;font-size:.78rem;color:var(--ink-dim)}
+.mono-facets select,.mono-facets input[type="search"]{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:9px 10px;min-height:44px;font:inherit}
+.mono-count{font-family:var(--mono);font-size:.8rem;color:var(--ink-dim);margin-left:auto}
+table.mono-cat{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line)}
+table.mono-cat th{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-dim);text-align:left;padding:10px 12px;border-bottom:2px solid var(--ink)}
+table.mono-cat td{padding:12px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+.mono-id{font-family:var(--mono);font-size:.78rem;color:var(--ink-dim);white-space:nowrap}
+.mono-title{font-family:var(--serif);font-size:1.05rem;font-weight:700;background:none;border:0;color:var(--ink);cursor:pointer;text-align:left;padding:0;min-height:44px}
+.mono-title:hover{color:var(--cyan);text-decoration:underline}
+.mono-stmt{color:var(--ink-dim);font-size:.9rem;margin-top:2px;max-width:52ch}
+.mono-basis{font-size:.85rem}
+.mono-decl{font-family:var(--mono);font-size:.78rem;color:var(--ink-dim);word-break:break-all}
+.mono-badge{display:inline-block;border:1px solid;border-radius:4px;padding:2px 8px;font-size:.75rem;font-weight:600}
+.mono-badge.local{color:var(--green);background:var(--green-soft);border-color:var(--green-border)}
+.mono-badge.community{color:var(--cyan);background:var(--cyan-soft);border-color:var(--cyan-border)}
+.mono-badge.lab{color:var(--amber);background:var(--amber-soft);border-color:var(--amber-border)}
+.mono-badge.challenge{color:var(--red);background:var(--red-soft);border-color:var(--red-border)}
+.mono-ev{font-family:var(--mono);font-size:.82rem;white-space:nowrap}
+.mono-strip{margin:28px 0;border-top:1px solid var(--line);padding-top:18px}
+.mono-strip h3{font-family:var(--serif);margin:0 0 10px}
+.mono-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.mono-card{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:16px}
+.mono-card h4{font-family:var(--serif);margin:0 0 6px}
+.mono-card p{color:var(--ink-dim);margin:0 0 10px}
+.mono-card a,.mono-card button{color:var(--cyan);font-weight:600}
+.mono-card button{background:none;border:0;cursor:pointer;padding:0;font:inherit;min-height:44px}
+@media (max-width:767px){
+table.mono-cat thead{display:none}
+table.mono-cat,table.mono-cat tbody,table.mono-cat tr,table.mono-cat td{display:block;width:100%}
+table.mono-cat tr{border-bottom:1px solid var(--line);padding:8px 0}
+table.mono-cat td{border-bottom:0;padding:4px 12px}
+.mono-mast h2{font-size:1.55rem}
+}
+/* Theorem page */
+.mono-crumb{font-family:var(--mono);font-size:.78rem;color:var(--ink-dim);margin:10px 0}
+.mono-status{border:1px solid var(--cyan-border);background:var(--cyan-soft);color:var(--ink);border-radius:6px;padding:12px 14px;margin:14px 0;font-size:.92rem}
+.mono-grid{display:grid;grid-template-columns:minmax(0,68ch) 280px;gap:36px;align-items:start}
+.mono-main{min-width:0}
+.mono-rail{position:sticky;top:76px;border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:16px;font-size:.9rem}
+.mono-rail h4{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-dim);margin:16px 0 8px}
+.mono-rail h4:first-child{margin-top:0}
+.mono-rail dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0}
+.mono-rail dt{color:var(--ink-dim)}
+.mono-rail dd{margin:0;font-family:var(--mono);font-size:.82rem;word-break:break-word}
+.mono-rail .copy-btn{display:block;width:100%;text-align:left;margin:6px 0}
+.mono-rail a{color:var(--cyan)}
+.mono-sec{margin:30px 0}
+.mono-sec>h3{font-family:var(--serif);border-bottom:1px solid var(--line);padding-bottom:6px}
+.mono-stmtbox{border-left:3px solid var(--cyan);background:var(--panel);padding:16px 18px;font-family:var(--serif);font-size:1.05rem}
+.mono-fig{border:1px solid var(--line);background:var(--panel);padding:16px;margin:16px 0;text-align:center}
+.mono-fig svg{max-width:100%;height:auto;color:var(--ink)}
+.mono-fig figcaption{font-family:var(--serif);font-size:.9rem;color:var(--ink-dim);margin-top:10px;text-align:left}
+.mono-fig .fig-prov{font-family:var(--mono);font-size:.72rem;display:block;margin-top:4px}
+@media (max-width:1023px){.mono-grid{grid-template-columns:minmax(0,1fr)}.mono-rail{position:static;order:-1}}
+.sheet-bigidea,.sheet-card{border-radius:6px}
+#view-detail.active{position:static;width:auto;max-width:none;overflow:visible;border-left:none;padding:0}
+@media print{
+header.top,.bottom-bar,.mono-facets,.back-link,.mono-rail .copy-btn,.theme-toggle,.search-pill,.search-icon-btn,.ticker{display:none}
+body{background:var(--panel);color:var(--ink)}
+.mono-grid{display:block}
+.mono-rail{position:static;border:0;padding:0}
+details.sheet-card{border:0}
+.mono-sec{break-inside:avoid}
+a{color:var(--ink);text-decoration:none}
+}
+.rail-nav .nav-btn{padding:8px 6px;font-size:.9rem}
+@media (max-width:1023px){.rail-nav{display:none}}

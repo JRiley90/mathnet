@@ -5,9 +5,11 @@
 .sheet-bigidea{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:18px;margin:14px 0}
 .sheet-card{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:6px 18px;margin:12px 0}
 .sheet-card summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px}
-.depth-dial{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}
-.dial-btns{display:flex;gap:6px;flex-wrap:wrap}
-.dial-btn{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:999px;padding:8px 12px;min-height:44px;cursor:pointer}
+.depth-dial{display:flex;gap:8px 10px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.depth-dial .journey-label{flex:1 1 100%}
+.dial-btns{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;flex:1 1 100%}
+.dial-btn{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:12px;padding:8px 2px;min-height:44px;cursor:pointer;font-size:.8rem;line-height:1.25}
+.dial-btn .dial-l{display:block;margin:0}
 .dial-btn.active{border-color:var(--cyan);color:var(--cyan)}
 .dial-l{font-family:var(--mono);margin-right:6px}
 .sym{border:none;background:none;color:inherit;font:inherit;padding:0 1px;cursor:pointer;text-decoration:underline dotted var(--teal) 2px;text-underline-offset:3px;min-height:44px}
@@ -34,8 +36,8 @@
 }
 @media (max-width:1023px){.sheet-expand{display:none}}
 #view-universe{position:relative}
-.trust-strip{position:absolute;top:64px;left:12px;z-index:5;width:auto;border-radius:999px;padding:8px 14px}
-.trust-detail{position:absolute;top:112px;left:12px;z-index:5;max-width:min(520px,calc(100% - 24px))}
+.trust-strip{position:static;display:inline-block;margin:8px 0;width:auto;border-radius:999px;padding:8px 14px;min-height:44px}
+.trust-detail{position:static;margin:0 0 10px;max-width:min(520px,100%)}
 .obs-wrap{position:relative;margin:0 0 14px}
 .obs-h{margin:6px 0 8px}
 #obs-canvas{display:block;width:100%;height:min(62vh,520px);min-height:340px;border:1px solid var(--line);border-radius:14px;background:var(--bg);touch-action:manipulation}

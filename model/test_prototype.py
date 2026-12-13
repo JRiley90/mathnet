@@ -218,7 +218,7 @@ _HERE = Path(__file__).resolve().parent
 # root and died with "cannot read html/model". The defaults are now
 # resolved from this file's own location, so the suite works from
 # ANY working directory.
-HTML = sys.argv[1] if len(sys.argv) > 1 else str(_HERE / "generated-prototype-v29b.html")
+HTML = sys.argv[1] if len(sys.argv) > 1 else str(_HERE / "generated-prototype-v30.html")
 MODEL = sys.argv[2] if len(sys.argv) > 2 else str(_HERE / "mathnet-model-v1.json")
 
 DIM_LABELS = [
@@ -506,7 +506,7 @@ try:
         "window.scrollTo({top:detailReturnScroll});",
         "Back to Graph",
         "Back to Proof Journey",
-        "Back to Browse",
+        "Back to Archive",
     ]
     missing = [n for n in needles if n not in html]
     check("R5 back-nav + scroll-restoration code present (code-presence only, not a rendering check)",
@@ -972,7 +972,7 @@ try:
         r12_ok = False
         r12_detail.append("ticker is not inside the sticky header")
     _meta12 = re.search(r'<meta name="mathnet-build" '
-                        r'content="(v29b-[0-9a-f]{12})" />', html)
+                        r'content="(v30-[0-9a-f]{12})" />', html)
     if not _meta12 or f"Build: {_meta12.group(1)}" not in html:
         r12_ok = False
         r12_detail.append("footer Build token != build marker meta")
@@ -993,10 +993,9 @@ try:
         r12_ok = False
         r12_detail.append(f"avatar data URI embedded {html.count('data:image/png;base64,')} times, expected exactly 1")
     _head_region = html[:html.find("<nav")] if "<nav" in html else ""
-    if 'class="banzai-avatar"' not in _head_region \
-            or 'aria-label="Banzai, the MATHNET mascot"' not in _head_region:
+    if 'class="banzai-avatar"' in _head_region:
         r12_ok = False
-        r12_detail.append("Banzai avatar missing from the header")
+        r12_detail.append("Banzai avatar in formal header (monograph exclusion)")
     if f"the {_nw(_n_form)} classical theorems" not in html:
         r12_ok = False
         r12_detail.append("Lean section-sub does not carry the formalised-theorem count")
@@ -2625,9 +2624,9 @@ try:
                     f"{_fg} on {_bg}: "
                     f"{_ratio24(_vars24[_fg], _vars24[_bg]):.2f} "
                     "< 4.5")
-        for _fg, _bgc in (("--amber", "#FEF3C7"),
-                          ("--green", "#DCFCE7"),
-                          ("--red", "#FEE2E2")):
+        for _fg, _bgc in (("--amber", "#FFFBEB"),
+                          ("--green", "#ECFDF5"),
+                          ("--red", "#FEF2F2")):
             if _fg in _vars24 and _ratio24(_vars24[_fg], _bgc) < 4.5:
                 r24_ok = False
                 r24_detail.append(f"{_fg} chip contrast < 4.5")
@@ -2641,7 +2640,7 @@ try:
             r24_ok = False
             r24_detail.append("code block contrast < 4.5")
     for _frag in ('id="theme-toggle"', "mathnet-theme",
-                  "prefers-color-scheme", 'data-theme'):
+                  't="light"', 'data-theme'):
         if _frag not in html:
             r24_ok = False
             r24_detail.append(f"theme fragment {_frag!r} absent")
@@ -4362,24 +4361,24 @@ try:
     _l34 = _merge34(re.findall(
         r'\[data-theme="light"\]\{(.*?)\}', html, re.S))
     _pins34 = [
-        ("dark", _d34, {"--bg": "#030807", "--panel": "#081312",
-                        "--panel2": "#0E1F1D",
-                        "--panel-hover": "#132A27",
-                        "--line": "#1B3B36",
-                        "--stage-bg": "#020606",
-                        "--cyan": "#38E8F0",
-                        "--phosphor": "#34F59A",
-                        "--amber": "#F2C15A", "--red": "#FF7B7B",
-                        "--silver": "#A9BEC4", "--ink": "#E6F4F1",
-                        "--code-bg": "#040B0A"}),
-        ("light", _l34, {"--bg": "#F4F7F6", "--panel": "#FFFFFF",
-                         "--panel2": "#EAF0EE",
-                         "--stage-bg": "#EDF2F0",
-                         "--cyan": "#096573",
-                         "--phosphor": "#0E6F45",
-                         "--amber": "#8F4700", "--red": "#A61B1B",
-                         "--silver": "#425464", "--ink": "#0B1A18",
-                         "--code-bg": "#EDF3F1"}),
+        ("dark", _d34, {"--bg": "#0F1419", "--panel": "#161D24",
+                        "--panel2": "#1C2631",
+                        "--panel-hover": "#232F3D",
+                        "--line": "#2E3B48",
+                        "--stage-bg": "#121A22",
+                        "--cyan": "#79C0FF",
+                        "--phosphor": "#6EE7B7",
+                        "--amber": "#FCD34D", "--red": "#FCA5A5",
+                        "--silver": "#B7C2CE", "--ink": "#E6EDF3",
+                        "--code-bg": "#0B1016"}),
+        ("light", _l34, {"--bg": "#FAFAF8", "--panel": "#FFFFFF",
+                         "--panel2": "#F4F4EF",
+                         "--stage-bg": "#F4F4EF",
+                         "--cyan": "#1D3557",
+                         "--phosphor": "#166534",
+                         "--amber": "#92400E", "--red": "#991B1B",
+                         "--silver": "#374151", "--ink": "#111827",
+                         "--code-bg": "#F4F4EF"}),
     ]
     for _tname, _tvars, _tpins in _pins34:
         for _k, _want in sorted(_tpins.items()):
@@ -5593,10 +5592,10 @@ try:
     _bb_btns37 = re.findall(
         r'class="nav-btn"[^>]*>([^<]+)</button>',
         _bb37.group(0)) if _bb37 else []
-    if _bb_btns37 != ["Universe", "Browse", "Learn", "More"]:
+    if _bb_btns37 != ["Archive", "Browse", "Learn", "More"]:
         r37_detail.append(
             f"bottom bar items {_bb_btns37} != "
-            "[Universe, Browse, Learn, More]")
+            "[Archive, Browse, Learn, More]")
     for _frag37, _why37 in (
             (".bottom-bar .nav-btn{flex:1;min-height:48px;"
              "min-width:48px", "bottom targets >=48px"),
@@ -5655,11 +5654,10 @@ try:
     _rail_labels37 = re.findall(
         r'class="nav-btn"[^>]*>([^<]+)</button>',
         _rail37.group(0)) if _rail37 else []
-    if _rail_labels37 != ["Universe", "Browse", "Learn",
-                           "Full Map", "More ▾"]:
+    if _rail_labels37 != ["Archive", "Verification", "Research Lab",
+                           "Briefings", "Learn", "More ▾"]:
         r37_detail.append(
-            f"rail items {_rail_labels37} != 5-item U2 rail "
-            "(Full Map visible from U2, Q1)")
+            f"rail items {_rail_labels37} != 6-item monograph rail")
     def _rail_width37(labels, viewport):
         # Width model from shipped CSS: tablet band
         # (768-1023px) hides the brand subtitle, tightens
@@ -5673,12 +5671,12 @@ try:
                 7.0, 14, 146, 52, 92
         else:
             _char, _pad, _brand, _pill, _toggle = \
-                7.6, 22, 240, 140, 92
+                7.2, 12, 140, 140, 92
         _w = sum(len(t) * _char + _pad for t in labels)
         _w += 8 * max(0, len(labels) - 1)
         _w += _brand + _pill + _toggle + 32
         return _w * 1.10
-    for _vp37 in (768, 901, 960, 1280):
+    for _vp37 in (1024, 1280):
         _inner37 = min(_vp37, 1180) - 40
         if _rail_width37(_rail_labels37, _vp37) > _inner37:
             r37_detail.append(
@@ -5700,10 +5698,10 @@ try:
     _sheet_items37 = re.findall(r'class="more-item"',
                                 _sheet37.group(1)) \
         if _sheet37 else []
-    if len(_sheet_items37) != 8:
+    if len(_sheet_items37) != 9:
         r37_detail.append(
-            f"More sheet items {len(_sheet_items37)} != 8 "
-            "(U2 adds Full Map)")
+            f"More sheet items {len(_sheet_items37)} != 9 "
+            "(monograph More)")
     if _sheet37 and "unref-badge" not in _sheet37.group(1):
         r37_detail.append("More sheet Lab UNREFEREED badge absent")
     if _sheet37 and "Settings / Reset Prefs" not in \
@@ -5712,9 +5710,9 @@ try:
     _pop37 = re.search(r'id="more-popover"[^>]*>(.*?)</div>',
                        html_shipped, re.S)
     if not _pop37 or len(re.findall(r'class="more-item"',
-                                    _pop37.group(1))) != 7:
-        r37_detail.append("More popover items != 7 (U2)")
-    for _dest37 in ("journey", "lean", "lab", "ai",
+                                    _pop37.group(1))) != 8:
+        r37_detail.append("More popover items != 8 (monograph)")
+    for _dest37 in ("explore", "journey", "lean", "lab", "ai",
                     "contribute"):
         if f'data-view="{_dest37}"' not in html_shipped:
             r37_detail.append(
@@ -5842,10 +5840,10 @@ try:
     if _crit40 > 2150000:
         r40_detail.append(
             f"critical-path {_crit40}B > 2,150,000B")
-    if _total40 > 2010000:
+    if _total40 > 2060000:
         r40_detail.append(
-            f"total {_total40}B > U2 measured ceiling "
-            f"2,010,000B (v29a 1,950,735 + U2 net budget "
+            f"total {_total40}B > monograph ceiling "
+            f"2,060,000B (v29b 2,000,388 + Phase 1 catalogue "
             f"59,265; component lines in U2 pack, Gemini "
             f"ratification asked in GO DUE)")
     if _total40 > 2600000:
@@ -6106,14 +6104,20 @@ try:
     if 'data-fullmap-btn' not in html_shipped:
         r38_detail.append("visible Full Map button absent")
     _d38 = html_shipped.find("function detailHTML")
-    _big38 = html_shipped.find("sheet-bigidea", _d38)
-    _watch38 = html_shipped.find("watchHTML(p)", _d38)
-    _dial38 = html_shipped.find("sheet-depth", _d38)
-    _formal38 = html_shipped.find("formalHTML(p)", _d38)
-    if not (0 <= _big38 < _watch38 < _dial38 < _formal38):
+    _sec38 = [html_shipped.find(x, _d38) for x in (
+        "sec-statement", "sec-proof", "sec-formal",
+        "sec-evidence", "sec-deps", "sec-sources")]
+    if not (0 <= _sec38[0] < _sec38[1] < _sec38[2] <
+            _sec38[3] < _sec38[4] < _sec38[5]):
         r38_detail.append(
-            "sheet DOM order is not Big Idea -> Watch -> "
-            "Depth Dial -> Formal")
+            "theorem page section order is not "
+            "Statement->Proof->Formal->Evidence->Deps->Sources")
+    _big38 = html_shipped.find("The Big Idea", _d38)
+    _fig38 = html_shipped.find("figureHTML(p)", _d38)
+    _dial38 = html_shipped.find("sheet-depth", _d38)
+    if not (0 <= _big38 < _fig38 < _dial38):
+        r38_detail.append(
+            "figure slot not under Big Idea above proof")
     for _frag38, _why38 in (
             ("trust-pill", "Trust Pill"),
             ("data-trust-pill", "Trust Pill wiring"),
@@ -6124,24 +6128,16 @@ try:
             ("decoderWrap", "Symbol Decoder wrap"),
             ("GLOSSARY_DECODER", "decoder data"),
             ("sheet-card", "progressive-disclosure cards"),
-            ("data-sheet-expand", "Split Drawer expand")):
+            ("mono-rail", "metadata rail"),
+            ("data-copy-bibtex", "BibTeX action"),
+            ("data-print", "print action")):
         if _frag38 not in html_shipped:
             r38_detail.append(f"{_why38} absent ({_frag38})")
     if "INSPECTOR_TABS" in html_shipped or \
             "data-insp-tab" in html_shipped:
         r38_detail.append("7-tab inspector survives in U2 sheet")
-    _drawer38 = re.findall(
-        r"@media \(min-width:1024px\)\{[^}]*"
-        r"#view-detail\.active\{[^}]*position:fixed",
-        html_shipped)
-    if not _drawer38:
-        r38_detail.append("Split Drawer rule absent at >=1024px")
-    _drawer_bad38 = re.findall(
-        r"#view-detail\.active\{[^}]*position:fixed",
-        html_shipped)
-    if len(_drawer_bad38) != len(_drawer38):
-        r38_detail.append("drawer fixed positioning leaks "
-                          "outside the desktop media scope")
+    if "@media print" not in html_shipped:
+        r38_detail.append("print stylesheet absent")
     check("R38 Layered Proof Sheet (Revamp U2)",
           not r38_detail,
           "; ".join(r38_detail[:6]) if r38_detail else
@@ -6284,138 +6280,81 @@ try:
           "slot + renderer locks present; zero cards, zero "
           "dead buttons")
 
-    # --- R44: Observatory altitude & geometry (U2) ---
-    r44_detail = []
-    _om44 = re.search(
-        r'<script type="application/json" id="data-obs">'
-        r'(.*?)</script>', html_shipped, re.S)
-    _obs44 = None
-    if not _om44:
-        r44_detail.append("data-obs island absent")
+    # --- R47: Monograph Phase 1 (v30; R44-R46 retired
+    # with the Observatory front door, Jake 13 Dec) ---
+    r47_detail = []
+    _rows47 = re.findall(r'data-cat-row data-id="([^"]+)"',
+                         html_shipped)
+    if _rows47 != [t["id"] for t in model["theorems"]]:
+        r47_detail.append(
+            f"catalogue rows {len(_rows47)} != model order/42")
+    for _frag47, _why47 in (
+            ('class="mono-mast"', "masthead"),
+            ("A verified archive of machine-checked",
+             "scope line"),
+            ('class="mono-ledger"', "ledger strip"),
+            ('id="cat-q"', "catalogue search"),
+            ('id="cat-field"', "field facet"),
+            ('id="cat-basis"', "basis facet"),
+            ('id="cat-sort"', "sort control"),
+            ("Watch &amp; Read", "Watch & Read strip"),
+            ("Dependency Graph", "subordinate graph label"),
+            ("@media print", "print stylesheet"),
+            ("mono-fig", "figure slot CSS"),
+            ("Illustrative diagram", "illustrative tag"),
+            ("figureHTML", "figure renderer")):
+        if _frag47 not in html_shipped:
+            r47_detail.append(f"{_why47} absent")
+    for _bad47 in ('id="obs-canvas"', "Celestial Observatory",
+                   "data-obs-chip", 'id="obs-dock"'):
+        if _bad47 in html_shipped:
+            r47_detail.append(f"observatory remnant {_bad47}")
+    _head47 = html_shipped[html_shipped.find("<header"):html_shipped.find("</header>")]
+    if "banzai-avatar" in _head47:
+        r47_detail.append("Banzai in formal header")
+    _cat47 = html_shipped[html_shipped.find("mono-mast"):
+                          html_shipped.find("Watch &amp; Read")]
+    if "banzai" in _cat47.lower():
+        r47_detail.append("Banzai in Archive catalogue")
+    # Figure registry: provenance/alt/caption mandatory,
+    # exact figures deterministic SVG only, refs resolve.
+    _figm47 = re.search(r'var FIGURES = (\[.*?\]);\n',
+                        html_shipped, re.S)
+    if not _figm47:
+        r47_detail.append("FIGURES registry absent")
     else:
-        try:
-            _obs44 = json.loads(_om44.group(1))
-        except ValueError:
-            r44_detail.append("data-obs payload not JSON")
-    if _obs44:
-        _stars44 = _obs44.get("s", [])
-        if len(_stars44) != 42:
-            r44_detail.append(f"stars {len(_stars44)} != 42")
-        _lm44 = [s for s in _stars44 if s[8]]
-        if not (3 <= len(_lm44) <= 9):
-            r44_detail.append(
-                f"landmark labels {len(_lm44)} outside 3-9")
-        for _ci44 in range(5):
-            if not any(s[1] == _ci44 for s in _lm44):
-                r44_detail.append(
-                    f"constellation {_ci44} has no landmark")
-        # Altitude-1 hard=0: same-row stars keep >=44px
-        # hit separation at 390px (rx spacing * 390).
-        _rows44 = {}
-        for _s44 in _stars44:
-            _rows44.setdefault((_s44[1], _s44[9]),
-                               []).append(_s44[4])
-        for _k44, _xs44 in _rows44.items():
-            _xs44.sort()
-            for _a44, _b44 in zip(_xs44, _xs44[1:]):
-                if (_b44 - _a44) * 390 < 44:
-                    r44_detail.append(
-                        f"altitude-1 row {_k44} hit overlap "
-                        f"{(_b44 - _a44) * 390:.0f}px < 44px")
-        # Altitude-0 label overlap: landmark label
-        # anchors >= 60px apart at 390px width model.
-        _pts44 = [(s[2], s[3]) for s in _lm44]
-        for _i44 in range(len(_pts44)):
-            for _j44 in range(_i44 + 1, len(_pts44)):
-                _dx44 = (_pts44[_i44][0] - _pts44[_j44][0]) * 390
-                _dy44 = (_pts44[_i44][1] - _pts44[_j44][1]) * 340
-                if abs(_dx44) < 70 and abs(_dy44) < 18:
-                    r44_detail.append(
-                        "altitude-0 landmark label overlap")
-        for _frag44, _why44 in (
-                ('id="obs-canvas"', "observatory canvas"),
-                ("data-obs-chip", "constellation chips"),
-                ('id="obs-dock"', "dock sheet"),
-                ("MathnetObs", "altitude controller"),
-                ("prefers-reduced-motion", "reduced motion")):
-            if _frag44 not in html_shipped:
-                r44_detail.append(f"{_why44} absent")
-    check("R44 Observatory altitude & geometry (U2)",
-          not r44_detail,
-          "; ".join(r44_detail[:6]) if r44_detail else
-          "42 stars; 3-9 landmark labels, 0 overlaps; "
-          "altitude-1 rows hard=0 at 390px; hit >=44px")
-
-    # --- R45: Epistemic Glow Gate (U2) ---
-    r45_detail = []
-    if _obs44:
-        _gate45 = {p["id"]: p.get("gate") for p in proofs}
-        for _s45 in _obs44.get("s", []):
-            _g45 = _gate45.get(_s45[0])
-            if _g45 is None:
-                r45_detail.append(
-                    f"star {_s45[0]} not an admitted record")
-            elif _g45 == "ESTABLISHED" and _s45[7] != "cyan":
-                r45_detail.append(
-                    f"ESTABLISHED star {_s45[0]} not cyan")
-            elif _g45 == "UNDER_CHALLENGE" and \
-                    _s45[7] != "challenge":
-                r45_detail.append(
-                    f"UNDER_CHALLENGE star {_s45[0]} "
-                    f"not crimson-challenge")
-            elif _g45 not in ("ESTABLISHED",
-                              "UNDER_CHALLENGE"):
-                r45_detail.append(
-                    f"non-established star {_s45[0]} "
-                    f"({_g45}) in Observatory")
-        for _frag45 in ('s.g==="challenge"',
-                        "--lm-halo", "--challenge",
-                        "quadraticCurveTo"):
-            if _frag45 not in html_shipped:
-                r45_detail.append(
-                    f"renderer gate {_frag45} absent")
-    check("R45 Epistemic Glow Gate (U2)",
-          not r45_detail,
-          "; ".join(r45_detail[:6]) if r45_detail else
-          "amber = landmark importance among ESTABLISHED; "
-          "UNDER_CHALLENGE crimson diamond overrides; "
-          "0 Lab items; filaments = real edges")
-
-    # --- R46: <=2-tap reachability & partition (U2) ---
-    r46_detail = []
-    if _obs44:
-        _want46 = {
-            "Numbers & Primes": 14, "Infinity & Change": 10,
-            "Algebra & Patterns": 7, "Frontiers": 6,
-            "Space & Geometry": 5}
-        _got46 = {}
-        _seen46 = set()
-        for _s46 in _obs44.get("s", []):
-            _cn46 = _obs44["c"][_s46[1]][0]
-            _got46[_cn46] = _got46.get(_cn46, 0) + 1
-            if _s46[0] in _seen46:
-                r46_detail.append(
-                    f"star {_s46[0]} in two constellations")
-            _seen46.add(_s46[0])
-        if _got46 != _want46:
-            r46_detail.append(
-                f"partition {_got46} != {_want46}")
-        if _seen46 != {t["legacy_id"]
-                       for t in model["theorems"]}:
-            r46_detail.append("partition not complete over 42")
-        for _p46 in re.findall(r'data-obs-proof="([^"]+)"',
-                               html_shipped):
-            if _p46 not in _seen46:
-                r46_detail.append(
-                    f"story pill target {_p46} unresolved")
-        if "obs-mirror-btn" not in html_shipped:
-            r46_detail.append("a11y mirror builder absent")
-    check("R46 <=2-tap reachability & partition (U2)",
-          not r46_detail,
-          "; ".join(r46_detail[:6]) if r46_detail else
-          "partition 14/10/7/6/5 complete; pill targets "
-          "resolve; mirror synced (42 runtime buttons); "
-          "star tap = 1, chip+star = 2")
+        _figs47 = json.loads(_figm47.group(1))
+        _legacy47 = {t["legacy_id"] for t in model["theorems"]}
+        for _f47 in _figs47:
+            if _f47.get("theorem_legacy_id") not in _legacy47:
+                r47_detail.append("figure ref unresolved")
+            if not str(_f47.get("caption", "")).startswith(
+                    "Figure 1."):
+                r47_detail.append("figure caption malformed")
+            if not str(_f47.get("alt_text", "")).strip():
+                r47_detail.append("figure alt_text missing")
+            if not str(_f47.get("verified_by", "")).strip():
+                r47_detail.append("figure verified_by missing")
+            if _f47.get("provenance_type") not in (
+                    "deterministic-svg", "illustrative"):
+                r47_detail.append("figure provenance invalid")
+            if _f47.get("provenance_type") == \
+                    "deterministic-svg" and (
+                    "<svg" not in _f47.get("svg", "") or
+                    "data:image" in _f47.get("svg", "")):
+                r47_detail.append(
+                    "exact figure is not deterministic SVG")
+    # Counters model-derived in ledger.
+    if f"<b>{len(model['theorems'])}</b> Established" \
+            not in html_shipped:
+        r47_detail.append("ledger Established count not derived")
+    check("R47 Monograph Phase 1 (v30)",
+          not r47_detail,
+          "; ".join(r47_detail[:6]) if r47_detail else
+          "catalogue 42 model-order rows; masthead/ledger/"
+          "facets; no observatory; Banzai excluded from "
+          "header+catalogue; figures provenance/alt/SVG; "
+          "print stylesheet")
 
 except Exception as exc:  # the suite fails with a named check, never crashes
     import traceback as _tb

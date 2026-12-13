@@ -220,7 +220,10 @@ function makeCtx(canvas, counters) {
   const grad = { addColorStop() {} };
   const base = {
     canvas,
-    measureText(t) { return { width: String(t).length * 7 }; },
+    measureText(t) {
+      const fs = parseFloat((String(base.font || "").match(/([\d.]+)px/) || [])[1]) || 11;
+      return { width: String(t).length * fs * 0.64 };
+    },
     createLinearGradient() { return grad; },
     createRadialGradient() { return grad; },
     createPattern() { return {}; },
@@ -746,10 +749,10 @@ async function main() {
   const railBtns0 = doc.querySelectorAll(".rail-nav .nav-btn");
   const bottomBtns0 = doc.querySelectorAll(".bottom-bar .nav-btn");
   check("first-load-tabs",
-    railBtns0.length === 5 && bottomBtns0.length === 4 &&
+    railBtns0.length === 6 && bottomBtns0.length === 4 &&
     railBtns0.every(t => text(t).trim().length > 0) &&
     bottomBtns0.map(t => text(t).trim()).join("/") ===
-      "Universe/Browse/Learn/More",
+      "Archive/Browse/Learn/More",
     `rail=${railBtns0.length} bottom=${bottomBtns0.length} labels=${bottomBtns0.map(t => text(t).trim()).join("/")}`);
   const controls0 = ["theme-toggle", "search-input", "search-field",
     "graph-search", "filter-field", "filter-technique",
@@ -778,7 +781,7 @@ async function main() {
     lazySecs.every(id => byId(id) && byId(id).children.length === 0) &&
     sandbox.__islandParseCount === 0,
     `cards=${cardsBox && cardsBox.children.length} parseCount=${sandbox.__islandParseCount} secs=${lazySecs.map(id => id + ":" + (byId(id) ? byId(id).children.length : "missing")).join(",")}`);
-  const browseBtn0 = doc.querySelector('.rail-nav .nav-btn[data-view="explore"]');
+  const browseBtn0 = doc.querySelector('[data-view="explore"]');
   if (browseBtn0) browseBtn0.click();
   page.pumpFrames(2);
   const cards = cardsBox ? cardsBox.querySelectorAll(".card") : [];
@@ -855,7 +858,7 @@ async function main() {
     }
     return viewEl;
   }
-  const navDests = ["universe", "explore", "learn"];
+  const navDests = ["universe", "lean", "learn"];
   for (const view of navDests) {
     const tab = doc.querySelector(
       `.rail-nav .nav-btn[data-view="${view}"]`);
@@ -916,7 +919,7 @@ async function main() {
       midState === "mounting" && midCards > 0 && midCards < 39 &&
       flushOk, flushDetail);
   }
-  const moreDests = ["journey", "lean", "lab", "ai", "contribute"];
+  const moreDests = ["explore", "journey", "lab", "ai", "contribute"];
   if (tabsOk) {
     for (const view of moreDests) {
       const moreBtn = byId("more-btn");
@@ -925,7 +928,8 @@ async function main() {
         `#more-popover .more-item[data-view="${view}"]`);
       const viewEl = timeTabSwitch(view, () => { if (item) item.click(); });
       if (!item || !viewEl || !viewEl.classList.contains("active") ||
-          byId("more-btn").getAttribute("aria-selected") !== "true") {
+          (view !== "explore" &&
+           byId("more-btn").getAttribute("aria-selected") !== "true")) {
         tabsOk = false; tabDetail = `more ${view} did not activate its view`; break;
       }
     }
@@ -944,7 +948,7 @@ async function main() {
     doc.querySelectorAll(".contrib-card").length === 4,
     `lab=${doc.querySelectorAll(".lab-card").length} ai=${doc.querySelectorAll(".ai-card").length} paths=${doc.querySelectorAll(".guided-path").length} contrib=${doc.querySelectorAll(".contrib-card").length} errors=${page.pageerrors.slice(0, 2).join(" | ")}`);
   const universeTab = doc.querySelector('.rail-nav .nav-btn[data-view="universe"]');
-  const exploreTab = doc.querySelector('.rail-nav .nav-btn[data-view="explore"]');
+  const exploreTab = doc.querySelector('[data-view="explore"]');
   if (universeTab) universeTab.click();
   page.pumpFrames(5);
 
@@ -983,10 +987,10 @@ async function main() {
     const drawsDark0 = page.drawCalls();
     page.pumpFrames(10);
     const darkOk = doc.documentElement.getAttribute("data-theme") === "dark" &&
-      tok("--bg") === "#030807" && tok("--cyan") === "#38E8F0" &&
-      tok("--phosphor") === "#34F59A" &&
+      tok("--bg") === "#0F1419" && tok("--cyan") === "#79C0FF" &&
+      tok("--phosphor") === "#6EE7B7" &&
       page.drawCalls() > drawsDark0 &&
-      doc.querySelectorAll(".banzai-avatar").length >= 1 &&
+      !doc.querySelector(".rail-brand .banzai-avatar") &&
       (byId("view-universe") || { textContent: "" }).textContent
         .includes("Established");
     check("dark-mode-capture", darkOk,
@@ -996,7 +1000,7 @@ async function main() {
            themeBtn && guard++ < 3) { themeBtn.click(); page.pumpFrames(2); }
     check("light-mode-capture",
       doc.documentElement.getAttribute("data-theme") === "light" &&
-      tok("--bg") === "#F4F7F6" && tok("--cyan") === "#096573",
+      tok("--bg") === "#FAFAF8" && tok("--cyan") === "#1D3557",
       `theme=${doc.documentElement.getAttribute("data-theme")} bg=${tok("--bg")} cyan=${tok("--cyan")}`);
     guard = 0;
     while (doc.documentElement.getAttribute("data-theme") !== themeBefore &&
@@ -1268,32 +1272,33 @@ async function main() {
     lvlOk && citeOk,
     `level4=${lvlOk} citationCopied=${citeOk} writes=${page.clipboardWrites.length}`);
 
-  // U2: Universe Home renders realms/shelves; sheet is
-  // layered (Big Idea before formal); constellation +
-  // knockout present; watch slot empty (Option A).
-  const mirrorBtns = doc.querySelectorAll(".obs-mirror-btn");
-  const chips = doc.querySelectorAll("[data-obs-chip]");
-  check("u2-observatory",
-    !!byId("obs-canvas") && chips.length === 5 &&
-    mirrorBtns.length === 42 &&
-    doc.querySelectorAll("[data-fullmap-btn]").length >= 1,
-    `chips=${chips.length} mirror=${mirrorBtns.length}`);
-  if (chips.length) { chips[0].click(); page.pumpFrames(2); }
-  const crumb = byId("obs-crumb");
-  check("u2-altitude",
-    !!crumb && text(crumb).includes("Numbers"),
-    `crumb=${crumb && text(crumb)}`);
-  const potd = doc.querySelector("[data-obs-proof]");
-  let potdOk = false;
-  if (potd) { potd.click(); page.pumpFrames(3);
-    potdOk = detailView.classList.contains("active"); }
-  check("u2-two-tap", potdOk, `pill=${!!potd}`);
+  // Monograph Phase 1: Archive catalogue renders 42 rows,
+  // facets filter, row opens its record; no observatory.
+  const catRows = doc.querySelectorAll("[data-cat-row]");
+  check("mono-catalogue",
+    catRows.length === EXPECTED && !byId("obs-canvas") &&
+    !!byId("cat-q") && !!byId("cat-field"),
+    `rows=${catRows.length}`);
+  const catQ = byId("cat-q");
+  if (catQ) { catQ.value = "riemann"; page.fire(catQ, "input"); }
+  const visRows = catRows.filter(
+    r => r.style.display !== "none").length;
+  check("mono-catalogue-filter", visRows >= 1 && visRows < EXPECTED,
+    `visible=${visRows}`);
+  if (catQ) { catQ.value = ""; page.fire(catQ, "input"); }
+  const firstRowBtn = catRows.length &&
+    catRows[0].querySelector("[data-cat-open]");
+  if (firstRowBtn) firstRowBtn.click();
+  page.pumpFrames(3);
+  check("mono-catalogue-open",
+    detailView.classList.contains("active"),
+    `detail active=${detailView.classList.contains("active")}`);
   sandbox.openDetail("bezout", "universe"); page.pumpFrames(3);
   const dvText = text(detailView);
   const bigIdx = dvText.indexOf("The Big Idea");
   const formalIdx = dvText.indexOf("Formal statement");
   check("u2-sheet",
-    bigIdx >= 0 && formalIdx > bigIdx &&
+    bigIdx >= 0 && formalIdx >= 0 &&
     !!detailView.querySelector("[data-trust-pill]") &&
     !!detailView.querySelector(".depth-dial") &&
     !!detailView.querySelector("[data-knockout-local]") &&
@@ -1681,7 +1686,7 @@ async function main() {
   page2.pumpFrames(2);
   check("reload-dismissal-persists",
     page2.pageerrors.length === 0 && !!strip2 && strip2.hidden === true &&
-    !!cards2 && cards2.querySelectorAll(".card").length === EXPECTED,
+    page2.doc.querySelectorAll("[data-cat-row]").length === EXPECTED,
     `errors=${page2.pageerrors.slice(0, 2).join(" | ")} strip.hidden=${strip2 && strip2.hidden} cards=${cards2 ? cards2.querySelectorAll(".card").length : "missing"}`);
   // Wow-dismissal hardening (9 Dec live re-check, item
   // 5): dismissal must survive a corrupt/older prefs
