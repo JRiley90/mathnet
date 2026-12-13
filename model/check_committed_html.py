@@ -33,7 +33,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-HTML = sys.argv[1] if len(sys.argv) > 1 else "generated-prototype-v29a.html"
+HTML = sys.argv[1] if len(sys.argv) > 1 else "generated-prototype-v29b.html"
 
 # A path given on the command line is taken as given (relative to the
 # caller's working directory, exactly as typed — the workflow passes
@@ -79,7 +79,7 @@ rebuild = subprocess.run([sys.executable, "build_prototype.py"],
                          capture_output=True, text=True,
                          cwd=str(HERE), env=env)
 print(rebuild.stdout, end="")
-tmp_path = HERE / "generated-prototype-v29a.html.tmp"
+tmp_path = HERE / "generated-prototype-v29b.html.tmp"
 if rebuild.returncode != 0 or not tmp_path.is_file():
     print(rebuild.stderr, end="", file=sys.stderr)
     print("RESULT: STALE — byte rebuild failed; "

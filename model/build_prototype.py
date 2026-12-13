@@ -153,8 +153,15 @@ _HERE = Path(__file__).resolve().parent
 # from model/. They are now resolved from this file's own location,
 # so the generator works from ANY working directory.
 MODEL = str(_HERE / "mathnet-model-v1.json")
-TEMPLATE = str((_HERE / "../../../your_files/mathnet-mathematical-intelligence-network/mathnet-mathematical-intelligence-network.html").resolve())
-OUT = "generated-prototype-v29a.html"
+# RSI-47 (U2): repo-local TEMPLATE resolution first — the
+# clean-room CI rebuild must not depend on the operator
+# VM your_files export path. The your_files path remains
+# a local fallback only.
+_REPO_TEMPLATE = (_HERE.parent / "cycle24-work" / "base-template"
+                  / "mathnet-mathematical-intelligence-network.html")
+TEMPLATE = str(_REPO_TEMPLATE.resolve()) if _REPO_TEMPLATE.exists() else str(
+    (_HERE / "../../../your_files/mathnet-mathematical-intelligence-network/mathnet-mathematical-intelligence-network.html").resolve())
+OUT = "generated-prototype-v29b.html"
 
 m = json.load(open(MODEL))
 html = open(TEMPLATE).read()
@@ -3338,6 +3345,7 @@ _BUILD_INPUTS = (
     "mathnet-model-v1.json", "build_prototype.py",
     "graph_v2.js", "graph_wiring.js", "cycle20.css",
     "boot_v28.js", "u1_shell.js", "prefs_v28.js", "detail_v20.js",
+    "u2_shell.js", "u2.css", "proof-videos.json", "obs.js",
     "widgets.js", "query_engine.js", "query_ui.js",
     "layout-cache.json", "research-preprints.json",
     "ai-breakthroughs.json", "evidence_layers.py",
@@ -3347,7 +3355,7 @@ _build_sha = hashlib.sha256()
 for _bi in _BUILD_INPUTS:
     _build_sha.update(_bi.encode("utf-8"))
     _build_sha.update((_HERE / _bi).read_bytes())
-_BUILD_MARKER = "v29a-" + _build_sha.hexdigest()[:12]
+_BUILD_MARKER = "v29b-" + _build_sha.hexdigest()[:12]
 patch_once('<meta name="color-scheme" content="dark light" />',
            '<meta name="color-scheme" content="dark light" />\n'
            f'<meta name="mathnet-build" '
@@ -4801,6 +4809,324 @@ patch_once(
     _u1_js + "\n/* MATHNET deterministic boot",
     "U1-SHELL-JS")
 print("U1 MOUNT_EXPECT:", _u1_expect)
+
+
+# ---- Revamp U2 (v29b): Celestial Observatory
+# (converged spec 12 Dec 2026) + Layered Proof Sheet
+# support data + Local Constellation support +
+# Watch-the-proof slot (Q3 Option A) + Symbol Decoder
+# data. Observatory: 42 ESTABLISHED stars in 5
+# constellations (explicit partition 14/10/7/6/5,
+# R46-checked), altitudes Cosmos -> Constellation
+# (depth rows) -> Star Focus (sheet), frosted dock,
+# floating Trust Pill, Full Map toggle. Coordinates
+# precomputed here (zero boot layout physics).
+_u2_css = (_HERE / "u2.css").read_text(encoding="utf-8")
+patch_once("</style>", _u2_css + "\n</style>", "U2-CSS")
+
+_OBS_MAP = {
+    "Numbers & Primes": ["primes", "sqrt2", "fta",
+        "euclid-lemma", "bezout", "fermat", "wilson",
+        "crt", "euler", "division-algorithm", "sqrt-p",
+        "euler-product", "prime-reciprocals", "bertrand"],
+    "Infinity & Change": ["harmonic", "completeness",
+        "archimedean", "bolzano-weierstrass", "ivt",
+        "rolle", "mvt", "squeeze", "evt",
+        "fundamental-theorem-of-calculus"],
+    "Algebra & Patterns": ["sum", "geom-sum", "binomial",
+        "am-gm", "rational-root", "pigeonhole",
+        "basel-problem"],
+    "Frontiers": ["riemann-hypothesis",
+        "fermat-last-theorem", "poincare-conjecture-3d",
+        "prime-number-theorem", "dirichlet-theorem",
+        "chebyshev-bounds"],
+    "Space & Geometry": ["pythagoras", "angle-sum",
+        "cauchy-schwarz", "cantor", "well-ordering"],
+}
+_obs_flat = [x for v in _OBS_MAP.values() for x in v]
+assert sorted(_obs_flat) == sorted(
+    t["legacy_id"] for t in m["theorems"]), \
+    "OBS-PARTITION: mapping is not a partition of 42"
+assert [len(v) for v in _OBS_MAP.values()] == \
+    [14, 10, 7, 6, 5], "OBS-PARTITION: sizes != 14/10/7/6/5"
+_by_legacy = {t["legacy_id"]: t for t in m["theorems"]}
+# foundational reach = descendant cone size (theorems)
+_dep_obs = {}
+for _e in m["dependencies"]:
+    _dep_obs.setdefault(_e["to_id"], []).append(_e["from_id"])
+_thm_ids_obs = {t["id"] for t in m["theorems"]}
+def _reach_obs(tid):
+    seen, fr = {tid}, [tid]
+    while fr:
+        nxt = []
+        for c in fr:
+            for nb in _dep_obs.get(c, []):
+                if nb not in seen:
+                    seen.add(nb); nxt.append(nb)
+        fr = nxt
+    return len([x for x in seen - {tid} if x in _thm_ids_obs])
+# depth (longest prerequisite chain, theorems only)
+_pre_obs = {}
+for _e in m["dependencies"]:
+    if _e["from_id"] in _thm_ids_obs and \
+            _e["to_id"] in _thm_ids_obs:
+        _pre_obs.setdefault(_e["from_id"], []).append(
+            _e["to_id"])
+_depth_obs = {}
+def _depth_of(tid, seen=frozenset()):
+    if tid in _depth_obs:
+        return _depth_obs[tid]
+    pre = [x for x in _pre_obs.get(tid, []) if x not in seen]
+    d = 1 if not pre else 1 + max(
+        _depth_of(x, seen | {tid}) for x in pre)
+    _depth_obs[tid] = d
+    return d
+for _t in m["theorems"]:
+    _depth_of(_t["id"])
+import math as _math
+_centers = [(0.24, 0.30), (0.72, 0.26), (0.30, 0.68),
+            (0.76, 0.66), (0.52, 0.46)]
+# Landmark (amber) rule — Gemini addendum 12 Dec:
+# ESTABLISHED + (reach_norm >= 0.60 OR community-certified
+# signature), plus each constellation's max-reach pillar
+# if it would otherwise have none. Guard-locked 3-9.
+_signature = {"riemann-hypothesis", "fermat-last-theorem",
+              "poincare-conjecture-3d"}
+_all_ids = [i for _ids in _OBS_MAP.values() for i in _ids]
+_reach_all = {i: _reach_obs(_by_legacy[i]["id"])
+              for i in _all_ids}
+_max_reach = max(_reach_all.values()) or 1
+_landmarks = {i for i in _all_ids
+              if _reach_all[i] / _max_reach >= 0.60
+              or i in _signature}
+for _cname, _ids in _OBS_MAP.items():
+    if not any(i in _landmarks for i in _ids):
+        _landmarks.add(max(_ids, key=lambda i: _reach_all[i]))
+assert 3 <= len(_landmarks) <= 9, \
+    f"OBS-LANDMARK cardinality {len(_landmarks)}"
+# Filaments: real dependency edges, both ends ESTABLISHED
+# stars (no decorative arcs).
+_mn2legacy = {t["id"]: t["legacy_id"]
+              for t in m["theorems"]}
+_edges = []
+for _e in m["dependencies"]:
+    _a = _mn2legacy.get(_e["to_id"])
+    _b = _mn2legacy.get(_e["from_id"])
+    if _a in _all_ids and _b in _all_ids:
+        _edges.append([_all_ids.index(_a),
+                       _all_ids.index(_b)])
+_edges = sorted({tuple(e) for e in _edges})
+_edges = [list(e) for e in _edges]
+_stars = []
+_cons = []
+for _ci, (_cname, _ids) in enumerate(_OBS_MAP.items()):
+    _cx, _cy = _centers[_ci]
+    _cons.append({"n": _cname, "x": round(_cx, 3),
+                  "y": round(_cy - 0.16, 3)})
+    _by_depth = {}
+    for _lid in _ids:
+        _by_depth.setdefault(
+            _depth_obs[_by_legacy[_lid]["id"]],
+            []).append(_lid)
+    _maxd = max(_by_depth)
+    for _k, _lid in enumerate(_ids):
+        _t = _by_legacy[_lid]
+        _ang = _k * 2.399963
+        _rad = 0.035 + 0.016 * _math.sqrt(_k)
+        _x = min(0.97, max(0.03, _cx + _rad * _math.cos(_ang) * 1.6))
+        _y = min(0.94, max(0.06, _cy + _rad * _math.sin(_ang)))
+        _d = _depth_obs[_t["id"]]
+        _row = _by_depth[_d]
+        _rx = 0.08 + 0.84 * (_row.index(_lid) + 0.5) / len(_row)
+        _ry = 0.88 - 0.76 * (_d - 1) / max(1, _maxd - 1) \
+            if _maxd > 1 else 0.5
+        _reach = _reach_obs(_t["id"])
+        _stars.append({
+            "id": _lid, "c": _ci,
+            "t": _t["title"].split(" — ")[0][:26],
+            "x": round(_x, 3), "y": round(_y, 3),
+            "rx": round(_rx, 3), "ry": round(_ry, 3),
+            "r": round(2.4 + 0.55 * _math.sqrt(_reach), 2),
+            "g": "challenge" if _STATS[_t["id"]]["gate"] ==
+                 "UNDER_CHALLENGE" else "cyan",
+            "lm": 1 if _lid in _landmarks else 0,
+            "reach": _reach, "d": _d})
+# Landmark label spread: fixed anchors so Altitude-0
+# labels never overlap at phone width (R44 model).
+_LM_POS = {
+    "riemann-hypothesis": (0.62, 0.52),
+    "fermat-last-theorem": (0.88, 0.50),
+    "poincare-conjecture-3d": (0.64, 0.80),
+    "prime-number-theorem": (0.90, 0.78),
+    "dirichlet-theorem": (0.76, 0.64),
+    "basel-problem": (0.16, 0.80),
+    "well-ordering": (0.52, 0.34),
+    "division-algorithm": (0.12, 0.18),
+    "bezout": (0.34, 0.20),
+    "euclid-lemma": (0.24, 0.42),
+    "completeness": (0.72, 0.14),
+    "geom-sum": (0.18, 0.62)}
+for _s in _stars:
+    if _s["id"] in _LM_POS:
+        _s["x"], _s["y"] = _LM_POS[_s["id"]]
+assert all(_STATS[_by_legacy[s["id"]]["id"]]["gate"] ==
+           "ESTABLISHED" for s in _stars), \
+    "OBS-GLOW: non-ESTABLISHED star (R45)"
+_bg = [[round(((i * 37) % 97) / 97, 3),
+        round(((i * 53) % 89) / 89, 3)] for i in range(60)]
+# Compact island: stars as arrays
+# [id,c,x,y,rx,ry,r,g,lm,d,reach]; titles resolve from
+# PROOFS at runtime (critical-path budget).
+_obs_island = (
+    '<script type="application/json" id="data-obs">'
+    + json.dumps({
+        "s": [[s["id"], s["c"], s["x"], s["y"], s["rx"],
+               s["ry"], s["r"], s["g"], s["lm"], s["d"],
+               s["reach"]] for s in _stars],
+        "c": [[c["n"], c["x"], c["y"]] for c in _cons],
+        "e": _edges},
+        ensure_ascii=False,
+        separators=(",", ":"))
+    + "</script>\n")
+# Proof of the day: deterministic by UTC date.
+import datetime as _dt
+_doy = _dt.datetime.now(_dt.timezone.utc).timetuple().tm_yday
+_sorted_ids = sorted(_by_legacy)
+_potd = _sorted_ids[_doy % len(_sorted_ids)]
+_potd_t = _by_legacy[_potd]
+_chips = "".join(
+    f'<button class="obs-chip" data-obs-chip="{_ci}" '
+    f'aria-pressed="false">{_esc(_cn)} '
+    f'<span>{len(_ids)}</span></button>'
+    for _ci, (_cn, _ids) in enumerate(_OBS_MAP.items()))
+_pills = (
+    f'<button class="obs-pill" data-obs-proof="{_potd}">'
+    f'Proof of the day: '
+    f'{_esc(_potd_t["title"].split(" — ")[0])}</button>'
+    '<button class="obs-pill" data-obs-proof="sqrt2">'
+    'Start here: √2 is irrational</button>'
+    '<button class="obs-pill" id="obs-pill-knockout">'
+    'Knock out Bézout — what falls?</button>'
+    '<button class="obs-pill" data-obs-proof="riemann-hypothesis">'
+    'The biggest landmark: Riemann</button>')
+_mirror = ""  # built at runtime by obs.js from the island
+_obs_html = (
+    '<div class="obs-wrap" id="obs-wrap">'
+    '<h2 class="section obs-h">The Celestial Observatory</h2>'
+    '<canvas id="obs-canvas" aria-label="Star map of 42 '
+    'proven theorems in 5 constellations"></canvas>'
+    '<button class="obs-fullmap" data-fullmap-btn '
+    'aria-label="Open the analytical Full Map">Full Map</button>'
+    '<div class="obs-crumb-row"><span id="obs-crumb">'
+    'Cosmos — all 42 proven</span>'
+    '<button class="obs-back" id="obs-back">All constellations'
+    '</button></div>'
+    '<div class="obs-dock" id="obs-dock">'
+    '<button class="obs-hook" id="obs-dock-toggle" '
+    'aria-expanded="false">Every star is a proof that '
+    'survived checking. Tap one.</button>'
+    f'<div class="obs-pills">{_pills}</div>'
+    f'<div class="obs-chips">{_chips}</div></div>'
+    f'<div class="obs-mirror" aria-label="All 42 proofs">'
+    f'{_mirror}</div></div>\n')
+patch_once(
+    '<h2 class="section">Mathematical Universe</h2>\n'
+    '    <p class="section-sub">Each glowing cyan node is an '
+    'established proven result. The smaller silver nodes are '
+    'the ideas each result rests on. Every line is labelled '
+    'with what the connection actually means — nothing here '
+    'is decorative. Drag to move around, use the buttons to '
+    'zoom, and tap a node to inspect it.</p>',
+    _obs_html +
+    '<h3 class="block fullmap-head">Full Map — analytical '
+    'view</h3>',
+    "U2-OBSERVATORY")
+patch_once("</main>", _obs_island + "</main>", "U2-OBS-ISLAND")
+_obs_js = (_HERE / "obs.js").read_text(encoding="utf-8")
+patch_once(
+    "/* MATHNET deterministic boot",
+    _obs_js + "\n/* MATHNET deterministic boot",
+    "U2-OBS-JS")
+print("U2 observatory stars:", len(_stars))
+
+# Desktop rail gains the visible Full Map item (Q1: the
+# button was deferred to U2; #view=map wired in U1).
+patch_once(
+    '<button class="nav-btn" data-view="learn" aria-selected="false">Learn</button>'
+    '<button class="nav-btn" id="more-btn"',
+    '<button class="nav-btn" data-view="learn" aria-selected="false">Learn</button>'
+    '<button class="nav-btn" data-fullmap-btn>Full Map</button>'
+    '<button class="nav-btn" id="more-btn"',
+    "U2-RAIL-FULLMAP")
+_more_journey = '<button class="more-item" data-view="journey">Proof Journeys</button>'
+assert html.count(_more_journey) == 2, "U2-MORE-FULLMAP: expected 2 More menus"
+html = html.replace(
+    _more_journey,
+    '<button class="more-item" data-fullmap-btn>Full Map</button>'
+    + _more_journey)
+
+# Symbol Decoder data: glossary entries whose key (or
+# also_covers) actually occurs in proof text.
+import learn_guide as _lg
+# Decoder scope (measured, G20a): only symbols occurring
+# in L1-L3 level bodies/why notes (the only text
+# decoderWrap touches), meaning = the glossary entry's
+# first sentence verbatim (full entry lives in Learn).
+_decoder_text = " ".join(
+    st.get("body", "") + " " + st.get("why", "")
+    for t in m["theorems"]
+    for lv in t["levels"].values() for st in lv.get("steps", []))
+_decoder = {}
+for _g in _lg.GLOSSARY:
+    for _k in [_g["key"]] + list(_g["also_covers"]):
+        if _k and _k in _decoder_text:
+            _first = _g["meaning"].split(". ")[0].strip()
+            if not _first.endswith("."):
+                _first += "."
+            _decoder[_k] = [_g["name"], _g["read_aloud"], _first]
+assert len(_decoder) >= 40, \
+    f"U2-DECODER: only {len(_decoder)} occurring symbols"
+_decoder_js = ("var GLOSSARY_DECODER = " +
+               json.dumps(_decoder, ensure_ascii=False,
+                          separators=(",", ":")) + ";\n")
+
+# Watch-the-proof registry (Q3 Option A): build-time
+# R42a lock — every entry must already satisfy approval
+# + transcript + poster + live-URL locks or the build
+# fails loudly. Ships empty: hosting not authorised.
+_videos = json.loads(
+    (_HERE / "proof-videos.json").read_text(encoding="utf-8"))
+assert isinstance(_videos, list), "U2-VIDEOS: registry must be a list"
+for _v in _videos:
+    assert _v.get("jake_approved") is True, \
+        "U2-VIDEOS: entry without jake_approved===true"
+    assert re.match(r"\d{4}-\d{2}-\d{2}T",
+                    _v.get("approved_at_utc", "")), \
+        "U2-VIDEOS: entry without ISO approved_at_utc"
+    assert (_v.get("transcript") or "").strip(), \
+        "U2-VIDEOS: entry without verbatim transcript (R42f)"
+    assert (_v.get("poster") or "").startswith("data:image/"), \
+        "U2-VIDEOS: entry without real poster (R42d)"
+    assert (_v.get("youtube_url") or "").startswith("https://"), \
+        "U2-VIDEOS: entry without live URL (no-dead-button)"
+    assert _v.get("theorem_id") in {t["id"] for t in m["theorems"]} \
+        or _v.get("legacy_id") in _by_legacy, \
+        "U2-VIDEOS: entry names no record"
+_videos_island = (
+    '<script type="application/json" id="data-videos">'
+    + re.sub(r"</script", r"<\\/script",
+             json.dumps(_videos, ensure_ascii=False,
+                        separators=(",", ":")), flags=re.I)
+    + "</script>\n")
+patch_once("</main>", _videos_island + "</main>", "U2-VIDEOS-ISLAND")
+
+_u2_js = (_HERE / "u2_shell.js").read_text(encoding="utf-8")
+patch_once(
+    "/* MATHNET deterministic boot",
+    _decoder_js + _u2_js + "\n/* MATHNET deterministic boot",
+    "U2-SHELL-JS")
+print("U2 decoder symbols:", len(_decoder),
+      "videos:", len(_videos))
 
 open(_HERE / (OUT + ".tmp"), "w").write(html)
 print(f"WROTE {OUT}.tmp ({len(html.encode('utf-8'))} bytes; {len(html)} chars)")

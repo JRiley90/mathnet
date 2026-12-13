@@ -52,7 +52,7 @@ IGNORE = shutil.ignore_patterns("__pycache__", "*.tmp", "*.pyc",
                                 "*.olean")
 
 
-def build_cleanroom(sabotage: bool) -> Path:
+def build_cleanroom(sabotage) -> Path:
     tmp = Path(tempfile.mkdtemp(prefix="mathnet-cleanroom-"))
     repo = tmp / "work" / "mathnet" / "mathnet"
     repo.mkdir(parents=True)
@@ -62,8 +62,7 @@ def build_cleanroom(sabotage: bool) -> Path:
     cw.mkdir()
     shutil.copytree(ROOT / "cycle24-work" / "base-template",
                     cw / "base-template", ignore=IGNORE)
-    for f in ("materialize_ci_template.py",
-              "check_cleanroom_rebuild.py"):
+    for f in ("check_cleanroom_rebuild.py",):
         shutil.copyfile(ROOT / "cycle24-work" / f, cw / f)
     (repo / "lean-test").mkdir()
     shutil.copytree(ROOT / "lean-test" / "runs",
@@ -79,35 +78,33 @@ def build_cleanroom(sabotage: bool) -> Path:
     shutil.copytree(ROOT / "lean-test" / "leantest" / "Leantest",
                     repo / "lean-test" / "leantest" / "Leantest",
                     ignore=IGNORE)
-    if sabotage:
+    if sabotage == "no-template":
+        for _t in (cw / "base-template").iterdir():
+            if _t.is_file():
+                _t.unlink()
+    if sabotage is True:
         bp = repo / "model" / "build_prototype.py"
         src = bp.read_text(encoding="utf-8")
-        needle = ('TEMPLATE = str((_HERE / "../../../your_files/'
-                  'mathnet-mathematical-intelligence-network/'
-                  'mathnet-mathematical-intelligence-network.html")'
-                  '.resolve())')
+        # RSI-47 (U2): TEMPLATE resolves repo-local first.
+        # Sabotage breaks the repo-local path; the
+        # your_files fallback does not exist in the clean
+        # room, so the build must fail.
+        needle = ('_REPO_TEMPLATE = (_HERE.parent / '
+                  '"cycle24-work" / "base-template"')
         assert needle in src, "sabotage needle not found"
         bp.write_text(src.replace(
             needle,
-            'TEMPLATE = str((_HERE / "../../../your_files/'
-            'nonexistent-template.html").resolve())'),
+            '_REPO_TEMPLATE = (_HERE.parent / '
+            '"cycle24-work" / "base-template-gone"'),
             encoding="utf-8")
     return repo
 
 
-def run_gate(sabotage: bool) -> bool:
+def run_gate(sabotage) -> bool:
     repo = build_cleanroom(sabotage)
     try:
-        mat = subprocess.run(
-            [sys.executable,
-             str(repo / "cycle24-work" / "materialize_ci_template.py")],
-            capture_output=True, text=True)
-        print(mat.stdout, end="")
-        if mat.returncode != 0:
-            print(mat.stderr, end="", file=sys.stderr)
-            print("CLEANROOM GATE FAIL: template materialisation "
-                  "failed in clean room")
-            return False
+        # RSI-47: no materialisation bridge — the build
+        # resolves the repo-local template directly.
         chk = subprocess.run(
             [sys.executable, "model/check_committed_html.py"],
             capture_output=True, text=True, cwd=str(repo))
@@ -130,12 +127,16 @@ def main() -> int:
         clean_ok = run_gate(sabotage=False)
         print("--- sabotage run (gate must FAIL) ---")
         sabotage_ok = run_gate(sabotage=True)
-        if clean_ok and not sabotage_ok:
-            print("CLEANROOM SELF-TEST PASS: clean=PASS, "
-                  "sabotage=FAIL (gate is non-vacuous)")
+        print("--- no-template run (gate must FAIL) ---")
+        notpl_ok = run_gate(sabotage="no-template")
+        if clean_ok and not sabotage_ok and not notpl_ok:
+            print("CLEANROOM SELF-TEST 3/3 PASS: clean=PASS, "
+                  "sabotage=FAIL, no-template=FAIL "
+                  "(gate is non-vacuous)")
             return 0
         print(f"CLEANROOM SELF-TEST FAIL: clean={clean_ok} "
-              f"sabotage_passed={sabotage_ok}")
+              f"sabotage_passed={sabotage_ok} "
+              f"no_template_passed={notpl_ok}")
         return 1
     if "--sabotage" in args:
         return 0 if run_gate(sabotage=True) else 1

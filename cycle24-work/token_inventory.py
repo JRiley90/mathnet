@@ -51,6 +51,9 @@ SOURCES = [
     "model/widgets.js",
     "model/graph_wiring.js",
     "model/learn_guide.py",
+    "model/u2.css",
+    "model/u2_shell.js",
+    "model/obs.js",
 ]
 # Fix U1-3 (11 Dec 2026): the base template must live in the repo so CI
 # checkouts can scan it; the your_files path exists only on this VM and

@@ -30,9 +30,8 @@ var LAYER_META = [
   ["L5", "L5 — Computational instance checks", 10],
   ["L6", "L6 — Community challenge log", 10]
 ];
-var LEVEL_NAMES = ["Level 0 — Intuition", "Level 1 — Informal proof",
-  "Level 2 — Rigorous proof", "Level 3 — Formal statement",
-  "Level 4 — Lean code"];
+var LEVEL_NAMES = ["Plain English (L0)", "Clear Proof (L1)",
+  "University (L2)", "Formal Spec (L3)", "Lean 4 Code (L4)"];
 
 function layerStatusChip(status) {
   if (status === "present")
@@ -239,6 +238,78 @@ function formalAltHTML(p) {
   }).join("");
 }
 
+
+/* ---------- U2 Symbol Decoder (spec 2.4) ----------
+ * GLOSSARY_DECODER is emitted by the generator from
+ * learn_guide.GLOSSARY (verified entries only): key ->
+ * [name, read_aloud, meaning]. decoderWrap turns symbol
+ * occurrences in proof text (L1-L3) into dotted-underline
+ * buttons; tapping one opens a non-blocking popover with
+ * the glossary entry and a route into Learn. Text inside
+ * tags/attributes is never touched. */
+var _decoderKeys = null;
+function decoderKeys() {
+  if (_decoderKeys) return _decoderKeys;
+  var map = (typeof GLOSSARY_DECODER !== "undefined")
+    ? GLOSSARY_DECODER : {};
+  _decoderKeys = Object.keys(map).filter(function (k) {
+    return k && /[^A-Za-z0-9 ]/.test(k);
+  }).sort(function (a, b) { return b.length - a.length; });
+  return _decoderKeys;
+}
+function _escRe(t) {
+  return t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+var _decoderRe = null;
+function decoderWrap(html) {
+  var keys = decoderKeys();
+  if (!keys.length || typeof html !== "string") return html;
+  if (!_decoderRe)
+    _decoderRe = new RegExp(
+      "(" + keys.map(_escRe).join("|") + ")", "g");
+  var seen = {};
+  return html.split(/(<[^>]+>)/g).map(function (part) {
+    if (!part || part.charAt(0) === "<") return part;
+    return part.replace(_decoderRe, function (m) {
+      if (seen[m]) return m;
+      seen[m] = 1;
+      var e = GLOSSARY_DECODER[m];
+      var label = e ? e[0] : m;
+      return '<button class="sym" data-sym="' +
+        escHTML(m) + '" aria-label="Symbol: ' +
+        escHTML(label) + '">' + m + '</button>';
+    });
+  }).join("");
+}
+function wireDecoder(container) {
+  if (!container || !container.querySelectorAll) return;
+  var pop = container.querySelector(".sym-pop");
+  container.querySelectorAll("[data-sym]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var key = b.getAttribute("data-sym");
+      var e = (typeof GLOSSARY_DECODER !== "undefined")
+        ? GLOSSARY_DECODER[key] : null;
+      if (!e || !pop) return;
+      pop.innerHTML = '<strong>' + escHTML(key) + ' — ' +
+        escHTML(e[0]) + '</strong><span class="sym-read">Read: ' +
+        escHTML(e[1]) + '</span><p>' + escHTML(e[2]) + '</p>' +
+        '<button class="btn ghost small" data-goto-view="learn">' +
+        'Open the Symbol Decoder in Learn</button>' +
+        '<button class="sym-close" aria-label="Close symbol help">' +
+        '×</button>';
+      pop.hidden = false;
+      var learn = pop.querySelector("[data-goto-view]");
+      if (learn) learn.addEventListener("click", function () {
+        showView("learn");
+      });
+      var close = pop.querySelector(".sym-close");
+      if (close) close.addEventListener("click", function () {
+        pop.hidden = true;
+      });
+    });
+  });
+}
+
 function levelHTML(p, k, stepMode, revealed) {
   var lv = (p.levels || {})[String(k)];
   if (!lv) {
@@ -251,9 +322,11 @@ function levelHTML(p, k, stepMode, revealed) {
   }).join("");
   var steps = (lv.steps || []).map(function (s, i) {
     var hidden = stepMode && i >= revealed;
+    var body = k >= 1 ? decoderWrap(s.body) : s.body;
+    var why = s.why ? (k >= 1 ? decoderWrap(s.why) : s.why) : '';
     return '<li class="lvl-step' + (hidden ? ' lvl-hidden' : '') + '">' +
-      '<strong>' + escHTML(s.title) + '</strong> ' + s.body +
-      (s.why ? '<span class="lvl-why">Why this step? ' + s.why + '</span>' : '') +
+      '<strong>' + escHTML(s.title) + '</strong> ' + body +
+      (why ? '<span class="lvl-why">Why this step? ' + why + '</span>' : '') +
       '</li>';
   }).join("");
   var nextBtn = (stepMode && revealed < (lv.steps || []).length)
@@ -270,19 +343,23 @@ function levelHTML(p, k, stepMode, revealed) {
 }
 
 function journeyHTML(p, state) {
+  var shortNames = ["Plain", "Clear", "University", "Formal", "Lean"];
   var btns = [0, 1, 2, 3, 4].map(function (k) {
-    return '<button class="lvl-btn' + (state.level === k ? ' active' : '') +
+    return '<button class="lvl-btn dial-btn' +
+      (state.level === k ? ' active' : '') +
       '" data-level="' + k + '" aria-pressed="' +
-      (state.level === k) + '">' + k + '</button>';
+      (state.level === k) + '" aria-label="' + LEVEL_NAMES[k] +
+      '"><span class="dial-l">L' + k + '</span>' +
+      '<span class="dial-name">' + shortNames[k] + '</span></button>';
   }).join("");
-  return '<div class="journey-controls">' +
-    '<span class="journey-label">Proof Journey level:</span>' +
-    '<div class="lvl-btns" role="group" aria-label="Proof Journey level">' +
-    btns + '</div>' +
+  return '<div class="depth-dial" role="group" ' +
+    'aria-label="Depth dial — read at your level">' +
+    '<span class="journey-label">Read at your level:</span>' +
+    '<div class="lvl-btns dial-btns">' + btns + '</div>' +
     '<span class="lvl-name">' + LEVEL_NAMES[state.level] + '</span>' +
     '<label class="step-toggle"><input type="checkbox" data-step-mode' +
     (state.stepMode ? ' checked' : '') +
-    '> Step-by-step (reveal one step at a time)</label></div>' +
+    '> Step through 1 by 1</label></div>' +
     '<div class="journey-body">' +
     levelHTML(p, state.level, state.stepMode, state.revealed) + '</div>' +
     renderRouteCompareHTML(p);
@@ -569,35 +646,19 @@ function plainHTML(p) {
     '<dt>Journey level</dt><dd>' + p.level + '</dd></dl>';
 }
 
-var INSPECTOR_TABS = [
-  ["plain", "Plain English"], ["proof", "Structured Proof"],
-  ["formal", "Formal"], ["evidence", "Evidence"],
-  ["ancestry", "Ancestry"], ["computation", "Computation"],
-  ["history", "History"]
-];
-
 function inspectorHTML(p, state) {
-  var tabs = INSPECTOR_TABS.map(function (t) {
-    return '<button class="insp-tab' +
-      (state.tab === t[0] ? ' active' : '') + '" role="tab" ' +
-      'aria-selected="' + (state.tab === t[0]) + '" data-insp-tab="' +
-      t[0] + '">' + t[1] + '</button>';
-  }).join("");
-  var body = "";
-  if (state.tab === "plain") body = plainHTML(p);
-  else if (state.tab === "proof") body = journeyHTML(p, state);
-  else if (state.tab === "formal") body = formalHTML(p);
-  else if (state.tab === "evidence") body = evidenceTrailHTML(p);
-  else if (state.tab === "ancestry") body = ancestryHTML(p);
-  else if (state.tab === "computation") body = computationHTML(p);
-  else if (state.tab === "history") body = historyHTML(p);
   return '<p class="field">' + p.mnId + ' · ' + escHTML(p.field) +
     ' · Level ' + p.level + '</p>' +
     '<h3>' + escHTML(p.title.split(" — ")[0]) + '</h3>' +
+    '<p class="trust-row">' + trustPillHTML(p) + evPipsHTML(p) + '</p>' +
     '<div class="badges">' + badgeHTML(p) + '</div>' +
-    '<p class="ev-pips-row">' + evPipsHTML(p) + '</p>' +
-    '<div class="insp-tabs" role="tablist">' + tabs + '</div>' +
-    '<div class="insp-body">' + body + '</div>' +
+    '<div class="sym-pop" hidden></div>' +
+    '<section class="sheet-bigidea"><h4 class="sub-block">The Big Idea</h4>' +
+    plainHTML(p) + '</section>' +
+    watchHTML(p) +
+    journeyHTML(p, state) +
+    '<h4 class="sub-block">Where It Fits</h4>' +
+    constellationHTML(p) +
     '<div class="spacer"></div>' +
     '<button class="btn" data-open-detail="' + p.id +
     '">Open full proof page →</button> ' +
@@ -653,6 +714,175 @@ function citationText(p) {
     p.strength + "/100, Depth " + p.depth + "/6) #proof=" + p.id;
 }
 
+
+/* ---------- U2 Layered Proof Sheet (spec 2.4/2.5) ---------- */
+function trustPillHTML(p) {
+  var lean = p.formal
+    ? (p.formal.basis === "community_certification"
+        ? "Community-certified Lean" : "Lean checked")
+    : "Lean not yet formalised";
+  var word = p.gate === "UNDER_CHALLENGE"
+    ? "UNDER CHALLENGE" : "ESTABLISHED";
+  return '<button class="trust-pill" data-trust-pill ' +
+    'aria-label="Evidence summary — tap for the six-layer trail">' +
+    word + ' · ' + p.depth + '/6 layers · ' + p.strength +
+    '/100 · ' + lean + '</button>';
+}
+
+/* Watch-the-proof slot (Q3 Option A): the data-videos
+ * island ships EMPTY until Jake authorises hosting AND an
+ * entry carries jake_approved===true with an ISO
+ * approved_at_utc AND a verified verbatim transcript
+ * (R42a/R42f). The renderer re-checks every lock before
+ * drawing a card, so a bad registry entry can never
+ * render a dead or unapproved player. With an empty
+ * island the slot renders nothing visible. */
+var _videosCache = null;
+function proofVideos() {
+  if (_videosCache) return _videosCache;
+  _videosCache = [];
+  var el = document.getElementById("data-videos");
+  if (!el) return _videosCache;
+  try {
+    var data = JSON.parse(el.textContent);
+    if (Array.isArray(data)) _videosCache = data;
+  } catch (e) { _videosCache = []; }
+  return _videosCache;
+}
+function videoEntryOK(v) {
+  return !!v && v.jake_approved === true &&
+    typeof v.approved_at_utc === "string" &&
+    /^\d{4}-\d{2}-\d{2}T/.test(v.approved_at_utc) &&
+    typeof v.transcript === "string" && v.transcript.trim().length > 0 &&
+    typeof v.poster === "string" && v.poster.indexOf("data:image/") === 0 &&
+    typeof v.youtube_url === "string" &&
+    /^https:\/\//.test(v.youtube_url);
+}
+function watchHTML(p) {
+  var entry = null;
+  proofVideos().forEach(function (v) {
+    if (v && (v.theorem_id === p.mnId || v.legacy_id === p.id))
+      entry = v;
+  });
+  if (!entry || !videoEntryOK(entry))
+    return '<div class="watch-slot" data-watch-slot hidden></div>';
+  var dur = typeof entry.duration_sec === "number"
+    ? Math.floor(entry.duration_sec / 60) + ":" +
+      ("0" + Math.floor(entry.duration_sec % 60)).slice(-2) : "";
+  return '<div class="watch-slot" data-watch-slot>' +
+    '<div class="watch-card"><img class="watch-poster" alt="" src="' +
+    entry.poster + '">' +
+    '<div class="watch-body"><p class="watch-title">Watch the proof' +
+    (dur ? ' <span class="watch-dur">' + dur + '</span>' : '') +
+    '</p><p class="watch-status">' +
+    escHTML(entry.status_label || "") + '</p>' +
+    '<a class="btn" href="' + escHTML(entry.youtube_url) +
+    '" target="_blank" rel="noopener">Watch on YouTube (@JHER90) →</a>' +
+    '<details class="watch-transcript"><summary>Full narrated script' +
+    '</summary><p>' + escHTML(entry.transcript) + '</p></details>' +
+    '</div></div></div>';
+}
+
+/* Local Constellation (spec 2.5): Built on -> Current ->
+ * Unlocks from the U1 boot indexes (adjOut/adjIn/anc/
+ * desc) — consumed, never recomputed into a second
+ * graph. Knockout counts come from the same desc cone
+ * R28a recomputes in Python. */
+function _nodeTitle(id) {
+  var idx = window.MATHNET_INDEX;
+  if (idx && idx.byId && idx.byId[id])
+    return idx.byId[id].title.split(" — ")[0];
+  var c = null;
+  (typeof CONCEPTS !== "undefined" ? CONCEPTS : []).forEach(
+    function (x) { if (x.id === id) c = x; });
+  return c ? c.label : id;
+}
+function _isTheoremId(id) {
+  var idx = window.MATHNET_INDEX;
+  return !!(idx && idx.byId && idx.byId[id]);
+}
+function _constPill(id) {
+  var t = escHTML(_nodeTitle(id));
+  return _isTheoremId(id)
+    ? '<button class="const-pill" data-goto="' + id + '">' + t + '</button>'
+    : '<span class="const-pill concept">' + t + '</span>';
+}
+function constellationHTML(p) {
+  var idx = window.MATHNET_INDEX || {};
+  var builtOn = (idx.adjOut && idx.adjOut[p.id]) ||
+    p.buildsOn.map(function (c) { return c.id; });
+  var unlocks = (idx.adjIn && idx.adjIn[p.id]) ||
+    p.usedBy.map(function (c) { return c.id; });
+  var descThm = (idx.desc && idx.desc[p.id] || [])
+    .filter(function (d) { return _isTheoremId(d[0]); });
+  var directThm = unlocks.filter(_isTheoremId).length;
+  var indirect = Math.max(0, descThm.length - directThm);
+  var tree = ""; /* built lazily on first expand */
+  return '<div class="constellation">' +
+    '<div class="const-row"><span class="const-label">Built on</span>' +
+    (builtOn.length ? builtOn.map(_constPill).join("")
+      : '<span class="const-none">Foundations only — no recorded ' +
+        'theorem prerequisites.</span>') + '</div>' +
+    '<div class="const-row const-current"><span class="const-label">' +
+    'Current</span><span class="const-pill current">' +
+    escHTML(p.title.split(" — ")[0]) + '</span></div>' +
+    '<div class="const-row"><span class="const-label">Unlocks</span>' +
+    (unlocks.length ? unlocks.map(_constPill).join("")
+      : '<span class="const-none">Nothing in this collection builds ' +
+        'on it yet.</span>') + '</div>' +
+    '<p class="const-actions">' +
+    '<button class="btn ghost small" data-knockout-local="' + p.id +
+    '">What if we removed this?</button> ' +
+    '<button class="btn ghost small" data-pin-toggle>Trace all ' +
+    'foundations</button> ' +
+    '<button class="btn ghost small" data-fullmap="' + p.id +
+    '">View in Full Map →</button></p>' +
+    '<div class="knockout-note" data-knockout-note hidden>' +
+    "In MATHNET's recorded proofs, " + descThm.length +
+    ' theorem(s) depend on ' + escHTML(p.title.split(" — ")[0]) +
+    ' (' + directThm + ' direct, ' + indirect + ' indirect). ' +
+    'Independent proof routes outside the recorded chain may ' +
+    'still exist.</div>' +
+    '<div class="pin-tree" data-pin-tree hidden>' + tree + '</div>' +
+    '</div>';
+}
+function wireConstellation(container, p) {
+  if (!container || !container.querySelectorAll) return;
+  var ko = container.querySelector("[data-knockout-local]");
+  if (ko) ko.addEventListener("click", function () {
+    var note = container.querySelector("[data-knockout-note]");
+    if (note) note.hidden = !note.hidden;
+  });
+  var pin = container.querySelector("[data-pin-toggle]");
+  if (pin) pin.addEventListener("click", function () {
+    var tree = container.querySelector("[data-pin-tree]");
+    if (!tree) return;
+    if (!tree.innerHTML) {
+      var idx = window.MATHNET_INDEX || {};
+      var anc = (idx.anc && idx.anc[p.id]) || [];
+      var byDist = {};
+      anc.forEach(function (d) {
+        (byDist[d[1]] = byDist[d[1]] || []).push(d[0]);
+      });
+      tree.innerHTML = Object.keys(byDist).sort(
+        function (a, b) { return a - b; }).map(function (d) {
+        return '<div class="pin-row"><span class="pin-d">d=' +
+          d + '</span>' + byDist[d].map(_constPill).join("") +
+          '</div>';
+      }).join("");
+    }
+    tree.hidden = !tree.hidden;
+  });
+  var fm = container.querySelector("[data-fullmap]");
+  if (fm) fm.addEventListener("click", function () {
+    showView("universe");
+    if (window.MathnetGraph) MathnetGraph.selectNode(p.id);
+    var stage = document.getElementById("graph-stage");
+    if (stage) stage.scrollIntoView({ block: "center" });
+    setHash("#view=map");
+  });
+}
+
 function detailHTML(p, state) {
   var backLabel = detailOrigin === 'graph' ? '← Back to Graph'
     : (detailOrigin === 'journey' ? '← Back to Proof Journey'
@@ -663,27 +893,39 @@ function detailHTML(p, state) {
       '<div class="widget" id="widget-' + p.widget + '"></div>'
     : '';
   return '<button class="back-link" id="back-btn">' + backLabel + '</button>' +
-    '<div class="detail-head">' +
+    '<div class="sheet-head">' +
     '<p class="field" style="font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--teal)">' +
     p.mnId + ' · ' + escHTML(p.field) + ' · Proof Journey Level ' +
     p.level + ' · Evidence ' + p.strength + '/100</p>' +
     '<h2>' + escHTML(p.title) + '</h2>' +
+    '<p class="trust-row">' + trustPillHTML(p) + evPipsHTML(p) + '</p>' +
     '<div class="badges">' + badgeHTML(p) + '</div>' +
-    '<p class="ev-pips-row">' + evPipsHTML(p) + '</p>' +
     '<p class="cite-row"><button class="copy-btn" ' +
-    'data-copy-citation="' + p.id + '">Copy citation</button></p></div>' +
-    '<h3 class="block">In plain English</h3>' + plainHTML(p) +
-    '<h3 class="block">Proof Journey — Levels 0–4 (five levels)</h3>' +
-    journeyHTML(p, state) +
+    'data-copy-citation="' + p.id + '">Copy citation</button> ' +
+    '<button class="copy-btn sheet-expand" data-sheet-expand ' +
+    'aria-pressed="false">Expand to full page</button></p></div>' +
+    '<div class="sym-pop" hidden></div>' +
+    '<section class="sheet-bigidea"><h3 class="block">The Big Idea</h3>' +
+    plainHTML(p) + '</section>' +
+    watchHTML(p) +
+    '<section class="sheet-depth"><h3 class="block">Proof Journey — Levels 0–4 (five levels)</h3>' +
+    journeyHTML(p, state) + '</section>' +
     '<h3 class="block">Common mistake</h3><div class="callout">' +
     p.mistakes + '</div>' + widget +
-    '<h3 class="block">Evidence trail — six layers, never merged</h3>' +
+    '<details class="sheet-card" id="sheet-constellation" open>' +
+    '<summary>Where It Fits — Local Constellation</summary>' +
+    constellationHTML(p) + ancestryHTML(p) + '</details>' +
+    '<details class="sheet-card" id="sheet-evidence">' +
+    '<summary>Evidence Trail — six layers, never merged</summary>' +
     evidenceTrailHTML(p) +
-    '<h3 class="block">Formal statement &amp; Lean</h3>' + formalHTML(p) +
     '<h3 class="block">Computational verification (L5)</h3>' +
-    computationHTML(p) +
-    '<h3 class="block">Ancestry &amp; descendants</h3>' + ancestryHTML(p) +
-    '<h3 class="block">AI contribution — three different things, scored separately</h3>' +
+    computationHTML(p) + '</details>' +
+    '<details class="sheet-card"><summary>Formal statement &amp; Lean</summary>' +
+    formalHTML(p) + '</details>' +
+    '<details class="sheet-card"><summary>Other Ways to Prove It</summary>' +
+    '<div class="prose" style="max-width:760px"><p>There is no single “official” route to a theorem. Each alternative below keeps its <strong>own</strong> ancestry and its <strong>own</strong> evidence, so you can compare the different roads to the same truth.</p></div>' +
+    alts + '</details>' +
+    '<details class="sheet-card"><summary>AI contribution — three different things, scored separately</summary>' +
     '<div class="grid-2"><div class="prose">' +
     '<p><strong>AI discovery</strong> (genuinely helping establish a previously unknown result):<br>' +
     escHTML(p.aiDetail.discovery) + '</p>' +
@@ -691,11 +933,9 @@ function detailHTML(p, state) {
     escHTML(p.aiDetail.formalisation) + '</p>' +
     '<p><strong>AI verification</strong> (independently checking an existing result):<br>' +
     escHTML(p.aiDetail.verification) + '</p></div>' +
-    '<div class="prose"><p>These are fundamentally different achievements. A tick in one column says nothing about the others — which is exactly why MATHNET refuses to roll them into a single “AI involved” label.</p></div></div>' +
-    '<h3 class="block">Historical notes &amp; sources</h3>' + historyHTML(p) +
-    '<h3 class="block">Alternative proofs — preserved, not picked over</h3>' +
-    '<div class="prose" style="max-width:760px"><p>There is no single “official” route to a theorem. Each alternative below keeps its <strong>own</strong> ancestry and its <strong>own</strong> evidence, so you can compare the different roads to the same truth.</p></div>' +
-    alts;
+    '<div class="prose"><p>These are fundamentally different achievements. A tick in one column says nothing about the others — which is exactly why MATHNET refuses to roll them into a single “AI involved” label.</p></div></div></details>' +
+    '<details class="sheet-card"><summary>History, Sources &amp; Cite</summary>' +
+    historyHTML(p) + '</details>';
 }
 
 /* ---------- state + wiring ---------- */
@@ -703,6 +943,28 @@ var detailState = { level: 2, stepMode: false, revealed: 99 };
 var inspectorState = { tab: "plain", level: 0, stepMode: false,
   revealed: 99 };
 var inspectorId = null;
+
+
+function wireSheetExtras(container, p) {
+  wireDecoder(container);
+  wireConstellation(container, p);
+  var pill = container.querySelector("[data-trust-pill]");
+  if (pill) pill.addEventListener("click", function () {
+    var ev = container.querySelector("#sheet-evidence") ||
+      document.getElementById("sheet-evidence");
+    if (ev) {
+      if (ev.tagName === "DETAILS") ev.open = true;
+      ev.scrollIntoView({ block: "start" });
+    }
+  });
+  var exp = container.querySelector("[data-sheet-expand]");
+  if (exp) exp.addEventListener("click", function () {
+    var view = document.getElementById("view-detail");
+    var full = view.classList.toggle("sheet-full");
+    exp.setAttribute("aria-pressed", full ? "true" : "false");
+    exp.textContent = full ? "Back to drawer" : "Expand to full page";
+  });
+}
 
 function wireJourney(container, p, state, rerender) {
   container.querySelectorAll('[data-level]').forEach(function (b) {
@@ -791,12 +1053,7 @@ function renderInspector(p) {
     return;
   }
   panel.innerHTML = inspectorHTML(p, inspectorState);
-  panel.querySelectorAll('[data-insp-tab]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      inspectorState.tab = b.getAttribute('data-insp-tab');
-      renderInspector(p);
-    });
-  });
+  wireSheetExtras(panel, p);
   var open = panel.querySelector('[data-open-detail]');
   if (open) open.addEventListener('click', function () {
     openDetail(p.id, 'graph');
@@ -831,6 +1088,7 @@ function openDetail(id, origin, level) {
       function () { backFromDetail = true; showView(detailOrigin); });
     wireJourney(view, p, detailState, render);
     wireRouteCompare(view, p);
+    wireSheetExtras(view, p);
     wireCommon(view, p);
     if (p.widget) mountWidget(p.widget);
   }
