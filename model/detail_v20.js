@@ -883,6 +883,31 @@ function wireConstellation(container, p) {
   });
 }
 
+function bibtexText(p) {
+  return "@misc{" + p.mnId.toLowerCase().replace(/-/g, "") +
+    ",\n  title = {" + p.title + "},\n" +
+    "  howpublished = {MATHNET, " + p.mnId + "},\n" +
+    "  note = {Established Proven Result, Strength " +
+    p.strength + "/100, Depth " + p.depth + "/6}\n}";
+}
+function statusBarHTML(p) {
+  if (p.publicLabel)
+    return '<div class="mono-status"><strong>' +
+      escHTML(p.publicLabel) + '</strong><br>' +
+      'Human review: unreviewed · No journal publication · ' +
+      'Clay status: Active · GRH scope: Dirichlet ' +
+      'L-functions only.</div>';
+  var basis = p.formal && p.formal.basis ===
+      "community_certification"
+    ? "Community-certified Lean formalisation"
+    : "Locally Lean-checked formalisation";
+  return '<div class="mono-status"><strong>' +
+    (p.gate === "UNDER_CHALLENGE" ? "UNDER CHALLENGE"
+      : "ESTABLISHED") + '</strong> · ' + basis +
+    ' · Human review: ' + escHTML(p.humanReview || "unreviewed") +
+    ' · Evidence ' + p.depth + '/6 · Strength ' +
+    p.strength + '/100.</div>';
+}
 function detailHTML(p, state) {
   var backLabel = detailOrigin === 'graph' ? '← Back to Graph'
     : (detailOrigin === 'journey' ? '← Back to Proof Journey'
@@ -892,50 +917,90 @@ function detailHTML(p, state) {
     ? '<h3 class="block">Try it — interactive check</h3>' +
       '<div class="widget" id="widget-' + p.widget + '"></div>'
     : '';
-  return '<button class="back-link" id="back-btn">' + backLabel + '</button>' +
-    '<div class="sheet-head">' +
-    '<p class="field" style="font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--teal)">' +
-    p.mnId + ' · ' + escHTML(p.field) + ' · Proof Journey Level ' +
-    p.level + ' · Evidence ' + p.strength + '/100</p>' +
-    '<h2>' + escHTML(p.title) + '</h2>' +
-    '<p class="trust-row">' + trustPillHTML(p) + evPipsHTML(p) + '</p>' +
-    '<div class="badges">' + badgeHTML(p) + '</div>' +
-    '<p class="cite-row"><button class="copy-btn" ' +
-    'data-copy-citation="' + p.id + '">Copy citation</button> ' +
-    '<button class="copy-btn sheet-expand" data-sheet-expand ' +
-    'aria-pressed="false">Expand to full page</button></p></div>' +
-    '<div class="sym-pop" hidden></div>' +
-    '<section class="sheet-bigidea"><h3 class="block">The Big Idea</h3>' +
-    plainHTML(p) + '</section>' +
+  var axioms = p.formal
+    ? (p.formal.axioms.length ? p.formal.axioms.join(", ")
+       : "none (zero-axiom)") : "—";
+  var rail = '<aside class="mono-rail"><h4>Quick facts</h4>' +
+    '<dl><dt>Record</dt><dd>' + p.mnId + '</dd>' +
+    '<dt>Field</dt><dd>' + escHTML(p.field) + '</dd>' +
+    '<dt>Evidence</dt><dd>' + p.depth + '/6 · ' +
+    p.strength + '/100</dd>' +
+    '<dt>Axioms</dt><dd>' + escHTML(axioms) + '</dd>' +
+    '<dt>Human review</dt><dd>' +
+    escHTML(p.humanReview || "unreviewed") + '</dd></dl>' +
+    '<h4>Actions</h4>' +
+    (p.formal ? '<p><a href="' + p.formal.githubUrl +
+      '" target="_blank" rel="noopener">View in Lean ' +
+      '(pinned source)</a></p>' +
+      '<button class="copy-btn" data-copy-src="' + p.id +
+      '">Copy Lean</button>' : '') +
+    '<button class="copy-btn" data-copy-citation="' + p.id +
+    '">Copy citation</button>' +
+    '<button class="copy-btn" data-copy-bibtex="' + p.id +
+    '">Copy BibTeX</button>' +
+    '<button class="copy-btn" data-print>Print paper</button>' +
+    '<button class="copy-btn" data-contribute="challenge" ' +
+    'data-target="' + p.mnId + '">Challenge this record</button>' +
     watchHTML(p) +
-    '<section class="sheet-depth"><h3 class="block">Proof Journey — Levels 0–4 (five levels)</h3>' +
-    journeyHTML(p, state) + '</section>' +
-    '<h3 class="block">Common mistake</h3><div class="callout">' +
-    p.mistakes + '</div>' + widget +
-    '<details class="sheet-card" id="sheet-constellation" open>' +
-    '<summary>Where It Fits — Local Constellation</summary>' +
-    constellationHTML(p) + ancestryHTML(p) + '</details>' +
-    '<details class="sheet-card" id="sheet-evidence">' +
-    '<summary>Evidence Trail — six layers, never merged</summary>' +
-    evidenceTrailHTML(p) +
-    '<h3 class="block">Computational verification (L5)</h3>' +
-    computationHTML(p) + '</details>' +
-    '<details class="sheet-card"><summary>Formal statement &amp; Lean</summary>' +
-    formalHTML(p) + '</details>' +
-    '<details class="sheet-card"><summary>Other Ways to Prove It</summary>' +
-    '<div class="prose" style="max-width:760px"><p>There is no single “official” route to a theorem. Each alternative below keeps its <strong>own</strong> ancestry and its <strong>own</strong> evidence, so you can compare the different roads to the same truth.</p></div>' +
-    alts + '</details>' +
-    '<details class="sheet-card"><summary>AI contribution — three different things, scored separately</summary>' +
-    '<div class="grid-2"><div class="prose">' +
-    '<p><strong>AI discovery</strong> (genuinely helping establish a previously unknown result):<br>' +
+    '<h4>On this page</h4><p>' +
+    '<a href="#sec-statement">§1 Statement</a><br>' +
+    '<a href="#sec-proof">§2 Proof</a><br>' +
+    '<a href="#sec-formal">§3 Formal verification</a><br>' +
+    '<a href="#sec-evidence">§4 Evidence ledger</a><br>' +
+    '<a href="#sec-deps">§5 Dependencies</a><br>' +
+    '<a href="#sec-sources">§6 History &amp; sources</a></p>' +
+    '</aside>';
+  return '<button class="back-link" id="back-btn">' + backLabel + '</button>' +
+    '<p class="mono-crumb">Archive / ' + escHTML(p.field) +
+    ' / ' + p.mnId + '</p>' +
+    '<div class="sheet-head"><h2>' + escHTML(p.title) + '</h2>' +
+    '<p class="field">' + escHTML(p.author) + ' · ' +
+    escHTML(p.when) + '</p>' +
+    '<p class="trust-row">' + trustPillHTML(p) + evPipsHTML(p) + '</p>' +
+    '<div class="badges">' + badgeHTML(p) + '</div></div>' +
+    statusBarHTML(p) +
+    '<div class="sym-pop" hidden></div>' +
+    '<div class="mono-grid"><div class="mono-main">' +
+    '<section class="mono-sec" id="sec-statement">' +
+    '<h3>§1. Statement</h3>' +
+    '<div class="mono-stmtbox">' + p.statement + '</div></section>' +
+    '<section class="mono-sec sheet-bigidea" id="sec-proof">' +
+    '<h3>§2. Proof</h3><h4 class="sub-block">The Big Idea</h4>' +
+    '<div class="prose"><p>' + escHTML(p.plain) + '</p></div>' +
+    (typeof figureHTML === "function" ? figureHTML(p) : '') +
+    '<div class="sheet-depth">' +
+    '<h4 class="sub-block">Structured proof — Levels 0–4 (five levels)</h4>' +
+    journeyHTML(p, state) + '</div>' +
+    '<h4 class="sub-block">Common mistake</h4>' +
+    '<div class="callout">' + p.mistakes + '</div>' + widget +
+    '<details class="sheet-card"><summary>Compare routes — ' +
+    'other ways to prove it</summary>' + alts + '</details>' +
+    '</section>' +
+    '<section class="mono-sec" id="sec-formal">' +
+    '<h3>§3. Formal verification &amp; boundary</h3>' +
+    formalHTML(p) + '</section>' +
+    '<section class="mono-sec" id="sec-evidence">' +
+    '<h3>§4. Six-layer evidence ledger</h3>' +
+    '<div id="sheet-evidence">' + evidenceTrailHTML(p) +
+    '<h4 class="sub-block">Computational verification (L5)</h4>' +
+    computationHTML(p) + '</div>' +
+    '<details class="sheet-card"><summary>AI contribution — ' +
+    'three different things, scored separately</summary>' +
+    '<div class="prose"><p><strong>AI discovery:</strong> ' +
     escHTML(p.aiDetail.discovery) + '</p>' +
-    '<p><strong>AI formalisation</strong> (translating an existing result into a formal system):<br>' +
+    '<p><strong>AI formalisation:</strong> ' +
     escHTML(p.aiDetail.formalisation) + '</p>' +
-    '<p><strong>AI verification</strong> (independently checking an existing result):<br>' +
-    escHTML(p.aiDetail.verification) + '</p></div>' +
-    '<div class="prose"><p>These are fundamentally different achievements. A tick in one column says nothing about the others — which is exactly why MATHNET refuses to roll them into a single “AI involved” label.</p></div></div></details>' +
-    '<details class="sheet-card"><summary>History, Sources &amp; Cite</summary>' +
-    historyHTML(p) + '</details>';
+    '<p><strong>AI verification:</strong> ' +
+    escHTML(p.aiDetail.verification) + '</p></div></details>' +
+    '</section>' +
+    '<section class="mono-sec" id="sec-deps">' +
+    '<h3>§5. Dependencies</h3>' +
+    '<div id="sheet-constellation">' + constellationHTML(p) +
+    ancestryHTML(p) + '</div></section>' +
+    '<section class="mono-sec" id="sec-sources">' +
+    '<h3>§6. Historical notes &amp; sources</h3>' +
+    historyHTML(p) + '</section>' +
+    '</div>' + rail + '</div>';
 }
 
 /* ---------- state + wiring ---------- */
@@ -1000,6 +1065,14 @@ function wireCommon(container, p) {
     b.addEventListener('click', function () {
       copyText(p.formal.leanSource, b);
     });
+  });
+  container.querySelectorAll('[data-copy-bibtex]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      copyText(bibtexText(p), b);
+    });
+  });
+  container.querySelectorAll('[data-print]').forEach(function (b) {
+    b.addEventListener('click', function () { if (window.print) window.print(); });
   });
   container.querySelectorAll('[data-copy-citation]').forEach(function (b) {
     b.addEventListener('click', function () {

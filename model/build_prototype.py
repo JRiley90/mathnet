@@ -161,7 +161,7 @@ _REPO_TEMPLATE = (_HERE.parent / "cycle24-work" / "base-template"
                   / "mathnet-mathematical-intelligence-network.html")
 TEMPLATE = str(_REPO_TEMPLATE.resolve()) if _REPO_TEMPLATE.exists() else str(
     (_HERE / "../../../your_files/mathnet-mathematical-intelligence-network/mathnet-mathematical-intelligence-network.html").resolve())
-OUT = "generated-prototype-v29b.html"
+OUT = "generated-prototype-v30.html"
 
 m = json.load(open(MODEL))
 html = open(TEMPLATE).read()
@@ -933,6 +933,12 @@ def proof_js(t):
         "compCheck": _comp_js, "vrfHistory": _vrf_hist,
         "sources": _sources_js, "widget": _widget,
         "formalAlt": _formal_alt,
+        "humanReview": t["human_review_status"],
+        "publicLabel": (
+            "FORMALLY VERIFIED \u2014 INDEPENDENT MACHINE "
+            "CHECKING PASSED \u2014 HUMAN MATHEMATICAL "
+            "REVIEW ONGOING"
+            if t["legacy_id"] == "riemann-hypothesis" else ""),
     }
     return "  " + json.dumps(obj, ensure_ascii=False, separators=(",", ":")) + ","
 
@@ -2828,7 +2834,7 @@ patch_once(
     '  </div>\n</nav>',
     '    <button class="tab" role="tab" aria-selected="false" data-view="lean">Lean Verification Centre</button>\n'
     '    <button class="tab" role="tab" aria-selected="false" data-view="lab">Research Lab (Unrefereed)</button>\n'
-    '    <button class="tab" role="tab" aria-selected="false" data-view="ai">AI/SI Breakthroughs</button>\n'
+    '    <button class="tab" role="tab" aria-selected="false" data-view="ai">Briefings</button>\n'
     '  </div>\n'
     + _status_bar + '\n</nav>',
     "C19I-NAV-STATUS")
@@ -3329,9 +3335,7 @@ patch_once('<meta name="color-scheme" content="dark" />',
            '<meta name="color-scheme" content="dark light" />\n'
            '<script>(function(){try{var t=localStorage.getItem('
            '"mathnet-theme");if(t!=="light"&&t!=="dark"){'
-           't=(window.matchMedia&&window.matchMedia('
-           '"(prefers-color-scheme: light)").matches)?"light":'
-           '"dark";}document.documentElement.setAttribute('
+           't="light";}document.documentElement.setAttribute('
            '"data-theme",t);}catch(e){}})();</script>',
            "C20-THEME-INIT")
 # RSI-14 build marker (Gemini N1 hardening, Fix A1 round,
@@ -3346,6 +3350,7 @@ _BUILD_INPUTS = (
     "graph_v2.js", "graph_wiring.js", "cycle20.css",
     "boot_v28.js", "u1_shell.js", "prefs_v28.js", "detail_v20.js",
     "u2_shell.js", "u2.css", "proof-videos.json", "obs.js",
+    "mono.css", "mono.js", "figures.json",
     "widgets.js", "query_engine.js", "query_ui.js",
     "layout-cache.json", "research-preprints.json",
     "ai-breakthroughs.json", "evidence_layers.py",
@@ -3355,7 +3360,7 @@ _build_sha = hashlib.sha256()
 for _bi in _BUILD_INPUTS:
     _build_sha.update(_bi.encode("utf-8"))
     _build_sha.update((_HERE / _bi).read_bytes())
-_BUILD_MARKER = "v29b-" + _build_sha.hexdigest()[:12]
+_BUILD_MARKER = "v30-" + _build_sha.hexdigest()[:12]
 patch_once('<meta name="color-scheme" content="dark light" />',
            '<meta name="color-scheme" content="dark light" />\n'
            f'<meta name="mathnet-build" '
@@ -3792,9 +3797,9 @@ patch_once("#view=(universe|explore|journey|lean|lab|ai)",
            "C20-HASH-CONTRIBUTE")
 # Nav tab (anchor: the AI tab button added in Cycle 19):
 patch_once('<button class="tab" role="tab" aria-selected="false" '
-           'data-view="ai">AI/SI Breakthroughs</button>',
+           'data-view="ai">Briefings</button>',
            '<button class="tab" role="tab" aria-selected="false" '
-           'data-view="ai">AI/SI Breakthroughs</button>\n'
+           'data-view="ai">Briefings</button>\n'
            '    <button class="tab" role="tab" '
            'aria-selected="false" data-view="contribute">'
            'Contribute</button>',
@@ -4401,13 +4406,14 @@ _trust_detail = (
     'inspectable evidence trail. Proposed frameworks stay '
     'proposed until they earn the right to glow.</p>')
 _more_items_desktop = (
+    '<button class="more-item" data-view="explore">Browse</button>'
     '<button class="more-item" data-view="journey">Proof Journeys</button>'
     '<button class="more-item" data-action="ask">Ask MATHNET</button>'
-    '<button class="more-item" data-view="lean">Lean Centre</button>'
+    '<button class="more-item" data-view="lean">Verification</button>'
     '<button class="more-item" data-view="lab">Research Lab'
     '<span class="unref-badge">Unrefereed</span></button>'
-    '<button class="more-item" data-view="ai">AI/SI Breakthroughs</button>'
-    '<button class="more-item" data-view="contribute">Contribute</button>')
+    '<button class="more-item" data-view="ai">Briefings</button>'
+    '<button class="more-item" data-view="contribute">Submit a proof</button>')
 _more_items_phone = (
     _more_items_desktop +
     '<button class="more-item" data-action="reset">'
@@ -4415,15 +4421,16 @@ _more_items_phone = (
 _u1_chrome = (
     '<header class="top">\n'
     '  <div class="rail"><div class="rail-inner">'
-    '<div class="rail-brand"><span class="banzai-avatar" role="img" '
-    'aria-label="Banzai, the MATHNET mascot"></span><div>'
+    '<div class="rail-brand"><div>'
     '<h1 class="title">MATHNET</h1>'
     '<p class="subtitle">The Mathematical Intelligence Network</p>'
     '</div></div>'
     '<nav class="rail-nav" aria-label="Main">'
     '<button class="nav-btn" data-view="universe" aria-selected="true" '
-    'aria-current="page">Universe</button>'
-    '<button class="nav-btn" data-view="explore" aria-selected="false">Browse</button>'
+    'aria-current="page">Archive</button>'
+    '<button class="nav-btn" data-view="lean" aria-selected="false">Verification</button>'
+    '<button class="nav-btn" data-view="lab" aria-selected="false">Research Lab</button>'
+    '<button class="nav-btn" data-view="ai" aria-selected="false">Briefings</button>'
     '<button class="nav-btn" data-view="learn" aria-selected="false">Learn</button>'
     '<button class="nav-btn" id="more-btn" aria-haspopup="true" '
     'aria-expanded="false">More ▾</button>'
@@ -4448,7 +4455,7 @@ _u1_chrome = (
     + _more_items_desktop + '</div>\n'
     '<nav class="bottom-bar" aria-label="Main">'
     '<button class="nav-btn" data-view="universe" aria-selected="true" '
-    'aria-current="page">Universe</button>'
+    'aria-current="page">Archive</button>'
     '<button class="nav-btn" data-view="explore" aria-selected="false">Browse</button>'
     '<button class="nav-btn" data-view="learn" aria-selected="false">Learn</button>'
     '<button class="nav-btn" id="more-btn-mobile" aria-haspopup="true" '
@@ -4489,7 +4496,7 @@ patch_once(
     f'    <p class="footer-build">Build: {_BUILD_MARKER}</p>\n'
     '  </footer>',
     "U1-FOOTER-BUILD")
-patch_once("← Back to Explore", "← Back to Browse",
+patch_once("← Back to Explore", "← Back to Archive",
            "U1-BACK-LABEL")
 
 # U1 router: showView mounts lazy views, syncs the new
@@ -5009,26 +5016,113 @@ _pills = (
     'Knock out Bézout — what falls?</button>'
     '<button class="obs-pill" data-obs-proof="riemann-hypothesis">'
     'The biggest landmark: Riemann</button>')
-_mirror = ""  # built at runtime by obs.js from the island
+# ---- Monograph Phase 1 (v30): Archive catalogue ----
+# Observatory retired as front door (Jake 13 Dec 19:17).
+# Catalogue rows are server-rendered from the model;
+# counters model-derived; graph remains below as the
+# subordinate Dependency Graph.
+_mono_css = (_HERE / "mono.css").read_text(encoding="utf-8")
+patch_once("</style>", _mono_css + "\n</style>", "MONO-CSS")
+_proof_thm = {pr["id"]: pr["theorem_id"] for pr in m["proofs"]}
+_formal_by_thm = {}
+for _f in m["formal_proofs"]:
+    _tid = _proof_thm.get(_f["proof_id"])
+    if _tid and _tid not in _formal_by_thm:
+        _formal_by_thm[_tid] = _f
+_community = {"riemann-hypothesis", "fermat-last-theorem",
+              "poincare-conjecture-3d"}
+_rows = []
+for _t in m["theorems"]:
+    _st = _STATS[_t["id"]]
+    _basis = ("community" if _t["legacy_id"] in _community
+              else "local")
+    _blabel = ("Community certified" if _basis == "community"
+               else "Local Lean verified")
+    _decl = _formal_by_thm.get(_t["id"], {}).get(
+        "mathlib_declaration", "")
+    _stmt = _t["informal_statement"].split(". ")[0]
+    if len(_stmt) > 140:
+        _stmt = _stmt[:137].rsplit(" ", 1)[0] + "…"
+    _search = _esc((_t["id"] + " " + _t["title"] + " " +
+                    _t["field"] + " " + _decl).lower())
+    _rows.append(
+        f'<tr data-cat-row data-id="{_t["id"]}" '
+        f'data-legacy="{_t["legacy_id"]}" '
+        f'data-field="{_esc(_t["field"])}" '
+        f'data-basis="{_basis}" '
+        f'data-strength="{_st["strength"]}" '
+        f'data-depth="{_st["depth"]}" '
+        f'data-search="{_search}">'
+        f'<td class="mono-id">{_t["id"]}</td>'
+        f'<td><button class="mono-title" data-cat-open>'
+        f'{_esc(_t["title"])}</button>'
+        f'<div class="mono-stmt">{_esc(_stmt)}</div></td>'
+        f'<td>{_esc(_t["field"])}</td>'
+        f'<td class="mono-basis"><span class="mono-badge '
+        f'{_basis}">{_blabel}</span>'
+        f'<div class="mono-decl">{_esc(_decl)}</div></td>'
+        f'<td class="mono-ev">{_st["depth"]}/6 · '
+        f'{_st["strength"]}/100</td></tr>')
+_fields = sorted({t["field"] for t in m["theorems"]})
+_field_opts = "".join(
+    f'<option value="{_esc(f)}">{_esc(f)}</option>'
+    for f in _fields)
 _obs_html = (
-    '<div class="obs-wrap" id="obs-wrap">'
-    '<h2 class="section obs-h">The Celestial Observatory</h2>'
-    '<canvas id="obs-canvas" aria-label="Star map of 42 '
-    'proven theorems in 5 constellations"></canvas>'
-    '<button class="obs-fullmap" data-fullmap-btn '
-    'aria-label="Open the analytical Full Map">Full Map</button>'
-    '<div class="obs-crumb-row"><span id="obs-crumb">'
-    'Cosmos — all 42 proven</span>'
-    '<button class="obs-back" id="obs-back">All constellations'
-    '</button></div>'
-    '<div class="obs-dock" id="obs-dock">'
-    '<button class="obs-hook" id="obs-dock-toggle" '
-    'aria-expanded="false">Every star is a proof that '
-    'survived checking. Tap one.</button>'
-    f'<div class="obs-pills">{_pills}</div>'
-    f'<div class="obs-chips">{_chips}</div></div>'
-    f'<div class="obs-mirror" aria-label="All 42 proofs">'
-    f'{_mirror}</div></div>\n')
+    '<div class="mono-mast"><h2>Archive of Established '
+    'Theorems</h2>'
+    '<p class="mono-scope">A verified archive of '
+    'machine-checked mathematical theorems.</p>'
+    '<p class="mono-manifesto">We do not host conjectures. '
+    'We do not host open problems. Every record here has a '
+    'complete, inspectable evidence trail.</p>'
+    '<div class="mono-ledger">'
+    f'<span><b>{_EST_COUNT}</b> Established</span>'
+    '<span><b>0</b> Conjectures</span>'
+    '<span>Lean 4.36.0 · Mathlib fc4f59e</span>'
+    f'<span>Mean depth <b>{_MEAN_DEPTH:.1f}/6</b></span>'
+    f'<span>Mean strength <b>{_MEAN_STRENGTH}/100</b></span>'
+    f'<span>Last check <b>{_last_vrf_s}</b></span></div></div>'
+    '<div class="mono-facets">'
+    '<label>Search<input type="search" id="cat-q" '
+    'placeholder="Theorem, ID, Lean declaration"></label>'
+    '<label>Field<select id="cat-field">'
+    '<option value="">All fields</option>' + _field_opts +
+    '</select></label>'
+    '<label>Formal basis<select id="cat-basis">'
+    '<option value="">All bases</option>'
+    '<option value="local">Local Lean verified</option>'
+    '<option value="community">Community certified</option>'
+    '</select></label>'
+    '<label>Sort<select id="cat-sort">'
+    '<option value="id">Record ID</option>'
+    '<option value="field">Field</option>'
+    '<option value="depth">Evidence depth</option>'
+    '<option value="strength">Evidence strength</option>'
+    '</select></label>'
+    '<span class="mono-count" id="cat-count"></span></div>'
+    '<table class="mono-cat"><thead><tr><th>Record</th>'
+    '<th>Theorem</th><th>Field</th><th>Formal basis</th>'
+    '<th>Evidence</th></tr></thead>'
+    '<tbody id="cat-body">' + "".join(_rows) +
+    '</tbody></table>'
+    '<div class="mono-strip"><h3>Watch &amp; Read</h3>'
+    '<div class="mono-cards">'
+    '<div class="mono-card"><h4>Proof videos</h4>'
+    '<p>Short proof explainers on YouTube. Every video '
+    'points back to the record here — inspect the Lean '
+    'declaration, axioms and sources yourself.</p>'
+    '<a href="https://www.youtube.com/@JHER90" '
+    'target="_blank" rel="noopener">@JHER90 on YouTube</a></div>'
+    '<div class="mono-card"><h4>Proof threads</h4>'
+    '<p>Readable worked proofs on X, mirrored with the '
+    'videos and grounded in these records.</p>'
+    '<a href="https://x.com/SI1ngularity" target="_blank" '
+    'rel="noopener">@SI1ngularity on X</a></div>'
+    '<div class="mono-card"><h4>Guided reading paths</h4>'
+    '<p>Road to √2 · Peano to the Fundamental Theorem of '
+    'Arithmetic · Building the Real Numbers.</p>'
+    '<button data-view="journey">Open reading paths</button>'
+    '</div></div></div>')
 patch_once(
     '<h2 class="section">Mathematical Universe</h2>\n'
     '    <p class="section-sub">Each glowing cyan node is an '
@@ -5038,16 +5132,39 @@ patch_once(
     'is decorative. Drag to move around, use the buttons to '
     'zoom, and tap a node to inspect it.</p>',
     _obs_html +
-    '<h3 class="block fullmap-head">Full Map — analytical '
-    'view</h3>',
-    "U2-OBSERVATORY")
-patch_once("</main>", _obs_island + "</main>", "U2-OBS-ISLAND")
-_obs_js = (_HERE / "obs.js").read_text(encoding="utf-8")
+    '<h3 class="block fullmap-head">Dependency Graph — '
+    'analytical view</h3>'
+    '<p class="section-sub">The recorded dependency web '
+    'between established results. A structural tool, '
+    'subordinate to the catalogue above.</p>',
+    "MONO-ARCHIVE")
+_figures = json.loads(
+    (_HERE / "figures.json").read_text(encoding="utf-8"))
+for _fig in _figures:
+    assert _fig["theorem_legacy_id"] in _by_legacy, \
+        "MONO-FIGURE: unknown theorem"
+    assert _fig["caption"].startswith("Figure 1."), \
+        "MONO-FIGURE: caption must start Figure 1."
+    assert _fig["alt_text"].strip(), "MONO-FIGURE: alt missing"
+    assert _fig["provenance_type"] in (
+        "deterministic-svg", "illustrative"), \
+        "MONO-FIGURE: bad provenance_type"
+    assert _fig["verified_by"].strip(), \
+        "MONO-FIGURE: verified_by missing"
+    if _fig["provenance_type"] == "deterministic-svg":
+        assert "<svg" in _fig["svg"] and "data:image" not in \
+            _fig["svg"], "MONO-FIGURE: exact figure must be SVG"
+_mono_js = (_HERE / "mono.js").read_text(encoding="utf-8")
 patch_once(
     "/* MATHNET deterministic boot",
-    _obs_js + "\n/* MATHNET deterministic boot",
-    "U2-OBS-JS")
-print("U2 observatory stars:", len(_stars))
+    "var FIGURES = " + json.dumps(
+        _figures, ensure_ascii=False,
+        separators=(",", ":")) + ";\n" + _mono_js +
+    "\n/* MATHNET deterministic boot",
+    "MONO-JS")
+print("Monograph catalogue rows:", len(_rows),
+      "figures:", len(_figures))
+
 
 # Desktop rail gains the visible Full Map item (Q1: the
 # button was deferred to U2; #view=map wired in U1).
@@ -5055,14 +5172,13 @@ patch_once(
     '<button class="nav-btn" data-view="learn" aria-selected="false">Learn</button>'
     '<button class="nav-btn" id="more-btn"',
     '<button class="nav-btn" data-view="learn" aria-selected="false">Learn</button>'
-    '<button class="nav-btn" data-fullmap-btn>Full Map</button>'
     '<button class="nav-btn" id="more-btn"',
     "U2-RAIL-FULLMAP")
 _more_journey = '<button class="more-item" data-view="journey">Proof Journeys</button>'
 assert html.count(_more_journey) == 2, "U2-MORE-FULLMAP: expected 2 More menus"
 html = html.replace(
     _more_journey,
-    '<button class="more-item" data-fullmap-btn>Full Map</button>'
+    '<button class="more-item" data-fullmap-btn>Dependency Graph</button>'
     + _more_journey)
 
 # Symbol Decoder data: glossary entries whose key (or

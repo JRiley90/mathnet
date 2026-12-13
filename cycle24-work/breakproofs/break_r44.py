@@ -115,6 +115,17 @@ HTML_MUTATIONS = [
      lambda h: h.replace('id="obs-canvas"', 'id="obs-canvas-x"', 1)),
     ("R44-4", "R44", "dock sheet removed",
      lambda h: h.replace('id="obs-dock"', 'id="obs-dock-x"', 1)),
+    # Live-check fix 13 Dec sabotage cases:
+    ("R44-5", "R44", "falsy-focus bug reintroduced (blank constellation 0)",
+     lambda h: h.replace(
+         "focus=(c===undefined||c===null)?null:c",
+         "focus=c||null", 1)),
+    ("R44-6", "R44", "label edge clamp removed (clipping)",
+     lambda h: h.replace("W-w/2-4*dpr", "W", 1)),
+    ("R44-7", "R44", "trust-strip absolute overlay restored",
+     lambda h: h.replace(
+         ".trust-strip{position:static",
+         ".trust-strip{position:absolute", 1)),
 ]
 
 LOG_PATH = Path(sys.argv[sys.argv.index("--log") + 1]) \
