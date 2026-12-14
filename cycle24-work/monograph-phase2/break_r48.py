@@ -2,7 +2,7 @@
 """R48 sabotage proofs: mutate shipped HTML, suite must FAIL R48."""
 import re, subprocess, sys, pathlib
 HERE = pathlib.Path(__file__).resolve().parent
-HTML = HERE.parent.parent / "model" / "generated-prototype-v31.html"
+HTML = HERE.parent.parent / "model" / "generated-prototype-v32.html"
 src = HTML.read_text(encoding="utf-8")
 CASES = [
     ("light-default-key-removed",
@@ -29,7 +29,11 @@ CASES = [
 ]
 fails = 0
 only = sys.argv[1] if len(sys.argv) > 1 else None
-for name, mut in [c for c in CASES if not only or c[0] == only]:
+selected = [c for c in CASES if not only or c[0] == only]
+if not selected:
+    print(f"R48 break-proofs: 0/0 caught (unknown case {only!r})")
+    sys.exit(2)
+for name, mut in selected:
     mutated = mut(src)
     assert mutated != src, name
     tmp = HERE / f"break-{name}.html"
@@ -41,5 +45,5 @@ for name, mut in [c for c in CASES if not only or c[0] == only]:
     print(f"{name}: {'CAUGHT' if caught else 'MISSED'}")
     tmp.unlink()
     fails += 0 if caught else 1
-print(f"R48 break-proofs: {len(CASES)-fails}/{len(CASES)} caught")
+print(f"R48 break-proofs: {len(selected)-fails}/{len(selected)} caught")
 sys.exit(1 if fails else 0)

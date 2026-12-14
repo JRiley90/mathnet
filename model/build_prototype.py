@@ -161,7 +161,7 @@ _REPO_TEMPLATE = (_HERE.parent / "cycle24-work" / "base-template"
                   / "mathnet-mathematical-intelligence-network.html")
 TEMPLATE = str(_REPO_TEMPLATE.resolve()) if _REPO_TEMPLATE.exists() else str(
     (_HERE / "../../../your_files/mathnet-mathematical-intelligence-network/mathnet-mathematical-intelligence-network.html").resolve())
-OUT = "generated-prototype-v31.html"
+OUT = "generated-prototype-v32.html"
 
 m = json.load(open(MODEL))
 html = open(TEMPLATE).read()
@@ -3361,7 +3361,7 @@ _build_sha = hashlib.sha256()
 for _bi in _BUILD_INPUTS:
     _build_sha.update(_bi.encode("utf-8"))
     _build_sha.update((_HERE / _bi).read_bytes())
-_BUILD_MARKER = "v31-" + _build_sha.hexdigest()[:12]
+_BUILD_MARKER = "v32-" + _build_sha.hexdigest()[:12]
 patch_once('<meta name="color-scheme" content="dark light" />',
            '<meta name="color-scheme" content="dark light" />\n'
            f'<meta name="mathnet-build" '
@@ -4796,6 +4796,49 @@ patch_once('<h2 class="section">Research Lab (Unrefereed)</h2>',
     'count</span></div></div>'
     '<h2 class="section">Research Lab (Unrefereed)</h2>',
     "MONO2-LAB-MAST")
+
+# ---- Monograph Phase 3 (v32): Briefings + Learn restyle.
+# Mastheads + model/data-derived ledger strips; entry and
+# guide content unchanged (R18/R28c still guard it). Banzai
+# out of masthead chrome; per-entry Banzai lines are R18
+# content and stay. Patched here, before U1 island
+# extraction, so both islands carry the mastheads.
+_ai_years = [e["year"] for e in _ai]
+patch_once(
+    '<div class="ai-head"><span class="banzai-avatar" role="img" '
+    'aria-label="Banzai, the MATHNET mascot"></span>'
+    '<h2 class="section">AI/SI Breakthroughs</h2></div>',
+    '<div class="mono-mast mono-mast-sub"><h2>Briefings</h2>'
+    '<p class="mono-scope">AI/SI Breakthroughs: documented '
+    'milestones in artificial intelligence, each with a primary '
+    'source and an independent corroborating source. Historical '
+    'record, not proofs — nothing here enters the Established '
+    'collection.</p>'
+    '<div class="mono-ledger">'
+    f'<span><b>{len(_ai)}</b> documented milestones</span>'
+    f'<span>{min(_ai_years)}–{max(_ai_years)}</span>'
+    '<span>Primary + corroborating source per entry</span>'
+    '<span>Not proofs</span></div></div>'
+    '<h2 class="section">AI/SI Breakthroughs</h2>',
+    "MONO3-BRIEFINGS-MAST")
+patch_once(
+    '<h2 class="block">Learn — The Beginner’s Guide '
+    'to MATHNET &amp; Proofs</h2>',
+    '<div class="mono-mast mono-mast-sub"><h2>Learn</h2>'
+    '<p class="mono-scope">The Beginner’s Guide to MATHNET '
+    '&amp; Proofs: how to use the archive, how to read '
+    'mathematical statements and symbols, and how to build '
+    'proofs yourself.</p>'
+    '<div class="mono-ledger">'
+    '<span><b>3</b> parts</span>'
+    f'<span><b>{len(_lg.GLOSSARY)}</b> glossary entries</span>'
+    f'<span><b>{_EST_COUNT}</b> Established theorems linked</span>'
+    f'<span><b>{len(m["guided_paths"])}</b> guided paths</span>'
+    '</div></div>'
+    '<h2 class="block">Learn — The Beginner’s Guide '
+    'to MATHNET &amp; Proofs</h2>',
+    "MONO3-LEARN-MAST")
+
 # U1 islands: extract each secondary view's inner HTML
 # into an inert JSON island; the shipped section stays
 # empty until first mount (boot asserts this).

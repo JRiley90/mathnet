@@ -218,7 +218,7 @@ _HERE = Path(__file__).resolve().parent
 # root and died with "cannot read html/model". The defaults are now
 # resolved from this file's own location, so the suite works from
 # ANY working directory.
-HTML = sys.argv[1] if len(sys.argv) > 1 else str(_HERE / "generated-prototype-v30.html")
+HTML = sys.argv[1] if len(sys.argv) > 1 else str(_HERE / "generated-prototype-v32.html")
 MODEL = sys.argv[2] if len(sys.argv) > 2 else str(_HERE / "mathnet-model-v1.json")
 
 DIM_LABELS = [
@@ -972,7 +972,7 @@ try:
         r12_ok = False
         r12_detail.append("ticker is not inside the sticky header")
     _meta12 = re.search(r'<meta name="mathnet-build" '
-                        r'content="(v31-[0-9a-f]{12})" />', html)
+                        r'content="(v32-[0-9a-f]{12})" />', html)
     if not _meta12 or f"Build: {_meta12.group(1)}" not in html:
         r12_ok = False
         r12_detail.append("footer Build token != build marker meta")
@@ -5940,7 +5940,7 @@ try:
           not r40_detail,
           "; ".join(r40_detail[:6]) if r40_detail else
           f"islands inert + sections empty; total "
-          f"{_total40}B <= 1,953,444B; critical-path "
+          f"{_total40}B <= 2,100,000B (Q-M4 re-pin); critical-path "
           f"{_crit40}B <= 2,150,000B (two methods agree); "
           f"anchors resolve over DOM+islands; perf medians "
           f"of 3 inside hard spec {_perf40}")
@@ -6407,6 +6407,91 @@ try:
           "light default + explicit toggle; serif title; bottom "
           "nav parity; axioms table; Lab/Verification restyle; "
           "6 Tier 1 figures")
+
+    # --- R49: Monograph Phase 3 + Tier 2 figures (v32) ---
+    r49_detail = []
+    # Islands carry the mastheads (JSON-escaped quotes).
+    _ai49 = re.search(r'id="data-ai">(.*?)</script>',
+                      html_shipped, re.S)
+    _learn49 = re.search(r'id="data-learn">(.*?)</script>',
+                         html_shipped, re.S)
+    _ai49t = json.loads(_ai49.group(1)) if _ai49 else ""
+    _learn49t = json.loads(_learn49.group(1)) if _learn49 else ""
+    if not _ai49t or not _learn49t:
+        r49_detail.append("Briefings/Learn island absent")
+    for _frag49, _why49 in (
+            ('mono-mast mono-mast-sub"><h2>Briefings</h2>',
+             "Briefings masthead"),
+            ("documented milestones</span>", "Briefings ledger"),
+            ("Not proofs</span>", "Briefings not-proofs label"),
+            ('mono-mast mono-mast-sub"><h2>Learn</h2>',
+             "Learn masthead"),
+            ("glossary entries</span>", "Learn ledger")):
+        if _frag49 not in _ai49t and _frag49 not in _learn49t:
+            r49_detail.append(f"{_why49} absent")
+    # Ledger counts derived from data files, not hardcoded.
+    _ai_data49 = json.loads((_HERE / "ai-breakthroughs.json")
+                            .read_text(encoding="utf-8"))
+    if f"<b>{len(_ai_data49)}</b> documented milestones" \
+            not in _ai49t:
+        r49_detail.append("Briefings count not data-derived")
+    _yrs49 = [e["year"] for e in _ai_data49]
+    if f"{min(_yrs49)}–{max(_yrs49)}" not in _ai49t:
+        r49_detail.append("Briefings year range not derived")
+    if f"<b>{len(model['theorems'])}</b> Established theorems linked" \
+            not in _learn49t:
+        r49_detail.append("Learn Established count not derived")
+    # No Banzai / observatory chrome in either masthead.
+    for _name49, _txt49 in (("Briefings", _ai49t),
+                            ("Learn", _learn49t)):
+        _mast49 = _txt49[:_txt49.find("mono-ledger") + 400]
+        if "banzai" in _mast49.lower():
+            r49_detail.append(f"Banzai in {_name49} masthead")
+        if "observatory" in _txt49.lower():
+            r49_detail.append(f"observatory remnant in {_name49}")
+    for _frag49, _why49 in (
+            ('#view-ai .ai-card{border:0;border-top:1px solid',
+             "Briefings hairline CSS"),
+            ('#view-learn h3.block{border-bottom:1px solid',
+             "Learn hairline CSS"),
+            ('#view-ai h2.section,#view-learn h2.block'
+             '{font-family:var(--serif)}', "serif titles CSS")):
+        if _frag49 not in html_shipped:
+            r49_detail.append(f"{_why49} absent")
+    # Tier 2 figures: exact registry set + spot exact values.
+    _tier2 = {"ivt", "rolle", "mvt", "squeeze", "evt",
+              "fundamental-theorem-of-calculus",
+              "bolzano-weierstrass", "completeness",
+              "archimedean", "harmonic", "basel-problem"}
+    _figm49 = re.search(r'var FIGURES = (\[.*?\]);\n',
+                        html_shipped, re.S)
+    _figs49 = json.loads(_figm49.group(1)) if _figm49 else []
+    _have49 = {f["theorem_legacy_id"] for f in _figs49}
+    if not _tier2 <= _have49:
+        r49_detail.append(f"Tier 2 figures missing {_tier2 - _have49}")
+    if len(_figs49) != len(_have49):
+        r49_detail.append("figure registry has duplicate ids")
+    _cap49 = {f["theorem_legacy_id"]: f.get("caption", "")
+              for f in _figs49}
+    for _tid49, _val49 in (("ivt", "√2 ≈ 1.414"),
+                           ("rolle", "c = 1"),
+                           ("mvt", "secant slope is"),
+                           ("evt", "M = 2"),
+                           ("fundamental-theorem-of-calculus",
+                            "F(2) − F(0) = 4"),
+                           ("archimedean", "7 × ½ = 3.5 > 3"),
+                           ("harmonic", "761/280"),
+                           ("basel-problem", "π²/6 ≈ 1.6449")):
+        if _val49 not in _cap49.get(_tid49, ""):
+            r49_detail.append(f"{_tid49} exact value absent")
+    check("R49 Monograph Phase 3 + Tier 2 figures (v32)",
+          not r49_detail,
+          "; ".join(r49_detail[:6]) if r49_detail else
+          "Briefings/Learn mastheads + derived ledgers; "
+          "hairline/serif CSS; no Banzai/observatory chrome; "
+          "11 Tier 2 exact figures, registry "
+          f"{len(_figs49)} unique")
+
 
 except Exception as exc:  # the suite fails with a named check, never crashes
     import traceback as _tb

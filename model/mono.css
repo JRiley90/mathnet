@@ -99,3 +99,16 @@ table.mono-ax td{padding:8px 12px}
 #view-lab .lab-ref{font-family:var(--mono);color:var(--ink-dim)}
 #view-lab .lab-tag{color:var(--amber);font-weight:600}
 #view-lab .lchip{border:1px solid var(--line);border-radius:4px;background:var(--panel2)}
+
+/* Phase 3 (v32): Briefings + Learn */
+#view-ai h2.section,#view-learn h2.block{font-family:var(--serif)}
+#view-ai h3,#view-learn h3.block,#view-learn h4.sub-block{font-family:var(--serif)}
+#view-ai .ai-card{border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;padding:22px 0;margin:0}
+#view-ai .ai-year{font-family:var(--mono);color:var(--ink-dim);letter-spacing:.14em}
+#view-ai .ai-status{border-radius:4px}
+#view-ai .ai-legend{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0}
+#view-ai .speech-bubble{border-radius:6px}
+#view-learn .learn-nav{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;margin:14px 0}
+#view-learn h3.block{border-bottom:1px solid var(--line);padding-bottom:6px;margin-top:30px}
+#view-learn table.evidence{border-collapse:collapse}
+#view-learn table.evidence td,#view-learn table.evidence th{border-bottom:1px solid var(--line-soft);padding:8px 10px;text-align:left}
