@@ -161,10 +161,12 @@ _REPO_TEMPLATE = (_HERE.parent / "cycle24-work" / "base-template"
                   / "mathnet-mathematical-intelligence-network.html")
 TEMPLATE = str(_REPO_TEMPLATE.resolve()) if _REPO_TEMPLATE.exists() else str(
     (_HERE / "../../../your_files/mathnet-mathematical-intelligence-network/mathnet-mathematical-intelligence-network.html").resolve())
-OUT = "generated-prototype-v32.html"
+OUT = "generated-prototype-v33.html"
 
 m = json.load(open(MODEL))
 html = open(TEMPLATE).read()
+# v33 blueprint: remove cyan-faint graph glow from template stage
+html = html.replace("radial-gradient(700px 380px at 55% 40%,var(--cyan-faint),transparent 65%),", "")
 
 # ---- Cycle 20: six-layer evidence model (Gemini audit Part 2(a)) ----
 if str(_HERE) not in sys.path:
@@ -1126,6 +1128,9 @@ short["euler-product"] = "Euler Product Formula"
 # Cycle 24 Inc 4: Dirichlet's full title is too wide for
 # the narrow stage (full title stays on the record).
 short["dirichlet-theorem"] = "Dirichlet's Theorem"
+# v33 Batch B narrow short forms (full titles stay on records).
+short["taylor-remainder"] = "Taylor's Theorem"
+short["exp-limit"] = "Exponential Limit"
 short_js = "var SHORT_LABEL = " + json.dumps(short, ensure_ascii=False, separators=(",", ":")) + ";"
 # SHORT_LABEL is a single line — replace that line only (a block patch to the
 # next section header would delete the whole graph-logic section).
@@ -2751,7 +2756,7 @@ else:
     _avatar_b64 = "".join(
         (_HERE / "assets" / "banzai-cutout.b64.txt").read_text(
             encoding="ascii").split())
-assert len(_lab_items) == 39, f"expected 39 lab items, got {len(_lab_items)}"
+assert len(_lab_items) == 45, f"expected 45 lab items, got {len(_lab_items)}"
 assert all(i["verification"]["human_refereed"] is False for i in _lab_items), \
     "a lab item claims human refereeing — refusing to build"
 assert len(_ai) == 14 and all(e.get("banzai_line") for e in _ai), \
@@ -2946,6 +2951,20 @@ def _lab_card(item):
                '</div>')
     out.append(f'<h4>Statement</h4><p class="lab-stmt">'
                f'{_esc(item["statement"])}</p>')
+    if item.get("figure"):
+        _f = item["figure"]
+        out.append('<figure class="mono-fig">' + _f["svg"] +
+                   '<figcaption>' + _esc(_f["caption"]) +
+                   '<span class="fig-prov">Deterministic figure — ' +
+                   _esc(_f["verified_by"]) +
+                   '</span></figcaption></figure>')
+    if item.get("figure"):
+        _f = item["figure"]
+        out.append('<figure class="mono-fig">' + _f["svg"] +
+                   '<figcaption>' + _esc(_f["caption"]) +
+                   '<span class="fig-prov">Deterministic figure — ' +
+                   _esc(_f["verified_by"]) +
+                   '</span></figcaption></figure>')
     out.append(f'<h4>How the paper proves it</h4>{_paras(item["proof_summary"])}')
     if v.get("empirical_checks"):
         out.append(f'<h4>What the paper\'s checks found</h4>'
@@ -3361,7 +3380,7 @@ _build_sha = hashlib.sha256()
 for _bi in _BUILD_INPUTS:
     _build_sha.update(_bi.encode("utf-8"))
     _build_sha.update((_HERE / _bi).read_bytes())
-_BUILD_MARKER = "v32-" + _build_sha.hexdigest()[:12]
+_BUILD_MARKER = "v33-" + _build_sha.hexdigest()[:12]
 patch_once('<meta name="color-scheme" content="dark light" />',
            '<meta name="color-scheme" content="dark light" />\n'
            f'<meta name="mathnet-build" '
@@ -4792,7 +4811,7 @@ patch_once('<h2 class="section">Research Lab (Unrefereed)</h2>',
     'sober preprint archive: checkable, labelled, never dressed '
     'as established results.</p>'
     '<div class="mono-ledger"><span class="mono-badge lab">'
-    'Unrefereed</span><span>Excluded from the 42 Established '
+    'Unrefereed</span><span>Excluded from the Established '
     'count</span></div></div>'
     '<h2 class="section">Research Lab (Unrefereed)</h2>',
     "MONO2-LAB-MAST")
@@ -4925,7 +4944,7 @@ print("U1 MOUNT_EXPECT:", _u1_expect)
 # support data + Local Constellation support +
 # Watch-the-proof slot (Q3 Option A) + Symbol Decoder
 # data. Observatory: 42 ESTABLISHED stars in 5
-# constellations (explicit partition 14/10/7/6/5,
+# constellations (explicit partition 18/14/7/6/5,
 # R46-checked), altitudes Cosmos -> Constellation
 # (depth rows) -> Star Focus (sheet), frosted dock,
 # floating Trust Pill, Full Map toggle. Coordinates
@@ -4937,11 +4956,14 @@ _OBS_MAP = {
     "Numbers & Primes": ["primes", "sqrt2", "fta",
         "euclid-lemma", "bezout", "fermat", "wilson",
         "crt", "euler", "division-algorithm", "sqrt-p",
-        "euler-product", "prime-reciprocals", "bertrand"],
+        "euler-product", "prime-reciprocals", "bertrand",
+        "quadratic-reciprocity", "sum-two-squares",
+        "four-squares", "flt-four"],
     "Infinity & Change": ["harmonic", "completeness",
         "archimedean", "bolzano-weierstrass", "ivt",
         "rolle", "mvt", "squeeze", "evt",
-        "fundamental-theorem-of-calculus"],
+        "fundamental-theorem-of-calculus", "taylor-remainder",
+        "exp-limit", "heine-cantor", "banach-fixed-point"],
     "Algebra & Patterns": ["sum", "geom-sum", "binomial",
         "am-gm", "rational-root", "pigeonhole",
         "basel-problem"],
@@ -4955,9 +4977,9 @@ _OBS_MAP = {
 _obs_flat = [x for v in _OBS_MAP.values() for x in v]
 assert sorted(_obs_flat) == sorted(
     t["legacy_id"] for t in m["theorems"]), \
-    "OBS-PARTITION: mapping is not a partition of 42"
+    "OBS-PARTITION: mapping is not a partition of 50"
 assert [len(v) for v in _OBS_MAP.values()] == \
-    [14, 10, 7, 6, 5], "OBS-PARTITION: sizes != 14/10/7/6/5"
+    [18, 14, 7, 6, 5], "OBS-PARTITION: sizes != 18/14/7/6/5"
 _by_legacy = {t["legacy_id"]: t for t in m["theorems"]}
 # foundational reach = descendant cone size (theorems)
 _dep_obs = {}

@@ -1,7 +1,7 @@
 {
   "script": "model/run_comp_checks.py",
-  "script_sha256": "9814cae76a3f2b9e98b886d866fc97381e07471a00fece9031f0ce23315c7bc0",
-  "run_utc": "2026-12-08T06:35:40Z",
+  "script_sha256": "0d315bd08c91f687af5f1990a169f3f3046e17b9c47a376505d387bfbf349223",
+  "run_utc": "2026-12-14T17:27:30Z",
   "python_version": "3.12.3",
   "results": {
     "MN-THM-000001": {
@@ -249,6 +249,54 @@
       "summary": "Counting primes exactly by sieve, π(x)·log x / x moves toward 1 as x grows: 1.1605 at 1,000, 1.1043 at 100,000, 1.0845 at 1,000,000 — the finite shadow of π(x) ~ x/log x, with θ(x)/x already within 1% of 1 at 100,000.",
       "detail": "Sieve to 10⁶; π(10⁶) = 78,498 asserted against the known constant (sieve self-check). Ratios r(x) = π(x)·log x / x (float log, labelled): r(10³) = 1.1605, r(10⁴) = 1.1320, r(10⁵) = 1.1043, r(10⁶) = 1.0845; all in (0.9, 1.20) and |r(10⁶) − 1| < |r(10³) − 1|. θ(10⁵)/10⁵ = 0.9969 ∈ (0.9, 1.01) — the θ-form shadow. Finite-range instance test of an asymptotic claim; it does not prove the limit. Controls: constant 2 (2x/log x) fails the ratio window; |r − 1| < 0.05 for all x ≥ 1000 fails at x = 1000.",
       "note": "Exact sieve counts (π(10⁶) = 78,498 asserted against the known constant) with float-log ratios labelled. The limit itself is not finitely testable; L5 verifies the finite-range convergence direction. Instance test — not a proof."
+    },
+    "MN-THM-000043": {
+      "status": "pass",
+      "summary": "Quadratic reciprocity sign law holds for every pair of distinct odd primes up to 1000, computed by Euler's criterion; the sign is −1 exactly when both are 3 mod 4.",
+      "detail": "13861 prime pairs checked exactly (pow modular exponentiation). Control: 'product always +1' fails at p = 3, q = 7 (product −1). Finite instance test — not a proof.",
+      "note": "Exact Euler-criterion sign law for all odd prime pairs ≤ 1000; always-+1 control fails at (3, 7). Finite instance test."
+    },
+    "MN-THM-000044": {
+      "status": "pass",
+      "summary": "65 = 8² + 1² = 7² + 4² and 21 has no representation; the even-exponent iff matches exhaustive search to 200.",
+      "detail": "Exact integer search n ≤ 200. Control: 'any n with a 1-mod-4 factor works' dies on 21 = 3 × 7. Finite instance test — not a proof.",
+      "note": "Exact exhaustive search n ≤ 200 against the even-exponent iff; 21 control. Finite instance test."
+    },
+    "MN-THM-000045": {
+      "status": "pass",
+      "summary": "Every n ≤ 100 is a sum of four squares by exact search; 7 = 4 + 1 + 1 + 1 already needs all four.",
+      "detail": "Exact recursive integer search. Control: 'three squares suffice' fails at n = 7. Finite instance test — not a proof.",
+      "note": "Exact search n ≤ 100; three-squares control fails at 7. Finite instance test."
+    },
+    "MN-THM-000046": {
+      "status": "pass",
+      "summary": "No a⁴ + b⁴ with a, b ≤ 100 is a perfect square (stronger not_fermat_42 form); exponent 2 works: 3² + 4² = 5².",
+      "detail": "Bounded exact search — a witness, not a proof. Control: the same search at exponent 2 finds squares. The theorem rests on descent (L1–L3).",
+      "note": "Bounded exact search a, b ≤ 100, stronger square form; exponent-2 control. Witness, not proof."
+    },
+    "MN-THM-000047": {
+      "status": "pass",
+      "summary": "Taylor at n = 6 traps e below 2.72 exactly (1957/720 plus a geometric tail bound); n = 4 alone gives only e < 325/119 ≈ 2.731 — the correction is recorded, not hidden.",
+      "detail": "Exact Fraction arithmetic. Controls: n = 4 claim e < 2.72 fails; wrong-sign remainder at n = 1 forces e < 2, excluded by e > 5/2. Finite instance test.",
+      "note": "Exact Fraction trap e < 2.72 at n = 6; n = 4 correction 325/119 recorded. Finite instance test."
+    },
+    "MN-THM-000048": {
+      "status": "pass",
+      "summary": "(1 + 1/n)ⁿ increases through 2, 2.25, 2.48832, 2.593742 toward e; (1 + 2/n)ⁿ is already above e at n = 10 — its limit is e².",
+      "detail": "Exact Fraction values. Control: '(1 + 2/n)ⁿ → e' fails at n = 10 ((6/5)¹⁰ ≈ 6.19174). Finite instance test.",
+      "note": "Exact Fraction iterates; (1 + 2/n)ⁿ → e control fails. Finite instance test."
+    },
+    "MN-THM-000049": {
+      "status": "pass",
+      "summary": "√x on [0, 1] takes δ = ε² uniformly (ε = 0.1, δ = 0.01 at the vertical tangent); 1/x on (0, 1] is the non-compact control that fails.",
+      "detail": "Exact Fractions: |1/10 − 1/11| = 1/110 while the f-gap is 1. Finite instance test — not a proof.",
+      "note": "Exact δ = ε² instance; non-compact 1/x control. Finite instance test."
+    },
+    "MN-THM-000050": {
+      "status": "pass",
+      "summary": "Iterates of x/2 + 1 from 0: 0, 1, 3/2, 7/4, 15/8, 31/16 with errors 2, 1, 1/2, 1/4, 1/8, 1/16 halving to the fixed point 2.",
+      "detail": "Exact Fraction iterates. Control: K = 1 fails — translation x + 1 has no fixed point. Finite instance test — not a proof.",
+      "note": "Exact Fraction iterates/errors; K = 1 control. Finite instance test."
     },
     "MN-THM-000042": {
       "status": "pass",
