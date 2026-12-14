@@ -972,7 +972,7 @@ try:
         r12_ok = False
         r12_detail.append("ticker is not inside the sticky header")
     _meta12 = re.search(r'<meta name="mathnet-build" '
-                        r'content="(v30-[0-9a-f]{12})" />', html)
+                        r'content="(v31-[0-9a-f]{12})" />', html)
     if not _meta12 or f"Build: {_meta12.group(1)}" not in html:
         r12_ok = False
         r12_detail.append("footer Build token != build marker meta")
@@ -5592,10 +5592,10 @@ try:
     _bb_btns37 = re.findall(
         r'class="nav-btn"[^>]*>([^<]+)</button>',
         _bb37.group(0)) if _bb37 else []
-    if _bb_btns37 != ["Archive", "Browse", "Learn", "More"]:
+    if _bb_btns37 != ["Archive", "Verification", "Learn", "More"]:
         r37_detail.append(
             f"bottom bar items {_bb_btns37} != "
-            "[Archive, Browse, Learn, More]")
+            "[Archive, Verification, Learn, More]")
     for _frag37, _why37 in (
             (".bottom-bar .nav-btn{flex:1;min-height:48px;"
              "min-width:48px", "bottom targets >=48px"),
@@ -5840,12 +5840,11 @@ try:
     if _crit40 > 2150000:
         r40_detail.append(
             f"critical-path {_crit40}B > 2,150,000B")
-    if _total40 > 2060000:
+    if _total40 > 2100000:
         r40_detail.append(
             f"total {_total40}B > monograph ceiling "
-            f"2,060,000B (v29b 2,000,388 + Phase 1 catalogue "
-            f"59,265; component lines in U2 pack, Gemini "
-            f"ratification asked in GO DUE)")
+            f"2,100,000B (Q-M4 Gemini re-pin 14 Dec 2026: "
+            f"axioms-table declaration column restored)")
     if _total40 > 2600000:
         r40_detail.append(
             f"total {_total40}B > hard ceiling 2,600,000B")
@@ -6355,6 +6354,59 @@ try:
           "facets; no observatory; Banzai excluded from "
           "header+catalogue; figures provenance/alt/SVG; "
           "print stylesheet")
+
+
+    # --- R48: Monograph Phase 2 + fixes + Tier 1 figures (v31) ---
+    r48_detail = []
+    for _frag48, _why48 in (
+            ('mathnet-theme-v31', "light-default theme key"),
+            ('themeExplicit', "explicit-toggle theme flag"),
+            ('setAttribute("data-theme","light")',
+             "forced light default"),
+            ('mono-thm-title', "serif theorem title"),
+            ('.mono-thm-title{font-family:var(--serif)',
+             "serif title CSS"),
+            ('placeholder="Theorem, ID, Lean decl."',
+             "short search placeholder"),
+            ('Axiom footprint', "axioms table"),
+            ('mono-ax', "axioms table class"),
+            ('Author\'s working preprints', "Lab sober notice"),
+            ('#view-lab .lab-card{border:1px solid',
+             "Lab sober card CSS"),
+            ('#view-lean .ver-box{border:1px solid',
+             "Verification hairline CSS")):
+        if _frag48 not in html_shipped:
+            r48_detail.append(f"{_why48} absent")
+    _bb48 = re.search(r'<nav class="bottom-bar".*?</nav>',
+                      html_shipped, re.S)
+    _bb_labels48 = re.findall(r'class="nav-btn"[^>]*>([^<]+)</button>',
+                              _bb48.group(0)) if _bb48 else []
+    if _bb_labels48 != ["Archive", "Verification", "Learn", "More"]:
+        r48_detail.append(f"bottom bar {_bb_labels48} != monograph parity")
+    _tier1 = {"riemann-hypothesis", "fermat-last-theorem",
+              "poincare-conjecture-3d", "prime-number-theorem",
+              "sqrt2", "primes"}
+    _figm48 = re.search(r'var FIGURES = (\[.*?\]);\n',
+                        html_shipped, re.S)
+    _figs48 = json.loads(_figm48.group(1)) if _figm48 else []
+    _have48 = {f["theorem_legacy_id"] for f in _figs48}
+    if not _tier1 <= _have48:
+        r48_detail.append(f"Tier 1 figures missing {_tier1 - _have48}")
+    _rh48 = next((f for f in _figs48
+                  if f["theorem_legacy_id"] == "riemann-hypothesis"), {})
+    for _z48 in ("14.13", "21.02", "25.01"):
+        if _z48 not in _rh48.get("caption", ""):
+            r48_detail.append(f"RH zero {_z48} absent from caption")
+    _po48 = next((f for f in _figs48
+                  if f["theorem_legacy_id"] == "poincare-conjecture-3d"), {})
+    if "analogy" not in _po48.get("caption", "").lower():
+        r48_detail.append("Poincare figure not captioned analogy")
+    check("R48 Monograph Phase 2 + fixes + Tier 1 figures (v31)",
+          not r48_detail,
+          "; ".join(r48_detail[:6]) if r48_detail else
+          "light default + explicit toggle; serif title; bottom "
+          "nav parity; axioms table; Lab/Verification restyle; "
+          "6 Tier 1 figures")
 
 except Exception as exc:  # the suite fails with a named check, never crashes
     import traceback as _tb

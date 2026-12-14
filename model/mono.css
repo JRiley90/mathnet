@@ -81,3 +81,21 @@ a{color:var(--ink);text-decoration:none}
 }
 .rail-nav .nav-btn{padding:8px 6px;font-size:.9rem}
 @media (max-width:1023px){.rail-nav{display:none}}
+
+/* Phase 2 (v31) */
+.mono-thm-title{font-family:var(--serif);font-weight:700;line-height:1.15}
+.mono-mast-sub{padding-top:18px}
+.mono-mast-sub h2{font-size:1.7rem}
+.mono-facets input[type="search"]{min-width:220px}
+.mono-tablewrap{overflow-x:auto;margin:14px 0 22px}
+table.mono-ax td{padding:8px 12px}
+#view-lean h2.section,#view-lab h2.section{font-family:var(--serif)}
+#view-lean h3.block,#view-lab h3{font-family:var(--serif)}
+#view-lean .ver-box{border:1px solid var(--line);background:var(--panel);border-radius:6px}
+#view-lean .vn{font-family:var(--mono);text-transform:uppercase;letter-spacing:.1em;font-size:.7rem;color:var(--ink-dim)}
+#view-lean .vv{font-family:var(--mono)}
+#view-lab .lab-card{border:1px solid var(--line);border-left:3px solid var(--amber);background:var(--panel);border-radius:6px}
+#view-lab .lab-banner{border:1px solid var(--amber-border);background:var(--amber-soft);border-radius:6px;padding:12px 14px}
+#view-lab .lab-ref{font-family:var(--mono);color:var(--ink-dim)}
+#view-lab .lab-tag{color:var(--amber);font-weight:600}
+#view-lab .lchip{border:1px solid var(--line);border-radius:4px;background:var(--panel2)}

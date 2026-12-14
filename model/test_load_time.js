@@ -752,7 +752,7 @@ async function main() {
     railBtns0.length === 6 && bottomBtns0.length === 4 &&
     railBtns0.every(t => text(t).trim().length > 0) &&
     bottomBtns0.map(t => text(t).trim()).join("/") ===
-      "Archive/Browse/Learn/More",
+      "Archive/Verification/Learn/More",
     `rail=${railBtns0.length} bottom=${bottomBtns0.length} labels=${bottomBtns0.map(t => text(t).trim()).join("/")}`);
   const controls0 = ["theme-toggle", "search-input", "search-field",
     "graph-search", "filter-field", "filter-technique",
@@ -962,8 +962,8 @@ async function main() {
     !!themeBtn && (themeAfter === "dark" || themeAfter === "light") && themeAfter !== themeBefore,
     `before=${themeBefore} after=${themeAfter}`);
   check("theme-toggle-persists",
-    storage.get("mathnet-theme") === themeAfter,
-    `localStorage mathnet-theme=${storage.get("mathnet-theme")} data-theme=${themeAfter}`);
+    storage.get("mathnet-theme-v31") === themeAfter,
+    `localStorage mathnet-theme-v31=${storage.get("mathnet-theme-v31")} data-theme=${themeAfter}`);
   if (themeBtn) themeBtn.click();
   page.pumpFrames(3);
 

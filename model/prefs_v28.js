@@ -20,7 +20,8 @@
 var PREFS_KEY = "mathnet_prefs_v1";
 var WOW_KEY = "mathnet-wow-dismissed";
 var PREFS_DEFAULTS = {
-  theme: null,            /* null = follow system / head script */
+  theme: null,            /* null = Monograph Paper light default */
+  themeExplicit: false,   /* true only after user toggles (v31) */
   atmosphere: false,
   atmosphereSet: false,   /* true once the user toggles it */
   showConcepts: true,
@@ -37,6 +38,8 @@ function sanitizePrefs(raw) {
   var src = (raw && typeof raw === "object") ? raw : {};
   out.theme = (src.theme === "light" || src.theme === "dark")
     ? src.theme : null;
+  out.themeExplicit = src.themeExplicit === true;
+  if (!out.themeExplicit) out.theme = null;
   out.atmosphere = src.atmosphere !== false;
   out.atmosphereSet = src.atmosphereSet === true;
   out.showConcepts = src.showConcepts !== false;
@@ -179,14 +182,15 @@ if (typeof module !== "undefined" && module.exports) {
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     /* Theme: prefs mirror wins when set (head script already
        applied mathnet-theme pre-paint; keep the two in sync). */
-    if (p.theme) {
-      document.documentElement.setAttribute("data-theme", p.theme);
-      try { window.localStorage.setItem("mathnet-theme", p.theme); }
+    var themeNow = (p.themeExplicit && p.theme) ? p.theme : "light";
+    document.documentElement.setAttribute("data-theme", themeNow);
+    if (p.themeExplicit && p.theme) {
+      try { window.localStorage.setItem("mathnet-theme-v31", p.theme); }
       catch (e) { /* storage unavailable */ }
-      var tb = document.getElementById("theme-toggle");
-      if (tb) tb.textContent =
-        p.theme === "light" ? "Dark mode" : "Light mode";
     }
+    var tb = document.getElementById("theme-toggle");
+    if (tb) tb.textContent =
+      themeNow === "light" ? "Dark mode" : "Light mode";
     /* Atmosphere: stored choice wins; otherwise ON unless
        reduced-motion (spec (c)1(ii)). */
     var atmo = p.atmosphereSet ? p.atmosphere : false;
