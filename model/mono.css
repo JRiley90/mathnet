@@ -71,13 +71,17 @@ table.mono-cat td{border-bottom:0;padding:4px 12px}
 .sheet-bigidea,.sheet-card{border-radius:6px}
 #view-detail.active{position:static;width:auto;max-width:none;overflow:visible;border-left:none;padding:0}
 @media print{
-header.top,.bottom-bar,.mono-facets,.back-link,.mono-rail .copy-btn,.theme-toggle,.search-pill,.search-icon-btn,.ticker{display:none}
-body{background:var(--panel);color:var(--ink)}
+header.top,.bottom-bar,.mono-facets,.back-link,.mono-rail .copy-btn,.theme-toggle,.search-pill,.search-icon-btn,.ticker,[data-print]{display:none}
+:root{--bg:#fff;--bg2:#fff;--panel:#fff;--panel2:#fff;--ink:#111827;--ink-dim:#374151;--ink-faint:#4B5563;--line:#9AA3AD;--line-soft:#C9CED6;--cyan:#1D3557;--code-bg:#fff;--code-ink:#111827;--amber:#92400E;--amber-ink:#92400E}
+body{background:#fff;color:#111827}
 .mono-grid{display:block}
 .mono-rail{position:static;border:0;padding:0}
-details.sheet-card{border:0}
+details.sheet-card,details.watch-transcript{border:0}
+details>summary{list-style:none}
+details::details-content{content-visibility:visible}
 .mono-sec{break-inside:avoid}
-a{color:var(--ink);text-decoration:none}
+a{color:#111827;text-decoration:none}
+a[href^="http"]::after{content:" (" attr(href) ")";font-size:.78em;word-break:break-all}
 }
 .rail-nav .nav-btn{padding:8px 6px;font-size:.9rem}
 @media (max-width:1023px){.rail-nav{display:none}}
@@ -112,3 +116,9 @@ table.mono-ax td{padding:8px 12px}
 #view-learn h3.block{border-bottom:1px solid var(--line);padding-bottom:6px;margin-top:30px}
 #view-learn table.evidence{border-collapse:collapse}
 #view-learn table.evidence td,#view-learn table.evidence th{border-bottom:1px solid var(--line-soft);padding:8px 10px;text-align:left}
+/* Phase 4 (v33): blueprint graph */
+.graph-stage,.graph-box{border:1px solid var(--line);background:var(--graph-stage-bg)}
+[data-theme="dark"] .graph-stage,[data-theme="dark"] .graph-box{background:var(--graph-stage-bg)}
+.graph-stage .graph-toolbar,.graph-legend{font-family:var(--mono);border-bottom:1px solid var(--line)}
+#graph-preview,.side-panel{border-top:1px solid var(--line)}
+#graph-preview h3,.side-panel h3{font-family:var(--serif)}

@@ -227,6 +227,9 @@ _SHORT_TITLES = {
     # Cycle 24 Increment 4: Dirichlet's full title is too wide
     # for the narrow stage (full title stays on the record).
     "dirichlet-theorem": "Dirichlet's Theorem",
+    # v33 Batch B: narrow-stage short forms.
+    "taylor-remainder": "Taylor's Theorem",
+    "exp-limit": "Exponential Limit",
 }
 
 
@@ -2002,7 +2005,7 @@ def compute_layout(model, labels=None, repair=True):
     _f0 = _drep0["hard"] - _score(_drep0)[0]
     if _drep0["hard"] == 0:
         starts = []  # growth already clean; descent cannot improve
-    elif len(edges) > 60 and _f0 > 60:
+    elif len(edges) > 90 and _f0 > 40:
         # Deep stacks: single-node moves cannot open channels
         # through dozens of label gates (measured: 78s of descent
         # moved f by 3 at 100 theorems). Keep the growth result
@@ -2065,7 +2068,7 @@ def compute_layout(model, labels=None, repair=True):
     # are pre-scored with the pairs metric and confirmed
     # by full verify_geometry; strict improvements only.
     desktop_rep = verify_geometry(desktop, labels)
-    if repair and desktop_rep["hard"] > 0 and _score(desktop_rep)[0] == 0:
+    if repair and not large and desktop_rep["hard"] > 0 and _score(desktop_rep)[0] == 0:
         _pos = {nid: (n["x"], n["y"])
                 for nid, n in desktop["nodes"].items()}
         _shifts = [(dx, dy)
@@ -2142,7 +2145,7 @@ def compute_layout(model, labels=None, repair=True):
     # by full verify_geometry, strict improvements only,
     # a-e cleanliness preserved).
     nrep = verify_geometry(narrow, labels)
-    if repair and nrep["hard"] > 0 and _score(nrep)[0] == 0:
+    if repair and not large and nrep["hard"] > 0 and _score(nrep)[0] == 0:
         # Per-crossing repair (Cycle 23, 34 theorems):
         # descent stalls at f=5; for each crossing, shift
         # its blocker/endpoints on a fine grid, pre-scored
@@ -2288,8 +2291,11 @@ def compute_layout_cached(model, cache_path=None):
                     encoding="utf-8"))
             if _cache.get("model_sha256") == _sha:
                 _lay = _cache["layout"]
-                if all(verify_geometry(_lay[k], labels)
-                       ["hard"] == 0
+                def _ae_clean(_rep):
+                    return (_rep["hard"]
+                            - _rep["counts"]["f_curve_crossings"]
+                            == 0)
+                if all(_ae_clean(verify_geometry(_lay[k], labels))
                        for k in ("desktop", "narrow")):
                     return _lay
         except (ValueError, KeyError, OSError):

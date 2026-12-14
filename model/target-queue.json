@@ -50,362 +50,6 @@
  },
  {
   "rank": 4,
-  "title": "Law of quadratic reciprocity",
-  "declaration": "legendreSym.quadratic_reciprocity",
-  "file": "Mathlib/NumberTheory/LegendreSymbol/QuadraticReciprocity.lean",
-  "line": 107,
-  "declaration_status": "verified-at-fc4f59e",
-  "field": "Number theory",
-  "level": 3,
-  "unlocks": "Opens the Legendre/Jacobi cluster; feeds the −1-is-a-square step behind the Sum of Two Squares entry in this queue.",
-  "sources": [
-   {
-    "party": "Wikipedia",
-    "url": "https://en.wikipedia.org/wiki/Law_of_quadratic_reciprocity"
-   },
-   {
-    "party": "Stanford PBC notes",
-    "url": "https://crypto.stanford.edu/pbc/notes/numbertheory/quadrecip.html"
-   }
-  ],
-  "edges": [
-   {
-    "to": "MN-THM-000008 Fermat's Little Theorem",
-    "relationship": "prerequisite"
-   },
-   {
-    "to": "MN-THM-000017 Wilson's Theorem",
-    "relationship": "related"
-   }
-  ],
-  "attribution": "Conjectured by Euler and Legendre; first proved by Carl Friedrich Gauss (Disquisitiones Arithmeticae, 1801).",
-  "l5_idea": "Legendre symbols via Euler criterion pow(a,(p−1)/2,p); identity verified for all odd prime pairs ≤ 1000; wrong variant 'product always +1' fails at p = 3, q = 7 (product −1).",
-  "batch": "B",
-  "notes": "Exponent written with Nat division p/2 * (q/2) — equals ((p−1)/2)((q−1)/2) only for odd p, q; present (p−1)(q−1)/4 form. Prime hypotheses are Fact-instance arguments. Supplementary laws are separate declarations.",
-  "statement": "Exponent written with Nat division p/2 * (q/2) — equals ((p−1)/2)((q−1)/2) only for odd p, q; present (p−1)(q−1)/4 form. Prime hypotheses are Fact-instance arguments. Supplementary laws are separate d",
-  "candidate_declaration": "legendreSym.quadratic_reciprocity (Mathlib/NumberTheory/LegendreSymbol/QuadraticReciprocity.lean:107) — verified at fc4f59e",
-  "verification_status": "declaration-verified",
-  "wave": "batch-B"
- },
- {
-  "rank": 5,
-  "title": "Sum of two squares theorem",
-  "declaration": "Nat.eq_sq_add_sq_iff",
-  "file": "Mathlib/NumberTheory/SumTwoSquares.lean",
-  "line": 212,
-  "declaration_status": "verified-at-fc4f59e",
-  "field": "Number theory",
-  "level": 3,
-  "unlocks": "Opens the Gaussian-integers cluster; squares machinery reused by the Law of Quadratic Reciprocity entry in this queue.",
-  "sources": [
-   {
-    "party": "Wikipedia",
-    "url": "https://en.wikipedia.org/wiki/Proofs_of_Fermat%27s_theorem_on_sums_of_two_squares"
-   },
-   {
-    "party": "Neary (talk slides, 2021)",
-    "url": "https://raw.githubusercontent.com/dneary/math/03f5f0e64a06a6cbb3c417d5d818ac11b623c2c1/two_squares_presentation.pdf"
-   }
-  ],
-  "edges": [
-   {
-    "to": "MN-THM-000017 Wilson's Theorem",
-    "relationship": "prerequisite"
-   },
-   {
-    "to": "MN-THM-000008 Fermat's Little Theorem",
-    "relationship": "prerequisite"
-   },
-   {
-    "to": "MN-THM-000022 Well-Ordering Principle",
-    "relationship": "prerequisite"
-   },
-   {
-    "to": "Law of Quadratic Reciprocity (this queue)",
-    "relationship": "related"
-   }
-  ],
-  "attribution": "Albert Girard, 1625 (general observation); Pierre de Fermat, letter to Mersenne 25 December 1640 (prime form); first proof by Leonhard Euler (announced 1747/1749, published 1752–1755).",
-  "l5_idea": "65 = 8²+1² = 7²+4² exactly; 21 = 3·7 has no representation (exhaustive integer search) — wrong variant 'any n with a 1-mod-4 prime factor works' dies on 21.",
-  "batch": "B",
-  "notes": "Iff over primeFactors with padicValNat; headline the prime form (p = 2 or p ≡ 1 mod 4), full iff as the complete statement. Prime form declaration Nat.Prime.sq_add_sq at :36.",
-  "statement": "Iff over primeFactors with padicValNat; headline the prime form (p = 2 or p ≡ 1 mod 4), full iff as the complete statement. Prime form declaration Nat.Prime.sq_add_sq at :36.",
-  "candidate_declaration": "Nat.eq_sq_add_sq_iff (Mathlib/NumberTheory/SumTwoSquares.lean:212) — verified at fc4f59e",
-  "verification_status": "declaration-verified",
-  "wave": "batch-B"
- },
- {
-  "rank": 6,
-  "title": "Lagrange's four-square theorem",
-  "declaration": "Nat.sum_four_squares",
-  "file": "Mathlib/NumberTheory/SumFourSquares.lean",
-  "line": 202,
-  "declaration_status": "verified-at-fc4f59e",
-  "field": "Number theory",
-  "level": 3,
-  "unlocks": "Waring g(2) = 4 statement; descent-proof showcase alongside the Sum of Two Squares entry in this queue.",
-  "sources": [
-   {
-    "party": "Wikipedia",
-    "url": "https://en.wikipedia.org/wiki/Lagrange%27s_four-square_theorem"
-   },
-   {
-    "party": "Gardner (ETSU, Dudley §19)",
-    "url": "https://faculty.etsu.edu/gardnerr/3120/notes-Dudley/Dudley-Section-19.pdf"
-   }
-  ],
-  "edges": [
-   {
-    "to": "Sum of Two Squares (this queue)",
-    "relationship": "prerequisite"
-   },
-   {
-    "to": "MN-THM-000005 Fundamental Theorem of Arithmetic",
-    "relationship": "prerequisite"
-   },
-   {
-    "to": "MN-THM-000011 Pigeonhole Principle",
-    "relationship": "prerequisite"
-   },
-   {
-    "to": "MN-THM-000022 Well-Ordering Principle",
-    "relationship": "prerequisite"
-   }
-  ],
-  "attribution": "Stated by Claude Gaspard Bachet, 1621; proved by Joseph-Louis Lagrange, 1770, using Euler's results.",
-  "l5_idea": "Representations for all n ≤ 100 by exact integer search (7 = 4+1+1+1); wrong variant 'three squares suffice' fails at n = 7 (exhaustive search, verified).",
-  "batch": "B",
-  "notes": "Natural-number squares (equivalent to integer form). 'Bachet's conjecture' is a historical name for a proved result.",
-  "statement": "Natural-number squares (equivalent to integer form). 'Bachet's conjecture' is a historical name for a proved result.",
-  "candidate_declaration": "Nat.sum_four_squares (Mathlib/NumberTheory/SumFourSquares.lean:202) — verified at fc4f59e",
-  "verification_status": "declaration-verified",
-  "wave": "batch-B"
- },
- {
-  "rank": 7,
-  "title": "Fermat's Last Theorem for n = 4",
-  "declaration": "fermatLastTheoremFour",
-  "file": "Mathlib/NumberTheory/FLT/Four.lean",
-  "line": 266,
-  "declaration_status": "verified-at-fc4f59e",
-  "field": "Number theory",
-  "level": 3,
-  "unlocks": "Infinite-descent showcase; pairs with reserve FLT n = 3 and the Pythagorean-triples classification.",
-  "sources": [
-   {
-    "party": "Wikipedia",
-    "url": "https://en.wikipedia.org/w/index.php?title=Fermat%27s_Last_Theorem&oldid=1346178883"
-   },
-   {
-    "party": "Gardner (ETSU, Dudley §17)",
-    "url": "http://faculty.etsu.edu/gardnerr/3120/Beamer-Dudley/Proofs-Dudley-17.pdf"
-   }
-  ],
-  "edges": [
-   {
-    "to": "MN-THM-000004 Pythagorean Theorem",
-    "relationship": "prerequisite"
-   },
-   {
-    "to": "MN-THM-000022 Well-Ordering Principle",
-    "relationship": "prerequisite"
-   },
-   {
-    "to": "MN-THM-000005 Fundamental Theorem of Arithmetic",
-    "relationship": "prerequisite"
-   },
-   {
-    "to": "concept: Pythagorean-triples classification (reserve, PythagoreanTriples.lean:516)",
-    "relationship": "prerequisite"
-   }
-  ],
-  "attribution": "Pierre de Fermat (c. 1640s; proof published posthumously in the 1670 Arithmetica).",
-  "l5_idea": "Bounded exact search: a⁴ + b⁴ never a perfect square for a, b ≤ 100 (stronger not_fermat_42 form); wrong variant exponent 2 fails: 3² + 4² = 5². Bounded witness, not a proof — present as such.",
-  "batch": "B",
-  "notes": "EXPONENT 4 ONLY. General FermatLastTheorem is a def with no proof term at fc4f59e — never imply MATHNET holds the general theorem. Stronger c² form not_fermat_42 at :256 is what the descent proves; cite both. General FLT admitted Cycle 23 (MN-THM-000033); n=4 remains a distinct elementary record (infinite descent) if admitted — edge to FLT judged then.",
-  "statement": "EXPONENT 4 ONLY. General FermatLastTheorem is a def with no proof term at fc4f59e — never imply MATHNET holds the general theorem. Stronger c² form not_fermat_42 at :256 is what the descent proves; ci",
-  "candidate_declaration": "fermatLastTheoremFour (Mathlib/NumberTheory/FLT/Four.lean:266) — verified at fc4f59e",
-  "verification_status": "declaration-verified",
-  "wave": "batch-B"
- },
- {
-  "rank": 8,
-  "title": "Taylor's theorem (Lagrange remainder)",
-  "declaration": "taylor_mean_remainder_lagrange",
-  "file": "Mathlib/Analysis/Calculus/Taylor.lean",
-  "line": 330,
-  "declaration_status": "verified-at-fc4f59e",
-  "field": "Analysis",
-  "level": 3,
-  "unlocks": "Polynomial approximation with exact error control; spends Cycle 23 MVT/Rolle capital; gateway to series computations.",
-  "sources": [
-   {
-    "party": "Wikipedia",
-    "url": "https://en.wikipedia.org/wiki/Taylor's_theorem"
-   },
-   {
-    "party": "Bary-Soroker & Leher (arXiv:0801.1271)",
-    "url": "http://arxiv.org/pdf/0801.1271v1"
-   }
-  ],
-  "edges": [
-   {
-    "to": "Cycle 23: Mean Value Theorem",
-    "relationship": "prerequisite"
-   },
-   {
-    "to": "Cycle 23: Rolle's Theorem",
-    "relationship": "prerequisite"
-   }
-  ],
-  "attribution": "Brook Taylor, 1715 (earlier version mentioned by James Gregory, 1671); remainder form named for Joseph-Louis Lagrange.",
-  "l5_idea": "e¹ with n = 1: e = 2 + e^ξ/2 > 2; wrong-sign remainder forces e < 2, excluded by exact bound e > 5/2. n = 4: 65/24 + remainder in (1/120, e/120) traps e with e < 2.72 exact.",
-  "batch": "B",
-  "notes": "Headline form uses iteratedDerivWithin/taylorWithinEval; ContDiffOn companion taylor_mean_remainder_lagrange_iteratedDeriv at :348 is textbook-shaped — cite both. ξ over uIoo. Series convergence (analyticity) is not claimed.",
-  "statement": "Headline form uses iteratedDerivWithin/taylorWithinEval; ContDiffOn companion taylor_mean_remainder_lagrange_iteratedDeriv at :348 is textbook-shaped — cite both. ξ over uIoo. Series convergence (anal",
-  "candidate_declaration": "taylor_mean_remainder_lagrange (Mathlib/Analysis/Calculus/Taylor.lean:330) — verified at fc4f59e",
-  "verification_status": "declaration-verified",
-  "wave": "batch-B"
- },
- {
-  "rank": 9,
-  "title": "Exponential limit eᵗ = lim (1 + t/n)ⁿ",
-  "declaration": "Real.tendsto_one_add_div_pow_exp",
-  "file": "Mathlib/Analysis/SpecialFunctions/Complex/LogBounds.lean",
-  "line": 444,
-  "declaration_status": "verified-at-fc4f59e",
-  "field": "Analysis",
-  "level": 2,
-  "unlocks": "Compound-interest/continuous-growth statements; Poisson-limit style corollaries.",
-  "sources": [
-   {
-    "party": "Clinical Biostats",
-    "url": "https://www.clinicalbiostats.com/tutorials/undergraduate-mathematics-calculus-ii/the-exponential-limit-1-x-n-n/"
-   },
-   {
-    "party": "Tam",
-    "url": "https://vincenttam.gitlab.io/post/2022-09-19-exponential-function-product-rule/"
-   },
-   {
-    "party": "MacTutor History of Mathematics",
-    "url": "https://mathshistory.st-andrews.ac.uk/HistTopics/e/"
-   }
-  ],
-  "edges": [
-   {
-    "to": "MN-THM-000012 Binomial Theorem",
-    "relationship": "prerequisite"
-   },
-   {
-    "to": "MN-THM-000010 Sum of a Geometric Series",
-    "relationship": "prerequisite"
-   },
-   {
-    "to": "MN-THM-000024 Completeness of Real Numbers",
-    "relationship": "prerequisite"
-   },
-   {
-    "to": "Cycle 23: Squeeze Theorem",
-    "relationship": "prerequisite"
-   }
-  ],
-  "attribution": "Jacob Bernoulli, 1683 ((1+1/n)ⁿ compound-interest limit between 2 and 3); Leonhard Euler, 1748 (Introductio — e as this limit, unified with the series).",
-  "l5_idea": "(6/5)^10 ≈ 6.19174 > 2.71875 > e (exact series bound), and (1+2/n)ⁿ increases, so wrong variant '(1+2/n)ⁿ → e' fails — limit is e². (11/10)^10 exact Fraction traps e from below.",
-  "batch": "B",
-  "notes": "Mathlib exp is series-defined, so the limit is a genuine theorem about that definition — state the direction. Declaration is a lemma; complex form at :366. Series form expSeries_div_hasSum_exp held as reserve (near-definitional).",
-  "statement": "Mathlib exp is series-defined, so the limit is a genuine theorem about that definition — state the direction. Declaration is a lemma; complex form at :366. Series form expSeries_div_hasSum_exp held as",
-  "candidate_declaration": "Real.tendsto_one_add_div_pow_exp (Mathlib/Analysis/SpecialFunctions/Complex/LogBounds.lean:444) — verified at fc4f59e",
-  "verification_status": "declaration-verified",
-  "wave": "batch-B"
- },
- {
-  "rank": 10,
-  "title": "Heine–Cantor theorem",
-  "declaration": "IsCompact.uniformContinuousOn_of_continuous",
-  "file": "Mathlib/Topology/UniformSpace/HeineCantor.lean",
-  "line": 50,
-  "declaration_status": "verified-at-fc4f59e",
-  "field": "Analysis",
-  "level": 3,
-  "unlocks": "Gateway to uniform-convergence theory (Weierstrass M-test on reserve).",
-  "sources": [
-   {
-    "party": "Wikipedia",
-    "url": "https://en.wikipedia.org/wiki/Heine%E2%80%93Cantor_theorem"
-   },
-   {
-    "party": "Clinical Biostats",
-    "url": "https://www.clinicalbiostats.com/tutorials/undergraduate-mathematics-real-analysis/proof-of-heine-cantor/"
-   },
-   {
-    "party": "MacTutor History of Mathematics",
-    "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Heine/"
-   }
-  ],
-  "edges": [
-   {
-    "to": "MN-THM-000026 Bolzano–Weierstrass Theorem",
-    "relationship": "prerequisite (sequential route; Mathlib route is Lebesgue-number/compactness)"
-   },
-   {
-    "to": "Cycle 23: Extreme Value Theorem",
-    "relationship": "related"
-   },
-   {
-    "to": "MN-THM-000024 Completeness of Real Numbers",
-    "relationship": "prerequisite"
-   }
-  ],
-  "attribution": "Eduard Heine, 1872 (first proof in Dirichlet's 1862 lectures, published 1904); compact/metric-space form named jointly for Heine and Georg Cantor.",
-  "l5_idea": "√x on [0,1] with δ = ε²: |√x−√y|² ≤ |x−y| Fraction-verifiable; wrong variant 'continuous on (0,1] suffices' fails for 1/x: |1/10 − 1/11| = 1/110 exactly while |f-gap| = 1.",
-  "batch": "B",
-  "notes": "Uniform-space generality in Mathlib; present metric/interval form. Heine–Borel is a different theorem, not claimed.",
-  "statement": "Uniform-space generality in Mathlib; present metric/interval form. Heine–Borel is a different theorem, not claimed.",
-  "candidate_declaration": "IsCompact.uniformContinuousOn_of_continuous (Mathlib/Topology/UniformSpace/HeineCantor.lean:50) — verified at fc4f59e",
-  "verification_status": "declaration-verified",
-  "wave": "batch-B"
- },
- {
-  "rank": 11,
-  "title": "Banach fixed-point theorem",
-  "declaration": "ContractingWith.exists_fixedPoint",
-  "file": "Mathlib/Topology/MetricSpace/Contracting.lean",
-  "line": 97,
-  "declaration_status": "verified-at-fc4f59e",
-  "field": "Analysis",
-  "level": 4,
-  "unlocks": "Gateway to Picard–Lindelöf ODE existence and iterative-methods records.",
-  "sources": [
-   {
-    "party": "Wikipedia",
-    "url": "https://en.wikipedia.org/wiki/Banach_fixed-point_theorem"
-   },
-   {
-    "party": "University of Waterloo (PMATH351)",
-    "url": "https://math.uwaterloo.ca/~snew/PMATH351/Chap6Applications.pdf"
-   }
-  ],
-  "edges": [
-   {
-    "to": "MN-THM-000024 Completeness of Real Numbers",
-    "relationship": "prerequisite"
-   },
-   {
-    "to": "MN-THM-000010 Sum of a Geometric Series",
-    "relationship": "prerequisite"
-   }
-  ],
-  "attribution": "Stefan Banach, 1922 (Fundamenta Mathematicae).",
-  "l5_idea": "f(x) = x/2 + 1: iterates 0, 1, 3/2, 7/4, 15/8 exact Fractions, error 1/2^(n−1), fixed point 2; wrong variant K = 1 fails — translation x+1 has no fixed point.",
-  "batch": "B",
-  "notes": "Extended-metric form with edist ≠ ∞ side condition (vacuous for metric spaces); completeness from section variables. Uniqueness from companion fixedPoint API, not from :97 alone.",
-  "statement": "Extended-metric form with edist ≠ ∞ side condition (vacuous for metric spaces); completeness from section variables. Uniqueness from companion fixedPoint API, not from :97 alone.",
-  "candidate_declaration": "ContractingWith.exists_fixedPoint (Mathlib/Topology/MetricSpace/Contracting.lean:97) — verified at fc4f59e",
-  "verification_status": "declaration-verified",
-  "wave": "batch-B"
- },
- {
-  "rank": 12,
   "title": "Lagrange's theorem (group theory)",
   "declaration": "Subgroup.card_subgroup_dvd_card",
   "file": "Mathlib/GroupTheory/Coset/Card.lean",
@@ -444,7 +88,7 @@
   "wave": "batch-C"
  },
  {
-  "rank": 13,
+  "rank": 5,
   "title": "Fundamental theorem of algebra",
   "declaration": "Complex.exists_root",
   "file": "Mathlib/Analysis/Complex/Polynomial/Basic.lean",
@@ -495,7 +139,7 @@
   "wave": "batch-C"
  },
  {
-  "rank": 14,
+  "rank": 6,
   "title": "Cayley–Hamilton theorem",
   "declaration": "Matrix.aeval_self_charpoly",
   "file": "Mathlib/LinearAlgebra/Matrix/Charpoly/Basic.lean",
@@ -530,7 +174,7 @@
   "wave": "batch-C"
  },
  {
-  "rank": 15,
+  "rank": 7,
   "title": "Rank–nullity theorem",
   "declaration": "LinearMap.finrank_range_add_finrank_ker",
   "file": "Mathlib/LinearAlgebra/FiniteDimensional/Lemmas.lean",
@@ -565,7 +209,7 @@
   "wave": "batch-C"
  },
  {
-  "rank": 16,
+  "rank": 8,
   "title": "Schröder–Bernstein theorem",
   "declaration": "Function.Embedding.antisymm",
   "file": "Mathlib/SetTheory/Cardinal/SchroederBernstein.lean",
@@ -600,7 +244,7 @@
   "wave": "batch-C"
  },
  {
-  "rank": 17,
+  "rank": 9,
   "title": "Thales' theorem",
   "declaration": "EuclideanGeometry.Sphere.angle_eq_pi_div_two_iff_mem_sphere_of_isDiameter",
   "file": "Mathlib/Geometry/Euclidean/Angle/Sphere.lean",
@@ -650,10 +294,10 @@
    "edges": "Would model the Book VI similarity dependency for MN-THM-000004."
   },
   "wave": "deferred",
-  "rank": 18
+  "rank": 10
  },
  {
-  "rank": 19,
+  "rank": 11,
   "title": "Smooth 4D Poincaré Conjecture (disproof claim)",
   "statement": "Claimed: there exists a smooth homotopy 4-sphere not diffeomorphic to S⁴ (smooth 4D Poincaré is false).",
   "candidate_declaration": "No Mathlib statement home for the negation (smooth Prop exists: ContinuousMap.HomotopyEquiv.NonemptyDiffeomorphSphere, Mathlib/Geometry/Manifold/PoincareConjecture.lean:41 — comment: open for n=4). OpenAI Lean target = negation of smooth 4D Poincaré only.",
@@ -670,7 +314,7 @@
   "declaration_status": "candidate-unverified"
  },
  {
-  "rank": 20,
+  "rank": 12,
   "title": "Navier–Stokes: Forced Blow-Up (Clay C/D)",
   "statement": "Claimed: smooth finite-energy initial data (fluid at rest) + smooth force produce a finite-time singularity on ℝ³ and 𝕋³ (Fefferman C and D).",
   "candidate_declaration": "No Mathlib declaration at fc4f59e (grep empty). OpenAI Lean encoding of C/D in project definitions (no vetted home).",
@@ -687,7 +331,7 @@
   "declaration_status": "candidate-unverified"
  },
  {
-  "rank": 21,
+  "rank": 13,
   "title": "Navier–Stokes: Unforced Blow-Up (negates A/B)",
   "statement": "Claimed: unforced finite-time blowup on ℝ³ and 𝕋³ from a backward discretely self-similar profile (rate (T−t)^{−1/4} in Ḣ¹).",
   "candidate_declaration": "No Mathlib declaration at fc4f59e. Alpöge–Buckmaster Lean proves conditional implications only (profile ⇒ BreakdownOnSpace/Torus; certificate-in-formal-sense ⇒ weak profile).",
@@ -704,7 +348,7 @@
   "declaration_status": "candidate-unverified"
  },
  {
-  "rank": 22,
+  "rank": 14,
   "title": "Yang–Mills Existence (Clay, Jaffe–Witten standard)",
   "statement": "For any compact simple gauge group G, a non-trivial quantum Yang–Mills theory exists on ℝ⁴ (Wightman-strength axioms) — mass gap Δ > 0 separately open.",
   "candidate_declaration": "No Mathlib declaration at fc4f59e (grep empty). OpenAI JointExistence (ChallengeSpec.lean:186–188, yang-mills-group/OpenAI-YM-20261028): subsequential-limit existence, weaker than Jaffe–Witten.",
@@ -721,7 +365,7 @@
   "declaration_status": "candidate-unverified"
  },
  {
-  "rank": 23,
+  "rank": 15,
   "title": "Faltings's Theorem (Mordell Conjecture)",
   "statement": "A curve of genus ≥ 2 over a number field has finitely many rational points.",
   "candidate_declaration": "Axiom formalisation (~89k lines; Vojta/Bombieri route; announced 12 Nov 2026). No Mathlib declaration verified at pin.",
@@ -738,7 +382,7 @@
   "declaration_status": "candidate-unverified"
  },
  {
-  "rank": 24,
+  "rank": 16,
   "title": "Ramanujan τ Conjecture",
   "statement": "|τ(p)| ≤ 2p^{11/2} for Ramanujan's tau function (weight-12 case of Deligne's Weil bound).",
   "candidate_declaration": "Axiom formalisation (~111k lines; Eichler–Selberg + Weil II; 29 Nov 2026 release).",
@@ -755,7 +399,7 @@
   "declaration_status": "candidate-unverified"
  },
  {
-  "rank": 25,
+  "rank": 17,
   "title": "Weyl Bound for Dirichlet L-Functions",
   "statement": "Petrow–Young Weyl-strength subconvexity bound for Dirichlet L-functions.",
   "candidate_declaration": "Axiom formalisation (~338k lines).",
@@ -772,7 +416,7 @@
   "declaration_status": "candidate-unverified"
  },
  {
-  "rank": 26,
+  "rank": 18,
   "title": "Topological Reconstruction of Varieties",
   "statement": "Kollár–Lieblich–Olsson–Sawin Theorem 1.4.3: varieties reconstructible from topological data.",
   "candidate_declaration": "Axiom formalisation (~304k lines).",
@@ -789,7 +433,7 @@
   "declaration_status": "candidate-unverified"
  },
  {
-  "rank": 27,
+  "rank": 19,
   "title": "Chowla + Twin Primes over 𝔽_q[T]",
   "statement": "Function-field Chowla conjecture and twin primes over 𝔽_q[T].",
   "candidate_declaration": "Axiom formalisation (~74k lines).",
@@ -806,7 +450,7 @@
   "declaration_status": "candidate-unverified"
  },
  {
-  "rank": 28,
+  "rank": 20,
   "title": "Absolute Profinite Rigidity of PSL(2,ℤ[ω])",
   "statement": "PSL(2,ℤ[ω]) is determined by its profinite completion.",
   "candidate_declaration": "Axiom formalisation (~531k lines).",
@@ -823,7 +467,7 @@
   "declaration_status": "candidate-unverified"
  },
  {
-  "rank": 29,
+  "rank": 21,
   "title": "5-Transitive Groups",
   "statement": "Classification consequence: 5-transitive groups are Sₙ/Aₙ (n≥5) or Mathieu groups.",
   "candidate_declaration": "Axiom formalisation (~33k lines; rests on Axiom classification).",
@@ -840,7 +484,7 @@
   "declaration_status": "candidate-unverified"
  },
  {
-  "rank": 30,
+  "rank": 22,
   "title": "Nikolov–Segal Theorem",
   "statement": "Finitely generated profinite groups have bounded generation properties (Nikolov–Segal).",
   "candidate_declaration": "Axiom formalisation (~145k lines; rests on Axiom classification).",
@@ -857,7 +501,7 @@
   "declaration_status": "candidate-unverified"
  },
  {
-  "rank": 31,
+  "rank": 23,
   "title": "Ore Conjecture",
   "statement": "Every element of a finite nonabelian simple group is a commutator.",
   "candidate_declaration": "Axiom formalisation (~1.5M lines, largest; rests on Axiom classification).",
@@ -874,7 +518,7 @@
   "declaration_status": "candidate-unverified"
  },
  {
-  "rank": 32,
+  "rank": 24,
   "title": "Schreier Conjecture",
   "statement": "Outer automorphism groups of finite simple groups are solvable.",
   "candidate_declaration": "Axiom formalisation (45 new lines; classification consequence).",
@@ -891,7 +535,7 @@
   "declaration_status": "candidate-unverified"
  },
  {
-  "rank": 33,
+  "rank": 25,
   "title": "Classification of Finite Simple Groups",
   "statement": "Every finite simple group is cyclic, alternating, of Lie type, or one of 26 sporadics.",
   "candidate_declaration": "Axiom classification formalisation (announced 26 Oct 2026, 'first complete computer-checked proof', README 'sorry-free'; Tau Ceti definitions ~5,600 crucial lines, 900+ files, 250K+ lines imported).",

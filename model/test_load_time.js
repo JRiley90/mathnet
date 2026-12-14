@@ -607,7 +607,7 @@ function loadPage(storageMap, initialHash, htmlOverride) {
     getComputedStyle(el) {
       const vars = {};
       const styleText = [...pageHtml.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)]
-        .map(m => m[1]).join("\n");
+        .map(m => m[1]).join("\n").replace(/@media print\{[\s\S]*?\n\}/g, "");
       const theme = doc.documentElement.getAttribute("data-theme");
       const collect = re => {
         for (const m of styleText.matchAll(re)) {
@@ -903,14 +903,14 @@ async function main() {
       const vis2 = cardsNow.filter(
         c => !c.classList.contains("hidden")).length;
       flushOk = sandbox.MOUNTED.lab === "ok" &&
-        cardsNow.length === 39 && vis2 === want2 &&
+        cardsNow.length === 45 && vis2 === want2 &&
         text(byId("lab-count")).startsWith(`Showing ${want2} of `);
       flushDetail = `mid=${midState}/${midCards} mounted=${sandbox.MOUNTED.lab} cards=${cardsNow.length} vis=${vis2} want=${want2}`;
       labPart0.value = "all";
       page.fire(labPart0, "change");
       page.pumpFrames(3);
       const cardsAfter = doc.querySelectorAll(".lab-card").length;
-      flushOk = flushOk && cardsAfter === 39 &&
+      flushOk = flushOk && cardsAfter === 45 &&
         sandbox.MOUNTED.lab === "ok" &&
         page.pageerrors.length === 0;
       flushDetail += ` after=${cardsAfter} errors=${page.pageerrors.length}`;
@@ -942,7 +942,7 @@ async function main() {
   check("tabs-switch", tabsOk, tabDetail);
   check("every-destination-2taps",
     tabsOk && page.pageerrors.length === 0 &&
-    doc.querySelectorAll(".lab-card").length === 39 &&
+    doc.querySelectorAll(".lab-card").length === 45 &&
     doc.querySelectorAll(".ai-card").length >= 1 &&
     doc.querySelectorAll(".guided-path").length === 3 &&
     doc.querySelectorAll(".contrib-card").length === 4,
