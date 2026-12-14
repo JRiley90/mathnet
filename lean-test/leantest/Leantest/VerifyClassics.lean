@@ -1,4 +1,4 @@
--- MATHNET Dimension 3 (strong path): Lean verification of forty-two classical theorems
+-- MATHNET Dimension 3 (strong path): Lean verification of fifty classical theorems
 -- (Cycle 24 Increment 4: Prime Number Theorem + Dirichlet's theorem on
 -- primes in arithmetic progressions added 8 Dec 2026;
 -- Cycle 24 Increment 3: Batch A six — FTC, Euler product, Basel,
@@ -61,6 +61,14 @@ import Mathlib.NumberTheory.Chebyshev
 import Mathlib.NumberTheory.Bertrand
 import Mathlib.NumberTheory.LSeries.WeakPNT
 import Mathlib.NumberTheory.LSeries.PrimesInAP
+import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
+import Mathlib.NumberTheory.SumTwoSquares
+import Mathlib.NumberTheory.SumFourSquares
+import Mathlib.NumberTheory.FLT.Four
+import Mathlib.Analysis.Calculus.Taylor
+import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
+import Mathlib.Topology.UniformSpace.HeineCantor
+import Mathlib.Topology.MetricSpace.Contracting
 
 open Finset
 
@@ -782,6 +790,127 @@ example {q a : ℕ} [NeZero q] (ha : a.Coprime q) :
       (fun x ↦ x / ((Nat.totient q : ℝ) * Real.log x)) :=
   Nat.isEquivalent_card_prime_modEq ha
 
+
+-- v33 Batch B ranks 4-11 (14 Dec 2026)
+open Filter Set Function
+open scoped Topology Interval Nat NNReal ENNReal
+-- Rank 4. Law of quadratic reciprocity.
+-- `legendreSym.quadratic_reciprocity`
+-- Mathlib/NumberTheory/LegendreSymbol/QuadraticReciprocity.lean:107
+-- Section variables (line 99): variable {p q : ℕ} [Fact p.Prime] [Fact q.Prime]
+example {p q : ℕ} [Fact p.Prime] [Fact q.Prime]
+    (hp : p ≠ 2) (hq : q ≠ 2) (hpq : p ≠ q) :
+    legendreSym q p * legendreSym p q = (-1) ^ (p / 2 * (q / 2)) :=
+  legendreSym.quadratic_reciprocity hp hq hpq
+
+-- Rank 5a. Sum of two squares, full characterisation.
+-- `Nat.eq_sq_add_sq_iff`
+-- Mathlib/NumberTheory/SumTwoSquares.lean:212
+example {n : ℕ} :
+    (∃ x y, n = x ^ 2 + y ^ 2) ↔
+      ∀ q ∈ n.primeFactors, q % 4 = 3 → Even (padicValNat q n) :=
+  Nat.eq_sq_add_sq_iff
+
+-- Rank 5b. Sum of two squares, prime form.
+-- `Nat.Prime.sq_add_sq`
+-- Mathlib/NumberTheory/SumTwoSquares.lean:36
+example {p : ℕ} [Fact p.Prime] (hp : p % 4 ≠ 3) :
+    ∃ a b : ℕ, a ^ 2 + b ^ 2 = p :=
+  Nat.Prime.sq_add_sq hp
+
+-- Rank 6. Lagrange's four-square theorem.
+-- `Nat.sum_four_squares` (inside `namespace Nat`, lines 86-214)
+-- Mathlib/NumberTheory/SumFourSquares.lean:202
+example (n : ℕ) : ∃ a b c d : ℕ, a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2 = n :=
+  Nat.sum_four_squares n
+
+-- Rank 7a. Fermat's Last Theorem for n = 4.
+-- `fermatLastTheoremFour`
+-- Mathlib/NumberTheory/FLT/Four.lean:266
+-- `FermatLastTheoremFor n` unfolds (Mathlib/NumberTheory/FLT/Basic.lean:54)
+-- to `FermatLastTheoremWith ℕ n`, i.e. (Basic.lean:50)
+-- ∀ a b c : ℕ, a ≠ 0 → b ≠ 0 → c ≠ 0 → a ^ n + b ^ n ≠ c ^ n.
+example : FermatLastTheoremFor 4 :=
+  fermatLastTheoremFour
+
+-- Rank 7b. Stronger descent form.
+-- `not_fermat_42`
+-- Mathlib/NumberTheory/FLT/Four.lean:256
+example {a b c : ℤ} (ha : a ≠ 0) (hb : b ≠ 0) : a ^ 4 + b ^ 4 ≠ c ^ 2 :=
+  not_fermat_42 ha hb
+
+-- Rank 8a. Taylor's theorem, Lagrange remainder (iteratedDerivWithin form).
+-- `taylor_mean_remainder_lagrange`
+-- Mathlib/Analysis/Calculus/Taylor.lean:330
+example {f : ℝ → ℝ} {x x₀ : ℝ} {n : ℕ} (hx : x₀ ≠ x)
+    (hf : ContDiffOn ℝ n f (uIcc x₀ x))
+    (hf' : DifferentiableOn ℝ (iteratedDerivWithin n f (uIcc x₀ x)) (uIoo x₀ x)) :
+    ∃ x' ∈ uIoo x₀ x, f x - taylorWithinEval f n (uIcc x₀ x) x₀ x =
+      iteratedDerivWithin (n + 1) f (uIcc x₀ x) x' * (x - x₀) ^ (n + 1) / (n + 1)! :=
+  taylor_mean_remainder_lagrange hx hf hf'
+
+-- Rank 8b. Taylor's theorem, Lagrange remainder (ContDiffOn (n+1) corollary).
+-- `taylor_mean_remainder_lagrange_iteratedDeriv`
+-- Mathlib/Analysis/Calculus/Taylor.lean:348
+example {f : ℝ → ℝ} {x x₀ : ℝ} {n : ℕ} (hx : x₀ ≠ x)
+    (hf : ContDiffOn ℝ (n + 1) f (uIcc x₀ x)) :
+    ∃ x' ∈ uIoo x₀ x, f x - taylorWithinEval f n (uIcc x₀ x) x₀ x =
+      iteratedDeriv (n + 1) f x' * (x - x₀) ^ (n + 1) / (n + 1)! :=
+  taylor_mean_remainder_lagrange_iteratedDeriv hx hf
+
+-- Rank 9. Exponential limit.
+-- `Real.tendsto_one_add_div_pow_exp` (inside `namespace Real`, lines 384-448;
+-- complex analogue `Complex.tendsto_one_add_div_pow_exp` at line 366)
+-- Mathlib/Analysis/SpecialFunctions/Complex/LogBounds.lean:444
+example (t : ℝ) :
+    Tendsto (fun n : ℕ ↦ (1 + t / n) ^ n) atTop (𝓝 (Real.exp t)) :=
+  Real.tendsto_one_add_div_pow_exp t
+
+-- Rank 10. Heine-Cantor theorem (compact set form).
+-- `IsCompact.uniformContinuousOn_of_continuous`
+-- Mathlib/Topology/UniformSpace/HeineCantor.lean:50
+-- Section variables (line 33):
+-- variable {α β γ : Type*} [UniformSpace α] [UniformSpace β]
+example {α β : Type*} [UniformSpace α] [UniformSpace β]
+    {s : Set α} {f : α → β} (hs : IsCompact s)
+    (hf : ContinuousOn f s) : UniformContinuousOn f s :=
+  IsCompact.uniformContinuousOn_of_continuous hs hf
+
+-- Rank 11a. Banach fixed-point theorem, existence (EMetricSpace form).
+-- `ContractingWith.exists_fixedPoint`
+-- Mathlib/Topology/MetricSpace/Contracting.lean:97
+-- Section variables: {α : Type*} (line 39), then inside
+-- `namespace ContractingWith` (line 45):
+-- variable [EMetricSpace α] {K : ℝ≥0} {f : α → α} (line 47),
+-- variable [CompleteSpace α] (line 88, the section containing line 97).
+example {α : Type*} [EMetricSpace α] [CompleteSpace α]
+    {K : ℝ≥0} {f : α → α} (hf : ContractingWith K f)
+    (x : α) (hx : edist x (f x) ≠ ∞) :
+    ∃ y, IsFixedPt f y ∧ Tendsto (fun n ↦ f^[n] x) atTop (𝓝 y) ∧
+      ∀ n : ℕ, edist (f^[n] x) y ≤ edist x (f x) * (K : ℝ≥0∞) ^ n / (1 - K) :=
+  ContractingWith.exists_fixedPoint hf x hx
+
+-- Rank 11b. Uniqueness companion, EMetricSpace form.
+-- `ContractingWith.eq_or_edist_eq_top_of_fixedPoints`
+-- Mathlib/Topology/MetricSpace/Contracting.lean:76
+-- (No CompleteSpace hypothesis; same variables as 11a minus line 88.)
+example {α : Type*} [EMetricSpace α]
+    {K : ℝ≥0} {f : α → α} (hf : ContractingWith K f)
+    {x y : α} (hx : IsFixedPt f x) (hy : IsFixedPt f y) :
+    x = y ∨ edist x y = ∞ :=
+  ContractingWith.eq_or_edist_eq_top_of_fixedPoints hf hx hy
+
+-- Rank 11c. Uniqueness companion, MetricSpace form (clean x = y).
+-- `ContractingWith.fixedPoint_unique'`
+-- Mathlib/Topology/MetricSpace/Contracting.lean:259
+-- Section variables: variable [MetricSpace α] {K : ℝ≥0} {f : α → α}
+-- (line 237), variable (hf : ContractingWith K f) + include hf (lines 243-244).
+example {α : Type*} [MetricSpace α]
+    {K : ℝ≥0} {f : α → α} (hf : ContractingWith K f)
+    {x y : α} (hx : IsFixedPt f x) (hy : IsFixedPt f y) :
+    x = y :=
+  ContractingWith.fixedPoint_unique' hf hx hy
+
 -- Axiom cleanliness audit (each must report only standard axioms, no sorryAx).
 #print axioms Nat.infinite_setOfPred_prime
 #print axioms irrational_sqrt_two
@@ -838,3 +967,16 @@ example {q a : ℕ} [NeZero q] (ha : a.Coprime q) :
 #print axioms Chebyshev.isEquivalent_psi_id
 #print axioms Nat.forall_exists_prime_gt_and_modEq
 #print axioms Nat.isEquivalent_card_prime_modEq
+#print axioms legendreSym.quadratic_reciprocity
+#print axioms Nat.eq_sq_add_sq_iff
+#print axioms Nat.Prime.sq_add_sq
+#print axioms Nat.sum_four_squares
+#print axioms fermatLastTheoremFour
+#print axioms not_fermat_42
+#print axioms taylor_mean_remainder_lagrange
+#print axioms taylor_mean_remainder_lagrange_iteratedDeriv
+#print axioms Real.tendsto_one_add_div_pow_exp
+#print axioms IsCompact.uniformContinuousOn_of_continuous
+#print axioms ContractingWith.exists_fixedPoint
+#print axioms ContractingWith.eq_or_edist_eq_top_of_fixedPoints
+#print axioms ContractingWith.fixedPoint_unique'
