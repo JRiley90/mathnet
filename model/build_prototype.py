@@ -161,7 +161,7 @@ _REPO_TEMPLATE = (_HERE.parent / "cycle24-work" / "base-template"
                   / "mathnet-mathematical-intelligence-network.html")
 TEMPLATE = str(_REPO_TEMPLATE.resolve()) if _REPO_TEMPLATE.exists() else str(
     (_HERE / "../../../your_files/mathnet-mathematical-intelligence-network/mathnet-mathematical-intelligence-network.html").resolve())
-OUT = "generated-prototype-v30.html"
+OUT = "generated-prototype-v31.html"
 
 m = json.load(open(MODEL))
 html = open(TEMPLATE).read()
@@ -3334,9 +3334,10 @@ patch_once("</style>", _c22_stepper_css + "\n</style>",
 patch_once('<meta name="color-scheme" content="dark" />',
            '<meta name="color-scheme" content="dark light" />\n'
            '<script>(function(){try{var t=localStorage.getItem('
-           '"mathnet-theme");if(t!=="light"&&t!=="dark"){'
+           '"mathnet-theme-v31");if(t!=="light"&&t!=="dark"){'
            't="light";}document.documentElement.setAttribute('
-           '"data-theme",t);}catch(e){}})();</script>',
+           '"data-theme",t);}catch(e){document.documentElement.'
+           'setAttribute("data-theme","light");}})();</script>',
            "C20-THEME-INIT")
 # RSI-14 build marker (Gemini N1 hardening, Fix A1 round,
 # 9 Dec 2026): a deterministic short SHA over every build
@@ -3360,7 +3361,7 @@ _build_sha = hashlib.sha256()
 for _bi in _BUILD_INPUTS:
     _build_sha.update(_bi.encode("utf-8"))
     _build_sha.update((_HERE / _bi).read_bytes())
-_BUILD_MARKER = "v30-" + _build_sha.hexdigest()[:12]
+_BUILD_MARKER = "v31-" + _build_sha.hexdigest()[:12]
 patch_once('<meta name="color-scheme" content="dark light" />',
            '<meta name="color-scheme" content="dark light" />\n'
            f'<meta name="mathnet-build" '
@@ -3973,8 +3974,8 @@ _theme_js = (
     "document.documentElement.getAttribute('data-theme')"
     "==='light'?'dark':'light';"
     "document.documentElement.setAttribute('data-theme',cur);"
-    "try{localStorage.setItem('mathnet-theme',cur);}catch(e){}"
-    "if(window.MathnetPrefs)MathnetPrefs.set({theme:cur});"
+    "try{localStorage.setItem('mathnet-theme-v31',cur);}catch(e){}"
+    "if(window.MathnetPrefs)MathnetPrefs.set({theme:cur,themeExplicit:true});"
     "label();if(window.MathnetGraph)MathnetGraph.redraw();});})();")
 _query_js = (_HERE / "query_engine.js").read_text(encoding="utf-8")
 _query_ui = (_HERE / "query_ui.js").read_text(encoding="utf-8")
@@ -4456,7 +4457,7 @@ _u1_chrome = (
     '<nav class="bottom-bar" aria-label="Main">'
     '<button class="nav-btn" data-view="universe" aria-selected="true" '
     'aria-current="page">Archive</button>'
-    '<button class="nav-btn" data-view="explore" aria-selected="false">Browse</button>'
+    '<button class="nav-btn" data-view="lean" aria-selected="false">Verification</button>'
     '<button class="nav-btn" data-view="learn" aria-selected="false">Learn</button>'
     '<button class="nav-btn" id="more-btn-mobile" aria-haspopup="true" '
     'aria-expanded="false">More</button>'
@@ -4737,6 +4738,64 @@ patch_once(
     "function wireQueueGoto(root){(root || document).querySelectorAll('[data-queue-goto]').forEach(function(b){b.addEventListener('click',function(){openDetail(b.getAttribute('data-queue-goto'),'lean');});});}",
     "U1-WIRE-QUEUE")
 
+# ---- Monograph Phase 2 (v31): Verification + Research Lab
+# restyle. Mastheads + model-derived axioms table; content
+# otherwise unchanged. Banzai out of formal chrome.
+_proof_thm2 = {pr["id"]: pr["theorem_id"] for pr in m["proofs"]}
+_formal_by_thm = {}
+for _f in m["formal_proofs"]:
+    _tid = _proof_thm2.get(_f["proof_id"])
+    if _tid and _tid not in _formal_by_thm:
+        _formal_by_thm[_tid] = _f
+_ax_rows = []
+for _t in m["theorems"]:
+    _f = _formal_by_thm.get(_t["id"], {})
+    _ax = _f.get("axioms_used") or []
+    _ax_text = ("standard trio" if _ax == ["propext",
+        "Classical.choice", "Quot.sound"] else
+        ", ".join(_ax) if _ax else "none (zero-axiom)")
+    _decl = _f.get("mathlib_declaration") or "—"
+    _ax_rows.append(
+        f'<tr><td class="mono-id">{_t["id"]}</td>'
+        f'<td>{_esc(_t["title"])}</td>'
+        f'<td class="mono-decl">{_esc(_decl)}</td>'
+        f'<td>{_esc(_ax_text)}</td></tr>')
+_ax_table = (
+    '<h3 class="block">Axiom footprint — every Established record</h3>'
+    '<p class="section-sub">Model-derived from the formal record: '
+    'the exact <code>#print axioms</code> closure for each theorem. '
+    'Standard axioms are <code>propext</code>, '
+    '<code>Classical.choice</code> and <code>Quot.sound</code>; '
+    'anything beyond them is named in full; \'standard trio\' means exactly those three.</p>'
+    '<div class="mono-tablewrap"><table class="mono-cat mono-ax">'
+    '<thead><tr><th>Record</th><th>Theorem</th>'
+    '<th>Lean declaration</th><th>Axioms used</th></tr></thead>'
+    '<tbody>' + "".join(_ax_rows) + '</tbody></table></div>')
+patch_once('<h3 class="block">What the run checked</h3>',
+           _ax_table + '<h3 class="block">What the run checked</h3>',
+           "MONO2-AXIOMS-TABLE")
+patch_once('<h2 class="section">Lean Verification Centre</h2>',
+    '<div class="mono-mast mono-mast-sub"><h2>Verification</h2>'
+    '<p class="mono-scope">The Lean Verification Centre: pinned '
+    'toolchain, axiom footprints, six-layer evidence standard, '
+    'independent replay, and the Submit / Challenge standards.</p>'
+    '<div class="mono-ledger"><span>Lean 4.36.0</span>'
+    '<span>Mathlib fc4f59e</span>'
+    f'<span><b>{_EST_COUNT}</b> Established</span>'
+    '<span>Human review: unreviewed unless stated</span></div></div>'
+    '<h2 class="section">Lean Verification Centre</h2>',
+    "MONO2-VERIFICATION-MAST")
+patch_once('<h2 class="section">Research Lab (Unrefereed)</h2>',
+    '<div class="mono-mast mono-mast-sub"><h2>Research Lab</h2>'
+    '<p class="mono-scope">Author\'s working preprints — '
+    'unrefereed, excluded from Established counts. Styled as a '
+    'sober preprint archive: checkable, labelled, never dressed '
+    'as established results.</p>'
+    '<div class="mono-ledger"><span class="mono-badge lab">'
+    'Unrefereed</span><span>Excluded from the 42 Established '
+    'count</span></div></div>'
+    '<h2 class="section">Research Lab (Unrefereed)</h2>',
+    "MONO2-LAB-MAST")
 # U1 islands: extract each secondary view's inner HTML
 # into an inert JSON island; the shipped section stays
 # empty until first mount (boot asserts this).
@@ -5084,7 +5143,7 @@ _obs_html = (
     f'<span>Last check <b>{_last_vrf_s}</b></span></div></div>'
     '<div class="mono-facets">'
     '<label>Search<input type="search" id="cat-q" '
-    'placeholder="Theorem, ID, Lean declaration"></label>'
+    'placeholder="Theorem, ID, Lean decl."></label>'
     '<label>Field<select id="cat-field">'
     '<option value="">All fields</option>' + _field_opts +
     '</select></label>'
@@ -5154,6 +5213,7 @@ for _fig in _figures:
     if _fig["provenance_type"] == "deterministic-svg":
         assert "<svg" in _fig["svg"] and "data:image" not in \
             _fig["svg"], "MONO-FIGURE: exact figure must be SVG"
+
 _mono_js = (_HERE / "mono.js").read_text(encoding="utf-8")
 patch_once(
     "/* MATHNET deterministic boot",

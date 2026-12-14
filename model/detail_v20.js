@@ -953,7 +953,7 @@ function detailHTML(p, state) {
   return '<button class="back-link" id="back-btn">' + backLabel + '</button>' +
     '<p class="mono-crumb">Archive / ' + escHTML(p.field) +
     ' / ' + p.mnId + '</p>' +
-    '<div class="sheet-head"><h2>' + escHTML(p.title) + '</h2>' +
+    '<div class="sheet-head"><h2 class="mono-thm-title">' + escHTML(p.title) + '</h2>' +
     '<p class="field">' + escHTML(p.author) + ' · ' +
     escHTML(p.when) + '</p>' +
     '<p class="trust-row">' + trustPillHTML(p) + evPipsHTML(p) + '</p>' +
