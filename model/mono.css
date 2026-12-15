@@ -122,3 +122,13 @@ table.mono-ax td{padding:8px 12px}
 .graph-stage .graph-toolbar,.graph-legend{font-family:var(--mono);border-bottom:1px solid var(--line)}
 #graph-preview,.side-panel{border-top:1px solid var(--line)}
 #graph-preview h3,.side-panel h3{font-family:var(--serif)}
+/* Phase 5 (v34): Study Sheet / Print option (c) */
+.study-sheet{background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:24px;margin:16px 0;font-family:var(--serif)}
+.study-sheet h3{margin-top:0}
+.study-sheet pre{white-space:pre-wrap;background:var(--bg);color:var(--ink)}
+.study-guidance{font-style:italic}
+@media print{
+:root[data-theme="light"],html[data-theme="light"],[data-theme="light"]{--bg:#fff;--bg2:#fff;--panel:#fff;--panel2:#fff;--ink:#111827;--ink-dim:#374151;--ink-faint:#4B5563;--line:#9AA3AD;--line-soft:#C9CED6;--cyan:#1D3557;--code-bg:#fff;--code-ink:#111827}
+.study-sheet{border:0;padding:0;margin:0}
+.study-sheet .copy-btn{display:none}
+}

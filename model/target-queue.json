@@ -1,22 +1,5 @@
 [
  {
-  "rank": 1,
-  "title": "Weil Conjectures",
-  "statement": "For a smooth projective variety over 𝔽_q: zeta function rational; functional equation; Frobenius eigenvalues |α| = q^{j/2} (Deligne); Betti numbers from characteristic polynomials.",
-  "candidate_declaration": "No Mathlib declaration at fc4f59e (grep empty). LeanEval weil_conjectures (Junyan Xu, Mathlib-only defs) — accepted solution formal-arithmetic-geometry/weil-conjectures (10 Nov 2026, Comparator CI passed); Axiom: LeanEval.AlgebraicGeometry.WeilConjectures.weil_conjectures + Weil.satisfiesWeilEstimate etc.",
-  "unlocks": {
-   "paths": [
-    "Cycle 24 landmark admission"
-   ],
-   "edges": "Would depend on finite-field/zeta concepts (new glossary: finite field, zeta function, Frobenius eigenvalues, Betti numbers)."
-  },
-  "wave": "landmark",
-  "verification_status": "community-verified",
-  "gate": "Statement-home / T20 remedy: (1) upstream Mathlib Weil-conjectures definition + comparator against it (preferred), or (2) T20 guard extension for comparator-checked external statements. Verification gate already met (LeanEval acceptance, two independent formal proofs).",
-  "notes": "Deligne 1974. Axiom's own formalisation self-assessed (build blocked in Honesty audit); community verification rests on the independent accepted solution. Projected strength 95/6-6 with L5 point-count spec.",
-  "declaration_status": "candidate-unverified"
- },
- {
   "title": "Generalised Riemann Hypothesis for Dirichlet L-functions",
   "statement": "For every primitive Dirichlet character χ, every zero of its L-function in the critical strip has real part 1/2.",
   "candidate_declaration": "No Mathlib GRH definition at fc4f59e (grep empty) — statement-home blocked. Alpöge headline theorems LFunction_ne_zero_of_half_lt_re / LFunction_eq_zero_re / LFunction_eq_zero_re_of_isPrimitive (Sernau grh-lean) carry the content.",
@@ -30,7 +13,7 @@
    "edges": "Depends on MN-THM-000032 (Riemann Hypothesis) and MN-THM-000001 (primes); Dirichlet characters have glossary support from Cycle 24 Inc 4 (chi + L(s, chi) entries)."
   },
   "wave": "landmark",
-  "rank": 2
+  "rank": 1
  },
  {
   "title": "Robin's inequality",
@@ -46,10 +29,10 @@
    "edges": "Edge robin→riemann-hypothesis (MN-THM-000032) proposed; Robin 1984 equivalence."
   },
   "wave": "landmark",
-  "rank": 3
+  "rank": 2
  },
  {
-  "rank": 4,
+  "rank": 3,
   "title": "Lagrange's theorem (group theory)",
   "declaration": "Subgroup.card_subgroup_dvd_card",
   "file": "Mathlib/GroupTheory/Coset/Card.lean",
@@ -88,7 +71,7 @@
   "wave": "batch-C"
  },
  {
-  "rank": 5,
+  "rank": 4,
   "title": "Fundamental theorem of algebra",
   "declaration": "Complex.exists_root",
   "file": "Mathlib/Analysis/Complex/Polynomial/Basic.lean",
@@ -139,7 +122,7 @@
   "wave": "batch-C"
  },
  {
-  "rank": 6,
+  "rank": 5,
   "title": "Cayley–Hamilton theorem",
   "declaration": "Matrix.aeval_self_charpoly",
   "file": "Mathlib/LinearAlgebra/Matrix/Charpoly/Basic.lean",
@@ -174,7 +157,7 @@
   "wave": "batch-C"
  },
  {
-  "rank": 7,
+  "rank": 6,
   "title": "Rank–nullity theorem",
   "declaration": "LinearMap.finrank_range_add_finrank_ker",
   "file": "Mathlib/LinearAlgebra/FiniteDimensional/Lemmas.lean",
@@ -209,7 +192,7 @@
   "wave": "batch-C"
  },
  {
-  "rank": 8,
+  "rank": 7,
   "title": "Schröder–Bernstein theorem",
   "declaration": "Function.Embedding.antisymm",
   "file": "Mathlib/SetTheory/Cardinal/SchroederBernstein.lean",
@@ -244,7 +227,7 @@
   "wave": "batch-C"
  },
  {
-  "rank": 9,
+  "rank": 8,
   "title": "Thales' theorem",
   "declaration": "EuclideanGeometry.Sphere.angle_eq_pi_div_two_iff_mem_sphere_of_isDiameter",
   "file": "Mathlib/Geometry/Euclidean/Angle/Sphere.lean",
@@ -294,10 +277,10 @@
    "edges": "Would model the Book VI similarity dependency for MN-THM-000004."
   },
   "wave": "deferred",
-  "rank": 10
+  "rank": 9
  },
  {
-  "rank": 11,
+  "rank": 10,
   "title": "Smooth 4D Poincaré Conjecture (disproof claim)",
   "statement": "Claimed: there exists a smooth homotopy 4-sphere not diffeomorphic to S⁴ (smooth 4D Poincaré is false).",
   "candidate_declaration": "No Mathlib statement home for the negation (smooth Prop exists: ContinuousMap.HomotopyEquiv.NonemptyDiffeomorphSphere, Mathlib/Geometry/Manifold/PoincareConjecture.lean:41 — comment: open for n=4). OpenAI Lean target = negation of smooth 4D Poincaré only.",
@@ -314,7 +297,7 @@
   "declaration_status": "candidate-unverified"
  },
  {
-  "rank": 12,
+  "rank": 11,
   "title": "Navier–Stokes: Forced Blow-Up (Clay C/D)",
   "statement": "Claimed: smooth finite-energy initial data (fluid at rest) + smooth force produce a finite-time singularity on ℝ³ and 𝕋³ (Fefferman C and D).",
   "candidate_declaration": "No Mathlib declaration at fc4f59e (grep empty). OpenAI Lean encoding of C/D in project definitions (no vetted home).",
@@ -331,7 +314,7 @@
   "declaration_status": "candidate-unverified"
  },
  {
-  "rank": 13,
+  "rank": 12,
   "title": "Navier–Stokes: Unforced Blow-Up (negates A/B)",
   "statement": "Claimed: unforced finite-time blowup on ℝ³ and 𝕋³ from a backward discretely self-similar profile (rate (T−t)^{−1/4} in Ḣ¹).",
   "candidate_declaration": "No Mathlib declaration at fc4f59e. Alpöge–Buckmaster Lean proves conditional implications only (profile ⇒ BreakdownOnSpace/Torus; certificate-in-formal-sense ⇒ weak profile).",
@@ -348,7 +331,7 @@
   "declaration_status": "candidate-unverified"
  },
  {
-  "rank": 14,
+  "rank": 13,
   "title": "Yang–Mills Existence (Clay, Jaffe–Witten standard)",
   "statement": "For any compact simple gauge group G, a non-trivial quantum Yang–Mills theory exists on ℝ⁴ (Wightman-strength axioms) — mass gap Δ > 0 separately open.",
   "candidate_declaration": "No Mathlib declaration at fc4f59e (grep empty). OpenAI JointExistence (ChallengeSpec.lean:186–188, yang-mills-group/OpenAI-YM-20261028): subsequential-limit existence, weaker than Jaffe–Witten.",
@@ -365,7 +348,7 @@
   "declaration_status": "candidate-unverified"
  },
  {
-  "rank": 15,
+  "rank": 14,
   "title": "Faltings's Theorem (Mordell Conjecture)",
   "statement": "A curve of genus ≥ 2 over a number field has finitely many rational points.",
   "candidate_declaration": "Axiom formalisation (~89k lines; Vojta/Bombieri route; announced 12 Nov 2026). No Mathlib declaration verified at pin.",
@@ -382,7 +365,7 @@
   "declaration_status": "candidate-unverified"
  },
  {
-  "rank": 16,
+  "rank": 15,
   "title": "Ramanujan τ Conjecture",
   "statement": "|τ(p)| ≤ 2p^{11/2} for Ramanujan's tau function (weight-12 case of Deligne's Weil bound).",
   "candidate_declaration": "Axiom formalisation (~111k lines; Eichler–Selberg + Weil II; 29 Nov 2026 release).",
@@ -399,7 +382,7 @@
   "declaration_status": "candidate-unverified"
  },
  {
-  "rank": 17,
+  "rank": 16,
   "title": "Weyl Bound for Dirichlet L-Functions",
   "statement": "Petrow–Young Weyl-strength subconvexity bound for Dirichlet L-functions.",
   "candidate_declaration": "Axiom formalisation (~338k lines).",
@@ -416,7 +399,7 @@
   "declaration_status": "candidate-unverified"
  },
  {
-  "rank": 18,
+  "rank": 17,
   "title": "Topological Reconstruction of Varieties",
   "statement": "Kollár–Lieblich–Olsson–Sawin Theorem 1.4.3: varieties reconstructible from topological data.",
   "candidate_declaration": "Axiom formalisation (~304k lines).",
@@ -433,7 +416,7 @@
   "declaration_status": "candidate-unverified"
  },
  {
-  "rank": 19,
+  "rank": 18,
   "title": "Chowla + Twin Primes over 𝔽_q[T]",
   "statement": "Function-field Chowla conjecture and twin primes over 𝔽_q[T].",
   "candidate_declaration": "Axiom formalisation (~74k lines).",
@@ -450,7 +433,7 @@
   "declaration_status": "candidate-unverified"
  },
  {
-  "rank": 20,
+  "rank": 19,
   "title": "Absolute Profinite Rigidity of PSL(2,ℤ[ω])",
   "statement": "PSL(2,ℤ[ω]) is determined by its profinite completion.",
   "candidate_declaration": "Axiom formalisation (~531k lines).",
@@ -467,7 +450,7 @@
   "declaration_status": "candidate-unverified"
  },
  {
-  "rank": 21,
+  "rank": 20,
   "title": "5-Transitive Groups",
   "statement": "Classification consequence: 5-transitive groups are Sₙ/Aₙ (n≥5) or Mathieu groups.",
   "candidate_declaration": "Axiom formalisation (~33k lines; rests on Axiom classification).",
@@ -484,7 +467,7 @@
   "declaration_status": "candidate-unverified"
  },
  {
-  "rank": 22,
+  "rank": 21,
   "title": "Nikolov–Segal Theorem",
   "statement": "Finitely generated profinite groups have bounded generation properties (Nikolov–Segal).",
   "candidate_declaration": "Axiom formalisation (~145k lines; rests on Axiom classification).",
@@ -501,7 +484,7 @@
   "declaration_status": "candidate-unverified"
  },
  {
-  "rank": 23,
+  "rank": 22,
   "title": "Ore Conjecture",
   "statement": "Every element of a finite nonabelian simple group is a commutator.",
   "candidate_declaration": "Axiom formalisation (~1.5M lines, largest; rests on Axiom classification).",
@@ -518,7 +501,7 @@
   "declaration_status": "candidate-unverified"
  },
  {
-  "rank": 24,
+  "rank": 23,
   "title": "Schreier Conjecture",
   "statement": "Outer automorphism groups of finite simple groups are solvable.",
   "candidate_declaration": "Axiom formalisation (45 new lines; classification consequence).",
@@ -535,7 +518,7 @@
   "declaration_status": "candidate-unverified"
  },
  {
-  "rank": 25,
+  "rank": 24,
   "title": "Classification of Finite Simple Groups",
   "statement": "Every finite simple group is cyclic, alternating, of Lie type, or one of 26 sporadics.",
   "candidate_declaration": "Axiom classification formalisation (announced 26 Oct 2026, 'first complete computer-checked proof', README 'sorry-free'; Tau Ceti definitions ~5,600 crucial lines, 900+ files, 250K+ lines imported).",

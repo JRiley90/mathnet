@@ -938,7 +938,7 @@ function detailHTML(p, state) {
     '">Copy citation</button>' +
     '<button class="copy-btn" data-copy-bibtex="' + p.id +
     '">Copy BibTeX</button>' +
-    '<button class="copy-btn" data-print>Print paper</button>' +
+    '<button class="copy-btn" data-print data-study-sheet>Study Sheet / Print</button>' +
     '<button class="copy-btn" data-contribute="challenge" ' +
     'data-target="' + p.mnId + '">Challenge this record</button>' +
     watchHTML(p) +
@@ -1000,7 +1000,8 @@ function detailHTML(p, state) {
     '<section class="mono-sec" id="sec-sources">' +
     '<h3>§6. Historical notes &amp; sources</h3>' +
     historyHTML(p) + '</section>' +
-    '</div>' + rail + '</div>';
+    '</div>' + rail + '</div>' +
+    '<div class="study-sheet-wrap" data-study-wrap hidden></div>';
 }
 
 /* ---------- state + wiring ---------- */
@@ -1054,7 +1055,156 @@ function wireJourney(container, p, state, rerender) {
   });
 }
 
+
+/* v34 Q3 option (c): in-page Printable Study Sheet.
+ * No dead controls: Copy works inside sandboxed iframes;
+ * native Print is offered ONLY when window.self ===
+ * window.top (standalone); embedded views get explicit
+ * browser-menu guidance verbatim. */
+function studySheetText(p) {
+  var lines = [];
+  lines.push(p.title + " (" + p.mnId + ")");
+  lines.push(p.author + " · " + p.when + " · " + p.field);
+  lines.push("");
+  lines.push("Plain English");
+  lines.push(p.plain);
+  lines.push("");
+  lines.push("Proof steps");
+  (p.proofSteps || []).forEach(function (s) {
+    lines.push(String(s).replace(/<[^>]+>/g, ""));
+  });
+  lines.push("");
+  lines.push("Formal Lean declaration");
+  if (p.formal) {
+    lines.push(p.formal.declaration + " (" + p.formal.file +
+      ":" + p.formal.line + ")");
+    lines.push(p.formal.leanSource);
+    lines.push("Axioms: " + (p.formal.axioms || []).join(", "));
+  }
+  lines.push("");
+  lines.push("Six-layer evidence summary");
+  LAYER_META.forEach(function (m) {
+    var st = p.layers && p.layers[m[0]]
+      ? p.layers[m[0]].status : "absent";
+    lines.push(m[1] + ": " + st);
+  });
+  lines.push("Evidence " + p.depth + "/6 · Strength " +
+    p.strength + "/100 · Human review: " +
+    (p.humanReview || "unreviewed"));
+  lines.push("");
+  lines.push("Sources");
+  (p.sources || []).forEach(function (s) {
+    lines.push(s.id + " " + s.title + " — " + s.url);
+  });
+  var meta = (typeof document !== "undefined" &&
+    document.querySelector)
+    ? document.querySelector('meta[name="mathnet-build"]')
+    : null;
+  lines.push("");
+  lines.push("MATHNET build: " +
+    (meta ? meta.getAttribute("content") : "unknown"));
+  return lines.join("\n");
+}
+function studySheetHTML(p) {
+  var standalone = (typeof window !== "undefined" &&
+    window.self === window.top);
+  var layers = LAYER_META.map(function (m) {
+    var st = p.layers && p.layers[m[0]]
+      ? p.layers[m[0]].status : "absent";
+    return '<li>' + escHTML(m[1]) + ': ' + escHTML(st) + '</li>';
+  }).join("");
+  var sources = (p.sources || []).map(function (s) {
+    return '<li>' + escHTML(s.id) + ' ' + escHTML(s.title) +
+      ' — <a href="' + escHTML(s.url) + '">' +
+      escHTML(s.url) + '</a></li>';
+  }).join("");
+  var steps = (p.proofSteps || []).map(function (s) {
+    return '<div class="study-step">' + s + '</div>';
+  }).join("");
+  var meta = (typeof document !== "undefined" &&
+    document.querySelector)
+    ? document.querySelector('meta[name="mathnet-build"]')
+    : null;
+  return '<section class="study-sheet" aria-label="Study Sheet">' +
+    '<h3>' + escHTML(p.title) + '</h3>' +
+    '<p>' + escHTML(p.mnId) + ' · ' + escHTML(p.author) +
+    ' · ' + escHTML(p.when) + '</p>' +
+    '<h4>Plain English</h4><p>' + escHTML(p.plain) + '</p>' +
+    '<h4>Proof steps</h4>' + steps +
+    '<h4>Formal Lean declaration</h4>' +
+    (p.formal ? '<p><code>' + escHTML(p.formal.declaration) +
+      '</code> (' + escHTML(p.formal.file) + ':' +
+      p.formal.line + ')</p><pre>' +
+      escHTML(p.formal.leanSource) + '</pre>' : '<p>None.</p>') +
+    '<h4>Six-layer evidence summary</h4><ul>' + layers +
+    '</ul><p>Evidence ' + p.depth + '/6 · Strength ' +
+    p.strength + '/100</p>' +
+    '<h4>Sources</h4><ul>' + sources + '</ul>' +
+    '<p>MATHNET build: ' +
+    escHTML(meta ? meta.getAttribute("content") : "unknown") +
+    '</p>' +
+    '<p><button class="copy-btn" data-study-copy>' +
+    'Copy Study Sheet</button> ' +
+    (standalone
+      ? '<button class="copy-btn" data-study-print>Print</button> '
+      : '') +
+    '<button class="copy-btn" data-study-close>Close</button></p>' +
+    '<p aria-live="polite" data-study-live></p>' +
+    (standalone ? '' :
+      '<p class="study-guidance">' +
+      "Embedded view blocks automatic print dialogs — use your browser's Print menu (Ctrl+P / Cmd+P) or Copy Study Sheet above." +
+      '</p>') +
+    '</section>';
+}
+function wireStudySheet(container, p) {
+  container.querySelectorAll('[data-study-sheet]')
+    .forEach(function (b) {
+      b.addEventListener('click', function () {
+        var wrap = container.querySelector('[data-study-wrap]');
+        if (!wrap) return;
+        wrap.innerHTML = studySheetHTML(p);
+        wrap.hidden = false;
+        var live = wrap.querySelector('[data-study-live]');
+        var copyBtn = wrap.querySelector('[data-study-copy]');
+        if (copyBtn) copyBtn.addEventListener('click',
+          function () {
+            var text = studySheetText(p);
+            if (typeof copyText === "function") {
+              copyText(text, copyBtn);
+            } else if (window.navigator &&
+                window.navigator.clipboard) {
+              window.navigator.clipboard.writeText(text);
+            }
+            if (live) live.textContent = "Study Sheet copied.";
+          });
+        var printBtn = wrap.querySelector('[data-study-print]');
+        if (printBtn) printBtn.addEventListener('click',
+          function () {
+            if (window.self === window.top && window.print) {
+              window.print();
+            }
+          });
+        var closeBtn = wrap.querySelector('[data-study-close]');
+        function closeSheet() {
+          wrap.hidden = true;
+          wrap.innerHTML = "";
+        }
+        if (closeBtn) closeBtn.addEventListener('click',
+          closeSheet);
+        wrap.addEventListener('keydown', function (ev) {
+          if (ev.key === "Escape" || ev.keyCode === 27) {
+            closeSheet();
+          }
+        });
+        if (wrap.scrollIntoView) {
+          wrap.scrollIntoView({ block: "start" });
+        }
+      });
+    });
+}
+
 function wireCommon(container, p) {
+  wireStudySheet(container, p);
   container.querySelectorAll('[data-goto]').forEach(function (b) {
     b.addEventListener('click', function () {
       keepReturnScroll = true;
@@ -1071,9 +1221,9 @@ function wireCommon(container, p) {
       copyText(bibtexText(p), b);
     });
   });
-  container.querySelectorAll('[data-print]').forEach(function (b) {
-    b.addEventListener('click', function () { if (window.print) window.print(); });
-  });
+  /* v34 Q3: bare print handler removed — the
+   * Study Sheet control above is the only print path, and
+   * native print is guarded by window.self === window.top. */
   container.querySelectorAll('[data-copy-citation]').forEach(function (b) {
     b.addEventListener('click', function () {
       copyText(citationText(p), b);
@@ -1291,6 +1441,8 @@ if (typeof module !== "undefined" && module.exports) {
     routesForCompare: routesForCompare,
     defaultRouteSelection: defaultRouteSelection,
     detailAltHTML: detailAltHTML,
-    wireRouteCompare: wireRouteCompare
+    wireRouteCompare: wireRouteCompare,
+    studySheetHTML: studySheetHTML,
+    studySheetText: studySheetText
   };
 }

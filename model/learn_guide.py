@@ -1125,6 +1125,14 @@ GLOSSARY = [
      "convention_note": "",
      "example": {"text": "1/n < ε",
                  "theorem_id": "MN-THM-000025", "occurrence": "model"}},
+    {"category": "E", "symbol": "ξ", "key": "ξ", "also_covers": [],
+     "name": "Xi (unknown intermediate point)", "read_aloud": "xi",
+     "meaning": "A point asserted to exist strictly between two endpoints, "
+                "as in Taylor's theorem: the remainder is evaluated at "
+                "some ξ between a and x, without saying exactly where.",
+     "convention_note": "",
+     "example": {"text": "f⁽ⁿ⁺¹⁾(ξ)(x−a)ⁿ⁺¹/(n+1)!",
+                 "theorem_id": "MN-THM-000047", "occurrence": "model"}},
     {"category": "E", "symbol": "δ", "key": "δ", "also_covers": [],
      "name": "Delta — an input tolerance", "read_aloud": "delta",
      "meaning": "The partner of ε: in ε–δ continuity, δ is how "
@@ -1948,12 +1956,14 @@ EVIDENCE_GUIDE = [
      "arithmetic is used wherever possible; the few "
      "floating-point checks are labelled with their tolerance. "
      "Instance testing supports a proof; it is never itself a "
-     "proof. For three theorems whose universal statements "
+     "proof. For four theorems whose universal statements "
      "cannot be finitely instance-tested in principle — Cantor's "
      "Theorem (MN-THM-000013, arbitrary sets), the Riemann "
-     "Hypothesis (MN-THM-000032, all nontrivial zeros of ζ), and "
+     "Hypothesis (MN-THM-000032, all nontrivial zeros of ζ), "
      "the 3D Poincaré Conjecture (MN-THM-000034, arbitrary closed "
-     "simply connected 3-manifolds) — L5 is honestly marked not "
+     "simply connected 3-manifolds), and the Weil Conjectures "
+     "(MN-THM-000051, arbitrary smooth proper varieties over "
+     "finite fields) — L5 is honestly marked not "
      "applicable, and the strength score renormalises over 90 "
      "so they are not penalised for a layer that cannot apply."),
     ("L6", "Community challenge log", "5 + 5 pts",
@@ -2091,7 +2101,9 @@ def _fill_tokens(text, stats):
     landmarks = stats.get("community_landmarks") or [
         ("MN-THM-000032", "Riemann Hypothesis"),
         ("MN-THM-000033", "Fermat's Last Theorem"),
-        ("MN-THM-000034", "3D Poincaré Conjecture")]
+        ("MN-THM-000034", "3D Poincaré Conjecture"),
+        ("MN-THM-000051",
+         "The Weil Conjectures (Deligne's theorem)")]
     lm_names = ", ".join("%s (%s)" % (title, mid)
                          for mid, title in landmarks)
     _titles = [title for _mid, title in landmarks]

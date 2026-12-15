@@ -57,6 +57,15 @@ RH_NOTE = (
     "for MN-THM-000032 in T16/R19 and evidence_layers.py."
 )
 
+WEIL_NOTE = (
+    "Not applicable in principle: universal statement over "
+    "arbitrary smooth proper varieties of all dimensions d "
+    "over all finite fields F_q, with no exact finite "
+    "instance test (cf. Cantor MN-THM-000013, RH "
+    "MN-THM-000032, Poincare MN-THM-000034). Allowlisted "
+    "for MN-THM-000051 in T16/R12/R19 and evidence_layers.py."
+)
+
 POINCARE_NOTE = (
     "Not applicable in principle: universal statement over "
     "arbitrary closed simply connected 3-manifolds with no "
@@ -865,6 +874,33 @@ def check_poincare_conjecture():
         "Poincaré homology sphere group, Ricci flow on "
         "round S³) instance specific finite complexes, "
         "not the universal claim.",
+    )
+
+
+# --------------------------------------------------------------------------
+# MN-THM-000051 — Weil Conjectures (not applicable)
+# --------------------------------------------------------------------------
+
+def check_weil_conjectures():
+    return Result(
+        "not_applicable",
+        "Not applicable — the Weil Conjectures quantify over "
+        "arbitrary smooth proper varieties of all dimensions "
+        "d over all finite fields F_q, so no finite "
+        "computation can instance-check the universal "
+        "statement. Coverage comes from L1 "
+        "(Dwork/Grothendieck/Deligne literature), L2 "
+        "(structured proof), L3 (LeanEval community "
+        "certification, not MATHNET-local replay) and L4 "
+        "(partial machine re-verification).",
+        "Universal statement over arbitrary smooth proper "
+        "varieties of all dimensions over all finite fields: "
+        "checking finitely many varieties (such as the d = 1 "
+        "example E/F5 in the figure) verifies a different, "
+        "finite statement. The Betti-number comparison is "
+        "not part of this formal statement. The "
+        "301,418-declaration export was not replayed locally "
+        "by MATHNET.",
     )
 
 
@@ -3385,6 +3421,8 @@ CHECKS = [
      "Infinitude is not finitely testable; L5 verifies "
      "lane growth and equidistribution shadows. Instance "
      "test — not a proof."),
+    ("MN-THM-000051", "weil-conjectures",
+     check_weil_conjectures, WEIL_NOTE),
 ]
 
 

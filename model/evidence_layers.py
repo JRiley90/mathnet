@@ -111,6 +111,14 @@ L5_NOT_APPLICABLE_ALLOWLIST = {
         "statements and are recorded under those theorems. "
         "Coverage is L1 + L2 (architecture) + L3 (community "
         "certification) + L4."),
+    "MN-THM-000051": (
+        "Universal statement over arbitrary smooth proper "
+        "varieties of all dimensions d over all finite "
+        "fields F_q: no exact finite instance procedure "
+        "decides it, and checking finitely many varieties "
+        "verifies a different (finite) statement. Coverage "
+        "is L1 + L2 + L3 (LeanEval community certification, "
+        "not MATHNET-local replay) + L4 (partial)."),
     "MN-THM-000034": (
         "Universal topological statement over arbitrary "
         "closed simply connected 3-manifolds: no exact "
@@ -166,6 +174,7 @@ TECHNIQUE_BUCKET = {
     "riemann-hypothesis": "Contradiction",   # Landau criterion excludes off-line zero (WS-I F2)
     "fermat-last-theorem": "Contradiction",  # Frey curve: modular (Wiles) vs non-modular (Ribet)
     "poincare-conjecture-3d": "Geometric",   # Ricci flow deformation to round metric
+    "weil-conjectures": "Modular / Algebraic",  # ℓ-adic cohomology, Frobenius weights
     "fundamental-theorem-of-calculus": "Direct / Constructive",  # squeeze + constant difference
     "euler-product": "Direct / Constructive",  # geometric-series expansion via FTA
     "basel-problem": "Direct / Constructive",  # sine-product coefficient comparison
@@ -174,6 +183,14 @@ TECHNIQUE_BUCKET = {
     "bertrand": "Counting / Combinatorial",  # Chebyshev theta counting forces a prime
     "prime-number-theorem": "Counting / Combinatorial",  # ψ/θ prime-weighing sharpened by analysis
     "dirichlet-theorem": "Modular / Algebraic",  # Dirichlet characters isolate the class
+    "quadratic-reciprocity": "Modular / Algebraic",
+    "sum-two-squares": "Modular / Algebraic",
+    "four-squares": "Counting / Combinatorial",
+    "flt-four": "Contradiction",
+    "taylor-remainder": "Direct / Constructive",
+    "exp-limit": "Direct / Constructive",
+    "heine-cantor": "Direct / Constructive",
+    "banach-fixed-point": "Direct / Constructive",
 }
 
 

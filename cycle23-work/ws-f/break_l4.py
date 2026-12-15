@@ -101,7 +101,7 @@ case("1a loader reads shipped dir (ATT-EXAMPLE only)",
      [a["_source_file"] for a in loaded] == ["ATT-EXAMPLE.json"],
      f"loaded={[a['_source_file'] for a in loaded]}")
 n, stats = l4_present_count(None)
-case("1b example attestation -> L4 only via community certification (3 landmarks)", n == 3,
+case("1b example attestation -> L4 only via community certification (4 landmarks)", n == 4,
      f"present={n}")
 case("1c stats identical to pre-change baseline",
      stats["established"] == len(MODEL["theorems"])
@@ -151,27 +151,27 @@ case("2f present note names verifier, file, confirmer; via set",
 
 # --- Case 3: SHA mismatch ---
 n, _ = l4_present_count([synth(verify_file_sha256="0" * 64)])
-case("3 SHA mismatch -> local absent (community 3 remain)", n == 3)
+case("3 SHA mismatch -> local absent (community 4 remain)", n == 4)
 note3 = layers_for("primes", [synth(verify_file_sha256="0" * 64)]
                    )["L4"]["note"]
 case("3b note explains SHA mismatch", "SHA-256 mismatch" in note3)
 
 # --- Case 4: FAIL result ---
 n, _ = l4_present_count([synth(result="FAIL")])
-case("4 result FAIL -> local absent (community 3 remain)", n == 3)
+case("4 result FAIL -> local absent (community 4 remain)", n == 4)
 
 # --- Case 5: confirmation incomplete ---
 att5 = synth()
 del att5["confirmed_by"]
 n, _ = l4_present_count([att5])
-case("5a confirmed=true without confirmed_by -> local absent (community 3 remain)", n == 3)
+case("5a confirmed=true without confirmed_by -> local absent (community 4 remain)", n == 4)
 note5 = layers_for("primes", [att5])["L4"]["note"]
 case("5b note says confirmation incomplete",
      "confirmation incomplete" in note5)
 att5c = synth()
 del att5c["confirmed_at"]
 n, _ = l4_present_count([att5c])
-case("5c confirmed=true without confirmed_at -> local absent (community 3 remain)", n == 3)
+case("5c confirmed=true without confirmed_at -> local absent (community 4 remain)", n == 4)
 
 # --- Case 6: declaration not covered ---
 att6 = synth()
@@ -272,10 +272,10 @@ ax14 = dict(att14["axioms"])
 del ax14["Nat.mod_lt"]
 att14["axioms"] = ax14  # declarations_checked stays 30: stale
 n, _ = l4_present_count([att14])
-case("14 declarations_checked inconsistent -> local absent (community 3 remain)", n == 3)
+case("14 declarations_checked inconsistent -> local absent (community 4 remain)", n == 4)
 
 n, _ = l4_present_count([synth(mathlib_rev="0" * 40)])
-case("15 Mathlib rev mismatch -> local absent (community 3 remain)", n == 3)
+case("15 Mathlib rev mismatch -> local absent (community 4 remain)", n == 4)
 
 # --- Legacy route (b) ---
 model16 = copy.deepcopy(MODEL)

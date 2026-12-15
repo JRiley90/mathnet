@@ -885,6 +885,39 @@ check("T20 community-certification formal proofs carry complete "
       "certification evidence (Cycle 23)",
       not _t20_bad, "; ".join(_t20_bad[:6]))
 
+
+# T20b (v34 Q1-A): external_comparator_checked statement homes.
+# A vetted statement living outside Mathlib (Weil: leanprover/
+# lean-eval commit 4990f12e) is admissible ONLY fail-closed:
+# https challenge_url pinned to the statement commit, verbatim
+# statement_text, imports_only_mathlib true, external caveat,
+# comparator check true, Betti/scope exclusion recorded.
+_t20b_bad = []
+for _f in m["formal_proofs"]:
+    if _f.get("declaration_home") != "external_comparator_checked":
+        continue
+    _cu = _f.get("challenge_url") or ""
+    if not _cu.startswith("https://github.com/leanprover/lean-eval/blob/4990f12e3debe7ecdd87bc5c53de49077c2a549b/"):
+        _t20b_bad.append(f"{_f['id']}: challenge_url not pinned https lean-eval 4990f12e")
+    if "theorem weil_conjectures" not in (_f.get("statement_text") or ""):
+        _t20b_bad.append(f"{_f['id']}: verbatim statement_text missing")
+    if _f.get("imports_only_mathlib") is not True:
+        _t20b_bad.append(f"{_f['id']}: imports_only_mathlib not true")
+    if not (_f.get("external_statement_caveat") or "").strip():
+        _t20b_bad.append(f"{_f['id']}: external_statement_caveat missing")
+    _cert = _f.get("certification") or {}
+    if _cert.get("comparator_statement_check") is not True:
+        _t20b_bad.append(f"{_f['id']}: comparator check not true")
+    _blob = json.dumps(_f, ensure_ascii=False)
+    if "the Betti-number comparison is not part of this formal statement" not in _blob:
+        _t20b_bad.append(f"{_f['id']}: Betti exclusion verbatim missing")
+    if "enable_nanoda: false" not in _blob:
+        _t20b_bad.append(f"{_f['id']}: enable_nanoda caveat missing")
+    if "a full Comparator run has not completed yet" not in _blob:
+        _t20b_bad.append(f"{_f['id']}: formalization.yaml caveat missing")
+check("T20b external statement-home fail-closed gate (v34 Q1-A)",
+      not _t20b_bad, "; ".join(_t20b_bad[:6]))
+
 # ==== Cycle 20 additions (T15-T19) — splice before the final
 # ==== print()/fails block in test_model.py. Also: T10's
 # ==== collection list and MN_COLLECTIONS gain "guided_paths".
@@ -920,9 +953,9 @@ check("T15 challenge_log schema on every theorem (L6)",
 # script's SHA-256 is pinned here as a constant (T12e style), not
 # merely cross-checked between two editable files.
 _L5_NA_ALLOWLIST = {"MN-THM-000013", "MN-THM-000032",
-                    "MN-THM-000034"}
+                    "MN-THM-000034", "MN-THM-000051"}
 _COMP_SCRIPT_SHA256_PIN = (
-    "0d315bd08c91f687af5f1990a169f3f3046e17b9c47a376505d387bfbf349223")
+    "074e11cf58a2c545a84ef342805847ab9565b055b4c8b4a109331f656ffcce25")
 _t16_bad = []
 try:
     _comp_path = _repo_root / "model" / "comp-checks-run.json"
@@ -957,7 +990,7 @@ try:
                 _t16_bad.append(
                     f"{_t['id']}: not_applicable outside the "
                     "allowlist {MN-THM-000013, MN-THM-000032, "
-                    "MN-THM-000034} "
+                    "MN-THM-000034, MN-THM-000051} "
                     "(Q2 guard)")
             if not (_cc.get("note") or "").strip():
                 _t16_bad.append(f"{_t['id']}: N/A with no note")

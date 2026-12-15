@@ -1995,6 +1995,74 @@ async function main() {
     page3.pageerrors.length === 0,
     `ok=${page3.sandbox.MATHNET_BOOT_OK} banner=${banner3 ? JSON.stringify(banner3.textContent.slice(0, 90)) : "missing"} errors=${page3.pageerrors.slice(0, 2).join(" | ")}`);
 
+
+  // v34 Q3 executed sandboxed-iframe test: window.self !==
+  // window.top, window.print throws if invoked. Clicking
+  // Study Sheet / Print must mount the populated sheet with
+  // iframe guidance + working Copy + Close/Esc dismiss,
+  // invoke print zero times, and throw zero errors.
+  {
+    let printCalls = 0;
+    sandbox.top = { embedded: true };
+    sandbox.print = () => {
+      printCalls += 1;
+      throw new Error("print blocked in iframe");
+    };
+    const errorsBefore = page.pageerrors.length;
+    sandbox.openDetail("weil-conjectures", "explore");
+    page.pumpFrames(2);
+    const detailView = byId("view-detail");
+    const sheetBtn = detailView
+      ? detailView.querySelector("[data-study-sheet]") : null;
+    let mounted = false, guidance = false, copied = false,
+      closed = false, escClosed = false, liveOk = false;
+    if (sheetBtn) {
+      page.fire(sheetBtn, "click");
+      page.pumpFrames(1);
+      const wrap = detailView.querySelector("[data-study-wrap]");
+      mounted = !!wrap && wrap.hidden === false &&
+        wrap.innerHTML.includes("Weil") &&
+        wrap.innerHTML.includes("Copy Study Sheet");
+      guidance = !!wrap && wrap.innerHTML.includes(
+        "Embedded view blocks automatic print dialogs");
+      const copyBtn = wrap
+        ? wrap.querySelector("[data-study-copy]") : null;
+      const writesBefore = page.clipboardWrites.length;
+      if (copyBtn) {
+        page.fire(copyBtn, "click");
+        await new Promise(r => setImmediate(r));
+        copied = page.clipboardWrites.length > writesBefore &&
+          page.clipboardWrites[page.clipboardWrites.length - 1]
+            .includes("MN-THM-000051");
+      }
+      const live = wrap
+        ? wrap.querySelector("[data-study-live]") : null;
+      liveOk = !!live &&
+        live.getAttribute("aria-live") === "polite" &&
+        live.textContent.includes("copied");
+      const closeBtn = wrap
+        ? wrap.querySelector("[data-study-close]") : null;
+      if (closeBtn) {
+        page.fire(closeBtn, "click");
+        closed = wrap.hidden === true;
+      }
+      // reopen + Esc dismiss
+      page.fire(sheetBtn, "click");
+      page.pumpFrames(1);
+      if (wrap && wrap.hidden === false) {
+        page.fire(wrap, "keydown", { key: "Escape" });
+        escClosed = wrap.hidden === true;
+      }
+    }
+    check("study-sheet-iframe",
+      !!sheetBtn && mounted && guidance && copied && liveOk &&
+        closed && escClosed && printCalls === 0 &&
+        page.pageerrors.length === errorsBefore,
+      `btn=${!!sheetBtn} mounted=${mounted} guidance=${guidance} copied=${copied} live=${liveOk} closed=${closed} esc=${escClosed} printCalls=${printCalls} newErrors=${page.pageerrors.length - errorsBefore}`);
+    delete sandbox.top;
+    delete sandbox.print;
+  }
+
   // The atmo error-injection checks above deliberately
   // throw inside draw(); those exact injected faults are
   // the only pageerrors allowed — anything else fails.
