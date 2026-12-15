@@ -45,7 +45,28 @@ def load_proofs(html_path):
     m = re.search(r"var PROOFS = \[(.*?)\n\];", html, re.S)
     if not m:
         raise SystemExit(f"FAIL: no PROOFS array found in {html_path}")
-    return json.loads("[" + m.group(1) + "]")
+    proofs = json.loads("[" + m.group(1) + "]")
+    # v35 lossless interning: expand \u0001<index> refs via
+    # INTERNED_STRINGS exactly as the runtime decoder does.
+    tm = re.search(r"var INTERNED_STRINGS = (\[.*?\]);\nvar PROOFS", html, re.S)
+    if tm:
+        table = json.loads(tm.group(1))
+        def expand(x):
+            if isinstance(x, str):
+                if x.startswith("\x01"):
+                    idx = int(x[1:])
+                    if not 0 <= idx < len(table):
+                        raise SystemExit(
+                            f"FAIL: intern ref out of range {x!r}")
+                    return table[idx]
+                return x
+            if isinstance(x, list):
+                return [expand(y) for y in x]
+            if isinstance(x, dict):
+                return {k: expand(v) for k, v in x.items()}
+            return x
+        proofs = expand(proofs)
+    return proofs
 
 
 def expected_routes(model, theorem_id):

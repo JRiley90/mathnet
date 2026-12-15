@@ -218,7 +218,7 @@ _HERE = Path(__file__).resolve().parent
 # root and died with "cannot read html/model". The defaults are now
 # resolved from this file's own location, so the suite works from
 # ANY working directory.
-HTML = sys.argv[1] if len(sys.argv) > 1 else str(_HERE / "generated-prototype-v34.html")
+HTML = sys.argv[1] if len(sys.argv) > 1 else str(_HERE / "generated-prototype-v35.html")
 MODEL = sys.argv[2] if len(sys.argv) > 2 else str(_HERE / "mathnet-model-v1.json")
 
 DIM_LABELS = [
@@ -287,6 +287,61 @@ def extract_js_array(html, var):
     return None
 
 
+def extract_js_span(html, var):
+    """(start, end, parsed) for `var NAME = [...];`, else None."""
+    m = re.search(r"var " + re.escape(var) + r" = ", html)
+    if not m:
+        return None
+    i = m.end()
+    if i >= len(html) or html[i] not in "[{":
+        return None
+    depth = 0
+    in_str = False
+    esc = False
+    j = i
+    while j < len(html):
+        ch = html[j]
+        if in_str:
+            if esc:
+                esc = False
+            elif ch == "\\":
+                esc = True
+            elif ch == '"':
+                in_str = False
+        else:
+            if ch == '"':
+                in_str = True
+            elif ch in "[{":
+                depth += 1
+            elif ch in "]}":
+                depth -= 1
+                if depth == 0:
+                    try:
+                        return (m.start(), j + 1,
+                                json.loads(html[i:j + 1]))
+                    except (ValueError, json.JSONDecodeError):
+                        return None
+        j += 1
+    return None
+
+
+def expand_interned(table, obj):
+    """Losslessly expand v35 \u0001<index> refs; raise on bad ref."""
+    if isinstance(obj, str):
+        if obj.startswith("\x01"):
+            idx = int(obj[1:])
+            if not 0 <= idx < len(table):
+                raise ValueError(f"intern ref out of range {obj!r}")
+            return table[idx]
+        return obj
+    if isinstance(obj, list):
+        return [expand_interned(table, x) for x in obj]
+    if isinstance(obj, dict):
+        return {k: expand_interned(table, v)
+                for k, v in obj.items()}
+    return obj
+
+
 print(f"MATHNET generated-HTML code/data test suite — MN-BL-02 (Cycle 4)")
 print(f"  html={HTML} model={MODEL}")
 
@@ -327,6 +382,33 @@ for _iid, _vid in _ISLAND_VIEW.items():
             if _sm:
                 html = (html[:_sm.end()] + _payload
                         + html[_sm.end():])
+
+# v35 interning: content guards run on the canonical page a
+# reader gets after the runtime decoder expands PROOFS refs
+# (table + decoder removed, PROOFS re-emitted uninterned).
+# Structural guards + R51 run on html_shipped raw bytes.
+_intern_span = extract_js_span(html, "INTERNED_STRINGS")
+_proofs_span = extract_js_span(html, "PROOFS")
+if _intern_span and _proofs_span:
+    _table_c, _proofs_c = _intern_span[2], _proofs_span[2]
+    if isinstance(_table_c, list) and isinstance(_proofs_c, list):
+        try:
+            _expanded_c = expand_interned(_table_c, _proofs_c)
+        except (ValueError, TypeError):
+            _expanded_c = None
+        if _expanded_c is not None:
+            _end_c = html.find("/* INTERNED-STRINGS-END */",
+                               _proofs_span[1])
+            if _end_c != -1:
+                _end_c += len("/* INTERNED-STRINGS-END */")
+                _canon_proofs = (
+                    "var PROOFS = [\n" + "\n".join(
+                        "  " + json.dumps(
+                            _po, ensure_ascii=False,
+                            separators=(",", ":")) + ","
+                        for _po in _expanded_c)[:-1] + "\n];")
+                html = (html[:_intern_span[0]] + _canon_proofs
+                        + html[_end_c:])
 
 try:
     proofs = extract_js_array(html, "PROOFS")
@@ -973,7 +1055,7 @@ try:
         r12_ok = False
         r12_detail.append("ticker is not inside the sticky header")
     _meta12 = re.search(r'<meta name="mathnet-build" '
-                        r'content="(v34-[0-9a-f]{12})" />', html)
+                        r'content="(v35-[0-9a-f]{12})" />', html)
     if not _meta12 or f"Build: {_meta12.group(1)}" not in html:
         r12_ok = False
         r12_detail.append("footer Build token != build marker meta")
@@ -6683,6 +6765,97 @@ try:
           "palette + rain alphas; print exact values + light "
           "cascade; Study Sheet guarded print")
 
+
+    # --- R51: v35 lossless duplicate-string interning ---
+    r51_detail = []
+    _ispan51 = extract_js_span(html_shipped, "INTERNED_STRINGS")
+    _pspan51 = extract_js_span(html_shipped, "PROOFS")
+    _saving51 = 0
+    _refs51 = 0
+    if not _ispan51 or not _pspan51:
+        r51_detail.append("INTERNED_STRINGS/PROOFS span absent")
+    else:
+        _table51, _proofs51 = _ispan51[2], _pspan51[2]
+        if not isinstance(_table51, list) or not _table51:
+            r51_detail.append("intern table empty/not a list")
+            _table51 = []
+        if len(set(_table51)) != len(_table51):
+            r51_detail.append("intern table has duplicate entries")
+        if any(not isinstance(_x, str)
+               or len(_x.encode("utf-8")) < 60
+               or _x.startswith("\x01") for _x in _table51):
+            r51_detail.append("intern table entry <60B/sentinel")
+        _ref_counts51 = [0] * len(_table51)
+        def _count_refs51(x):
+            global _refs51
+            if isinstance(x, str):
+                if x.startswith("\x01"):
+                    _refs51 += 1
+                    try:
+                        _i = int(x[1:])
+                    except ValueError:
+                        r51_detail.append(f"bad intern ref {x!r}")
+                        return
+                    if 0 <= _i < len(_table51):
+                        _ref_counts51[_i] += 1
+                    else:
+                        r51_detail.append(
+                            f"intern ref out of range {x!r}")
+            elif isinstance(x, list):
+                for _y in x:
+                    _count_refs51(_y)
+            elif isinstance(x, dict):
+                for _y in x.values():
+                    _count_refs51(_y)
+        _count_refs51(_proofs51)
+        if _ref_counts51 and min(_ref_counts51) < 2:
+            r51_detail.append(
+                "intern table entry referenced <2 times")
+        try:
+            _expanded51 = expand_interned(_table51, _proofs51)
+        except (ValueError, TypeError) as _e51:
+            _expanded51 = None
+            r51_detail.append(f"expansion failed: {_e51}")
+        if _expanded51 is not None:
+            if len(_expanded51) != len(model["theorems"]):
+                r51_detail.append("expanded PROOFS count changed")
+            def _has_sentinel51(x):
+                if isinstance(x, str):
+                    return x.startswith("\x01")
+                if isinstance(x, list):
+                    return any(_has_sentinel51(_y) for _y in x)
+                if isinstance(x, dict):
+                    return any(_has_sentinel51(_y)
+                               for _y in x.values())
+                return False
+            if _has_sentinel51(_expanded51):
+                r51_detail.append("sentinel survives expansion")
+            _uninterned51 = len(json.dumps(
+                _expanded51, ensure_ascii=False,
+                separators=(",", ":")).encode("utf-8"))
+            _end51 = html_shipped.find(
+                "/* INTERNED-STRINGS-END */", _pspan51[1])
+            _shipped_block51 = (
+                len(html_shipped[_ispan51[0]:_end51].encode(
+                    "utf-8")) if _end51 != -1 else 0)
+            _saving51 = _uninterned51 - _shipped_block51
+            if _saving51 < 100000:
+                r51_detail.append(
+                    f"interning saving {_saving51}B < 100,000B "
+                    "unlock floor (Batch C shortfall 76,358B)")
+        for _frag51 in ("INTERNED-STRINGS-BEGIN",
+                        "interned string ref out of range",
+                        "ex(PROOFS);", "INTERNED-STRINGS-END"):
+            if _frag51 not in html_shipped:
+                r51_detail.append(f"decoder fragment absent {_frag51}")
+        if _ispan51[0] > _pspan51[0]:
+            r51_detail.append("intern table after PROOFS")
+    check("R51 v35 lossless string interning",
+          not r51_detail,
+          "; ".join(r51_detail[:6]) if r51_detail else
+          f"table {len(_table51)} strings, {_refs51} refs, "
+          f"saving {_saving51}B vs uninterned PROOFS; "
+          "expansion sentinel-free, counts unchanged")
 
 except Exception as exc:  # the suite fails with a named check, never crashes
     import traceback as _tb

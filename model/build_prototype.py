@@ -161,7 +161,7 @@ _REPO_TEMPLATE = (_HERE.parent / "cycle24-work" / "base-template"
                   / "mathnet-mathematical-intelligence-network.html")
 TEMPLATE = str(_REPO_TEMPLATE.resolve()) if _REPO_TEMPLATE.exists() else str(
     (_HERE / "../../../your_files/mathnet-mathematical-intelligence-network/mathnet-mathematical-intelligence-network.html").resolve())
-OUT = "generated-prototype-v34.html"
+OUT = "generated-prototype-v35.html"
 
 m = json.load(open(MODEL))
 html = open(TEMPLATE).read()
@@ -1079,7 +1079,85 @@ def patch_block(start_re, end_marker, new_text, label):
 
 
 # ---- 1. PROOFS (from the model, main proof + alternatives as records) ----
-proofs_js = "var PROOFS = [\n" + "\n".join(proof_js(t) for t in m["theorems"])[:-1] + "\n];"
+# v35 infrastructure: lossless duplicate-string interning.
+# PROOFS repeats long evidence/level/route strings many times.
+# Values (never keys) of >=60 UTF-8 bytes occurring more than
+# once are stored once in INTERNED_STRINGS and replaced by a
+# short "\u0001<index>" reference; the decoder immediately
+# below expands every reference in place before any other app
+# code reads PROOFS, so runtime data is identical to the
+# uninterned emission. Fail loud on sentinel collision or a
+# non-positive saving — interning must never lose content or
+# silently grow the file.
+_proof_objs = [json.loads(proof_js(t).strip().rstrip(","))
+               for t in m["theorems"]]
+_intern_counts = {}
+_intern_order = []
+def _intern_count(x):
+    if isinstance(x, str):
+        assert not x.startswith("\x01"), \
+            "INTERN: sentinel collision in PROOFS string"
+        if x not in _intern_counts:
+            _intern_counts[x] = 0
+            _intern_order.append(x)
+        _intern_counts[x] += 1
+    elif isinstance(x, list):
+        for _y in x:
+            _intern_count(_y)
+    elif isinstance(x, dict):
+        for _y in x.values():
+            _intern_count(_y)
+for _po in _proof_objs:
+    _intern_count(_po)
+_intern_table = []
+for _s in _intern_order:
+    _n = _intern_counts[_s]
+    if _n < 2 or len(_s.encode("utf-8")) < 60:
+        continue
+    _quoted = len(json.dumps(_s, ensure_ascii=False).encode("utf-8"))
+    _ref = len(json.dumps("\x01" + str(len(_intern_table)),
+                          ensure_ascii=False).encode("utf-8"))
+    if _n * _quoted - (_quoted + _n * _ref) > 0:
+        _intern_table.append(_s)
+_intern_index = {_s: _i for _i, _s in enumerate(_intern_table)}
+def _intern_apply(x):
+    if isinstance(x, str):
+        _i = _intern_index.get(x)
+        return "\x01" + str(_i) if _i is not None else x
+    if isinstance(x, list):
+        return [_intern_apply(_y) for _y in x]
+    if isinstance(x, dict):
+        return {_k: _intern_apply(_y) for _k, _y in x.items()}
+    return x
+_proof_objs_interned = [_intern_apply(_po) for _po in _proof_objs]
+_intern_decoder = (
+    "/* INTERNED-STRINGS-BEGIN v35 lossless duplicate-string "
+    "interning: expand refs before any PROOFS use. */\n"
+    "var INTERNED_STRINGS = "
+    + json.dumps(_intern_table, ensure_ascii=False,
+                 separators=(",", ":")) + ";\n")
+proofs_js = ("var PROOFS = [\n" + "\n".join(
+    "  " + json.dumps(_po, ensure_ascii=False,
+                      separators=(",", ":")) + ","
+    for _po in _proof_objs_interned)[:-1] + "\n];\n"
+    "(function(){function ex(x){"
+    "if(Array.isArray(x)){for(var j=0;j<x.length;j++){var v=x[j];"
+    "if(typeof v==='string'&&v.charCodeAt(0)===1){"
+    "var i=+v.slice(1);"
+    "if(!(i>=0&&i<INTERNED_STRINGS.length))"
+    "throw new Error('interned string ref out of range: '+v);"
+    "x[j]=INTERNED_STRINGS[i];}else ex(v);}}"
+    "else if(x&&typeof x==='object'){for(var k in x){var w=x[k];"
+    "if(typeof w==='string'&&w.charCodeAt(0)===1){"
+    "var i2=+w.slice(1);"
+    "if(!(i2>=0&&i2<INTERNED_STRINGS.length))"
+    "throw new Error('interned string ref out of range: '+w);"
+    "x[k]=INTERNED_STRINGS[i2];}else ex(w);}}}"
+    "ex(PROOFS);})();\n"
+    "/* INTERNED-STRINGS-END */")
+proofs_js = _intern_decoder + proofs_js
+print("Interned strings:", len(_intern_table),
+      "refs:", sum(_intern_counts[_s] for _s in _intern_table))
 patch_block(r"var PROOFS = \[", "/* ================= GRAPH ================= */", proofs_js + "\n\n", "PROOFS")
 
 # ---- 2. CONCEPTS ----
@@ -3469,7 +3547,7 @@ _build_sha = hashlib.sha256()
 for _bi in _BUILD_INPUTS:
     _build_sha.update(_bi.encode("utf-8"))
     _build_sha.update((_HERE / _bi).read_bytes())
-_BUILD_MARKER = "v34-" + _build_sha.hexdigest()[:12]
+_BUILD_MARKER = "v35-" + _build_sha.hexdigest()[:12]
 patch_once('<meta name="color-scheme" content="dark light" />',
            '<meta name="color-scheme" content="dark light" />\n'
            f'<meta name="mathnet-build" '
