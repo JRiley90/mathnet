@@ -218,7 +218,7 @@ _HERE = Path(__file__).resolve().parent
 # root and died with "cannot read html/model". The defaults are now
 # resolved from this file's own location, so the suite works from
 # ANY working directory.
-HTML = sys.argv[1] if len(sys.argv) > 1 else str(_HERE / "generated-prototype-v33.html")
+HTML = sys.argv[1] if len(sys.argv) > 1 else str(_HERE / "generated-prototype-v34.html")
 MODEL = sys.argv[2] if len(sys.argv) > 2 else str(_HERE / "mathnet-model-v1.json")
 
 DIM_LABELS = [
@@ -897,7 +897,8 @@ try:
                if (_cc.get("status") == "not_applicable"
                    and t["id"] in ("MN-THM-000013",
                                    "MN-THM-000032",
-                                   "MN-THM-000034")
+                                   "MN-THM-000034",
+                                   "MN-THM-000051")
                    and (_cc.get("note") or "").strip())
                else "absent")
         _cl = t.get("challenge_log") or {}
@@ -972,7 +973,7 @@ try:
         r12_ok = False
         r12_detail.append("ticker is not inside the sticky header")
     _meta12 = re.search(r'<meta name="mathnet-build" '
-                        r'content="(v33-[0-9a-f]{12})" />', html)
+                        r'content="(v34-[0-9a-f]{12})" />', html)
     if not _meta12 or f"Build: {_meta12.group(1)}" not in html:
         r12_ok = False
         r12_detail.append("footer Build token != build marker meta")
@@ -1235,7 +1236,7 @@ try:
 
     r13_counts, r13_detail = _geom20("desktop")
     r13_detail = _label_drift20 + r13_detail
-    r13_ok = all(v == 0 for k, v in r13_counts.items() if k != "f_curve_crossings") and r13_counts.get("f_curve_crossings", 999) <= 60
+    r13_ok = all(v == 0 for k, v in r13_counts.items() if k != "f_curve_crossings") and r13_counts.get("f_curve_crossings", 999) <= 56
     if isinstance(_nodes20, dict):
         for _nid, _lab in _labels20.items():
             _meta = _nodes20.get(_nid) or {}
@@ -1418,7 +1419,7 @@ try:
     # and the stage aspect/touch contract that keeps every
     # node visible at fit-all without trapping page scroll.
     r16_counts, r16_detail = _geom20("narrow")
-    r16_ok = all(v == 0 for k, v in r16_counts.items() if k != "f_curve_crossings") and r16_counts.get("f_curve_crossings", 999) <= 110
+    r16_ok = all(v == 0 for k, v in r16_counts.items() if k != "f_curve_crossings") and r16_counts.get("f_curve_crossings", 999) <= 104
     if isinstance(_layout20, dict) and "narrow" in _layout20:
         _nw = _layout20["narrow"]["w"]
         _nf = _layout20["narrow"]["fonts"]
@@ -1850,7 +1851,8 @@ try:
                    if (_cc.get("status") == "not_applicable"
                        and _t["id"] in ("MN-THM-000013",
                                         "MN-THM-000032",
-                                        "MN-THM-000034")
+                                        "MN-THM-000034",
+                                        "MN-THM-000051")
                        and (_cc.get("note") or "").strip())
                    else "absent")
             _cl = _t.get("challenge_log") or {}
@@ -2292,6 +2294,27 @@ try:
                    f"{_CORE22}/src/{_f['mathlib_file']}"
                    f"#L{_f['mathlib_line']}")
             _home_root22 = "Init/"
+        elif _f.get("declaration_home") == "external_comparator_checked":
+            # v34 Q1-A: challenge_url is the pinned link;
+            # docs link must be absent (no doc-gen4 page).
+            _gh = _f.get("challenge_url") or ""
+            if "4990f12e3debe7ecdd87bc5c53de49077c2a549b" not in _gh:
+                r22_ok = False
+                r22_detail.append(
+                    f"{_f['id']}: challenge_url not pinned 4990f12e")
+            if _gh not in html:
+                r22_ok = False
+                r22_detail.append(
+                    f"{_f['id']}: challenge_url absent from page")
+            if "mathlib4_docs/LeanEval/" in html:
+                r22_ok = False
+                r22_detail.append(
+                    f"{_f['id']}: external docs URL present "
+                    "(no such page)")
+            if _f["id"] not in html:
+                r22_ok = False
+                r22_detail.append(f"{_f['id']}: formal id absent")
+            continue
         elif _f.get("declaration_home") == "mathlib_wanted":
             # Cycle 23 (Poincaré): Mathlib Wanted/ statements
             # have no doc-gen4 page; pinned GitHub permalink
@@ -3869,7 +3892,7 @@ try:
     # L4 absent; the attestation tree still cannot flip
     # L4 for anyone.
     _l4_allowed28 = {"MN-THM-000032", "MN-THM-000033",
-                     "MN-THM-000034"}
+                     "MN-THM-000034", "MN-THM-000051"}
     _l4_bad28 = [x for x in _l4_on28
                  if x not in _l4_allowed28]
     if _l4_bad28:
@@ -4030,7 +4053,27 @@ try:
             r30_detail.append(
                 f"{_tid30}: L3/L4 lacks the "
                 "not-type-checked-locally boundary")
-        if "The Mathlib statement declaration" not in _l34:
+        if _tid30 == "MN-THM-000051":
+            if "The external statement declaration" not in _l34:
+                r30_detail.append(
+                    f"{_tid30}: L3 lacks the external "
+                    "statement-declaration step (v34 Q1-A)")
+            for _frag30w in (
+                    "How this proof was checked",
+                    "the Betti-number comparison is not part "
+                    "of this formal statement",
+                    "enable_nanoda: false",
+                    "a full Comparator run has not completed yet",
+                    "301,418", "8c7f1719", "4990f12e",
+                    "did not replay this proof locally"):
+                if _frag30w not in _l34:
+                    r30_detail.append(
+                        f"Weil L3/L4 missing fragment "
+                        f"{_frag30w!r}")
+            if "How Mathlib actually proves it" in _l34:
+                r30_detail.append(
+                    "Weil L3 carries local-pipeline title")
+        elif "The Mathlib statement declaration" not in _l34:
             r30_detail.append(
                 f"{_tid30}: L3 lacks the statement-declaration "
                 "step for a community-certified proof")
@@ -4433,8 +4476,8 @@ try:
     _lc34 = _HERE / "layout-cache.json"
     _lc_sha34 = (_hl34.sha256(_lc34.read_bytes()).hexdigest()
                  if _lc34.exists() else "absent")
-    if _lc_sha34 != ("1c54777cba0677aef799a766625deb7bf9a1c2873260"
-                     "18f2081d0fb26166b5d2"):
+    if _lc_sha34 != ("6611fd311047074033459df97bbc09be5374e6f06a53c1fb"
+                     "e11e080f2d09c360"):  # v34 Weil + Q2 descent f47/104
         r34_detail.append(
             f"layout-cache.json changed ({_lc_sha34[:12]}…) — "
             "theme increment must not move geometry")
@@ -6494,7 +6537,7 @@ try:
           f"{len(_figs49)} unique")
 
 
-    # --- R50: v33 Lab45 + Established50 + blueprint/print/figures ---
+    # --- R50: v34 Lab45 + Established51 (Weil) + Study Sheet ---
     r50_detail = []
     _lab50 = json.loads((_HERE / "research-preprints.json")
                         .read_text(encoding="utf-8"))["items"]
@@ -6511,22 +6554,38 @@ try:
     _rl038 = next((i for i in _lab50 if i["id"] == "RL-038"), {})
     if "√(2/3)" not in _rl038.get("statement", ""):
         r50_detail.append("RL-038 sqrt(2/3) fix absent")
-    if len(model["theorems"]) != 50:
-        r50_detail.append(f"Established {len(model['theorems'])} != 50")
+    if len(model["theorems"]) != 51:
+        r50_detail.append(f"Established {len(model['theorems'])} != 51")
     _legacy50 = {t["legacy_id"] for t in model["theorems"]}
     for _lid in ("quadratic-reciprocity", "sum-two-squares",
                  "four-squares", "flt-four", "taylor-remainder",
-                 "exp-limit", "heine-cantor", "banach-fixed-point"):
+                 "exp-limit", "heine-cantor", "banach-fixed-point",
+                 "weil-conjectures"):
         if _lid not in _legacy50:
             r50_detail.append(f"{_lid} missing")
     _figm50 = re.search(r'var FIGURES = (\[.*?\]);\n',
                         html_shipped, re.S)
     _figs50 = json.loads(_figm50.group(1)) if _figm50 else []
-    if len(_figs50) != 50 or len({f["theorem_legacy_id"]
-                                  for f in _figs50}) != 50:
-        r50_detail.append(f"figure registry {len(_figs50)} != 50 unique")
+    if len(_figs50) != 51 or len({f["theorem_legacy_id"]
+                                  for f in _figs50}) != 51:
+        r50_detail.append(f"figure registry {len(_figs50)} != 51 unique")
     if {f["theorem_legacy_id"] for f in _figs50} != _legacy50:
-        r50_detail.append("figures do not cover exactly the 50 theorems")
+        r50_detail.append("figures do not cover exactly the 51 theorems")
+    if any(f["theorem_legacy_id"].startswith("RL-")
+           for f in _figs50):
+        r50_detail.append("Lab record leaked into figures registry")
+    for _i50 in _lab50:
+        if _i50["id"] in ("RL-040", "RL-041", "RL-042",
+                          "RL-043", "RL-044", "RL-045") and \
+                _i50["verification"].get("lean_bundle") != "none":
+            r50_detail.append(
+                f"{_i50['id']} lean_bundle flipped from none")
+    for _f50 in _figs50:
+        if re.search(r"\d\s*·\s*\d", _f50.get("svg", "")):
+            r50_detail.append(
+                f"{_f50['theorem_legacy_id']} SVG middle dot "
+                "between digits (reads as decimal)")
+            break
     for _frag50, _why50 in (
             ("--ink:#111827", "print ink value"),
             ("body{background:#fff;color:#111827}", "print body value"),
@@ -6534,22 +6593,71 @@ try:
              "print details expansion"),
             ('a[href^="http"]::after{content:" (" attr(href) ")"',
              "print URL content"),
+            ("[data-print]{display:none}",
+             "print control hidden in print"),
             ("beforeprint", "print JS beforeprint"),
             ("afterprint", "print JS afterprint"),
             ("details:not([open])", "print JS selector"),
             ("#EEF4FA", "blueprint light stage"),
             ("#0F1419", "blueprint dark stage"),
             ("#1D3557", "blueprint ink navy"),
-            ("#79C0FF", "blueprint dark accent"),
+            ('cyan: "#79C0FF"', "blueprint dark canvas accent"),
             ("rgba(29,53,87,0.20)", "rain alpha light glyph"),
             ("rgba(29,53,87,0.32)", "rain alpha light head"),
             ("rgba(121,192,255,0.11)", "rain alpha dark glyph"),
-            ("rgba(121,192,255,0.22)", "rain alpha dark head")):
+            ("rgba(121,192,255,0.22)", "rain alpha dark head"),
+            ("Study Sheet / Print", "study sheet control"),
+            ("Copy Study Sheet", "study sheet copy"),
+            ("data-study-copy", "study copy hook"),
+            ('aria-live="polite"', "study aria-live"),
+            ("Embedded view blocks automatic print dialogs — "
+             "use your browser's Print menu (Ctrl+P / Cmd+P) "
+             "or Copy Study Sheet above.",
+             "iframe print guidance verbatim"),
+            ("window.self === window.top",
+             "standalone print guard"),
+            (':root[data-theme="light"]',
+             "print light cascade selector"),
+            ("the Betti-number comparison is not part of "
+             "this formal statement", "Weil Betti exclusion"),
+            ("enable_nanoda: false", "Weil nanoda caveat"),
+            ("a full Comparator run has not completed yet",
+             "Weil formalization.yaml caveat"),
+            ("is the historical name of proved theorems "
+             "(Dwork 1960",
+             "Weil historical-name honesty"),
+            ("d = 1 example: E/F_5, y^2 = x^3 + x",
+             "Weil figure caption example"),
+            ("Betti comparison excluded from formal statement",
+             "Weil figure caption Betti"),
+            ('"weil conjectures": "weil-conjectures"',
+             "Weil synonym"),
+            ('"deligne": "weil-conjectures"',
+             "Deligne synonym")):
         if _frag50 not in html_shipped:
             r50_detail.append(f"{_why50} absent ({_frag50})")
     _print50 = re.search(r"@media print\{(.*?)\n\}", html_shipped, re.S)
     if not _print50 or "--ink:#111827" not in _print50.group(1):
         r50_detail.append("print ink value absent inside @media print")
+    _print_blocks50 = re.findall(r"@media print\{.*?\n\}",
+                                 html_shipped, re.S)
+    if not any(':root[data-theme="light"]' in _b50
+               and "--ink:#111827" in _b50
+               for _b50 in _print_blocks50):
+        r50_detail.append(
+            "light-mode @media print cascade absent "
+            "(:root[data-theme=light] + ink)")
+    _prints50 = [mm.start() for mm in
+                 re.finditer(r"window\.print\(\)", html_shipped)]
+    for _pp50 in _prints50:
+        if "window.self === window.top" not in \
+                html_shipped[max(0, _pp50 - 160):_pp50]:
+            r50_detail.append(
+                "bare window.print() without "
+                "window.self === window.top guard")
+            break
+    if not _prints50:
+        r50_detail.append("guarded window.print() absent")
     if "radial-gradient(700px 380px at 55% 40%,var(--cyan-faint)" in html_shipped:
         r50_detail.append("cyan-faint graph glow still present")
     _cap50 = {f["theorem_legacy_id"]: f.get("caption", "")
@@ -6562,15 +6670,18 @@ try:
                            ("division-algorithm", "47 = 5 × 9 + 2"),
                            ("quadratic-reciprocity", "product +1"),
                            ("flt-four", "n = 4"),
-                           ("banach-fixed-point", "fixed point 2")):
+                           ("banach-fixed-point", "fixed point 2"),
+                           ("weil-conjectures", "#E(F₅) = 4"),
+                           ("weil-conjectures", "P₁(t) = 1 − 2t + 5t²")):
         if _val50 not in _cap50.get(_tid50, ""):
             r50_detail.append(f"{_tid50} caption value {_val50} absent")
-    check("R50 v33 Lab45 Established50 blueprint print figures",
+    check("R50 v34 Lab45 Established51 Weil StudySheet print figures",
           not r50_detail,
           "; ".join(r50_detail[:6]) if r50_detail else
-          "Lab 45 unrefereed + RL-038 fix; Established 50; "
-          "figures 50/50; blueprint palette + rain alphas; "
-          "print exact values")
+          "Lab 45 unrefereed + RL-038 fix; Established 51 "
+          "(Weil, Betti excluded); figures 51/51; blueprint "
+          "palette + rain alphas; print exact values + light "
+          "cascade; Study Sheet guarded print")
 
 
 except Exception as exc:  # the suite fails with a named check, never crashes

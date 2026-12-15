@@ -4076,6 +4076,125 @@
     }
    ],
    "note": "Deep URL (exact page/section), not a homepage. Mathlib docs second_url is a labelled mirror, not official docs; formal authority is the pinned fc4f59e replay."
+  },
+  {
+   "id": "MN-SRC-000140",
+   "type": "other",
+   "title": "Weil conjectures in terms of point counts — LeanEval leaderboard (accepted solution)",
+   "authors": [
+    "LeanEval / Lean project"
+   ],
+   "publication_reference": "LeanEval problem page: statement by Junyan Xu; accepted solution by Claude Opus 5.5 and earlier Claude Opus models (human-orchestrated), submitter @littlebin530, accepted 10 Nov 2026, Verification Passed — original CI run, first accepted solution. Opened and quote-checked 14 Dec 2026: page shows the weil_conjectures statement (A 0 = {1}, duality A (2d-i), |α| = √(Nat.card F ^ i), point-count formula) and Deligne 1974 reference.",
+   "source_url": "https://lean-lang.org/eval/problems/weil_conjectures/",
+   "date": "2026-11-10",
+   "peer_reviewed": "no",
+   "source_party": "LeanEval (Lean project leaderboard)",
+   "verified_live": "2026-12-14 (opened and quote-checked for v34; primary-source dossier weil-verification.md 8 Dec 2026)",
+   "supports_theorems": [
+    "MN-THM-000051"
+   ],
+   "source_type": "web",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 (Gemini APPROVE WITH CORRECTIONS): Weil Conjectures admission MN-THM-000051 (50 -> 51)",
+     "changes": "Created."
+    }
+   ],
+   "note": "Deep URL (exact problem page), not a homepage."
+  },
+  {
+   "id": "MN-SRC-000141",
+   "type": "other",
+   "title": "LeanEval WeilConjectures.lean — vetted statement (Junyan Xu, commit 4990f12e)",
+   "authors": [
+    "Junyan Xu"
+   ],
+   "publication_reference": "lean-eval PR 500, commit 4990f12e3debe7ecdd87bc5c53de49077c2a549b: LeanEval.AlgebraicGeometry.WeilConjectures.weil_conjectures at LeanEval/AlgebraicGeometry/WeilConjectures.lean:59; imports Mathlib only (plus EvalTools.Markers). Docstring: 'This statement does not include the identities between sizes of the multisets and the Betti numbers'. Opened and quote-checked 14 Dec 2026.",
+   "source_url": "https://github.com/leanprover/lean-eval/blob/4990f12e3debe7ecdd87bc5c53de49077c2a549b/LeanEval/AlgebraicGeometry/WeilConjectures.lean#L59",
+   "date": "2026-08-03",
+   "peer_reviewed": "no",
+   "source_party": "leanprover/lean-eval (Junyan Xu statement)",
+   "verified_live": "2026-12-14 (opened and quote-checked for v34; primary-source dossier weil-verification.md 8 Dec 2026)",
+   "supports_theorems": [
+    "MN-THM-000051"
+   ],
+   "source_type": "repo",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 (Gemini APPROVE WITH CORRECTIONS): Weil Conjectures admission MN-THM-000051 (50 -> 51)",
+     "changes": "Created."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 token hygiene: PR-number literals",
+     "changes": "Changed field(s): publication_reference"
+    }
+   ],
+   "note": "Pinned-commit deep URL with line anchor."
+  },
+  {
+   "id": "MN-SRC-000142",
+   "type": "other",
+   "title": "weil-conjectures Statement.lean — AlgebraicGeometry.Scheme.weil_conjectures (commit 8323c3ca)",
+   "authors": [
+    "Christian Merten"
+   ],
+   "publication_reference": "Headline theorem weil_conjectures (Statement.lean:125): Z(X, t) = (P₁ ⋯ P_{2d-1}) / (P₀ ⋯ P_{2d}), P₀ = 1 - t, P_{2d} = 1 - q^d t, inverse roots of Pᵢ of absolute value q^{i/2}, α ↦ q^d/α matching Pᵢ with P_{2d-i}. Module doc: Weil's fourth conjecture (Betti numbers) 'is not stated here'. Opened and quote-checked 14 Dec 2026.",
+   "source_url": "https://github.com/formal-arithmetic-geometry/weil-conjectures/blob/8323c3caafae4dda4627e2cd5cba7df8d8b5dc54/WeilConjectures/Statement.lean#L125",
+   "date": "2026-11-22",
+   "peer_reviewed": "no",
+   "source_party": "formal-arithmetic-geometry/weil-conjectures",
+   "verified_live": "2026-12-14 (opened and quote-checked for v34; primary-source dossier weil-verification.md 8 Dec 2026)",
+   "supports_theorems": [
+    "MN-THM-000051"
+   ],
+   "source_type": "repo",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 (Gemini APPROVE WITH CORRECTIONS): Weil Conjectures admission MN-THM-000051 (50 -> 51)",
+     "changes": "Created."
+    }
+   ],
+   "note": "Pinned-commit deep URL with line anchor."
+  },
+  {
+   "id": "MN-SRC-000143",
+   "type": "journal_article",
+   "title": "La conjecture de Weil. I (Deligne, 1974)",
+   "authors": [
+    "Pierre Deligne"
+   ],
+   "publication_reference": "P. Deligne, 'La conjecture de Weil. I', Publications Mathématiques de l'Institut des Hautes Études Scientifiques 43 (1974), 273–307: the Riemann hypothesis part of the Weil conjectures. Cited as the literature proof on the LeanEval problem page (opened 14 Dec 2026).",
+   "source_url": "https://www.numdam.org/item/PMIHES_1974__43__273_0.pdf",
+   "date": "1974",
+   "peer_reviewed": "yes",
+   "source_party": "Publications Mathématiques de l'IHÉS (Numdam)",
+   "verified_live": "2026-12-14 (opened and quote-checked for v34; primary-source dossier weil-verification.md 8 Dec 2026)",
+   "supports_theorems": [
+    "MN-THM-000051"
+   ],
+   "source_type": "peer_reviewed_journal",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 (Gemini APPROVE WITH CORRECTIONS): Weil Conjectures admission MN-THM-000051 (50 -> 51)",
+     "changes": "Created."
+    }
+   ],
+   "note": "Deep URL (exact article PDF), not a homepage."
   }
  ],
  "contributors": [
@@ -5174,6 +5293,258 @@
      "changes": "Created."
     }
    ]
+  },
+  {
+   "id": "MN-CON-000062",
+   "name": "André Weil",
+   "role": [
+    "author"
+   ],
+   "affiliation": "20th century",
+   "source_url": "https://en.wikipedia.org/wiki/Andr%C3%A9_Weil",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 (Gemini APPROVE WITH CORRECTIONS): Weil Conjectures admission MN-THM-000051 (50 -> 51)",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-CON-000063",
+   "name": "Bernard Dwork",
+   "role": [
+    "author"
+   ],
+   "affiliation": "20th century",
+   "source_url": "https://en.wikipedia.org/wiki/Bernard_Dwork",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 (Gemini APPROVE WITH CORRECTIONS): Weil Conjectures admission MN-THM-000051 (50 -> 51)",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-CON-000064",
+   "name": "Alexander Grothendieck",
+   "role": [
+    "author"
+   ],
+   "affiliation": "20th century",
+   "source_url": "https://en.wikipedia.org/wiki/Alexander_Grothendieck",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 (Gemini APPROVE WITH CORRECTIONS): Weil Conjectures admission MN-THM-000051 (50 -> 51)",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-CON-000065",
+   "name": "Pierre Deligne",
+   "role": [
+    "author"
+   ],
+   "affiliation": "Institut des Hautes Études Scientifiques",
+   "source_url": "https://en.wikipedia.org/wiki/Pierre_Deligne",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 (Gemini APPROVE WITH CORRECTIONS): Weil Conjectures admission MN-THM-000051 (50 -> 51)",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-CON-000066",
+   "name": "Junyan Xu",
+   "role": [
+    "author"
+   ],
+   "affiliation": "LeanEval statement author",
+   "source_url": "https://github.com/alreadydone",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 (Gemini APPROVE WITH CORRECTIONS): Weil Conjectures admission MN-THM-000051 (50 -> 51)",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-CON-000067",
+   "name": "Nailin Guan",
+   "role": [
+    "author"
+   ],
+   "affiliation": "formal-arithmetic-geometry",
+   "source_url": "https://github.com/formal-arithmetic-geometry/weil-conjectures",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 (Gemini APPROVE WITH CORRECTIONS): Weil Conjectures admission MN-THM-000051 (50 -> 51)",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-CON-000068",
+   "name": "Jiedong Jiang",
+   "role": [
+    "author"
+   ],
+   "affiliation": "formal-arithmetic-geometry",
+   "source_url": "https://github.com/formal-arithmetic-geometry/weil-conjectures",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 (Gemini APPROVE WITH CORRECTIONS): Weil Conjectures admission MN-THM-000051 (50 -> 51)",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-CON-000069",
+   "name": "Ruochuan Liu",
+   "role": [
+    "author"
+   ],
+   "affiliation": "formal-arithmetic-geometry",
+   "source_url": "https://github.com/formal-arithmetic-geometry/weil-conjectures",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 (Gemini APPROVE WITH CORRECTIONS): Weil Conjectures admission MN-THM-000051 (50 -> 51)",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-CON-000070",
+   "name": "Christian Merten",
+   "role": [
+    "author"
+   ],
+   "affiliation": "formal-arithmetic-geometry",
+   "source_url": "https://github.com/formal-arithmetic-geometry/weil-conjectures",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 (Gemini APPROVE WITH CORRECTIONS): Weil Conjectures admission MN-THM-000051 (50 -> 51)",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-CON-000071",
+   "name": "Xiangyu Pan",
+   "role": [
+    "author"
+   ],
+   "affiliation": "formal-arithmetic-geometry",
+   "source_url": "https://github.com/formal-arithmetic-geometry/weil-conjectures",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 (Gemini APPROVE WITH CORRECTIONS): Weil Conjectures admission MN-THM-000051 (50 -> 51)",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-CON-000072",
+   "name": "Tingxiao Shi",
+   "role": [
+    "author"
+   ],
+   "affiliation": "formal-arithmetic-geometry",
+   "source_url": "https://github.com/formal-arithmetic-geometry/weil-conjectures",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 (Gemini APPROVE WITH CORRECTIONS): Weil Conjectures admission MN-THM-000051 (50 -> 51)",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-CON-000073",
+   "name": "Bin Wu",
+   "role": [
+    "author"
+   ],
+   "affiliation": "formal-arithmetic-geometry",
+   "source_url": "https://github.com/formal-arithmetic-geometry/weil-conjectures",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 (Gemini APPROVE WITH CORRECTIONS): Weil Conjectures admission MN-THM-000051 (50 -> 51)",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-CON-000074",
+   "name": "Edison Xie",
+   "role": [
+    "author"
+   ],
+   "affiliation": "formal-arithmetic-geometry",
+   "source_url": "https://github.com/formal-arithmetic-geometry/weil-conjectures",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 (Gemini APPROVE WITH CORRECTIONS): Weil Conjectures admission MN-THM-000051 (50 -> 51)",
+     "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-CON-000075",
+   "name": "Wei Yang",
+   "role": [
+    "author"
+   ],
+   "affiliation": "formal-arithmetic-geometry",
+   "source_url": "https://github.com/formal-arithmetic-geometry/weil-conjectures",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 (Gemini APPROVE WITH CORRECTIONS): Weil Conjectures admission MN-THM-000051 (50 -> 51)",
+     "changes": "Created."
+    }
+   ]
   }
  ],
  "ai_agents": [
@@ -5683,6 +6054,10 @@
   "MN-THM-000050": {
    "x": 635.5,
    "y": 4400
+  },
+  "MN-THM-000051": {
+   "x": 95.5,
+   "y": 4400
   }
  },
  "theorems": [
@@ -5813,6 +6188,13 @@
      "by": "MN-AGT-000001",
      "reason": "v33 companions + revision renumber",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 10,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 Weil admission MN-THM-000051 (50->51), comp-check re-pin, target queue Weil removed",
+     "changes": "Changed field(s): computational_checks"
     }
    ],
    "levels": {
@@ -5928,8 +6310,8 @@
     "summary": "Counted exactly 168 primes up to 1,000, and checked Euclid's trick six times: multiply the first few primes together and add 1, and the result always has a brand-new prime factor.",
     "detail": "Sieve of Eratosthenes to 1,000, cross-checked against independent trial division for every n in 2..1000: pi(1000)=168. Euclid construction for k=1..6 (N = product of first k primes, +1; each N leaves remainder 1 modulo each of the first k primes, and its smallest prime factor — found by trial division and re-verified prime — is not among them): k=1: 2+1=3, new prime factor 3; k=2: 6+1=7, new prime factor 7; k=3: 30+1=31, new prime factor 31; k=4: 210+1=211, new prime factor 211; k=5: 2310+1=2311, new prime factor 2311; k=6: 30030+1=30031, new prime factor 59.",
     "note": "Exact arithmetic (integers, no rounding). Infinitude itself is not finitely testable; L5 verifies pi(1000)=168 and Euclid's construction on the first six primes. Instance test — not a proof.",
-    "run_sha256": "6f76f4bba6bfc72f2dd1cdb74c32bbd3915a69d79c2a9d2ab668bbf5a10a9461",
-    "script_sha256": "0d315bd08c91f687af5f1990a169f3f3046e17b9c47a376505d387bfbf349223"
+    "run_sha256": "5e2c36904f1b90773ac050532f320c927b1f78f21198ddd078f79172faa5ae38",
+    "script_sha256": "074e11cf58a2c545a84ef342805847ab9565b055b4c8b4a109331f656ffcce25"
    }
   },
   {
@@ -6087,6 +6469,13 @@
      "by": "MN-AGT-000001",
      "reason": "v33 companions + revision renumber",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 14,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 Weil admission MN-THM-000051 (50->51), comp-check re-pin, target queue Weil removed",
+     "changes": "Changed field(s): computational_checks"
     }
    ],
    "levels": {
@@ -6182,8 +6571,8 @@
     "summary": "Checked every fraction with denominator up to 5,000: none of them squares to exactly 2.",
     "detail": "Exhaustive exact-integer search: for every q in 1..5000 and every p in 1..(floor(sqrt(2)*q)+1), verified p^2 != 2*q^2 (17,683,705 (p,q) pairs tested). No fraction p/q with q <= 5000 squares to 2.",
     "note": "Exact arithmetic (integers, no rounding). Irrationality itself is not finitely testable; L5 verifies exhaustively that no fraction with denominator <= 5,000 squares to 2. Instance test — not a proof.",
-    "run_sha256": "6f76f4bba6bfc72f2dd1cdb74c32bbd3915a69d79c2a9d2ab668bbf5a10a9461",
-    "script_sha256": "0d315bd08c91f687af5f1990a169f3f3046e17b9c47a376505d387bfbf349223"
+    "run_sha256": "5e2c36904f1b90773ac050532f320c927b1f78f21198ddd078f79172faa5ae38",
+    "script_sha256": "074e11cf58a2c545a84ef342805847ab9565b055b4c8b4a109331f656ffcce25"
    }
   },
   {
@@ -6316,6 +6705,13 @@
      "by": "MN-AGT-000001",
      "reason": "v33 companions + revision renumber",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 11,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 Weil admission MN-THM-000051 (50->51), comp-check re-pin, target queue Weil removed",
+     "changes": "Changed field(s): computational_checks"
     }
    ],
    "levels": {
@@ -6431,8 +6827,8 @@
     "summary": "Added up 1+2+...+n the slow way for every n up to 10,000 and matched it against the shortcut formula n(n+1)/2 every time.",
     "detail": "For every n in 0..10000: running total computed by direct addition equals n(n+1)/2 exactly (10,001 values, exact integer arithmetic; n(n+1) is always even, so the division is exact).",
     "note": "Exact arithmetic (integers/fractions, no rounding). Finite-range instance test — it tests examples, it does not prove the theorem.",
-    "run_sha256": "6f76f4bba6bfc72f2dd1cdb74c32bbd3915a69d79c2a9d2ab668bbf5a10a9461",
-    "script_sha256": "0d315bd08c91f687af5f1990a169f3f3046e17b9c47a376505d387bfbf349223"
+    "run_sha256": "5e2c36904f1b90773ac050532f320c927b1f78f21198ddd078f79172faa5ae38",
+    "script_sha256": "074e11cf58a2c545a84ef342805847ab9565b055b4c8b4a109331f656ffcce25"
    }
   },
   {
@@ -6577,6 +6973,13 @@
      "by": "MN-AGT-000001",
      "reason": "v33 companions + revision renumber",
      "changes": "Changed field(s): computational_checks, dependents"
+    },
+    {
+     "version": 12,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 Weil admission MN-THM-000051 (50->51), comp-check re-pin, target queue Weil removed",
+     "changes": "Changed field(s): computational_checks"
     }
    ],
    "levels": {
@@ -6692,8 +7095,8 @@
     "summary": "Checked 2,713 right-angled triangles exactly (integer side-length triples and fraction-coordinate triangles): the squares of the two shorter sides always add up to the square of the longest side, exactly.",
     "detail": "Three exact families: (1) 1,225 Euclid-formula integer triples (a=m^2-n^2, b=2mn, c=m^2+n^2) for 2<=m<=50, 1<=n<m; (2) 1,200 rational-coordinate triangles with the right angle at the origin (directions (u,v) in [-3,3]^2 minus (0,0), leg scales in {1/2, 1, 3/2, 2, 5/3}); (3) 288 translated copies (right angle at (1/3,2/5), (-2/7,1/4) or (5/2,-3/2)). In families (2)-(3) the right angle was certified by an exact Fraction dot product equal to 0, recomputed from the coordinates, and AB^2+AC^2=BC^2 verified exactly from coordinates. Discrimination control: the non-right triangle (0,0),(3,0),(1,2) correctly does NOT satisfy the equality.",
     "note": "Exact arithmetic (fractions/integers, no rounding); right angles certified by exact dot products recomputed from coordinates. Finite instance test — not a proof.",
-    "run_sha256": "6f76f4bba6bfc72f2dd1cdb74c32bbd3915a69d79c2a9d2ab668bbf5a10a9461",
-    "script_sha256": "0d315bd08c91f687af5f1990a169f3f3046e17b9c47a376505d387bfbf349223"
+    "run_sha256": "5e2c36904f1b90773ac050532f320c927b1f78f21198ddd078f79172faa5ae38",
+    "script_sha256": "074e11cf58a2c545a84ef342805847ab9565b055b4c8b4a109331f656ffcce25"
    }
   },
   {
@@ -6847,6 +7250,13 @@
      "by": "MN-AGT-000001",
      "reason": "v33 companions + revision renumber",
      "changes": "Changed field(s): computational_checks, dependents"
+    },
+    {
+     "version": 12,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 Weil admission MN-THM-000051 (50->51), comp-check re-pin, target queue Weil removed",
+     "changes": "Changed field(s): computational_checks"
     }
    ],
    "levels": {
@@ -6942,8 +7352,8 @@
     "summary": "Checked every number up to 10,000: each one breaks into primes in exactly one way (two different factoring methods always agreed).",
     "detail": "Every n in 2..10,000 factorised twice by independent methods — (a) trial division by successive integers, (b) recursion on a sieve-built smallest-prime-factor table — and the two factorisations required to be identical (9,999 numbers). For each n also verified: factors multiply back to n, every factor is prime (independent trial-division primality test), and factors are in nondecreasing order.",
     "note": "Exact arithmetic (integers/fractions, no rounding). Finite-range instance test — it tests examples, it does not prove the theorem.",
-    "run_sha256": "6f76f4bba6bfc72f2dd1cdb74c32bbd3915a69d79c2a9d2ab668bbf5a10a9461",
-    "script_sha256": "0d315bd08c91f687af5f1990a169f3f3046e17b9c47a376505d387bfbf349223"
+    "run_sha256": "5e2c36904f1b90773ac050532f320c927b1f78f21198ddd078f79172faa5ae38",
+    "script_sha256": "074e11cf58a2c545a84ef342805847ab9565b055b4c8b4a109331f656ffcce25"
    }
   },
   {
@@ -7092,6 +7502,13 @@
      "by": "MN-AGT-000001",
      "reason": "v33 companions + revision renumber",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 12,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 Weil admission MN-THM-000051 (50->51), comp-check re-pin, target queue Weil removed",
+     "changes": "Changed field(s): computational_checks"
     }
    ],
    "levels": {
@@ -7202,8 +7619,8 @@
     "summary": "Checked a million combinations: whenever a prime divides a product, it always divides one of the two numbers being multiplied.",
     "detail": "All 25 primes p<100, all a,b in 0..199: 1,000,000 (p,a,b) combinations tested exactly; in the 130,187 combinations where p|ab, p divided a or b every time. Discrimination control: for composite modulus 6 the implication correctly fails (6|2*3 but 6 divides neither 2 nor 3).",
     "note": "Exact arithmetic (integers/fractions, no rounding). Finite-range instance test — it tests examples, it does not prove the theorem.",
-    "run_sha256": "6f76f4bba6bfc72f2dd1cdb74c32bbd3915a69d79c2a9d2ab668bbf5a10a9461",
-    "script_sha256": "0d315bd08c91f687af5f1990a169f3f3046e17b9c47a376505d387bfbf349223"
+    "run_sha256": "5e2c36904f1b90773ac050532f320c927b1f78f21198ddd078f79172faa5ae38",
+    "script_sha256": "074e11cf58a2c545a84ef342805847ab9565b055b4c8b4a109331f656ffcce25"
    }
   },
   {
@@ -7339,6 +7756,13 @@
      "by": "MN-AGT-000001",
      "reason": "v33 companions + revision renumber",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 10,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 Weil admission MN-THM-000051 (50->51), comp-check re-pin, target queue Weil removed",
+     "changes": "Changed field(s): computational_checks"
     }
    ],
    "levels": {
@@ -7444,8 +7868,8 @@
     "summary": "For every pair of numbers up to 300, found integers x and y (positive, negative or zero) making ax+by exactly equal to the pair's greatest common divisor.",
     "detail": "Extended Euclidean algorithm run on all 90,601 pairs (a,b) with 0<=a,b<=300 (zeros included; gcd(0,0)=0 by the standard convention). For each pair: a*x+b*y=g verified exactly, g cross-checked against math.gcd, and g verified to divide both a and b.",
     "note": "Exact arithmetic (integers/fractions, no rounding). Finite-range instance test — it tests examples, it does not prove the theorem.",
-    "run_sha256": "6f76f4bba6bfc72f2dd1cdb74c32bbd3915a69d79c2a9d2ab668bbf5a10a9461",
-    "script_sha256": "0d315bd08c91f687af5f1990a169f3f3046e17b9c47a376505d387bfbf349223"
+    "run_sha256": "5e2c36904f1b90773ac050532f320c927b1f78f21198ddd078f79172faa5ae38",
+    "script_sha256": "074e11cf58a2c545a84ef342805847ab9565b055b4c8b4a109331f656ffcce25"
    }
   },
   {
@@ -7586,6 +8010,13 @@
      "by": "MN-AGT-000001",
      "reason": "v33 companions + revision renumber",
      "changes": "Changed field(s): computational_checks, dependents"
+    },
+    {
+     "version": 11,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 Weil admission MN-THM-000051 (50->51), comp-check re-pin, target queue Weil removed",
+     "changes": "Changed field(s): computational_checks"
     }
    ],
    "levels": {
@@ -7691,8 +8122,8 @@
     "summary": "For every prime under 500 and every a from 1 to p-1, a^(p-1) leaves remainder 1 when divided by p — checked every case.",
     "detail": "All 95 primes p<500 (sieve, each re-verified prime by trial division), all a in 1..p-1: pow(a, p-1, p)==1 verified for 21,441 (p,a) pairs. Discrimination control: composite modulus 15 correctly fails (2^14 mod 15 = 4, not 1).",
     "note": "Exact arithmetic (integers/fractions, no rounding). Finite-range instance test — it tests examples, it does not prove the theorem.",
-    "run_sha256": "6f76f4bba6bfc72f2dd1cdb74c32bbd3915a69d79c2a9d2ab668bbf5a10a9461",
-    "script_sha256": "0d315bd08c91f687af5f1990a169f3f3046e17b9c47a376505d387bfbf349223"
+    "run_sha256": "5e2c36904f1b90773ac050532f320c927b1f78f21198ddd078f79172faa5ae38",
+    "script_sha256": "074e11cf58a2c545a84ef342805847ab9565b055b4c8b4a109331f656ffcce25"
    }
   },
   {
@@ -7817,6 +8248,13 @@
      "by": "MN-AGT-000001",
      "reason": "v33 companions + revision renumber",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 10,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 Weil admission MN-THM-000051 (50->51), comp-check re-pin, target queue Weil removed",
+     "changes": "Changed field(s): computational_checks"
     }
    ],
    "levels": {
@@ -7917,8 +8355,8 @@
     "summary": "Measured the three angles of 780 triangles (floating-point measurement): they always add up to 180 degrees (π radians), to within a billionth of a radian.",
     "detail": "780 deterministic triangles (integer coordinates A=(0,0), B=(a,b), C=(c,d) with a in 1..5, b in 0..3, c in 0..3, d in 1..5; plus a half/third-fraction coordinate family). Non-degeneracy (non-collinearity) certified exactly by integer/Fraction cross products before float conversion. Angles via atan2(|cross|, dot); largest observed |angle sum - pi| = 4.441e-16 radians, required < 1e-9.",
     "note": "Floating-point instance check (tolerance 1e-9 radians; angles via atan2). Triangle non-degeneracy certified exactly before float conversion. Finite instance test — not a proof.",
-    "run_sha256": "6f76f4bba6bfc72f2dd1cdb74c32bbd3915a69d79c2a9d2ab668bbf5a10a9461",
-    "script_sha256": "0d315bd08c91f687af5f1990a169f3f3046e17b9c47a376505d387bfbf349223"
+    "run_sha256": "5e2c36904f1b90773ac050532f320c927b1f78f21198ddd078f79172faa5ae38",
+    "script_sha256": "074e11cf58a2c545a84ef342805847ab9565b055b4c8b4a109331f656ffcce25"
    }
   },
   {
@@ -8053,6 +8491,13 @@
      "by": "MN-AGT-000001",
      "reason": "v33 companions + revision renumber",
      "changes": "Changed field(s): computational_checks, dependents"
+    },
+    {
+     "version": 11,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 Weil admission MN-THM-000051 (50->51), comp-check re-pin, target queue Weil removed",
+     "changes": "Changed field(s): computational_checks"
     }
    ],
    "levels": {
@@ -8153,8 +8598,8 @@
     "summary": "Added up geometric series term by term with exact fractions for five different ratios: the totals always matched the shortcut formula exactly.",
     "detail": "Ratios r in {1/2, 2/3, -1/3, 5/4, -3/2}, n (number of terms) in 0..60: term-by-term Fraction sum of r^0+...+r^(n-1) required to equal (1-r^n)/(1-r) exactly — 305 (r,n) cases, all exact, including negative and greater-than-1 ratios.",
     "note": "Exact arithmetic (integers/fractions, no rounding). Finite-range instance test — it tests examples, it does not prove the theorem.",
-    "run_sha256": "6f76f4bba6bfc72f2dd1cdb74c32bbd3915a69d79c2a9d2ab668bbf5a10a9461",
-    "script_sha256": "0d315bd08c91f687af5f1990a169f3f3046e17b9c47a376505d387bfbf349223"
+    "run_sha256": "5e2c36904f1b90773ac050532f320c927b1f78f21198ddd078f79172faa5ae38",
+    "script_sha256": "074e11cf58a2c545a84ef342805847ab9565b055b4c8b4a109331f656ffcce25"
    }
   },
   {
@@ -8289,6 +8734,13 @@
      "by": "MN-AGT-000001",
      "reason": "v33 companions + revision renumber",
      "changes": "Changed field(s): computational_checks, dependents"
+    },
+    {
+     "version": 11,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 Weil admission MN-THM-000051 (50->51), comp-check re-pin, target queue Weil removed",
+     "changes": "Changed field(s): computational_checks"
     }
    ],
    "levels": {
@@ -8389,8 +8841,8 @@
     "summary": "Checked every possible way of putting 4 items into 3 boxes, 5 into 4, and 6 into 5: some box always ended up with at least two items.",
     "detail": "Exhaustive enumeration of all assignments: 4 items->3 boxes (81 assignments), 5->4 (1,024), 6->5 (15,625) — every assignment has a box with >=2 items. Larger counting check: 101 items into 100 boxes — greedy one-per-box assignment exhausts all 100 boxes after 100 items, leaving no unused box for item 101. Sharpness control: 100 items into 100 boxes can avoid collision (identity assignment), so the threshold is exactly items > boxes.",
     "note": "Exact (integer counting). Exhaustive over all assignments for 4->3, 5->4 and 6->5, plus a counting check at 100 boxes and a sharpness control. Instance test — not a proof.",
-    "run_sha256": "6f76f4bba6bfc72f2dd1cdb74c32bbd3915a69d79c2a9d2ab668bbf5a10a9461",
-    "script_sha256": "0d315bd08c91f687af5f1990a169f3f3046e17b9c47a376505d387bfbf349223"
+    "run_sha256": "5e2c36904f1b90773ac050532f320c927b1f78f21198ddd078f79172faa5ae38",
+    "script_sha256": "074e11cf58a2c545a84ef342805847ab9565b055b4c8b4a109331f656ffcce25"
    }
   },
   {
@@ -8525,6 +8977,13 @@
      "by": "MN-AGT-000001",
      "reason": "v33 companions + revision renumber",
      "changes": "Changed field(s): computational_checks, dependents"
+    },
+    {
+     "version": 11,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 Weil admission MN-THM-000051 (50->51), comp-check re-pin, target queue Weil removed",
+     "changes": "Changed field(s): computational_checks"
     }
    ],
    "levels": {
@@ -8625,8 +9084,8 @@
     "summary": "Multiplied out (x+y)^n step by step up to n=20: the coefficients always matched the binomial coefficients exactly.",
     "detail": "Polynomial multiplication with exact integer coefficients for n=0..20: coefficients of (x+y)^n required to equal C(n,k) (math.comb) at every n; Pascal's recurrence C(n+1,k)=C(n,k-1)+C(n,k) verified on the multiplied-out coefficients themselves (210 recurrence checks); numeric evaluation (x+y)^n = sum C(n,k) x^k y^(n-k) verified exactly for (x,y) in [(2, 3), (-3, 5), (7, -2), (1, 1), (0, 4)] at every n (105 evaluations).",
     "note": "Exact arithmetic (integers/fractions, no rounding). Finite-range instance test — it tests examples, it does not prove the theorem.",
-    "run_sha256": "6f76f4bba6bfc72f2dd1cdb74c32bbd3915a69d79c2a9d2ab668bbf5a10a9461",
-    "script_sha256": "0d315bd08c91f687af5f1990a169f3f3046e17b9c47a376505d387bfbf349223"
+    "run_sha256": "5e2c36904f1b90773ac050532f320c927b1f78f21198ddd078f79172faa5ae38",
+    "script_sha256": "074e11cf58a2c545a84ef342805847ab9565b055b4c8b4a109331f656ffcce25"
    }
   },
   {
@@ -8757,6 +9216,13 @@
      "by": "MN-AGT-000001",
      "reason": "v33 companions + revision renumber",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 10,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 Weil admission MN-THM-000051 (50->51), comp-check re-pin, target queue Weil removed",
+     "changes": "Changed field(s): computational_checks"
     }
    ],
    "levels": {
@@ -8857,8 +9323,8 @@
     "summary": "Not applicable — this theorem is about infinite sets, so testing finite examples cannot check it. It is machine-checked in the Lean layer (L3) instead.",
     "detail": "No finite instance check was run, deliberately: any finite test would test a different (finite) statement and could mislead. Coverage for this theorem comes from L1 (literature), L2 (structured proof) and L3 (Lean, zero axioms).",
     "note": "Transfinite set-theoretic statement — finite instance testing is not applicable; machine-checked constructively in L3 with zero axioms.",
-    "run_sha256": "6f76f4bba6bfc72f2dd1cdb74c32bbd3915a69d79c2a9d2ab668bbf5a10a9461",
-    "script_sha256": "0d315bd08c91f687af5f1990a169f3f3046e17b9c47a376505d387bfbf349223"
+    "run_sha256": "5e2c36904f1b90773ac050532f320c927b1f78f21198ddd078f79172faa5ae38",
+    "script_sha256": "074e11cf58a2c545a84ef342805847ab9565b055b4c8b4a109331f656ffcce25"
    }
   },
   {
@@ -8982,6 +9448,13 @@
      "by": "MN-AGT-000001",
      "reason": "v33 companions + revision renumber",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 9,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 Weil admission MN-THM-000051 (50->51), comp-check re-pin, target queue Weil removed",
+     "changes": "Changed field(s): computational_checks"
     }
    ],
    "levels": {
@@ -9082,8 +9555,8 @@
     "summary": "Added up 1 + 1/2 + 1/3 + ... with exact fractions: the total passed 6 by the 1,024th term, and every doubling block added at least a half — so the total keeps growing without bound.",
     "detail": "Exact Fraction partial sums H_n to n=1,024. For each k=1..10: block sum over n in (2^(k-1), 2^k] verified >= 1/2 exactly (the block has 2^(k-1) terms, each >= 1/2^k), and H_{2^k} >= 1 + k/2 verified exactly. Decimal renderings of the exact fractions: k=1: block=0.5000 (>=1/2), H_2=1.5000 (>= 1.5); k=2: block=0.5833 (>=1/2), H_4=2.0833 (>= 2.0); k=3: block=0.6345 (>=1/2), H_8=2.7179 (>= 2.5); k=4: block=0.6629 (>=1/2), H_16=3.3807 (>= 3.0); k=5: block=0.6778 (>=1/2), H_32=4.0585 (>= 3.5); k=6: block=0.6854 (>=1/2), H_64=4.7439 (>= 4.0); k=7: block=0.6893 (>=1/2), H_128=5.4331 (>= 4.5); k=8: block=0.6912 (>=1/2), H_256=6.1243 (>= 5.0); k=9: block=0.6922 (>=1/2), H_512=6.8165 (>= 5.5); k=10: block=0.6927 (>=1/2), H_1024=7.5092 (>= 6.0).",
     "note": "Exact arithmetic (fractions, no rounding). Divergence is a statement about all partial sums; L5 verifies the block-growth pattern (>= 1/2 per doubling) exactly for the first ten doublings. Instance test — not a proof.",
-    "run_sha256": "6f76f4bba6bfc72f2dd1cdb74c32bbd3915a69d79c2a9d2ab668bbf5a10a9461",
-    "script_sha256": "0d315bd08c91f687af5f1990a169f3f3046e17b9c47a376505d387bfbf349223"
+    "run_sha256": "5e2c36904f1b90773ac050532f320c927b1f78f21198ddd078f79172faa5ae38",
+    "script_sha256": "074e11cf58a2c545a84ef342805847ab9565b055b4c8b4a109331f656ffcce25"
    }
   },
   {
@@ -9208,6 +9681,13 @@
      "by": "MN-AGT-000001",
      "reason": "v33 companions + revision renumber",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 9,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 Weil admission MN-THM-000051 (50->51), comp-check re-pin, target queue Weil removed",
+     "changes": "Changed field(s): computational_checks"
     }
    ],
    "levels": {
@@ -9308,8 +9788,8 @@
     "summary": "Checked 65,536 pairs of fractions: the average of two numbers is never less than the square root of their product, with equality only when the two numbers are equal.",
     "detail": "Exact rational grid: a,b ranging over all 256 distinct fractions p/q with 0<=p<=20, 1<=q<=20 (65,536 ordered pairs, including 0). Verified (a+b)^2 >= 4ab exactly for every pair; equality holds exactly on the 256 diagonal pairs a=b and is strict otherwise. A floating-point cross-check sqrt(ab) <= (a+b)/2 (tolerance 1e-12) agreed on the same grid.",
     "note": "Exact arithmetic (fractions). Tested the squared form (a+b)^2 >= 4ab, which for a,b >= 0 is equivalent to sqrt(ab) <= (a+b)/2 because both sides are non-negative and squaring preserves order; a floating-point square-root cross-check (tolerance 1e-12) agreed on the same grid. Finite instance test — not a proof.",
-    "run_sha256": "6f76f4bba6bfc72f2dd1cdb74c32bbd3915a69d79c2a9d2ab668bbf5a10a9461",
-    "script_sha256": "0d315bd08c91f687af5f1990a169f3f3046e17b9c47a376505d387bfbf349223"
+    "run_sha256": "5e2c36904f1b90773ac050532f320c927b1f78f21198ddd078f79172faa5ae38",
+    "script_sha256": "074e11cf58a2c545a84ef342805847ab9565b055b4c8b4a109331f656ffcce25"
    }
   },
   {
@@ -9439,6 +9919,13 @@
      "by": "MN-AGT-000001",
      "reason": "v33 companions + revision renumber",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 9,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 Weil admission MN-THM-000051 (50->51), comp-check re-pin, target queue Weil removed",
+     "changes": "Changed field(s): computational_checks"
     }
    ],
    "levels": {
@@ -9539,8 +10026,8 @@
     "summary": "Used bisection (repeatedly halving the interval) on three example functions: each time it narrowed in on a point where the function crosses the target value, with the sign change holding at every step.",
     "detail": "Exact rational bisection (80 iterations, exact sign tests, sign change asserted at every step, final width exactly (b-a)/2^80): x^2-2 on [0,2] brackets sqrt(2) with lo^2<2<hi^2; x^3-x-1 on [1,2] brackets its root. Floating-point bisection: cos(x)-x on [0,1], 51 iterations to final float bracket [0.7390851332151607, 0.7390851332151607] (width 0.000e+00, <=1e-15; the bracket collapses to the float fixed point where cos(x)==x exactly in double precision), |f(mid)|=0.000e+00 (<1e-12). Discrimination control: the discontinuous jump function (-1 below 1/2, +1 at/above 1/2) keeps its sign change under bisection yet never equals 0 — continuity is essential, which is why these instances test IVT but cannot prove it.",
     "note": "Exact rational bisection for x^2-2 and x^3-x-1; floating-point bisection for cos(x)-x. Instance testing only: the theorem's proof rests on completeness of the real numbers (L1-L3); L5 tests instances and does not prove the theorem.",
-    "run_sha256": "6f76f4bba6bfc72f2dd1cdb74c32bbd3915a69d79c2a9d2ab668bbf5a10a9461",
-    "script_sha256": "0d315bd08c91f687af5f1990a169f3f3046e17b9c47a376505d387bfbf349223"
+    "run_sha256": "5e2c36904f1b90773ac050532f320c927b1f78f21198ddd078f79172faa5ae38",
+    "script_sha256": "074e11cf58a2c545a84ef342805847ab9565b055b4c8b4a109331f656ffcce25"
    }
   },
   {
@@ -9664,6 +10151,13 @@
      "by": "MN-AGT-000001",
      "reason": "v33 companions + revision renumber",
      "changes": "Changed field(s): computational_checks, dependents"
+    },
+    {
+     "version": 9,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 Weil admission MN-THM-000051 (50->51), comp-check re-pin, target queue Weil removed",
+     "changes": "Changed field(s): computational_checks"
     }
    ],
    "levels": {
@@ -9769,8 +10263,8 @@
     "summary": "For every n from 2 to 80, (n-1)! leaves remainder n-1 on division by n exactly when n is prime — the biconditional held in every case.",
     "detail": "Exact integer arithmetic: (n-1)! mod n computed for all n in 2..80 (22 primes, 57 composites, primality by independent trial division). Primes all give n-1; composites never do. Stronger composite pattern also verified: composite n != 4 gives (n-1)! mod n == 0, while n=4 gives 3! mod 4 == 2 (the unique exception).",
     "note": "Exact arithmetic (integers/fractions, no rounding). Finite-range instance test — it tests examples, it does not prove the theorem.",
-    "run_sha256": "6f76f4bba6bfc72f2dd1cdb74c32bbd3915a69d79c2a9d2ab668bbf5a10a9461",
-    "script_sha256": "0d315bd08c91f687af5f1990a169f3f3046e17b9c47a376505d387bfbf349223"
+    "run_sha256": "5e2c36904f1b90773ac050532f320c927b1f78f21198ddd078f79172faa5ae38",
+    "script_sha256": "074e11cf58a2c545a84ef342805847ab9565b055b4c8b4a109331f656ffcce25"
    }
   },
   {
@@ -9885,6 +10379,13 @@
      "by": "MN-AGT-000001",
      "reason": "v33 companions + revision renumber",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 8,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 Weil admission MN-THM-000051 (50->51), comp-check re-pin, target queue Weil removed",
+     "changes": "Changed field(s): computational_checks"
     }
    ],
    "levels": {
@@ -9990,8 +10491,8 @@
     "summary": "For every pair of coprime moduli up to 20 and every choice of remainders, built a number meeting both congruences and confirmed by exhaustive search that it is the only one below the product of the moduli.",
     "detail": "Bezout construction x = a*v*n + b*u*m (u*m+v*n=1 from extended Euclid) verified on 26,348 systems over 216 coprime pairs (m,n in 2..20); uniqueness verified by exhaustive scan of [0, m*n) for every system. Sunzi's system x=2 (mod 3), x=3 (mod 5), x=2 (mod 7) solved by iterating the pair construction gives 23 (mod 105). Discrimination control: the non-coprime system x=1 (mod 4), x=2 (mod 6) has no solution at all (parity conflict), confirmed by exhaustive scan — coprimality is essential.",
     "note": "Exact arithmetic (integers/fractions, no rounding). Finite-range instance test — it tests examples, it does not prove the theorem.",
-    "run_sha256": "6f76f4bba6bfc72f2dd1cdb74c32bbd3915a69d79c2a9d2ab668bbf5a10a9461",
-    "script_sha256": "0d315bd08c91f687af5f1990a169f3f3046e17b9c47a376505d387bfbf349223"
+    "run_sha256": "5e2c36904f1b90773ac050532f320c927b1f78f21198ddd078f79172faa5ae38",
+    "script_sha256": "074e11cf58a2c545a84ef342805847ab9565b055b4c8b4a109331f656ffcce25"
    }
   },
   {
@@ -10107,6 +10608,13 @@
      "by": "MN-AGT-000001",
      "reason": "v33 companions + revision renumber",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 8,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 Weil admission MN-THM-000051 (50->51), comp-check re-pin, target queue Weil removed",
+     "changes": "Changed field(s): computational_checks"
     }
    ],
    "levels": {
@@ -10207,8 +10715,8 @@
     "summary": "For every modulus up to 80 and every a sharing no factor with it, a raised to the totient power leaves remainder 1 — checked every case.",
     "detail": "phi(n) computed by direct gcd counting; pow(a, phi(n), n) == 1 verified for 1,965 coprime (a,n) pairs with 2<=n<=80. Fermat special case included: for prime p, phi(p)=p-1 by the same count. Negative control: the non-coprime pair a=2, n=4 gives 2^phi(4)=2^2 mod 4 = 0, not 1 — the coprimality hypothesis cannot be dropped.",
     "note": "Exact arithmetic (integers/fractions, no rounding). Finite-range instance test — it tests examples, it does not prove the theorem.",
-    "run_sha256": "6f76f4bba6bfc72f2dd1cdb74c32bbd3915a69d79c2a9d2ab668bbf5a10a9461",
-    "script_sha256": "0d315bd08c91f687af5f1990a169f3f3046e17b9c47a376505d387bfbf349223"
+    "run_sha256": "5e2c36904f1b90773ac050532f320c927b1f78f21198ddd078f79172faa5ae38",
+    "script_sha256": "074e11cf58a2c545a84ef342805847ab9565b055b4c8b4a109331f656ffcce25"
    }
   },
   {
@@ -10322,6 +10830,13 @@
      "by": "MN-AGT-000001",
      "reason": "v33 companions + revision renumber",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 8,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 Weil admission MN-THM-000051 (50->51), comp-check re-pin, target queue Weil removed",
+     "changes": "Changed field(s): computational_checks"
     }
    ],
    "levels": {
@@ -10422,8 +10937,8 @@
     "summary": "Across thousands of small integer polynomials, every rational root found by exhaustive search had its numerator dividing the constant term and its denominator dividing the leading coefficient — no exceptions.",
     "detail": "All 2,052 polynomials of degree 1-3 with coefficients in -3..3 and non-zero end coefficients. Rational roots searched exhaustively over p/q with |p|<=12, 1<=q<=12 by exact Fraction evaluation (5,648 root occurrences); each root in lowest terms verified p | a0 and q | an and membership in the theorem's candidate list (10,488 candidates evaluated). Discrimination: 9,908 candidates were not roots — the theorem filters candidates, it does not promise roots (e.g. x^2-2 has candidates +-1, +-2 and no rational root).",
     "note": "Exact arithmetic (integers/fractions, no rounding). Finite-range instance test — it tests examples, it does not prove the theorem.",
-    "run_sha256": "6f76f4bba6bfc72f2dd1cdb74c32bbd3915a69d79c2a9d2ab668bbf5a10a9461",
-    "script_sha256": "0d315bd08c91f687af5f1990a169f3f3046e17b9c47a376505d387bfbf349223"
+    "run_sha256": "5e2c36904f1b90773ac050532f320c927b1f78f21198ddd078f79172faa5ae38",
+    "script_sha256": "074e11cf58a2c545a84ef342805847ab9565b055b4c8b4a109331f656ffcce25"
    }
   },
   {
@@ -10539,6 +11054,13 @@
      "by": "MN-AGT-000001",
      "reason": "v33 companions + revision renumber",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 8,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 Weil admission MN-THM-000051 (50->51), comp-check re-pin, target queue Weil removed",
+     "changes": "Changed field(s): computational_checks"
     }
    ],
    "levels": {
@@ -10644,8 +11166,8 @@
     "summary": "For thousands of pairs of small integer vectors, the squared dot product never exceeded the product of the squared lengths, with equality exactly when one vector is a multiple of the other.",
     "detail": "Exact integer arithmetic on 5,884,851 ordered pairs of vectors of lengths 2-4 with entries in -3..3: (sum u_i v_i)^2 <= (sum u_i^2)(sum v_i^2) verified for every pair; the gap verified to equal Lagrange's identity (1/2) sum_{i,j} (u_i v_j - u_j v_i)^2 exactly; equality held on exactly the 12,531 linearly dependent pairs (including zero-vector and negative-multiple cases) and was strict on the other 5,872,320. Rational instances: u=(1/2,-3/4,2), v=(2,1/3,-1) gives (u.v)^2 < |u|^2|v|^2 strictly; v=-3u gives equality — both checked exactly with Fractions.",
     "note": "Exact arithmetic (integers/fractions, no rounding). Tested the squared finite-sum form (sum u_i v_i)^2 <= (sum u_i^2)(sum v_i^2), equivalent to |<u,v>| <= ||u|| ||v|| for the dot product since both sides are non-negative; the general inner-product statement rests on L1-L3. Finite instance test — not a proof.",
-    "run_sha256": "6f76f4bba6bfc72f2dd1cdb74c32bbd3915a69d79c2a9d2ab668bbf5a10a9461",
-    "script_sha256": "0d315bd08c91f687af5f1990a169f3f3046e17b9c47a376505d387bfbf349223"
+    "run_sha256": "5e2c36904f1b90773ac050532f320c927b1f78f21198ddd078f79172faa5ae38",
+    "script_sha256": "074e11cf58a2c545a84ef342805847ab9565b055b4c8b4a109331f656ffcce25"
    }
   },
   {
@@ -10760,6 +11282,13 @@
      "by": "MN-AGT-000001",
      "reason": "v33 companions + revision renumber",
      "changes": "Changed field(s): computational_checks, dependents"
+    },
+    {
+     "version": 8,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 Weil admission MN-THM-000051 (50->51), comp-check re-pin, target queue Weil removed",
+     "changes": "Changed field(s): computational_checks"
     }
    ],
    "levels": {
@@ -10865,8 +11394,8 @@
     "summary": "For each test predicate (squares beating a bound, remainder classes, primality) and for 200 deterministic finite sets, the least witness found by search always satisfied the predicate with every smaller number failing it.",
     "detail": "Bounded-search least witnesses verified exactly (witness satisfies the predicate; every smaller n fails it) for 17 decidable predicates: n*n > 0: least witness 1; n*n > 1: least witness 2; n*n > 2: least witness 2; n*n > 5: least witness 3; n*n > 10: least witness 4; n*n > 50: least witness 8; n*n > 100: least witness 11; n*n > 500: least witness 23; n*n > 999: least witness 32; n*n > 1000: least witness 32; n*n > 10000: least witness 101; n % 7 == 3: least witness 3; n prime (trial division): least witness 2; n prime and n > 100: least witness 101; n*n % 100 == 36: least witness 6; n % 13 == 5 and n*n > 200: least witness 18; n % 11 == 0 and n > 0: least witness 11. Set form: 200 deterministic pseudo-random finite subsets of 0..59 (fixed-seed LCG) given as characteristic predicates — least element exists, equals the set minimum, and is <= every member. Discrimination control: the everywhere-false predicate and n<0 correctly have no least witness — non-emptiness is essential.",
     "note": "Exact arithmetic (integers, no rounding). Least witnesses verified for decidable predicates and deterministic finite sets on bounded ranges; the principle itself (every non-empty set of naturals) is not finitely testable. Instance test — not a proof.",
-    "run_sha256": "6f76f4bba6bfc72f2dd1cdb74c32bbd3915a69d79c2a9d2ab668bbf5a10a9461",
-    "script_sha256": "0d315bd08c91f687af5f1990a169f3f3046e17b9c47a376505d387bfbf349223"
+    "run_sha256": "5e2c36904f1b90773ac050532f320c927b1f78f21198ddd078f79172faa5ae38",
+    "script_sha256": "074e11cf58a2c545a84ef342805847ab9565b055b4c8b4a109331f656ffcce25"
    }
   },
   {
@@ -10972,6 +11501,13 @@
      "by": "MN-AGT-000001",
      "reason": "v33 companions + revision renumber",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 7,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 Weil admission MN-THM-000051 (50->51), comp-check re-pin, target queue Weil removed",
+     "changes": "Changed field(s): computational_checks"
     }
    ],
    "levels": {
@@ -11072,8 +11608,8 @@
     "summary": "For every m up to 600 and every divisor n up to 60, the quotient and remainder always rebuild m exactly with the remainder smaller than the divisor — and no other pair does.",
     "detail": "Exhaustive exact-integer check on 36,060 (m,n) pairs (0<=m<=600, 1<=n<=60): m == n*q + r and r < n for q=m//n, r=m%n. Uniqueness verified in the window q' in q-2..q+2 (174,810 window pairs; r' = r + n*(q-q') exactly, so q'<=q-1 forces r'>=n and q'>=q+1 forces r'<0), plus a full scan of every q' in 0..m+1 for 3,630 smaller pairs. Discrimination control: with r<=n instead of r<n uniqueness correctly fails (m=12, n=3: both (4,0) and (3,3) satisfy the equation) — the strict bound is essential.",
     "note": "Exact arithmetic (integers, no rounding). Exhaustive over 0<=m<=600, 1<=n<=60 with window and full-scan uniqueness checks. Finite-range instance test — it tests examples, it does not prove the theorem.",
-    "run_sha256": "6f76f4bba6bfc72f2dd1cdb74c32bbd3915a69d79c2a9d2ab668bbf5a10a9461",
-    "script_sha256": "0d315bd08c91f687af5f1990a169f3f3046e17b9c47a376505d387bfbf349223"
+    "run_sha256": "5e2c36904f1b90773ac050532f320c927b1f78f21198ddd078f79172faa5ae38",
+    "script_sha256": "074e11cf58a2c545a84ef342805847ab9565b055b4c8b4a109331f656ffcce25"
    }
   },
   {
@@ -11196,6 +11732,13 @@
      "by": "MN-AGT-000001",
      "reason": "v33 companions + revision renumber",
      "changes": "Changed field(s): computational_checks, dependents"
+    },
+    {
+     "version": 8,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 Weil admission MN-THM-000051 (50->51), comp-check re-pin, target queue Weil removed",
+     "changes": "Changed field(s): computational_checks"
     }
    ],
    "levels": {
@@ -11301,8 +11844,8 @@
     "summary": "Bisection with exact fractions bracketed the least upper bound of {x : x² < 2} to within 2/2⁴⁰, with the lower end always inside the set and the upper end always a true upper bound; the set {1 − 1/n} has least upper bound exactly 1, and finite sets have sup equal to their max.",
     "detail": "S1={x>=0 : x*x<2}: 40 exact bisection steps on [0,2] maintaining lo*lo<2<=hi*hi and hi-lo=2/2^k exactly at every step (lo increased on 22 steps); final bracket width 2/2^40. lo is not an upper bound: the explicit rational y=lo+(2-lo*lo)/(2*hi+2) satisfies y>lo and y*y<2 exactly. hi is an upper bound: verified on 10,050 sampled rationals p/q (x*x<2 forces x<=hi; x>hi forces x*x>=2 by exact monotonicity of squaring). Companion {x>=0 : x*x<4} (sup=2): same bisection brackets 2 with lo*lo<4 strict throughout — the <= invariant is caught here, where bisection hits the boundary point 2 (2*2=4 is not < 4). S2={1-1/n}: 1 is an upper bound (1-1/n<1 exactly, n=1..1000) and 1-1/N is not (witness n=N+1), N=1..100; leastness verified on sampled rationals u<1. S3: 4 finite sets, sup==max exactly (max is a member, an upper bound, and any smaller candidate is beaten by max itself).",
     "note": "Exact rational arithmetic (Fractions, no rounding). Bisection brackets suprema on instances ({x*x<2}, {x*x<4}, {1-1/n}, finite sets) with exact width and bound properties; completeness itself (every non-empty bounded-above set of reals) is not finitely testable. Instance test — not a proof.",
-    "run_sha256": "6f76f4bba6bfc72f2dd1cdb74c32bbd3915a69d79c2a9d2ab668bbf5a10a9461",
-    "script_sha256": "0d315bd08c91f687af5f1990a169f3f3046e17b9c47a376505d387bfbf349223"
+    "run_sha256": "5e2c36904f1b90773ac050532f320c927b1f78f21198ddd078f79172faa5ae38",
+    "script_sha256": "074e11cf58a2c545a84ef342805847ab9565b055b4c8b4a109331f656ffcce25"
    }
   },
   {
@@ -11412,6 +11955,13 @@
      "by": "MN-AGT-000001",
      "reason": "v33 companions + revision renumber",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 7,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 Weil admission MN-THM-000051 (50->51), comp-check re-pin, target queue Weil removed",
+     "changes": "Changed field(s): computational_checks"
     }
    ],
    "levels": {
@@ -11517,8 +12067,8 @@
     "summary": "For every test rational — negatives, fractions, million-scale values, integers — floor(x)+1 was always the least integer strictly above x, and 1/n could always be made smaller than any given epsilon.",
     "detail": "Exact Fraction arithmetic on 841 rationals (p/q grid, integers, 10^6-scale values, k-1/2^k and k+1/2^k forms for k=0..30): n=floor(x)+1 (exact floor via numerator//denominator) satisfies x<n and n-1<=x (minimality), and the natural-number witness max(0, floor(x)+1) is the least natural exceeding x. Epsilon form: 450 cases (eps=1/k for k=1..50, least n=k+1 with 1/n<eps verified exactly, plus general rational eps). Multiplicative form: 16 (x,y) pairs with n*x>y minimal. Discrimination control: n=floor(x) correctly fails for integer x (x<n is false when n=x).",
     "note": "Exact rational arithmetic (Fractions, no rounding). Least-integer and epsilon forms verified on a wide rational grid including 10^6-scale values; the property for all reals rests on L1-L3. Finite instance test — not a proof.",
-    "run_sha256": "6f76f4bba6bfc72f2dd1cdb74c32bbd3915a69d79c2a9d2ab668bbf5a10a9461",
-    "script_sha256": "0d315bd08c91f687af5f1990a169f3f3046e17b9c47a376505d387bfbf349223"
+    "run_sha256": "5e2c36904f1b90773ac050532f320c927b1f78f21198ddd078f79172faa5ae38",
+    "script_sha256": "074e11cf58a2c545a84ef342805847ab9565b055b4c8b4a109331f656ffcce25"
    }
   },
   {
@@ -11629,6 +12179,13 @@
      "by": "MN-AGT-000001",
      "reason": "v33 companions + revision renumber",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 7,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 Weil admission MN-THM-000051 (50->51), comp-check re-pin, target queue Weil removed",
+     "changes": "Changed field(s): computational_checks"
     }
    ],
    "levels": {
@@ -11729,8 +12286,8 @@
     "summary": "Extracted convergent and monotone subsequences from bounded example sequences with exact fractions: the even terms of (−1)ⁿ + 1/(n+1) close in on 1 with an exact 1/(2k+1) error, the peak argument produced monotone subsequences from two test sequences, and 1 − 1/(n+1) climbs to its least upper bound 1.",
     "detail": "(a) x_n=(-1)^n+1/(n+1), n=0..99: |x_n|<=2 exactly; even subsequence |x_{2k}-1|==1/(2k+1) exactly with tail bounds |x_{2k}-1|<=1/(2K+1) for k>=K verified exactly; odd subsequence |x_{2k+1}+1|==1/(2k+2). (b) Peak-argument extraction (peaks form a non-increasing subsequence; the greedy smallest-larger walk from a non-peak forms a strictly increasing one), indices strictly increasing and values monotone verified exactly: seq1 ((7n)%11)/3 - 1/(n+1): 4 peaks (non-increasing subsequence), greedy strictly-increasing subsequence of length 20, all terms within [-1, 1907/573]; seq2 fixed-seed pseudo-random: 10 peaks (non-increasing subsequence), greedy strictly-increasing subsequence of length 9, all terms within [-999/200, 5]. (c) x_n=1-1/(n+1): strictly increasing, bounded by 1, |x_n-1|==1/(n+1) exactly; sup=1 instance property (1 an upper bound; 1-1/N beaten by x_N); eps-tail thresholds verified for eps=1/k, k=1..50.",
     "note": "Exact rational arithmetic (Fractions, no rounding). Finite computation exercises the peak-argument extraction algorithm and exact convergence bounds on instances; it does not verify the infinitary statement (every bounded sequence has a convergent subsequence), which rests on L1-L3. Instance test — not a proof.",
-    "run_sha256": "6f76f4bba6bfc72f2dd1cdb74c32bbd3915a69d79c2a9d2ab668bbf5a10a9461",
-    "script_sha256": "0d315bd08c91f687af5f1990a169f3f3046e17b9c47a376505d387bfbf349223"
+    "run_sha256": "5e2c36904f1b90773ac050532f320c927b1f78f21198ddd078f79172faa5ae38",
+    "script_sha256": "074e11cf58a2c545a84ef342805847ab9565b055b4c8b4a109331f656ffcce25"
    }
   },
   {
@@ -11835,6 +12392,13 @@
      "by": "MN-AGT-000001",
      "reason": "v33 companions + revision renumber",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 6,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 Weil admission MN-THM-000051 (50->51), comp-check re-pin, target queue Weil removed",
+     "changes": "Changed field(s): computational_checks"
     }
    ],
    "levels": {
@@ -11935,8 +12499,8 @@
     "summary": "For each of the primes 2, 3, 5, 7, 11 and 13, checked every denominator up to 2,000: no fraction with that denominator squares to the prime.",
     "detail": "Exact-integer search: for p in [2, 3, 5, 7, 11, 13] (each verified prime by trial division) and every b in 1..2000, p*b^2 is not a perfect square (math.isqrt exact test; 12,000 (p,b) pairs), so no a/b with b <= 2000 satisfies a^2 = p*b^2. Independent cross-check by the direct a-loop for b <= 50 (19,211 (a,b) pairs): a^2 != p*b^2 throughout. Control: 4*1^2 = 2^2 is correctly recognised as a square, so the test discriminates.",
     "note": "Exact arithmetic (integers, no rounding). Irrationality itself is not finitely testable; L5 verifies exhaustively that no fraction with denominator <= 2,000 squares to any of the primes 2, 3, 5, 7, 11, 13, by two independent exact methods. Instance test — not a proof.",
-    "run_sha256": "6f76f4bba6bfc72f2dd1cdb74c32bbd3915a69d79c2a9d2ab668bbf5a10a9461",
-    "script_sha256": "0d315bd08c91f687af5f1990a169f3f3046e17b9c47a376505d387bfbf349223"
+    "run_sha256": "5e2c36904f1b90773ac050532f320c927b1f78f21198ddd078f79172faa5ae38",
+    "script_sha256": "074e11cf58a2c545a84ef342805847ab9565b055b4c8b4a109331f656ffcce25"
    }
   },
   {
@@ -12052,6 +12616,13 @@
      "by": "MN-AGT-000001",
      "reason": "v33 companions + revision renumber",
      "changes": "Changed field(s): computational_checks, dependents"
+    },
+    {
+     "version": 7,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 Weil admission MN-THM-000051 (50->51), comp-check re-pin, target queue Weil removed",
+     "changes": "Changed field(s): computational_checks"
     }
    ],
    "levels": {
@@ -12152,8 +12723,8 @@
     "summary": "On f(x) = x² − 3x + 2 over [1, 2] both endpoints are 0 and the derivative 2x − 3 is exactly 0 at c = 3/2, strictly inside the interval; a cubic instance g(x) = x³ − 3x on [−1, 2] has its interior stationary point at c = 1.",
     "detail": "Exact Fractions throughout. f(1)=f(2)=0 exactly; derivative formula certified by the exact expansion f(x+h)-f(x) = h(2x-3) + h^2 on a rational grid (x=k/7, four h values), so 2x-3 is the exact linear coefficient. c=3/2: 1<3/2<2 and 2*(3/2)-3=0 exactly, f(3/2)=-1/4; f' strictly increasing on the grid (exact slope 2), so c is unique. Second instance g(x)=x^3-3x on [-1,2]: g(-1)=g(2)=2, exact expansion with g'(x)=3x^2-3, interior root c=1 (g'(1)=0); the other root c=-1 is the endpoint and is correctly excluded. Control: f'(4/3)=-1/3 != 0, so a wrong claimed root fails.",
     "note": "Exact rational arithmetic (Fractions, no rounding). Stationary points verified exactly on polynomial instances with derivative formulas certified by exact h-expansions; the theorem for all differentiable functions rests on L1-L3 (extreme values + Fermat's interior-extremum argument). Finite instance test — not a proof.",
-    "run_sha256": "6f76f4bba6bfc72f2dd1cdb74c32bbd3915a69d79c2a9d2ab668bbf5a10a9461",
-    "script_sha256": "0d315bd08c91f687af5f1990a169f3f3046e17b9c47a376505d387bfbf349223"
+    "run_sha256": "5e2c36904f1b90773ac050532f320c927b1f78f21198ddd078f79172faa5ae38",
+    "script_sha256": "074e11cf58a2c545a84ef342805847ab9565b055b4c8b4a109331f656ffcce25"
    }
   },
   {
@@ -12267,6 +12838,13 @@
      "by": "MN-AGT-000001",
      "reason": "v33 companions + revision renumber",
      "changes": "Changed field(s): computational_checks, dependents"
+    },
+    {
+     "version": 7,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 Weil admission MN-THM-000051 (50->51), comp-check re-pin, target queue Weil removed",
+     "changes": "Changed field(s): computational_checks"
     }
    ],
    "levels": {
@@ -12367,8 +12945,8 @@
     "summary": "Three exact instances: x² on [1, 3] has slope 4 matched by derivative 2c at c = 2; x² on [−1, 2] has slope 1 matched at c = 1/2; x³ − 3x on [−1, 2] has slope 0 matched at c = 1.",
     "detail": "Exact Fractions throughout; derivative formulas certified by exact h-expansions on a rational grid as in the Rolle check. f(x)=x^2 on [1,3]: slope=(9-1)/(3-1)=4, c=2, f'(c)=4 exactly; f(x)=x^2 on [-1,2]: slope=(4-1)/(2--1)=1, c=1/2, f'(c)=1 exactly; f(x)=x^3-3x on [-1,2]: slope=(2-2)/(2--1)=0, c=1, f'(c)=0 exactly. Control: claiming c=5/2 on the first instance gives 2c=5 != 4 and fails.",
     "note": "Exact rational arithmetic (Fractions, no rounding). Slope-equality points verified exactly on polynomial instances; the theorem for all continuous/differentiable functions rests on L1-L3 via Rolle's theorem. Finite instance test — not a proof.",
-    "run_sha256": "6f76f4bba6bfc72f2dd1cdb74c32bbd3915a69d79c2a9d2ab668bbf5a10a9461",
-    "script_sha256": "0d315bd08c91f687af5f1990a169f3f3046e17b9c47a376505d387bfbf349223"
+    "run_sha256": "5e2c36904f1b90773ac050532f320c927b1f78f21198ddd078f79172faa5ae38",
+    "script_sha256": "074e11cf58a2c545a84ef342805847ab9565b055b4c8b4a109331f656ffcce25"
    }
   },
   {
@@ -12477,6 +13055,13 @@
      "by": "MN-AGT-000001",
      "reason": "v33 companions + revision renumber",
      "changes": "Changed field(s): computational_checks, dependents"
+    },
+    {
+     "version": 7,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 Weil admission MN-THM-000051 (50->51), comp-check re-pin, target queue Weil removed",
+     "changes": "Changed field(s): computational_checks"
     }
    ],
    "levels": {
@@ -12572,8 +13157,8 @@
     "summary": "With gₙ = 1 − 1/n, hₙ = 1 + 1/n and fₙ = (n² + n + 1)/(n² + 2n), the squeeze gₙ ≤ fₙ ≤ hₙ held exactly for every n up to 500 and |fₙ − 1| = (n−1)/(n(n+2)) ≤ 1/n, so fₙ is forced to 1 with the outer sequences.",
     "detail": "Exact Fractions for n=1..500: g_n<=f_n<=h_n exactly; |g_n-1|=|h_n-1|=1/n exactly; |f_n-1|=(n-1)/(n(n+2))<=1/n exactly. Tail form verified: for eps=1/k (k=1..50), |f_n-1|<eps for every n>=k up to 500. Controls: 1+2/n exceeds h_n by exactly 1/n (the wrong variant fails the upper bound); at n=2 the squeeze is strict (1/2 < 7/8 < 3/2). Note: the candidate f_n=(n^2+3)/(n^2+2n) sometimes suggested for this instance violates g_n<=f_n for n>=6 (at n=10, f_n=103/120 < g_n=9/10) and was rejected by this exact check in favour of the f_n above.",
     "note": "Exact rational arithmetic (Fractions, no rounding). Squeeze inequalities and exact tail bounds verified for n=1..500 on one sequence triple; convergence for all sequences rests on L1-L3. Finite instance test — not a proof.",
-    "run_sha256": "6f76f4bba6bfc72f2dd1cdb74c32bbd3915a69d79c2a9d2ab668bbf5a10a9461",
-    "script_sha256": "0d315bd08c91f687af5f1990a169f3f3046e17b9c47a376505d387bfbf349223"
+    "run_sha256": "5e2c36904f1b90773ac050532f320c927b1f78f21198ddd078f79172faa5ae38",
+    "script_sha256": "074e11cf58a2c545a84ef342805847ab9565b055b4c8b4a109331f656ffcce25"
    }
   },
   {
@@ -12683,6 +13268,13 @@
      "by": "MN-AGT-000001",
      "reason": "v33 companions + revision renumber",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 6,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 Weil admission MN-THM-000051 (50->51), comp-check re-pin, target queue Weil removed",
+     "changes": "Changed field(s): computational_checks"
     }
    ],
    "levels": {
@@ -12783,8 +13375,8 @@
     "summary": "f(x) = x² − 4x + 3 on [0, 5] attains its minimum −1 at x = 2 and its maximum 8 at the endpoint x = 5, certified by the exact factorisations f(x) + 1 = (x − 2)² and 8 − f(x) = (5 − x)(x + 1).",
     "detail": "Exact Fractions. Completing the square: f(x)=(x-2)^2-1 identically (verified on the tenths grid 0..5 and by coefficient expansion), so f(x)>=-1 everywhere with equality only at x=2, f(2)=-1. Maximum: 8-f(x)=(5-x)(x+1)>=0 exactly on [0,5] (factor signs verified on a finer grid with outside controls), equality only at x=5, f(5)=8; f(0)=3. Grid minimiser/maximiser unique. Controls: claiming minimum -2 fails attainment (f(2)=-1); claiming maximum 3 fails since f(5)=8.",
     "note": "Exact rational arithmetic (Fractions, no rounding). Extrema on one polynomial instance certified by exact factorisations whose sign arguments cover the whole interval; attainment for all continuous functions on compact sets rests on L1-L3 (completeness). Finite instance test — not a proof.",
-    "run_sha256": "6f76f4bba6bfc72f2dd1cdb74c32bbd3915a69d79c2a9d2ab668bbf5a10a9461",
-    "script_sha256": "0d315bd08c91f687af5f1990a169f3f3046e17b9c47a376505d387bfbf349223"
+    "run_sha256": "5e2c36904f1b90773ac050532f320c927b1f78f21198ddd078f79172faa5ae38",
+    "script_sha256": "074e11cf58a2c545a84ef342805847ab9565b055b4c8b4a109331f656ffcce25"
    }
   },
   {
@@ -12936,6 +13528,13 @@
      "by": "MN-AGT-000001",
      "reason": "v33 companions + revision renumber",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 11,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 Weil admission MN-THM-000051 (50->51), comp-check re-pin, target queue Weil removed",
+     "changes": "Changed field(s): computational_checks"
     }
    ],
    "independent_reverification": {
@@ -13061,8 +13660,8 @@
     "summary": "Not applicable — the Riemann Hypothesis quantifies over all nontrivial zeros of ζ in ℂ, so no finite computation can instance-check it. Coverage comes from L1 (literature), L2 (architecture of the formal proof), L3 (community-certified formal proof) and L4 (independent machine re-verification).",
     "detail": "RH quantifies universally over all nontrivial zeros of ζ in ℂ. No exact finite instance procedure exists: zero locations are not exactly decidable quantities, numerical zero verification is interval arithmetic rather than exact arithmetic, and verifying finitely many zeros verifies a different (finite) statement. Finite checks of equivalent statements (Robin's inequality instances, Schoenfeld's bound at sampled x) instance those theorems, not RH's statement, and are recorded under those theorems when admitted. Coverage is L1 + L2 (architecture) + L3 (community certification) + L4 (machine re-verification).",
     "note": "Not applicable in principle: universal statement over infinitely many complex zeros with no exact finite instance test (cf. Cantor MN-THM-000013). Allowlisted for MN-THM-000032 in T16/R19 and evidence_layers.py.",
-    "run_sha256": "6f76f4bba6bfc72f2dd1cdb74c32bbd3915a69d79c2a9d2ab668bbf5a10a9461",
-    "script_sha256": "0d315bd08c91f687af5f1990a169f3f3046e17b9c47a376505d387bfbf349223"
+    "run_sha256": "5e2c36904f1b90773ac050532f320c927b1f78f21198ddd078f79172faa5ae38",
+    "script_sha256": "074e11cf58a2c545a84ef342805847ab9565b055b4c8b4a109331f656ffcce25"
    }
   },
   {
@@ -13169,6 +13768,13 @@
      "date": "2026-12-14",
      "by": "MN-AGT-000001",
      "reason": "v33 companions + revision renumber",
+     "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 6,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 Weil admission MN-THM-000051 (50->51), comp-check re-pin, target queue Weil removed",
      "changes": "Changed field(s): computational_checks"
     }
    ],
@@ -13283,8 +13889,8 @@
     "summary": "Exact bounded searches: no solutions for n=3 (c≤100), n=4 (c≤50), n=5 (c≤30); near miss 6³+8³=728 vs 9³=729; n=2 witnesses mark the boundary.",
     "detail": "Exact integer arithmetic. Exhaustive searches with 1≤a≤b<c: n=3, c≤100 — no solutions; n=4, c≤50 — no solutions; n=5, c≤30 — no solutions. Near miss: 6³+8³=728, 9³=729 (difference 1). Wrong-variant exclusions: 3³+4³=91≠125=5³; no solution with n≥3 and a,b,c≤10 (inside the n=3 search). Boundary witnesses (n=2 has solutions): (3,4,5), (6,8,10), (5,12,13), (9,12,15), (8,15,17). Modular instance facts: cubes mod 9 ∈ {0,1,8}; fourth powers mod 16 ∈ {0,1}. Contrast: 1729 = 1³+12³ = 9³+10³. Instances only, never the universal statement.",
     "note": "Exact integer arithmetic (no rounding). Bounded exhaustive searches (n=3 c≤100, n=4 c≤50, n=5 c≤30) plus near-miss, boundary-witness and modular instance facts; the theorem for all n≥3 rests on L1-L3 (Wiles; community-certified formalisation). Finite instance test — not a proof.",
-    "run_sha256": "6f76f4bba6bfc72f2dd1cdb74c32bbd3915a69d79c2a9d2ab668bbf5a10a9461",
-    "script_sha256": "0d315bd08c91f687af5f1990a169f3f3046e17b9c47a376505d387bfbf349223"
+    "run_sha256": "5e2c36904f1b90773ac050532f320c927b1f78f21198ddd078f79172faa5ae38",
+    "script_sha256": "074e11cf58a2c545a84ef342805847ab9565b055b4c8b4a109331f656ffcce25"
    }
   },
   {
@@ -13396,6 +14002,13 @@
      "by": "MN-AGT-000001",
      "reason": "v33 companions + revision renumber",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 6,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 Weil admission MN-THM-000051 (50->51), comp-check re-pin, target queue Weil removed",
+     "changes": "Changed field(s): computational_checks"
     }
    ],
    "independent_reverification": {
@@ -13504,8 +14117,8 @@
     "summary": "Not applicable — the statement quantifies over arbitrary closed simply connected 3-manifolds, so no finite computation can instance-check it. Coverage comes from L1 (Perelman; Kleiner–Lott; Morgan–Tian), L2 (structured Ricci-flow proof), L3 (community-certified formal proofs) and L4 (independent machine re-verification).",
     "detail": "The statement quantifies over arbitrary closed simply connected 3-manifolds. No exact finite instance procedure decides homeomorphism to S³ for arbitrary manifolds in MATHNET's comp-check sense; checking finitely many triangulations verifies a different (finite) statement. Finite object checks (triangulated S³ homology, Poincaré homology sphere group, Ricci flow on round S³) instance specific finite complexes, not the universal claim.",
     "note": "Not applicable in principle: universal statement over arbitrary closed simply connected 3-manifolds with no exact finite instance test in MATHNET's comp-check sense (cf. Cantor MN-THM-000013). Allowlisted for MN-THM-000034 in T16/R19 and evidence_layers.py.",
-    "run_sha256": "6f76f4bba6bfc72f2dd1cdb74c32bbd3915a69d79c2a9d2ab668bbf5a10a9461",
-    "script_sha256": "0d315bd08c91f687af5f1990a169f3f3046e17b9c47a376505d387bfbf349223"
+    "run_sha256": "5e2c36904f1b90773ac050532f320c927b1f78f21198ddd078f79172faa5ae38",
+    "script_sha256": "074e11cf58a2c545a84ef342805847ab9565b055b4c8b4a109331f656ffcce25"
    }
   },
   {
@@ -13608,6 +14221,13 @@
      "by": "MN-AGT-000001",
      "reason": "v33 companions + revision renumber",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 5,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 Weil admission MN-THM-000051 (50->51), comp-check re-pin, target queue Weil removed",
+     "changes": "Changed field(s): computational_checks"
     }
    ],
    "levels": {
@@ -13693,8 +14313,8 @@
     "summary": "Checked both directions on concrete functions: the area under x³−2x from −1 to 2 came out 3/4 by numerical integration, exactly F(2)−F(−1); and the rate of change of the accumulated area under eˣ at 0.7 came out e^0.7 — differentiation undoes integration.",
     "detail": "FTC-2: Simpson's rule, 2,000 subintervals (float; tolerance 1e-9 labelled). f(x)=x³−2x on [−1,2]: Simpson 0.750000000000 vs exact 3/4 (F(x)=x⁴/4−x², F(2)−F(−1)). f(x)=eˣ on [0,1]: Simpson 1.718281828459 vs e−1. FTC-1: G(x)=∫₀ˣ eᵗ dt by Simpson (400 subintervals); central difference at x=0.7, h=1e-3: 2.013753043 vs e^0.7=2.013752707 (tolerance 1e-5, labelled float/central-difference error). Controls: sign-flipped F(a)−F(b) fails both FTC-2 equalities; recovering f(0) instead of f(0.7) fails FTC-1.",
     "note": "Numerical integration (Simpson's rule, float; tolerances 1e-9 / 1e-5 labelled) on two concrete functions per direction, against exact antiderivative values. Finite instance test — not a proof.",
-    "run_sha256": "6f76f4bba6bfc72f2dd1cdb74c32bbd3915a69d79c2a9d2ab668bbf5a10a9461",
-    "script_sha256": "0d315bd08c91f687af5f1990a169f3f3046e17b9c47a376505d387bfbf349223"
+    "run_sha256": "5e2c36904f1b90773ac050532f320c927b1f78f21198ddd078f79172faa5ae38",
+    "script_sha256": "074e11cf58a2c545a84ef342805847ab9565b055b4c8b4a109331f656ffcce25"
    }
   },
   {
@@ -13797,6 +14417,13 @@
      "by": "MN-AGT-000001",
      "reason": "v33 companions + revision renumber",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 5,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 Weil admission MN-THM-000051 (50->51), comp-check re-pin, target queue Weil removed",
+     "changes": "Changed field(s): computational_checks"
     }
    ],
    "levels": {
@@ -13882,8 +14509,8 @@
     "summary": "Multiplied the prime factors (1−1/p²)⁻¹ together with exact fractions: the product climbs steadily and by p = 1000 sits just below π²/6 = 1.6449…, the Basel sum — the primes alone rebuild ζ(2). At s = 3 it lands in (1.201, 1.203); at s = 1 it blows past 10, where ζ has its pole.",
     "detail": "Exact Fraction arithmetic throughout; π enters only as the labelled float bound π²/6. s=2: partial products strictly increasing at every prime ≤ 1000 (168 primes); P_1000 = 1.644725190 < π²/6 = 1.644934067, gap 2.09e-04 < 0.01. Exact identity: ∏_{p≤7} Σ_{k≤12} p^(−2k) = Σ m⁻² over 7-smooth m (exponents ≤ 12), verified as exact fractions — the finite shadow of the product expansion. s=3: P_1000 = 1.202056822 ∈ (1.201, 1.203) exactly. s=1: ∏_{p≤1000} (1−1/p)⁻¹ = 12.3510 > 10 exactly (divergence at the pole). Controls: sign-flipped factors (1+p⁻²)⁻¹ give a product < 1, failing the π²/6 approach; factors over all integers ≥ 2 tend to 2, failing the upper bound.",
     "note": "Exact fraction arithmetic (no rounding); π enters only as a labelled float bound. Partial products to p=1000 at s=1,2,3 plus the exact 7-smooth expansion identity. Finite instance test — not a proof.",
-    "run_sha256": "6f76f4bba6bfc72f2dd1cdb74c32bbd3915a69d79c2a9d2ab668bbf5a10a9461",
-    "script_sha256": "0d315bd08c91f687af5f1990a169f3f3046e17b9c47a376505d387bfbf349223"
+    "run_sha256": "5e2c36904f1b90773ac050532f320c927b1f78f21198ddd078f79172faa5ae38",
+    "script_sha256": "074e11cf58a2c545a84ef342805847ab9565b055b4c8b4a109331f656ffcce25"
    }
   },
   {
@@ -13980,6 +14607,13 @@
      "by": "MN-AGT-000001",
      "reason": "v33 companions + revision renumber",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 5,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 Weil admission MN-THM-000051 (50->51), comp-check re-pin, target queue Weil removed",
+     "changes": "Changed field(s): computational_checks"
     }
    ],
    "levels": {
@@ -14065,8 +14699,8 @@
     "summary": "Added up 1 + 1/4 + 1/9 + … with exact fractions: by 2,000 terms the total is 1.6444…, closing in on π²/6 = 1.6449… from below, with the gap provably smaller than 1/2000.",
     "detail": "Exact Fraction partial sums S_N. S_100 = 1.634983900; S_1000 = 1.643934567; S_2000 = 1.644434192. π²/6 = 1.644934067 (float π, labelled). For each N: 0 < π²/6 − S_N < 1/N, where the 1/N bound is the exact telescoping tail bound Σ_{n>N} 1/n² < Σ_{n>N} 1/(n(n−1)) = 1/N. S_2000 > 8/5 exactly. Controls: target π²/5 fails the gap bound; claiming S_N > π²/6 fails the sign of the gap.",
     "note": "Exact fraction partial sums to N=2000; π enters only as a labelled float comparison against the exact 1/N tail bound. Finite instance test — not a proof.",
-    "run_sha256": "6f76f4bba6bfc72f2dd1cdb74c32bbd3915a69d79c2a9d2ab668bbf5a10a9461",
-    "script_sha256": "0d315bd08c91f687af5f1990a169f3f3046e17b9c47a376505d387bfbf349223"
+    "run_sha256": "5e2c36904f1b90773ac050532f320c927b1f78f21198ddd078f79172faa5ae38",
+    "script_sha256": "074e11cf58a2c545a84ef342805847ab9565b055b4c8b4a109331f656ffcce25"
    }
   },
   {
@@ -14162,6 +14796,13 @@
      "by": "MN-AGT-000001",
      "reason": "v33 companions + revision renumber",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 5,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 Weil admission MN-THM-000051 (50->51), comp-check re-pin, target queue Weil removed",
+     "changes": "Changed field(s): computational_checks"
     }
    ],
    "levels": {
@@ -14242,8 +14883,8 @@
     "summary": "Added up 1/2 + 1/3 + 1/5 + … over the primes: by 10,000 the total passed 2, and the next block of primes added more than another tenth — the total keeps growing. The squared version 1/p², by contrast, stays under 0.46 forever.",
     "detail": "Exact fractions. S(10^4) = Σ_{p≤10^4} 1/p = 2.483060 > 2 (1,229 primes). Block (10^4, 10^5]: 8,363 primes; dyadic counting bound — sub-block counts 1033/1941/3634/1755 over (10^4,2·10^4]/(2·10^4,4·10^4]/(4·10^4,8·10^4]/(8·10^4,10^5], each term > 1/(block top), giving block sum > 0.1631 > 1/10 exactly; hence S(10^5) > S(10^4) + 1/10. Control: T(1000) = Σ 1/p² = 0.452120 exactly, and Σ_{p>1000} 1/p² < Σ_{n>1000} 1/n² < 1/1000 (exact telescoping bound), so T(10^5) < 0.46 < 3/5 — the squared sum converges while Σ 1/p diverges. Controls: claiming S(10^4) > 3 fails; claiming T(10^5) < 2/5 fails.",
     "note": "Exact fraction sums and counting bounds to 10^5, with the convergent Σ1/p² control. Divergence itself is not finitely testable; L5 verifies the growth witnesses. Instance test — not a proof.",
-    "run_sha256": "6f76f4bba6bfc72f2dd1cdb74c32bbd3915a69d79c2a9d2ab668bbf5a10a9461",
-    "script_sha256": "0d315bd08c91f687af5f1990a169f3f3046e17b9c47a376505d387bfbf349223"
+    "run_sha256": "5e2c36904f1b90773ac050532f320c927b1f78f21198ddd078f79172faa5ae38",
+    "script_sha256": "074e11cf58a2c545a84ef342805847ab9565b055b4c8b4a109331f656ffcce25"
    }
   },
   {
@@ -14350,6 +14991,13 @@
      "by": "MN-AGT-000001",
      "reason": "v33 companions + revision renumber",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 5,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 Weil admission MN-THM-000051 (50->51), comp-check re-pin, target queue Weil removed",
+     "changes": "Changed field(s): computational_checks"
     }
    ],
    "levels": {
@@ -14435,8 +15083,8 @@
     "summary": "Weighed the primes with logarithms: θ(x), the sum of log p over primes up to x, stays within a whisker of x itself (θ(10000)/10000 = 0.99…), and the exact integer shadows check out — the primorial never beats 4ⁿ and lcm(1..n) always beats 2ⁿ.",
     "detail": "Exact integer checks: primorial(n) ≤ 4ⁿ for every n ≤ 2000 (the exponentiated θ bound); lcm(1..n) ≥ 2ⁿ for 7 ≤ n ≤ 300, and lcm(1..n)·(n+1) ≥ 2ⁿ for n ≤ 300 (ψ(n) ≥ n·log 2 − log(n+1) exponentiated, since e^ψ(n) = lcm(1..n)). Float checks (logarithms, labelled): θ(1000)/1000 = 0.9562; θ(5000)/5000 = 0.9823; θ(10000)/10000 = 0.9896, each in (0.9, 1.01) and θ(x) ≤ (log 4)·x. Controls: primorial ≤ 2ⁿ fails at n=7 (210 > 128); lcm ≥ 3ⁿ fails (lcm(1..7) = 420 < 2187).",
     "note": "Exact integer checks (primorial ≤ 4ⁿ to 2000; lcm(1..n) ≥ 2ⁿ to 300) plus float θ(x)/x spot values (logarithms labelled). Finite instance test — not a proof.",
-    "run_sha256": "6f76f4bba6bfc72f2dd1cdb74c32bbd3915a69d79c2a9d2ab668bbf5a10a9461",
-    "script_sha256": "0d315bd08c91f687af5f1990a169f3f3046e17b9c47a376505d387bfbf349223"
+    "run_sha256": "5e2c36904f1b90773ac050532f320c927b1f78f21198ddd078f79172faa5ae38",
+    "script_sha256": "074e11cf58a2c545a84ef342805847ab9565b055b4c8b4a109331f656ffcce25"
    }
   },
   {
@@ -14529,6 +15177,13 @@
      "by": "MN-AGT-000001",
      "reason": "v33 companions + revision renumber",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 5,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 Weil admission MN-THM-000051 (50->51), comp-check re-pin, target queue Weil removed",
+     "changes": "Changed field(s): computational_checks"
     }
    ],
    "levels": {
@@ -14609,8 +15264,8 @@
     "summary": "For every n from 1 to 10,000 there is always a prime between n and 2n — no exceptions. From n = 10 on there are always at least two, and the widest prime gap seen was far inside the doubling bound.",
     "detail": "Sieve to 20,000 (2,262 primes); for each n = 1..10,000 the least prime > n was located by binary search and checked ≤ 2n. Largest gap p − n observed: 36 (at small n; the bound allows gap ≤ n). Observed strengthening: for n ≥ 10 the count of primes in (n, 2n] is at least 2 (minimum seen: 3) — recorded as an observation to 10,000, not part of Bertrand's statement. Controls: strict p < 2n for all n ≥ 1 fails at n=1 (p=2); p ≤ 3n/2 fails at n=1 (p=2).",
     "note": "Exact sieve arithmetic (no rounding): every n ≤ 10,000 checked. The theorem for all n rests on L1-L3. Finite instance test — not a proof.",
-    "run_sha256": "6f76f4bba6bfc72f2dd1cdb74c32bbd3915a69d79c2a9d2ab668bbf5a10a9461",
-    "script_sha256": "0d315bd08c91f687af5f1990a169f3f3046e17b9c47a376505d387bfbf349223"
+    "run_sha256": "5e2c36904f1b90773ac050532f320c927b1f78f21198ddd078f79172faa5ae38",
+    "script_sha256": "074e11cf58a2c545a84ef342805847ab9565b055b4c8b4a109331f656ffcce25"
    }
   },
   {
@@ -14707,6 +15362,13 @@
      "by": "MN-AGT-000001",
      "reason": "v33 companions + revision renumber",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 4,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 Weil admission MN-THM-000051 (50->51), comp-check re-pin, target queue Weil removed",
+     "changes": "Changed field(s): computational_checks"
     }
    ],
    "levels": {
@@ -14787,8 +15449,8 @@
     "summary": "Counting primes exactly by sieve, π(x)·log x / x moves toward 1 as x grows: 1.1605 at 1,000, 1.1043 at 100,000, 1.0845 at 1,000,000 — the finite shadow of π(x) ~ x/log x, with θ(x)/x already within 1% of 1 at 100,000.",
     "detail": "Sieve to 10⁶; π(10⁶) = 78,498 asserted against the known constant (sieve self-check). Ratios r(x) = π(x)·log x / x (float log, labelled): r(10³) = 1.1605, r(10⁴) = 1.1320, r(10⁵) = 1.1043, r(10⁶) = 1.0845; all in (0.9, 1.20) and |r(10⁶) − 1| < |r(10³) − 1|. θ(10⁵)/10⁵ = 0.9969 ∈ (0.9, 1.01) — the θ-form shadow. Finite-range instance test of an asymptotic claim; it does not prove the limit. Controls: constant 2 (2x/log x) fails the ratio window; |r − 1| < 0.05 for all x ≥ 1000 fails at x = 1000.",
     "note": "Exact sieve counts (π(10⁶) = 78,498 asserted against the known constant) with float-log ratios labelled. The limit itself is not finitely testable; L5 verifies the finite-range convergence direction. Instance test — not a proof.",
-    "run_sha256": "6f76f4bba6bfc72f2dd1cdb74c32bbd3915a69d79c2a9d2ab668bbf5a10a9461",
-    "script_sha256": "0d315bd08c91f687af5f1990a169f3f3046e17b9c47a376505d387bfbf349223"
+    "run_sha256": "5e2c36904f1b90773ac050532f320c927b1f78f21198ddd078f79172faa5ae38",
+    "script_sha256": "074e11cf58a2c545a84ef342805847ab9565b055b4c8b4a109331f656ffcce25"
    }
   },
   {
@@ -14884,6 +15546,13 @@
      "by": "MN-AGT-000001",
      "reason": "v33 companions + revision renumber",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 4,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 Weil admission MN-THM-000051 (50->51), comp-check re-pin, target queue Weil removed",
+     "changes": "Changed field(s): computational_checks"
     }
    ],
    "levels": {
@@ -14964,8 +15633,8 @@
     "summary": "Every coprime lane keeps filling: at 100,000 the four mod-5 lanes hold 2,387 / 2,412 / 2,402 / 2,390 primes — near-equal, as equidistribution promises — while the non-coprime lane (4, 2) holds only the prime 2. Coprimality is doing real work.",
     "detail": "Exact sieve counts to 10⁵ for 11 coprime lanes; counts strictly increase 10³ → 10⁴ → 10⁵ in every lane. Mod-5 lanes at 10⁵: 2387/2412/2402/2390 (recomputed; spread 25). Control lane (4, 2) = {2} exactly — a non-coprime class holds at most one prime. PNT-in-AP shadow (float log, labelled): count·φ(q)·log(10⁵)/10⁵ ∈ (1.05, 1.12) for all q ≤ 10 lanes, inside the asserted (0.75, 1.30) window. Finite-range instance test; infinitude itself is not finitely testable. Controls: claiming ≥ 2 primes in lane (4, 2) fails; claiming count(3,1) beats count(3,2) by > 100 fails (4784 vs 4807).",
     "note": "Exact sieve lane counts to 10⁵ (mod-5 lanes 2387/2412/2402/2390 recomputed; non-coprime control lane {2}) with float-log PNT-in-AP ratios labelled. Infinitude is not finitely testable; L5 verifies lane growth and equidistribution shadows. Instance test — not a proof.",
-    "run_sha256": "6f76f4bba6bfc72f2dd1cdb74c32bbd3915a69d79c2a9d2ab668bbf5a10a9461",
-    "script_sha256": "0d315bd08c91f687af5f1990a169f3f3046e17b9c47a376505d387bfbf349223"
+    "run_sha256": "5e2c36904f1b90773ac050532f320c927b1f78f21198ddd078f79172faa5ae38",
+    "script_sha256": "074e11cf58a2c545a84ef342805847ab9565b055b4c8b4a109331f656ffcce25"
    }
   },
   {
@@ -15031,6 +15700,13 @@
      "by": "MN-AGT-000001",
      "reason": "v33 (Gemini GO with corrections): Lab RL-040..045 + RL-038 fix; Established ranks 4-11 (42 -> 50)",
      "changes": "Created."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 Weil admission MN-THM-000051 (50->51), comp-check re-pin, target queue Weil removed",
+     "changes": "Changed field(s): computational_checks"
     }
    ],
    "levels": {
@@ -15115,8 +15791,8 @@
     "summary": "Quadratic reciprocity sign law holds for every pair of distinct odd primes up to 1000, computed by Euler's criterion; the sign is −1 exactly when both are 3 mod 4.",
     "detail": "13861 prime pairs checked exactly (pow modular exponentiation). Control: 'product always +1' fails at p = 3, q = 7 (product −1). Finite instance test — not a proof.",
     "note": "Exact Euler-criterion sign law for all odd prime pairs ≤ 1000; always-+1 control fails at (3, 7). Finite instance test.",
-    "run_sha256": "6f76f4bba6bfc72f2dd1cdb74c32bbd3915a69d79c2a9d2ab668bbf5a10a9461",
-    "script_sha256": "0d315bd08c91f687af5f1990a169f3f3046e17b9c47a376505d387bfbf349223"
+    "run_sha256": "5e2c36904f1b90773ac050532f320c927b1f78f21198ddd078f79172faa5ae38",
+    "script_sha256": "074e11cf58a2c545a84ef342805847ab9565b055b4c8b4a109331f656ffcce25"
    }
   },
   {
@@ -15184,6 +15860,13 @@
      "by": "MN-AGT-000001",
      "reason": "v33 (Gemini GO with corrections): Lab RL-040..045 + RL-038 fix; Established ranks 4-11 (42 -> 50)",
      "changes": "Created."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 Weil admission MN-THM-000051 (50->51), comp-check re-pin, target queue Weil removed",
+     "changes": "Changed field(s): computational_checks"
     }
    ],
    "levels": {
@@ -15268,8 +15951,8 @@
     "summary": "65 = 8² + 1² = 7² + 4² and 21 has no representation; the even-exponent iff matches exhaustive search to 200.",
     "detail": "Exact integer search n ≤ 200. Control: 'any n with a 1-mod-4 factor works' dies on 21 = 3 × 7. Finite instance test — not a proof.",
     "note": "Exact exhaustive search n ≤ 200 against the even-exponent iff; 21 control. Finite instance test.",
-    "run_sha256": "6f76f4bba6bfc72f2dd1cdb74c32bbd3915a69d79c2a9d2ab668bbf5a10a9461",
-    "script_sha256": "0d315bd08c91f687af5f1990a169f3f3046e17b9c47a376505d387bfbf349223"
+    "run_sha256": "5e2c36904f1b90773ac050532f320c927b1f78f21198ddd078f79172faa5ae38",
+    "script_sha256": "074e11cf58a2c545a84ef342805847ab9565b055b4c8b4a109331f656ffcce25"
    }
   },
   {
@@ -15337,6 +16020,13 @@
      "by": "MN-AGT-000001",
      "reason": "v33 (Gemini GO with corrections): Lab RL-040..045 + RL-038 fix; Established ranks 4-11 (42 -> 50)",
      "changes": "Created."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 Weil admission MN-THM-000051 (50->51), comp-check re-pin, target queue Weil removed",
+     "changes": "Changed field(s): computational_checks"
     }
    ],
    "levels": {
@@ -15421,8 +16111,8 @@
     "summary": "Every n ≤ 100 is a sum of four squares by exact search; 7 = 4 + 1 + 1 + 1 already needs all four.",
     "detail": "Exact recursive integer search. Control: 'three squares suffice' fails at n = 7. Finite instance test — not a proof.",
     "note": "Exact search n ≤ 100; three-squares control fails at 7. Finite instance test.",
-    "run_sha256": "6f76f4bba6bfc72f2dd1cdb74c32bbd3915a69d79c2a9d2ab668bbf5a10a9461",
-    "script_sha256": "0d315bd08c91f687af5f1990a169f3f3046e17b9c47a376505d387bfbf349223"
+    "run_sha256": "5e2c36904f1b90773ac050532f320c927b1f78f21198ddd078f79172faa5ae38",
+    "script_sha256": "074e11cf58a2c545a84ef342805847ab9565b055b4c8b4a109331f656ffcce25"
    }
   },
   {
@@ -15490,6 +16180,13 @@
      "by": "MN-AGT-000001",
      "reason": "v33 (Gemini GO with corrections): Lab RL-040..045 + RL-038 fix; Established ranks 4-11 (42 -> 50)",
      "changes": "Created."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 Weil admission MN-THM-000051 (50->51), comp-check re-pin, target queue Weil removed",
+     "changes": "Changed field(s): computational_checks"
     }
    ],
    "levels": {
@@ -15574,8 +16271,8 @@
     "summary": "No a⁴ + b⁴ with a, b ≤ 100 is a perfect square (stronger not_fermat_42 form); exponent 2 works: 3² + 4² = 5².",
     "detail": "Bounded exact search — a witness, not a proof. Control: the same search at exponent 2 finds squares. The theorem rests on descent (L1–L3).",
     "note": "Bounded exact search a, b ≤ 100, stronger square form; exponent-2 control. Witness, not proof.",
-    "run_sha256": "6f76f4bba6bfc72f2dd1cdb74c32bbd3915a69d79c2a9d2ab668bbf5a10a9461",
-    "script_sha256": "0d315bd08c91f687af5f1990a169f3f3046e17b9c47a376505d387bfbf349223"
+    "run_sha256": "5e2c36904f1b90773ac050532f320c927b1f78f21198ddd078f79172faa5ae38",
+    "script_sha256": "074e11cf58a2c545a84ef342805847ab9565b055b4c8b4a109331f656ffcce25"
    }
   },
   {
@@ -15646,6 +16343,13 @@
      "by": "MN-AGT-000001",
      "reason": "v33 (Gemini GO with corrections): Lab RL-040..045 + RL-038 fix; Established ranks 4-11 (42 -> 50)",
      "changes": "Created."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 Weil admission MN-THM-000051 (50->51), comp-check re-pin, target queue Weil removed",
+     "changes": "Changed field(s): computational_checks"
     }
    ],
    "levels": {
@@ -15730,8 +16434,8 @@
     "summary": "Taylor at n = 6 traps e below 2.72 exactly (1957/720 plus a geometric tail bound); n = 4 alone gives only e < 325/119 ≈ 2.731 — the correction is recorded, not hidden.",
     "detail": "Exact Fraction arithmetic. Controls: n = 4 claim e < 2.72 fails; wrong-sign remainder at n = 1 forces e < 2, excluded by e > 5/2. Finite instance test.",
     "note": "Exact Fraction trap e < 2.72 at n = 6; n = 4 correction 325/119 recorded. Finite instance test.",
-    "run_sha256": "6f76f4bba6bfc72f2dd1cdb74c32bbd3915a69d79c2a9d2ab668bbf5a10a9461",
-    "script_sha256": "0d315bd08c91f687af5f1990a169f3f3046e17b9c47a376505d387bfbf349223"
+    "run_sha256": "5e2c36904f1b90773ac050532f320c927b1f78f21198ddd078f79172faa5ae38",
+    "script_sha256": "074e11cf58a2c545a84ef342805847ab9565b055b4c8b4a109331f656ffcce25"
    }
   },
   {
@@ -15803,6 +16507,13 @@
      "by": "MN-AGT-000001",
      "reason": "v33 (Gemini GO with corrections): Lab RL-040..045 + RL-038 fix; Established ranks 4-11 (42 -> 50)",
      "changes": "Created."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 Weil admission MN-THM-000051 (50->51), comp-check re-pin, target queue Weil removed",
+     "changes": "Changed field(s): computational_checks"
     }
    ],
    "levels": {
@@ -15882,8 +16593,8 @@
     "summary": "(1 + 1/n)ⁿ increases through 2, 2.25, 2.48832, 2.593742 toward e; (1 + 2/n)ⁿ is already above e at n = 10 — its limit is e².",
     "detail": "Exact Fraction values. Control: '(1 + 2/n)ⁿ → e' fails at n = 10 ((6/5)¹⁰ ≈ 6.19174). Finite instance test.",
     "note": "Exact Fraction iterates; (1 + 2/n)ⁿ → e control fails. Finite instance test.",
-    "run_sha256": "6f76f4bba6bfc72f2dd1cdb74c32bbd3915a69d79c2a9d2ab668bbf5a10a9461",
-    "script_sha256": "0d315bd08c91f687af5f1990a169f3f3046e17b9c47a376505d387bfbf349223"
+    "run_sha256": "5e2c36904f1b90773ac050532f320c927b1f78f21198ddd078f79172faa5ae38",
+    "script_sha256": "074e11cf58a2c545a84ef342805847ab9565b055b4c8b4a109331f656ffcce25"
    }
   },
   {
@@ -15953,6 +16664,13 @@
      "by": "MN-AGT-000001",
      "reason": "v33 (Gemini GO with corrections): Lab RL-040..045 + RL-038 fix; Established ranks 4-11 (42 -> 50)",
      "changes": "Created."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 Weil admission MN-THM-000051 (50->51), comp-check re-pin, target queue Weil removed",
+     "changes": "Changed field(s): computational_checks"
     }
    ],
    "levels": {
@@ -16037,8 +16755,8 @@
     "summary": "√x on [0, 1] takes δ = ε² uniformly (ε = 0.1, δ = 0.01 at the vertical tangent); 1/x on (0, 1] is the non-compact control that fails.",
     "detail": "Exact Fractions: |1/10 − 1/11| = 1/110 while the f-gap is 1. Finite instance test — not a proof.",
     "note": "Exact δ = ε² instance; non-compact 1/x control. Finite instance test.",
-    "run_sha256": "6f76f4bba6bfc72f2dd1cdb74c32bbd3915a69d79c2a9d2ab668bbf5a10a9461",
-    "script_sha256": "0d315bd08c91f687af5f1990a169f3f3046e17b9c47a376505d387bfbf349223"
+    "run_sha256": "5e2c36904f1b90773ac050532f320c927b1f78f21198ddd078f79172faa5ae38",
+    "script_sha256": "074e11cf58a2c545a84ef342805847ab9565b055b4c8b4a109331f656ffcce25"
    }
   },
   {
@@ -16111,6 +16829,13 @@
      "by": "MN-AGT-000001",
      "reason": "v33 (Gemini GO with corrections): Lab RL-040..045 + RL-038 fix; Established ranks 4-11 (42 -> 50)",
      "changes": "Created."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 Weil admission MN-THM-000051 (50->51), comp-check re-pin, target queue Weil removed",
+     "changes": "Changed field(s): computational_checks"
     }
    ],
    "levels": {
@@ -16195,8 +16920,211 @@
     "summary": "Iterates of x/2 + 1 from 0: 0, 1, 3/2, 7/4, 15/8, 31/16 with errors 2, 1, 1/2, 1/4, 1/8, 1/16 halving to the fixed point 2.",
     "detail": "Exact Fraction iterates. Control: K = 1 fails — translation x + 1 has no fixed point. Finite instance test — not a proof.",
     "note": "Exact Fraction iterates/errors; K = 1 control. Finite instance test.",
-    "run_sha256": "6f76f4bba6bfc72f2dd1cdb74c32bbd3915a69d79c2a9d2ab668bbf5a10a9461",
-    "script_sha256": "0d315bd08c91f687af5f1990a169f3f3046e17b9c47a376505d387bfbf349223"
+    "run_sha256": "5e2c36904f1b90773ac050532f320c927b1f78f21198ddd078f79172faa5ae38",
+    "script_sha256": "074e11cf58a2c545a84ef342805847ab9565b055b4c8b4a109331f656ffcce25"
+   }
+  },
+  {
+   "id": "MN-THM-000051",
+   "legacy_id": "weil-conjectures",
+   "discipline": "number theory",
+   "title": "The Weil Conjectures (Deligne's theorem)",
+   "informal_statement": "\"The Weil Conjectures\" is the historical name of proved theorems (Dwork 1960, Grothendieck 1965, Deligne 1974). For a smooth proper geometrically irreducible variety X of dimension d over a finite field F with q elements, there are multisets Aᵢ of complex numbers (i = 0, …, 2d) with A₀ = {1}, Poincaré duality A₂d−ᵢ = q^d/Aᵢ, invariance under all automorphisms of ℂ, every α ∈ Aᵢ an algebraic integer with |α| = q^(i/2), and #X(E) = Σᵢ (−1)ⁱ Σ_{α∈Aᵢ} α^[E:F] for every finite extension E/F. Scope: rationality, functional equation and the Riemann hypothesis for smooth proper varieties over finite fields; the Betti-number comparison is not part of this formal statement.",
+   "plain": "\"The Weil Conjectures\" is the historical name of proved theorems (Dwork 1960, Grothendieck 1965, Deligne 1974). Count the solutions of equations over a finite field — say the points of a shape defined by polynomial equations modulo a prime — and package the counts for every extension field into one zeta function Z(X, t). Weil predicted in 1949 that this package is a rational function built from finitely many integer polynomials P₀, …, P₂d, that it obeys a symmetry (the functional equation) pairing Pᵢ with P₂d−ᵢ, and that every inverse root α of Pᵢ has absolute value exactly q^(i/2) — a Riemann hypothesis over finite fields. Dwork proved rationality (1960), Grothendieck the functional equation (1965), and Deligne the Riemann hypothesis part (1974). Scope of this record: rationality, functional equation and the Riemann hypothesis for smooth proper varieties over finite fields; the Betti-number comparison is not part of this formal statement. In November 2026 a team of ten mathematicians, orchestrating Claude Code agents, formalised the proof in Lean, and LeanEval's Comparator CI accepted it on 10 Nov 2026 as the first accepted solution to Junyan Xu's vetted statement. MATHNET did not replay this proof locally; the checking recorded here is the community certification, with its caveats stated on the record.",
+   "formal_statement": "∃ A : ℕ → Multiset ℂ, A 0 = {1} ∧ (∀ i ≤ 2 * d, A (2 * d - i) = (A i).map (Nat.card F ^ d / · : ℂ → ℂ) ∧ (∀ φ : ℂ ≃+* ℂ, (A i).map φ = A i) ∧ ∀ α ∈ A i, IsIntegral ℤ α ∧ ‖α‖ = √(Nat.card F ^ i)) ∧ ∀ (E : Type _) [Field E] [Algebra F E] [FiniteDimensional F E], Nat.card X(E) = ∑ i ∈ Finset.Iic (2 * d), (-1) ^ i * ((A i).map (· ^ Module.finrank F E)).sum — for F finite, X smooth of relative dimension d, proper and geometrically irreducible over F (LeanEval.AlgebraicGeometry.WeilConjectures.weil_conjectures)",
+   "definitions": [
+    {
+     "term": "Zeta function Z(X, t)",
+     "definition": "The generating series packaging point counts #X(F_q^m) over all extension fields; rationality says Z(X, t) = (P₁ ⋯ P_{2d-1}) / (P₀ ⋯ P_{2d}) with Pᵢ ∈ ℤ[t], Pᵢ(0) = 1, P₀ = 1 − t, P₂d = 1 − q^d t.",
+     "source_id": "MN-SRC-000141"
+    },
+    {
+     "term": "Inverse roots α and weights",
+     "definition": "Writing Pᵢ(t) = ∏ (1 − αt), the α are the Frobenius eigenvalues on the i-th cohomology; the Riemann hypothesis part says |α| = q^(i/2) under every complex embedding — α has weight i.",
+     "source_id": "MN-SRC-000141"
+    },
+    {
+     "term": "Functional equation (Poincaré duality)",
+     "definition": "α ↦ q^d/α matches the inverse roots of Pᵢ with those of P₂d−ᵢ; equivalently A₂d−ᵢ = q^d/Aᵢ in the LeanEval point-count statement.",
+     "source_id": "MN-SRC-000141"
+    },
+    {
+     "term": "Betti-number comparison (excluded)",
+     "definition": "Weil's fourth conjecture — deg Pᵢ equals the i-th Betti number of the associated complex manifold — needs singular cohomology of the analytification and is not part of this formal statement.",
+     "source_id": "MN-SRC-000141"
+    }
+   ],
+   "assumptions": "F a finite field, X smooth of relative dimension d, proper and geometrically irreducible over F. Scope: rationality, functional equation and the Riemann hypothesis for smooth proper varieties over finite fields; the Betti-number comparison is not part of this formal statement.",
+   "difficulty": "advanced",
+   "level": 4,
+   "author": [
+    "MN-CON-000065"
+   ],
+   "author_note": "Conjectured by André Weil (1949, 'Numbers of solutions of equations in finite fields'). Rationality: Bernard Dwork (1960). Functional equation: Alexander Grothendieck (1965, with Artin and Verdier, after Dwork). Riemann hypothesis: Pierre Deligne (1974, Weil I; Weil II 1980, proof route via Laumon 1987 / Katz). Formal statement: Junyan Xu (LeanEval problem, PR 500, 2026). Formal proof: Bin Dong, Nailin Guan, Jiedong Jiang, Ruochuan Liu, Christian Merten, Xiangyu Pan, Tingxiao Shi, Bin Wu, Edison Xie and Wei Yang (README's 10 human authors; formalization.yaml lists 9 minus Edison Xie), with Claude Code agents (Claude Opus 5.5 and earlier, Anthropic), human-orchestrated; submitted to LeanEval by @littlebin530; accepted 10 Nov 2026. AxiomMath/Weil is a claimed-unverified second formalisation (not LeanEval-accepted) and is not counted in this record's certification.",
+   "date": "1974",
+   "publication_reference": [
+    "MN-SRC-000143",
+    "MN-SRC-000140"
+   ],
+   "source_url": [
+    "https://lean-lang.org/eval/problems/weil_conjectures/",
+    "https://github.com/leanprover/lean-eval/blob/4990f12e3debe7ecdd87bc5c53de49077c2a549b/LeanEval/AlgebraicGeometry/WeilConjectures.lean#L59",
+    "https://github.com/formal-arithmetic-geometry/weil-conjectures/blob/8323c3caafae4dda4627e2cd5cba7df8d8b5dc54/WeilConjectures/Statement.lean#L125",
+    "https://www.numdam.org/item/PMIHES_1974__43__273_0.pdf"
+   ],
+   "formalisation_status": "formalised_and_verified",
+   "verification_status": "verified",
+   "human_review_status": "unreviewed",
+   "status": "PROVED",
+   "status_sources": [
+    "MN-SRC-000140",
+    "MN-SRC-000141",
+    "MN-SRC-000142",
+    "MN-SRC-000143"
+   ],
+   "status_sources_note": "PROVED rests on: Deligne's peer-reviewed Weil I (1974) with Dwork (1960) and Grothendieck (1965); Junyan Xu's vetted LeanEval statement (external statement home, commit 4990f12e); the formal-arithmetic-geometry Lean formalisation (verified development 91ebbc09a7, master 8323c3ca); and LeanEval Comparator CI acceptance 10 Nov 2026 (first accepted solution, standard axioms [propext, Classical.choice, Quot.sound]). Scope: rationality, functional equation and the Riemann hypothesis for smooth proper varieties over finite fields; the Betti-number comparison is not part of this formal statement. MATHNET did not replay this proof locally (301,418-declaration export); L3 is community certification, L4 partial with caveats: con-ron external kernel run on ancestor commit 8c7f1719, not on 91ebbc09a7 itself; independent build from the shared Lake build cache, not from scratch; proof bodies not human-reviewed line by line; LeanEval CI log / GitHub issue 2179 not public; the leaderboard entry is the public acceptance record. Comparator/config-leaneval.json sets enable_nanoda: false (no second kernel in the LeanEval CI run itself; external kernel evidence is solely the ancestor-commit con-ron run). formalization.yaml's \"(a full Comparator run has not completed yet)\" refers to the authors' in-repo challenge while admission rests on LeanEval's 10 Nov 2026 CI acceptance.",
+   "prerequisites": [],
+   "dependents": [],
+   "field": "Number theory",
+   "technique_main": "ℓ-adic cohomology: Grothendieck–Lefschetz trace formula reads point counts off Frobenius eigenvalues; rationality (Dwork), functional equation via Poincaré duality (Grothendieck), and Deligne's weight bound |α| = q^(i/2) (Weil I/II, Laumon/Katz Fourier transform). Recorded as the architecture of the classical proof that the 2026 Lean formalisation follows.",
+   "badges": [
+    "ai",
+    "repro"
+   ],
+   "badgeLabels": [
+    "AI-assisted proof",
+    "Independently reproduced"
+   ],
+   "checkTag": "lean",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 (Gemini APPROVE WITH CORRECTIONS): Weil Conjectures admission MN-THM-000051 (50 -> 51)",
+     "changes": "Created."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 Weil L4 note: no-human-has-read distinction + issue-number token hygiene",
+     "changes": "Changed field(s): independent_reverification"
+    },
+    {
+     "version": 3,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 token hygiene: issue-number literals",
+     "changes": "Changed field(s): status_sources_note"
+    },
+    {
+     "version": 4,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 token hygiene: PR-number literals",
+     "changes": "Changed field(s): author_note"
+    }
+   ],
+   "levels": {
+    "0": {
+     "objectives": [
+      "See what counting points over finite fields predicts",
+      "Meet the d = 1 example E/F₅ exactly"
+     ],
+     "steps": [
+      {
+       "title": "Counting points",
+       "body": "E/F₅: y² = x³ + x has #E(F₅) = 4 points (three affine points and the point at infinity), so a₅ = 5 + 1 − 4 = 2.",
+       "why": "One exact count already fixes the middle polynomial P₁(t) = 1 − 2t + 5t²."
+      },
+      {
+       "title": "The historical name",
+       "body": "\"The Weil Conjectures\" is the historical name of proved theorems (Dwork 1960, Grothendieck 1965, Deligne 1974). Weil posed them in 1949; the record's scope is: rationality, functional equation and the Riemann hypothesis for smooth proper varieties over finite fields; the Betti-number comparison is not part of this formal statement.",
+       "why": "The title must never read as an open problem in a 0-conjectures archive."
+      }
+     ],
+     "misconceptions": "Four misconceptions recur. (1) 'Conjectures in the title means still open' — false: \"The Weil Conjectures\" is the historical name of proved theorems (Dwork 1960, Grothendieck 1965, Deligne 1974). (2) 'All four conjectures are formalised' — false: the Betti-number comparison is not part of this formal statement. (3) 'MATHNET checked this locally' — false: MATHNET did not replay this proof locally; L3 is LeanEval community certification and L4 is partial (ancestor-commit con-ron, shared-cache build, proof bodies not human-reviewed, CI log not public). (4) 'A second formalisation confirms it' — AxiomMath/Weil is a claimed-unverified second formalisation, not LeanEval-accepted, and is never counted in this record's certification parties.",
+     "provenance": "authored from plain + main proof (v34)"
+    },
+    "1": {
+     "objectives": [
+      "Follow rationality, duality, weights"
+     ],
+     "steps": [
+      {
+       "title": "Rationality and duality",
+       "body": "Z(X, t) = (P₁ ⋯ P_{2d-1}) / (P₀ ⋯ P_{2d}); α ↦ q^d/α pairs Pᵢ with P₂d−ᵢ (Dwork 1960, Grothendieck 1965).",
+       "why": "Finitely many integer polynomials carry every point count."
+      },
+      {
+       "title": "Weights",
+       "body": "Inverse roots α of Pᵢ satisfy |α| = q^(i/2) (Deligne 1974); for E/F₅, α = 1 ± 2i and |α| = √5 = 5^(1/2).",
+       "why": "The finite-field Riemann hypothesis: eigenvalues sit on exact circles."
+      }
+     ],
+     "misconceptions": "Four misconceptions recur. (1) 'Conjectures in the title means still open' — false: \"The Weil Conjectures\" is the historical name of proved theorems (Dwork 1960, Grothendieck 1965, Deligne 1974). (2) 'All four conjectures are formalised' — false: the Betti-number comparison is not part of this formal statement. (3) 'MATHNET checked this locally' — false: MATHNET did not replay this proof locally; L3 is LeanEval community certification and L4 is partial (ancestor-commit con-ron, shared-cache build, proof bodies not human-reviewed, CI log not public). (4) 'A second formalisation confirms it' — AxiomMath/Weil is a claimed-unverified second formalisation, not LeanEval-accepted, and is never counted in this record's certification parties.",
+     "provenance": "authored from plain + main proof (v34)"
+    },
+    "2": {
+     "objectives": [
+      "Run the full argument",
+      "State it exactly"
+     ],
+     "steps": [
+      {
+       "title": "Step 1 — Count points, package them.",
+       "body": "For X smooth and proper over F_q, count #X over every extension field and form the zeta series Z(X, t). Grothendieck's ℓ-adic cohomology turns the counts into Frobenius eigenvalues: #X(E) = Σᵢ (−1)ⁱ Σ α^[E:F], the Grothendieck–Lefschetz trace formula.",
+       "why": "Proof step."
+      },
+      {
+       "title": "Step 2 — Rationality (Dwork 1960).",
+       "body": "The zeta series is a rational function: Z(X, t) = (P₁ ⋯ P_{2d-1}) / (P₀ ⋯ P_{2d}) with integer polynomials Pᵢ, P₀ = 1 − t and P₂d = 1 − q^d t. Dwork's p-adic proof came first; the cohomological proof reads the Pᵢ off Frobenius acting on étale cohomology.",
+       "why": "Proof step."
+      },
+      {
+       "title": "Step 3 — Functional equation (Grothendieck 1965).",
+       "body": "Poincaré duality pairs the i-th and (2d−i)-th cohomology, so α ↦ q^d/α matches inverse roots of Pᵢ with those of P₂d−ᵢ. In the d = 1 example E/F₅: y² = x³ + x, the pairing is 1 ↔ 5 and 1 + 2i ↔ 1 − 2i.",
+       "why": "Proof step."
+      },
+      {
+       "title": "Step 4 — Riemann hypothesis (Deligne 1974).",
+       "body": "Every inverse root α of Pᵢ satisfies |α| = q^(i/2). Deligne's proof (Weil I, then Weil II with Laumon/Katz Fourier transform) bounds Frobenius eigenvalues by reducing to curves and Rankin's squaring method. This is the hard part, and it is included in the formal statement.",
+       "why": "Proof step."
+      },
+      {
+       "title": "Step 5 — What is not claimed.",
+       "body": "The Betti-number comparison is not part of this formal statement: deg Pᵢ = bᵢ needs singular cohomology of the analytification. Scope: rationality, functional equation and the Riemann hypothesis for smooth proper varieties over finite fields; the Betti-number comparison is not part of this formal statement.",
+       "why": "Proof step."
+      },
+      {
+       "title": "Step 6 — The 2026 Lean formalisation.",
+       "body": "Dong, Guan, Jiang, Liu, Merten, Pan, Shi, Wu, Xie and Yang, orchestrating Claude Code agents (Claude Opus 5.5 and earlier), formalised the ℓ-adic proof in Lean (étale/pro-étale six functors, Weil sheaves, Deligne's Weil II via Laumon/Katz). LeanEval's Comparator CI accepted the proof of Junyan Xu's statement on 10 Nov 2026 — statement identity, standard axioms [propext, Classical.choice, Quot.sound], Lean kernel. MATHNET did not replay this proof locally.",
+       "why": "Proof step."
+      }
+     ],
+     "misconceptions": "Four misconceptions recur. (1) 'Conjectures in the title means still open' — false: \"The Weil Conjectures\" is the historical name of proved theorems (Dwork 1960, Grothendieck 1965, Deligne 1974). (2) 'All four conjectures are formalised' — false: the Betti-number comparison is not part of this formal statement. (3) 'MATHNET checked this locally' — false: MATHNET did not replay this proof locally; L3 is LeanEval community certification and L4 is partial (ancestor-commit con-ron, shared-cache build, proof bodies not human-reviewed, CI log not public). (4) 'A second formalisation confirms it' — AxiomMath/Weil is a claimed-unverified second formalisation, not LeanEval-accepted, and is never counted in this record's certification parties.",
+     "provenance": "main-proof"
+    }
+   },
+   "challenge_log": {
+    "log_status": "open",
+    "independent_human_reviews": 0,
+    "open_critical_challenges": 0,
+    "entries": []
+   },
+   "computational_checks": {
+    "status": "not_applicable",
+    "summary": "Not applicable — the Weil Conjectures quantify over arbitrary smooth proper varieties of all dimensions d over all finite fields F_q, so no finite computation can instance-check the universal statement. Coverage comes from L1 (Dwork/Grothendieck/Deligne literature), L2 (structured proof), L3 (LeanEval community certification, not MATHNET-local replay) and L4 (partial machine re-verification).",
+    "detail": "Universal statement over arbitrary smooth proper varieties of all dimensions over all finite fields: checking finitely many varieties (such as the d = 1 example E/F5 in the figure) verifies a different, finite statement. The Betti-number comparison is not part of this formal statement. The 301,418-declaration export was not replayed locally by MATHNET.",
+    "note": "Not applicable in principle: universal statement over arbitrary smooth proper varieties of all dimensions d over all finite fields F_q, with no exact finite instance test (cf. Cantor MN-THM-000013, RH MN-THM-000032, Poincare MN-THM-000034). Allowlisted for MN-THM-000051 in T16/R12/R19 and evidence_layers.py.",
+    "run_sha256": "5e2c36904f1b90773ac050532f320c927b1f78f21198ddd078f79172faa5ae38",
+    "script_sha256": "074e11cf58a2c545a84ef342805847ab9565b055b4c8b4a109331f656ffcce25"
+   },
+   "independent_reverification": {
+    "status": "present",
+    "external_party": "LeanEval Comparator CI (Lean project, 10 Nov 2026) + con-ron external kernel (ancestor commit)",
+    "note": "Independent re-verification is machine re-verification, partial: LeanEval's CI ran Comparator on benchmark infrastructure (statement identity + axiom whitelist + Lean kernel; enable_nanoda: false, so no second kernel in that run); con-ron --verified accepted all 301,418 declarations of the export on ancestor commit 8c7f1719, not 91ebbc09a7; an independent build used the shared Lake cache, not scratch; no human has read the proof bodies for MATHNET (not human-reviewed); the CI log / issue 2179 is not public. Comparator/config-leaneval.json sets enable_nanoda: false (no second kernel in the LeanEval CI run itself; external kernel evidence is solely the ancestor-commit con-ron run). formalization.yaml's \"(a full Comparator run has not completed yet)\" refers to the authors' in-repo challenge while admission rests on LeanEval's 10 Nov 2026 CI acceptance. AxiomMath/Weil and Antigravity/LEAP are claimed-unverified and never counted here."
    }
   }
  ],
@@ -26479,6 +27407,168 @@
      "changes": "Created."
     }
    ]
+  },
+  {
+   "id": "MN-PRF-000086",
+   "theorem_id": "MN-THM-000051",
+   "title": "Dwork–Grothendieck–Deligne ℓ-adic proof, formalised in Lean 2026 (community-certified)",
+   "route_class": "main",
+   "proof": [
+    "<p><strong>Step 1 — Count points, package them.</strong> For X smooth and proper over F_q, count #X over every extension field and form the zeta series Z(X, t). Grothendieck's ℓ-adic cohomology turns the counts into Frobenius eigenvalues: #X(E) = Σᵢ (−1)ⁱ Σ α^[E:F], the Grothendieck–Lefschetz trace formula.</p>",
+    "<p><strong>Step 2 — Rationality (Dwork 1960).</strong> The zeta series is a rational function: Z(X, t) = (P₁ ⋯ P_{2d-1}) / (P₀ ⋯ P_{2d}) with integer polynomials Pᵢ, P₀ = 1 − t and P₂d = 1 − q^d t. Dwork's p-adic proof came first; the cohomological proof reads the Pᵢ off Frobenius acting on étale cohomology.</p>",
+    "<p><strong>Step 3 — Functional equation (Grothendieck 1965).</strong> Poincaré duality pairs the i-th and (2d−i)-th cohomology, so α ↦ q^d/α matches inverse roots of Pᵢ with those of P₂d−ᵢ. In the d = 1 example E/F₅: y² = x³ + x, the pairing is 1 ↔ 5 and 1 + 2i ↔ 1 − 2i.</p>",
+    "<p><strong>Step 4 — Riemann hypothesis (Deligne 1974).</strong> Every inverse root α of Pᵢ satisfies |α| = q^(i/2). Deligne's proof (Weil I, then Weil II with Laumon/Katz Fourier transform) bounds Frobenius eigenvalues by reducing to curves and Rankin's squaring method. This is the hard part, and it is included in the formal statement.</p>",
+    "<p><strong>Step 5 — What is not claimed.</strong> The Betti-number comparison is not part of this formal statement: deg Pᵢ = bᵢ needs singular cohomology of the analytification. Scope: rationality, functional equation and the Riemann hypothesis for smooth proper varieties over finite fields; the Betti-number comparison is not part of this formal statement.</p>",
+    "<p><strong>Step 6 — The 2026 Lean formalisation.</strong> Dong, Guan, Jiang, Liu, Merten, Pan, Shi, Wu, Xie and Yang, orchestrating Claude Code agents (Claude Opus 5.5 and earlier), formalised the ℓ-adic proof in Lean (étale/pro-étale six functors, Weil sheaves, Deligne's Weil II via Laumon/Katz). LeanEval's Comparator CI accepted the proof of Junyan Xu's statement on 10 Nov 2026 — statement identity, standard axioms [propext, Classical.choice, Quot.sound], Lean kernel. MATHNET did not replay this proof locally.</p>"
+   ],
+   "mistakes": "Four misconceptions recur. (1) 'Conjectures in the title means still open' — false: \"The Weil Conjectures\" is the historical name of proved theorems (Dwork 1960, Grothendieck 1965, Deligne 1974). (2) 'All four conjectures are formalised' — false: the Betti-number comparison is not part of this formal statement. (3) 'MATHNET checked this locally' — false: MATHNET did not replay this proof locally; L3 is LeanEval community certification and L4 is partial (ancestor-commit con-ron, shared-cache build, proof bodies not human-reviewed, CI log not public). (4) 'A second formalisation confirms it' — AxiomMath/Weil is a claimed-unverified second formalisation, not LeanEval-accepted, and is never counted in this record's certification parties.",
+   "technique": "ℓ-adic cohomology and Frobenius weights: trace formula, Poincaré duality, Deligne weight bound via Weil II / Laumon–Katz.",
+   "author": [
+    "MN-CON-000065",
+    "MN-CON-000064",
+    "MN-CON-000063"
+   ],
+   "author_note": "Conjectured by André Weil (1949, 'Numbers of solutions of equations in finite fields'). Rationality: Bernard Dwork (1960). Functional equation: Alexander Grothendieck (1965, with Artin and Verdier, after Dwork). Riemann hypothesis: Pierre Deligne (1974, Weil I; Weil II 1980, proof route via Laumon 1987 / Katz). Formal statement: Junyan Xu (LeanEval problem, PR 500, 2026). Formal proof: Bin Dong, Nailin Guan, Jiedong Jiang, Ruochuan Liu, Christian Merten, Xiangyu Pan, Tingxiao Shi, Bin Wu, Edison Xie and Wei Yang (README's 10 human authors; formalization.yaml lists 9 minus Edison Xie), with Claude Code agents (Claude Opus 5.5 and earlier, Anthropic), human-orchestrated; submitted to LeanEval by @littlebin530; accepted 10 Nov 2026. AxiomMath/Weil is a claimed-unverified second formalisation (not LeanEval-accepted) and is not counted in this record's certification.",
+   "date": "1974",
+   "publication_reference": [
+    "MN-SRC-000143",
+    "MN-SRC-000140"
+   ],
+   "source_url": [
+    "https://lean-lang.org/eval/problems/weil_conjectures/",
+    "https://github.com/leanprover/lean-eval/blob/4990f12e3debe7ecdd87bc5c53de49077c2a549b/LeanEval/AlgebraicGeometry/WeilConjectures.lean#L59",
+    "https://github.com/formal-arithmetic-geometry/weil-conjectures/blob/8323c3caafae4dda4627e2cd5cba7df8d8b5dc54/WeilConjectures/Statement.lean#L125",
+    "https://www.numdam.org/item/PMIHES_1974__43__273_0.pdf"
+   ],
+   "formalisation": "MN-FML-000072",
+   "verification_status": "verified",
+   "human_review_status": "unreviewed",
+   "status": "PROVED",
+   "evidence": {
+    "established_proof_in_literature": {
+     "value": "present",
+     "evidence_ref": "MN-SRC-000143",
+     "note": "Dwork 1960 (rationality), Grothendieck 1965 (functional equation), Deligne 1974 Weil I / 1980 Weil II (Riemann hypothesis): the classical literature proof. \"The Weil Conjectures\" is the historical name of proved theorems (Dwork 1960, Grothendieck 1965, Deligne 1974)."
+    },
+    "peer_reviewed_publication": {
+     "value": "present",
+     "evidence_ref": "MN-SRC-000143",
+     "note": "Deligne, 'La conjecture de Weil. I', Publications Mathématiques de l'IHÉS 43 (1974), 273–307 — peer-reviewed journal publication."
+    },
+    "formal_lean_verification": {
+     "value": "present",
+     "evidence_ref": "MN-VRF-000073",
+     "note": "Community-certification limb: MATHNET did not type-check this proof locally and did not replay it (301,418-declaration export). LeanEval Comparator CI accepted LeanEval.AlgebraicGeometry.WeilConjectures.weil_conjectures on 10 Nov 2026 (first accepted solution; statement identity + axiom whitelist [propext, Classical.choice, Quot.sound] + Lean kernel). Scope: rationality, functional equation and the Riemann hypothesis for smooth proper varieties over finite fields; the Betti-number comparison is not part of this formal statement. Comparator/config-leaneval.json sets enable_nanoda: false (no second kernel in the LeanEval CI run itself; external kernel evidence is solely the ancestor-commit con-ron run). formalization.yaml's \"(a full Comparator run has not completed yet)\" refers to the authors' in-repo challenge while admission rests on LeanEval's 10 Nov 2026 CI acceptance."
+    },
+    "independent_reproduction": {
+     "value": "present",
+     "evidence_ref": "MN-SRC-000140",
+     "note": "Partial machine re-verification: LeanEval CI on benchmark infrastructure (not the authors'); con-ron external kernel on ancestor commit 8c7f1719 (not 91ebbc09a7); independent build from shared Lake cache, not scratch; proof bodies not human-reviewed; CI log / issue 2179 not public. AxiomMath/Weil is claimed-unverified and not counted."
+    },
+    "ai_contribution": {
+     "value": "present",
+     "evidence_ref": "MN-SRC-000142",
+     "note": "Most proof code was written by Claude Code agents (Claude Opus 5.5 and earlier, Anthropic), orchestrated and supervised by the ten human authors, who supplied statements, definitions, blueprint and proof architecture. Formalisation, not discovery: the theorems are Dwork/Grothendieck/Deligne's."
+    }
+   },
+   "ai_contribution": {
+    "ai_discovery": {
+     "value": "none",
+     "agent_id": "MN-AGT-000002",
+     "evidence_ref": "MN-SRC-000143",
+     "note": "No AI discovery: the proof is Dwork/Grothendieck/Deligne's (1960–1974). The 2026 project formalises that proof."
+    },
+    "ai_formalisation": {
+     "value": "evidenced",
+     "agent_id": "MN-AGT-000002",
+     "evidence_ref": "MN-SRC-000140",
+     "note": "Evidenced by the LeanEval record: 'Most proof code was written by Claude Code agents using Claude Opus 5.5 and earlier Claude Opus models, orchestrated and supervised by the project authors' (Dong, Guan, Jiang, Liu, Merten, Pan, Shi, Wu, Xie, Yang; submitted @littlebin530)."
+    },
+    "ai_verification": {
+     "value": "evidenced",
+     "agent_id": "MN-AGT-000002",
+     "evidence_ref": "MN-SRC-000140",
+     "note": "Verification authority is LeanEval's Comparator CI + Lean kernel and the con-ron external-kernel run, not the AI; enable_nanoda: false in the LeanEval config."
+    }
+   },
+   "ancestry_logical": [
+    {
+     "title": "Point counts and the zeta series",
+     "kind": "text",
+     "desc": "Z(X, t) packages #X over all extension fields; the trace formula reads counts off Frobenius eigenvalues."
+    },
+    {
+     "title": "Rationality (Dwork)",
+     "kind": "text",
+     "desc": "Z(X, t) = (P₁ ⋯ P_{2d-1})/(P₀ ⋯ P_{2d}), Pᵢ ∈ ℤ[t]."
+    },
+    {
+     "title": "Functional equation (Grothendieck)",
+     "kind": "text",
+     "desc": "Poincaré duality: α ↦ q^d/α pairs Pᵢ with P₂d−ᵢ."
+    },
+    {
+     "title": "Weights (Deligne)",
+     "kind": "text",
+     "desc": "Inverse roots α of Pᵢ satisfy |α| = q^(i/2) under every complex embedding."
+    },
+    {
+     "title": "Theorem — The Weil Conjectures",
+     "kind": "theorem",
+     "theorem_id": "MN-THM-000051",
+     "desc": "rationality, functional equation and the Riemann hypothesis for smooth proper varieties over finite fields; the Betti-number comparison is not part of this formal statement."
+    }
+   ],
+   "ancestry_historical": [
+    {
+     "when": "1949",
+     "title": "Weil's conjectures",
+     "desc": "André Weil, 'Numbers of solutions of equations in finite fields'."
+    },
+    {
+     "when": "1960",
+     "title": "Rationality proved",
+     "desc": "Bernard Dwork's p-adic proof."
+    },
+    {
+     "when": "1965",
+     "title": "Functional equation",
+     "desc": "Alexander Grothendieck (with Artin, Verdier), ℓ-adic cohomology."
+    },
+    {
+     "when": "1974",
+     "title": "Riemann hypothesis proved",
+     "desc": "Pierre Deligne, Weil I (Weil II 1980)."
+    },
+    {
+     "when": "10 Nov 2026",
+     "title": "Lean formalisation accepted",
+     "desc": "LeanEval Comparator CI accepts the formal-arithmetic-geometry proof of Junyan Xu's statement; first accepted solution."
+    }
+   ],
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 (Gemini APPROVE WITH CORRECTIONS): Weil Conjectures admission MN-THM-000051 (50 -> 51)",
+     "changes": "Created."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 token hygiene: issue-number literals",
+     "changes": "Changed field(s): evidence"
+    },
+    {
+     "version": 3,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 token hygiene: PR-number literals",
+     "changes": "Changed field(s): author_note"
+    }
+   ]
   }
  ],
  "formal_proofs": [
@@ -29296,6 +30386,111 @@
      "changes": "Created."
     }
    ]
+  },
+  {
+   "id": "MN-FML-000072",
+   "proof_id": "MN-PRF-000086",
+   "lean_source": "@[eval_problem] theorem weil_conjectures (F : Type*) [Finite F] [Field F]\n    (X : Over (Spec (.of F))) [GeometricallyIrreducible X.hom] [IsProper X.hom]\n    (d : ℕ) [SmoothOfRelativeDimension d X.hom] :\n    ∃ A : ℕ → Multiset ℂ, A 0 = {1} ∧\n    (∀ i ≤ 2 * d, A (2 * d - i) = (A i).map (Nat.card F ^ d / · : ℂ → ℂ) ∧\n    (∀ φ : ℂ ≃+* ℂ, (A i).map φ = A i) ∧\n    ∀ α ∈ A i, IsIntegral ℤ α ∧ ‖α‖ = √(Nat.card F ^ i)) ∧\n    ∀ (E : Type _) [Field E] [Algebra F E] [FiniteDimensional F E],\n    Nat.card (.mk (Spec.map <| CommRingCat.ofHom <| algebraMap F E) ⟶ X) =\n    ∑ i ∈ Finset.Iic (2 * d), (-1) ^ i * ((A i).map (· ^ Module.finrank F E)).sum := by\n  -- Proof: external Lean formalisation formal-arithmetic-geometry/weil-conjectures (verified development 91ebbc09a7; derived from AlgebraicGeometry.Scheme.weil_conjectures, WeilConjectures/Statement.lean:125).\n  -- Community-certified (LeanEval Comparator CI, 10 Nov 2026). The proof term is NOT reproduced in MATHNET and was NOT type-checked locally; see the certification record on this formal proof.",
+   "mathlib_declaration": "LeanEval.AlgebraicGeometry.WeilConjectures.weil_conjectures",
+   "mathlib_file": "LeanEval/AlgebraicGeometry/WeilConjectures.lean",
+   "mathlib_line": 59,
+   "mathlib_line_note": "External statement home (not Mathlib): Junyan Xu's LeanEval statement at leanprover/lean-eval commit 4990f12e3debe7ecdd87bc5c53de49077c2a549b, LeanEval/AlgebraicGeometry/WeilConjectures.lean:59. External statement home: the vetted statement lives in leanprover/lean-eval (Junyan Xu, PR 500, commit 4990f12e3debe7ecdd87bc5c53de49077c2a549b), not in Mathlib at MATHNET's pin fc4f59e. The challenge file imports Mathlib only (plus EvalTools.Markers); LeanEval's Comparator CI checked that the submitted proof proves this exact statement with standard axioms only. MATHNET did not replay this proof locally.",
+   "declaration_home": "external_comparator_checked",
+   "challenge_url": "https://github.com/leanprover/lean-eval/blob/4990f12e3debe7ecdd87bc5c53de49077c2a549b/LeanEval/AlgebraicGeometry/WeilConjectures.lean#L59",
+   "statement_text": "@[eval_problem] theorem weil_conjectures (F : Type*) [Finite F] [Field F]\n    (X : Over (Spec (.of F))) [GeometricallyIrreducible X.hom] [IsProper X.hom]\n    (d : ℕ) [SmoothOfRelativeDimension d X.hom] :\n    ∃ A : ℕ → Multiset ℂ, A 0 = {1} ∧\n    (∀ i ≤ 2 * d, A (2 * d - i) = (A i).map (Nat.card F ^ d / · : ℂ → ℂ) ∧\n    (∀ φ : ℂ ≃+* ℂ, (A i).map φ = A i) ∧\n    ∀ α ∈ A i, IsIntegral ℤ α ∧ ‖α‖ = √(Nat.card F ^ i)) ∧\n    ∀ (E : Type _) [Field E] [Algebra F E] [FiniteDimensional F E],\n    Nat.card (.mk (Spec.map <| CommRingCat.ofHom <| algebraMap F E) ⟶ X) =\n    ∑ i ∈ Finset.Iic (2 * d), (-1) ^ i * ((A i).map (· ^ Module.finrank F E)).sum",
+   "imports_only_mathlib": true,
+   "external_statement_caveat": "External statement home: the vetted statement lives in leanprover/lean-eval (Junyan Xu, PR 500, commit 4990f12e3debe7ecdd87bc5c53de49077c2a549b), not in Mathlib at MATHNET's pin fc4f59e. The challenge file imports Mathlib only (plus EvalTools.Markers); LeanEval's Comparator CI checked that the submitted proof proves this exact statement with standard axioms only. MATHNET did not replay this proof locally.",
+   "verification_basis": "community_certification",
+   "certification": {
+    "parties": [
+     "LeanEval Comparator CI (Lean project, 10 Nov 2026, first accepted solution)",
+     "con-ron external kernel (ancestor commit 8c7f1719, 301,418 declarations)"
+    ],
+    "certified_on": "2026-11-10",
+    "statement_declaration": "LeanEval.AlgebraicGeometry.WeilConjectures.weil_conjectures",
+    "kernels": [
+     "Lean kernel (LeanEval Comparator CI; enable_nanoda: false — no second kernel in that run)",
+     "con-ron --verified (external kernel, ancestor commit 8c7f1719, not 91ebbc09a7)"
+    ],
+    "comparator_statement_check": true,
+    "source_urls": [
+     "https://lean-lang.org/eval/problems/weil_conjectures/",
+     "https://github.com/leanprover/lean-eval/blob/4990f12e3debe7ecdd87bc5c53de49077c2a549b/LeanEval/AlgebraicGeometry/WeilConjectures.lean#L59",
+     "https://github.com/formal-arithmetic-geometry/weil-conjectures/blob/8323c3caafae4dda4627e2cd5cba7df8d8b5dc54/WeilConjectures/Statement.lean#L125"
+    ],
+    "criteria": [
+     "1. Statement correct: Junyan Xu's LeanEval statement (PR 500, commit 4990f12e), vetted through the benchmark PR process; imports Mathlib only.",
+     "2. Proof proves the statement: LeanEval Comparator CI, Verification Passed — original CI run, 10 Nov 2026, first accepted solution, submitter @littlebin530.",
+     "3. Axioms standard only: [propext, Classical.choice, Quot.sound]; 0 sorry in the main dependency closure (208 sorries outside the closure disclosed; 0 in definitions; no native_decide/implemented_by/extern/skipKernelTC).",
+     "4. Scope honest: rationality, functional equation and the Riemann hypothesis for smooth proper varieties over finite fields; the Betti-number comparison is not part of this formal statement.",
+     "5. Comparator/config-leaneval.json sets enable_nanoda: false (no second kernel in the LeanEval CI run itself; external kernel evidence is solely the ancestor-commit con-ron run).",
+     "6. formalization.yaml's \"(a full Comparator run has not completed yet)\" refers to the authors' in-repo challenge while admission rests on LeanEval's 10 Nov 2026 CI acceptance."
+    ],
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "editions_checked": [
+     "formal-arithmetic-geometry/weil-conjectures verified development 91ebbc09a7; master at verification 8323c3caafae4dda4627e2cd5cba7df8d8b5dc54",
+     "leanprover/lean-eval statement commit 4990f12e3debe7ecdd87bc5c53de49077c2a549b"
+    ],
+    "boundary": "Community certification via separate reproducible process. MATHNET did not type-check this proof locally and did not replay the 301,418-declaration export. L4 caveats: con-ron external kernel run on ancestor commit 8c7f1719, not on 91ebbc09a7 itself; independent build from the shared Lake build cache, not from scratch; proof bodies not human-reviewed line by line; LeanEval CI log / GitHub issue 2179 not public; the leaderboard entry is the public acceptance record. Comparator/config-leaneval.json sets enable_nanoda: false (no second kernel in the LeanEval CI run itself; external kernel evidence is solely the ancestor-commit con-ron run). formalization.yaml's \"(a full Comparator run has not completed yet)\" refers to the authors' in-repo challenge while admission rests on LeanEval's 10 Nov 2026 CI acceptance. AxiomMath/Weil (claimed-unverified, Betti included in its claim) and Antigravity/LEAP are not counted in L3/L4. Fallback if L4 downgraded: strength 72, depth 4/6, still Established."
+   },
+   "external_proof_url": "https://github.com/formal-arithmetic-geometry/weil-conjectures",
+   "lean_version": "4.35.0-rc3 (external; master port)",
+   "mathlib_version": "external (statement imports Mathlib only)",
+   "dependencies": [
+    "leanprover/lean-eval statement 4990f12e",
+    "formal-arithmetic-geometry/weil-conjectures 91ebbc09a7"
+   ],
+   "verification_logs": [
+    "MN-VRF-000073"
+   ],
+   "verification_status": "verified",
+   "axioms_used": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "author": [
+    "MN-CON-000043",
+    "MN-CON-000067",
+    "MN-CON-000068",
+    "MN-CON-000069",
+    "MN-CON-000070",
+    "MN-CON-000071",
+    "MN-CON-000072",
+    "MN-CON-000073",
+    "MN-CON-000074",
+    "MN-CON-000075"
+   ],
+   "author_note": "Formal proof by Bin Dong, Nailin Guan, Jiedong Jiang, Ruochuan Liu, Christian Merten, Xiangyu Pan, Tingxiao Shi, Bin Wu, Edison Xie and Wei Yang (README 10 authors; formalization.yaml 9 minus Edison Xie) with Claude Code agents (Claude Opus 5.5 and earlier, Anthropic), human-orchestrated; submitted @littlebin530.",
+   "date": "2026-11-10",
+   "status": "FORMALLY VERIFIED",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 (Gemini APPROVE WITH CORRECTIONS): Weil Conjectures admission MN-THM-000051 (50 -> 51)",
+     "changes": "Created."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 token hygiene: issue-number literals",
+     "changes": "Changed field(s): certification"
+    },
+    {
+     "version": 3,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 token hygiene: PR-number literals",
+     "changes": "Changed field(s): certification, external_statement_caveat, mathlib_line_note"
+    }
+   ]
   }
  ],
  "verification_runs": [
@@ -31664,6 +32859,46 @@
      "by": "MN-AGT-000001",
      "reason": "v33 companion replay",
      "changes": "Created."
+    }
+   ]
+  },
+  {
+   "id": "MN-VRF-000073",
+   "formal_proof_id": "MN-FML-000072",
+   "formal_proof_version": "91ebbc09a7 (verified development)",
+   "environment": {
+    "lean_toolchain": "4.35.0-rc3 — external",
+    "mathlib_rev": "external; statement at lean-eval 4990f12e",
+    "manifest": "External: LeanEval leaderboard weil_conjectures; Comparator/config-leaneval.json (enable_nanoda: false, permitted_axioms [propext, Quot.sound, Classical.choice]); con-ron export 301,418 declarations on ancestor 8c7f1719.",
+    "worker": "external-community-certification (LeanEval Comparator CI; con-ron)"
+   },
+   "build_result": "success",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "assumptions": [],
+   "log": "Community certification record (not a MATHNET pipeline run). MATHNET did not type-check this proof locally and did not replay it. LeanEval Comparator CI (10 Nov 2026): Accepted, Verification Passed — original CI run, first accepted solution, submitter @littlebin530; statement identity against Junyan Xu's challenge (commit 4990f12e, imports Mathlib only), axiom whitelist [propext, Classical.choice, Quot.sound], Lean kernel acceptance; enable_nanoda: false (no second kernel in that run). con-ron --verified accepted 301,418 declarations on ancestor commit 8c7f1719, not 91ebbc09a7. Independent build from shared Lake cache, not scratch. Proof bodies not human-reviewed. CI log / issue 2179 not public. Scope: rationality, functional equation and the Riemann hypothesis for smooth proper varieties over finite fields; the Betti-number comparison is not part of this formal statement. formalization.yaml's \"(a full Comparator run has not completed yet)\" refers to the authors' in-repo challenge while admission rests on LeanEval's 10 Nov 2026 CI acceptance.",
+   "log_hash": "LeanEval leaderboard record, 10 Nov 2026",
+   "timestamp": "2026-11-10T00:00:00+00:00",
+   "worker_id": "external-community-certification",
+   "duration_seconds": 0,
+   "status": "FORMALLY VERIFIED",
+   "revision_history": [
+    {
+     "version": 1,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 (Gemini APPROVE WITH CORRECTIONS): Weil Conjectures admission MN-THM-000051 (50 -> 51)",
+     "changes": "Created."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 token hygiene: issue-number literals",
+     "changes": "Changed field(s): log"
     }
    ]
   }
@@ -34820,7 +36055,8 @@
     "MN-THM-000049",
     "MN-THM-000032",
     "MN-THM-000033",
-    "MN-THM-000034"
+    "MN-THM-000034",
+    "MN-THM-000051"
    ],
    "prerequisites": [
     "MN-PTH-000002"
@@ -34934,6 +36170,13 @@
      "by": "MN-AGT-000001",
      "reason": "v33 companions + revision renumber",
      "changes": "Changed field(s): steps"
+    },
+    {
+     "version": 16,
+     "date": "2026-12-14",
+     "by": "MN-AGT-000001",
+     "reason": "v34 Weil admission MN-THM-000051 (50->51), comp-check re-pin, target queue Weil removed",
+     "changes": "Changed field(s): steps"
     }
    ]
   },
@@ -35025,9 +36268,9 @@
  ],
  "record_manifest": {
   "theorems": {
-   "count": 50,
+   "count": 51,
    "first_id": "MN-THM-000001",
-   "last_id": "MN-THM-000050",
+   "last_id": "MN-THM-000051",
    "ids": [
     "MN-THM-000001",
     "MN-THM-000002",
@@ -35078,14 +36321,15 @@
     "MN-THM-000047",
     "MN-THM-000048",
     "MN-THM-000049",
-    "MN-THM-000050"
+    "MN-THM-000050",
+    "MN-THM-000051"
    ],
    "contiguous_from_1": true
   },
   "proofs": {
-   "count": 85,
+   "count": 86,
    "first_id": "MN-PRF-000001",
-   "last_id": "MN-PRF-000085",
+   "last_id": "MN-PRF-000086",
    "ids": [
     "MN-PRF-000001",
     "MN-PRF-000002",
@@ -35171,14 +36415,15 @@
     "MN-PRF-000082",
     "MN-PRF-000083",
     "MN-PRF-000084",
-    "MN-PRF-000085"
+    "MN-PRF-000085",
+    "MN-PRF-000086"
    ],
    "contiguous_from_1": true
   },
   "formal_proofs": {
-   "count": 71,
+   "count": 72,
    "first_id": "MN-FML-000001",
-   "last_id": "MN-FML-000071",
+   "last_id": "MN-FML-000072",
    "ids": [
     "MN-FML-000001",
     "MN-FML-000002",
@@ -35250,14 +36495,15 @@
     "MN-FML-000068",
     "MN-FML-000069",
     "MN-FML-000070",
-    "MN-FML-000071"
+    "MN-FML-000071",
+    "MN-FML-000072"
    ],
    "contiguous_from_1": true
   },
   "verification_runs": {
-   "count": 72,
+   "count": 73,
    "first_id": "MN-VRF-000001",
-   "last_id": "MN-VRF-000072",
+   "last_id": "MN-VRF-000073",
    "ids": [
     "MN-VRF-000001",
     "MN-VRF-000002",
@@ -35330,14 +36576,15 @@
     "MN-VRF-000069",
     "MN-VRF-000070",
     "MN-VRF-000071",
-    "MN-VRF-000072"
+    "MN-VRF-000072",
+    "MN-VRF-000073"
    ],
    "contiguous_from_1": true
   },
   "sources": {
-   "count": 139,
+   "count": 143,
    "first_id": "MN-SRC-000001",
-   "last_id": "MN-SRC-000139",
+   "last_id": "MN-SRC-000143",
    "ids": [
     "MN-SRC-000001",
     "MN-SRC-000002",
@@ -35477,7 +36724,11 @@
     "MN-SRC-000136",
     "MN-SRC-000137",
     "MN-SRC-000138",
-    "MN-SRC-000139"
+    "MN-SRC-000139",
+    "MN-SRC-000140",
+    "MN-SRC-000141",
+    "MN-SRC-000142",
+    "MN-SRC-000143"
    ],
    "contiguous_from_1": true
   },
@@ -35624,9 +36875,9 @@
    "contiguous_from_1": true
   },
   "contributors": {
-   "count": 61,
+   "count": 75,
    "first_id": "MN-CON-000001",
-   "last_id": "MN-CON-000061",
+   "last_id": "MN-CON-000075",
    "ids": [
     "MN-CON-000001",
     "MN-CON-000002",
@@ -35688,7 +36939,21 @@
     "MN-CON-000058",
     "MN-CON-000059",
     "MN-CON-000060",
-    "MN-CON-000061"
+    "MN-CON-000061",
+    "MN-CON-000062",
+    "MN-CON-000063",
+    "MN-CON-000064",
+    "MN-CON-000065",
+    "MN-CON-000066",
+    "MN-CON-000067",
+    "MN-CON-000068",
+    "MN-CON-000069",
+    "MN-CON-000070",
+    "MN-CON-000071",
+    "MN-CON-000072",
+    "MN-CON-000073",
+    "MN-CON-000074",
+    "MN-CON-000075"
    ],
    "contiguous_from_1": true
   },
@@ -35758,308 +37023,314 @@
  "revision_chain": [
   {
    "record_id": "MN-THM-000001",
-   "version": 9,
+   "version": 10,
    "prev_revision_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-   "record_sha256": "25641babea40c678a058c4d9470cea9efabea2d82b4be8670c4ba746d3c2525f"
+   "record_sha256": "6aad10fad11ace4e86fa348a994af002615563c974a675307f6ad92401573d9e"
   },
   {
    "record_id": "MN-THM-000002",
-   "version": 13,
-   "prev_revision_sha256": "25641babea40c678a058c4d9470cea9efabea2d82b4be8670c4ba746d3c2525f",
-   "record_sha256": "4a73b8019412fe140def639fbe9aeb6c8aa3d01211a97c02f2b76a26882157b6"
+   "version": 14,
+   "prev_revision_sha256": "6aad10fad11ace4e86fa348a994af002615563c974a675307f6ad92401573d9e",
+   "record_sha256": "f59eeadd9ba2f2843343d065ffc993b72cfbabb341384f6dade7bc49aa01d1ad"
   },
   {
    "record_id": "MN-THM-000003",
-   "version": 10,
-   "prev_revision_sha256": "4a73b8019412fe140def639fbe9aeb6c8aa3d01211a97c02f2b76a26882157b6",
-   "record_sha256": "126bdcd448d907dc9e5dfba59c6f40732f5458dd7af6bd8858adfce68e4bb7b2"
+   "version": 11,
+   "prev_revision_sha256": "f59eeadd9ba2f2843343d065ffc993b72cfbabb341384f6dade7bc49aa01d1ad",
+   "record_sha256": "14de9c24d56e46eadadc777c764cb08ab7bf24908dd404591ecd5b5fbb59bf8a"
   },
   {
    "record_id": "MN-THM-000004",
-   "version": 11,
-   "prev_revision_sha256": "126bdcd448d907dc9e5dfba59c6f40732f5458dd7af6bd8858adfce68e4bb7b2",
-   "record_sha256": "f7b12196674c9d8486fc5134abc419fc9ca82d637c8b552dcd581a1d30e51ee0"
+   "version": 12,
+   "prev_revision_sha256": "14de9c24d56e46eadadc777c764cb08ab7bf24908dd404591ecd5b5fbb59bf8a",
+   "record_sha256": "4c01612f5d6288cb3319804b40a5b8a13861e53f35a5fda76ef663f0dc2ce5ac"
   },
   {
    "record_id": "MN-THM-000005",
-   "version": 11,
-   "prev_revision_sha256": "f7b12196674c9d8486fc5134abc419fc9ca82d637c8b552dcd581a1d30e51ee0",
-   "record_sha256": "28cadefb2b522fea9d42e04ccde4ef20062714269583b3567c5f2cd0f79f6cbf"
+   "version": 12,
+   "prev_revision_sha256": "4c01612f5d6288cb3319804b40a5b8a13861e53f35a5fda76ef663f0dc2ce5ac",
+   "record_sha256": "d65322378297cf1daec52e19c10a4843adcb44aeb49a0a618e462dc73ff1f85b"
   },
   {
    "record_id": "MN-THM-000006",
-   "version": 11,
-   "prev_revision_sha256": "28cadefb2b522fea9d42e04ccde4ef20062714269583b3567c5f2cd0f79f6cbf",
-   "record_sha256": "bc2b0417b8749bfe190b25f1bbfbdd932fb726e55f8fab1fe24224f4797e9c5e"
+   "version": 12,
+   "prev_revision_sha256": "d65322378297cf1daec52e19c10a4843adcb44aeb49a0a618e462dc73ff1f85b",
+   "record_sha256": "fbacdb0fe42c60eba66c314c31d337796538bb48cdcc195913d20b16b84faa91"
   },
   {
    "record_id": "MN-THM-000007",
-   "version": 9,
-   "prev_revision_sha256": "bc2b0417b8749bfe190b25f1bbfbdd932fb726e55f8fab1fe24224f4797e9c5e",
-   "record_sha256": "7aa0976e24cc65640a62848c6f020a00f00c6f12c09e545773a31815366ea479"
+   "version": 10,
+   "prev_revision_sha256": "fbacdb0fe42c60eba66c314c31d337796538bb48cdcc195913d20b16b84faa91",
+   "record_sha256": "b9ff4b74497eca4d3f4a2dc0acc93f9d60e09a51d17e538f2c64d4304605bc94"
   },
   {
    "record_id": "MN-THM-000008",
-   "version": 10,
-   "prev_revision_sha256": "7aa0976e24cc65640a62848c6f020a00f00c6f12c09e545773a31815366ea479",
-   "record_sha256": "bdc39d05aa9e2f5146f8c50183dd84c8e9ab30e8691b3fcb527846b5253d037c"
+   "version": 11,
+   "prev_revision_sha256": "b9ff4b74497eca4d3f4a2dc0acc93f9d60e09a51d17e538f2c64d4304605bc94",
+   "record_sha256": "39e37eab26fb9312267115f77d414561f53208567010463c57b3f2e689bf8029"
   },
   {
    "record_id": "MN-THM-000009",
-   "version": 9,
-   "prev_revision_sha256": "bdc39d05aa9e2f5146f8c50183dd84c8e9ab30e8691b3fcb527846b5253d037c",
-   "record_sha256": "8b849656769295bffde2e545b51dd7a58cf3967edf4a3c83a60e81313189dba9"
+   "version": 10,
+   "prev_revision_sha256": "39e37eab26fb9312267115f77d414561f53208567010463c57b3f2e689bf8029",
+   "record_sha256": "6bb138c78971dc4e0eb25b54ef5da67c285a485573d0af2915c5b384852f81ea"
   },
   {
    "record_id": "MN-THM-000010",
-   "version": 10,
-   "prev_revision_sha256": "8b849656769295bffde2e545b51dd7a58cf3967edf4a3c83a60e81313189dba9",
-   "record_sha256": "a04658757c17aac568c85088aaec66c87fb81c4ab92ce6350aa7b09c4f0603a0"
+   "version": 11,
+   "prev_revision_sha256": "6bb138c78971dc4e0eb25b54ef5da67c285a485573d0af2915c5b384852f81ea",
+   "record_sha256": "4e9067a0dd4d425465e111a9cc8ffd9b20a4cad903e07636ca9f6c91b4912af2"
   },
   {
    "record_id": "MN-THM-000011",
-   "version": 10,
-   "prev_revision_sha256": "a04658757c17aac568c85088aaec66c87fb81c4ab92ce6350aa7b09c4f0603a0",
-   "record_sha256": "1e7b7763e9da3122eaa91812e170c598830942951dea029b44597c5431c337d0"
+   "version": 11,
+   "prev_revision_sha256": "4e9067a0dd4d425465e111a9cc8ffd9b20a4cad903e07636ca9f6c91b4912af2",
+   "record_sha256": "8d994eeb84294f84a8e103b900323734f03d42658cc3b2af15c2c65d99aa00f5"
   },
   {
    "record_id": "MN-THM-000012",
-   "version": 10,
-   "prev_revision_sha256": "1e7b7763e9da3122eaa91812e170c598830942951dea029b44597c5431c337d0",
-   "record_sha256": "fc73bf923bb6ad56f87ac1b4401a4ef43509db0592826d2e36f3004500b0063b"
+   "version": 11,
+   "prev_revision_sha256": "8d994eeb84294f84a8e103b900323734f03d42658cc3b2af15c2c65d99aa00f5",
+   "record_sha256": "0c13eba9a34875b9b2cfd18e114f94b1a6100b8694aaa88769ec0ba2536711d7"
   },
   {
    "record_id": "MN-THM-000013",
-   "version": 9,
-   "prev_revision_sha256": "fc73bf923bb6ad56f87ac1b4401a4ef43509db0592826d2e36f3004500b0063b",
-   "record_sha256": "c1f33f8616a77d711b456316a9a5c828cc2a1b18d09ed72046ad5ef9d43dcac1"
+   "version": 10,
+   "prev_revision_sha256": "0c13eba9a34875b9b2cfd18e114f94b1a6100b8694aaa88769ec0ba2536711d7",
+   "record_sha256": "c2cb8e8e563330be82b58624100e2df84fece58045adfa2c458b63ea0e24e142"
   },
   {
    "record_id": "MN-THM-000014",
-   "version": 8,
-   "prev_revision_sha256": "c1f33f8616a77d711b456316a9a5c828cc2a1b18d09ed72046ad5ef9d43dcac1",
-   "record_sha256": "811e3cf74c9750d6c192b585addbe3f374c205267edee14ab3d932354d2ed5bf"
+   "version": 9,
+   "prev_revision_sha256": "c2cb8e8e563330be82b58624100e2df84fece58045adfa2c458b63ea0e24e142",
+   "record_sha256": "4aefe33991d532b5a1e0d61055527854f9ec3915cb941bd25ec0f69f81a2e8b6"
   },
   {
    "record_id": "MN-THM-000015",
-   "version": 8,
-   "prev_revision_sha256": "811e3cf74c9750d6c192b585addbe3f374c205267edee14ab3d932354d2ed5bf",
-   "record_sha256": "4cfbf1319477bdac8b9e033776115d476bd98055d4c85b41307fceb986fa1d66"
+   "version": 9,
+   "prev_revision_sha256": "4aefe33991d532b5a1e0d61055527854f9ec3915cb941bd25ec0f69f81a2e8b6",
+   "record_sha256": "f74ee178dac40389a9d0027582ee847fb94a7d2d77bdfb2e0b9339a518f541f6"
   },
   {
    "record_id": "MN-THM-000016",
-   "version": 8,
-   "prev_revision_sha256": "4cfbf1319477bdac8b9e033776115d476bd98055d4c85b41307fceb986fa1d66",
-   "record_sha256": "60743e6369c275fcd651ac5a15b47bffdd8a5273264fdcbc1c985853cfb2cb4a"
+   "version": 9,
+   "prev_revision_sha256": "f74ee178dac40389a9d0027582ee847fb94a7d2d77bdfb2e0b9339a518f541f6",
+   "record_sha256": "07b08b4b944760509549b68bee220c2c374d60793e1b178b83e5c9fbc081e047"
   },
   {
    "record_id": "MN-THM-000017",
-   "version": 8,
-   "prev_revision_sha256": "60743e6369c275fcd651ac5a15b47bffdd8a5273264fdcbc1c985853cfb2cb4a",
-   "record_sha256": "262ac1c0b514bc8ed668990a96192e668f8e23453a6e385d6eabd36dcb4f589a"
+   "version": 9,
+   "prev_revision_sha256": "07b08b4b944760509549b68bee220c2c374d60793e1b178b83e5c9fbc081e047",
+   "record_sha256": "836da604ff4a5133e3fc21d6b20993d13e5fb3e8c3eb823281573a1c6d2ea31e"
   },
   {
    "record_id": "MN-THM-000018",
-   "version": 7,
-   "prev_revision_sha256": "262ac1c0b514bc8ed668990a96192e668f8e23453a6e385d6eabd36dcb4f589a",
-   "record_sha256": "7690d4168d45857b0f6d44d734565590dacfc8a0d63fc6c08b2242ab6fabbeed"
+   "version": 8,
+   "prev_revision_sha256": "836da604ff4a5133e3fc21d6b20993d13e5fb3e8c3eb823281573a1c6d2ea31e",
+   "record_sha256": "9ddb17ce5ff48b81a638a94fd1076c84bdaf68b041c8d4f6292048b469e56e19"
   },
   {
    "record_id": "MN-THM-000019",
-   "version": 7,
-   "prev_revision_sha256": "7690d4168d45857b0f6d44d734565590dacfc8a0d63fc6c08b2242ab6fabbeed",
-   "record_sha256": "247674d352ce0463f4e1ad91029575a5e7bb8f07bf18c623ec3231951b58560f"
+   "version": 8,
+   "prev_revision_sha256": "9ddb17ce5ff48b81a638a94fd1076c84bdaf68b041c8d4f6292048b469e56e19",
+   "record_sha256": "4f621e6185447ad1bb2c01e0f916a10e17e1fde2c3073069f5ee8b8b88113006"
   },
   {
    "record_id": "MN-THM-000020",
-   "version": 7,
-   "prev_revision_sha256": "247674d352ce0463f4e1ad91029575a5e7bb8f07bf18c623ec3231951b58560f",
-   "record_sha256": "2f5db08e050b1585c804314e2268dc83eb07120681d50e6f1b16350eeeefab1a"
+   "version": 8,
+   "prev_revision_sha256": "4f621e6185447ad1bb2c01e0f916a10e17e1fde2c3073069f5ee8b8b88113006",
+   "record_sha256": "6a252ddc29de6b96b6eeaba2a77df43491aa41c583ea8f2dfa846a191a5d3a6e"
   },
   {
    "record_id": "MN-THM-000021",
-   "version": 7,
-   "prev_revision_sha256": "2f5db08e050b1585c804314e2268dc83eb07120681d50e6f1b16350eeeefab1a",
-   "record_sha256": "673ed8af1f12e421632dd1d34b28bf8d4c2e59b904405549f2b7d00f9818392b"
+   "version": 8,
+   "prev_revision_sha256": "6a252ddc29de6b96b6eeaba2a77df43491aa41c583ea8f2dfa846a191a5d3a6e",
+   "record_sha256": "d08bbd99289ebaeceb4f5635ad88b11fbce6b871afbd17d018e942f497edcf06"
   },
   {
    "record_id": "MN-THM-000022",
-   "version": 7,
-   "prev_revision_sha256": "673ed8af1f12e421632dd1d34b28bf8d4c2e59b904405549f2b7d00f9818392b",
-   "record_sha256": "9d474b804b0e4196544c1933a174b684d3a49e0896ee497f201725c299eada73"
+   "version": 8,
+   "prev_revision_sha256": "d08bbd99289ebaeceb4f5635ad88b11fbce6b871afbd17d018e942f497edcf06",
+   "record_sha256": "912b64b88ed8f5b08a638f9b6ee1410f55b175c0063f7f3680f2dfa768389cea"
   },
   {
    "record_id": "MN-THM-000023",
-   "version": 6,
-   "prev_revision_sha256": "9d474b804b0e4196544c1933a174b684d3a49e0896ee497f201725c299eada73",
-   "record_sha256": "525c861984fc7ecb912c3f1d4a5de4e21bef6e960929967a202a76c7585e1fb2"
+   "version": 7,
+   "prev_revision_sha256": "912b64b88ed8f5b08a638f9b6ee1410f55b175c0063f7f3680f2dfa768389cea",
+   "record_sha256": "7a3a93cba5b0c32144da30901c30fb588172d203529e259af2bcdd3f3fd0df3c"
   },
   {
    "record_id": "MN-THM-000024",
-   "version": 7,
-   "prev_revision_sha256": "525c861984fc7ecb912c3f1d4a5de4e21bef6e960929967a202a76c7585e1fb2",
-   "record_sha256": "cf30babfd5412ab70eb9d13cfb93f55eb36629d2fe47bdbea534aab3c62a936a"
+   "version": 8,
+   "prev_revision_sha256": "7a3a93cba5b0c32144da30901c30fb588172d203529e259af2bcdd3f3fd0df3c",
+   "record_sha256": "77a15fa090b682f9aa99a1e61264b3f75d2c8463b363b4f89be006a20204cf07"
   },
   {
    "record_id": "MN-THM-000025",
-   "version": 6,
-   "prev_revision_sha256": "cf30babfd5412ab70eb9d13cfb93f55eb36629d2fe47bdbea534aab3c62a936a",
-   "record_sha256": "2eefc77cf4f881ba5e479e4e10822f1de20f81e1bf084c2e217a456d44d33859"
+   "version": 7,
+   "prev_revision_sha256": "77a15fa090b682f9aa99a1e61264b3f75d2c8463b363b4f89be006a20204cf07",
+   "record_sha256": "de255b94aca5821eec7f0d12944922527a3fdcdf6a35638b151c6bde8d37e9a8"
   },
   {
    "record_id": "MN-THM-000026",
-   "version": 6,
-   "prev_revision_sha256": "2eefc77cf4f881ba5e479e4e10822f1de20f81e1bf084c2e217a456d44d33859",
-   "record_sha256": "83689abf7ac07cca2810eb93467c8dda65f5ff6805eb59c10e79fb0023bd8b86"
+   "version": 7,
+   "prev_revision_sha256": "de255b94aca5821eec7f0d12944922527a3fdcdf6a35638b151c6bde8d37e9a8",
+   "record_sha256": "b89d41bcf9957896b060886f13d380e9e7ac4699ecf186b059b596f2ee266df5"
   },
   {
    "record_id": "MN-THM-000027",
-   "version": 5,
-   "prev_revision_sha256": "83689abf7ac07cca2810eb93467c8dda65f5ff6805eb59c10e79fb0023bd8b86",
-   "record_sha256": "0fe24caeb389340e1cb54e25cb1dbbcbc2b460ed72c8ca8008802292d92fc33d"
+   "version": 6,
+   "prev_revision_sha256": "b89d41bcf9957896b060886f13d380e9e7ac4699ecf186b059b596f2ee266df5",
+   "record_sha256": "7ef922e2109dd00a86c2c58105def31af2ee6adfadae6b830e32a72d3b547bba"
   },
   {
    "record_id": "MN-THM-000028",
-   "version": 6,
-   "prev_revision_sha256": "0fe24caeb389340e1cb54e25cb1dbbcbc2b460ed72c8ca8008802292d92fc33d",
-   "record_sha256": "e80543dee9e242889fb2387e302cf4c3f7f1a2023d58c897eb4046987c870aca"
+   "version": 7,
+   "prev_revision_sha256": "7ef922e2109dd00a86c2c58105def31af2ee6adfadae6b830e32a72d3b547bba",
+   "record_sha256": "16a358cfa92f62e5d378eda68443dafb549a29c29e2a8f677dd919514d18f9b0"
   },
   {
    "record_id": "MN-THM-000029",
-   "version": 6,
-   "prev_revision_sha256": "e80543dee9e242889fb2387e302cf4c3f7f1a2023d58c897eb4046987c870aca",
-   "record_sha256": "d1c16daddea9cf416e81480c91085a801f98c70b8a3d56b039bfdb014e6084b3"
+   "version": 7,
+   "prev_revision_sha256": "16a358cfa92f62e5d378eda68443dafb549a29c29e2a8f677dd919514d18f9b0",
+   "record_sha256": "b21bfa3f286777e38bba6f2b4e065a96f1bcc1ee3c14377e55385d9530cae964"
   },
   {
    "record_id": "MN-THM-000030",
-   "version": 6,
-   "prev_revision_sha256": "d1c16daddea9cf416e81480c91085a801f98c70b8a3d56b039bfdb014e6084b3",
-   "record_sha256": "3b5397b89fd271a1839a39b631c5c31a3a056a35d82e47434d8538899706c2ee"
+   "version": 7,
+   "prev_revision_sha256": "b21bfa3f286777e38bba6f2b4e065a96f1bcc1ee3c14377e55385d9530cae964",
+   "record_sha256": "6c0530add4690ba100a18f3751b81a9e12ea2b9f69be14377fd7f7d498ea56fb"
   },
   {
    "record_id": "MN-THM-000031",
-   "version": 5,
-   "prev_revision_sha256": "3b5397b89fd271a1839a39b631c5c31a3a056a35d82e47434d8538899706c2ee",
-   "record_sha256": "ae1ea54ac9319f943b5c80468aa9c8124d8b19e45d8891c9f262ce961eed8f1b"
+   "version": 6,
+   "prev_revision_sha256": "6c0530add4690ba100a18f3751b81a9e12ea2b9f69be14377fd7f7d498ea56fb",
+   "record_sha256": "eb890e3b406d1d2080953218d68ee78f557a44f67281171880ea6056f203d18a"
   },
   {
    "record_id": "MN-THM-000032",
-   "version": 10,
-   "prev_revision_sha256": "ae1ea54ac9319f943b5c80468aa9c8124d8b19e45d8891c9f262ce961eed8f1b",
-   "record_sha256": "316d5451d80f74c3654ba5d2506d23ec31f83eea0728b56fc061ab0dc00396f1"
+   "version": 11,
+   "prev_revision_sha256": "eb890e3b406d1d2080953218d68ee78f557a44f67281171880ea6056f203d18a",
+   "record_sha256": "12c57ac58462d93b6ca7508ce950c98a7949d48d074274cd7c56d558ffcb33eb"
   },
   {
    "record_id": "MN-THM-000033",
-   "version": 5,
-   "prev_revision_sha256": "316d5451d80f74c3654ba5d2506d23ec31f83eea0728b56fc061ab0dc00396f1",
-   "record_sha256": "2214c54d5daeb098ac170a7b7d926d79f4cf56a29f0441af3b414f7f349fe08f"
+   "version": 6,
+   "prev_revision_sha256": "12c57ac58462d93b6ca7508ce950c98a7949d48d074274cd7c56d558ffcb33eb",
+   "record_sha256": "4b05bdfd51105f5e173d98f4d0e2e2bcea28d1091e6ad5560d20f951a971d966"
   },
   {
    "record_id": "MN-THM-000034",
-   "version": 5,
-   "prev_revision_sha256": "2214c54d5daeb098ac170a7b7d926d79f4cf56a29f0441af3b414f7f349fe08f",
-   "record_sha256": "fac57bc519dd4a373757cc60498062b9ecfb0f37687e1d2b1500d6e714780bb4"
+   "version": 6,
+   "prev_revision_sha256": "4b05bdfd51105f5e173d98f4d0e2e2bcea28d1091e6ad5560d20f951a971d966",
+   "record_sha256": "9801a09e491daa36ff292a9a36c8faec3e464132bfb25c4b4fc6b13a70f11fcd"
   },
   {
    "record_id": "MN-THM-000035",
-   "version": 4,
-   "prev_revision_sha256": "fac57bc519dd4a373757cc60498062b9ecfb0f37687e1d2b1500d6e714780bb4",
-   "record_sha256": "87db31bc95588f21a6e69edecd218f8c8bca390c6c292962645f075d00f3b831"
+   "version": 5,
+   "prev_revision_sha256": "9801a09e491daa36ff292a9a36c8faec3e464132bfb25c4b4fc6b13a70f11fcd",
+   "record_sha256": "69705deab21b22c4584e311c91df3bdf07c20e540ff57a3f5013a004b4afc6b4"
   },
   {
    "record_id": "MN-THM-000036",
-   "version": 4,
-   "prev_revision_sha256": "87db31bc95588f21a6e69edecd218f8c8bca390c6c292962645f075d00f3b831",
-   "record_sha256": "ab6a641fb1378013c6ebda82417e059b2edcb34dd9d5cc623dfcc6f5998b515f"
+   "version": 5,
+   "prev_revision_sha256": "69705deab21b22c4584e311c91df3bdf07c20e540ff57a3f5013a004b4afc6b4",
+   "record_sha256": "7328c8c62506d73db47eb91bc4f90d29bb5c63f90cd6679c2b2b8b0f5ffbff82"
   },
   {
    "record_id": "MN-THM-000037",
-   "version": 4,
-   "prev_revision_sha256": "ab6a641fb1378013c6ebda82417e059b2edcb34dd9d5cc623dfcc6f5998b515f",
-   "record_sha256": "51fa28ce3ffc9be269a8f8ff8f74ce6140b5a9352d10e77227c4654fe5ff9ed6"
+   "version": 5,
+   "prev_revision_sha256": "7328c8c62506d73db47eb91bc4f90d29bb5c63f90cd6679c2b2b8b0f5ffbff82",
+   "record_sha256": "183f3cfbf67285865001a43c93c1ffa20487a97d67c8f7e18c2874c22bf4002d"
   },
   {
    "record_id": "MN-THM-000038",
-   "version": 4,
-   "prev_revision_sha256": "51fa28ce3ffc9be269a8f8ff8f74ce6140b5a9352d10e77227c4654fe5ff9ed6",
-   "record_sha256": "bc816bcb531b1ea671bc36faff7c3d8d47c3fccf7af6db52debc89a9d3f6cd25"
+   "version": 5,
+   "prev_revision_sha256": "183f3cfbf67285865001a43c93c1ffa20487a97d67c8f7e18c2874c22bf4002d",
+   "record_sha256": "ada610716768b5837028c5f03ffde2268160715664efd6c694d98abdc27854de"
   },
   {
    "record_id": "MN-THM-000039",
-   "version": 4,
-   "prev_revision_sha256": "bc816bcb531b1ea671bc36faff7c3d8d47c3fccf7af6db52debc89a9d3f6cd25",
-   "record_sha256": "96d7e5ca20974fe0d57c195d83f6c80d7e31be00d7c86a4dfcf4540adbd6a4ab"
+   "version": 5,
+   "prev_revision_sha256": "ada610716768b5837028c5f03ffde2268160715664efd6c694d98abdc27854de",
+   "record_sha256": "dc573dba8ef4d5b430cf1028deefbfbddae18479689471fc312adeb9c0cdac4c"
   },
   {
    "record_id": "MN-THM-000040",
-   "version": 4,
-   "prev_revision_sha256": "96d7e5ca20974fe0d57c195d83f6c80d7e31be00d7c86a4dfcf4540adbd6a4ab",
-   "record_sha256": "d4cf9152cffec28ee38c8a120d1ca751d899c83099522c7dc63b9431c3825b68"
+   "version": 5,
+   "prev_revision_sha256": "dc573dba8ef4d5b430cf1028deefbfbddae18479689471fc312adeb9c0cdac4c",
+   "record_sha256": "f0b969bc40e9ac2f28f0207985e6c08d8522b3f3e59d9aa77e267fd34d7c31f9"
   },
   {
    "record_id": "MN-THM-000041",
-   "version": 3,
-   "prev_revision_sha256": "d4cf9152cffec28ee38c8a120d1ca751d899c83099522c7dc63b9431c3825b68",
-   "record_sha256": "768bc86914b9e50553f5cb276b800a9ac102a9115c59417647880fb909f892b8"
+   "version": 4,
+   "prev_revision_sha256": "f0b969bc40e9ac2f28f0207985e6c08d8522b3f3e59d9aa77e267fd34d7c31f9",
+   "record_sha256": "297e16a4249f55a676bfdfe380a7730813c047fba2588259de8f08b72c98b3f4"
   },
   {
    "record_id": "MN-THM-000042",
-   "version": 3,
-   "prev_revision_sha256": "768bc86914b9e50553f5cb276b800a9ac102a9115c59417647880fb909f892b8",
-   "record_sha256": "086c155793911597837bc9750ff377490d2cfa1cdd268f37e502d5259080fd85"
+   "version": 4,
+   "prev_revision_sha256": "297e16a4249f55a676bfdfe380a7730813c047fba2588259de8f08b72c98b3f4",
+   "record_sha256": "c0122487818010257424f00931c738754269da8418e23e3082b1c150a7905ccb"
   },
   {
    "record_id": "MN-THM-000043",
-   "version": 1,
-   "prev_revision_sha256": "086c155793911597837bc9750ff377490d2cfa1cdd268f37e502d5259080fd85",
-   "record_sha256": "21d896684586cfaa087b8c5f3ef987fdbc65817ff06a62d12a22fef873532224"
+   "version": 2,
+   "prev_revision_sha256": "c0122487818010257424f00931c738754269da8418e23e3082b1c150a7905ccb",
+   "record_sha256": "681003a1eb8f7daf996315b85ee5af8fda931da9ec2bf147ebb33e1c2d9553ed"
   },
   {
    "record_id": "MN-THM-000044",
-   "version": 1,
-   "prev_revision_sha256": "21d896684586cfaa087b8c5f3ef987fdbc65817ff06a62d12a22fef873532224",
-   "record_sha256": "ae10aaeb36fbc64a1642a42ff05a1fa5b136fbf460f4a98ac7ecccdce369d492"
+   "version": 2,
+   "prev_revision_sha256": "681003a1eb8f7daf996315b85ee5af8fda931da9ec2bf147ebb33e1c2d9553ed",
+   "record_sha256": "09cf388f7fe5108ea5a02f2543932961607433ba8e563b770bb59bbdd9c14dbd"
   },
   {
    "record_id": "MN-THM-000045",
-   "version": 1,
-   "prev_revision_sha256": "ae10aaeb36fbc64a1642a42ff05a1fa5b136fbf460f4a98ac7ecccdce369d492",
-   "record_sha256": "e9cb2c759fb8bb67cb351697265a730ec096d4a4c5ca2c22b13625f48781b5c7"
+   "version": 2,
+   "prev_revision_sha256": "09cf388f7fe5108ea5a02f2543932961607433ba8e563b770bb59bbdd9c14dbd",
+   "record_sha256": "0a39061e542520f1b6f6c36eae00f75937f98f171f31a1ea257e0a146ff37de6"
   },
   {
    "record_id": "MN-THM-000046",
-   "version": 1,
-   "prev_revision_sha256": "e9cb2c759fb8bb67cb351697265a730ec096d4a4c5ca2c22b13625f48781b5c7",
-   "record_sha256": "f97f8a01e84eb17a629f298baad33d68d7a507b79edde38019faa8c554d7916a"
+   "version": 2,
+   "prev_revision_sha256": "0a39061e542520f1b6f6c36eae00f75937f98f171f31a1ea257e0a146ff37de6",
+   "record_sha256": "fcf33ddb6f8e5f8a2fc2c0cfb2d5905224047b09adf84a7793ee64b2bcc28a65"
   },
   {
    "record_id": "MN-THM-000047",
-   "version": 1,
-   "prev_revision_sha256": "f97f8a01e84eb17a629f298baad33d68d7a507b79edde38019faa8c554d7916a",
-   "record_sha256": "46a9eef025a9173ed468c9a7fc94c922d03211863dd458ab25b3ab2f50d98651"
+   "version": 2,
+   "prev_revision_sha256": "fcf33ddb6f8e5f8a2fc2c0cfb2d5905224047b09adf84a7793ee64b2bcc28a65",
+   "record_sha256": "747e742cc428ca67244316b601570e3fec8223207435cdf8a3a4cf45c3f19263"
   },
   {
    "record_id": "MN-THM-000048",
-   "version": 1,
-   "prev_revision_sha256": "46a9eef025a9173ed468c9a7fc94c922d03211863dd458ab25b3ab2f50d98651",
-   "record_sha256": "c7d82c0ec2fc7b617d24cac5b4f026be26e852426e11cb5309aba1553c5b7530"
+   "version": 2,
+   "prev_revision_sha256": "747e742cc428ca67244316b601570e3fec8223207435cdf8a3a4cf45c3f19263",
+   "record_sha256": "81790d1b24c45d0539ccfb4c71b6a115b0e2105d9131e0c0120fa659a11712d7"
   },
   {
    "record_id": "MN-THM-000049",
-   "version": 1,
-   "prev_revision_sha256": "c7d82c0ec2fc7b617d24cac5b4f026be26e852426e11cb5309aba1553c5b7530",
-   "record_sha256": "cc2fb4a0233eea714ba3285f3832bd3fb02dafc57c38db086170edd5a83f1b73"
+   "version": 2,
+   "prev_revision_sha256": "81790d1b24c45d0539ccfb4c71b6a115b0e2105d9131e0c0120fa659a11712d7",
+   "record_sha256": "b4e3584d2b4e162597c6a81617a5fc0d8ce4a944462624c1ffffbd543f7b97aa"
   },
   {
    "record_id": "MN-THM-000050",
-   "version": 1,
-   "prev_revision_sha256": "cc2fb4a0233eea714ba3285f3832bd3fb02dafc57c38db086170edd5a83f1b73",
-   "record_sha256": "ded7516569814cdc721869419d1273d0ccf34e5a363cd0783960e3556b02daf4"
+   "version": 2,
+   "prev_revision_sha256": "b4e3584d2b4e162597c6a81617a5fc0d8ce4a944462624c1ffffbd543f7b97aa",
+   "record_sha256": "14ad7f4ad60e76a3ed67604c70ce4cd7dcb01b1a35a4c535e3342fda5932e04f"
+  },
+  {
+   "record_id": "MN-THM-000051",
+   "version": 4,
+   "prev_revision_sha256": "14ad7f4ad60e76a3ed67604c70ce4cd7dcb01b1a35a4c535e3342fda5932e04f",
+   "record_sha256": "42e858fb8c9965ccb6b1ee6fe58d94de6f848eb6ca60baf1ab318451165a594a"
   },
   {
    "record_id": "MN-PRF-000001",
    "version": 1,
-   "prev_revision_sha256": "ded7516569814cdc721869419d1273d0ccf34e5a363cd0783960e3556b02daf4",
+   "prev_revision_sha256": "42e858fb8c9965ccb6b1ee6fe58d94de6f848eb6ca60baf1ab318451165a594a",
    "record_sha256": "8e61b22ee23239a3d2644dd065d378429f4523ec3c90068fbd9b9b1d1ddd962f"
   },
   {
@@ -36567,9 +37838,15 @@
    "record_sha256": "f060e81f2cd881616bfe0621199bd271e6097a89073701051b76e556053b88dd"
   },
   {
+   "record_id": "MN-PRF-000086",
+   "version": 3,
+   "prev_revision_sha256": "f060e81f2cd881616bfe0621199bd271e6097a89073701051b76e556053b88dd",
+   "record_sha256": "1f980ef392231b7a27185038fcca061ace0555124bbf6f594066b5db4b5646fb"
+  },
+  {
    "record_id": "MN-FML-000001",
    "version": 1,
-   "prev_revision_sha256": "f060e81f2cd881616bfe0621199bd271e6097a89073701051b76e556053b88dd",
+   "prev_revision_sha256": "1f980ef392231b7a27185038fcca061ace0555124bbf6f594066b5db4b5646fb",
    "record_sha256": "e057ac3e583860de1c42f21367c005fbc2031f183bf73efc4ce1ef4f43d0dc7b"
   },
   {
@@ -36993,9 +38270,15 @@
    "record_sha256": "12fb90c9ae096160293e832238250c012fbcbdf2f6d058856c0f3c7e82094067"
   },
   {
+   "record_id": "MN-FML-000072",
+   "version": 3,
+   "prev_revision_sha256": "12fb90c9ae096160293e832238250c012fbcbdf2f6d058856c0f3c7e82094067",
+   "record_sha256": "7cccd068d81f70f2623aff05c8d5b7551f727a511edaf45410f9887b15dc4bf6"
+  },
+  {
    "record_id": "MN-VRF-000001",
    "version": 1,
-   "prev_revision_sha256": "12fb90c9ae096160293e832238250c012fbcbdf2f6d058856c0f3c7e82094067",
+   "prev_revision_sha256": "7cccd068d81f70f2623aff05c8d5b7551f727a511edaf45410f9887b15dc4bf6",
    "record_sha256": "95e9881e981e7ba36414fac7813290e574853fe2c2d1a64c1c2572d47cd77fd7"
   },
   {
@@ -37425,9 +38708,15 @@
    "record_sha256": "ce156014173045d9cebdc1285085b43c7dacbcee76ed3fd9275cb96bb2539e17"
   },
   {
+   "record_id": "MN-VRF-000073",
+   "version": 2,
+   "prev_revision_sha256": "ce156014173045d9cebdc1285085b43c7dacbcee76ed3fd9275cb96bb2539e17",
+   "record_sha256": "1d9ddcfa1b774ee24b5ea1485ce5b4cb6d5973e0123d662d36c99ffe19ce7550"
+  },
+  {
    "record_id": "MN-SRC-000001",
    "version": 1,
-   "prev_revision_sha256": "ce156014173045d9cebdc1285085b43c7dacbcee76ed3fd9275cb96bb2539e17",
+   "prev_revision_sha256": "1d9ddcfa1b774ee24b5ea1485ce5b4cb6d5973e0123d662d36c99ffe19ce7550",
    "record_sha256": "1573097c592c4a1d080aa71d4086293ddc1e8e0f38258e1e9c9696bbfa5feac1"
   },
   {
@@ -38259,9 +39548,33 @@
    "record_sha256": "a787230dcd8306993c957c7365b3733c0dee96d737d685b6fe1f3bdc9aa335fc"
   },
   {
-   "record_id": "MN-DEP-000001",
+   "record_id": "MN-SRC-000140",
    "version": 1,
    "prev_revision_sha256": "a787230dcd8306993c957c7365b3733c0dee96d737d685b6fe1f3bdc9aa335fc",
+   "record_sha256": "075dfb91421a0471cdabc4ca888884437e77367c6e021be18a9b6c4332382182"
+  },
+  {
+   "record_id": "MN-SRC-000141",
+   "version": 2,
+   "prev_revision_sha256": "075dfb91421a0471cdabc4ca888884437e77367c6e021be18a9b6c4332382182",
+   "record_sha256": "59bd1144fee2831103ccf53d9199ed2c1c79124f1b1601af6ad3330e977e0b77"
+  },
+  {
+   "record_id": "MN-SRC-000142",
+   "version": 1,
+   "prev_revision_sha256": "59bd1144fee2831103ccf53d9199ed2c1c79124f1b1601af6ad3330e977e0b77",
+   "record_sha256": "59e78c4b8ba96d93bdf17696cf6a280f0eb49b8eecdb80d39cedd976cff3b01a"
+  },
+  {
+   "record_id": "MN-SRC-000143",
+   "version": 1,
+   "prev_revision_sha256": "59e78c4b8ba96d93bdf17696cf6a280f0eb49b8eecdb80d39cedd976cff3b01a",
+   "record_sha256": "e5dc87a1e79751f1045f6ca97e23f8f5103bf14fe25a887d5bfa43ec811950a6"
+  },
+  {
+   "record_id": "MN-DEP-000001",
+   "version": 1,
+   "prev_revision_sha256": "e5dc87a1e79751f1045f6ca97e23f8f5103bf14fe25a887d5bfa43ec811950a6",
    "record_sha256": "f4a77e158d3508d1ed1d3d8a9c2541d83df7185c34a5054a815ab335ce7ebf7f"
   },
   {
@@ -39429,9 +40742,93 @@
    "record_sha256": "fdf248aed0ca2cb959d42851f873de5b51e4700bc2c28d5da06a09bbfd4bfa73"
   },
   {
+   "record_id": "MN-CON-000062",
+   "version": 1,
+   "prev_revision_sha256": "fdf248aed0ca2cb959d42851f873de5b51e4700bc2c28d5da06a09bbfd4bfa73",
+   "record_sha256": "a26e08336e133fa132cf9cbd1d62b3393c2a5778fb80d5b76d9d6156055edb20"
+  },
+  {
+   "record_id": "MN-CON-000063",
+   "version": 1,
+   "prev_revision_sha256": "a26e08336e133fa132cf9cbd1d62b3393c2a5778fb80d5b76d9d6156055edb20",
+   "record_sha256": "c818dfcfeafbde2e8103490ab8ee5bbd084675532d8ff49e9b3d50b410536faa"
+  },
+  {
+   "record_id": "MN-CON-000064",
+   "version": 1,
+   "prev_revision_sha256": "c818dfcfeafbde2e8103490ab8ee5bbd084675532d8ff49e9b3d50b410536faa",
+   "record_sha256": "8e01df83d877985b90f09080a11aeb9ab5174288556c6d4725f4da7d42681d3c"
+  },
+  {
+   "record_id": "MN-CON-000065",
+   "version": 1,
+   "prev_revision_sha256": "8e01df83d877985b90f09080a11aeb9ab5174288556c6d4725f4da7d42681d3c",
+   "record_sha256": "b1e20a6c185fb2e78ac95ca48ff65f58fa0f6cb99cda7bea51f62160d4cab899"
+  },
+  {
+   "record_id": "MN-CON-000066",
+   "version": 1,
+   "prev_revision_sha256": "b1e20a6c185fb2e78ac95ca48ff65f58fa0f6cb99cda7bea51f62160d4cab899",
+   "record_sha256": "64af662f4a37d4e2edfd37816eb29f0268f177bed4d610c5b5910c8fa2f923b4"
+  },
+  {
+   "record_id": "MN-CON-000067",
+   "version": 1,
+   "prev_revision_sha256": "64af662f4a37d4e2edfd37816eb29f0268f177bed4d610c5b5910c8fa2f923b4",
+   "record_sha256": "6fccf58acc481a55b2390736549d6e9639c75f60f8de035368fc7b0dbef6dfe2"
+  },
+  {
+   "record_id": "MN-CON-000068",
+   "version": 1,
+   "prev_revision_sha256": "6fccf58acc481a55b2390736549d6e9639c75f60f8de035368fc7b0dbef6dfe2",
+   "record_sha256": "3917020b4682acd3b6380363aa846388c62f09189376b77f0e1b447cf5e7da71"
+  },
+  {
+   "record_id": "MN-CON-000069",
+   "version": 1,
+   "prev_revision_sha256": "3917020b4682acd3b6380363aa846388c62f09189376b77f0e1b447cf5e7da71",
+   "record_sha256": "da1641baff11b55ddb76bdbdb8cdf1cac177644c73907b15607edb4c38185c86"
+  },
+  {
+   "record_id": "MN-CON-000070",
+   "version": 1,
+   "prev_revision_sha256": "da1641baff11b55ddb76bdbdb8cdf1cac177644c73907b15607edb4c38185c86",
+   "record_sha256": "1d5c2c168dde0d84c935f8a3261c625c4a83729eb2772b88e45e8a6d4bdaac17"
+  },
+  {
+   "record_id": "MN-CON-000071",
+   "version": 1,
+   "prev_revision_sha256": "1d5c2c168dde0d84c935f8a3261c625c4a83729eb2772b88e45e8a6d4bdaac17",
+   "record_sha256": "2be09e36308976404f6fdfa3a32ff12030de2fb8d9c6c36d9724824e23b5a670"
+  },
+  {
+   "record_id": "MN-CON-000072",
+   "version": 1,
+   "prev_revision_sha256": "2be09e36308976404f6fdfa3a32ff12030de2fb8d9c6c36d9724824e23b5a670",
+   "record_sha256": "cfcc20db9a4e507eb58e637c65a77b29055a44ddef0555ba72200d5914aa09ec"
+  },
+  {
+   "record_id": "MN-CON-000073",
+   "version": 1,
+   "prev_revision_sha256": "cfcc20db9a4e507eb58e637c65a77b29055a44ddef0555ba72200d5914aa09ec",
+   "record_sha256": "29ae07cd066efe8fb512f7c5e4c642283d7b42f43c47d207d162ff99dcbd5d07"
+  },
+  {
+   "record_id": "MN-CON-000074",
+   "version": 1,
+   "prev_revision_sha256": "29ae07cd066efe8fb512f7c5e4c642283d7b42f43c47d207d162ff99dcbd5d07",
+   "record_sha256": "82ff0d9a04e485020c3847b3cf7739a3a316d4b31e3ae5ce8c9ae26a580a66f3"
+  },
+  {
+   "record_id": "MN-CON-000075",
+   "version": 1,
+   "prev_revision_sha256": "82ff0d9a04e485020c3847b3cf7739a3a316d4b31e3ae5ce8c9ae26a580a66f3",
+   "record_sha256": "44dbe936a64b45805b1e211db1f3ace19e99b3d0c00e7e40324c1206eef795ad"
+  },
+  {
    "record_id": "MN-PTH-000001",
    "version": 3,
-   "prev_revision_sha256": "fdf248aed0ca2cb959d42851f873de5b51e4700bc2c28d5da06a09bbfd4bfa73",
+   "prev_revision_sha256": "44dbe936a64b45805b1e211db1f3ace19e99b3d0c00e7e40324c1206eef795ad",
    "record_sha256": "3e679a587ccef83e0f50df712eb813b25406f729c1c3887450716d6e2a5e071e"
   },
   {
@@ -39442,14 +40839,14 @@
   },
   {
    "record_id": "MN-PTH-000003",
-   "version": 15,
+   "version": 16,
    "prev_revision_sha256": "db672cba14507597805bfed5b02aa05cda068e385c3e1e811aa1597a1218b895",
-   "record_sha256": "76a9ab62cd6fe89ac4a57795b7abaaf64ba09bb67a6fc3f7c618af14a37f16df"
+   "record_sha256": "b18fdd694669d43d4227d300678ace0c3175b92cbaf8845c64ff5b3d70d19042"
   },
   {
    "record_id": "MN-PTH-000004",
    "version": 8,
-   "prev_revision_sha256": "76a9ab62cd6fe89ac4a57795b7abaaf64ba09bb67a6fc3f7c618af14a37f16df",
+   "prev_revision_sha256": "b18fdd694669d43d4227d300678ace0c3175b92cbaf8845c64ff5b3d70d19042",
    "record_sha256": "19b50d8014ec779d0c33f37be58a80489f6288ddfabada909c21b4e390dce79b"
   },
   {

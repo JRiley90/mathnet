@@ -74,3 +74,19 @@ function figureHTML(p) {
     '<span class="fig-prov">' + escHTML(prov) +
     '</span></figcaption></figure>';
 }
+
+/* Phase 4 print-paper: expand closed <details> for print, restore
+ * afterwards. Outside the catalogue IIFE (which returns early when
+ * no catalogue rows exist) so theorem pages always get it. */
+(function () {
+  var opened = [];
+  window.addEventListener("beforeprint", function () {
+    opened = Array.prototype.slice.call(
+      document.querySelectorAll("details:not([open])"));
+    opened.forEach(function (d) { d.open = true; });
+  });
+  window.addEventListener("afterprint", function () {
+    opened.forEach(function (d) { d.open = false; });
+    opened = [];
+  });
+})();

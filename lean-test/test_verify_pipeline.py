@@ -207,6 +207,33 @@ class TestParseAxioms(unittest.TestCase):
             "'Nat.isEquivalent_card_prime_modEq' depends on "
             "axioms: [propext,\nClassical.choice, "
             "Quot.sound]\n"
+            # v33 batch: thirteen more declarations.
+            "'ContractingWith.eq_or_edist_eq_top_of_fixedPoints' depends on axioms: "
+            "[propext, Classical.choice, Quot.sound]\n"
+            "'ContractingWith.exists_fixedPoint' depends on axioms: "
+            "[propext, Classical.choice, Quot.sound]\n"
+            "'ContractingWith.fixedPoint_unique'' depends on axioms: "
+            "[propext, Classical.choice, Quot.sound]\n"
+            "'IsCompact.uniformContinuousOn_of_continuous' depends on axioms: "
+            "[propext, Classical.choice, Quot.sound]\n"
+            "'Nat.Prime.sq_add_sq' depends on axioms: "
+            "[propext, Classical.choice, Quot.sound]\n"
+            "'Nat.eq_sq_add_sq_iff' depends on axioms: "
+            "[propext, Classical.choice, Quot.sound]\n"
+            "'Nat.sum_four_squares' depends on axioms: "
+            "[propext, Classical.choice, Quot.sound]\n"
+            "'Real.tendsto_one_add_div_pow_exp' depends on axioms: "
+            "[propext, Classical.choice, Quot.sound]\n"
+            "'fermatLastTheoremFour' depends on axioms: "
+            "[propext, Classical.choice, Quot.sound]\n"
+            "'legendreSym.quadratic_reciprocity' depends on axioms: "
+            "[propext, Classical.choice, Quot.sound]\n"
+            "'not_fermat_42' depends on axioms: "
+            "[propext, Classical.choice, Quot.sound]\n"
+            "'taylor_mean_remainder_lagrange' depends on axioms: "
+            "[propext, Classical.choice, Quot.sound]\n"
+            "'taylor_mean_remainder_lagrange_iteratedDeriv' depends on axioms: "
+            "[propext, Classical.choice, Quot.sound]\n"
         )
         result = parse_axioms(out)
         self.assertEqual(set(result), set(EXPECTED_DECLS))
@@ -545,7 +572,7 @@ class TestPerDeclMaxAxiomGate(unittest.TestCase):
         # go stale silently.
         self.assertEqual(len(EXPECTED_DECLS),
                          len(VERIFY_MAX_AXIOMS))
-        self.assertEqual(len(EXPECTED_DECLS), 55)
+        self.assertEqual(len(EXPECTED_DECLS), 68)  # v33 Banach batch
         for decl in ("Nat.isEquivalent_primeCounting",
                      "Chebyshev.isEquivalent_theta_id",
                      "Chebyshev.isEquivalent_psi_id",
