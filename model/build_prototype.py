@@ -161,7 +161,7 @@ _REPO_TEMPLATE = (_HERE.parent / "cycle24-work" / "base-template"
                   / "mathnet-mathematical-intelligence-network.html")
 TEMPLATE = str(_REPO_TEMPLATE.resolve()) if _REPO_TEMPLATE.exists() else str(
     (_HERE / "../../../your_files/mathnet-mathematical-intelligence-network/mathnet-mathematical-intelligence-network.html").resolve())
-OUT = "generated-prototype-v33.html"
+OUT = "generated-prototype-v34.html"
 
 m = json.load(open(MODEL))
 html = open(TEMPLATE).read()
@@ -205,6 +205,11 @@ _LEAN_CORE_COMMIT = "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9"
 def _is_lean_core(f):
     return f.get("declaration_home") == "lean_core"
 def _github_url(f):
+    if f.get("declaration_home") == "external_comparator_checked":
+        # v34 Q1-A: vetted statement lives externally
+        # (leanprover/lean-eval); the pinned challenge URL is
+        # the only honest View-in-Lean link.
+        return f["challenge_url"]
     if _is_lean_core(f):
         return ("https://github.com/leanprover/lean4/"
                 f"blob/{_LEAN_CORE_COMMIT}/src/{f['mathlib_file']}"
@@ -213,6 +218,8 @@ def _github_url(f):
             f"blob/{_MATHLIB_REV}/{f['mathlib_file']}"
             f"#L{f['mathlib_line']}")
 def _docs_url(f):
+    if f.get("declaration_home") == "external_comparator_checked":
+        return None  # no Mathlib doc-gen4 page (v34 Q1-A)
     if f.get("declaration_home") == "mathlib_wanted":
         # Mathlib's Wanted/ statements (proof_wanted targets)
         # have no doc-gen4 page; the pinned GitHub permalink
@@ -334,6 +341,45 @@ _PILOT_L3 = {
             "(<code>l ~ Nat.primeFactorsList n</code>), because "
             "the canonical factorisation is the sorted list "
             "(<code>primeFactorsList_sorted</code>, Factors.lean:110)."),
+    "weil-conjectures": (
+        "<strong>Formal specification.</strong> Junyan "
+        "Xu's LeanEval statement "
+        "<code>LeanEval.AlgebraicGeometry."
+        "WeilConjectures.weil_conjectures</code> "
+        "(leanprover/lean-eval, commit 4990f12e) — an "
+        "external statement home, not Mathlib. Scope: "
+        "rationality, functional equation and the "
+        "Riemann hypothesis for smooth proper varieties "
+        "over finite fields; the Betti-number comparison "
+        "is not part of this formal statement.<br><br>"
+        "<strong>How this proof was checked</strong> "
+        "(LeanEval Comparator CI, 10 Nov 2026 — MATHNET "
+        "did not replay this proof locally):<br>"
+        "1. <em>Statement identity.</em> Comparator "
+        "confirmed the submitted proof proves Xu's "
+        "challenge statement (imports Mathlib only).<br>"
+        "2. <em>Axioms.</em> <code>#print axioms</code> "
+        "reports only <code>propext</code>, "
+        "<code>Classical.choice</code>, "
+        "<code>Quot.sound</code>; 0 sorry in the main "
+        "dependency closure (208 sorries outside it, "
+        "disclosed).<br>"
+        "3. <em>Kernel.</em> Lean kernel acceptance in "
+        "LeanEval CI; enable_nanoda: false (no second "
+        "kernel in that run); con-ron accepted 301,418 "
+        "declarations on ancestor commit 8c7f1719, not "
+        "91ebbc09a7. Independent build used the shared "
+        "Lake cache, not scratch; proof bodies not "
+        "human-reviewed; CI log / issue 2179 not "
+        "public. formalization.yaml's \"(a full "
+        "Comparator run has not completed yet)\" refers "
+        "to the authors' in-repo challenge while "
+        "admission rests on LeanEval's 10 Nov 2026 CI "
+        "acceptance.<br><br>"
+        "<strong>Exact d = 1 example</strong> (finite "
+        "illustration, never a proof): E/F₅, "
+        "y² = x³ + x has #E(F₅) = 4, a₅ = 2, "
+        "P₁(t) = 1 − 2t + 5t², α = 1 ± 2i, |α| = √5."),
 }
 _PILOT_L3_MISC = {
     "sqrt2": ("<code>Irrational</code> is a proposition about a "
@@ -373,6 +419,15 @@ _PILOT_L3_META = {
                 "the verification can be inspected rather "
                 "than trusted."),
     },
+    "weil-conjectures": {
+        "title": "How this proof was checked",
+        "why": ("MATHNET did not type-check this proof locally "
+                "— the checking was done by the Lean "
+                "community (LeanEval Comparator CI). This "
+                "step records exactly what they did, from "
+                "their published reports, so the verification "
+                "can be inspected rather than trusted."),
+    },
     "poincare-conjecture-3d": {
         "title": "How these proofs were checked",
         "why": ("MATHNET did not type-check these proofs "
@@ -399,7 +454,11 @@ def _derive_levels(t, main, fml):
                    if axioms else
                    "<strong>none — zero-axiom (constructive)</strong>")
         _core = _is_lean_core(fml)
-        _decl_home = "Lean core" if _core else "Mathlib"
+        _external = (fml.get("declaration_home")
+                     == "external_comparator_checked")
+        _decl_home = ("Lean core" if _core else
+                      "external LeanEval" if _external
+                      else "Mathlib")
         _decl_loc = (
             f"(Lean core, toolchain 4.36.0 commit "
             f"{_LEAN_CORE_COMMIT[:8]}…)" if _core else
@@ -423,7 +482,35 @@ def _derive_levels(t, main, fml):
             "Type-checked locally against Mathlib v4.36.0 "
             "pre-built .olean cache, upstream proofs not "
             "recompiled from source.")
-        if _community:
+        if _community and _external:
+            _decl_step = {
+                "title": "The external statement declaration",
+                "body": (f"<code>{fml['mathlib_declaration']}"
+                         "</code> at "
+                         f"{fml['mathlib_file']}:"
+                         f"{fml['mathlib_line']} in "
+                         "leanprover/lean-eval (Junyan Xu, "
+                         "commit 4990f12e) is the vetted "
+                         "statement the external proof proves "
+                         "— the statement home is external, "
+                         "not Mathlib. The challenge file "
+                         "imports Mathlib only; LeanEval's "
+                         "Comparator checked statement "
+                         "identity. Scope: "
+                         "rationality, functional equation and "
+                         "the Riemann hypothesis for smooth "
+                         "proper varieties over finite fields; "
+                         "the Betti-number comparison is not "
+                         "part of this formal statement. "
+                         "MATHNET did not replay this proof "
+                         "locally."),
+                "why": "The statement is the contract: "
+                       "Comparator confirmed the external "
+                       "proof proves exactly this declaration, "
+                       "so the formal statement means what "
+                       "mathematicians mean — with the Betti "
+                       "comparison explicitly excluded."}
+        elif _community:
             _decl_step = {
                 "title": "The Mathlib statement declaration",
                 "body": (f"<code>{fml['mathlib_declaration']}</code> "
@@ -1131,6 +1218,8 @@ short["dirichlet-theorem"] = "Dirichlet's Theorem"
 # v33 Batch B narrow short forms (full titles stay on records).
 short["taylor-remainder"] = "Taylor's Theorem"
 short["exp-limit"] = "Exponential Limit"
+# v34 Weil narrow short form (full title stays on record).
+short["weil-conjectures"] = "Weil Conjectures"
 short_js = "var SHORT_LABEL = " + json.dumps(short, ensure_ascii=False, separators=(",", ":")) + ";"
 # SHORT_LABEL is a single line — replace that line only (a block patch to the
 # next section header would delete the whole graph-logic section).
@@ -3380,7 +3469,7 @@ _build_sha = hashlib.sha256()
 for _bi in _BUILD_INPUTS:
     _build_sha.update(_bi.encode("utf-8"))
     _build_sha.update((_HERE / _bi).read_bytes())
-_BUILD_MARKER = "v33-" + _build_sha.hexdigest()[:12]
+_BUILD_MARKER = "v34-" + _build_sha.hexdigest()[:12]
 patch_once('<meta name="color-scheme" content="dark light" />',
            '<meta name="color-scheme" content="dark light" />\n'
            f'<meta name="mathnet-build" '
@@ -4970,16 +5059,16 @@ _OBS_MAP = {
     "Frontiers": ["riemann-hypothesis",
         "fermat-last-theorem", "poincare-conjecture-3d",
         "prime-number-theorem", "dirichlet-theorem",
-        "chebyshev-bounds"],
+        "chebyshev-bounds", "weil-conjectures"],
     "Space & Geometry": ["pythagoras", "angle-sum",
         "cauchy-schwarz", "cantor", "well-ordering"],
 }
 _obs_flat = [x for v in _OBS_MAP.values() for x in v]
 assert sorted(_obs_flat) == sorted(
     t["legacy_id"] for t in m["theorems"]), \
-    "OBS-PARTITION: mapping is not a partition of 50"
+    "OBS-PARTITION: mapping is not a partition of 51"
 assert [len(v) for v in _OBS_MAP.values()] == \
-    [18, 14, 7, 6, 5], "OBS-PARTITION: sizes != 18/14/7/6/5"
+    [18, 14, 7, 7, 5], "OBS-PARTITION: sizes != 18/14/7/7/5"
 _by_legacy = {t["legacy_id"]: t for t in m["theorems"]}
 # foundational reach = descendant cone size (theorems)
 _dep_obs = {}
@@ -5154,7 +5243,7 @@ for _f in m["formal_proofs"]:
     if _tid and _tid not in _formal_by_thm:
         _formal_by_thm[_tid] = _f
 _community = {"riemann-hypothesis", "fermat-last-theorem",
-              "poincare-conjecture-3d"}
+              "poincare-conjecture-3d", "weil-conjectures"}
 _rows = []
 for _t in m["theorems"]:
     _st = _STATS[_t["id"]]

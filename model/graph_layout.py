@@ -230,6 +230,7 @@ _SHORT_TITLES = {
     # v33 Batch B: narrow-stage short forms.
     "taylor-remainder": "Taylor's Theorem",
     "exp-limit": "Exponential Limit",
+    "weil-conjectures": "Weil Conjectures",
 }
 
 
