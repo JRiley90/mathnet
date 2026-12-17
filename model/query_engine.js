@@ -255,10 +255,11 @@ function adjacency(data) {
     prereqs[c.id] = []; dependents[c.id] = [];
   });
   data.edges.forEach(function (e) {
-    if (prereqs[e.from]) prereqs[e.from].push(e.to);
-    if (dependents[e.to]) dependents[e.to].push(e.from);
+    if (prereqs[e.from] && prereqs[e.from].indexOf(e.to) === -1) prereqs[e.from].push(e.to);
+    if (dependents[e.to] && dependents[e.to].indexOf(e.from) === -1) dependents[e.to].push(e.from);
     edgeByPair[e.from + ">" + e.to] = e;
   });
+  Object.keys(prereqs).forEach(function (k) { prereqs[k].sort(); dependents[k].sort(); });
   return { prereqs: prereqs, dependents: dependents,
            edgeByPair: edgeByPair };
 }

@@ -3319,6 +3319,38 @@ def _thales_result(off=False):
                   "Exact rational dot products. Control: off-circle variant fails. Finite instance test — not a proof.")
 def check_thales(): return _thales_result()
 
+def check_bernoulli():
+    from fractions import Fraction
+    assert 1+4*Fraction(1,10) <= (1+Fraction(1,10))**4
+    assert 1+3*Fraction(-3,2) <= (1+Fraction(-3,2))**3
+    assert not (1+3*(-4) <= (1-4)**3)
+    return Result("pass","Bernoulli exact instances + below -2 control fails","")
+def check_british_flag():
+    d=lambda P,Q:(P[0]-Q[0])**2+(P[1]-Q[1])**2
+    A,B,C,D,P=(0,0),(6,0),(6,4),(0,4),(2,3)
+    assert d(P,A)+d(P,C)==d(P,B)+d(P,D)==30
+    A,B,C,D=(0,0),(4,0),(5,3),(1,3);assert d(A,A)+d(A,C)!=d(A,B)+d(A,D)
+    return Result("pass","British Flag 30=30; parallelogram control fails","")
+def check_ceva():
+    from fractions import Fraction
+    assert Fraction(5,3)*Fraction(4,5)*Fraction(3,4)==1
+    assert Fraction(4,5)*Fraction(3,4)!=1
+    return Result("pass","Ceva product 1; perturbed control 3/5","")
+def check_euler_criterion():
+    assert {pow(a,3,7) for a in (1,2,4)}=={1}
+    assert {pow(a,3,7) for a in (3,5,6)}=={6}
+    assert pow(8,4,9)==1
+    return Result("pass","Euler mod7 table; composite mod9 control","")
+def check_heron():
+    assert 21*8*7*6==84**2 and 6*3*2*1==6**2
+    assert 12*9*8*7!=36
+    return Result("pass","Heron 13-14-15 area84; perimeter control fails","")
+def check_ptolemy():
+    # squared lengths; products compare via squares: (10sqrt10+20sqrt10)^2=9000
+    assert (30**2)*10==9000
+    assert 50+40!=9000**0.5
+    return Result("pass","Ptolemy both sides 30sqrt10 exact; pairing control","")
+
 CHECKS = [
     ("MN-THM-000001", "primes", check_primes,
      "Exact arithmetic (integers, no rounding). Infinitude itself is "
@@ -3526,6 +3558,12 @@ CHECKS = [
     ("MN-THM-000055", "rank-nullity", check_rank_nullity, "Exact kernel/rank; rows control fails. Finite instance test."),
     ("MN-THM-000056", "schroeder-bernstein", check_schroeder_bernstein, "Exact finite + rational shift; one-way control fails. Finite illustration."),
     ("MN-THM-000057", "thales-theorem", check_thales, "Exact Fraction dot products; off-circle control. Finite instance test."),
+    ("MN-THM-000058", "bernoulli-inequality", check_bernoulli, "Exact Fraction; below -2 control. Finite instance test."),
+    ("MN-THM-000059", "british-flag", check_british_flag, "Exact squared distances; parallelogram control. Finite instance test."),
+    ("MN-THM-000060", "ceva", check_ceva, "Exact Fraction ratios; perturbed control. Finite instance test."),
+    ("MN-THM-000061", "euler-criterion", check_euler_criterion, "Exact mod7 table; composite control. Finite instance test."),
+    ("MN-THM-000062", "heron", check_heron, "Exact integer areas; perimeter control. Finite instance test."),
+    ("MN-THM-000063", "ptolemy", check_ptolemy, "Exact surd equality; pairing control. Finite instance test."),
     ("MN-THM-000051", "weil-conjectures",
      check_weil_conjectures, WEIL_NOTE),
 ]

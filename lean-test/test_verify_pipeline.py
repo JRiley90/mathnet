@@ -246,6 +246,12 @@ class TestParseAxioms(unittest.TestCase):
             "[propext, Classical.choice, Quot.sound]\n"
             "'EuclideanGeometry.Sphere.angle_eq_pi_div_two_iff_mem_sphere_of_isDiameter' depends on axioms: "
             "[propext, Classical.choice, Quot.sound]\n"
+            "'one_add_mul_le_pow' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+            "'EuclideanGeometry.dist_sq_add_dist_sq_eq_dist_sq_add_dist_sq_of_angle_eq_pi_div_two' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+            "'Affine.Triangle.prod_div_one_sub_eq_one_of_mem_line_point_lineMap' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+            "'ZMod.euler_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+            "'Affine.Triangle.volume_eq_sqrt_mul_sub_mul_sub_mul_sub' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+            "'EuclideanGeometry.mul_dist_add_mul_dist_eq_mul_dist_of_cospherical' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
         )
         result = parse_axioms(out)
         self.assertEqual(set(result), set(EXPECTED_DECLS))
@@ -584,7 +590,7 @@ class TestPerDeclMaxAxiomGate(unittest.TestCase):
         # go stale silently.
         self.assertEqual(len(EXPECTED_DECLS),
                          len(VERIFY_MAX_AXIOMS))
-        self.assertEqual(len(EXPECTED_DECLS), 74)  # Batch C six
+        self.assertEqual(len(EXPECTED_DECLS), 80)  # v37 emblem six
         for decl in ("Nat.isEquivalent_primeCounting",
                      "Chebyshev.isEquivalent_theta_id",
                      "Chebyshev.isEquivalent_psi_id",

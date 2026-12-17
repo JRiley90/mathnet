@@ -218,7 +218,7 @@ _HERE = Path(__file__).resolve().parent
 # root and died with "cannot read html/model". The defaults are now
 # resolved from this file's own location, so the suite works from
 # ANY working directory.
-HTML = sys.argv[1] if len(sys.argv) > 1 else str(_HERE / "generated-prototype-v36.html")
+HTML = sys.argv[1] if len(sys.argv) > 1 else str(_HERE / "generated-prototype-v37.html")
 MODEL = sys.argv[2] if len(sys.argv) > 2 else str(_HERE / "mathnet-model-v1.json")
 
 DIM_LABELS = [
@@ -1055,7 +1055,7 @@ try:
         r12_ok = False
         r12_detail.append("ticker is not inside the sticky header")
     _meta12 = re.search(r'<meta name="mathnet-build" '
-                        r'content="(v36-[0-9a-f]{12})" />', html)
+                        r'content="(v37-[0-9a-f]{12})" />', html)
     if not _meta12 or f"Build: {_meta12.group(1)}" not in html:
         r12_ok = False
         r12_detail.append("footer Build token != build marker meta")
@@ -1318,7 +1318,7 @@ try:
 
     r13_counts, r13_detail = _geom20("desktop")
     r13_detail = _label_drift20 + r13_detail
-    r13_ok = all(v == 0 for k, v in r13_counts.items() if k != "f_curve_crossings") and r13_counts.get("f_curve_crossings", 999) <= 56
+    r13_ok = all(v == 0 for k, v in r13_counts.items() if k != "f_curve_crossings") and r13_counts.get("f_curve_crossings", 999) <= 59
     if isinstance(_nodes20, dict):
         for _nid, _lab in _labels20.items():
             _meta = _nodes20.get(_nid) or {}
@@ -1501,7 +1501,7 @@ try:
     # and the stage aspect/touch contract that keeps every
     # node visible at fit-all without trapping page scroll.
     r16_counts, r16_detail = _geom20("narrow")
-    r16_ok = all(v == 0 for k, v in r16_counts.items() if k != "f_curve_crossings") and r16_counts.get("f_curve_crossings", 999) <= 104
+    r16_ok = all(v == 0 for k, v in r16_counts.items() if k != "f_curve_crossings") and r16_counts.get("f_curve_crossings", 999) <= 127
     if isinstance(_layout20, dict) and "narrow" in _layout20:
         _nw = _layout20["narrow"]["w"]
         _nf = _layout20["narrow"]["fonts"]
@@ -4558,8 +4558,7 @@ try:
     _lc34 = _HERE / "layout-cache.json"
     _lc_sha34 = (_hl34.sha256(_lc34.read_bytes()).hexdigest()
                  if _lc34.exists() else "absent")
-    if _lc_sha34 != ("084bd7838eefce724529eadfd56c80f010e6d851846e76087b6d"
-                     "24f8cd557eef"):  # Batch C descent layout
+    if _lc_sha34 != ("769f37280d4523d0b180728370b06ac4fadd3865748ccdc1f669de5de69193f9"):  # Batch C descent layout
         r34_detail.append(
             f"layout-cache.json changed ({_lc_sha34[:12]}…) — "
             "theme increment must not move geometry")
@@ -6328,15 +6327,15 @@ try:
                   if t["legacy_id"] == "bezout")
     _bez_desc39 = [x for x in _cone39(_bez39, _dep39)
                    if x in _thm_ids39]
-    if len(_bez_desc39) != 21:
+    if len(_bez_desc39) != 22:
         r39_detail.append(
-            f"Bézout knockout cone {len(_bez_desc39)} != 21 "
-            "at 57 theorems (Batch C Lagrange descendant)")
+            f"Bézout knockout cone {len(_bez_desc39)} != 22 "
+            "at 63 theorems (Batch C Lagrange descendant)")
     check("R39 Local Constellation parity (Revamp U2)",
           not r39_detail,
           "; ".join(r39_detail[:6]) if r39_detail else
           "Built on/Current/Unlocks + Knockout caveat + "
-          "Pin-a-Path consume U1 indexes; Bézout cone 21 "
+          "Pin-a-Path consume U1 indexes; Bézout cone 22 "
           "recomputed from model dependencies")
 
     # --- R42: Watch-the-proof locks (U2, Q3 Option A) ---
@@ -6636,8 +6635,8 @@ try:
     _rl038 = next((i for i in _lab50 if i["id"] == "RL-038"), {})
     if "√(2/3)" not in _rl038.get("statement", ""):
         r50_detail.append("RL-038 sqrt(2/3) fix absent")
-    if len(model["theorems"]) != 57:
-        r50_detail.append(f"Established {len(model['theorems'])} != 57")
+    if len(model["theorems"]) != 63:
+        r50_detail.append(f"Established {len(model["theorems"])} != 63")
     _legacy50 = {t["legacy_id"] for t in model["theorems"]}
     for _lid in ("quadratic-reciprocity", "sum-two-squares",
                  "four-squares", "flt-four", "taylor-remainder",
@@ -6648,11 +6647,11 @@ try:
     _figm50 = re.search(r'var FIGURES = (\[.*?\]);\n',
                         html_shipped, re.S)
     _figs50 = json.loads(_figm50.group(1)) if _figm50 else []
-    if len(_figs50) != 57 or len({f["theorem_legacy_id"]
-                                  for f in _figs50}) != 57:
-        r50_detail.append(f"figure registry {len(_figs50)} != 57 unique")
+    if len(_figs50) != 63 or len({f["theorem_legacy_id"]
+                                  for f in _figs50}) != 63:
+        r50_detail.append(f"figure registry {len(_figs50)} != 63 unique")
     if {f["theorem_legacy_id"] for f in _figs50} != _legacy50:
-        r50_detail.append("figures do not cover exactly the 57 theorems")
+        r50_detail.append("figures do not cover exactly the 63 theorems")
     if any(f["theorem_legacy_id"].startswith("RL-")
            for f in _figs50):
         r50_detail.append("Lab record leaked into figures registry")

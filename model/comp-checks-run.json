@@ -1,7 +1,7 @@
 {
   "script": "model/run_comp_checks.py",
-  "script_sha256": "38ba5a907b6b2b7b7f74f3b42159718fb0574aa78383012f972a618980b5cf51",
-  "run_utc": "2026-12-16T20:09:12Z",
+  "script_sha256": "720fe7b286b9dbc030ccc14f839a742778b4fc21ce8dc96929bdf1ba65ee583f",
+  "run_utc": "2026-12-17T00:51:17Z",
   "python_version": "3.12.3",
   "results": {
     "MN-THM-000001": {
@@ -339,6 +339,42 @@
       "summary": "B=(3/5,4/5) dot product exactly 0; off-circle B=(0,2) dot = 3.",
       "detail": "Exact rational dot products. Control: off-circle variant fails. Finite instance test — not a proof.",
       "note": "Exact Fraction dot products; off-circle control. Finite instance test."
+    },
+    "MN-THM-000058": {
+      "status": "pass",
+      "summary": "Bernoulli exact instances + below -2 control fails",
+      "detail": "",
+      "note": "Exact Fraction; below -2 control. Finite instance test."
+    },
+    "MN-THM-000059": {
+      "status": "pass",
+      "summary": "British Flag 30=30; parallelogram control fails",
+      "detail": "",
+      "note": "Exact squared distances; parallelogram control. Finite instance test."
+    },
+    "MN-THM-000060": {
+      "status": "pass",
+      "summary": "Ceva product 1; perturbed control 3/5",
+      "detail": "",
+      "note": "Exact Fraction ratios; perturbed control. Finite instance test."
+    },
+    "MN-THM-000061": {
+      "status": "pass",
+      "summary": "Euler mod7 table; composite mod9 control",
+      "detail": "",
+      "note": "Exact mod7 table; composite control. Finite instance test."
+    },
+    "MN-THM-000062": {
+      "status": "pass",
+      "summary": "Heron 13-14-15 area84; perimeter control fails",
+      "detail": "",
+      "note": "Exact integer areas; perimeter control. Finite instance test."
+    },
+    "MN-THM-000063": {
+      "status": "pass",
+      "summary": "Ptolemy both sides 30sqrt10 exact; pairing control",
+      "detail": "",
+      "note": "Exact surd equality; pairing control. Finite instance test."
     },
     "MN-THM-000051": {
       "status": "not_applicable",

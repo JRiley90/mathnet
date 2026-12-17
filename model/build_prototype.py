@@ -161,7 +161,7 @@ _REPO_TEMPLATE = (_HERE.parent / "cycle24-work" / "base-template"
                   / "mathnet-mathematical-intelligence-network.html")
 TEMPLATE = str(_REPO_TEMPLATE.resolve()) if _REPO_TEMPLATE.exists() else str(
     (_HERE / "../../../your_files/mathnet-mathematical-intelligence-network/mathnet-mathematical-intelligence-network.html").resolve())
-OUT = "generated-prototype-v36.html"
+OUT = "generated-prototype-v37.html"
 
 m = json.load(open(MODEL))
 html = open(TEMPLATE).read()
@@ -3547,7 +3547,7 @@ _build_sha = hashlib.sha256()
 for _bi in _BUILD_INPUTS:
     _build_sha.update(_bi.encode("utf-8"))
     _build_sha.update((_HERE / _bi).read_bytes())
-_BUILD_MARKER = "v36-" + _build_sha.hexdigest()[:12]
+_BUILD_MARKER = "v37-" + _build_sha.hexdigest()[:12]
 patch_once('<meta name="color-scheme" content="dark light" />',
            '<meta name="color-scheme" content="dark light" />\n'
            f'<meta name="mathnet-build" '
@@ -5135,21 +5135,21 @@ _OBS_MAP = {
         "am-gm", "rational-root", "pigeonhole",
         "basel-problem", "lagrange-group",
         "fundamental-theorem-of-algebra", "cayley-hamilton",
-        "rank-nullity"],
+        "rank-nullity", "bernoulli-inequality", "euler-criterion"],
     "Frontiers": ["riemann-hypothesis",
         "fermat-last-theorem", "poincare-conjecture-3d",
         "prime-number-theorem", "dirichlet-theorem",
         "chebyshev-bounds", "weil-conjectures"],
     "Space & Geometry": ["pythagoras", "angle-sum",
         "cauchy-schwarz", "cantor", "well-ordering",
-        "schroeder-bernstein", "thales-theorem"],
+        "schroeder-bernstein", "thales-theorem", "british-flag", "ceva", "heron", "ptolemy"],
 }
 _obs_flat = [x for v in _OBS_MAP.values() for x in v]
 assert sorted(_obs_flat) == sorted(
     t["legacy_id"] for t in m["theorems"]), \
-    "OBS-PARTITION: mapping is not a partition of 57"
+    "OBS-PARTITION: mapping is not a partition of 63"
 assert [len(v) for v in _OBS_MAP.values()] == \
-    [18, 14, 11, 7, 7], "OBS-PARTITION: sizes != 18/14/11/7/7"
+    [18, 14, 13, 7, 11], "OBS-PARTITION: sizes != 18/14/13/7/11"
 _by_legacy = {t["legacy_id"]: t for t in m["theorems"]}
 # foundational reach = descendant cone size (theorems)
 _dep_obs = {}

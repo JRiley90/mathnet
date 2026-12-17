@@ -386,6 +386,12 @@ EXPECTED_DECLS = [
     "LinearMap.finrank_range_add_finrank_ker",
     "Function.Embedding.antisymm",
     "EuclideanGeometry.Sphere.angle_eq_pi_div_two_iff_mem_sphere_of_isDiameter",
+    "one_add_mul_le_pow",
+    "EuclideanGeometry.dist_sq_add_dist_sq_eq_dist_sq_add_dist_sq_of_angle_eq_pi_div_two",
+    "Affine.Triangle.prod_div_one_sub_eq_one_of_mem_line_point_lineMap",
+    "ZMod.euler_criterion",
+    "Affine.Triangle.volume_eq_sqrt_mul_sub_mul_sub_mul_sub",
+    "EuclideanGeometry.mul_dist_add_mul_dist_eq_mul_dist_of_cospherical",
 ]
 TEST_DECLS = [
     "two_plus_two",
@@ -611,7 +617,18 @@ VERIFY_MAX_AXIOMS = {
         ["propext", "Classical.choice", "Quot.sound"],
     "EuclideanGeometry.Sphere.angle_eq_pi_div_two_iff_mem_sphere_of_isDiameter":
         ["propext", "Classical.choice", "Quot.sound"],
-
+    "one_add_mul_le_pow":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "EuclideanGeometry.dist_sq_add_dist_sq_eq_dist_sq_add_dist_sq_of_angle_eq_pi_div_two":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "Affine.Triangle.prod_div_one_sub_eq_one_of_mem_line_point_lineMap":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "ZMod.euler_criterion":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "Affine.Triangle.volume_eq_sqrt_mul_sub_mul_sub_mul_sub":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "EuclideanGeometry.mul_dist_add_mul_dist_eq_mul_dist_of_cospherical":
+        ["propext", "Classical.choice", "Quot.sound"],
 }
 
 ELAN_BIN = Path.home() / ".elan" / "bin"

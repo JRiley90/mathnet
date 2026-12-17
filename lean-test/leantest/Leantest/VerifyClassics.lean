@@ -25,6 +25,12 @@
 -- (>14 min, still loading); the verification below is identical in
 -- strength — the kernel still checks each `example` against the exact
 -- Mathlib declaration named in its comment.
+import Mathlib.Algebra.Order.Ring.Pow
+import Mathlib.Geometry.Euclidean.BritishFlag
+import Mathlib.LinearAlgebra.AffineSpace.Ceva
+import Mathlib.NumberTheory.LegendreSymbol.Basic
+import Mathlib.Geometry.Euclidean.Volume.Triangle
+import Mathlib.Geometry.Euclidean.Sphere.Ptolemy
 import Mathlib.Data.Nat.PrimeFin
 import Mathlib.Data.Nat.Prime.Defs
 import Mathlib.Data.Nat.Factors
@@ -1029,3 +1035,51 @@ example {V P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 #print axioms LinearMap.finrank_range_add_finrank_ker
 #print axioms Function.Embedding.antisymm
 #print axioms EuclideanGeometry.Sphere.angle_eq_pi_div_two_iff_mem_sphere_of_isDiameter
+
+-- v37 emblem six
+example {R : Type*} [Ring R] [LinearOrder R] [IsStrictOrderedRing R]
+    {a : R} (H : -2 ≤ a) (n : ℕ) : 1 + n * a ≤ (1 + a) ^ n :=
+  one_add_mul_le_pow H n
+
+example {V P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    [MetricSpace P] [NormedAddTorsor V P] {a b c d : P}
+    (h : midpoint ℝ a c = midpoint ℝ b d)
+    (ha : EuclideanGeometry.angle b a d = Real.pi / 2) (p : P) :
+    dist p a ^ 2 + dist p c ^ 2 = dist p b ^ 2 + dist p d ^ 2 :=
+  EuclideanGeometry.dist_sq_add_dist_sq_eq_dist_sq_add_dist_sq_of_angle_eq_pi_div_two h ha p
+
+example {k V P : Type*} [Field k] [AddCommGroup V] [Module k V]
+    [AddTorsor V P] {t : Affine.Triangle k P} {r : Fin 3 → k}
+    (hr0 : ∀ i, r i ≠ 0) {p' : P}
+    (hp' : ∀ i : Fin 3, p' ∈ line[k, t.points i,
+      AffineMap.lineMap (t.points (i+1)) (t.points (i+2)) (r i)]) :
+    ∏ i, r i / (1 - r i) = 1 :=
+  Affine.Triangle.prod_div_one_sub_eq_one_of_mem_line_point_lineMap hr0 hp'
+
+example {p : ℕ} [Fact p.Prime] {a : ZMod p} (ha : a ≠ 0) :
+    IsSquare a ↔ a ^ (p / 2) = 1 :=
+  ZMod.euler_criterion p ha
+
+example {V P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    [MetricSpace P] [NormedAddTorsor V P] (t : Affine.Triangle ℝ P)
+    {i₁ i₂ i₃ : Fin 3} (h₁₂ : i₁ ≠ i₂) (h₁₃ : i₁ ≠ i₃) (h₂₃ : i₂ ≠ i₃) :
+    letI a := dist (t.points i₁) (t.points i₂)
+    letI b := dist (t.points i₁) (t.points i₃)
+    letI c := dist (t.points i₂) (t.points i₃)
+    letI s := (a + b + c) / 2
+    t.volume = √(s * (s - a) * (s - b) * (s - c)) :=
+  Affine.Triangle.volume_eq_sqrt_mul_sub_mul_sub_mul_sub t h₁₂ h₁₃ h₂₃
+
+example {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    {P : Type*} [MetricSpace P] [NormedAddTorsor V P] {a b c d p : P}
+    (h : EuclideanGeometry.Cospherical ({a, b, c, d} : Set P))
+    (hapc : EuclideanGeometry.angle a p c = Real.pi)
+    (hbpd : EuclideanGeometry.angle b p d = Real.pi) :
+    dist a b * dist c d + dist b c * dist d a = dist a c * dist b d :=
+  EuclideanGeometry.mul_dist_add_mul_dist_eq_mul_dist_of_cospherical h hapc hbpd
+#print axioms one_add_mul_le_pow
+#print axioms EuclideanGeometry.dist_sq_add_dist_sq_eq_dist_sq_add_dist_sq_of_angle_eq_pi_div_two
+#print axioms Affine.Triangle.prod_div_one_sub_eq_one_of_mem_line_point_lineMap
+#print axioms ZMod.euler_criterion
+#print axioms Affine.Triangle.volume_eq_sqrt_mul_sub_mul_sub_mul_sub
+#print axioms EuclideanGeometry.mul_dist_add_mul_dist_eq_mul_dist_of_cospherical

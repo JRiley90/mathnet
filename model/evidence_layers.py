@@ -197,6 +197,12 @@ TECHNIQUE_BUCKET = {
     "rank-nullity": "Direct / Constructive",
     "schroeder-bernstein": "Direct / Constructive",
     "thales-theorem": "Geometric",
+    "bernoulli-inequality": "Direct / Constructive",
+    "british-flag": "Geometric",
+    "ceva": "Geometric",
+    "euler-criterion": "Modular / Algebraic",
+    "heron": "Geometric",
+    "ptolemy": "Geometric",
 }
 
 

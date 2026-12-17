@@ -368,7 +368,13 @@ def curve_crossings(p0, c, p1, boxes, limit=None, seg_limit=None):
     seg_limit (the candidate cannot win the routing tie-break).
     The segment-box test is inlined (Liang-Barsky, same maths as
     seg_hits_box) because this is the routing search's hot loop."""
-    pts = [bezier_point(p0, c, p1, i / 24) for i in range(25)]
+    pts = []
+    for i in range(25):
+        t = i / 24
+        mt = 1.0 - t
+        a, b, d = mt * mt, 2 * mt * t, t * t
+        pts.append((a * p0[0] + b * c[0] + d * p1[0],
+                    a * p0[1] + b * c[1] + d * p1[1]))
     segs = []
     for i in range(24):
         x1, y1 = pts[i]
@@ -382,8 +388,9 @@ def curve_crossings(p0, c, p1, boxes, limit=None, seg_limit=None):
     maxy = max(p0[1], c[1], p1[1])
     pairs = 0
     seg_hits = 0
-    for nid in sorted(boxes):
-        bx0, by0, bx1, by1 = boxes[nid]
+    _items = boxes.items() if isinstance(boxes, dict) else boxes
+    for nid, _box in _items:
+        bx0, by0, bx1, by1 = _box
         if bx1 < minx or bx0 > maxx or by1 < miny or by0 > maxy:
             continue
         hits = 0
@@ -454,7 +461,7 @@ def base_control(p0, p1, nodes_xy, incident):
 
 
 def route_edge(p0, p1, nodes_xy, incident, inflated_boxes,
-               trial=False):
+               trial=False, max_pairs=None):
     """Deterministic control-point search: minimise non-incident
     curve-vs-label crossings. Candidates place the control point at
     p0 + s*(p1-p0) + off*perp over a fixed (s, off) grid, so curves
@@ -474,17 +481,20 @@ def route_edge(p0, p1, nodes_xy, incident, inflated_boxes,
     base_off = (base[0] - mx) * px + (base[1] - my) * py
     foreign = {nid: b for nid, b in inflated_boxes.items()
                if nid not in incident}
+    foreign_items = sorted(foreign.items())
     best = None  # (pairs, seg_hits, preference, control)
     best_by_side = {}  # bow side (+1/-1) -> best candidate
 
     def consider(c, pref):
         nonlocal best
-        limit = best[0] if best is not None else None
+        limit = best[0] if best is not None else max_pairs
+        if max_pairs is not None and limit is not None:
+            limit = min(limit, max_pairs)
         # Large graphs only: stop counting segments once the
         # candidate cannot win the (pairs, segments) tie-break.
         seg_limit = (best[1] if best is not None
                      and len(foreign) > 40 else None)
-        pairs, seg_hits = curve_crossings(p0, c, p1, foreign,
+        pairs, seg_hits = curve_crossings(p0, c, p1, foreign_items,
                                           limit=limit,
                                           seg_limit=seg_limit)
         cand = (pairs, seg_hits, pref, c)
@@ -619,7 +629,7 @@ def route_edge(p0, p1, nodes_xy, incident, inflated_boxes,
                                    (-step, -step)):
                     c = (bc[0] + ddx, bc[1] + ddy)
                     pairs, seg_hits = curve_crossings(
-                        p0, c, p1, foreign, limit=cur[0])
+                        p0, c, p1, foreign_items, limit=cur[0])
                     if (pairs, seg_hits) < (cur[0], cur[1]):
                         cur = (pairs, seg_hits, cur[2], c)
                         improved = True
@@ -1736,7 +1746,8 @@ def _descent(pos, kinds, edges, labels, m, w, h=None, max_iter=96,
                             rc = route_edge(trial[frm], trial[to],
                                             trial, {frm, to},
                                             t_inflated,
-                                            trial=len(edges) > 60)
+                                            trial=len(edges) > 60,
+                                            max_pairs=len(bl) - 1)
                             bl_new = _edge_blockers(
                                 trial[frm], rc, trial[to], foreign)
                             if len(bl_new) < len(bl):
@@ -1886,7 +1897,8 @@ def _descent(pos, kinds, edges, labels, m, w, h=None, max_iter=96,
                                         trial[f2], trial[t2],
                                         trial, {f2, t2},
                                         t_inflated,
-                                        trial=len(edges) > 60)
+                                        trial=len(edges) > 60,
+                                        max_pairs=len(bl) - 1)
                                     bl_new = _edge_blockers(
                                         trial[f2], rc, trial[t2],
                                         foreign)
@@ -2013,11 +2025,12 @@ def compute_layout(model, labels=None, repair=True):
     # full multi-start budget; the 100-theorem deep-stack
     # measurement that motivated 60 does not apply here).
     large = len(edges) > 90
-    descent_kw = {"max_iter": 48 if large else 64,
-                  "pair_moves": not large,
-                  "route_budget": 1200 if large else None}
+    descent_kw = ({"max_iter": 48, "pair_moves": False,
+                   "route_budget": 4000} if large else
+                  {"max_iter": 96, "pair_moves": True,
+                   "route_budget": None})
     seen_pos = set()
-    for _score0, start in starts[:(1 if large else 2)]:
+    for _score0, start in starts[:2]:
         sig = tuple(sorted((nid, n["x"], n["y"])
                            for nid, n in start["nodes"].items()))
         if sig in seen_pos:
@@ -2127,7 +2140,8 @@ def compute_layout(model, labels=None, repair=True):
                         narrow["h"], max_iter=48,
                         shifts=(-24, -16, -10, 10, 16, 24),
                         yshifts=(0, -16, 16, -32, 32),
-                        pair_moves=False)
+                        pair_moves=False,
+                        route_budget=4000)
         nplaced = place_edge_labels(nedges, npos, kinds, labels,
                                     nm, N_W, narrow["h"])
         ncand = _emit(npos, kinds, nedges, nplaced, N_W,
