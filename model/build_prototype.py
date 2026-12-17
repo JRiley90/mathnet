@@ -161,7 +161,7 @@ _REPO_TEMPLATE = (_HERE.parent / "cycle24-work" / "base-template"
                   / "mathnet-mathematical-intelligence-network.html")
 TEMPLATE = str(_REPO_TEMPLATE.resolve()) if _REPO_TEMPLATE.exists() else str(
     (_HERE / "../../../your_files/mathnet-mathematical-intelligence-network/mathnet-mathematical-intelligence-network.html").resolve())
-OUT = "generated-prototype-v35.html"
+OUT = "generated-prototype-v36.html"
 
 m = json.load(open(MODEL))
 html = open(TEMPLATE).read()
@@ -2923,7 +2923,7 @@ else:
     _avatar_b64 = "".join(
         (_HERE / "assets" / "banzai-cutout.b64.txt").read_text(
             encoding="ascii").split())
-assert len(_lab_items) == 45, f"expected 45 lab items, got {len(_lab_items)}"
+assert len(_lab_items) == 49, f"expected 49 lab items, got {len(_lab_items)}"
 assert all(i["verification"]["human_refereed"] is False for i in _lab_items), \
     "a lab item claims human refereeing — refusing to build"
 assert len(_ai) == 14 and all(e.get("banzai_line") for e in _ai), \
@@ -3547,7 +3547,7 @@ _build_sha = hashlib.sha256()
 for _bi in _BUILD_INPUTS:
     _build_sha.update(_bi.encode("utf-8"))
     _build_sha.update((_HERE / _bi).read_bytes())
-_BUILD_MARKER = "v35-" + _build_sha.hexdigest()[:12]
+_BUILD_MARKER = "v36-" + _build_sha.hexdigest()[:12]
 patch_once('<meta name="color-scheme" content="dark light" />',
            '<meta name="color-scheme" content="dark light" />\n'
            f'<meta name="mathnet-build" '
@@ -5133,20 +5133,23 @@ _OBS_MAP = {
         "exp-limit", "heine-cantor", "banach-fixed-point"],
     "Algebra & Patterns": ["sum", "geom-sum", "binomial",
         "am-gm", "rational-root", "pigeonhole",
-        "basel-problem"],
+        "basel-problem", "lagrange-group",
+        "fundamental-theorem-of-algebra", "cayley-hamilton",
+        "rank-nullity"],
     "Frontiers": ["riemann-hypothesis",
         "fermat-last-theorem", "poincare-conjecture-3d",
         "prime-number-theorem", "dirichlet-theorem",
         "chebyshev-bounds", "weil-conjectures"],
     "Space & Geometry": ["pythagoras", "angle-sum",
-        "cauchy-schwarz", "cantor", "well-ordering"],
+        "cauchy-schwarz", "cantor", "well-ordering",
+        "schroeder-bernstein", "thales-theorem"],
 }
 _obs_flat = [x for v in _OBS_MAP.values() for x in v]
 assert sorted(_obs_flat) == sorted(
     t["legacy_id"] for t in m["theorems"]), \
-    "OBS-PARTITION: mapping is not a partition of 51"
+    "OBS-PARTITION: mapping is not a partition of 57"
 assert [len(v) for v in _OBS_MAP.values()] == \
-    [18, 14, 7, 7, 5], "OBS-PARTITION: sizes != 18/14/7/7/5"
+    [18, 14, 11, 7, 7], "OBS-PARTITION: sizes != 18/14/11/7/7"
 _by_legacy = {t["legacy_id"]: t for t in m["theorems"]}
 # foundational reach = descendant cone size (theorems)
 _dep_obs = {}

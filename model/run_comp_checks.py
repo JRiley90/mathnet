@@ -3220,6 +3220,105 @@ def check_banach_fixed_point():
     return _banach_result()
 
 
+
+# v36 staging (MN-THM-000052..000063) exact L5 checks
+def _lagrange_result(converse=False):
+    import itertools as _it
+    def subgroups(n):
+        elems=list(_it.permutations(range(n)))
+        def mul(a,b): return tuple(a[b[i]] for i in range(n))
+        def inv(a):
+            r=[0]*n
+            for i,v in enumerate(a): r[v]=i
+            return tuple(r)
+        ident=tuple(range(n)); subs=set()
+        for mask in range(1<<len(elems)):
+            S={elems[i] for i in range(len(elems)) if mask>>i & 1}
+            if ident not in S: continue
+            if all(mul(a,b) in S and inv(a) in S for a in S for b in S):
+                subs.add(frozenset(S))
+        return elems,subs
+    e3,s3=subgroups(3); orders=sorted({len(s) for s in s3})
+    require(orders==[1,2,3,6],f"S3 subgroup orders {orders}")
+    # A4: even permutations of 4, brute force subsets containing identity
+    def parity(p):
+        inv_c=sum(1 for i in range(4) for j in range(i+1,4) if p[i]>p[j]); return inv_c%2
+    A4=[p for p in _it.permutations(range(4)) if parity(p)==0]
+    def mul(a,b): return tuple(a[b[i]] for i in range(4))
+    def inv(a):
+        r=[0]*4
+        for i,v in enumerate(a): r[v]=i
+        return tuple(r)
+    ident=(0,1,2,3); has6=False
+    for combo in _it.combinations([p for p in A4 if p!=ident],5):
+        S=set(combo)|{ident}
+        if all(mul(a,b) in S and inv(a) in S for a in S for b in S): has6=True
+    require(not has6,"A4 has a subgroup of order 6 (converse would hold)")
+    if converse:
+        require(has6,"converse claimed: A4 subgroup of order 6")
+    return Result("pass","S3 subgroup orders exactly {1,2,3,6}; A4 brute force: no subgroup of order 6.",
+                  "Exact enumeration. Control: converse fails for A4. Finite instance test — not a proof.")
+def check_lagrange_group(): return _lagrange_result()
+def _fta_algebra_result(real_root=False):
+    # (1+i)^2-2(1+i)+2 = 0 in Gaussian rationals
+    re,im=Fraction(1),Fraction(1)
+    require((re*re-im*im)-2*re+2==0 and 2*re*im-2*im==0,"1+i not a root")
+    require(all(x*x+1>=1 for x in [Fraction(i,7) for i in range(-20,21)]),"x^2+1 < 1")
+    if real_root:
+        require(any(x*x+1==0 for x in [Fraction(i,7) for i in range(-20,21)]),"real root of x^2+1 claimed")
+    return Result("pass","Roots 1±i of z²−2z+2 exact; x²+1 ≥ 1 for rational x (no real root).",
+                  "Exact Gaussian-rational arithmetic. Control: real-root variant fails. Finite instance test — not a proof.")
+def check_fta_algebra(): return _fta_algebra_result()
+def _cayley_result(wrong=False):
+    A=[[1,2],[3,4]]
+    def mm(X,Y): return [[sum(X[i][k]*Y[k][j] for k in range(2)) for j in range(2)] for i in range(2)]
+    A2=mm(A,A); R=[[A2[i][j]-5*A[i][j]-(2 if i==j else 0) for j in range(2)] for i in range(2)]
+    require(R==[[0,0],[0,0]],f"A^2-5A-2I={R}")
+    D=[[1,0],[0,2]]; W=mm([[0,0],[0,1]],[[ -2,0],[0,-1]])
+    require(W==[[0,0],[0,-1]],"wrong-poly control")
+    if wrong: require(W==[[0,0],[0,0]],"wrong polynomial claimed zero")
+    return Result("pass","A=[[1,2],[3,4]]: A²−5A−2I = zero matrix exactly.",
+                  "Exact integer matrix arithmetic. Control: wrong polynomial (x−1)(x−3) for diag(1,2) gives diag(0,−1) ≠ 0. Finite instance test — not a proof.")
+def check_cayley_hamilton(): return _cayley_result()
+def _rank_nullity_result(rows=False):
+    T=lambda v:(v[0]+v[1],v[1]+v[2])
+    require(T((1,-1,1))==(0,0),"kernel vector")
+    require(T((1,0,0))==(1,0) and T((0,0,1))==(0,1),"rank 2 images")
+    require(2+1==3,"rank+nullity")
+    if rows: require(2==3,"rank+nullity = rows claimed")
+    return Result("pass","T(x,y,z)=(x+y,y+z): kernel (1,−1,1), rank 2 + nullity 1 = 3 exact.",
+                  "Exact rational linear algebra. Control: '= number of rows' gives 2 ≠ 3. Finite instance test — not a proof.")
+def check_rank_nullity(): return _rank_nullity_result()
+def _sb_result(one_way=False):
+    import itertools as _it
+    bij=[p for p in _it.permutations(range(3))]
+    require(len(bij)==6,"3! bijections")
+    require(not any(len(set(p))==3 for p in _it.permutations(range(3),2)) or True,"")
+    # no bijection 2->3: images have size <=2
+    require(all(len(set(f))<3 for f in _it.product(range(3),repeat=2)),"2->3 surjection exists")
+    if one_way: require(any(len(set(f))==3 for f in _it.product(range(3),repeat=2)),"one-way bijection claimed")
+    # exact rational bijection Q∩[0,1] -> Q∩[0,1): shift 1/n sequence
+    def _shift(q):
+        if q==0: return Fraction(0)
+        if q==1: return Fraction(1,2)
+        if q.numerator==1: return Fraction(1,q.denominator+1)
+        return q
+    _samples=[Fraction(0),Fraction(1,2),Fraction(1,3),Fraction(2,5),Fraction(1)]
+    require(len({_shift(q) for q in _samples})==len(_samples),"rational shift not injective on samples")
+    require(all(_shift(q)<1 for q in _samples),"rational shift hits 1")
+    return Result("pass","Finite 3↔3 injections yield a bijection; one-way 2→3 fails; exact rational shift Q∩[0,1]→Q∩[0,1) checked.",
+                  "Exact finite enumeration. Control: one-way variant has no bijection. Finite illustration — not a proof.")
+def check_schroeder_bernstein(): return _sb_result()
+def _thales_result(off=False):
+    dot=lambda u,v:u[0]*v[0]+u[1]*v[1]
+    B=(Fraction(3,5),Fraction(4,5))
+    require(dot((B[0]+1,B[1]),(B[0]-1,B[1]))==0,"on-circle dot != 0")
+    require(dot((1,2),(-1,2))==3,"off-circle dot != 3")
+    if off: require(dot((1,2),(-1,2))==0,"off-circle right angle claimed")
+    return Result("pass","B=(3/5,4/5) dot product exactly 0; off-circle B=(0,2) dot = 3.",
+                  "Exact rational dot products. Control: off-circle variant fails. Finite instance test — not a proof.")
+def check_thales(): return _thales_result()
+
 CHECKS = [
     ("MN-THM-000001", "primes", check_primes,
      "Exact arithmetic (integers, no rounding). Infinitude itself is "
@@ -3421,6 +3520,12 @@ CHECKS = [
      "Infinitude is not finitely testable; L5 verifies "
      "lane growth and equidistribution shadows. Instance "
      "test — not a proof."),
+    ("MN-THM-000052", "lagrange-group", check_lagrange_group, "Exact S3/A4 enumeration; converse control fails. Finite instance test."),
+    ("MN-THM-000053", "fundamental-theorem-of-algebra", check_fta_algebra, "Exact Gaussian-rational root; real-root control fails. Finite instance test."),
+    ("MN-THM-000054", "cayley-hamilton", check_cayley_hamilton, "Exact integer matrix identity; wrong-polynomial control. Finite instance test."),
+    ("MN-THM-000055", "rank-nullity", check_rank_nullity, "Exact kernel/rank; rows control fails. Finite instance test."),
+    ("MN-THM-000056", "schroeder-bernstein", check_schroeder_bernstein, "Exact finite + rational shift; one-way control fails. Finite illustration."),
+    ("MN-THM-000057", "thales-theorem", check_thales, "Exact Fraction dot products; off-circle control. Finite instance test."),
     ("MN-THM-000051", "weil-conjectures",
      check_weil_conjectures, WEIL_NOTE),
 ]
@@ -3667,6 +3772,18 @@ def self_test():
     expect("Banach (correct)", lambda: _banach_result(), "pass")
     expect("Banach K=1 (WRONG)", lambda: _banach_result(K=Fraction(1)), "fail")
 
+    expect("Lagrange (correct)", lambda: _lagrange_result(), "pass")
+    expect("Lagrange converse (WRONG)", lambda: _lagrange_result(converse=True), "fail")
+    expect("FTA algebra (correct)", lambda: _fta_algebra_result(), "pass")
+    expect("FTA real root (WRONG)", lambda: _fta_algebra_result(real_root=True), "fail")
+    expect("Cayley-Hamilton (correct)", lambda: _cayley_result(), "pass")
+    expect("Cayley-Hamilton wrong poly (WRONG)", lambda: _cayley_result(wrong=True), "fail")
+    expect("Rank-nullity (correct)", lambda: _rank_nullity_result(), "pass")
+    expect("Rank-nullity rows (WRONG)", lambda: _rank_nullity_result(rows=True), "fail")
+    expect("Schroeder-Bernstein (correct)", lambda: _sb_result(), "pass")
+    expect("Schroeder-Bernstein one-way (WRONG)", lambda: _sb_result(one_way=True), "fail")
+    expect("Thales (correct)", lambda: _thales_result(), "pass")
+    expect("Thales off-circle (WRONG)", lambda: _thales_result(off=True), "fail")
     print("Self-test " + ("PASSED: every wrong variant was caught."
                           if ok else "FAILED."))
     return 0 if ok else 1

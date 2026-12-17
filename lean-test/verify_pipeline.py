@@ -379,6 +379,13 @@ EXPECTED_DECLS = [
     "taylor_mean_remainder_lagrange_iteratedDeriv",
     "not_fermat_42",
     "Nat.Prime.sq_add_sq",
+    # Batch C:
+    "Subgroup.card_subgroup_dvd_card",
+    "Complex.exists_root",
+    "Matrix.aeval_self_charpoly",
+    "LinearMap.finrank_range_add_finrank_ker",
+    "Function.Embedding.antisymm",
+    "EuclideanGeometry.Sphere.angle_eq_pi_div_two_iff_mem_sphere_of_isDiameter",
 ]
 TEST_DECLS = [
     "two_plus_two",
@@ -591,6 +598,20 @@ VERIFY_MAX_AXIOMS = {
     "ContractingWith.exists_fixedPoint": ["propext", "Classical.choice", "Quot.sound"],
     "Nat.isEquivalent_card_prime_modEq":
         ["propext", "Classical.choice", "Quot.sound"],
+    # Batch C bounds = observed standard three
+    "Subgroup.card_subgroup_dvd_card":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "Complex.exists_root":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "Matrix.aeval_self_charpoly":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "LinearMap.finrank_range_add_finrank_ker":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "Function.Embedding.antisymm":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "EuclideanGeometry.Sphere.angle_eq_pi_div_two_iff_mem_sphere_of_isDiameter":
+        ["propext", "Classical.choice", "Quot.sound"],
+
 }
 
 ELAN_BIN = Path.home() / ".elan" / "bin"

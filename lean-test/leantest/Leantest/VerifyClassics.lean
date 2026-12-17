@@ -69,6 +69,13 @@ import Mathlib.Analysis.Calculus.Taylor
 import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
 import Mathlib.Topology.UniformSpace.HeineCantor
 import Mathlib.Topology.MetricSpace.Contracting
+-- Batch C imports
+import Mathlib.GroupTheory.Coset.Card
+import Mathlib.Analysis.Complex.Polynomial.Basic
+import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
+import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import Mathlib.SetTheory.Cardinal.SchroederBernstein
+import Mathlib.Geometry.Euclidean.Angle.Sphere
 
 open Finset
 
@@ -912,6 +919,42 @@ example {α : Type*} [MetricSpace α]
   ContractingWith.fixedPoint_unique' hf hx hy
 
 -- Axiom cleanliness audit (each must report only standard axioms, no sorryAx).
+-- Batch C examples (Batch C 52-57)
+-- Lagrange's Theorem (Group Theory) (Subgroup.card_subgroup_dvd_card, Mathlib/GroupTheory/Coset/Card.lean:72)
+example {α : Type*} [Group α] (s : Subgroup α) :
+    Nat.card s ∣ Nat.card α :=
+  Subgroup.card_subgroup_dvd_card s
+
+-- Fundamental Theorem of Algebra (Complex.exists_root, Mathlib/Analysis/Complex/Polynomial/Basic.lean:37)
+example {f : Polynomial ℂ} (hf : 0 < f.degree) : ∃ z, f.IsRoot z :=
+  Complex.exists_root hf
+
+-- Cayley–Hamilton Theorem (Matrix.aeval_self_charpoly, Mathlib/LinearAlgebra/Matrix/Charpoly/Basic.lean:222)
+example {R : Type*} [CommRing R] {n : Type*} [DecidableEq n] [Fintype n]
+    (M : Matrix n n R) : (Polynomial.aeval M) M.charpoly = 0 :=
+  Matrix.aeval_self_charpoly M
+
+-- Rank–Nullity Theorem (LinearMap.finrank_range_add_finrank_ker, Mathlib/LinearAlgebra/FiniteDimensional/Lemmas.lean:173)
+universe u v w
+example {K : Type u} {V : Type v} {V₂ : Type w} [Ring K] [HasRankNullity.{v, u} K] [StrongRankCondition K]
+    [AddCommGroup V] [Module K V] [AddCommGroup V₂] [Module K V₂]
+    [Module.Finite K V] (f : V →ₗ[K] V₂) :
+    Module.finrank K f.range + Module.finrank K f.ker =
+      Module.finrank K V :=
+  LinearMap.finrank_range_add_finrank_ker f
+
+-- Schröder–Bernstein Theorem (Function.Embedding.antisymm, Mathlib/SetTheory/Cardinal/SchroederBernstein.lean:97)
+example {α β : Type*} (a : α ↪ β) (b : β ↪ α) : Nonempty (α ≃ β) :=
+  Function.Embedding.antisymm a b
+
+-- Thales' Theorem (EuclideanGeometry.Sphere.angle_eq_pi_div_two_iff_mem_sphere_of_isDiameter, Mathlib/Geometry/Euclidean/Angle/Sphere.lean:79)
+example {V P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    [MetricSpace P] [NormedAddTorsor V P] {p₁ p₂ p₃ : P}
+    {s : EuclideanGeometry.Sphere P} (h : s.IsDiameter p₁ p₃) :
+    EuclideanGeometry.angle p₁ p₂ p₃ = Real.pi / 2 ↔ p₂ ∈ s :=
+  EuclideanGeometry.Sphere.angle_eq_pi_div_two_iff_mem_sphere_of_isDiameter h
+
+
 #print axioms Nat.infinite_setOfPred_prime
 #print axioms irrational_sqrt_two
 #print axioms Finset.sum_range_id
@@ -980,3 +1023,9 @@ example {α : Type*} [MetricSpace α]
 #print axioms ContractingWith.exists_fixedPoint
 #print axioms ContractingWith.eq_or_edist_eq_top_of_fixedPoints
 #print axioms ContractingWith.fixedPoint_unique'
+#print axioms Subgroup.card_subgroup_dvd_card
+#print axioms Complex.exists_root
+#print axioms Matrix.aeval_self_charpoly
+#print axioms LinearMap.finrank_range_add_finrank_ker
+#print axioms Function.Embedding.antisymm
+#print axioms EuclideanGeometry.Sphere.angle_eq_pi_div_two_iff_mem_sphere_of_isDiameter

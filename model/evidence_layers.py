@@ -191,6 +191,12 @@ TECHNIQUE_BUCKET = {
     "exp-limit": "Direct / Constructive",
     "heine-cantor": "Direct / Constructive",
     "banach-fixed-point": "Direct / Constructive",
+    "lagrange-group": "Counting / Combinatorial",
+    "fundamental-theorem-of-algebra": "Direct / Constructive",
+    "cayley-hamilton": "Modular / Algebraic",
+    "rank-nullity": "Direct / Constructive",
+    "schroeder-bernstein": "Direct / Constructive",
+    "thales-theorem": "Geometric",
 }
 
 

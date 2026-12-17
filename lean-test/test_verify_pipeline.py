@@ -234,6 +234,18 @@ class TestParseAxioms(unittest.TestCase):
             "[propext, Classical.choice, Quot.sound]\n"
             "'taylor_mean_remainder_lagrange_iteratedDeriv' depends on axioms: "
             "[propext, Classical.choice, Quot.sound]\n"
+            "'Subgroup.card_subgroup_dvd_card' depends on axioms: "
+            "[propext, Classical.choice, Quot.sound]\n"
+            "'Complex.exists_root' depends on axioms: "
+            "[propext, Classical.choice, Quot.sound]\n"
+            "'Matrix.aeval_self_charpoly' depends on axioms: "
+            "[propext, Classical.choice, Quot.sound]\n"
+            "'LinearMap.finrank_range_add_finrank_ker' depends on axioms: "
+            "[propext, Classical.choice, Quot.sound]\n"
+            "'Function.Embedding.antisymm' depends on axioms: "
+            "[propext, Classical.choice, Quot.sound]\n"
+            "'EuclideanGeometry.Sphere.angle_eq_pi_div_two_iff_mem_sphere_of_isDiameter' depends on axioms: "
+            "[propext, Classical.choice, Quot.sound]\n"
         )
         result = parse_axioms(out)
         self.assertEqual(set(result), set(EXPECTED_DECLS))
@@ -572,7 +584,7 @@ class TestPerDeclMaxAxiomGate(unittest.TestCase):
         # go stale silently.
         self.assertEqual(len(EXPECTED_DECLS),
                          len(VERIFY_MAX_AXIOMS))
-        self.assertEqual(len(EXPECTED_DECLS), 68)  # v33 Banach batch
+        self.assertEqual(len(EXPECTED_DECLS), 74)  # Batch C six
         for decl in ("Nat.isEquivalent_primeCounting",
                      "Chebyshev.isEquivalent_theta_id",
                      "Chebyshev.isEquivalent_psi_id",

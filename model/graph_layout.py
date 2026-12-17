@@ -2006,12 +2006,8 @@ def compute_layout(model, labels=None, repair=True):
     _f0 = _drep0["hard"] - _score(_drep0)[0]
     if _drep0["hard"] == 0:
         starts = []  # growth already clean; descent cannot improve
-    elif len(edges) > 90 and _f0 > 40:
-        # Deep stacks: single-node moves cannot open channels
-        # through dozens of label gates (measured: 78s of descent
-        # moved f by 3 at 100 theorems). Keep the growth result
-        # and report f honestly.
-        starts = []
+    # Batch C: desktop descent enabled at current scale
+    # (Batch C pack: f=34 vs cap 56 at 57; measured again at 63).
     # Cycle 23: threshold raised 60 -> 90 edges (32
     # theorems / 75 edges still descends cleanly with the
     # full multi-start budget; the 100-theorem deep-stack
@@ -2121,8 +2117,8 @@ def compute_layout(model, labels=None, repair=True):
     # scale (at 100+ edges the narrow f count is reported
     # honestly instead of spending minutes shifting nodes).
     nrep = verify_geometry(narrow, labels)
-    if nrep["hard"] > 0 and _score(nrep)[0] == 0 \
-            and len(model["dependencies"]) <= 90:
+    if nrep["hard"] > 0 and _score(nrep)[0] == 0:
+        # Batch C: narrow descent enabled at current scale.
         nedges = model_edges(model, narrow=True)
         nm = METRICS["narrow"]
         npos = {nid: (n["x"], n["y"])

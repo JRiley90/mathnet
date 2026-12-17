@@ -32,240 +32,6 @@
   "rank": 2
  },
  {
-  "rank": 3,
-  "title": "Lagrange's theorem (group theory)",
-  "declaration": "Subgroup.card_subgroup_dvd_card",
-  "file": "Mathlib/GroupTheory/Coset/Card.lean",
-  "line": 72,
-  "declaration_status": "verified-at-fc4f59e",
-  "field": "Algebra & series",
-  "level": 2,
-  "unlocks": "Element-order results; Cauchy/Sylow queue behind it.",
-  "sources": [
-   {
-    "party": "Wikipedia",
-    "url": "https://en.wikipedia.org/wiki/Lagrange%27s_theorem_(group_theory)"
-   },
-   {
-    "party": "UCL (MATH0007 notes)",
-    "url": "https://www.homepages.ucl.ac.uk/~ucahmto/0007_2021/4-6-cosets-and-lagranges-theorem.html"
-   }
-  ],
-  "edges": [
-   {
-    "to": "MN-THM-000008 Fermat's Little Theorem",
-    "relationship": "generalises"
-   },
-   {
-    "to": "MN-THM-000019 Euler's Totient Theorem",
-    "relationship": "generalises"
-   }
-  ],
-  "attribution": "Joseph-Louis Lagrange, 1771 (permutation special case); general form via Gauss (1801), Cauchy (1844), Jordan (1861). Lagrange did not prove the general statement.",
-  "l5_idea": "S₃ subgroup orders divide 6 by exact enumeration; wrong variant (converse) fails for A₄: 6 | 12 but A₄ has no subgroup of order 6 (brute-force checkable).",
-  "batch": "C",
-  "notes": "Nat.card form (vacuous for infinite groups); state finite-group version. No theorem prerequisite claimed — coset-partition proof is a concept edge; pigeonhole deliberately not claimed.",
-  "statement": "Nat.card form (vacuous for infinite groups); state finite-group version. No theorem prerequisite claimed — coset-partition proof is a concept edge; pigeonhole deliberately not claimed.",
-  "candidate_declaration": "Subgroup.card_subgroup_dvd_card (Mathlib/GroupTheory/Coset/Card.lean:72) — verified at fc4f59e",
-  "verification_status": "declaration-verified",
-  "wave": "batch-C"
- },
- {
-  "rank": 4,
-  "title": "Fundamental theorem of algebra",
-  "declaration": "Complex.exists_root",
-  "file": "Mathlib/Analysis/Complex/Polynomial/Basic.lean",
-  "line": 37,
-  "declaration_status": "verified-at-fc4f59e",
-  "field": "Algebra & series",
-  "level": 3,
-  "unlocks": "Eigenvalue existence and polynomial-factorisation cluster.",
-  "sources": [
-   {
-    "party": "Wikipedia",
-    "url": "https://en.wikipedia.org/wiki/Fundamental_theorem_of_algebra"
-   },
-   {
-    "party": "nLab",
-    "url": "https://ncatlab.org/nlab/revision/diff/fundamental+theorem+of+algebra/39"
-   }
-  ],
-  "edges": [
-   {
-    "to": "MN-THM-000024 Completeness of Real Numbers",
-    "relationship": "prerequisite"
-   },
-   {
-    "to": "MN-THM-000016 Intermediate Value Theorem",
-    "relationship": "prerequisite (real-closed route)"
-   },
-   {
-    "to": "MN-THM-000026 Bolzano–Weierstrass Theorem",
-    "relationship": "prerequisite (min-modulus route)"
-   },
-   {
-    "to": "Cycle 23: Extreme Value Theorem",
-    "relationship": "prerequisite (min-modulus route)"
-   },
-   {
-    "to": "MN-THM-000020 Rational Root Theorem",
-    "relationship": "generalises"
-   }
-  ],
-  "attribution": "Carl Friedrich Gauss, 1799 (first accepted proof; topological gap filled by Ostrowski, 1920); first rigorous proof by Jean-Robert Argand, 1806.",
-  "l5_idea": "Gaussian rationals: (1+i)² − 2(1+i) + 2 = 0 exactly; wrong variant 'every real polynomial has a real root' fails for x²+1 (x²+1 ≥ 1 for rational x).",
-  "batch": "C",
-  "notes": "Hypothesis 0 < degree f ('non-constant'). Disambiguate from MN-THM-000005 (Fundamental Theorem of Arithmetic) in app text. No purely algebraic proof exists — do not claim one. Companion instance Complex.isAlgClosed at :52.",
-  "statement": "Hypothesis 0 < degree f ('non-constant'). Disambiguate from MN-THM-000005 (Fundamental Theorem of Arithmetic) in app text. No purely algebraic proof exists — do not claim one. Companion instance Compl",
-  "candidate_declaration": "Complex.exists_root (Mathlib/Analysis/Complex/Polynomial/Basic.lean:37) — verified at fc4f59e",
-  "verification_status": "declaration-verified",
-  "wave": "batch-C"
- },
- {
-  "rank": 5,
-  "title": "Cayley–Hamilton theorem",
-  "declaration": "Matrix.aeval_self_charpoly",
-  "file": "Mathlib/LinearAlgebra/Matrix/Charpoly/Basic.lean",
-  "line": 222,
-  "declaration_status": "verified-at-fc4f59e",
-  "field": "Algebra & series",
-  "level": 3,
-  "unlocks": "Matrix powers/inverses via charpoly; minimal-polynomial records.",
-  "sources": [
-   {
-    "party": "Wikipedia",
-    "url": "https://en.wikipedia.org/wiki/Cayley%E2%80%93Hamilton_theorem"
-   },
-   {
-    "party": "Lancaster University (MATH220)",
-    "url": "http://lancaster.ac.uk/~prendivs/accessible/math220/MATH220-Complete-Notes-2017.tex/Ch6.S1.html"
-   }
-  ],
-  "edges": [
-   {
-    "to": "MN-THM-000020 Rational Root Theorem",
-    "relationship": "related"
-   }
-  ],
-  "attribution": "William Rowan Hamilton, 1853 (special case) and Arthur Cayley, 1858 (statement, small cases); first general proof by Ferdinand Georg Frobenius, 1878.",
-  "l5_idea": "A = [[1,2],[3,4]]: A² − 5A − 2I = 0 exact integer arithmetic; wrong polynomial (x−1)(x−3) for diag(1,2) evaluates to diag(0,−1) ≠ 0.",
-  "batch": "C",
-  "notes": "Sign convention: Mathlib charpoly = det(XI − M) monic; det(A − xI) convention differs by (−1)ⁿ — fix one in app text. Holds over any commutative ring. LinearMap form at Charpoly/Basic.lean:86.",
-  "statement": "Sign convention: Mathlib charpoly = det(XI − M) monic; det(A − xI) convention differs by (−1)ⁿ — fix one in app text. Holds over any commutative ring. LinearMap form at Charpoly/Basic.lean:86.",
-  "candidate_declaration": "Matrix.aeval_self_charpoly (Mathlib/LinearAlgebra/Matrix/Charpoly/Basic.lean:222) — verified at fc4f59e",
-  "verification_status": "declaration-verified",
-  "wave": "batch-C"
- },
- {
-  "rank": 6,
-  "title": "Rank–nullity theorem",
-  "declaration": "LinearMap.finrank_range_add_finrank_ker",
-  "file": "Mathlib/LinearAlgebra/FiniteDimensional/Lemmas.lean",
-  "line": 173,
-  "declaration_status": "verified-at-fc4f59e",
-  "field": "Algebra & series",
-  "level": 2,
-  "unlocks": "Fundamental subspaces; injectivity ⟺ surjectivity in equal finite dimension.",
-  "sources": [
-   {
-    "party": "Wikipedia",
-    "url": "https://en.wikipedia.org/wiki/Rank%E2%80%93nullity_theorem"
-   },
-   {
-    "party": "Dartmouth (linear algebra companion)",
-    "url": "https://math.dartmouth.edu/~trs/PreTeXtProjects/UGLinearAlgebraCompanion-CLI-old/output/html/sec-rank-nullity.html"
-   }
-  ],
-  "edges": [
-   {
-    "to": "concept: basis extension / Steinitz exchange",
-    "relationship": "prerequisite"
-   }
-  ],
-  "attribution": "unknown — standard textbook theorem; neither opened source credits a single discoverer.",
-  "l5_idea": "T: ℚ³→ℚ², (x,y,z) ↦ (x+y, y+z): rank 2, nullity 1 (kernel spanned by (1,−1,1)), 2+1 = 3 exact; wrong variant '= number of rows' gives 2 ≠ 3.",
-  "batch": "C",
-  "notes": "Module.Finite + rank-condition section variables (automatic over a field); finrank is Nat dimension. No existing-theorem prerequisite claimed — concept edges only, deliberately.",
-  "statement": "Module.Finite + rank-condition section variables (automatic over a field); finrank is Nat dimension. No existing-theorem prerequisite claimed — concept edges only, deliberately.",
-  "candidate_declaration": "LinearMap.finrank_range_add_finrank_ker (Mathlib/LinearAlgebra/FiniteDimensional/Lemmas.lean:173) — verified at fc4f59e",
-  "verification_status": "declaration-verified",
-  "wave": "batch-C"
- },
- {
-  "rank": 7,
-  "title": "Schröder–Bernstein theorem",
-  "declaration": "Function.Embedding.antisymm",
-  "file": "Mathlib/SetTheory/Cardinal/SchroederBernstein.lean",
-  "line": 97,
-  "declaration_status": "verified-at-fc4f59e",
-  "field": "Set theory & logic",
-  "level": 2,
-  "unlocks": "Cardinal arithmetic (ℝ vs (0,1) style equalities).",
-  "sources": [
-   {
-    "party": "Wikipedia",
-    "url": "https://en.wikipedia.org/wiki/Cantor%E2%80%93Bernstein%E2%80%93Schroeder_theorem"
-   },
-   {
-    "party": "Bogomolny (cut-the-knot)",
-    "url": "https://www.cut-the-knot.org/WhatIs/Infinity/Bernstein.shtml"
-   }
-  ],
-  "edges": [
-   {
-    "to": "MN-THM-000013 Cantor's Theorem",
-    "relationship": "related"
-   }
-  ],
-  "attribution": "Stated by Georg Cantor, 1887; first proof by Richard Dedekind, 1887 (unpublished); first published proof by Felix Bernstein, 1898. Schröder's 1898 proof was flawed — do not credit him with a correct proof.",
-  "l5_idea": "Finite brute force: 3-element sets, injections both ways yield a bijection; one-way-only variant fails (2-set injects into 3-set, no bijection). Rational instance: h(x) = x/2 on {2^(−k)} else x is a bijection ℚ∩[0,1] → ℚ∩[0,1), Fraction-checkable.",
-  "batch": "C",
-  "notes": "Conclusion Nonempty (α ≃ β) — existence, not a construction. Name order varies (Cantor–Bernstein–Schröder).",
-  "statement": "Conclusion Nonempty (α ≃ β) — existence, not a construction. Name order varies (Cantor–Bernstein–Schröder).",
-  "candidate_declaration": "Function.Embedding.antisymm (Mathlib/SetTheory/Cardinal/SchroederBernstein.lean:97) — verified at fc4f59e",
-  "verification_status": "declaration-verified",
-  "wave": "batch-C"
- },
- {
-  "rank": 8,
-  "title": "Thales' theorem",
-  "declaration": "EuclideanGeometry.Sphere.angle_eq_pi_div_two_iff_mem_sphere_of_isDiameter",
-  "file": "Mathlib/Geometry/Euclidean/Angle/Sphere.lean",
-  "line": 79,
-  "declaration_status": "verified-at-fc4f59e",
-  "field": "Geometry",
-  "level": 1,
-  "unlocks": "Inscribed-angle theorem queue; circle-geometry cluster anchor.",
-  "sources": [
-   {
-    "party": "Wikipedia",
-    "url": "https://en.wikipedia.org/wiki/Thales_theorem"
-   },
-   {
-    "party": "AMSI (teacher module)",
-    "url": "https://amsi.org.au/teacher_modules/Circle_Geometry.html"
-   }
-  ],
-  "edges": [
-   {
-    "to": "MN-THM-000009 Sum of Angles of a Triangle",
-    "relationship": "prerequisite"
-   },
-   {
-    "to": "MN-THM-000004 Pythagorean Theorem",
-    "relationship": "related"
-   }
-  ],
-  "attribution": "Traditional attribution to Thales of Miletus (early 6th century BC; no writing survives); earliest surviving proof Euclid, Elements III.31 (c. 300 BC).",
-  "l5_idea": "Diameter (−1,0),(1,0), B = (3/5,4/5): dot (8/5,4/5)·(−2/5,4/5) = 0 exactly; wrong variant B = (0,2) off-circle gives dot 3 ≠ 0.",
-  "batch": "C",
-  "notes": "Mathlib form is an iff (Thales + converse together) in general Euclidean space; present forward direction as the theorem. Alias thales_theorem at :104. Level-1 anchor — pull forward freely.",
-  "statement": "Mathlib form is an iff (Thales + converse together) in general Euclidean space; present forward direction as the theorem. Alias thales_theorem at :104. Level-1 anchor — pull forward freely.",
-  "candidate_declaration": "EuclideanGeometry.Sphere.angle_eq_pi_div_two_iff_mem_sphere_of_isDiameter (Mathlib/Geometry/Euclidean/Angle/Sphere.lean:79) — verified at fc4f59e",
-  "verification_status": "declaration-verified",
-  "wave": "batch-C"
- },
- {
   "title": "Euclid VI.31 (similarity proof of Pythagoras)",
   "statement": "In a right-angled triangle, the figure on the hypotenuse equals the sum of the similar figures on the other two sides (the Book VI similarity generalisation of I.47).",
   "candidate_declaration": "candidate unverified — no similar-triangles Pythagoras declaration found by grep at fc4f59e (re-confirmed Cycle 23, cycle23-work/ws-b/euclid-vi31-grep.txt)",
@@ -277,10 +43,10 @@
    "edges": "Would model the Book VI similarity dependency for MN-THM-000004."
   },
   "wave": "deferred",
-  "rank": 9
+  "rank": 3
  },
  {
-  "rank": 10,
+  "rank": 4,
   "title": "Smooth 4D Poincaré Conjecture (disproof claim)",
   "statement": "Claimed: there exists a smooth homotopy 4-sphere not diffeomorphic to S⁴ (smooth 4D Poincaré is false).",
   "candidate_declaration": "No Mathlib statement home for the negation (smooth Prop exists: ContinuousMap.HomotopyEquiv.NonemptyDiffeomorphSphere, Mathlib/Geometry/Manifold/PoincareConjecture.lean:41 — comment: open for n=4). OpenAI Lean target = negation of smooth 4D Poincaré only.",
@@ -297,7 +63,7 @@
   "declaration_status": "candidate-unverified"
  },
  {
-  "rank": 11,
+  "rank": 5,
   "title": "Navier–Stokes: Forced Blow-Up (Clay C/D)",
   "statement": "Claimed: smooth finite-energy initial data (fluid at rest) + smooth force produce a finite-time singularity on ℝ³ and 𝕋³ (Fefferman C and D).",
   "candidate_declaration": "No Mathlib declaration at fc4f59e (grep empty). OpenAI Lean encoding of C/D in project definitions (no vetted home).",
@@ -314,7 +80,7 @@
   "declaration_status": "candidate-unverified"
  },
  {
-  "rank": 12,
+  "rank": 6,
   "title": "Navier–Stokes: Unforced Blow-Up (negates A/B)",
   "statement": "Claimed: unforced finite-time blowup on ℝ³ and 𝕋³ from a backward discretely self-similar profile (rate (T−t)^{−1/4} in Ḣ¹).",
   "candidate_declaration": "No Mathlib declaration at fc4f59e. Alpöge–Buckmaster Lean proves conditional implications only (profile ⇒ BreakdownOnSpace/Torus; certificate-in-formal-sense ⇒ weak profile).",
@@ -331,7 +97,7 @@
   "declaration_status": "candidate-unverified"
  },
  {
-  "rank": 13,
+  "rank": 7,
   "title": "Yang–Mills Existence (Clay, Jaffe–Witten standard)",
   "statement": "For any compact simple gauge group G, a non-trivial quantum Yang–Mills theory exists on ℝ⁴ (Wightman-strength axioms) — mass gap Δ > 0 separately open.",
   "candidate_declaration": "No Mathlib declaration at fc4f59e (grep empty). OpenAI JointExistence (ChallengeSpec.lean:186–188, yang-mills-group/OpenAI-YM-20261028): subsequential-limit existence, weaker than Jaffe–Witten.",
@@ -348,7 +114,7 @@
   "declaration_status": "candidate-unverified"
  },
  {
-  "rank": 14,
+  "rank": 8,
   "title": "Faltings's Theorem (Mordell Conjecture)",
   "statement": "A curve of genus ≥ 2 over a number field has finitely many rational points.",
   "candidate_declaration": "Axiom formalisation (~89k lines; Vojta/Bombieri route; announced 12 Nov 2026). No Mathlib declaration verified at pin.",
@@ -365,7 +131,7 @@
   "declaration_status": "candidate-unverified"
  },
  {
-  "rank": 15,
+  "rank": 9,
   "title": "Ramanujan τ Conjecture",
   "statement": "|τ(p)| ≤ 2p^{11/2} for Ramanujan's tau function (weight-12 case of Deligne's Weil bound).",
   "candidate_declaration": "Axiom formalisation (~111k lines; Eichler–Selberg + Weil II; 29 Nov 2026 release).",
@@ -382,7 +148,7 @@
   "declaration_status": "candidate-unverified"
  },
  {
-  "rank": 16,
+  "rank": 10,
   "title": "Weyl Bound for Dirichlet L-Functions",
   "statement": "Petrow–Young Weyl-strength subconvexity bound for Dirichlet L-functions.",
   "candidate_declaration": "Axiom formalisation (~338k lines).",
@@ -399,7 +165,7 @@
   "declaration_status": "candidate-unverified"
  },
  {
-  "rank": 17,
+  "rank": 11,
   "title": "Topological Reconstruction of Varieties",
   "statement": "Kollár–Lieblich–Olsson–Sawin Theorem 1.4.3: varieties reconstructible from topological data.",
   "candidate_declaration": "Axiom formalisation (~304k lines).",
@@ -416,7 +182,7 @@
   "declaration_status": "candidate-unverified"
  },
  {
-  "rank": 18,
+  "rank": 12,
   "title": "Chowla + Twin Primes over 𝔽_q[T]",
   "statement": "Function-field Chowla conjecture and twin primes over 𝔽_q[T].",
   "candidate_declaration": "Axiom formalisation (~74k lines).",
@@ -433,7 +199,7 @@
   "declaration_status": "candidate-unverified"
  },
  {
-  "rank": 19,
+  "rank": 13,
   "title": "Absolute Profinite Rigidity of PSL(2,ℤ[ω])",
   "statement": "PSL(2,ℤ[ω]) is determined by its profinite completion.",
   "candidate_declaration": "Axiom formalisation (~531k lines).",
@@ -450,7 +216,7 @@
   "declaration_status": "candidate-unverified"
  },
  {
-  "rank": 20,
+  "rank": 14,
   "title": "5-Transitive Groups",
   "statement": "Classification consequence: 5-transitive groups are Sₙ/Aₙ (n≥5) or Mathieu groups.",
   "candidate_declaration": "Axiom formalisation (~33k lines; rests on Axiom classification).",
@@ -467,7 +233,7 @@
   "declaration_status": "candidate-unverified"
  },
  {
-  "rank": 21,
+  "rank": 15,
   "title": "Nikolov–Segal Theorem",
   "statement": "Finitely generated profinite groups have bounded generation properties (Nikolov–Segal).",
   "candidate_declaration": "Axiom formalisation (~145k lines; rests on Axiom classification).",
@@ -484,7 +250,7 @@
   "declaration_status": "candidate-unverified"
  },
  {
-  "rank": 22,
+  "rank": 16,
   "title": "Ore Conjecture",
   "statement": "Every element of a finite nonabelian simple group is a commutator.",
   "candidate_declaration": "Axiom formalisation (~1.5M lines, largest; rests on Axiom classification).",
@@ -501,7 +267,7 @@
   "declaration_status": "candidate-unverified"
  },
  {
-  "rank": 23,
+  "rank": 17,
   "title": "Schreier Conjecture",
   "statement": "Outer automorphism groups of finite simple groups are solvable.",
   "candidate_declaration": "Axiom formalisation (45 new lines; classification consequence).",
@@ -518,7 +284,7 @@
   "declaration_status": "candidate-unverified"
  },
  {
-  "rank": 24,
+  "rank": 18,
   "title": "Classification of Finite Simple Groups",
   "statement": "Every finite simple group is cyclic, alternating, of Lie type, or one of 26 sporadics.",
   "candidate_declaration": "Axiom classification formalisation (announced 26 Oct 2026, 'first complete computer-checked proof', README 'sorry-free'; Tau Ceti definitions ~5,600 crucial lines, 900+ files, 250K+ lines imported).",

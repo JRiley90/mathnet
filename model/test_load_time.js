@@ -903,14 +903,14 @@ async function main() {
       const vis2 = cardsNow.filter(
         c => !c.classList.contains("hidden")).length;
       flushOk = sandbox.MOUNTED.lab === "ok" &&
-        cardsNow.length === 45 && vis2 === want2 &&
+        cardsNow.length === 49 && vis2 === want2 &&
         text(byId("lab-count")).startsWith(`Showing ${want2} of `);
       flushDetail = `mid=${midState}/${midCards} mounted=${sandbox.MOUNTED.lab} cards=${cardsNow.length} vis=${vis2} want=${want2}`;
       labPart0.value = "all";
       page.fire(labPart0, "change");
       page.pumpFrames(3);
       const cardsAfter = doc.querySelectorAll(".lab-card").length;
-      flushOk = flushOk && cardsAfter === 45 &&
+      flushOk = flushOk && cardsAfter === 49 &&
         sandbox.MOUNTED.lab === "ok" &&
         page.pageerrors.length === 0;
       flushDetail += ` after=${cardsAfter} errors=${page.pageerrors.length}`;
@@ -942,7 +942,7 @@ async function main() {
   check("tabs-switch", tabsOk, tabDetail);
   check("every-destination-2taps",
     tabsOk && page.pageerrors.length === 0 &&
-    doc.querySelectorAll(".lab-card").length === 45 &&
+    doc.querySelectorAll(".lab-card").length === 49 &&
     doc.querySelectorAll(".ai-card").length >= 1 &&
     doc.querySelectorAll(".guided-path").length === 3 &&
     doc.querySelectorAll(".contrib-card").length === 4,
@@ -1089,8 +1089,8 @@ async function main() {
     const want = proofs.filter(p => p.field === f).length;
     const got = cardsBox.querySelectorAll(".card").length;
     const filed = cardsBox.querySelectorAll(".card").every(c =>
-      text(c).includes("· Level") && hay(proofs.find(p =>
-        text(c).includes(p.mnId)) || {}).includes(f.toLowerCase()));
+      text(c).includes("· Level") && proofs.some(p =>
+        p.field === f && text(c).includes(p.mnId)));
     if (got !== want || !filed) {
       exploreFilterOk = false;
       exploreFilterDetail = `field ${f}: cards=${got} want=${want} filed=${filed}`; break;
