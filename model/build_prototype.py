@@ -161,7 +161,7 @@ _REPO_TEMPLATE = (_HERE.parent / "cycle24-work" / "base-template"
                   / "mathnet-mathematical-intelligence-network.html")
 TEMPLATE = str(_REPO_TEMPLATE.resolve()) if _REPO_TEMPLATE.exists() else str(
     (_HERE / "../../../your_files/mathnet-mathematical-intelligence-network/mathnet-mathematical-intelligence-network.html").resolve())
-OUT = "generated-prototype-v38.html"
+OUT = "generated-prototype-v39.html"
 
 m = json.load(open(MODEL))
 html = open(TEMPLATE).read()
@@ -2914,6 +2914,7 @@ import base64 as _b64
 _lab = json.load(open(_HERE / "research-preprints.json", encoding="utf-8"))
 _lab_items = _lab["items"]
 _ai = json.load(open(_HERE / "ai-breakthroughs.json", encoding="utf-8"))
+_facts = json.load(open(_HERE / "ai-facts.json", encoding="utf-8"))
 _avatar_path = _HERE / "assets" / "banzai-cutout.png"
 if _avatar_path.exists():
     _avatar_b64 = _b64.b64encode(_avatar_path.read_bytes()).decode("ascii")
@@ -2928,6 +2929,15 @@ assert all(i["verification"]["human_refereed"] is False for i in _lab_items), \
     "a lab item claims human refereeing — refusing to build"
 assert len(_ai) == 25 and all(e.get("banzai_line") for e in _ai), \
     "ai-breakthroughs.json incomplete — refusing to build"
+assert len(_facts) == 81 and [e["id"] for e in _facts] == \
+    [f"FACT-{i:03d}" for i in range(1, 82)], "ai-facts.json incomplete"
+# Option B lazy asset: Facts ship beside the HTML, fetched only
+# when the Facts view first opens (never inlined: rendered Facts
+# would breach the 2,450,000B ceiling).
+(_HERE / "assets").mkdir(exist_ok=True)
+(_HERE / "assets" / "ai-facts-v39.json").write_text(
+    json.dumps(_facts, ensure_ascii=False, separators=(",", ":")),
+    encoding="utf-8")
 
 
 def _esc(s):
@@ -3328,7 +3338,80 @@ _ai_html = (
     'and an independent corroborating source — the same bar every card above '
     'meets.</p>\n  </section>\n\n  ')
 
-patch_once("  <footer>", _lab_html + _ai_html + "  <footer>",
+
+# --- AI/SI Facts (v39, Option B lazy asset) ---
+from collections import Counter as _Counter
+_fc = _Counter(e["category"] for e in _facts)
+_facts_html = (
+    '<section class="view" id="view-facts" aria-label="AI/SI Facts">\n'
+    '    <div class="mono-mast mono-mast-sub"><h2>AI/SI Facts</h2>'
+    '<p class="mono-scope">Interesting, sourced, and labelled. Short facts '
+    'about artificial intelligence: what happened, when, who did it, and '
+    'where we read it. Every number comes from its named source; where a '
+    'famous claim turned out to be folklore, the fact says so. Documented '
+    'facts, not proofs — nothing here is counted in MATHNET proof '
+    'collection.</p>'
+    '<div class="mono-ledger">'
+    f'<span><b>{len(_facts)}</b> facts</span>'
+    f'<span>{min(e["year"] for e in _facts)}–{max(e["year"] for e in _facts)}</span>'
+    f'<span>Firsts {_fc["firsts"]} · People {_fc["people"]} · Records '
+    f'{_fc["records"]} · Maths &amp; AI {_fc["maths-ai"]} · Surprises '
+    f'{_fc["surprises"]}</span>'
+    f'<span><b>{len({c for e in _facts for c in e["credit"]})}</b> people credited</span>'
+    '<span>Not proofs</span></div></div>\n'
+    '    <div class="facts-chips" role="group" aria-label="Filter facts">'
+    '<button class="chip facts-chip" data-cat="all" aria-pressed="true">All</button>'
+    + "".join(f'<button class="chip facts-chip" data-cat="{c}" '
+              f'aria-pressed="false">{lab} ({_fc[c]})</button>'
+              for c, lab in (("firsts","Firsts"),("people","People"),
+                             ("records","Records"),("maths-ai","Maths &amp; AI"),
+                             ("surprises","Surprises")))
+    + '</div>\n    <p id="facts-status" class="section-sub" aria-live="polite">'
+    'Facts load when you open this section.</p>\n'
+    '    <div class="ai-timeline" id="facts-list"></div>\n  </section>\n\n  ')
+_facts_js = r"""
+<script>
+(function(){
+var loaded=false,loading=false;
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&"+"quot;");}
+function src(e,ref){if(ref==="corroborating_source")return e.corroborating_source;var m=/additional_sources\[(\d+)\]/.exec(ref||"");if(m)return (e.additional_sources||[])[+m[1]];return e.source;}
+function card(e){
+ var nums=(e.numbers||[]).map(function(k){var s=src(e,k.source_ref)||{};return '<li><span class="ai-num-label">'+esc(k.label)+'</span><b>'+esc(k.value)+'</b><a href="'+esc(s.url||"#")+'">Source</a></li>';}).join("");
+ var srcs=[["Source",e.source],["Corroborating source",e.corroborating_source]].concat((e.additional_sources||[]).map(function(a){return ["Further source",a];}))
+  .filter(function(x){return x[1];}).map(function(x){return '<p><strong>'+x[0]+':</strong> <a href="'+esc(x[1].url)+'">'+esc(x[1].title)+'</a> — '+esc(x[1].publisher)+', '+esc(x[1].year)+'.</p>';}).join("");
+ return '<article class="ai-card fact-card" id="fact-'+esc(e.id)+'" data-category="'+esc(e.category)+'">'
+ +'<div class="ai-year">'+esc(e.year)+'</div><h3>'+esc(e.year)+' — '+esc(e.title)+'</h3>'
+ +'<div class="banzai-row"><span class="banzai-avatar" role="img" aria-label="Banzai, the MATHNET mascot"></span><div class="speech-bubble"><p>'+esc(e.banzai_line)+'</p></div></div>'
+ +'<p class="ai-people">'+esc((e.credit||[]).join(", "))+' · '+esc(e.organisation||"")+' · '+esc(e.date||"")+'</p>'
+ +'<p>'+esc(e.fact)+'</p><p><strong>Why it is interesting.</strong> '+esc(e.why_interesting)+'</p>'
+ +(e.story?'<p><strong>The story.</strong> '+esc(e.story)+'</p>':"")
+ +'<ul class="ai-numbers">'+nums+'</ul>'
+ +(e.caveats?'<div class="ai-caveats"><strong>Worth knowing.</strong> '+esc(e.caveats)+'</div>':"")
+ +'<div class="ai-sources">'+srcs+'</div>'
+ +'<p class="ai-src-line"><a href="#fact='+esc(e.id)+'">Link to this fact</a></p></article>';}
+function load(){
+ if(loaded||loading)return;loading=true;
+ var st=document.getElementById("facts-status");if(st)st.textContent="Loading facts…";
+ (typeof fetch==="function"?fetch("assets/ai-facts-v39.json"):Promise.reject(new Error("no fetch"))).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+ .then(function(d){loaded=true;loading=false;
+  document.getElementById("facts-list").innerHTML=d.map(card).join("");
+  if(st)st.textContent=d.length+" facts, loaded.";
+  var m=/#fact=(FACT-\d{3})/.exec(location.hash);
+  if(m){var el=document.getElementById("fact-"+m[1]);if(el)el.scrollIntoView();}})
+ .catch(function(){loading=false;if(st)st.textContent="Facts could not load — check your connection and reopen this section.";});}
+document.addEventListener("click",function(ev){
+ var t=ev.target.closest?ev.target.closest("[data-view]"):null;
+ if(t&&t.getAttribute("data-view")==="facts")load();
+ var c=ev.target.closest?ev.target.closest(".facts-chip"):null;
+ if(c){document.querySelectorAll(".facts-chip").forEach(function(x){x.setAttribute("aria-pressed",x===c?"true":"false");});
+  var cat=c.getAttribute("data-cat");
+  document.querySelectorAll(".fact-card").forEach(function(x){x.style.display=(cat==="all"||x.getAttribute("data-category")===cat)?"":"none";});}});
+function hashCheck(){if(/#view=facts|#fact=FACT-/.test(location.hash)){if(typeof showView==="function")showView("facts");load();}}
+window.addEventListener("hashchange",hashCheck);hashCheck();
+})();
+</script>
+"""
+patch_once("  <footer>", _lab_html + _ai_html + _facts_html + _facts_js + "  <footer>",
            "C19I-SECTIONS")
 
 # --- CSS for the integration ---
@@ -3540,14 +3623,14 @@ _BUILD_INPUTS = (
     "mono.css", "mono.js", "figures.json",
     "widgets.js", "query_engine.js", "query_ui.js",
     "layout-cache.json", "research-preprints.json",
-    "ai-breakthroughs.json", "evidence_layers.py",
+    "ai-breakthroughs.json", "ai-facts.json", "evidence_layers.py",
     "learn_guide.py", "graph_layout.py",
     "narrow_layout.py")
 _build_sha = hashlib.sha256()
 for _bi in _BUILD_INPUTS:
     _build_sha.update(_bi.encode("utf-8"))
     _build_sha.update((_HERE / _bi).read_bytes())
-_BUILD_MARKER = "v38-" + _build_sha.hexdigest()[:12]
+_BUILD_MARKER = "v39-" + _build_sha.hexdigest()[:12]
 patch_once('<meta name="color-scheme" content="dark light" />',
            '<meta name="color-scheme" content="dark light" />\n'
            f'<meta name="mathnet-build" '
@@ -3980,7 +4063,7 @@ patch_once('<h3 class="block">What a Lean tick does — and '
 
 # 21.9 Contribute view + nav tab + hash regex.
 patch_once("#view=(universe|explore|journey|lean|lab|ai)",
-           "#view=(universe|explore|journey|lean|lab|ai|contribute)",
+           "#view=(universe|explore|journey|lean|lab|ai|facts|learn|contribute)",
            "C20-HASH-CONTRIBUTE")
 # Nav tab (anchor: the AI tab button added in Cycle 19):
 patch_once('<button class="tab" role="tab" aria-selected="false" '
@@ -4251,7 +4334,7 @@ patch_once(
     "  if (!h || h === '#') return null;\n"
     "  var m = /^#proof=([a-z0-9-]+)$/.exec(h);\n"
     "  if (m) return {view:'detail', proof:m[1]};\n"
-    "  m = /^#view=(universe|explore|journey|lean|lab|ai|contribute)$/.exec(h);\n"
+    "  m = /^#view=(universe|explore|journey|lean|lab|ai|facts|learn|contribute)$/.exec(h);\n"
     "  if (m) return {view:m[1], proof:null};\n"
     "  m = /^#lab=(RL-\\d{3})$/.exec(h);\n"
     "  if (m) return {view:'lab', proof:null, item:'lab-' + m[1], hash:'#lab=' + m[1]};\n"
@@ -4270,7 +4353,7 @@ patch_once(
     "  if (!h || h === '#') return null;\n"
     "  var m = /^#proof=([a-z0-9-]+)$/i.exec(h);\n"
     "  if (m) return {view:'detail', proofRef:m[1]};\n"
-    "  m = /^#view=(universe|explore|journey|lean|lab|ai|contribute)$/i.exec(h);\n"
+    "  m = /^#view=(universe|explore|journey|lean|lab|ai|facts|learn|contribute)$/i.exec(h);\n"
     "  if (m) return {view:m[1].toLowerCase(), proof:null};\n"
     "  m = /^#lab=(RL-\\d{3})$/i.exec(h);\n"
     "  if (m){ var rl = m[1].toUpperCase();\n"
@@ -4278,6 +4361,9 @@ patch_once(
     "  m = /^#ai=(AI-\\d{3})$/i.exec(h);\n"
     "  if (m){ var ai = m[1].toUpperCase();\n"
     "    return {view:'ai', proof:null, item:'ai-' + ai, hash:'#ai=' + ai}; }\n"
+    "  m = /^#fact=(FACT-\\d{3})$/i.exec(h);\n"
+    "  if (m){ var fc = m[1].toUpperCase();\n"
+    "    return {view:'facts', proof:null, item:'fact-' + fc, hash:'#fact=' + fc}; }\n"
     "  return null;\n"
     "}\n"
     "/* Resolve a #proof= reference (legacy slug or MN-THM id,\n"
@@ -4362,7 +4448,7 @@ patch_once('<div id="levels"></div>',
 # links and the truth bar). The section sits after Journey;
 # theorem buttons carry data-learn-goto="<MN-THM id>" and are
 # wired to openDetail with origin 'learn'.
-patch_once("m = /^#view=(universe|explore|journey|lean|lab|ai|contribute)$/i.exec(h);",
+patch_once("m = /^#view=(universe|explore|journey|lean|lab|ai|facts|learn|contribute)$/i.exec(h);",
            "m = /^#view=(universe|explore|journey|learn|lean|lab|ai|contribute)$/i.exec(h);",
            "C23-HASH-LEARN")
 patch_once('data-view="journey">Proof Journey · Levels 0–4</button>',
@@ -4600,6 +4686,7 @@ _more_items_desktop = (
     '<button class="more-item" data-view="lab">Research Lab'
     '<span class="unref-badge">Unrefereed</span></button>'
     '<button class="more-item" data-view="ai">Briefings</button>'
+    '<button class="more-item" data-view="facts">AI/SI Facts</button>'
     '<button class="more-item" data-view="contribute">Submit a proof</button>')
 _more_items_phone = (
     _more_items_desktop +

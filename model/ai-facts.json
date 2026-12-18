@@ -1,0 +1,4203 @@
+[
+ {
+  "id": "FACT-001",
+  "year": 1843,
+  "date": "August 1843",
+  "category": "firsts",
+  "title": "The first published computer program, written for a machine that was never built",
+  "fact": "In August 1843 Ada Lovelace published notes on Charles Babbage's Analytical Engine that were about 3 times longer than the memoir she was translating. Her Note G set out a step-by-step method for calculating Bernoulli numbers — the first published computer algorithm.",
+  "story": "Babbage conceived the Analytical Engine in 1834 but never built it, so Lovelace's algorithm was written for a machine that existed only on paper. She spent nine months on the translation and notes, in regular discussion with Babbage, and signed them only with her initials, A.A.L. Her work was largely ignored until electronic computing arrived about a century later.",
+  "credit": [
+   "Ada Lovelace"
+  ],
+  "organisation": "Taylor's Scientific Memoirs",
+  "why_interesting": "She saw that a machine built for numbers could follow general instructions and work on symbols, music and pictures too — the idea of software, a century before electronic computers.",
+  "banzai_line": "She wrote instructions for a computer that did not exist yet and saw further than its inventor",
+  "numbers": [
+   {
+    "label": "length of Lovelace's notes compared with Menabrea's memoir",
+    "value": "about 3 times",
+    "source_ref": "source"
+   },
+   {
+    "label": "year Babbage conceived the Analytical Engine",
+    "value": "1834",
+    "source_ref": "source"
+   }
+  ],
+  "source": {
+   "title": "Women in Computing",
+   "publisher": "Science Museum",
+   "year": 2026,
+   "url": "https://www.sciencemuseum.org.uk/node/11017",
+   "primary": false
+  },
+  "corroborating_source": {
+   "title": "Note G",
+   "publisher": "Wikipedia",
+   "year": 2026,
+   "url": "https://en.m.wikipedia.org/wiki/Note_G#Notes",
+   "primary": false
+  },
+  "caveats": "How much of the Bernoulli-number material Babbage supplied is debated by historians; the engine was never completed, so the algorithm was never run in her lifetime."
+ },
+ {
+  "id": "FACT-002",
+  "year": 1936,
+  "date": "Received 28 May 1936; read 12 November 1936; published 30 November and 23 December 1936",
+  "category": "firsts",
+  "title": "One machine that can imitate every machine",
+  "fact": "In 1936 Alan Turing described a universal machine: given the description of any other computing machine on its tape, it imitates that machine's behaviour. The same paper proved the Entscheidungsproblem — Hilbert's question whether every mathematical statement can be decided mechanically — has no solution.",
+  "credit": [
+   "Alan M. Turing"
+  ],
+  "organisation": "King's College, Cambridge (Proceedings of the London Mathematical Society)",
+  "why_interesting": "The modern computer's core idea — one machine, many programs — appears here as pure mathematics.",
+  "banzai_line": "One imaginary machine that can imitate any other machine. Every computer since is living in its shadow.",
+  "story": "Turing later recalled that the main idea came to him in the summer of 1935, lying in the grass at Grantchester, and he gave Maxwell Newman a completed draft in April 1936. Church had reached a matching conclusion by a different route, so Turing added an appendix showing the two approaches agreed. The universal machine began as a tool for a logic proof, then became the blueprint every stored-program computer follows.",
+  "numbers": [
+   {
+    "label": "Paper received",
+    "value": "28 May 1936",
+    "source_ref": "source"
+   },
+   {
+    "label": "Paper read",
+    "value": "12 November 1936",
+    "source_ref": "source"
+   },
+   {
+    "label": "Published in two parts",
+    "value": "30 November and 23 December 1936",
+    "source_ref": "corroborating_source"
+   },
+   {
+    "label": "Main idea recalled by Turing (summer, Grantchester)",
+    "value": "1935",
+    "source_ref": "corroborating_source"
+   },
+   {
+    "label": "Journal volume dated (series 2, vol. 42)",
+    "value": "1937",
+    "source_ref": "corroborating_source"
+   }
+  ],
+  "source": {
+   "title": "On Computable Numbers, with an Application to the Entscheidungsproblem",
+   "publisher": "Proceedings of the London Mathematical Society (paper text)",
+   "year": 1936,
+   "url": "https://espaces-numeriques.org/wp-content/uploads/2023/06/Turing_Paper_1936.pdf",
+   "primary": true
+  },
+  "corroborating_source": {
+   "title": "On Computable Numbers, with an Application to the Entscheidungsproblem (annotated edition)",
+   "publisher": "ETH Zürich (paper text with preface)",
+   "year": 1937,
+   "url": "https://people.math.ethz.ch/~halorenz/4students/Literatur/TuringComputableNumbers.pdf",
+   "primary": true
+  },
+  "caveats": "The paper was received and read in 1936 and published in two parts that year; the journal volume carrying it is dated 1937, which is why both years appear in citations."
+ },
+ {
+  "id": "FACT-003",
+  "year": 1941,
+  "date": "12 May 1941",
+  "category": "firsts",
+  "title": "The first working programmable computer was built from relays in wartime Berlin",
+  "fact": "On 12 May 1941 Konrad Zuse presented the Z3 in Berlin, the first working programmable, fully automatic digital computer. Built from more than 2,000 relays, it stored 64 numbers of 22 bits each; the original machine was destroyed in an air raid in 1943.",
+  "story": "Zuse built the Z3 with a small team and little state support, aiming at engineering calculations such as aircraft wing flutter. The machine used binary floating-point arithmetic, an unusual choice at the time. After the original was destroyed in 1943, Zuse rebuilt a replica after the war, and his priority was only widely recognised decades later.",
+  "credit": [
+   "Konrad Zuse"
+  ],
+  "organisation": "Zuse's Berlin workshop",
+  "why_interesting": "Working in wartime isolation, Zuse built a programmable computer years before the better-known Allied machines, and his work stayed largely unknown outside Germany for decades.",
+  "banzai_line": "Relays clicking in wartime Berlin ran the first programmable computer and nobody outside Germany knew for years",
+  "numbers": [
+   {
+    "label": "Z3 relay count (conservative figure)",
+    "value": "more than 2,000",
+    "source_ref": "source"
+   },
+   {
+    "label": "Z3 relay counts given by other sources",
+    "value": "2,300 to 2,600",
+    "source_ref": "corroborating_source"
+   },
+   {
+    "label": "Z3 memory",
+    "value": "64 numbers of 22 bits",
+    "source_ref": "corroborating_source"
+   },
+   {
+    "label": "year the original Z3 was destroyed in an air raid",
+    "value": "1943",
+    "source_ref": "corroborating_source"
+   }
+  ],
+  "source": {
+   "title": "Zuse Z3 machine completed",
+   "publisher": "Centre for Computing History",
+   "year": 2026,
+   "url": "https://www.computinghistory.org.uk/det/5926/Zuse-Z3-machine-completed/",
+   "primary": false
+  },
+  "corroborating_source": {
+   "title": "Z3 (computer)",
+   "publisher": "Wikipedia",
+   "year": 2026,
+   "url": "https://en.wikipedia.org/wiki/Z3_(computer)",
+   "primary": false
+  },
+  "caveats": "Relay counts vary by source — 2,300 and 2,600 are also quoted — so this record uses the conservative 'more than 2,000'."
+ },
+ {
+  "id": "FACT-004",
+  "year": 1943,
+  "date": "1943",
+  "category": "firsts",
+  "title": "A brain cell becomes a logic gate",
+  "fact": "In 1943 Warren McCulloch and Walter Pitts modelled a neuron as an all-or-none logic unit: it fires only when enough excitatory inputs arrive and no inhibitory input vetoes it. They showed networks of such units could realise logical expressions — the ancestor of every artificial neuron since.",
+  "credit": [
+   "Warren S. McCulloch",
+   "Walter Pitts"
+  ],
+  "organisation": "University of Illinois / Yale (Bulletin of Mathematical Biophysics)",
+  "why_interesting": "The artificial neuron starts here: biology translated into logic.",
+  "banzai_line": "A brain cell turned into a logic gate. Every neural network since descends from this one idea.",
+  "numbers": [
+   {
+    "label": "Paper published (Bulletin of Mathematical Biophysics, vol. 5)",
+    "value": "1943",
+    "source_ref": "source"
+   }
+  ],
+  "source": {
+   "title": "A Logical Calculus of the Ideas Immanent in Nervous Activity",
+   "publisher": "Bulletin of Mathematical Biophysics (reprint hosted by Carnegie Mellon University)",
+   "year": 1943,
+   "url": "https://www.cs.cmu.edu/~./epxing/Class/10715/reading/McCulloch.and.Pitts.pdf",
+   "primary": true
+  },
+  "story": "McCulloch, a neuropsychiatrist, and Pitts, a young logician, were trying to show that the brain's activity could be described with the logic of propositions. Their paper proved that networks of their units could compute any logical expression, and that suitable networks could even remember. It gave later builders — von Neumann among them — a mathematical picture of a neuron they could actually build from. Every artificial neuron since, including the ones in today's largest models, is a softened descendant of this all-or-none unit."
+ },
+ {
+  "id": "FACT-005",
+  "year": 1950,
+  "date": "March 1950 (presented 9 March 1949)",
+  "category": "maths-ai",
+  "title": "Shannon counts chess: 10^120 games",
+  "fact": "In 1950 Claude Shannon estimated chess has about 30 legal moves per position over a roughly 40-move game — about 10^120 possible games — so perfect play is hopeless to compute. His fix: score positions approximately and search only a limited depth, the recipe chess programs used for decades.",
+  "credit": [
+   "Claude E. Shannon"
+  ],
+  "organisation": "Bell Telephone Laboratories",
+  "why_interesting": "One estimate set the design of every chess engine that followed.",
+  "banzai_line": "Perfect chess is beyond counting, so Shannon taught machines to score positions and search a little. It worked.",
+  "numbers": [
+   {
+    "label": "Legal moves per position (order of)",
+    "value": "30",
+    "source_ref": "source"
+   },
+   {
+    "label": "Typical game length (moves)",
+    "value": "40",
+    "source_ref": "source"
+   },
+   {
+    "label": "Possible chess games (variations)",
+    "value": "10^120",
+    "source_ref": "source"
+   }
+  ],
+  "source": {
+   "title": "Programming a Computer for Playing Chess",
+   "publisher": "Philosophical Magazine (original paper text)",
+   "year": 1950,
+   "url": "https://adharmad.github.io/ftp/shannon-chess-paper.txt",
+   "primary": true
+  },
+  "story": "Shannon presented the idea in 1949 and published it the following year, when computers were barely programmable at all. His estimate — about 30 moves a position over about 40 moves — showed that exhaustive search would need roughly 10^120 games, a number that ended any hope of brute-force perfection. Instead he proposed evaluating positions approximately and searching a few moves deep. That recipe, refined for decades, carried computer chess all the way to Deep Blue."
+ },
+ {
+  "id": "FACT-006",
+  "year": 1950,
+  "date": "October 1950",
+  "category": "firsts",
+  "title": "The Turing test began as an imitation game",
+  "fact": "Turing's 1950 paper replaced 'Can machines think?' with an imitation game: a man tries to pass as a woman, a woman helps the interrogator, and only then does Turing ask what happens when a machine takes the man's part.",
+  "credit": [
+   "A. M. Turing"
+  ],
+  "organisation": "University of Manchester (Mind, Oxford University Press)",
+  "why_interesting": "The famous test started as a parlour game about imitation, not a computer contest.",
+  "banzai_line": "Turing swapped an unanswerable question for a game of imitation. Machines have been playing it ever since.",
+  "numbers": [
+   {
+    "label": "Paper published (Mind, vol. 59)",
+    "value": "1950",
+    "source_ref": "source"
+   }
+  ],
+  "source": {
+   "title": "Computing Machinery and Intelligence",
+   "publisher": "Mind (Oxford University Press), via McGill University PDF",
+   "year": 1950,
+   "url": "https://www.cs.mcgill.ca/~dprecup/courses/AI/Materials/turing1950.pdf",
+   "primary": true
+  },
+  "story": "Turing opened by rejecting 'Can machines think?' as too ambiguous to answer, and proposed the imitation game instead: an interrogator questions a man and a woman by teletype, the man trying to be taken for the woman. Only after setting that scene does he ask what happens when a machine plays the man's part. The paper also predicted that by the end of the century machines would fool interrogators often enough that the original question would stop mattering — a forecast people still argue about."
+ },
+ {
+  "id": "FACT-007",
+  "year": 1951,
+  "date": "1951",
+  "category": "firsts",
+  "title": "The first AI program to run on a computer played checkers",
+  "fact": "In 1951 Christopher Strachey wrote a checkers program for the Ferranti Mark I in Manchester — the first working AI program to run on a computer. By the summer of 1952 it could play a complete game of draughts at a reasonable speed.",
+  "story": "Strachey first tried the program on the Pilot ACE in London on 30 July 1951, but its tiny memory defeated the attempt. He rewrote it for Manchester's Ferranti Mark I, and by the summer of 1952 it played complete games. Unlike Samuel's later program, Strachey's did not learn from experience — it played by fixed rules and search.",
+  "credit": [
+   "Christopher Strachey"
+  ],
+  "organisation": "University of Manchester",
+  "why_interesting": "Before AI had a name, a British programmer had a computer playing a board game — and he described the program to Arthur Samuel, whose learning checkers player followed.",
+  "banzai_line": "The first AI program that ever ran on a computer played checkers and nobody called it intelligence yet",
+  "numbers": [
+   {
+    "label": "year by which the program played a complete game at a reasonable speed",
+    "value": "1952",
+    "source_ref": "source"
+   },
+   {
+    "label": "date of the failed first attempt on the Pilot ACE",
+    "value": "30 July 1951",
+    "source_ref": "corroborating_source"
+   }
+  ],
+  "source": {
+   "title": "The History of Computing",
+   "publisher": "Stanford Encyclopedia of Philosophy",
+   "year": 2006,
+   "url": "https://plato.stanford.edu/archIves/sum2006/entries/computing-history/",
+   "primary": false
+  },
+  "corroborating_source": {
+   "title": "Checkers (video game)",
+   "publisher": "Wikipedia",
+   "year": 2026,
+   "url": "https://en.wikipedia.org/wiki/Checkers_(video_game)",
+   "primary": false
+  },
+  "caveats": "Folklore sometimes credits Strachey's program with learning; it did not — learning from play was Samuel's contribution a few years later."
+ },
+ {
+  "id": "FACT-008",
+  "year": 1952,
+  "date": "1948 (program); summer 1952 (hand-simulated game)",
+  "category": "firsts",
+  "title": "The first chess program was run by hand",
+  "fact": "Turing and David Champernowne wrote the chess program Turochamp in 1948, but no computer could run it. In summer 1952 Turing executed it by hand against Alick Glennie, taking up to 30 minutes per move — and lost in 29 moves.",
+  "credit": [
+   "Alan Turing",
+   "David Champernowne"
+  ],
+  "organisation": "University of Manchester",
+  "why_interesting": "The first chess program's processor was Turing himself, with pencil and paper.",
+  "banzai_line": "No computer could run his chess program, so Turing ran it by hand. It still lost, gloriously.",
+  "numbers": [
+   {
+    "label": "Program written",
+    "value": "1948",
+    "source_ref": "source"
+   },
+   {
+    "label": "Time per move (up to)",
+    "value": "30 minutes",
+    "source_ref": "source"
+   },
+   {
+    "label": "Moves before Turochamp lost",
+    "value": "29",
+    "source_ref": "source"
+   }
+  ],
+  "source": {
+   "title": "Turochamp",
+   "publisher": "Wikipedia",
+   "year": 2026,
+   "url": "https://en.wikipedia.org/wiki/Turochamp",
+   "primary": false
+  },
+  "story": "Turing wrote the program with David Champernowne in 1948, before any computer existed that could run it, so in the summer of 1952 he became the computer himself — working through its calculations by hand, up to 30 minutes a move, against his colleague Alick Glennie. Turochamp lost in 29 moves, but the game proved the idea worked. The program's search-and-score design followed Shannon's recipe almost exactly."
+ },
+ {
+  "id": "FACT-009",
+  "year": 1955,
+  "date": "31 August 1955 (proposal); summer 1956 (workshop)",
+  "category": "firsts",
+  "title": "AI was named in a $13,500 proposal",
+  "fact": "John McCarthy coined 'artificial intelligence' in 1955 for the Dartmouth workshop proposal, which asked the Rockefeller Foundation for $13,500 to run a '2 month, 10 man study' in summer 1956. The proposal bet that every aspect of intelligence could be described precisely enough for a machine to simulate it. McCarthy went on to invent the Lisp programming language in 1958.",
+  "credit": [
+   "John McCarthy",
+   "Marvin Minsky",
+   "Nathaniel Rochester",
+   "Claude Shannon"
+  ],
+  "organisation": "Dartmouth College (proposal to the Rockefeller Foundation)",
+  "why_interesting": "A whole field got its name, its agenda and its first language from one small grant proposal.",
+  "banzai_line": "One small grant proposal named a whole field and bet on a bold conjecture. Still running.",
+  "numbers": [
+   {
+    "label": "Term coined (McCarthy's biographical sketch)",
+    "value": "1955",
+    "source_ref": "additional_sources[0]"
+   },
+   {
+    "label": "Budget requested from the Rockefeller Foundation",
+    "value": "$13,500",
+    "source_ref": "source"
+   },
+   {
+    "label": "Proposed study ('2 month, 10 man study')",
+    "value": "2 months, 10 men",
+    "source_ref": "source"
+   },
+   {
+    "label": "Workshop held",
+    "value": "1956",
+    "source_ref": "source"
+   },
+   {
+    "label": "Lisp invented (McCarthy's biographical sketch)",
+    "value": "1958",
+    "source_ref": "additional_sources[0]"
+   }
+  ],
+  "source": {
+   "title": "A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence",
+   "publisher": "Computer History Museum Archive",
+   "year": 1955,
+   "url": "https://archive.computerhistory.org/resources/access/text/2023/06/102720392-05-01-acc.pdf",
+   "primary": true
+  },
+  "corroborating_source": {
+   "title": "Artificial Intelligence (AI) Coined at Dartmouth",
+   "publisher": "Dartmouth College",
+   "year": 2026,
+   "url": "https://home.dartmouth.edu/about/artificial-intelligence-ai-coined-dartmouth",
+   "primary": false
+  },
+  "additional_sources": [
+   {
+    "title": "Biographical sketch",
+    "publisher": "John McCarthy's Stanford page",
+    "year": 2026,
+    "url": "http://www-formal.stanford.edu/jmc/biography.html",
+    "primary": true
+   }
+  ],
+  "story": "McCarthy coined 'artificial intelligence' in 1955 while drafting the proposal with Marvin Minsky, Nathaniel Rochester and Claude Shannon, asking the Rockefeller Foundation for $13,500. The famous sentence of the proposal bet that 'every aspect of learning or any other feature of intelligence can in principle be so precisely described that a machine can be made to simulate it.' The workshop ran in the summer of 1956 and is counted as the field's founding event. McCarthy went on to invent Lisp in 1958, the language that carried AI research for decades."
+ },
+ {
+  "id": "FACT-010",
+  "year": 1956,
+  "date": "1956 (specification); 1957 (machine proofs)",
+  "category": "firsts",
+  "title": "The first AI program was rehearsed by humans",
+  "fact": "Logic Theorist, specified in 1956, was first hand-simulated by family members and students acting as program components. Its 1957 machine runs proved 38 of the first 52 theorems of Principia Mathematica's second chapter — and found a shorter proof of Theorem 2.85 than Russell and Whitehead's.",
+  "credit": [
+   "Allen Newell",
+   "Herbert A. Simon",
+   "J. C. Shaw"
+  ],
+  "organisation": "RAND Corporation",
+  "why_interesting": "Before the machine ran, people pretended to be the computer.",
+  "banzai_line": "Humans acted out the program before any machine ran it. Then it out-proved Russell and Whitehead once.",
+  "numbers": [
+   {
+    "label": "Machine proof runs",
+    "value": "1957",
+    "source_ref": "source"
+   },
+   {
+    "label": "Principia Mathematica Chapter 2 theorems proved",
+    "value": "38 of 52",
+    "source_ref": "source"
+   },
+   {
+    "label": "Theorem proved more shortly than Russell and Whitehead",
+    "value": "2.85",
+    "source_ref": "source"
+   }
+  ],
+  "source": {
+   "title": "Executable Archaeology: Reanimating the Logic Theorist from its IPL-V Source",
+   "publisher": "arXiv",
+   "year": 2026,
+   "url": "https://arxiv.org/pdf/2603.13514",
+   "primary": false
+  },
+  "caveats": "Logic Theorist is widely regarded as the first AI program; Samuel's heuristic checkers work predated it, and at Dartmouth in 1956 it was specified and hand-simulated rather than run — the machine proofs came from 1957 runs.",
+  "story": "Newell, Simon and Shaw could not test their program until a suitable computer was available, so in 1956 they rehearsed it by hand — family members and graduate students each acting as one component of the program, passing notes as if they were machine parts. When machine runs came in 1957, Logic Theorist proved 38 of the first 52 theorems of Principia Mathematica's second chapter. For Theorem 2.85 it found a proof shorter than Russell and Whitehead's own — an early sign that a program could do more than imitate."
+ },
+ {
+  "id": "FACT-011",
+  "year": 1959,
+  "date": "July 1959",
+  "category": "firsts",
+  "title": "A checkers program learned to beat its author",
+  "fact": "Arthur Samuel's checkers program, given only the rules, a sense of direction and parameters with unknown weights, learned to play better than Samuel himself in '8 or 10 hours of machine-playing time'. His 1959 paper put 'machine learning' in its title.",
+  "credit": [
+   "Arthur L. Samuel"
+  ],
+  "organisation": "IBM",
+  "why_interesting": "Learning from experience, beating its own programmer, in hours — in 1959.",
+  "banzai_line": "Given only the rules, it practised against itself and outplayed its own programmer within hours. In the fifties.",
+  "numbers": [
+   {
+    "label": "Machine-playing time to surpass its author",
+    "value": "8 or 10 hours",
+    "source_ref": "source"
+   },
+   {
+    "label": "Paper published (IBM Journal, vol. 3)",
+    "value": "1959",
+    "source_ref": "source"
+   }
+  ],
+  "source": {
+   "title": "Some Studies in Machine Learning Using the Game of Checkers",
+   "publisher": "IBM Journal of Research and Development (reprint hosted by University of Virginia)",
+   "year": 1959,
+   "url": "http://www.cs.virginia.edu/~evans/greatworks/samuel1959.pdf",
+   "primary": true
+  },
+  "caveats": "The famous story that Samuel's program later beat a champion outran the record; Samuel's verified claim is that it learned to beat its author. The 1959 title evidences early use of 'machine learning'; absolute priority for coining the term is conventionally credited to Samuel but not asserted here.",
+  "story": "Samuel, at IBM, wanted a program that could learn rather than be programmed move by move, so he gave it the rules of checkers, a sense of direction, and a scoring formula whose weights it adjusted from experience. After '8 or 10 hours of machine-playing time' it played better than Samuel himself. His 1959 paper, 'Some Studies in Machine Learning Using the Game of Checkers', put the phrase 'machine learning' into print and became a founding text of the field. Later retellings inflated the story into a win over a champion; Samuel's own verified claim was the humbler, and still remarkable, one."
+ },
+ {
+  "id": "FACT-012",
+  "year": 1960,
+  "date": "23 June 1960 (first public demonstration)",
+  "category": "firsts",
+  "title": "A neural network with motor-turned memory",
+  "fact": "The Mark I Perceptron learned by physically turning knobs: 400 photocells in a 20×20 grid fed 512 association units through a random plugboard, and electric motors turned potentiometers to update the weights of 8 response units. First publicly demonstrated on 23 June 1960, the machine now sits in the Smithsonian.",
+  "credit": [
+   "Frank Rosenblatt"
+  ],
+  "organisation": "Cornell Aeronautical Laboratory (Project PARA)",
+  "why_interesting": "Its memory was dials you could watch move — learning you could see.",
+  "banzai_line": "Its weights were dials turned by little motors. You could watch this network learn. It sits in a museum.",
+  "numbers": [
+   {
+    "label": "Input photocells (20×20 grid)",
+    "value": "400",
+    "source_ref": "corroborating_source"
+   },
+   {
+    "label": "Association units",
+    "value": "512",
+    "source_ref": "corroborating_source"
+   },
+   {
+    "label": "Response units",
+    "value": "8",
+    "source_ref": "corroborating_source"
+   },
+   {
+    "label": "First public demonstration",
+    "value": "23 June 1960",
+    "source_ref": "corroborating_source"
+   },
+   {
+    "label": "Rosenblatt's IBM 704 simulation demonstration",
+    "value": "1958",
+    "source_ref": "corroborating_source"
+   },
+   {
+    "label": "Mark I hardware assembled",
+    "value": "1959",
+    "source_ref": "corroborating_source"
+   }
+  ],
+  "source": {
+   "title": "Electronic Neural Network, Mark I Perceptron",
+   "publisher": "Smithsonian National Museum of American History",
+   "year": 2026,
+   "url": "https://americanhistory.si.edu/collections/object/nmah_334414",
+   "primary": true
+  },
+  "corroborating_source": {
+   "title": "Perceptron (operators'-manual summary)",
+   "publisher": "Wikipedia",
+   "year": 2026,
+   "url": "https://en.wikipedia.org/wiki/Perceptron",
+   "primary": false
+  },
+  "caveats": "Rosenblatt's 1958 demonstration was a simulation on an IBM 704; the Mark I hardware was assembled in 1959 and first publicly demonstrated in 1960.",
+  "story": "Rosenblatt's Perceptron was built to learn from examples rather than follow rules: 400 photocells saw a letter, a random plugboard wired them to 512 association units, and electric motors physically turned potentiometers to adjust the weights feeding 8 response units. After an IBM 704 simulation in 1958, the hardware was assembled in 1959 and first publicly demonstrated on 23 June 1960. The press reported the Navy's expectation that it would one day walk, talk, see and write — hype the single-layer machine could never live up to. The Mark I itself now sits in the Smithsonian."
+ },
+ {
+  "id": "FACT-013",
+  "year": 1964,
+  "date": "1964",
+  "category": "firsts",
+  "title": "English homework, solved by machine",
+  "fact": "Daniel Bobrow's 1964 MIT PhD program STUDENT read high-school algebra word problems written in English, turned them into equations and solved them. One of its examples asks for Tom's customers when advertisements number 45 and customers are twice the square of 20% of advertisements — STUDENT answers 162.",
+  "credit": [
+   "Daniel G. Bobrow"
+  ],
+  "organisation": "MIT Project MAC",
+  "why_interesting": "Sentences became equations with no human translator in between — an early working bridge from language to computation.",
+  "banzai_line": "Homework written in plain English, answered by a machine. STUDENT turned word problems into equations and solved them.",
+  "story": "STUDENT worked by pattern matching: it broke English sentences into kernel sentences, then into mathematical expressions, and solved the resulting equations. It handled typical textbook problems well and broke on atypical ones, because its patterns captured familiar constructions rather than the full structure of English. Bobrow's thesis became Project MAC technical report MAC-TR-1, and the pattern-matching gap it exposed shaped later criticism of shallow language understanding.",
+  "numbers": [
+   {
+    "label": "PhD thesis and program",
+    "value": "1964",
+    "source_ref": "source"
+   },
+   {
+    "label": "Advertisements in Bobrow's example problem",
+    "value": "45",
+    "source_ref": "additional_sources[0]"
+   },
+   {
+    "label": "Percentage in Bobrow's example problem",
+    "value": "20%",
+    "source_ref": "additional_sources[0]"
+   },
+   {
+    "label": "STUDENT's answer to the example problem",
+    "value": "162",
+    "source_ref": "additional_sources[0]"
+   },
+   {
+    "label": "Project MAC technical report (MAC-TR-1)",
+    "value": "MAC-TR-1",
+    "source_ref": "corroborating_source"
+   }
+  ],
+  "source": {
+   "title": "Early Artificial Intelligence Projects",
+   "publisher": "MIT CSAIL",
+   "year": 2026,
+   "url": "https://projects.csail.mit.edu/films/aifilms/AIFilms.html",
+   "primary": false
+  },
+  "corroborating_source": {
+   "title": "In Memoriam: Daniel G. Bobrow",
+   "publisher": "AI Magazine (via The Free Library)",
+   "year": 2017,
+   "url": "https://www.thefreelibrary.com/In+Memoriam%3a+Daniel+G.+Bobrow.-a0523213887",
+   "primary": false
+  },
+  "additional_sources": [
+   {
+    "title": "STUDENT: Solving Algebra Word Problems (Paradigms of AI Programming, ch. 7)",
+    "publisher": "Peter Norvig (book text)",
+    "year": 1992,
+    "url": "https://raw.githubusercontent.com/jjtolton/paip-lisp/main/docs/chapter7.md",
+    "primary": false
+   }
+  ],
+  "caveats": "STUDENT used pattern matching over a restricted subset of English, not general language understanding; it solved a large class of textbook algebra problems within that subset."
+ },
+ {
+  "id": "FACT-014",
+  "year": 1965,
+  "date": "1965",
+  "category": "firsts",
+  "title": "The first expert system hunted for life on Mars",
+  "fact": "DENDRAL, begun at Stanford in 1965, worked backwards from a mass spectrometer's fragmentation pattern to identify an unknown organic molecule from among hundreds or thousands of candidates, faster than an expert spectrometrist. It grew out of Joshua Lederberg's work on instruments to search for life on Mars.",
+  "credit": [
+   "Joshua Lederberg",
+   "Edward A. Feigenbaum",
+   "Carl Djerassi",
+   "Bruce Buchanan"
+  ],
+  "organisation": "Stanford University",
+  "why_interesting": "Expert systems began with Mars life-search chemistry, not games.",
+  "banzai_line": "The first expert system identified molecules from mass spectra, born from instruments meant to hunt life on Mars.",
+  "numbers": [
+   {
+    "label": "Project begun at Stanford",
+    "value": "1965",
+    "source_ref": "source"
+   }
+  ],
+  "source": {
+   "title": "Computers, Artificial Intelligence, and Expert Systems in Biomedical Research",
+   "publisher": "National Library of Medicine (Circulating Now)",
+   "year": 2026,
+   "url": "https://circulatingnow.nlm.nih.gov/2026/09/17/computers-artificial-intelligence-and-expert-systems-in-biomedical-research/",
+   "primary": false
+  },
+  "story": "DENDRAL began in 1965 at Stanford, growing out of Joshua Lederberg's work on instruments that might detect life on Mars by analysing soil chemistry. With Edward Feigenbaum, Bruce Buchanan and chemist Carl Djerassi, the team built a program that reasoned backwards from a mass spectrometer's fragmentation pattern to the molecule that produced it, choosing among hundreds or thousands of candidates. It matched and then exceeded expert spectrometrists, and its success launched the expert-systems era. Feigenbaum later shared the Turing Award for this line of work."
+ },
+ {
+  "id": "FACT-015",
+  "year": 1966,
+  "date": "1966–1972",
+  "category": "firsts",
+  "title": "The first robot that reasoned about its actions",
+  "fact": "Shakey, built at SRI from 1966 to 1972, was the first mobile robot able to reason about its own actions: it could perceive its surroundings, create plans, recover from errors and communicate in ordinary English.",
+  "credit": [
+   "Charles Rosen",
+   "Nils Nilsson",
+   "Peter Hart",
+   "SRI Artificial Intelligence Center team"
+  ],
+  "organisation": "Stanford Research Institute (now SRI International)",
+  "why_interesting": "Perception, planning and action were combined in one mobile machine for the first time.",
+  "banzai_line": "A wheeled box that could see, plan and push blocks around. Shakey shook and reasoned through its rooms.",
+  "story": "Shakey grew out of SRI's Artificial Intelligence Center research, where one machine had to combine computer vision, planning and movement rather than demonstrating each skill alone. Its planning system was STRIPS, and its route-finding work produced the A* search algorithm, still widely used for pathfinding. Life magazine called Shakey the first electronic person in 1970, and the robot now resides in the Computer History Museum.",
+  "numbers": [
+   {
+    "label": "Project years at SRI",
+    "value": "1966–1972",
+    "source_ref": "source"
+   },
+   {
+    "label": "Life magazine called Shakey the first electronic person",
+    "value": "1970",
+    "source_ref": "source"
+   }
+  ],
+  "source": {
+   "title": "Shakey the Robot",
+   "publisher": "SRI International",
+   "year": 2026,
+   "url": "https://www.sri.com/hoi/shakey-the-robot/",
+   "primary": true
+  },
+  "corroborating_source": {
+   "title": "Shakey",
+   "publisher": "Computer History Museum",
+   "year": 2026,
+   "url": "https://www.computerhistory.org/revolution/artificial-intelligence-robotics/13/289",
+   "primary": false
+  }
+ },
+ {
+  "id": "FACT-016",
+  "year": 1966,
+  "date": "January 1966 (paper)",
+  "category": "surprises",
+  "title": "Users fell for a keyword trick",
+  "fact": "ELIZA's DOCTOR script merely swapped keywords into Rogerian therapist replies, yet Joseph Weizenbaum reported some subjects were 'very hard to convince' it was not human. He later recalled his secretary asking him to leave the room while she used it.",
+  "credit": [
+   "Joseph Weizenbaum"
+  ],
+  "organisation": "MIT",
+  "why_interesting": "People supplied the understanding, then credited it to the machine — the ELIZA effect.",
+  "banzai_line": "A keyword trick with therapist manners, and people poured their hearts out. Weizenbaum was horrified by his own creation.",
+  "numbers": [
+   {
+    "label": "ELIZA paper published",
+    "value": "1966",
+    "source_ref": "source"
+   },
+   {
+    "label": "Weizenbaum's book carrying the secretary recollection",
+    "value": "1976",
+    "source_ref": "source"
+   }
+  ],
+  "source": {
+   "title": "ELIZA — A Computer Program for the Study of Natural Language Communication between Man and Machine",
+   "publisher": "Communications of the ACM (reprint in Ideas That Created the Future, MIT Press)",
+   "year": 1966,
+   "url": "https://nparikh.org/assets/pdf/sipa6545/readings/eliza.pdf",
+   "primary": true
+  },
+  "caveats": "The secretary scene is Weizenbaum's later recollection in his 1976 book, not a claim from the 1966 paper; the secretary is unnamed and the scene is not independently confirmed.",
+  "story": "Weizenbaum wrote ELIZA in 1966 as a demonstration of how shallow computer 'understanding' could be: its DOCTOR script spotted keywords and reflected them back as Rogerian therapist replies. Instead of seeing through it, users confided in it — some were, in his words, 'very hard to convince' it was not human. In his 1976 book he recalled his secretary asking him to leave the room so she could talk to it in private. The episode horrified Weizenbaum and made him one of AI's most thoughtful critics; the tendency to credit machines with understanding is still called the ELIZA effect."
+ },
+ {
+  "id": "FACT-017",
+  "year": 1969,
+  "date": "1969",
+  "category": "people",
+  "title": "The book that drew the line at one layer",
+  "fact": "Minsky and Papert's 1969 Perceptrons proved a narrow, hard limit: a single-layer perceptron with local detectors cannot compute parity — XOR is its two-input case — unless a detector sees the whole input. It did not prove neural networks impossible; it defined exactly where one layer stops.",
+  "credit": [
+   "Marvin Minsky",
+   "Seymour Papert"
+  ],
+  "organisation": "MIT",
+  "why_interesting": "A precise limit, often retold as a death sentence it never was.",
+  "banzai_line": "They proved exactly where one layer stops, not that learning was impossible. The myth grew bigger than the maths.",
+  "numbers": [
+   {
+    "label": "Book published",
+    "value": "1969",
+    "source_ref": "source"
+   }
+  ],
+  "source": {
+   "title": "Perceptrons (book)",
+   "publisher": "Wikipedia",
+   "year": 2026,
+   "url": "https://en.wikipedia.org/wiki/Perceptrons_(book)",
+   "primary": false
+  },
+  "story": "Minsky and Papert's 1969 book proved, rigorously, what a single-layer perceptron with local detectors cannot do — parity, and with it XOR, unless a detector sees the whole input at once. The result was precise, but its reputation outgrew it: funding for neural-network research dried up for years, and the book was retold as a proof that neural networks were a dead end. It proved no such thing — multilayer networks with hidden units were never covered by its theorems. When backpropagation arrived, the field resumed almost exactly where the book had drawn its line."
+ },
+ {
+  "id": "FACT-018",
+  "year": 1970,
+  "date": "1970",
+  "category": "surprises",
+  "title": "Almost human is worse than mechanical",
+  "fact": "In a 1970 essay in the Japanese journal Energy, roboticist Masahiro Mori proposed that affinity for a robot rises with human likeness, then plunges into eeriness when likeness nears but misses a living person — the uncanny valley. Movement, he argued, deepens the valley.",
+  "credit": [
+   "Masahiro Mori"
+  ],
+  "organisation": "Tokyo Institute of Technology",
+  "why_interesting": "A design warning from 1970 still shapes how robots, avatars and film characters are made.",
+  "banzai_line": "Almost human is worse than clearly mechanical. Mori drew the dip where affection turns into eeriness.",
+  "story": "Mori illustrated the dip with prosthetic hands: a hand that looks real until its limp, cold grip is felt becomes uncanny, and he pointed to a robot smile at the Osaka exposition as movement making the effect worse. The essay attracted little attention outside Japan until an English translation appeared in 2005, and the English term uncanny valley dates to a 1978 translation by Jasia Reichardt. Mori later described the idea as advice for robot designers rather than a scientific statement.",
+  "numbers": [
+   {
+    "label": "Essay published in Energy",
+    "value": "1970",
+    "source_ref": "source"
+   },
+   {
+    "label": "English term from Jasia Reichardt's translation",
+    "value": "1978",
+    "source_ref": "corroborating_source"
+   },
+   {
+    "label": "English translation of the essay",
+    "value": "2005",
+    "source_ref": "corroborating_source"
+   }
+  ],
+  "source": {
+   "title": "The Uncanny Valley: The Original Essay by Masahiro Mori",
+   "publisher": "IEEE Spectrum (authorised translation)",
+   "year": 2012,
+   "url": "https://spectrum.ieee.org/the-uncanny-valley",
+   "primary": true
+  },
+  "corroborating_source": {
+   "title": "Uncanny Valley",
+   "publisher": "Encyclopaedia Britannica",
+   "year": 2026,
+   "url": "https://www.britannica.com/topic/uncanny-valley",
+   "primary": false
+  },
+  "additional_sources": [
+   {
+    "title": "What Is the Uncanny Valley?",
+    "publisher": "IEEE Spectrum",
+    "year": 2024,
+    "url": "https://spectrum.ieee.org/what-is-the-uncanny-valley?ref=feedtheai.com",
+    "primary": false
+   }
+  ],
+  "caveats": "A hypothesis from an essay, not an experiment: Mori offered no scientific evidence, and later research on the valley's existence and cause is generally inconclusive. It is best read as a design guideline."
+ },
+ {
+  "id": "FACT-019",
+  "year": 1971,
+  "date": "February 1971",
+  "category": "surprises",
+  "title": "SHRDLU understood commands with a vocabulary of about 50 words",
+  "fact": "Terry Winograd's SHRDLU, described in his 1971 MIT thesis, answered questions and obeyed commands about a simulated world of blocks using only about 50 words of vocabulary. It could discuss what it had done and what it meant by earlier remarks.",
+  "story": "Winograd built SHRDLU between 1968 and 1970, and the thesis describing it ran to 464 pages. The famous sample dialogue — picking up blocks, asking what the pyramid contains — was carefully curated, and the program understood nothing outside its blocks world. Its success still shaped years of language research before the limits of hand-built knowledge became clear.",
+  "credit": [
+   "Terry Winograd"
+  ],
+  "organisation": "MIT",
+  "why_interesting": "SHRDLU made computers seem to understand language, because its tiny world let grammar, meaning and memory of the conversation work together.",
+  "banzai_line": "Give it a tiny world of blocks and it talks like it understands everything inside that world",
+  "numbers": [
+   {
+    "label": "SHRDLU vocabulary size",
+    "value": "about 50 words",
+    "source_ref": "corroborating_source"
+   },
+   {
+    "label": "pages in Winograd's thesis",
+    "value": "464",
+    "source_ref": "source"
+   },
+   {
+    "label": "years SHRDLU was built at MIT",
+    "value": "1968–1970",
+    "source_ref": "corroborating_source"
+   }
+  ],
+  "source": {
+   "title": "Procedures as a Representation for Data in a Computer Program for Understanding Natural Language",
+   "publisher": "MIT Artificial Intelligence Laboratory (via ERIC)",
+   "year": 1971,
+   "url": "https://eric.ed.gov/?id=ED056543",
+   "primary": true
+  },
+  "corroborating_source": {
+   "title": "SHRDLU",
+   "publisher": "Wikipedia",
+   "year": 2026,
+   "url": "https://en.wikipedia.org/wiki/SHRDLU",
+   "primary": false
+  },
+  "caveats": "The celebrated dialogue was curated by Winograd himself; SHRDLU's understanding covered only its simulated blocks world and collapsed outside it."
+ },
+ {
+  "id": "FACT-020",
+  "year": 1972,
+  "date": "1972",
+  "category": "surprises",
+  "title": "Psychiatrists could not tell PARRY from real patients better than chance",
+  "fact": "Kenneth Colby's PARRY simulated a person with paranoid schizophrenia. When transcripts of PARRY and real patients were sent to psychiatrists, the 41 who replied identified the machine correctly only 51% of the time — no better than guessing.",
+  "story": "Colby, a Stanford psychiatrist, built PARRY with internal states such as fear and anger that shaped its replies. Computer scientists did no better than the psychiatrists: of 67 replies, only 48% identified the machine correctly. In 1972 PARRY was even connected to ELIZA over the ARPANET, producing a famous transcript of a simulated patient talking to a simulated therapist.",
+  "credit": [
+   "Kenneth Colby",
+   "Franklin Hilf",
+   "Sylvia Weber",
+   "Helena Kraemer"
+  ],
+  "organisation": "Stanford University",
+  "why_interesting": "PARRY showed a program could pass a Turing-style test by imitating a narrow, evasive style of speech — a warning about what such tests actually measure.",
+  "banzai_line": "Psychiatrists reading the transcripts guessed at chance because paranoia is an excellent disguise for a simple program",
+  "numbers": [
+   {
+    "label": "psychiatrists who replied to the transcript test",
+    "value": "41",
+    "source_ref": "source"
+   },
+   {
+    "label": "psychiatrists who identified the machine correctly",
+    "value": "51%",
+    "source_ref": "source"
+   },
+   {
+    "label": "computer scientists who replied to the same test",
+    "value": "67",
+    "source_ref": "source"
+   },
+   {
+    "label": "computer scientists who identified the machine correctly",
+    "value": "48%",
+    "source_ref": "source"
+   }
+  ],
+  "source": {
+   "title": "Multidimensional Analysis in Evaluating a Simulation of Paranoid Thought Processes",
+   "publisher": "Stanford Artificial Intelligence Laboratory (Memo AIM-194)",
+   "year": 1973,
+   "url": "http://kuiper.mirrorservice.org/sites/www.bitsavers.org/pdf/stanford/Stanford_CS_TR_Collection_2025-12-12/OCR/CS-TR-73-347-ocr.pdf",
+   "primary": true
+  },
+  "corroborating_source": {
+   "title": "PARRY (chatbot)",
+   "publisher": "Wikipedia",
+   "year": 2026,
+   "url": "https://en.wikipedia.org/wiki/PARRY_(chatbot)",
+   "primary": false
+  },
+  "additional_sources": [
+   {
+    "title": "Speech and Language Processing, dialogue systems chapter (PARRY discussion)",
+    "publisher": "Stanford University (Jurafsky and Martin textbook)",
+    "year": 2020,
+    "url": "https://web.stanford.edu/~jurafsky/slp3/old_dec20/24.pdf",
+    "primary": false
+   }
+  ],
+  "caveats": "The famous '48%' figure belongs to the computer-scientist judges; psychiatrists scored 51%. Colby's own control test found even a random-reply version of PARRY scored at chance, so the test measured the coarseness of the test as much as the quality of the simulation."
+ },
+ {
+  "id": "FACT-021",
+  "year": 1972,
+  "date": "1972",
+  "category": "people",
+  "title": "Search engines run on her 1972 idea",
+  "fact": "In 1972 Karen Spärck Jones introduced inverse document frequency: a word appearing in few documents tells you far more than a word appearing everywhere. Combined with term frequency as TF-IDF, it underlies most modern search engines.",
+  "credit": [
+   "Karen Spärck Jones"
+  ],
+  "organisation": "University of Cambridge",
+  "why_interesting": "The maths that ranks search results predates search engines.",
+  "banzai_line": "Rare words carry the meaning. Her weighting scheme still decides what your searches show you first.",
+  "numbers": [
+   {
+    "label": "IDF paper published (Journal of Documentation)",
+    "value": "1972",
+    "source_ref": "source"
+   }
+  ],
+  "source": {
+   "title": "The Spärck Jones / Robertson IDF page",
+   "publisher": "City, University of London (Stephen Robertson)",
+   "year": 2026,
+   "url": "https://www.staff.city.ac.uk/~sbrp622/idf.html",
+   "primary": false
+  },
+  "story": "Karen Spärck Jones, working at Cambridge, asked how a computer should weigh words when searching documents. Her 1972 answer — inverse document frequency — says a word's value falls as it appears in more documents: rare words discriminate, common words barely count. Combined with term frequency as TF-IDF, it became the standard weighting inside search engines for decades. She spent her career arguing that language technology should be judged by how well it serves its users."
+ },
+ {
+  "id": "FACT-022",
+  "year": 1973,
+  "date": "1973 (first winter); 1987 (second winter)",
+  "category": "people",
+  "title": "AI froze twice",
+  "fact": "In 1973 Sir James Lighthill's report for Britain's Science Research Council predicted no significant AI achievements in the next 25 years, and British government support for AI in most universities ended. In 1987 the specialised Lisp-machine market collapsed when ordinary workstations matched them — an industry worth half a billion dollars replaced in a single year.",
+  "credit": [
+   "Sir James Lighthill",
+   "Science Research Council",
+   "Symbolics and other Lisp-machine firms"
+  ],
+  "organisation": "UK Science Research Council; US Lisp-machine industry",
+  "why_interesting": "The field's name became toxic twice — funding froze, not ideas.",
+  "banzai_line": "Twice the money vanished and the field went quiet. The ideas survived both winters; the hype did not.",
+  "numbers": [
+   {
+    "label": "Lighthill report",
+    "value": "1973",
+    "source_ref": "source"
+   },
+   {
+    "label": "Lighthill's pessimism horizon",
+    "value": "25 years",
+    "source_ref": "source"
+   },
+   {
+    "label": "Lisp-machine market collapse",
+    "value": "1987",
+    "source_ref": "corroborating_source"
+   }
+  ],
+  "source": {
+   "title": "AI in the UK: ready, willing and able? — Appendix 4: Historic Government policy on artificial intelligence",
+   "publisher": "House of Lords Artificial Intelligence Committee, UK Parliament",
+   "year": 2018,
+   "url": "https://publications.parliament.uk/pa/ld201719/ldselect/ldai/100/10018.htm",
+   "primary": false
+  },
+  "corroborating_source": {
+   "title": "AI winter",
+   "publisher": "Wikipedia",
+   "year": 2026,
+   "url": "http://en.wikipedia.org/wiki/AI_Winter",
+   "primary": false
+  },
+  "story": "In 1973 Sir James Lighthill's report for Britain's Science Research Council judged that no significant AI achievements could be expected in the next 25 years, and government support for AI in most British universities ended. A second freeze came in 1987, when ordinary workstations matched the specialised Lisp machines that an industry worth half a billion dollars had been built on — the market collapsed within a year. In both winters the research continued quietly, but the name 'artificial intelligence' became something grant applications avoided. The ideas survived; the hype did not."
+ },
+ {
+  "id": "FACT-023",
+  "year": 1976,
+  "date": "1976",
+  "category": "maths-ai",
+  "title": "The first proof too big to check by hand",
+  "fact": "The four-colour theorem — any map needs at most four colours so neighbours differ — was proved in 1976 with computer help checking 1,936 map configurations, using over 1,000 hours of computer processing. It was one of the first major proofs no human could verify entirely by hand.",
+  "credit": [
+   "Kenneth Appel",
+   "Wolfgang Haken"
+  ],
+  "organisation": "University of Illinois",
+  "why_interesting": "It started the argument over whether a computer-checked proof counts as a proof.",
+  "banzai_line": "Four colours suffice for any map, said the computer after checking every case. Mathematicians argued about it for years.",
+  "numbers": [
+   {
+    "label": "Proof published",
+    "value": "1976",
+    "source_ref": "source"
+   },
+   {
+    "label": "Map configurations checked",
+    "value": "1,936",
+    "source_ref": "source"
+   },
+   {
+    "label": "Computer processing time",
+    "value": "over 1,000 hours",
+    "source_ref": "source"
+   }
+  ],
+  "source": {
+   "title": "Computer Printout, Semi-critical Subsets of Colorings of the 6-Ring",
+   "publisher": "Smithsonian Institution",
+   "year": 2026,
+   "url": "https://www.si.edu/object/nmah_1276326",
+   "primary": false
+  },
+  "story": "The four-colour problem had resisted mathematicians since the nineteenth century: is four colours always enough so that neighbouring regions on a map never share a colour? In 1976 Kenneth Appel and Wolfgang Haken reduced it to 1,936 unavoidable configurations and used over 1,000 hours of computer time to check that each could be coloured. The proof worked, but no human could survey it end to end, and journals debated whether a computer-checked argument counted as a proof at all. It was the first major theorem whose proof essentially required a machine — a controversy that returned, larger, with later computer proofs."
+ },
+ {
+  "id": "FACT-024",
+  "year": 1979,
+  "date": "1979 (Gödel, Escher, Bach)",
+  "category": "surprises",
+  "title": "AI is whatever hasn't been done yet",
+  "fact": "Douglas Hofstadter's 1979 book Gödel, Escher, Bach printed Tesler's Theorem: AI is whatever hasn't been done yet. The aphorism captures the AI effect — each time a machine masters a task once counted as intelligence, the task gets reclassified as mere computation.",
+  "credit": [
+   "Larry Tesler",
+   "Douglas Hofstadter"
+  ],
+  "organisation": "Basic Books (Gödel, Escher, Bach)",
+  "why_interesting": "It predicts the goalposts will move every time AI succeeds — and they keep moving.",
+  "banzai_line": "Every solved problem stops counting as intelligence. The goalposts move, and the theorem smugly predicts they will.",
+  "story": "Hofstadter wrote that the theorem was first proposed to him by Larry Tesler, who later dated his own version — intelligence is whatever machines haven't done yet — to about 1970. The shorter wording is Hofstadter's, printed on page 601 of the book's later edition, so the origin and exact phrasing stay disputed. The pattern it names runs from chess to translation to language models: success converts intelligence into software.",
+  "numbers": [
+   {
+    "label": "Gödel, Escher, Bach published",
+    "value": "1979",
+    "source_ref": "source"
+   },
+   {
+    "label": "Tesler's dating of his own version (about)",
+    "value": "1970",
+    "source_ref": "additional_sources[0]"
+   },
+   {
+    "label": "Page in the cited edition",
+    "value": "601",
+    "source_ref": "corroborating_source"
+   },
+   {
+    "label": "Edition cited for the page reference",
+    "value": "1980",
+    "source_ref": "corroborating_source"
+   }
+  ],
+  "source": {
+   "title": "Gödel, Escher, Bach (quotations, including Tesler's Theorem)",
+   "publisher": "Quotations.pro",
+   "year": 2026,
+   "url": "https://quotations.pro/books/godel-escher-bach",
+   "primary": false
+  },
+  "corroborating_source": {
+   "title": "AI Effect",
+   "publisher": "Wikipedia",
+   "year": 2026,
+   "url": "https://en.wikipedia.org/wiki/AI_effect",
+   "primary": false
+  },
+  "additional_sources": [
+   {
+    "title": "Moving the Goalposts: Judging AI Tests Fairly",
+    "publisher": "Terence Kok",
+    "year": 2026,
+    "url": "https://terencekok.com/blog/moving-the-goalposts/",
+    "primary": false
+   }
+  ],
+  "caveats": "An aphorism, not a mathematical theorem, and its wording and origin are disputed: Tesler's own phrasing concerned intelligence, and Hofstadter's shorter version is the one that circulated."
+ },
+ {
+  "id": "FACT-025",
+  "year": 1979,
+  "date": "21 September 1979 (JAMA evaluation)",
+  "category": "surprises",
+  "title": "Blinded experts rated the computer top",
+  "fact": "In a blinded 1979 JAMA evaluation, 8 infectious-disease experts rated antimicrobial choices for 10 meningitis cases without knowing which prescriber was a computer. MYCIN's choices were rated acceptable 65% of the time, above the 5 Stanford faculty specialists, who ranged from 42.5% to 62.5%, and MYCIN never failed to cover a treatable pathogen.",
+  "credit": [
+   "Victor L. Yu",
+   "Lawrence M. Fagan",
+   "Sharon M. Wraith",
+   "William J. Clancey",
+   "A. Carlisle Scott",
+   "John Hannigan",
+   "Robert L. Blum",
+   "Bruce G. Buchanan",
+   "Stanley N. Cohen"
+  ],
+  "organisation": "Stanford University (JAMA)",
+  "why_interesting": "Judged blind, a rule-based program's antibiotic choices beat every human prescriber in the study.",
+  "banzai_line": "Blinded experts rated the computer's antibiotic choices above every human prescriber. The machine never missed a treatable germ.",
+  "story": "MYCIN began as a consultation system for bacterial infections and was extended to meningitis, where choosing antimicrobials before the causative agent is known is genuinely hard. The evaluators came from institutions other than Stanford and assessed 10 prescriptions per prescriber without knowing a computer was among them. A majority of evaluators rated MYCIN's therapy acceptable in 70% of cases, and the blinded design became a model for evaluating clinical decision support.",
+  "numbers": [
+   {
+    "label": "Evaluation published (JAMA)",
+    "value": "1979",
+    "source_ref": "source"
+   },
+   {
+    "label": "Independent evaluators",
+    "value": "8",
+    "source_ref": "source"
+   },
+   {
+    "label": "Human prescribers compared",
+    "value": "9",
+    "source_ref": "source"
+   },
+   {
+    "label": "Meningitis test cases",
+    "value": "10",
+    "source_ref": "source"
+   },
+   {
+    "label": "MYCIN acceptability rating",
+    "value": "65%",
+    "source_ref": "source"
+   },
+   {
+    "label": "Stanford faculty specialists in the study",
+    "value": "5",
+    "source_ref": "source"
+   },
+   {
+    "label": "Faculty acceptability range",
+    "value": "42.5% to 62.5%",
+    "source_ref": "source"
+   },
+   {
+    "label": "MYCIN cases rated acceptable by a majority of evaluators",
+    "value": "70%",
+    "source_ref": "corroborating_source"
+   },
+   {
+    "label": "Cases where MYCIN failed to cover a treatable pathogen",
+    "value": "0",
+    "source_ref": "corroborating_source"
+   }
+  ],
+  "source": {
+   "title": "Antimicrobial Selection by a Computer: A Blinded Evaluation by Infectious Diseases Experts",
+   "publisher": "JAMA (PubMed record)",
+   "year": 1979,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/480542/",
+   "primary": true
+  },
+  "corroborating_source": {
+   "title": "An Evaluation of MYCIN's Advice (JAMA paper reprinted as ch. 31)",
+   "publisher": "Buchanan and Shortliffe, Rule-Based Expert Systems (Columbia University copy)",
+   "year": 1984,
+   "url": "https://impact.dbmi.columbia.edu/~ehs7001/Buchanan-Shortliffe-1984/Chapter-31.pdf",
+   "primary": true
+  },
+  "caveats": "The blinded acceptability figure in the JAMA paper is 65%; higher figures sometimes quoted for MYCIN do not come from this evaluation. The study covers 10 meningitis cases, so it shows specialist-level agreement in one disease area, not general clinical competence."
+ },
+ {
+  "id": "FACT-026",
+  "year": 1980,
+  "date": "1980",
+  "category": "firsts",
+  "title": "The expert system that configured computer orders in a real factory",
+  "fact": "In 1980 John McDermott's R1 expert system went into regular use at DEC, configuring VAX computer orders for the factory. By June 1980 it already held 772 rules, and it later grew to about 2,500 rules handling 80,000 orders by 1986.",
+  "story": "DEC's sales staff had been configuring VAX systems by hand, a slow and error-prone job that R1 took over rule by rule; of its 772 rules in June 1980, 480 were for configuration itself. Later accounts credit it with 95–98% accuracy and an estimated saving of $25 million a year. Its success made DEC a showcase for expert systems, though keeping thousands of hand-written rules up to date proved expensive.",
+  "credit": [
+   "John McDermott"
+  ],
+  "organisation": "Digital Equipment Corporation (DEC) and Carnegie Mellon University",
+  "why_interesting": "XCON proved expert systems could earn real money in industry, not just win arguments in laboratories, and it helped launch the expert-system boom.",
+  "banzai_line": "While academics argued about expert systems this one quietly configured real orders and saved the company serious money",
+  "numbers": [
+   {
+    "label": "R1 rule count in June 1980",
+    "value": "772",
+    "source_ref": "source"
+   },
+   {
+    "label": "R1 configuration rules within that count",
+    "value": "480",
+    "source_ref": "source"
+   },
+   {
+    "label": "rule count in later years",
+    "value": "about 2,500",
+    "source_ref": "corroborating_source"
+   },
+   {
+    "label": "orders configured by 1986",
+    "value": "80,000",
+    "source_ref": "corroborating_source"
+   },
+   {
+    "label": "reported configuration accuracy",
+    "value": "95–98%",
+    "source_ref": "corroborating_source"
+   },
+   {
+    "label": "estimated yearly saving (an estimate, not audited)",
+    "value": "$25 million",
+    "source_ref": "corroborating_source"
+   }
+  ],
+  "source": {
+   "title": "R1: A Rule-Based Configurer of Computer Systems",
+   "publisher": "AAAI-80",
+   "year": 1980,
+   "url": "https://cdn.aaai.org/AAAI/1980/AAAI80-076.pdf",
+   "primary": true
+  },
+  "corroborating_source": {
+   "title": "XCON",
+   "publisher": "Wikipedia",
+   "year": 2026,
+   "url": "https://en.wikipedia.org/wiki/XCON",
+   "primary": false
+  },
+  "caveats": "The $25 million yearly saving is an estimate from later secondary accounts, not an audited DEC figure; the deployment and rule counts come from McDermott's own 1980 paper."
+ },
+ {
+  "id": "FACT-027",
+  "year": 1982,
+  "date": "April 1982",
+  "category": "people",
+  "title": "A physicist borrowed magnet maths to build a memory that completes patterns",
+  "fact": "In 1982 physicist John Hopfield published a network that stores patterns and rebuilds a whole pattern from a fragment of it. The network settles into the stored pattern closest to whatever partial or damaged input it is given.",
+  "story": "Hopfield had moved from physics into biology and was invited to think about brains, where he saw that spin-glass mathematics described networks of simple units. Geoffrey Hinton built on the Hopfield network to create the Boltzmann machine. In 2024 Hopfield and Hinton shared the Nobel Prize in Physics for these foundations of machine learning.",
+  "credit": [
+   "John Hopfield"
+  ],
+  "organisation": "California Institute of Technology",
+  "why_interesting": "Hopfield borrowed the mathematics of magnetic materials to explain memory, giving neural networks a physical picture of remembering that still shapes the field.",
+  "banzai_line": "Borrow the maths of magnets and a network remembers whole patterns from scraps like a brain does",
+  "numbers": [
+   {
+    "label": "year Hopfield and Hinton shared the Nobel Prize in Physics",
+    "value": "2024",
+    "source_ref": "corroborating_source"
+   }
+  ],
+  "source": {
+   "title": "Neural networks and physical systems with emergent collective computational abilities",
+   "publisher": "Proceedings of the National Academy of Sciences",
+   "year": 1982,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/346238/",
+   "primary": true
+  },
+  "corroborating_source": {
+   "title": "Nobel Prize in Physics 2024 press release",
+   "publisher": "NobelPrize.org",
+   "year": 2024,
+   "url": "https://www.nobelprize.org/prizes/physics/2024/press-release/",
+   "primary": false
+  },
+  "caveats": "The 1982 network stored patterns it was given; it did not learn from examples the way later networks do."
+ },
+ {
+  "id": "FACT-028",
+  "year": 1982,
+  "date": "1982–1992",
+  "category": "people",
+  "title": "Japan's ¥54.15 billion logic bet",
+  "fact": "Japan's Fifth Generation Computer Systems project ran from 1982 to 1992 and invested ¥54.15 billion in parallel machines whose basic operation would be logical inference over knowledge bases, programmed in a Prolog-like language. Around 100 young researchers from laboratories and manufacturers built the prototype inference machines.",
+  "credit": [
+   "Kazuhiro Fuchi",
+   "Institute for New Generation Computer Technology (ICOT)",
+   "Ministry of International Trade and Industry (MITI)"
+  ],
+  "organisation": "MITI / ICOT, Japan",
+  "why_interesting": "A government bet a decade and a fortune on one idea of what thinking machines should be — and ordinary chips won.",
+  "banzai_line": "Japan bet a fortune on machines that reason in logic. Ordinary chips quietly outran the whole grand design.",
+  "story": "MITI opened ICOT in April 1982 as the project's core organisation, aiming at knowledge information processing rather than arithmetic. Over 11 years the project produced parallel inference machines, but special-purpose hardware was overtaken by ordinary microprocessors that improved faster than inference machines could be designed. ICOT gave its software away from 1992, and the project's results are now mostly of historical interest.",
+  "numbers": [
+   {
+    "label": "Project period",
+    "value": "1982–1992",
+    "source_ref": "source"
+   },
+   {
+    "label": "Investment under MITI",
+    "value": "¥54.15 billion",
+    "source_ref": "source"
+   },
+   {
+    "label": "Investment in dollars (retrospective's conversion)",
+    "value": "$416.54 million",
+    "source_ref": "source"
+   },
+   {
+    "label": "Young researchers gathered",
+    "value": "around 100",
+    "source_ref": "source"
+   },
+   {
+    "label": "Project duration (IPSJ Computer Museum)",
+    "value": "11 years",
+    "source_ref": "corroborating_source"
+   }
+  ],
+  "source": {
+   "title": "A Retrospective and Prospects of the Fifth Generation Computer Project",
+   "publisher": "IC² Institute, University of Texas at Austin",
+   "year": 1993,
+   "url": "https://repositories.lib.utexas.edu/server/api/core/bitstreams/59d2cad0-608d-4585-83f6-53d4d96a70e0/content",
+   "primary": false
+  },
+  "corroborating_source": {
+   "title": "Start of the 5th Generation Computer Project for Knowledge-Based Information Processing",
+   "publisher": "IPSJ Computer Museum",
+   "year": 2026,
+   "url": "https://museum.ipsj.or.jp/en/computer/other/0002.html",
+   "primary": false
+  },
+  "additional_sources": [
+   {
+    "title": "Dead End: The Fifth Generation Computer Project",
+    "publisher": "CompHist",
+    "year": 2026,
+    "url": "https://www.geschichte-der-informatik.de/articles/dead_end_the_fifth_generation_computer_project/",
+    "primary": false
+   }
+  ],
+  "caveats": "The verified spend is the yen figure above; larger dollar figures in retellings were pledges or exchange-rate conversions, not audited spend. The dollar conversion shown is the retrospective's own."
+ },
+ {
+  "id": "FACT-029",
+  "year": 1986,
+  "date": "9 October 1986",
+  "category": "maths-ai",
+  "title": "The 1986 paper that taught networks to learn from their mistakes",
+  "fact": "On 9 October 1986 Rumelhart, Hinton and Williams showed in Nature how to train networks with hidden layers by sending error signals backwards through them. The hidden units learned to represent useful features of the task on their own.",
+  "story": "Single-layer perceptrons had stalled because nobody could train hidden layers, a limit spelled out years earlier. The 1986 paper demonstrated the method on real tasks, including learning family-tree relationships and symmetries. Paul Werbos had described the same idea in his 1974 Harvard thesis, but it was the 1986 paper that made the method practical and visible.",
+  "credit": [
+   "David Rumelhart",
+   "Geoffrey Hinton",
+   "Ronald Williams"
+  ],
+  "organisation": "University of California, San Diego and Carnegie Mellon University",
+  "why_interesting": "Backpropagation answered the oldest objection to neural networks — how to train the layers in the middle — and remains the engine of deep learning.",
+  "banzai_line": "Send the blame backwards through the network and every layer learns exactly how much it messed up",
+  "numbers": [
+   {
+    "label": "Nature volume and pages",
+    "value": "323, pages 533–536",
+    "source_ref": "source"
+   },
+   {
+    "label": "year of Paul Werbos's Harvard thesis describing the same idea",
+    "value": "1974",
+    "source_ref": "corroborating_source"
+   },
+   {
+    "label": "year of Linnainmaa's reverse-mode differentiation work",
+    "value": "1970",
+    "source_ref": "corroborating_source"
+   }
+  ],
+  "source": {
+   "title": "Learning representations by back-propagating errors",
+   "publisher": "Nature",
+   "year": 1986,
+   "url": "https://www.nature.com/articles/323533a0",
+   "primary": true
+  },
+  "corroborating_source": {
+   "title": "Backpropagation (history)",
+   "publisher": "Bitware News",
+   "year": 2026,
+   "url": "https://news.bitwarelabs.com/posts/history-06-backpropagation/",
+   "primary": false
+  },
+  "caveats": "Backpropagation was not invented from nothing in 1986: Werbos described it in 1974 and reverse-mode differentiation goes back to Linnainmaa's 1970 work; the Nature paper's contribution was making it work convincingly for neural networks."
+ },
+ {
+  "id": "FACT-030",
+  "year": 1986,
+  "date": "1986",
+  "category": "people",
+  "title": "The phrase 'deep learning' was coined for something else entirely",
+  "fact": "In 1986 Rina Dechter used the phrase 'deep learning' in an AAAI paper — but she meant recording constraints during deep search through logic problems, not training neural networks. Her university believes it is the first use of the phrase in print.",
+  "story": "Dechter contrasted 'deep learning' with 'shallow learning' for systems that record what they discover while backtracking through a problem. Neural-network researchers later adopted the same words for many-layered networks, the meaning everyone now knows. Whether anyone used the phrase earlier in print is unproven, which is why this record says 'believed to be first'.",
+  "credit": [
+   "Rina Dechter"
+  ],
+  "organisation": "University of California, Los Angeles",
+  "why_interesting": "The name of the modern AI era began as a term about search depth, a reminder that famous labels often start life meaning something else.",
+  "banzai_line": "The famous name for modern AI started life meaning deeper search through logic puzzles not neural networks",
+  "numbers": [
+   {
+    "label": "AAAI-86 paper pages",
+    "value": "178–183",
+    "source_ref": "source"
+   }
+  ],
+  "source": {
+   "title": "Learning while searching in constraint-satisfaction problems",
+   "publisher": "AAAI-86",
+   "year": 1986,
+   "url": "http://www.aaai.org/Papers/AAAI/1986/AAAI86-029.pdf",
+   "primary": true
+  },
+  "corroborating_source": {
+   "title": "A trio of new distinguished professors in ICS",
+   "publisher": "University of California, Irvine",
+   "year": 2019,
+   "url": "https://ics.uci.edu/2019/08/30/a-trio-of-new-distinguished-professors-in-ics/",
+   "primary": false
+  },
+  "caveats": "Priority is labelled, not proven: the University of California, Irvine says Dechter is 'believed to be the first to introduce the phrase', and her meaning differed from today's."
+ },
+ {
+  "id": "FACT-031",
+  "year": 1988,
+  "date": "1988 (Mind Children)",
+  "category": "surprises",
+  "title": "Hard thinking is easy; easy moving is hard",
+  "fact": "Hans Moravec observed in 1988 that it is comparatively easy to give computers adult-level performance on intelligence tests or checkers, and difficult or impossible to give them the perception and mobility skills of a one-year-old.",
+  "credit": [
+   "Hans Moravec"
+  ],
+  "organisation": "Carnegie Mellon University",
+  "why_interesting": "It explains why AI beat chess champions decades before it could fold laundry.",
+  "banzai_line": "Chess fell decades before laundry folding. Moravec saw why: evolution made movement hard and reasoning cheap.",
+  "numbers": [
+   {
+    "label": "Observation published (Mind Children)",
+    "value": "1988",
+    "source_ref": "source"
+   }
+  ],
+  "source": {
+   "title": "Moravec's paradox",
+   "publisher": "Wikipedia (quoting Moravec, Mind Children, Harvard University Press, 1988)",
+   "year": 2026,
+   "url": "https://en.wikipedia.org/wiki/Moravec%27s_paradox",
+   "primary": false
+  },
+  "caveats": "Moravec's paradox is an observation, not a theorem — an empirical pattern about which tasks turned out hard, stated in a book rather than proved.",
+  "story": "Hans Moravec, a roboticist at Carnegie Mellon, noticed the pattern from the workshop floor: the tasks adults find intellectually hard — chess, checkers, intelligence tests — yielded to computers early, while the perception and mobility of a one-year-old resisted decades of effort. He set the observation down in his 1988 book Mind Children, explaining it by evolution: sensorimotor skills are ancient and deeply optimised, abstract reasoning is recent and comparatively shallow. The paradox still predicts where AI surprises us — fluent at examinations, clumsy at folding laundry."
+ },
+ {
+  "id": "FACT-032",
+  "year": 1992,
+  "date": "1992",
+  "category": "firsts",
+  "title": "Self-play reached pro level in 1992",
+  "fact": "Gerald Tesauro's TD-Gammon taught itself backgammon by self-play and in 1992 drew 19–19 across 38 games at a World Cup of Backgammon event — better than any earlier backgammon program.",
+  "credit": [
+   "Gerald Tesauro"
+  ],
+  "organisation": "IBM",
+  "why_interesting": "Self-play learning hit professional level decades before AlphaGo.",
+  "banzai_line": "It practised endlessly against itself and emerged a professional. Self-teaching worked long before it became fashionable.",
+  "numbers": [
+   {
+    "label": "World Cup of Backgammon event",
+    "value": "1992",
+    "source_ref": "source"
+   },
+   {
+    "label": "Score across the event",
+    "value": "19–19",
+    "source_ref": "source"
+   },
+   {
+    "label": "Games played",
+    "value": "38",
+    "source_ref": "source"
+   }
+  ],
+  "source": {
+   "title": "From checkers to chess: A brief history of IBM AI",
+   "publisher": "IBM",
+   "year": 2026,
+   "url": "https://www.ibm.com/new/product-blog/from-checkers-to-chess-a-brief-history-of-ibm-ai",
+   "primary": true
+  },
+  "story": "Gerald Tesauro at IBM trained TD-Gammon purely by self-play: the network played itself, adjusted its weights by temporal-difference learning, and improved without a human teacher. At a World Cup of Backgammon event in 1992 it drew 19–19 across 38 games against professional opposition — stronger than any backgammon program before it. Along the way it favoured strategies human experts had dismissed, which players then adopted. Self-play learning had reached professional level in a real game decades before it conquered Go."
+ },
+ {
+  "id": "FACT-033",
+  "year": 1994,
+  "date": "1994",
+  "category": "people",
+  "title": "Computing's top prize for expert knowledge",
+  "fact": "In 1994 Edward Feigenbaum shared the ACM Turing Award with Raj Reddy for pioneering large-scale artificial intelligence systems. The ACM citation credits his rule-based systems, including Heuristic DENDRAL, which identified chemical structures from mass spectra at a professional level of competence.",
+  "credit": [
+   "Edward A. Feigenbaum",
+   "Raj Reddy"
+  ],
+  "organisation": "Stanford University; Carnegie Mellon University (ACM)",
+  "why_interesting": "The award recognised a reversal of AI's founding assumption: intelligence comes from knowledge, not just reasoning machinery.",
+  "banzai_line": "Knowledge is the power, he argued, and built systems that proved it. Computing's highest honour eventually agreed with him.",
+  "story": "Feigenbaum began DENDRAL at Stanford with Joshua Lederberg in 1965, using chemists' own rules of thumb to prune molecule candidates to the handful a real spectrum allowed. His 1977 paper named the trade knowledge engineering and stated its creed: in the knowledge is the power. The 1994 award, shared with Reddy's speech-understanding work, marked applied AI's arrival as commercially significant technology.",
+  "numbers": [
+   {
+    "label": "Turing Award (shared with Raj Reddy)",
+    "value": "1994",
+    "source_ref": "source"
+   },
+   {
+    "label": "DENDRAL begun at Stanford with Joshua Lederberg",
+    "value": "1965",
+    "source_ref": "additional_sources[0]"
+   },
+   {
+    "label": "Paper naming knowledge engineering",
+    "value": "1977",
+    "source_ref": "additional_sources[0]"
+   }
+  ],
+  "source": {
+   "title": "Edward A Feigenbaum — ACM A.M. Turing Award",
+   "publisher": "ACM Awards",
+   "year": 1994,
+   "url": "https://awards.acm.org/award-recipients/feigenbaum_4167235",
+   "primary": true
+  },
+  "corroborating_source": {
+   "title": "Edward A Feigenbaum — A.M. Turing Award Laureate",
+   "publisher": "ACM A.M. Turing Award site",
+   "year": 2026,
+   "url": "https://amturing.acm.org/award_winners/feigenbaum_4167235.cfm?searchterm=business+intelligence+education",
+   "primary": true
+  },
+  "additional_sources": [
+   {
+    "title": "Edward Feigenbaum and the Expert System",
+    "publisher": "CompHist",
+    "year": 2026,
+    "url": "https://www.geschichte-der-informatik.de/articles/edward_feigenbaum_and_the_expert_system/",
+    "primary": false
+   }
+  ]
+ },
+ {
+  "id": "FACT-034",
+  "year": 1997,
+  "date": "3 May 1997 (Game 1, move 44)",
+  "category": "surprises",
+  "title": "Kasparov mistook a bug for genius",
+  "fact": "Deep Blue's most unsettling move of the 1997 rematch was a bug: on move 44 of Game 1 (3 May 1997) the program failed to select a move and fell back to an essentially random legal move, which Kasparov read as superior intelligence — though Kasparov won that game. The 1997 machine evaluated 200 million positions per second, after losing the 1996 match 4–2.",
+  "credit": [
+   "IBM Deep Blue team (Feng-hsiung Hsu, Murray Campbell, Joe Hoane; Joel Benjamin)"
+  ],
+  "organisation": "IBM",
+  "why_interesting": "The world's best player mistook a software fail-safe for deep insight.",
+  "banzai_line": "A fallback glitch played a random move, and the champion smelled genius. Machines bluff by accident too.",
+  "numbers": [
+   {
+    "label": "Rematch Game 1",
+    "value": "3 May 1997",
+    "source_ref": "source"
+   },
+   {
+    "label": "Move where the fail-safe fired",
+    "value": "44",
+    "source_ref": "source"
+   },
+   {
+    "label": "Positions evaluated per second (1997 machine)",
+    "value": "200 million",
+    "source_ref": "corroborating_source"
+   },
+   {
+    "label": "First match result (1996)",
+    "value": "4–2 to Kasparov",
+    "source_ref": "additional_sources[0]"
+   },
+   {
+    "label": "Campbell bug account reported by Nate Silver",
+    "value": "2012",
+    "source_ref": "source"
+   }
+  ],
+  "source": {
+   "title": "The Move That Wasn't Intelligence: Deep Blue's Accidental Genius",
+   "publisher": "CompHist",
+   "year": 2026,
+   "url": "https://www.geschichte-der-informatik.de/articles/fun_fact_deep_blue_bug/",
+   "primary": false
+  },
+  "corroborating_source": {
+   "title": "From checkers to chess: A brief history of IBM AI",
+   "publisher": "IBM",
+   "year": 2026,
+   "url": "https://www.ibm.com/new/product-blog/from-checkers-to-chess-a-brief-history-of-ibm-ai",
+   "primary": true
+  },
+  "additional_sources": [
+   {
+    "title": "Deep Blue (chess computer)",
+    "publisher": "Wikipedia",
+    "year": 2026,
+    "url": "https://en.wikipedia.org/wiki/Deep_Blue_%28chess_computer%29",
+    "primary": false
+   }
+  ],
+  "caveats": "The bug account comes from team member Murray Campbell, reported by Nate Silver in 2012; it is a participant's account, not independently verifiable from the match record. The bug was in Game 1 — Game 2's strong moves were genuine engine choices.",
+  "story": "Kasparov had beaten Deep Blue 4–2 in 1996, so IBM rebuilt it to evaluate 200 million positions a second for the 1997 rematch. On move 44 of Game 1, on 3 May 1997, the program failed to choose a move and its fail-safe played an essentially random legal one. Kasparov, who won that game, read the move as a sign of deep, almost human insight, and the suspicion shadowed the rest of the match, which he lost. Team member Murray Campbell later explained the bug — reported by Nate Silver in 2012 — and the most unsettling move of the match turned out to be an accident."
+ },
+ {
+  "id": "FACT-035",
+  "year": 1997,
+  "date": "15 November 1997",
+  "category": "maths-ai",
+  "title": "LSTM: the memory cell that stopped gradients vanishing",
+  "fact": "In 1997 Sepp Hochreiter and Jürgen Schmidhuber published Long Short-Term Memory, a network design that keeps error signals flowing unchanged through special memory cells. It could bridge time lags of more than 1,000 steps, where earlier recurrent networks forgot.",
+  "story": "Hochreiter's 1991 thesis had shown why gradients vanish or explode as they travel back through time, making long memories almost impossible to learn. LSTM's constant error carousels, protected by input and output gates, fixed the flow of error. The forget gate most people now picture was added later by Felix Gers and colleagues.",
+  "credit": [
+   "Sepp Hochreiter",
+   "Jürgen Schmidhuber"
+  ],
+  "organisation": "Technische Universität München and IDSIA",
+  "why_interesting": "LSTM gave networks a working long-term memory for sequences, powering speech recognition, translation and text generation for two decades.",
+  "banzai_line": "A little carousel of error kept flowing unchanged so the network could remember things from long ago",
+  "numbers": [
+   {
+    "label": "time lags LSTM could bridge",
+    "value": "more than 1,000 steps",
+    "source_ref": "source"
+   },
+   {
+    "label": "year of Hochreiter's thesis diagnosing the vanishing-gradient problem",
+    "value": "1991",
+    "source_ref": "source"
+   }
+  ],
+  "source": {
+   "title": "Long Short-Term Memory",
+   "publisher": "Neural Computation (MIT Press)",
+   "year": 1997,
+   "url": "https://doi.org/10.1162/neco.1997.9.8.1735",
+   "primary": true
+  },
+  "corroborating_source": {
+   "title": "Long short-term memory (PubMed record)",
+   "publisher": "PubMed",
+   "year": 1997,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/9377276/",
+   "primary": false
+  },
+  "caveats": "The original 1997 design had input and output gates but no forget gate; that arrived in later work."
+ },
+ {
+  "id": "FACT-036",
+  "year": 1998,
+  "date": "1998 (LeCun et al. paper)",
+  "category": "records",
+  "title": "60,000 digits that taught a generation",
+  "fact": "MNIST is a database of handwritten digits with 60,000 training examples and 10,000 test examples, each a 28×28 grayscale image across 10 digit classes. Assembled from NIST handwriting collections, it became the standard first benchmark for pattern recognition and machine learning.",
+  "credit": [
+   "Yann LeCun",
+   "Corinna Cortes",
+   "Christopher J. C. Burges"
+  ],
+  "organisation": "AT&T Labs / NIST source data",
+  "why_interesting": "Small enough to train on a laptop, real enough to rank algorithms — the hello-world of machine learning.",
+  "banzai_line": "Seventy thousand handwritten digits taught generations of students. Every beginner still meets this little dataset first.",
+  "story": "MNIST was built so researchers could test pattern-recognition methods with minimal preprocessing, remixing NIST collections so the test writers differ from the training writers. The 60,000 training patterns came from approximately 250 writers, split between Census Bureau employees and high-school students. Because the split is fixed and the task is clean, decades of methods from convolutional networks onward have reported their first numbers on it.",
+  "numbers": [
+   {
+    "label": "Training examples",
+    "value": "60,000",
+    "source_ref": "source"
+   },
+   {
+    "label": "Test examples",
+    "value": "10,000",
+    "source_ref": "source"
+   },
+   {
+    "label": "Total images",
+    "value": "70,000",
+    "source_ref": "corroborating_source"
+   },
+   {
+    "label": "Image size (grayscale)",
+    "value": "28×28",
+    "source_ref": "corroborating_source"
+   },
+   {
+    "label": "Digit classes",
+    "value": "10",
+    "source_ref": "corroborating_source"
+   },
+   {
+    "label": "LeCun et al. paper (Proceedings of the IEEE)",
+    "value": "1998",
+    "source_ref": "corroborating_source"
+   },
+   {
+    "label": "Writers behind the training set (approximately)",
+    "value": "250",
+    "source_ref": "additional_sources[0]"
+   }
+  ],
+  "source": {
+   "title": "MNIST Handwritten Digit Database (dataset card)",
+   "publisher": "Hugging Face (ylecun/mnist)",
+   "year": 2010,
+   "url": "https://huggingface.co/datasets/ylecun/mnist/blob/main/README.md",
+   "primary": false
+  },
+  "corroborating_source": {
+   "title": "MNIST Image Classification Dataset",
+   "publisher": "Ultralytics Docs",
+   "year": 2026,
+   "url": "https://docs.ultralytics.com/datasets/classify/mnist",
+   "primary": false
+  },
+  "additional_sources": [
+   {
+    "title": "The MNIST Database of Handwritten Digits (LeCun database page text)",
+    "publisher": "Yann LeCun (page text via GitHub copy)",
+    "year": 2026,
+    "url": "https://github.com/clustersdata/hack-university-machine-learning/raw/c5cd5cac321cb70dca2c50a936c4ced1efc72870/huml%2Fday10%2FRandomForestPres%2FData%2FDigits%2FCharacterDocs.pdf",
+    "primary": true
+   }
+  ],
+  "caveats": "The year is the 1998 LeCun et al. paper that established MNIST as the benchmark; the database page and its 60,000/10,000 split were maintained and cited from the page thereafter."
+ },
+ {
+  "id": "FACT-037",
+  "year": 1998,
+  "date": "1990s (LeNet-5 paper 1998)",
+  "category": "people",
+  "title": "Neural nets read America's cheques in the 1990s",
+  "fact": "Yann LeCun's convolutional networks were reading real bank cheques in the 1990s, licensed to providers such as National Cash Register; LeCun suggests the system at one point read more than 10% of all cheques written in the US. He shared the 2018 Turing Award with Geoffrey Hinton and Yoshua Bengio.",
+  "credit": [
+   "Yann LeCun",
+   "Yoshua Bengio",
+   "Léon Bottou",
+   "Patrick Haffner"
+  ],
+  "organisation": "AT&T Bell Labs / NCR",
+  "why_interesting": "Neural networks quietly did a tenth of America's cheque-reading during the AI winter.",
+  "banzai_line": "While the field froze, his networks quietly read bank cheques by the million. Winter outside, work inside.",
+  "numbers": [
+   {
+    "label": "Decade of the cheque-reading system (LeNet-5 paper 1998)",
+    "value": "1990s",
+    "source_ref": "source"
+   },
+   {
+    "label": "Share of US cheques read at peak (LeCun's estimate)",
+    "value": "more than 10%",
+    "source_ref": "source"
+   },
+   {
+    "label": "Turing Award shared with Hinton and Bengio",
+    "value": "2018",
+    "source_ref": "source"
+   }
+  ],
+  "source": {
+   "title": "Yann LeCun — A.M. Turing Award Laureate",
+   "publisher": "ACM A.M. Turing Award site",
+   "year": 2026,
+   "url": "https://amturing.acm.org/award_winners/lecun_6017366.cfm",
+   "primary": true
+  },
+  "caveats": "The 10% figure is LeCun's own suggestion, reported by the ACM; it is an estimate, not an audited statistic.",
+  "story": "During the AI winter, Yann LeCun's convolutional networks at Bell Labs were doing unglamorous, valuable work: reading handwritten digits on bank cheques. Licensed to providers such as NCR, the system at its peak read, by LeCun's estimate, more than 10% of all cheques written in the US. His late-1990s paper on the system documented the convolutional approach that later, scaled up, powered the deep-learning revolution. In 2018 LeCun shared the Turing Award with Geoffrey Hinton and Yoshua Bengio."
+ },
+ {
+  "id": "FACT-038",
+  "year": 2007,
+  "date": "1994 (Man-Machine World Champion); 19 July 2007 (solved)",
+  "category": "maths-ai",
+  "title": "Checkers: champion, then solved",
+  "fact": "Jonathan Schaeffer's Chinook became Man-Machine World Champion in 1994 when Marion Tinsley withdrew through illness after six drawn games. In 2007 Schaeffer's team proved checkers is a draw with perfect play, evaluating only 10^14 of its 5×10^20 possible positions.",
+  "credit": [
+   "Jonathan Schaeffer and team"
+  ],
+  "organisation": "University of Alberta",
+  "why_interesting": "A game went from unbeaten champion to mathematically solved.",
+  "banzai_line": "First it took the crown, then it proved the whole game is a draw. Checkers is finished mathematics now.",
+  "numbers": [
+   {
+    "label": "Man-Machine World Champion title",
+    "value": "1994",
+    "source_ref": "corroborating_source"
+   },
+   {
+    "label": "Checkers solved (Science)",
+    "value": "2007",
+    "source_ref": "source"
+   },
+   {
+    "label": "Positions evaluated",
+    "value": "10^14",
+    "source_ref": "corroborating_source"
+   },
+   {
+    "label": "Possible positions in checkers",
+    "value": "5×10^20",
+    "source_ref": "corroborating_source"
+   },
+   {
+    "label": "Chinook's match loss to Tinsley",
+    "value": "1992",
+    "source_ref": "corroborating_source"
+   }
+  ],
+  "source": {
+   "title": "Checkers is solved",
+   "publisher": "Science (PubMed record)",
+   "year": 2007,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/17641166/",
+   "primary": true
+  },
+  "corroborating_source": {
+   "title": "Checkers, Solved!",
+   "publisher": "IEEE Spectrum",
+   "year": 2007,
+   "url": "https://spectrum.ieee.org/checkers-solved",
+   "primary": false
+  },
+  "caveats": "Chinook never beat Tinsley in a match — it lost in 1992 and took the 1994 title on his withdrawal. 'First program to win a world championship' holds in the Man-Machine World Champion sense.",
+  "story": "Jonathan Schaeffer's Chinook lost its 1992 match to world champion Marion Tinsley, then took the Man-Machine World Champion title in 1994 when Tinsley withdrew through illness after six drawn games. Schaeffer's team then spent years computing the game's full solution: in 2007 they proved checkers is a draw with perfect play, evaluating 10^14 of its 5×10^20 possible positions. Checkers became the most complex game ever solved — not beaten, but finished: with perfect play from both sides, nobody can win."
+ },
+ {
+  "id": "FACT-039",
+  "year": 2009,
+  "date": "September 2009",
+  "category": "records",
+  "title": "The $1,000,000 prize decided by 20 minutes",
+  "fact": "Netflix offered $1,000,000 for a 10.06% improvement in predicting film ratings. In 2009 the BellKor's Pragmatic Chaos team won after tying with a rival team on the test set — and submitting its entry 20 minutes earlier.",
+  "story": "The contest dataset held about 100 million ratings, and thousands of teams chased the target for years. The winning test score was 0.8567 against the old Cinematch system's 0.9525. Netflix never put the full winning blend into production, saying the extra accuracy was not worth the engineering cost.",
+  "credit": [
+   "BellKor's Pragmatic Chaos (team)"
+  ],
+  "organisation": "Netflix (prize sponsor)",
+  "why_interesting": "The prize turned recommendation into a public sport and showed how far statistical learning could push prediction, years before streaming dominated television.",
+  "banzai_line": "Two teams tied on accuracy and the million went to whoever pressed submit twenty minutes earlier that day",
+  "numbers": [
+   {
+    "label": "prize offered",
+    "value": "$1,000,000",
+    "source_ref": "source"
+   },
+   {
+    "label": "improvement over Cinematch required and achieved",
+    "value": "10.06%",
+    "source_ref": "corroborating_source"
+   },
+   {
+    "label": "margin over the tied rival team",
+    "value": "20 minutes",
+    "source_ref": "source"
+   },
+   {
+    "label": "ratings in the contest dataset",
+    "value": "about 100 million",
+    "source_ref": "corroborating_source"
+   },
+   {
+    "label": "winning test RMSE against Cinematch",
+    "value": "0.8567 against 0.9525",
+    "source_ref": "corroborating_source"
+   }
+  ],
+  "source": {
+   "title": "Photo finish for the $1m movie prediction prize",
+   "publisher": "New Scientist",
+   "year": 2009,
+   "url": "https://www.newscientist.com/article/1940548-photo-finish-for-the-1m-movie-prediction-prize/",
+   "primary": false
+  },
+  "corroborating_source": {
+   "title": "Netflix Prize",
+   "publisher": "Wikipedia",
+   "year": 2026,
+   "url": "https://en.wikipedia.org/wiki/Netflix_Prize",
+   "primary": false
+  },
+  "caveats": "Accounts differ slightly on the exact margin; this record uses the figure reported at the time."
+ },
+ {
+  "id": "FACT-040",
+  "year": 2011,
+  "date": "February 2011 (aired 14–16 February 2011)",
+  "category": "surprises",
+  "title": "The quiz machine that answered 'Toronto'",
+  "fact": "IBM's Watson beat Jeopardy! champions Ken Jennings and Brad Rutter in February 2011 with $77,147 to $24,000 and $21,600, running on 90 servers with 2,880 processor cores. Yet in Final Jeopardy! under 'US Cities' it answered 'What is Toronto?????' — correct answer Chicago — its five question marks flagging low confidence.",
+  "credit": [
+   "IBM Watson team led by David Ferrucci"
+  ],
+  "organisation": "IBM",
+  "why_interesting": "A room-sized quiz machine won decisively while making a famously alien mistake.",
+  "banzai_line": "It crushed two champions, then confidently named a Canadian city in America. Brilliant and alien at once.",
+  "numbers": [
+   {
+    "label": "Watson's winnings",
+    "value": "$77,147",
+    "source_ref": "source"
+   },
+   {
+    "label": "Ken Jennings's winnings",
+    "value": "$24,000",
+    "source_ref": "source"
+   },
+   {
+    "label": "Brad Rutter's winnings",
+    "value": "$21,600",
+    "source_ref": "source"
+   },
+   {
+    "label": "Servers",
+    "value": "90",
+    "source_ref": "corroborating_source"
+   },
+   {
+    "label": "Processor cores (IBM's figure)",
+    "value": "2,880",
+    "source_ref": "corroborating_source"
+   }
+  ],
+  "source": {
+   "title": "Watson, Jeopardy! champion",
+   "publisher": "IBM",
+   "year": 2026,
+   "url": "https://www.ibm.com/history/watson-jeopardy",
+   "primary": true
+  },
+  "corroborating_source": {
+   "title": "From checkers to chess: A brief history of IBM AI",
+   "publisher": "IBM",
+   "year": 2026,
+   "url": "https://www.ibm.com/new/product-blog/from-checkers-to-chess-a-brief-history-of-ibm-ai",
+   "primary": true
+  },
+  "caveats": "IBM's core figure counts processor threads across its servers; technical descriptions break the total down by cores and threads per server.",
+  "story": "Watson was built to answer Jeopardy! clues — puns, wordplay and all — by searching vast text collections and ranking candidate answers by confidence. In February 2011 it beat Ken Jennings and Brad Rutter with $77,147 to their $24,000 and $21,600, running on 90 servers with 2,880 processor cores. Yet its Final Jeopardy! answer under 'US Cities' was 'Toronto' — five question marks betraying low confidence — where Chicago was correct. Jennings, beaten, scribbled a postscript welcoming 'our new computer overlords'."
+ },
+ {
+  "id": "FACT-041",
+  "year": 2012,
+  "date": "2012 (ILSVRC-2012; NeurIPS, December 2012)",
+  "category": "people",
+  "title": "AlexNet was split across two gaming cards",
+  "fact": "AlexNet was too big for one graphics card: Alex Krizhevsky split the network across two Nvidia GTX 580 gaming GPUs with 3GB of memory each, trained for five to six days, and won ImageNet 2012 with a top-5 error of 15.3% against 26.2% for the second-best entry.",
+  "credit": [
+   "Alex Krizhevsky",
+   "Ilya Sutskever",
+   "Geoffrey Hinton"
+  ],
+  "organisation": "University of Toronto",
+  "why_interesting": "A hardware limit — one card's memory — literally shaped the architecture that changed AI.",
+  "banzai_line": "The network outgrew one graphics card, so it lived on two gaming cards. Hardware shaped history.",
+  "numbers": [
+   {
+    "label": "GPU model (two cards)",
+    "value": "GTX 580",
+    "source_ref": "corroborating_source"
+   },
+   {
+    "label": "Memory per card",
+    "value": "3GB",
+    "source_ref": "corroborating_source"
+   },
+   {
+    "label": "Top-5 test error, ILSVRC-2012",
+    "value": "15.3%",
+    "source_ref": "source"
+   },
+   {
+    "label": "Second-best entry's top-5 error",
+    "value": "26.2%",
+    "source_ref": "source"
+   }
+  ],
+  "source": {
+   "title": "ImageNet Classification with Deep Convolutional Neural Networks",
+   "publisher": "NeurIPS 2012 Proceedings",
+   "year": 2012,
+   "url": "https://proceedings.neurips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html",
+   "primary": true
+  },
+  "corroborating_source": {
+   "title": "ImageNet Classification with Deep Convolutional Neural Networks (paper summary)",
+   "publisher": "Computer Vision Online",
+   "year": 2026,
+   "url": "https://computervisiononline.com/explains/alexnet-paper/",
+   "primary": false
+  },
+  "story": "AlexNet's design was dictated by hardware: the network was too large for the 3GB memory of one Nvidia GTX 580 gaming card, so Krizhevsky split it across two, with the halves communicating only at certain layers. Trained for five to six days, it won the 2012 ImageNet competition with a top-5 error of 15.3%, against 26.2% for the second-best entry — a margin that ended the argument about deep learning. Within a few years, nearly every vision system had adopted its recipe. A memory limit on a gaming card had, quite literally, shaped the architecture that changed AI."
+ },
+ {
+  "id": "FACT-042",
+  "year": 2012,
+  "date": "2012 (arXiv 3 July 2012; full paper 2014)",
+  "category": "people",
+  "title": "Dropout came from a bank queue",
+  "fact": "Geoffrey Hinton got the idea for dropout — randomly switching off neurons during training — partly at his bank, where the tellers kept changing. He figured rotation must stop employees cooperating to defraud the bank, so randomly removing neurons would stop them 'conspiring' and overfitting.",
+  "credit": [
+   "Geoffrey Hinton",
+   "Nitish Srivastava",
+   "Alex Krizhevsky",
+   "Ilya Sutskever",
+   "Ruslan Salakhutdinov"
+  ],
+  "organisation": "University of Toronto",
+  "why_interesting": "One of deep learning's standard tricks came from watching bank staff rotate.",
+  "banzai_line": "Rotating bank tellers stop conspiracies; rotating neurons stop overfitting. Hinton connected the dots in a queue.",
+  "numbers": [
+   {
+    "label": "Dropout paper posted (arXiv)",
+    "value": "2012",
+    "source_ref": "source"
+   }
+  ],
+  "source": {
+   "title": "Geoffrey Hinton's Reddit account: dropout, Boltzmann machines and carpentry",
+   "publisher": "Autumn (reproduces Hinton's own Reddit AMA answer)",
+   "year": 2026,
+   "url": "https://www.autumn.ai/resources/scientists-on-reddit/geoffrey-hinton",
+   "primary": true
+  },
+  "story": "Hinton traced the idea to his bank, where the tellers kept changing: he reasoned that rotation must stop employees cooperating to defraud the bank, and that randomly switching off neurons during training would likewise stop them 'conspiring' to overfit. The 2012 paper with Srivastava and colleagues turned that hunch into dropout, now a standard ingredient of deep networks. It is a neat case of an everyday observation becoming a mathematical technique — the neurons, like the tellers, must each learn to do the job without relying on the others."
+ },
+ {
+  "id": "FACT-043",
+  "year": 2013,
+  "date": "16 January 2013",
+  "category": "maths-ai",
+  "title": "word2vec: king minus man plus woman lands near queen",
+  "fact": "In January 2013 Mikolov and colleagues released word2vec, which turned words into number lists learned from text. It trained on 1.6 billion words in under 1 day, and the arithmetic king − man + woman landed closest to queen.",
+  "story": "The team tested the vectors on 19,544 analogy questions, split between 8,869 semantic and 10,675 syntactic pairs. The famous king–queen example was itself cited from earlier neural-network work; word2vec's contribution was making high-quality vectors fast and cheap to train. Embeddings became a standard building block of language AI.",
+  "credit": [
+   "Tomas Mikolov",
+   "Kai Chen",
+   "Greg Corrado",
+   "Jeffrey Dean"
+  ],
+  "organisation": "Google",
+  "why_interesting": "Word embeddings showed that meaning has geometry — relationships between words became directions you could add and subtract.",
+  "banzai_line": "Turn words into numbers and suddenly king minus man plus woman lands right next to queen",
+  "numbers": [
+   {
+    "label": "word2vec training text",
+    "value": "1.6 billion words",
+    "source_ref": "source"
+   },
+   {
+    "label": "word2vec training time for high-quality vectors",
+    "value": "under 1 day",
+    "source_ref": "source"
+   },
+   {
+    "label": "word2vec analogy test questions",
+    "value": "19,544",
+    "source_ref": "source"
+   },
+   {
+    "label": "semantic and syntactic questions in that test",
+    "value": "8,869 semantic and 10,675 syntactic",
+    "source_ref": "source"
+   }
+  ],
+  "source": {
+   "title": "Efficient Estimation of Word Representations in Vector Space",
+   "publisher": "arXiv",
+   "year": 2013,
+   "url": "https://doi.org/10.48550/arXiv.1301.3781",
+   "primary": true
+  },
+  "corroborating_source": {
+   "title": "Paper of the Day: word2vec",
+   "publisher": "The Nightly Build (analysis)",
+   "year": 2026,
+   "url": "https://ryansaxe.github.io/the-nightly-build/library/paper-of-the-day/word2vec.html",
+   "primary": false
+  },
+  "caveats": "Analogy scores exclude the question words themselves, which flatters the arithmetic; the king–queen example predates word2vec and is cited in the paper from earlier work."
+ },
+ {
+  "id": "FACT-044",
+  "year": 2014,
+  "date": "1998 (proof announced); 10 August 2014 (formal proof completed)",
+  "category": "maths-ai",
+  "title": "99% certain wasn't certain enough",
+  "fact": "Thomas Hales proved Kepler's 1611 sphere-packing conjecture in 1998, but the 12 Annals referees could only say they were '99% certain' after four years. Hales then spent 11 years on the Flyspeck project, completing a fully machine-checked formal proof on 10 August 2014.",
+  "credit": [
+   "Thomas Hales",
+   "Samuel Ferguson",
+   "the Flyspeck team"
+  ],
+  "organisation": "University of Pittsburgh / Carnegie Mellon University",
+  "why_interesting": "A proof humans could not fully verify was re-proved so a kernel could check every step.",
+  "banzai_line": "Referees reached ninety-nine percent certainty and stalled there. A machine-checked rewrite then finished the job properly.",
+  "numbers": [
+   {
+    "label": "Kepler's conjecture posed",
+    "value": "1611",
+    "source_ref": "source"
+   },
+   {
+    "label": "Hales's proof announced",
+    "value": "1998",
+    "source_ref": "source"
+   },
+   {
+    "label": "Annals referees on the panel",
+    "value": "12",
+    "source_ref": "source"
+   },
+   {
+    "label": "Referees' stated certainty",
+    "value": "99%",
+    "source_ref": "source"
+   },
+   {
+    "label": "Flyspeck project duration",
+    "value": "11 years",
+    "source_ref": "source"
+   },
+   {
+    "label": "Formal proof completed",
+    "value": "10 August 2014",
+    "source_ref": "source"
+   }
+  ],
+  "source": {
+   "title": "Review of Hales, Dense Sphere Packings: A Blueprint for Formal Proofs",
+   "publisher": "Carnegie Mellon University (Jeremy Avigad)",
+   "year": 2026,
+   "url": "http://www.contrib.andrew.cmu.edu/~avigad/Reviews/hales.pdf",
+   "primary": false
+  },
+  "story": "Kepler posed the sphere-packing problem in 1611: what is the densest way to stack equal spheres? Thomas Hales announced a proof in 1998, but the 12 referees for the Annals of Mathematics, after years of work, could only report themselves '99% certain' — the proof's computer case-checks were beyond full human survey. Hales responded by spending 11 years on Flyspeck, a complete formal rewrite, finished on 10 August 2014, in which a proof kernel checks every step. A theorem humans could not quite verify became one a machine verifies completely."
+ },
+ {
+  "id": "FACT-045",
+  "year": 2014,
+  "date": "2014",
+  "category": "people",
+  "title": "GANs were invented in a bar argument, then coded the same night",
+  "fact": "In 2014 Ian Goodfellow introduced generative adversarial networks: one network forges data while a second tries to spot the fakes, and both improve through the contest. The idea came during a bar argument in Montreal on 26 May 2014.",
+  "story": "Goodfellow was at a friend's going-away party when he argued that a discriminator network could train a generator, instead of the clumsy approximations then in use. He went home, coded the first GAN that night, and had it producing handwritten-digit images within about 1 hour. The paper appeared at the NeurIPS conference later that year.",
+  "credit": [
+   "Ian Goodfellow"
+  ],
+  "organisation": "Université de Montréal",
+  "why_interesting": "GANs taught machines to generate rather than merely classify, starting the era of synthetic faces, voices and images.",
+  "banzai_line": "Two networks fight one forging pictures one spotting fakes and both get better because of the fight",
+  "numbers": [
+   {
+    "label": "date of the Montreal going-away party where the idea was argued",
+    "value": "26 May 2014",
+    "source_ref": "corroborating_source"
+   },
+   {
+    "label": "time to first generated digit images",
+    "value": "about 1 hour",
+    "source_ref": "corroborating_source"
+   }
+  ],
+  "source": {
+   "title": "Generative Adversarial Nets",
+   "publisher": "NeurIPS 2014",
+   "year": 2014,
+   "url": "https://papers.neurips.cc/paper_files/paper/2014/hash/f033ed80deb0234979a61f95710dbe25-Abstract.html",
+   "primary": true
+  },
+  "corroborating_source": {
+   "title": "Ian Goodfellow: a man, a plan, a GAN",
+   "publisher": "DeepLearning.AI (The Batch)",
+   "year": 2026,
+   "url": "https://www.deeplearning.ai/the-batch/ian-goodfellow-a-man-a-plan-a-gan",
+   "primary": false
+  },
+  "additional_sources": [
+   {
+    "title": "Ian Goodfellow on inventing GANs",
+    "publisher": "Le Random (interview)",
+    "year": 2026,
+    "url": "https://www.lerandom.art/editorial/ian-goodfellow-on-inventing-gans",
+    "primary": false
+   }
+  ],
+  "caveats": "The bar story comes from Goodfellow's own interviews; the method itself is documented in the 2014 NeurIPS paper."
+ },
+ {
+  "id": "FACT-046",
+  "year": 2014,
+  "date": "7 June 2014",
+  "category": "surprises",
+  "title": "The Turing test 'pass' that wasn't",
+  "fact": "On 7 June 2014 the chatbot Eugene Goostman, posing as a 13-year-old Ukrainian boy, convinced 33% of 30 judges in five-minute chats that it was human, and the organisers declared the Turing test passed. Experts rejected the claim: the 30% figure was Turing's forecast for the year 2000, never a pass boundary he set, and the teenage persona excused the bot's errors.",
+  "credit": [
+   "Vladimir Veselov",
+   "Eugene Demchenko",
+   "Kevin Warwick (event organiser)",
+   "Murray Shanahan (critic)"
+  ],
+  "organisation": "University of Reading (event); Imperial College London (critique)",
+  "why_interesting": "The clearest case of a 'passed the Turing test' headline collapsing under scrutiny.",
+  "banzai_line": "A pretend teenager fooled a third of the judges. Experts called it a parlour trick, not a pass.",
+  "numbers": [
+   {
+    "label": "Event date",
+    "value": "7 June 2014",
+    "source_ref": "source"
+   },
+   {
+    "label": "Persona's age",
+    "value": "13",
+    "source_ref": "source"
+   },
+   {
+    "label": "Judges convinced",
+    "value": "33% of 30",
+    "source_ref": "source"
+   },
+   {
+    "label": "Turing's forecast figure (for the year 2000)",
+    "value": "30%",
+    "source_ref": "corroborating_source"
+   }
+  ],
+  "source": {
+   "title": "Turing Test success marks milestone in computing history",
+   "publisher": "University of Reading",
+   "year": 2014,
+   "url": "https://archive.reading.ac.uk/news-events/2014/June/pr583836.html",
+   "primary": true
+  },
+  "corroborating_source": {
+   "title": "DoC Professor disputes whether computer 'Eugene Goostman' passed Turing Test",
+   "publisher": "Imperial College London",
+   "year": 2014,
+   "url": "https://www.imperial.ac.uk/news/151129/doc-professor-disputes-whether-computer-eugene/",
+   "primary": false
+  },
+  "story": "Eugene Goostman posed as a 13-year-old Ukrainian boy, a persona whose age and second language excused its errors and evasions. On 7 June 2014 it convinced 33% of 30 judges in five-minute text chats that it was human, and the organisers declared the Turing test passed. Experts objected that the 30% figure was Turing's forecast for machines by the century's end, never a pass mark he set — and that five minutes with a supposed teenager is a parlour trick, not a test of thought. The episode remains the standard cautionary tale about 'Turing test passed' headlines."
+ },
+ {
+  "id": "FACT-047",
+  "year": 2015,
+  "date": "2015 (figures as of August 2014)",
+  "category": "records",
+  "title": "The dataset that fed deep learning",
+  "fact": "By August 2014 the ImageNet database held 14,197,122 annotated images across 21,841 WordNet synsets, averaging about 650 manually verified images per synset. That scale — millions of human-labelled photographs — is what made the deep-learning era trainable.",
+  "credit": [
+   "Olga Russakovsky",
+   "Jia Deng",
+   "Li Fei-Fei and the ImageNet team"
+  ],
+  "organisation": "Stanford / Princeton (ImageNet team)",
+  "why_interesting": "Scale, not a cleverer algorithm, unlocked modern computer vision.",
+  "banzai_line": "Millions of photographs, labelled by hand, category by category. That mountain of labels taught machines to see.",
+  "numbers": [
+   {
+    "label": "Snapshot date for the figures",
+    "value": "August 2014",
+    "source_ref": "source"
+   },
+   {
+    "label": "Annotated images",
+    "value": "14,197,122",
+    "source_ref": "source"
+   },
+   {
+    "label": "WordNet synsets populated",
+    "value": "21,841",
+    "source_ref": "source"
+   },
+   {
+    "label": "Manually verified images per synset (average)",
+    "value": "650",
+    "source_ref": "source"
+   }
+  ],
+  "source": {
+   "title": "ImageNet Large Scale Visual Recognition Challenge",
+   "publisher": "arXiv / International Journal of Computer Vision",
+   "year": 2015,
+   "url": "https://arxiv.org/pdf/1409.0575",
+   "primary": true
+  },
+  "caveats": "The fourteen-million figure is the mature database's snapshot from the challenge paper, not the smaller original database.",
+  "story": "Li Fei-Fei's team bet that vision needed data at a scale nobody had attempted: by August 2014 ImageNet held 14,197,122 annotated images across 21,841 categories, averaging about 650 manually verified images each — labelled by crowds of human annotators. The annual challenge built on it became deep learning's proving ground, and the dataset's scale is what let large networks train at all. The lesson outlasted the benchmark: in modern AI, data turned out to be as decisive as algorithms."
+ },
+ {
+  "id": "FACT-048",
+  "year": 2015,
+  "date": "2015",
+  "category": "records",
+  "title": "The year a machine out-saw the human line",
+  "fact": "ImageNet's famous human error rate of 5.1% came from one trained annotator labelling 1,500 test images; a second annotator scored 12.0%. In 2015 a ResNet ensemble reached 3.57% top-5 error and won ILSVRC 2015, passing that 5.1% line on this benchmark.",
+  "credit": [
+   "Kaiming He",
+   "Xiangyu Zhang",
+   "Shaoqing Ren",
+   "Jian Sun",
+   "Olga Russakovsky (human baseline)"
+  ],
+  "organisation": "Microsoft Research",
+  "why_interesting": "2015 is when a machine first beat the measured human line at recognising 1,000 kinds of objects — with the caveat built into the number.",
+  "banzai_line": "One careful human set the line; a residual network crossed it. Vision changed hands that year.",
+  "numbers": [
+   {
+    "label": "Human error estimate (first annotator)",
+    "value": "5.1%",
+    "source_ref": "corroborating_source"
+   },
+   {
+    "label": "Test images labelled for the estimate",
+    "value": "1,500",
+    "source_ref": "corroborating_source"
+   },
+   {
+    "label": "Second annotator's error",
+    "value": "12.0%",
+    "source_ref": "corroborating_source"
+   },
+   {
+    "label": "ResNet ensemble top-5 error",
+    "value": "3.57%",
+    "source_ref": "source"
+   },
+   {
+    "label": "ILSVRC object categories",
+    "value": "1,000",
+    "source_ref": "corroborating_source"
+   }
+  ],
+  "source": {
+   "title": "Deep Residual Learning for Image Recognition",
+   "publisher": "Microsoft Research",
+   "year": 2015,
+   "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2021/07/Deep-Residual-Learning-for-Image-Recognition.pdf",
+   "primary": true
+  },
+  "corroborating_source": {
+   "title": "ImageNet Large Scale Visual Recognition Challenge",
+   "publisher": "arXiv / International Journal of Computer Vision",
+   "year": 2015,
+   "url": "https://arxiv.org/pdf/1409.0575",
+   "primary": true
+  },
+  "caveats": "The human figure is one expert annotator's score on this benchmark, not a universal measure of human vision — the second annotator scored 12.0%.",
+  "story": "The famous human figure came from one trained annotator labelling 1,500 test images and scoring 5.1% error; a second annotator scored 12.0%, a reminder that 'human performance' is itself a measurement with spread. In 2015 Microsoft's ResNet ensemble reached 3.57% top-5 error across the 1,000 ImageNet categories and won the competition, passing the 5.1% line. Headlines declared machines better than humans at seeing; the honest version is narrower — better than one expert, on one benchmark, at naming a thousand kinds of object."
+ },
+ {
+  "id": "FACT-049",
+  "year": 2016,
+  "date": "3 May 2016 (submitted)",
+  "category": "maths-ai",
+  "title": "A 200-terabyte proof",
+  "fact": "The Boolean Pythagorean triples problem — colour whole numbers red or blue so no Pythagorean triple is all one colour — was solved in 2016: possible up to 7,824, impossible at 7,825. The verified proof file was almost 200 terabytes, then the largest maths proof ever.",
+  "credit": [
+   "Marijn J. H. Heule",
+   "Oliver Kullmann",
+   "Victor W. Marek"
+  ],
+  "organisation": "University of Texas at Austin et al.",
+  "why_interesting": "The answer is one number — but the proof is too big to read, only to check.",
+  "banzai_line": "The answer fits in one small number; the proof fills a data centre. Checking replaced reading.",
+  "numbers": [
+   {
+    "label": "Solved (submitted)",
+    "value": "2016",
+    "source_ref": "source"
+   },
+   {
+    "label": "Largest colourable range",
+    "value": "7,824",
+    "source_ref": "source"
+   },
+   {
+    "label": "First impossible value",
+    "value": "7,825",
+    "source_ref": "source"
+   },
+   {
+    "label": "Proof file size",
+    "value": "almost 200 terabytes",
+    "source_ref": "source"
+   }
+  ],
+  "source": {
+   "title": "Solving and Verifying the boolean Pythagorean Triples problem via Cube-and-Conquer",
+   "publisher": "arXiv",
+   "year": 2016,
+   "url": "https://arxiv.org/abs/1605.00723",
+   "primary": true
+  },
+  "story": "The question: can whole numbers be coloured red or blue so that no Pythagorean triple is all one colour? Heule, Kullmann and Marek settled it in 2016 with a cube-and-conquer search: colourings exist up to 7,824 and fail at 7,825. The proof certificate ran to almost 200 terabytes — at the time the largest mathematical proof ever produced, verifiable by a checker program but far beyond human reading. The answer fits in one number; the evidence fills a data centre."
+ },
+ {
+  "id": "FACT-050",
+  "year": 2016,
+  "date": "20 April 2016",
+  "category": "records",
+  "title": "More Go positions than atoms",
+  "fact": "A 19×19 Go board has about 10^170 legal positions, while the observable universe contains about 10^80 atoms — legal Go positions outnumber atoms by a factor of about 10^90. The accurate claim is about positions, not possible games, which are far more numerous still.",
+  "credit": [
+   "Peter Norvig (analysis)"
+  ],
+  "organisation": "Independent analysis (discussing Demis Hassabis's remark)",
+  "why_interesting": "Brute force was never an option; the board outnumbers the universe.",
+  "banzai_line": "Count every legal Go position and you outnumber the atoms in the universe. Search alone never stood a chance.",
+  "numbers": [
+   {
+    "label": "Board size",
+    "value": "19×19",
+    "source_ref": "source"
+   },
+   {
+    "label": "Legal Go positions (about)",
+    "value": "10^170",
+    "source_ref": "source"
+   },
+   {
+    "label": "Atoms in the observable universe (about)",
+    "value": "10^80",
+    "source_ref": "source"
+   },
+   {
+    "label": "Positions-to-atoms ratio (about)",
+    "value": "10^90",
+    "source_ref": "source"
+   }
+  ],
+  "source": {
+   "title": "On the (Small) Number of Atoms in the Universe",
+   "publisher": "Peter Norvig",
+   "year": 2016,
+   "url": "https://www.norvig.com/atoms.html?ref=hackernoon.com",
+   "primary": false
+  },
+  "caveats": "Both figures are order-of-magnitude estimates; the comparison is positions versus atoms, not games versus atoms.",
+  "story": "The popular version of this claim — 'more Go games than atoms' — mixes up games with positions. The accurate comparison, set out by Peter Norvig in 2016, counts legal positions on a 19×19 board: about 10^170, against about 10^80 atoms in the observable universe, a ratio of about 10^90. Possible games are far more numerous still. The point stands either way: Go's state space dwarfs physical scale, which is why search alone could never master it and learning had to."
+ },
+ {
+  "id": "FACT-051",
+  "year": 2016,
+  "date": "10 March 2016 (Move 37)",
+  "category": "surprises",
+  "title": "Two one-in-ten-thousand moves, one match",
+  "fact": "Go averages about 250 legal moves per position over about 150 moves, against about 35 over about 80 in chess. In Game 2 on 10 March 2016 AlphaGo played Move 37, a fifth-line shoulder hit DeepMind puts at a 1-in-10,000 chance for a human; Lee Sedol answered in Game 4 with Move 78, also rated 1 in 10,000.",
+  "credit": [
+   "Google DeepMind AlphaGo team",
+   "Lee Sedol"
+  ],
+  "organisation": "Google DeepMind",
+  "why_interesting": "Machine and human each produced a one-in-ten-thousand creative move in the same match.",
+  "banzai_line": "The machine played a move humans almost never play. Then the human answered with one just as rare.",
+  "numbers": [
+   {
+    "label": "Go branching factor (legal moves per position)",
+    "value": "250",
+    "source_ref": "corroborating_source"
+   },
+   {
+    "label": "Typical Go game length (moves)",
+    "value": "150",
+    "source_ref": "corroborating_source"
+   },
+   {
+    "label": "Chess branching factor",
+    "value": "35",
+    "source_ref": "corroborating_source"
+   },
+   {
+    "label": "Typical chess game length (moves)",
+    "value": "80",
+    "source_ref": "corroborating_source"
+   },
+   {
+    "label": "AlphaGo's move (Game 2)",
+    "value": "37",
+    "source_ref": "source"
+   },
+   {
+    "label": "Move 37 date",
+    "value": "10 March 2016",
+    "source_ref": "source"
+   },
+   {
+    "label": "Chance a human plays Move 37 (DeepMind's estimate)",
+    "value": "1 in 10,000",
+    "source_ref": "source"
+   },
+   {
+    "label": "Lee Sedol's reply (Game 4)",
+    "value": "78",
+    "source_ref": "source"
+   }
+  ],
+  "source": {
+   "title": "AlphaGo",
+   "publisher": "Google DeepMind",
+   "year": 2026,
+   "url": "https://deepmind.google/research/alphago/",
+   "primary": true
+  },
+  "corroborating_source": {
+   "title": "Dota 2 with Large Scale Deep Reinforcement Learning",
+   "publisher": "OpenAI (arXiv)",
+   "year": 2019,
+   "url": "http://arxiv.org/pdf/1912.06680",
+   "primary": true
+  },
+  "story": "Go's roughly 250 legal moves per position over about 150 moves — against chess's 35 over 80 — had kept it beyond brute-force search for decades. In Game 2 on 10 March 2016, AlphaGo played Move 37, a fifth-line shoulder hit that DeepMind estimates a human would play with probability 1 in 10,000; commentators first thought it a mistake. Lee Sedol replied in Game 4 with Move 78, a wedge rated just as unlikely, and won that game. The match is remembered for both moves: the machine's creativity and the human's answer to it."
+ },
+ {
+  "id": "FACT-052",
+  "year": 2017,
+  "date": "11–30 January 2017",
+  "category": "records",
+  "title": "120,000 hands to beat the poker pros",
+  "fact": "In January 2017 Carnegie Mellon's Libratus beat 4 top professional poker players at heads-up no-limit Texas hold'em over 120,000 hands in a 20-day competition, finishing ahead by $1,766,250 in chips. The large hand count was chosen so the result would be statistically significant rather than luck.",
+  "credit": [
+   "Tuomas Sandholm",
+   "Noam Brown",
+   "Dong Kim",
+   "Jimmy Chou",
+   "Daniel McAulay",
+   "Jason Les"
+  ],
+  "organisation": "Carnegie Mellon University",
+  "why_interesting": "Poker hides information and rewards bluffing — Libratus won by improving its own play, not by modelling opponents.",
+  "banzai_line": "Poker needs bluffing, nerve and maths under uncertainty. Libratus ground through a marathon and finished far ahead.",
+  "story": "Two years earlier CMU's Claudico had drawn a similar match over 80,000 hands, a sample too small to settle the question, so the rematch raised the volume to 120,000 hands. Libratus computed its strategy on the Pittsburgh Supercomputing Center's Bridges computer before and during the event, revising its play as the match went on. IEEE Spectrum reported the margin made the win 99.98% certain not to be chance.",
+  "numbers": [
+   {
+    "label": "Hands played",
+    "value": "120,000",
+    "source_ref": "source"
+   },
+   {
+    "label": "Libratus chip lead at the end",
+    "value": "$1,766,250",
+    "source_ref": "source"
+   },
+   {
+    "label": "Competition length",
+    "value": "20 days",
+    "source_ref": "source"
+   },
+   {
+    "label": "Professional opponents",
+    "value": "4",
+    "source_ref": "source"
+   },
+   {
+    "label": "Prize purse split by the human pros",
+    "value": "$200,000",
+    "source_ref": "source"
+   },
+   {
+    "label": "Hands in the earlier Claudico match",
+    "value": "80,000",
+    "source_ref": "corroborating_source"
+   },
+   {
+    "label": "Certainty the win was not chance (IEEE Spectrum)",
+    "value": "99.98%",
+    "source_ref": "corroborating_source"
+   }
+  ],
+  "source": {
+   "title": "Carnegie Mellon Artificial Intelligence Beats Top Poker Pros",
+   "publisher": "Carnegie Mellon University",
+   "year": 2017,
+   "url": "https://www.cmu.edu/news/stories/archives/2017/january/AI-beats-poker-pros.html",
+   "primary": true
+  },
+  "corroborating_source": {
+   "title": "AI Decisively Defeats Human Poker Players",
+   "publisher": "IEEE Spectrum",
+   "year": 2017,
+   "url": "https://spectrum.ieee.org/ai-learns-from-mistakes-to-defeat-human-poker-players",
+   "primary": false
+  },
+  "caveats": "The $1,766,250 is a chip lead in virtual chips, not cash won; the human professionals split a $200,000 prize purse based on their performances."
+ },
+ {
+  "id": "FACT-053",
+  "year": 2017,
+  "date": "21 November 2017 (arXiv); AAAI 2018",
+  "category": "maths-ai",
+  "title": "A two-petabyte proof settles Schur five",
+  "fact": "Schur number five asks how far the counting numbers can be coloured with 5 colours before some colour contains a solution to a + b = c. In 2017 Marijn Heule proved the answer is 160 — colourings exist up to 160, every 5-colouring of 1 to 161 contains a monochromatic solution, and the proof is 2 petabytes in size.",
+  "credit": [
+   "Marijn J. H. Heule"
+  ],
+  "organisation": "University of Texas at Austin",
+  "why_interesting": "A century-old problem fell to a proof no human can read, but a verified checker can certify.",
+  "banzai_line": "Colour the numbers five ways without a forbidden sum. The proof that it stops here outweighs libraries.",
+  "story": "Heule encoded the problem into propositional logic and applied massively parallel satisfiability solving, using over 14 CPU years of computation. The resulting unsatisfiability proof was checked by a formally verified proof checker in a little more than 36 CPU years, showing that solver results of any size can now be validated by trustworthy systems. The team also counted exactly 2,447,113,088 valid colourings of 1 to 160.",
+  "numbers": [
+   {
+    "label": "Solution S(5)",
+    "value": "160",
+    "source_ref": "source"
+   },
+   {
+    "label": "First impossible range (every colouring of 1 to 161 fails)",
+    "value": "161",
+    "source_ref": "source"
+   },
+   {
+    "label": "Colours",
+    "value": "5",
+    "source_ref": "source"
+   },
+   {
+    "label": "Proof size",
+    "value": "2 petabytes",
+    "source_ref": "source"
+   },
+   {
+    "label": "Computation to solve",
+    "value": "over 14 CPU years",
+    "source_ref": "source"
+   },
+   {
+    "label": "Computation to check the proof",
+    "value": "36 CPU years",
+    "source_ref": "source"
+   },
+   {
+    "label": "Valid colourings of 1 to 160 counted",
+    "value": "2,447,113,088",
+    "source_ref": "corroborating_source"
+   },
+   {
+    "label": "AAAI conference paper",
+    "value": "2018",
+    "source_ref": "corroborating_source"
+   }
+  ],
+  "source": {
+   "title": "Schur Number Five",
+   "publisher": "arXiv",
+   "year": 2017,
+   "url": "https://arxiv.org/pdf/1711.08076",
+   "primary": true
+  },
+  "corroborating_source": {
+   "title": "Schur Number Five (results, proofs and tools)",
+   "publisher": "University of Texas at Austin",
+   "year": 2018,
+   "url": "https://www.cs.utexas.edu/~marijn/Schur/",
+   "primary": true
+  },
+  "caveats": "The 2 petabytes are the machine proof certificate for the unsatisfiable 161 case, certified by a formally verified checker; the human-readable argument is the encoding and solving method, not the certificate itself."
+ },
+ {
+  "id": "FACT-054",
+  "year": 2017,
+  "date": "18 October 2017 (Nature paper)",
+  "category": "records",
+  "title": "Blank slate to 100–0 in three days",
+  "fact": "AlphaGo Zero learned Go from completely random play with no human games: in about three days it generated 4.9 million self-play games and defeated the champion-beating AlphaGo Lee by 100 games to 0, using a single machine with 4 TPUs where AlphaGo Lee had used 48. After 40 days it outperformed AlphaGo Master, which had beaten world number one Ke Jie.",
+  "credit": [
+   "David Silver",
+   "Julian Schrittwieser",
+   "Karen Simonyan",
+   "Demis Hassabis et al."
+  ],
+  "organisation": "Google DeepMind",
+  "why_interesting": "Removing human knowledge made the system stronger, not weaker.",
+  "banzai_line": "No human games, no teacher, just self-play from random noise. Three days later, a hundred to nothing.",
+  "numbers": [
+   {
+    "label": "Self-play games generated in the first days",
+    "value": "4.9 million",
+    "source_ref": "source"
+   },
+   {
+    "label": "Score against AlphaGo Lee",
+    "value": "100 games to 0",
+    "source_ref": "source"
+   },
+   {
+    "label": "TPUs used by AlphaGo Zero (single machine)",
+    "value": "4",
+    "source_ref": "source"
+   },
+   {
+    "label": "TPUs used by AlphaGo Lee",
+    "value": "48",
+    "source_ref": "source"
+   },
+   {
+    "label": "Self-training to outperform AlphaGo Master",
+    "value": "40 days",
+    "source_ref": "corroborating_source"
+   }
+  ],
+  "source": {
+   "title": "Mastering the Game of Go without Human Knowledge",
+   "publisher": "Nature (paper text)",
+   "year": 2017,
+   "url": "https://daiwk.github.io/assets/agz_unformatted_nature.pdf",
+   "primary": true
+  },
+  "corroborating_source": {
+   "title": "AlphaGo Zero: Starting from scratch",
+   "publisher": "Google DeepMind",
+   "year": 2017,
+   "url": "https://deepmind.google/blog/alphago-zero-starting-from-scratch/",
+   "primary": true
+  },
+  "story": "AlphaGo Zero started from random play and the rules alone — no human games, no hand-crafted features — and taught itself by self-play reinforcement learning. In about three days it generated 4.9 million self-play games and beat the champion-defeating AlphaGo Lee 100 games to 0, on a single machine with 4 TPUs where its predecessor had used 48. After 40 days it surpassed AlphaGo Master, which had beaten world number one Ke Jie. Removing human knowledge had made the system stronger: the tabula rasa result reshaped how the field thinks about learning from scratch."
+ },
+ {
+  "id": "FACT-055",
+  "year": 2017,
+  "date": "12 June 2017 (paper)",
+  "category": "surprises",
+  "title": "Named after a Beatles song, on a deadline",
+  "fact": "The 2017 Transformer paper 'Attention Is All You Need' got its title from co-author Llion Jones as a nod to the Beatles' 'All You Need Is Love', suggested a couple of nights before the deadline. Its eight authors were listed as equal contributors in random order — and by 2023 every one of the eight had left Google.",
+  "credit": [
+   "Ashish Vaswani",
+   "Noam Shazeer",
+   "Niki Parmar",
+   "Jakob Uszkoreit",
+   "Llion Jones",
+   "Aidan Gomez",
+   "Łukasz Kaiser",
+   "Illia Polosukhin"
+  ],
+  "organisation": "Google",
+  "why_interesting": "The paper behind modern chatbots was named as a Beatles joke, and Google kept none of its authors.",
+  "banzai_line": "A Beatles joke, suggested near the deadline, named the architecture under every modern chatbot. Google kept none of them.",
+  "numbers": [
+   {
+    "label": "Paper published",
+    "value": "2017",
+    "source_ref": "source"
+   },
+   {
+    "label": "Year by which all eight authors had left Google",
+    "value": "2023",
+    "source_ref": "source"
+   }
+  ],
+  "source": {
+   "title": "Attention Is All You Need",
+   "publisher": "Wikipedia (citing Levy, WIRED 2024, and FT 2023)",
+   "year": 2026,
+   "url": "https://en.wikipedia.org/wiki/Attention_Is_All_You_Need",
+   "primary": false
+  },
+  "corroborating_source": {
+   "title": "Attention Is All You Need, Explained",
+   "publisher": "Context Window",
+   "year": 2026,
+   "url": "https://www.contextwindow.shop/blog/attention-is-all-you-need-explained",
+   "primary": false
+  },
+  "caveats": "The title story is Llion Jones's account, reported by WIRED and the Financial Times years later; the paper itself does not explain its title.",
+  "story": "Llion Jones suggested the title as a nod to the Beatles' 'All You Need Is Love' a couple of nights before the deadline, and the eight authors were listed as equal contributors in random order. The 2017 paper's architecture — attention without recurrence — became the foundation of modern language models. By 2023 every one of the eight authors had left Google, founding or joining the startups that now compete with it. The paper that renamed the field was itself named as a joke."
+ },
+ {
+  "id": "FACT-056",
+  "year": 2018,
+  "date": "25 October 2018",
+  "category": "surprises",
+  "title": "A portrait of nobody sold for $432,500",
+  "fact": "'Portrait of Edmond Belamy', a GAN-generated portrait of a fictional man by the Paris collective Obvious, became the first AI-created artwork offered at a major auction house, selling at Christie's New York on 25 October 2018 for $432,500 — nearly 45 times its high estimate. It was trained on a data set of 15,000 portraits.",
+  "credit": [
+   "Obvious (Hugo Caselles-Dupré, Pierre Fautrel, Gauthier Vernier)"
+  ],
+  "organisation": "Obvious (Paris); Christie's New York",
+  "why_interesting": "A blurry, unfinished-looking portrait of nobody outsold almost everything else in the sale.",
+  "banzai_line": "A blurry portrait of a man who never existed outsold the room. The art market blinked first.",
+  "numbers": [
+   {
+    "label": "Sale date",
+    "value": "25 October 2018",
+    "source_ref": "source"
+   },
+   {
+    "label": "Sale price",
+    "value": "$432,500",
+    "source_ref": "source"
+   },
+   {
+    "label": "Multiple of high estimate",
+    "value": "nearly 45 times",
+    "source_ref": "source"
+   },
+   {
+    "label": "Portraits in the training data set",
+    "value": "15,000",
+    "source_ref": "source"
+   }
+  ],
+  "source": {
+   "title": "The first piece of AI-generated art to come to auction",
+   "publisher": "Christie's",
+   "year": 2018,
+   "url": "https://www.christies.com/about-us/features/A-collaboration-between-two-artists-one-human-one-a-machine-9332-7.aspx",
+   "primary": true
+  },
+  "story": "The Paris collective Obvious trained a GAN on 15,000 portraits and printed its output as a blurry, unfinished-looking ancestor in a gilt frame, signing it with the algorithm's formula. Offered at Christie's New York on 25 October 2018 as the first AI-created artwork at a major auction house, 'Portrait of Edmond Belamy' sold for $432,500 — nearly 45 times its high estimate, outselling most of the sale. The portrait depicts nobody; what the room was buying was the novelty of the method. The sale forced the art world to argue in public about authorship and machines."
+ },
+ {
+  "id": "FACT-057",
+  "year": 2018,
+  "date": "7 December 2018",
+  "category": "records",
+  "title": "AlphaZero taught itself chess, shogi and Go from scratch",
+  "fact": "DeepMind's AlphaZero learned chess, shogi and Go purely by playing itself. It passed Stockfish at chess after 4 hours of training, Elmo at shogi in under 2 hours, and the AlphaGo version that beat Lee Sedol after 8 hours.",
+  "story": "AlphaZero trained with 5,000 TPUs generating self-play games and 64 TPUs learning from them, over 700,000 training steps. Fully trained, it beat the 3-day AlphaGo Zero by 60 wins to 40, and its chess match against Stockfish finished 28 wins, 0 losses and 72 draws. The results were published in Science on 7 December 2018.",
+  "credit": [
+   "David Silver",
+   "Demis Hassabis",
+   "DeepMind AlphaZero team"
+  ],
+  "organisation": "DeepMind",
+  "why_interesting": "One algorithm, given only the rules, mastered three of humanity's hardest board games — evidence that search plus learning could replace hand-crafted expertise.",
+  "banzai_line": "No human games no opening book just self play and it mastered three games within a few days",
+  "numbers": [
+   {
+    "label": "training time to outperform Stockfish at chess",
+    "value": "4 hours",
+    "source_ref": "source"
+   },
+   {
+    "label": "training time to outperform Elmo at shogi",
+    "value": "under 2 hours",
+    "source_ref": "source"
+   },
+   {
+    "label": "training time to outperform AlphaGo Lee",
+    "value": "8 hours",
+    "source_ref": "source"
+   },
+   {
+    "label": "TPUs generating self-play games and training",
+    "value": "5,000 generating, 64 training",
+    "source_ref": "source"
+   },
+   {
+    "label": "total training steps",
+    "value": "700,000 steps",
+    "source_ref": "source"
+   },
+   {
+    "label": "Go match against the 3-day AlphaGo Zero",
+    "value": "60 wins to 40",
+    "source_ref": "source"
+   },
+   {
+    "label": "chess match against Stockfish (wins, losses, draws)",
+    "value": "28 wins, 0 losses, 72 draws",
+    "source_ref": "source"
+   },
+   {
+    "label": "threads allowed to Stockfish and Elmo",
+    "value": "64",
+    "source_ref": "source"
+   },
+   {
+    "label": "hash memory allowed to Stockfish and Elmo",
+    "value": "1 GB",
+    "source_ref": "source"
+   }
+  ],
+  "source": {
+   "title": "A general reinforcement learning algorithm that masters chess, shogi and Go through self-play",
+   "publisher": "Science",
+   "year": 2018,
+   "url": "http://discovery.ucl.ac.uk/10069050/1/alphazero_preprint.pdf",
+   "primary": true
+  },
+  "corroborating_source": {
+   "title": "AlphaZero",
+   "publisher": "Wikipedia",
+   "year": 2026,
+   "url": "https://en.wikipedia.org/wiki/AlphaZero",
+   "primary": false
+  },
+  "caveats": "The famous '8 hours' mark was passing AlphaGo Lee, not AlphaGo Zero. Stockfish and Elmo were restricted to 64 threads and 1 GB of hash memory, settings critics called suboptimal for those engines."
+ },
+ {
+  "id": "FACT-058",
+  "year": 2018,
+  "date": "2018 (original); 16 February 2022 (Epoch re-analysis)",
+  "category": "records",
+  "title": "Compute grew faster than Moore's Law",
+  "fact": "Amodei and Hernandez found the largest AI training runs grew 300,000-fold from 2012 to 2018, doubling every 3.4 months. Epoch AI's re-analysis of over 120 milestone systems put the deep-learning-era doubling closer to 6 months — still a 10-billion-fold growth since 2010, far faster than Moore's Law extrapolation.",
+  "credit": [
+   "Dario Amodei",
+   "Danny Hernandez",
+   "Jaime Sevilla et al. (Epoch AI)"
+  ],
+  "organisation": "OpenAI; Epoch AI",
+  "why_interesting": "AI progress ran on spending growth that dwarfed ordinary hardware improvement.",
+  "banzai_line": "Training budgets doubled faster than chips improved. Money, poured into compute, became the engine of progress.",
+  "numbers": [
+   {
+    "label": "Growth of the largest training runs, 2012–2018",
+    "value": "300,000-fold",
+    "source_ref": "source"
+   },
+   {
+    "label": "Original doubling time (largest runs)",
+    "value": "3.4 months",
+    "source_ref": "source"
+   },
+   {
+    "label": "Milestone systems in Epoch's re-analysis",
+    "value": "over 120",
+    "source_ref": "source"
+   },
+   {
+    "label": "Deep-learning-era doubling time (Epoch)",
+    "value": "6 months",
+    "source_ref": "source"
+   },
+   {
+    "label": "Compute growth since 2010 (Epoch)",
+    "value": "10-billion-fold",
+    "source_ref": "source"
+   }
+  ],
+  "source": {
+   "title": "Compute trends across three eras of machine learning",
+   "publisher": "Epoch AI",
+   "year": 2022,
+   "url": "https://epoch.ai/publications/compute-trends",
+   "primary": true
+  },
+  "caveats": "The faster doubling figure covered only the largest runs of 2012–2018; Epoch's wider dataset gives about 6 months for the deep-learning era and about 10 months for later large-scale models. It is a trend in spending, not a law of nature.",
+  "story": "Amodei and Hernandez measured the largest training runs of 2012–2018 growing 300,000-fold, doubling every 3.4 months — far faster than Moore's Law hardware improvement. Epoch AI's re-analysis across over 120 milestone systems put the deep-learning-era doubling nearer 6 months, with a 10-billion-fold growth in training compute since 2010. The trend is one of spending, not physics: labs chose to buy more compute each year, and capability followed. It is the clearest quantitative signature of the deep-learning era."
+ },
+ {
+  "id": "FACT-059",
+  "year": 2019,
+  "date": "13 April 2019 (OpenAI Five); 30 October 2019 (AlphaStar)",
+  "category": "records",
+  "title": "Esports fell twice in one year",
+  "fact": "On 13 April 2019 OpenAI Five beat OG, the reigning Dota 2 world champions, 2–0 — the first AI system to defeat world champions at an esports game. Later that year DeepMind's AlphaStar reached Grandmaster level at StarCraft II for all 3 races, rated above 99.8% of officially ranked human players.",
+  "credit": [
+   "OpenAI Five team",
+   "AlphaStar team (Oriol Vinyals, David Silver and colleagues)"
+  ],
+  "organisation": "OpenAI; Google DeepMind",
+  "why_interesting": "Team play, hidden information and real-time strategy all yielded to learning systems in a single year.",
+  "banzai_line": "Teamwork, bluffing and split-second strategy in chaotic virtual worlds. Two different games fell to learning machines that year.",
+  "story": "OpenAI Five learned by self-play reinforcement learning over 10 months, experiencing about 45,000 years of simulated Dota play, after losing exhibition matches the previous year. AlphaStar first imitated human games, then improved in a league of competing agents, and played its rated matches on the official Battle.net servers under human-like camera and action limits. OpenAI retired Five as a competitor on the day of the win, and then opened it to the public, where it won 99.4% of over 7,000 games.",
+  "numbers": [
+   {
+    "label": "OpenAI Five Finals match",
+    "value": "13 April 2019",
+    "source_ref": "source"
+   },
+   {
+    "label": "Match score against OG (Dota 2)",
+    "value": "2–0",
+    "source_ref": "additional_sources[0]"
+   },
+   {
+    "label": "OpenAI Five training time",
+    "value": "10 months",
+    "source_ref": "source"
+   },
+   {
+    "label": "Simulated self-play experienced",
+    "value": "about 45,000 years",
+    "source_ref": "source"
+   },
+   {
+    "label": "AlphaStar publication (Nature)",
+    "value": "30 October 2019",
+    "source_ref": "corroborating_source"
+   },
+   {
+    "label": "StarCraft races at Grandmaster level",
+    "value": "3",
+    "source_ref": "corroborating_source"
+   },
+   {
+    "label": "Officially ranked human players below AlphaStar",
+    "value": "99.8%",
+    "source_ref": "additional_sources[1]"
+   },
+   {
+    "label": "Public games won by OpenAI Five",
+    "value": "99.4% of over 7,000",
+    "source_ref": "additional_sources[0]"
+   }
+  ],
+  "source": {
+   "title": "OpenAI Five Defeats Dota 2 World Champions",
+   "publisher": "OpenAI",
+   "year": 2019,
+   "url": "https://openai.com/index/openai-five-defeats-dota-2-world-champions/",
+   "primary": true
+  },
+  "corroborating_source": {
+   "title": "AlphaStar: Grandmaster Level in StarCraft II Using Multi-Agent Reinforcement Learning",
+   "publisher": "Google DeepMind",
+   "year": 2019,
+   "url": "https://deepmind.google/blog/alphastar-grandmaster-level-in-starcraft-ii-using-multi-agent-reinforcement-learning/",
+   "primary": true
+  },
+  "additional_sources": [
+   {
+    "title": "Dota 2 with Large Scale Deep Reinforcement Learning",
+    "publisher": "OpenAI (arXiv)",
+    "year": 2019,
+    "url": "http://arxiv.org/pdf/1912.06680",
+    "primary": true
+   },
+   {
+    "title": "Grandmaster Level in StarCraft II Using Multi-Agent Reinforcement Learning",
+    "publisher": "Nature (PubMed record)",
+    "year": 2019,
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31666705/",
+    "primary": true
+   }
+  ],
+  "caveats": "AlphaStar's Grandmaster rating is a ladder rating above 99.8% of ranked players, not a win over the world champion; OpenAI Five's title win was a best-of-three exhibition against the champions under the event's rules."
+ },
+ {
+  "id": "FACT-060",
+  "year": 2019,
+  "date": "14 February 2019",
+  "category": "surprises",
+  "title": "GPT-2: the model its makers held back, then released in full",
+  "fact": "On 14 February 2019 OpenAI released GPT-2 but withheld the largest 1.5-billion-parameter model, citing concerns about malicious use. After months of staged releases, the full model was published on 5 November 2019.",
+  "story": "The model was trained on 8 million web pages totalling 40 GB of text, and its samples convinced many readers that fluent machine writing had arrived. OpenAI called the staged release an experiment in responsible disclosure. When the full model appeared, OpenAI said it had found no strong evidence of misuse.",
+  "credit": [
+   "Alec Radford",
+   "Jeffrey Wu",
+   "Rewon Child",
+   "David Luan",
+   "Dario Amodei",
+   "Ilya Sutskever"
+  ],
+  "organisation": "OpenAI",
+  "why_interesting": "GPT-2 turned model release itself into a safety question — whether publishing a capable system is responsible — a debate that still shapes every major launch.",
+  "banzai_line": "They held back the biggest version fearing misuse then released it fully when the feared misuse never appeared",
+  "numbers": [
+   {
+    "label": "GPT-2 largest model parameters",
+    "value": "1.5 billion",
+    "source_ref": "source"
+   },
+   {
+    "label": "GPT-2 training web pages",
+    "value": "8 million web pages",
+    "source_ref": "source"
+   },
+   {
+    "label": "GPT-2 training text size",
+    "value": "40 GB",
+    "source_ref": "source"
+   },
+   {
+    "label": "date of the full public release",
+    "value": "5 November 2019",
+    "source_ref": "corroborating_source"
+   }
+  ],
+  "source": {
+   "title": "Better Language Models and Their Implications",
+   "publisher": "OpenAI",
+   "year": 2019,
+   "url": "https://openai.com/index/better-language-models/",
+   "primary": true
+  },
+  "corroborating_source": {
+   "title": "This news article about the full public release of OpenAI's dangerous GPT-2 model was part-written by GPT-2",
+   "publisher": "The Register",
+   "year": 2019,
+   "url": "https://www.theregister.com/software/2019/11/06/this-news-article-about-the-full-public-release-of-openais-dangerous-gpt-2-model-was-part-written-by-gpt-2/279963",
+   "primary": false
+  },
+  "caveats": "'Too dangerous to release' was press framing, not OpenAI's wording; OpenAI spoke of concerns about malicious applications and an experiment in responsible disclosure."
+ },
+ {
+  "id": "FACT-061",
+  "year": 2020,
+  "date": "31 December 2020 (arXiv)",
+  "category": "records",
+  "title": "825 GiB of text, out in the open",
+  "fact": "The Pile is an 825 GiB English text corpus for training large language models, built by EleutherAI from 22 diverse high-quality subsets drawn from academic and professional sources. Its precise raw size is 825.18 GiB, and the code used to construct it was made publicly available.",
+  "credit": [
+   "Leo Gao",
+   "Stella Biderman",
+   "Sid Black",
+   "Laurence Golding",
+   "Travis Hoppe",
+   "Charles Foster",
+   "Jason Phang",
+   "Horace He",
+   "Anish Thite",
+   "Noa Nabeshima",
+   "Shawn Presser",
+   "Connor Leahy"
+  ],
+  "organisation": "EleutherAI",
+  "why_interesting": "Open training data at frontier scale, documented subset by subset, when the biggest models kept theirs secret.",
+  "banzai_line": "Books, code, papers and web text gathered into one open mountain. Anyone could finally train on serious data.",
+  "story": "EleutherAI argued that dataset diversity improves generalisation, so the Pile mixes filtered web text with academic papers, code, books and professional sources rather than relying on one crawl. The authors showed that GPT-2 and GPT-3 struggled on several Pile components such as academic writing, while models trained on the Pile improved across components and downstream tasks. The paper also documents concerning aspects of the data for prospective users, treating openness as part of the contribution.",
+  "numbers": [
+   {
+    "label": "Corpus size (abstract)",
+    "value": "825 GiB",
+    "source_ref": "source"
+   },
+   {
+    "label": "Precise raw size",
+    "value": "825.18 GiB",
+    "source_ref": "source"
+   },
+   {
+    "label": "Diverse subsets",
+    "value": "22",
+    "source_ref": "source"
+   },
+   {
+    "label": "Models evaluated on the Pile",
+    "value": "GPT-2 and GPT-3",
+    "source_ref": "source"
+   }
+  ],
+  "source": {
+   "title": "The Pile: An 800GB Dataset of Diverse Text for Language Modeling",
+   "publisher": "EleutherAI (arXiv HTML)",
+   "year": 2020,
+   "url": "https://ar5iv.labs.arxiv.org/html/2101.00027v1",
+   "primary": true
+  },
+  "caveats": "825 GiB is the raw corpus size; with the paper's repetition weighting the effective training size is larger. Components carry different licences and terms, which the paper documents per subset."
+ },
+ {
+  "id": "FACT-062",
+  "year": 2020,
+  "date": "January 2020",
+  "category": "maths-ai",
+  "title": "Scaling laws: bigger models, predictably better",
+  "fact": "In 2020 Kaplan and colleagues showed that language-model loss follows smooth power laws as model size, dataset size and compute grow. The trends span more than 7 orders of magnitude, making bigger models' quality partly predictable in advance.",
+  "story": "The team trained models across a wide range of sizes and found the same smooth curves again and again. Their advice favoured spending compute on bigger models rather than more data. Two years later Chinchilla showed that balance was off, and that data deserved an equal share.",
+  "credit": [
+   "Jared Kaplan",
+   "Sam McCandlish",
+   "Tom Henighan",
+   "Tom Brown",
+   "Benjamin Chess",
+   "Rewon Child",
+   "Scott Gray",
+   "Alec Radford",
+   "Jeffrey Wu",
+   "Dario Amodei"
+  ],
+  "organisation": "OpenAI",
+  "why_interesting": "Scaling laws turned model building from guesswork into engineering: labs could forecast performance before spending millions on training.",
+  "banzai_line": "Make the model bigger feed it more data and the improvement follows a line you can predict",
+  "numbers": [
+   {
+    "label": "orders of magnitude spanned by the power-law trends (abstract wording)",
+    "value": "more than 7",
+    "source_ref": "source"
+   }
+  ],
+  "source": {
+   "title": "Scaling Laws for Neural Language Models",
+   "publisher": "arXiv",
+   "year": 2020,
+   "url": "https://ar5iv.labs.arxiv.org/html/2001.08361",
+   "primary": true
+  },
+  "caveats": "The original compute-optimal balance was later revised by Chinchilla; the power-law predictability itself has held up well."
+ },
+ {
+  "id": "FACT-063",
+  "year": 2021,
+  "date": "11 October 2021",
+  "category": "records",
+  "title": "530 billion parameters, all awake at once",
+  "fact": "In October 2021 Microsoft and NVIDIA trained MT-NLG, a 530 billion parameter monolithic transformer with 105 layers — 3 times the parameters of GPT-3's 175 billion, with every parameter active for every token. It was trained on 270 billion tokens using 560 DGX A100 servers on NVIDIA's Selene supercomputer.",
+  "credit": [
+   "Microsoft DeepSpeed team",
+   "NVIDIA Megatron-LM team"
+  ],
+  "organisation": "Microsoft and NVIDIA",
+  "why_interesting": "The dense-model record: no sparse shortcuts, just half a trillion parameters trained as one network.",
+  "banzai_line": "Every parameter awake for every word, no shortcuts at all. A supercomputer taught this giant to talk properly.",
+  "story": "Training one dense model at this scale needed data, pipeline and tensor parallelism combined, so each replica of the model spanned hundreds of GPUs. Microsoft and NVIDIA described MT-NLG as the largest monolithic transformer trained to date, setting new state-of-the-art results in zero-, one- and few-shot settings. Sparse models such as Switch Transformer already held more total parameters at 1.6 trillion, but used only a fraction per token, which is what makes the dense record distinct.",
+  "numbers": [
+   {
+    "label": "Parameters",
+    "value": "530 billion",
+    "source_ref": "source"
+   },
+   {
+    "label": "Layers",
+    "value": "105",
+    "source_ref": "source"
+   },
+   {
+    "label": "Parameter multiple over GPT-3",
+    "value": "3 times",
+    "source_ref": "source"
+   },
+   {
+    "label": "GPT-3 parameters (comparison)",
+    "value": "175 billion",
+    "source_ref": "additional_sources[0]"
+   },
+   {
+    "label": "Training tokens",
+    "value": "270 billion",
+    "source_ref": "source"
+   },
+   {
+    "label": "Selene servers (DGX A100)",
+    "value": "560",
+    "source_ref": "corroborating_source"
+   },
+   {
+    "label": "Switch Transformer total parameters (sparse comparison)",
+    "value": "1.6 trillion",
+    "source_ref": "additional_sources[0]"
+   },
+   {
+    "label": "Announcement date",
+    "value": "11 October 2021",
+    "source_ref": "corroborating_source"
+   }
+  ],
+  "source": {
+   "title": "Using DeepSpeed and Megatron to Train Megatron-Turing NLG 530B, A Large-Scale Generative Language Model",
+   "publisher": "arXiv:2201.11990",
+   "year": 2022,
+   "url": "https://arxiv.org/abs/2201.11990",
+   "primary": true
+  },
+  "corroborating_source": {
+   "title": "Using DeepSpeed and Megatron to Train Megatron-Turing NLG 530B, the World's Largest and Most Powerful Generative Language Model",
+   "publisher": "Microsoft Research Blog",
+   "year": 2021,
+   "url": "https://www.microsoft.com/en-us/research/blog/using-deepspeed-and-megatron-to-train-megatron-turing-nlg-530b-the-worlds-largest-and-most-powerful-generative-language-model/",
+   "primary": false
+  },
+  "caveats": "Largest monolithic (dense) transformer at announcement, not largest model of any kind: sparse models held more total parameters while activating only part of the network per token.",
+  "additional_sources": [
+   {
+    "title": "Nvidia and Microsoft Debut 530-Billion-Parameter AI Model",
+    "publisher": "The Register",
+    "year": 2021,
+    "url": "https://www.theregister.com/software/2021/10/12/nvidia-and-microsoft-debut-530-billion-parameter-ai-model/760546",
+    "primary": false
+   }
+  ]
+ },
+ {
+  "id": "FACT-064",
+  "year": 2021,
+  "date": "11 January 2021",
+  "category": "records",
+  "title": "A trillion parameters, mostly idle",
+  "fact": "Google's Switch Transformer pre-trained a 1.6-trillion-parameter model with 2,048 experts — but it is sparse, selecting different parameters for each incoming example, so its computational cost stays roughly constant instead of growing with the parameter count. The trillion is real; 'uses a trillion parameters at once' would be false.",
+  "credit": [
+   "William Fedus",
+   "Barret Zoph",
+   "Noam Shazeer"
+  ],
+  "organisation": "Google Brain",
+  "why_interesting": "It broke the trillion-parameter barrier by not using most parameters most of the time.",
+  "banzai_line": "A trillion parameters on paper, a fraction awake per word. Scale found a loophole and used it.",
+  "numbers": [
+   {
+    "label": "Switch-C parameters",
+    "value": "1.6 trillion",
+    "source_ref": "source"
+   },
+   {
+    "label": "Experts in Switch-C",
+    "value": "2,048",
+    "source_ref": "source"
+   }
+  ],
+  "source": {
+   "title": "Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity",
+   "publisher": "arXiv",
+   "year": 2021,
+   "url": "https://arxiv.org/html/2101.03961v1",
+   "primary": true
+  },
+  "story": "Switch Transformer reached 1.6 trillion parameters by mixture-of-experts sparsity: of its 2,048 experts, only a chosen few process each incoming example, so compute per word stays roughly constant while capacity grows. The trillion-parameter headline is real, but 'uses a trillion parameters at once' would be false — most of the model is idle for any given input. The design showed that parameter count and computational cost could be decoupled, a trick the largest models still rely on."
+ },
+ {
+  "id": "FACT-065",
+  "year": 2021,
+  "date": "1 December 2021",
+  "category": "maths-ai",
+  "title": "Machine learning points at a knot theorem",
+  "fact": "In 2021 a DeepMind and university team used machine learning to find a new connection between the algebraic and geometric structure of knots, published in Nature. The model learned to predict a knot's algebraic signature from geometric measurements, and attribution techniques pointed mathematicians to a new quantity, the natural slope.",
+  "credit": [
+   "Alex Davies",
+   "Petar Veličković",
+   "András Juhász",
+   "Marc Lackenby",
+   "Geordie Williamson",
+   "Pushmeet Kohli and colleagues"
+  ],
+  "organisation": "Google DeepMind; University of Oxford; University of Sydney",
+  "why_interesting": "The machine spotted the pattern; humans still had to turn the hint into a proved theorem.",
+  "banzai_line": "The machine spotted a pattern in knots nobody had seen. Humans then turned the hint into a theorem.",
+  "story": "The framework trains a model to predict one mathematical quantity from others, then inspects which inputs the model relied on to suggest a candidate relationship. In knot theory that process led Lackenby and Juhász to a proved theorem linking a knot's signature to its geometry through the natural slope. The same framework was applied to representation theory, the second of the 2 areas demonstrated in the paper.",
+  "numbers": [
+   {
+    "label": "Published in Nature",
+    "value": "1 December 2021",
+    "source_ref": "source"
+   },
+   {
+    "label": "Areas of pure mathematics demonstrated",
+    "value": "2",
+    "source_ref": "source"
+   }
+  ],
+  "source": {
+   "title": "Advancing Mathematics by Guiding Human Intuition with AI",
+   "publisher": "Nature (PubMed Central full text)",
+   "year": 2021,
+   "url": "https://pmc.ncbi.nlm.nih.gov:443/articles/PMC8636249/",
+   "primary": true
+  },
+  "corroborating_source": {
+   "title": "Deep Learning and Mathematical Intuition: A Review of Davies et al. 2021",
+   "publisher": "arXiv (review)",
+   "year": 2021,
+   "url": "https://ar5iv.labs.arxiv.org/html/2112.04324",
+   "primary": false
+  },
+  "caveats": "Machine learning guided intuition; it neither stated nor proved the theorems itself. Critics argue the knot-theory pattern might have been found by conventional statistical analysis, so the result is best read as AI-assisted discovery, not AI proof."
+ },
+ {
+  "id": "FACT-066",
+  "year": 2021,
+  "date": "3 February 2021 (published online)",
+  "category": "maths-ai",
+  "title": "The machine that guesses formulas",
+  "fact": "The Ramanujan Machine (Technion, 2021) matches numerical values to guess new continued-fraction formulas for constants such as π, e and Catalan's constant. It generates conjectures without proofs — some were later proved, others remain unproved.",
+  "credit": [
+   "Gal Raayoni",
+   "Shahar Gottlieb",
+   "Yahel Manor et al."
+  ],
+  "organisation": "Technion – Israel Institute of Technology (Ido Kaminer group)",
+  "why_interesting": "It reverses normal maths: machine guesses first, human proof comes after — or not at all.",
+  "banzai_line": "It guesses formulas the way Ramanujan did, then leaves the proving to humans. Conjectures first, certainty later.",
+  "numbers": [
+   {
+    "label": "Published online (Nature)",
+    "value": "3 February 2021",
+    "source_ref": "source"
+   }
+  ],
+  "source": {
+   "title": "Generating conjectures on fundamental constants with the Ramanujan Machine",
+   "publisher": "Nature (Technion-hosted PDF)",
+   "year": 2021,
+   "url": "https://kaminer.technion.ac.il/files/2021/04/s41586-021-03229-4.pdf",
+   "primary": true
+  },
+  "caveats": "Its outputs are conjectures, not theorems; MATHNET hosts only proved results, so nothing here enters the proof collection.",
+  "story": "Named for Srinivasa Ramanujan, who famously produced formulas by intuition, the Technion system searches for continued-fraction expressions matching fundamental constants such as π, e and Catalan's constant. Published in Nature on 3 February 2021, it generates conjectures without proofs — reversing the usual order of mathematics, where proof follows guesswork. Some of its conjectures have since been proved by humans; others remain open. MATHNET hosts only proved results, so its output is a starting point for mathematicians, not an entry in any proof collection."
+ },
+ {
+  "id": "FACT-067",
+  "year": 2021,
+  "date": "March 2021 (FAccT)",
+  "category": "surprises",
+  "title": "The parrot that named a debate",
+  "fact": "In 2021 Bender, Gebru, McMillan-Major and Mitchell introduced the term stochastic parrot for large language models that stitch together linguistic patterns from training data without understanding meaning. Their paper asked whether language models can be too big, weighing environmental cost, bias and deception risks.",
+  "credit": [
+   "Emily M. Bender",
+   "Timnit Gebru",
+   "Angelina McMillan-Major",
+   "Margaret Mitchell (as Shmargaret Shmitchell)"
+  ],
+  "organisation": "University of Washington; Google (FAccT)",
+  "why_interesting": "One metaphor reframed fluent text as pattern repetition — and the field has argued about it ever since.",
+  "banzai_line": "Fluent words stitched from patterns, meaning optional. Four researchers warned the parrot was getting dangerously big.",
+  "story": "The paper recommended weighing environmental and financial costs first, curating and documenting datasets instead of ingesting everything on the web, and encouraging research beyond ever larger models. Before publication it became the subject of a dispute in which Google asked Gebru to retract the paper or remove employee names, and her departure from Google followed in 2020. The term was later named the American Dialect Society's AI-related word of the year for 2023.",
+  "numbers": [
+   {
+    "label": "Paper presented (FAccT)",
+    "value": "2021",
+    "source_ref": "source"
+   },
+   {
+    "label": "Paper length",
+    "value": "14 pages",
+    "source_ref": "source"
+   },
+   {
+    "label": "Gebru's departure from Google after the dispute",
+    "value": "2020",
+    "source_ref": "corroborating_source"
+   },
+   {
+    "label": "AI-related Word of the Year (American Dialect Society)",
+    "value": "2023",
+    "source_ref": "corroborating_source"
+   }
+  ],
+  "source": {
+   "title": "On the Dangers of Stochastic Parrots: Can Language Models Be Too Big?",
+   "publisher": "ACM FAccT (paper text)",
+   "year": 2021,
+   "url": "https://www.cs.hmc.edu/twiki/pub/CS5Spring2026/Reading2/stochastic_parrots_intro.pdf",
+   "primary": true
+  },
+  "corroborating_source": {
+   "title": "Stochastic Parrot",
+   "publisher": "Wikipedia",
+   "year": 2026,
+   "url": "https://en.wikipedia.org/wiki/Stochastic_parrot",
+   "primary": false
+  },
+  "caveats": "Stochastic parrot is a metaphor from a position paper, not a measurement of understanding; whether it fairly describes modern models remains contested, and the term carries a negative connotation."
+ },
+ {
+  "id": "FACT-068",
+  "year": 2021,
+  "date": "2021 (Patterson et al. estimate)",
+  "category": "records",
+  "title": "Training GPT-3: an estimated 552 tonnes",
+  "fact": "Patterson and colleagues estimated that training GPT-3, a 175 billion parameter model, used 1,287 MWh of energy and emitted 552 tCO2e. The figures are a calculated estimate for the training run, built from hardware, utilisation and carbon-intensity assumptions, not a meter reading from OpenAI.",
+  "credit": [
+   "David Patterson",
+   "Joseph Gonzalez",
+   "Quoc Le",
+   "Chen Liang",
+   "Lluis-Miquel Munguia",
+   "Daniel Rothchild",
+   "David So",
+   "Maud Texier",
+   "Jeff Dean"
+  ],
+  "organisation": "Google and University of California, Berkeley",
+  "why_interesting": "A labelled, reproducible estimate replaced folklore numbers in the argument over AI's energy cost.",
+  "banzai_line": "Training one giant model burned serious electricity. The estimate is labelled, argued over, and still sobering.",
+  "story": "Earlier debate had relied on rough extrapolations, including a much larger figure for a neural architecture search that Patterson's team revised sharply downward. Their method multiplies training compute by hardware efficiency, datacentre overhead and grid carbon intensity, so the same model trained elsewhere would carry a different footprint. The paper also notes a possible offset: a large model that generalises from few examples may avoid retraining for every new task.",
+  "numbers": [
+   {
+    "label": "Estimated training energy",
+    "value": "1,287 MWh",
+    "source_ref": "source"
+   },
+   {
+    "label": "Estimated training emissions",
+    "value": "552 tCO2e",
+    "source_ref": "source"
+   },
+   {
+    "label": "GPT-3 parameters",
+    "value": "175 billion",
+    "source_ref": "source"
+   }
+  ],
+  "source": {
+   "title": "Carbon Emissions and Large Neural Network Training",
+   "publisher": "arXiv",
+   "year": 2021,
+   "url": "https://arxiv.org/pdf/2104.10350",
+   "primary": true
+  },
+  "caveats": "An estimate, not a measurement: it covers the final training run under stated assumptions about hardware, datacentre efficiency and carbon intensity, and excludes experiments, fine-tuning and use. A larger figure often quoted in this debate concerned a different system, a neural architecture search, not GPT-3."
+ },
+ {
+  "id": "FACT-069",
+  "year": 2022,
+  "date": "2018–2022 (PaLM submitted 5 April 2022)",
+  "category": "records",
+  "title": "1,600-fold growth in four years",
+  "fact": "Frontier language models grew about 1,600-fold in four years: BERT-Large had 340M parameters in 2018, GPT-2 reached 1.5B in 2019, GPT-3 reached 175B in 2020, and PaLM reached 540B in 2022. Each figure comes from the model's own paper, so the ladder is measured, not folklore.",
+  "credit": [
+   "Jacob Devlin et al. (Google AI Language)",
+   "Alec Radford et al. (OpenAI)",
+   "Tom B. Brown et al. (OpenAI)",
+   "Aakanksha Chowdhery et al. (Google)"
+  ],
+  "organisation": "Google; OpenAI",
+  "why_interesting": "It shows the exact moment 'bigger model' became the field's main strategy.",
+  "banzai_line": "Four years, four leaps, each published in the model's own paper. Bigger became the strategy, measured not rumoured.",
+  "numbers": [
+   {
+    "label": "Growth 2018–2022 (540B ÷ 340M, computed from the papers)",
+    "value": "about 1,600-fold",
+    "source_ref": "source"
+   },
+   {
+    "label": "BERT-Large parameters (2018)",
+    "value": "340M",
+    "source_ref": "additional_sources[0]"
+   },
+   {
+    "label": "GPT-2 parameters (2019)",
+    "value": "1.5B",
+    "source_ref": "additional_sources[1]"
+   },
+   {
+    "label": "GPT-3 parameters (2020)",
+    "value": "175B",
+    "source_ref": "source"
+   },
+   {
+    "label": "PaLM parameters (2022)",
+    "value": "540B",
+    "source_ref": "corroborating_source"
+   }
+  ],
+  "source": {
+   "title": "Language Models are Few-Shot Learners",
+   "publisher": "NeurIPS 2020 Proceedings",
+   "year": 2020,
+   "url": "https://proceedings.neurips.cc/paper_files/paper/2020/file/1457c0d6bfcb4967418bfb8ac142f64a-Paper.pdf",
+   "primary": true
+  },
+  "corroborating_source": {
+   "title": "PaLM: Scaling Language Modeling with Pathways",
+   "publisher": "arXiv",
+   "year": 2022,
+   "url": "https://arxiv.org/abs/2204.02311v5",
+   "primary": true
+  },
+  "additional_sources": [
+   {
+    "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+    "publisher": "arXiv",
+    "year": 2018,
+    "url": "https://arxiv.org/html/1810.04805v1",
+    "primary": true
+   },
+   {
+    "title": "Language Models are Unsupervised Multitask Learners",
+    "publisher": "OpenAI",
+    "year": 2019,
+    "url": "https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf",
+    "primary": true
+   }
+  ],
+  "story": "Each rung of the ladder comes from the model's own paper: BERT-Large at 340M parameters in 2018, GPT-2 at 1.5B in 2019, GPT-3 at 175B in 2020 and PaLM at 540B in 2022 — about 1,600-fold growth in four years, computed from the published figures. The jumps were deliberate: scaling experiments showed larger models trained on more data reliably performed better, so 'bigger' became the field's main strategy. The ladder is also why the entry that follows it on this list matters: after PaLM, the frontier stopped publishing its rungs."
+ },
+ {
+  "id": "FACT-070",
+  "year": 2022,
+  "date": "2022",
+  "category": "surprises",
+  "title": "A model 100 times smaller that people preferred",
+  "fact": "In 2022 OpenAI showed that InstructGPT, trained with human feedback, was preferred to GPT-3 even at 1.3 billion parameters against GPT-3's 175 billion — 100 times fewer. Human raters preferred the 175-billion InstructGPT over GPT-3 in 85% of comparisons.",
+  "story": "The method, reinforcement learning from human feedback, had labelers rank model answers and trained a reward model on their preferences. The 175-billion InstructGPT beat plain GPT-3 by 85% (±3%) and few-shot GPT-3 by 71% (±4%). The same approach, scaled up, became the foundation of ChatGPT.",
+  "credit": [
+   "Long Ouyang",
+   "Jeff Wu",
+   "Ryan Lowe",
+   "OpenAI InstructGPT team"
+  ],
+  "organisation": "OpenAI",
+  "why_interesting": "RLHF showed that aligning a model with what people actually want beats raw size — the recipe behind ChatGPT's helpfulness.",
+  "banzai_line": "Train it on what people actually prefer and the smaller model beats its giant older sibling easily",
+  "numbers": [
+   {
+    "label": "InstructGPT model preferred over GPT-3",
+    "value": "1.3 billion parameters against 175 billion",
+    "source_ref": "source"
+   },
+   {
+    "label": "parameter ratio",
+    "value": "100 times fewer",
+    "source_ref": "source"
+   },
+   {
+    "label": "preference for 175-billion InstructGPT over GPT-3",
+    "value": "85% (±3%)",
+    "source_ref": "source"
+   },
+   {
+    "label": "preference over few-shot GPT-3",
+    "value": "71% (±4%)",
+    "source_ref": "source"
+   }
+  ],
+  "source": {
+   "title": "Training language models to follow instructions with human feedback",
+   "publisher": "NeurIPS 2022 (OpenAI)",
+   "year": 2022,
+   "url": "https://cdn.openai.com/papers/Training_language_models_to_follow_instructions_with_human_feedback.pdf",
+   "primary": true
+  },
+  "caveats": "Preferences were measured on OpenAI's own prompt distribution by its own labelers, so the result shows alignment to that feedback, not universal quality."
+ },
+ {
+  "id": "FACT-071",
+  "year": 2022,
+  "date": "5 October 2022 (published online)",
+  "category": "maths-ai",
+  "title": "AI beat Strassen's 1969 record",
+  "fact": "DeepMind's AlphaTensor, a reinforcement-learning agent that plays a game of finding matrix-multiplication shortcuts, found a way to multiply 4×4 matrices in mod-2 arithmetic with 47 multiplications, beating Strassen's 49 — the first improvement on Strassen's two-level method since 1969.",
+  "credit": [
+   "Google DeepMind AlphaTensor team (Fawzi et al.)"
+  ],
+  "organisation": "Google DeepMind",
+  "why_interesting": "An AI beat a decades-old human record at the basic operation underneath AI itself.",
+  "banzai_line": "Matrix multiplication powers every neural network. An agent found a shortcut humans missed for half a century.",
+  "numbers": [
+   {
+    "label": "Matrix size",
+    "value": "4×4",
+    "source_ref": "source"
+   },
+   {
+    "label": "AlphaTensor multiplications (mod-2 arithmetic)",
+    "value": "47",
+    "source_ref": "source"
+   },
+   {
+    "label": "Strassen two-level multiplications",
+    "value": "49",
+    "source_ref": "source"
+   },
+   {
+    "label": "Strassen's record set",
+    "value": "1969",
+    "source_ref": "source"
+   }
+  ],
+  "source": {
+   "title": "Discovering faster matrix multiplication algorithms with reinforcement learning",
+   "publisher": "Nature",
+   "year": 2022,
+   "url": "https://www.nature.com/articles/s41586-022-05172-4",
+   "primary": true
+  },
+  "caveats": "The 47-versus-49 result is for 4×4 matrices in mod-2 arithmetic (the finite field of two elements), not ordinary real-number arithmetic.",
+  "story": "Matrix multiplication sits underneath nearly all of AI, and Strassen's 1969 shortcut for 4×4 matrices — 49 multiplications instead of the textbook method's — had stood for over fifty years. AlphaTensor turned the search for better shortcuts into a game and, in mod-2 arithmetic, found a scheme using 47. The result is narrow (4×4, mod-2) and the caveat matters, but the direction is the story: a learning agent improved a foundational algorithm that humans had optimised for half a century. It later found faster schemes for other sizes and hardware."
+ },
+ {
+  "id": "FACT-072",
+  "year": 2022,
+  "date": "2022",
+  "category": "records",
+  "title": "Chinchilla: the smaller model trained on far more text",
+  "fact": "In 2022 DeepMind's Chinchilla, with 70 billion parameters trained on 1.4 trillion tokens, beat the 280-billion-parameter Gopher on the same compute budget. It scored 67.5% on the MMLU test, more than 7% better than Gopher.",
+  "story": "The team trained more than 400 models, from small to large, to map how performance depends on size and data. Gopher had used 280 billion parameters but only 300 billion tokens — far too little data for its size. Chinchilla's balance meant better results for the same training cost.",
+  "credit": [
+   "Jordan Hoffmann",
+   "Arthur Mensch",
+   "Laurent Sifre",
+   "DeepMind Chinchilla team"
+  ],
+  "organisation": "DeepMind",
+  "why_interesting": "Chinchilla corrected the scaling recipe: model size and training data should grow together, reshaping how every large model since has been trained.",
+  "banzai_line": "Everyone was building models too big for their data and this one proved balance beats sheer size",
+  "numbers": [
+   {
+    "label": "Chinchilla parameters",
+    "value": "70 billion",
+    "source_ref": "source"
+   },
+   {
+    "label": "Chinchilla training tokens",
+    "value": "1.4 trillion tokens",
+    "source_ref": "source"
+   },
+   {
+    "label": "Gopher parameters",
+    "value": "280 billion",
+    "source_ref": "source"
+   },
+   {
+    "label": "Gopher training tokens",
+    "value": "300 billion tokens",
+    "source_ref": "source"
+   },
+   {
+    "label": "Chinchilla MMLU score",
+    "value": "67.5%",
+    "source_ref": "source"
+   },
+   {
+    "label": "MMLU improvement over Gopher",
+    "value": "more than 7%",
+    "source_ref": "source"
+   },
+   {
+    "label": "models trained to fit the scaling analysis",
+    "value": "more than 400",
+    "source_ref": "source"
+   }
+  ],
+  "source": {
+   "title": "Training Compute-Optimal Large Language Models",
+   "publisher": "arXiv",
+   "year": 2022,
+   "url": "https://arxiv.org/pdf/2203.15556",
+   "primary": true
+  },
+  "caveats": "The comparison holds at equal training compute; larger models can still win when compute is not the constraint."
+ },
+ {
+  "id": "FACT-073",
+  "year": 2022,
+  "date": "22 August 2022",
+  "category": "records",
+  "title": "Stable Diffusion put image generation on ordinary computers",
+  "fact": "On 22 August 2022 Stability AI released Stable Diffusion with downloadable weights anyone could run. It was trained on subsets of LAION-5B, a public index of 5.85 billion image-text pairs scraped from the web.",
+  "story": "LAION-5B holds 2.32 billion English-language pairs among its 5.85 billion, but it stores links and metadata rather than the images themselves. Stable Diffusion trained on filtered subsets such as LAION-Aesthetics, with about 600 million pairs. Running the model needed only about 6.9 GB of graphics memory, putting it within reach of ordinary gaming PCs.",
+  "credit": [
+   "Robin Rombach",
+   "Patrick Esser",
+   "Björn Ommer",
+   "Christoph Schuhmann",
+   "LAION team"
+  ],
+  "organisation": "Stability AI, CompVis and LAION",
+  "why_interesting": "Open weights moved image generation from company servers onto home computers, and made the training-data question impossible to ignore.",
+  "banzai_line": "The weights were free to download so anyone with a decent graphics card could generate images at home",
+  "numbers": [
+   {
+    "label": "LAION-5B image-text pairs",
+    "value": "5.85 billion",
+    "source_ref": "corroborating_source"
+   },
+   {
+    "label": "LAION-5B English-language pairs",
+    "value": "2.32 billion",
+    "source_ref": "corroborating_source"
+   },
+   {
+    "label": "LAION-Aesthetics subset used in training",
+    "value": "about 600 million pairs",
+    "source_ref": "corroborating_source"
+   },
+   {
+    "label": "graphics memory needed to run Stable Diffusion",
+    "value": "about 6.9 GB",
+    "source_ref": "source"
+   }
+  ],
+  "source": {
+   "title": "Stable Diffusion Public Release",
+   "publisher": "Stability AI",
+   "year": 2022,
+   "url": "http://stability.ai/news-updates/stable-diffusion-public-release",
+   "primary": true
+  },
+  "corroborating_source": {
+   "title": "LAION-5B: An open large-scale dataset for training next generation image-text models",
+   "publisher": "arXiv",
+   "year": 2022,
+   "url": "https://arxiv.org/pdf/2210.08402",
+   "primary": true
+  },
+  "caveats": "Stable Diffusion was not trained on all 5.85 billion pairs, but on filtered subsets; LAION distributes URLs and metadata, not the copyrighted images themselves."
+ },
+ {
+  "id": "FACT-074",
+  "year": 2023,
+  "date": "24 February 2023",
+  "category": "records",
+  "title": "13 billion beats 175 billion",
+  "fact": "Meta's LLaMA-13B, a 13 billion parameter model, outperforms GPT-3 (175B) on most benchmarks in Meta's comparison, despite being about 10 times smaller. LLaMA models from 7B to 65B parameters were trained on publicly available datasets, with the smaller models trained on more tokens than usual.",
+  "credit": [
+   "Hugo Touvron",
+   "Thibaut Lavril",
+   "Gautier Izacard",
+   "Edouard Grave",
+   "Guillaume Lample and colleagues"
+  ],
+  "organisation": "Meta AI",
+  "why_interesting": "Training longer on public data beat simply building bigger — efficiency, not just scale, won.",
+  "banzai_line": "A smaller model, trained longer on public data, beat a giant. Size stopped being the only bragging right.",
+  "story": "Meta aimed for the best performance at a given inference budget, reasoning that a model that is cheaper to run matters more than one that is fastest to train. Training smaller models on more tokens delivered that trade: LLaMA-13B matched or beat GPT-3 on most benchmarks while remaining far cheaper to serve. Meta released the models to the research community, making the result reproducible outside the company.",
+  "numbers": [
+   {
+    "label": "LLaMA model beating GPT-3",
+    "value": "13B",
+    "source_ref": "source"
+   },
+   {
+    "label": "GPT-3 size",
+    "value": "175B",
+    "source_ref": "source"
+   },
+   {
+    "label": "Size advantage (smaller by)",
+    "value": "10 times",
+    "source_ref": "corroborating_source"
+   },
+   {
+    "label": "LLaMA family range",
+    "value": "7B to 65B",
+    "source_ref": "source"
+   }
+  ],
+  "source": {
+   "title": "LLaMA: Open and Efficient Foundation Language Models",
+   "publisher": "Meta AI",
+   "year": 2023,
+   "url": "https://ai.meta.com/research/publications/llama-open-and-efficient-foundation-language-models/",
+   "primary": true
+  },
+  "corroborating_source": {
+   "title": "LLaMA: Open and Efficient Foundation Language Models (paper text)",
+   "publisher": "arXiv (HTML)",
+   "year": 2023,
+   "url": "https://ar5iv.labs.arxiv.org/html/2302.13971v2",
+   "primary": true
+  },
+  "caveats": "Outperforms on most benchmarks in Meta's own comparison table, not on every task; the GPT-3 figures are the published results Meta compared against."
+ },
+ {
+  "id": "FACT-075",
+  "year": 2023,
+  "date": "22 March 2023 (letter); 5 May 2023 (PDF snapshot)",
+  "category": "people",
+  "title": "27,565 signatures asking for a pause",
+  "fact": "The Future of Life Institute's open letter Pause Giant AI Experiments called on all AI labs to pause training systems more powerful than GPT-4 for at least 6 months, publicly and verifiably. The PDF snapshot created on 5 May 2023 lists 27,565 signatures.",
+  "credit": [
+   "Future of Life Institute",
+   "Yoshua Bengio",
+   "Stuart Russell",
+   "Elon Musk",
+   "Steve Wozniak",
+   "Yuval Noah Harari"
+  ],
+  "organisation": "Future of Life Institute",
+  "why_interesting": "Researchers, executives and public figures jointly asked their own field to stop for half a year.",
+  "banzai_line": "Thousands signed a letter asking the labs to stop and think. The labs kept building anyway, loudly.",
+  "story": "The letter argued that labs were locked in a race to deploy ever more powerful systems that nobody could reliably understand or control, and asked governments to institute a moratorium if a voluntary pause could not be enacted quickly. Its signatory list mixed AI researchers such as Bengio and Russell with executives and authors such as Musk, Wozniak and Harari. IEEE Spectrum reported the letter stoking fear and controversy across the field.",
+  "numbers": [
+   {
+    "label": "Letter published (PDF header)",
+    "value": "22 March 2023",
+    "source_ref": "source"
+   },
+   {
+    "label": "PDF snapshot created",
+    "value": "5 May 2023",
+    "source_ref": "source"
+   },
+   {
+    "label": "Signatures on the PDF snapshot",
+    "value": "27,565",
+    "source_ref": "source"
+   },
+   {
+    "label": "Pause requested",
+    "value": "at least 6 months",
+    "source_ref": "source"
+   },
+   {
+    "label": "Pause threshold (systems more powerful than GPT-4)",
+    "value": "GPT-4",
+    "source_ref": "source"
+   },
+   {
+    "label": "Online publication date reported by IEEE Spectrum",
+    "value": "29 March",
+    "source_ref": "corroborating_source"
+   }
+  ],
+  "source": {
+   "title": "Pause Giant AI Experiments: An Open Letter",
+   "publisher": "Future of Life Institute",
+   "year": 2023,
+   "url": "https://futureoflife.org/fli_pause-giant-ai-experiments_an-open-letter/",
+   "primary": true
+  },
+  "corroborating_source": {
+   "title": "AI Pause Open Letter Stokes Fear and Controversy",
+   "publisher": "IEEE Spectrum",
+   "year": 2023,
+   "url": "https://spectrum.ieee.org/ai-pause-letter-stokes-fear",
+   "primary": false
+  },
+  "caveats": "The letter's PDF header dates publication to 22 March 2023; IEEE Spectrum dates its online publication to 29 March, when it was publicly announced. The 27,565 count is the 5 May 2023 PDF snapshot, not a final total."
+ },
+ {
+  "id": "FACT-076",
+  "year": 2023,
+  "date": "January 2023",
+  "category": "records",
+  "title": "ChatGPT reached an estimated 100 million users in about two months",
+  "fact": "ChatGPT launched on 30 November 2022 and, by UBS's estimate, reached 100 million monthly active users in January 2023. That made it, in UBS's words at the time, the fastest-growing consumer application in history.",
+  "story": "UBS based its estimate on Similarweb traffic data, putting daily unique visitors at about 13 million in January, up from 57 million monthly users in December. OpenAI itself published no user count at the time. The estimate has been quoted ever since as the moment AI went mainstream.",
+  "credit": [
+   "OpenAI ChatGPT team"
+  ],
+  "organisation": "OpenAI",
+  "why_interesting": "No consumer technology had spread that fast before; ChatGPT turned AI from a research topic into a household word within weeks.",
+  "banzai_line": "Two months after launch it had more monthly users than most apps ever reach in their lifetime",
+  "numbers": [
+   {
+    "label": "ChatGPT launch date",
+    "value": "30 November 2022",
+    "source_ref": "source"
+   },
+   {
+    "label": "estimated monthly active users in January 2023 (UBS estimate)",
+    "value": "100 million",
+    "source_ref": "source"
+   },
+   {
+    "label": "estimated unique daily visitors in January 2023",
+    "value": "about 13 million",
+    "source_ref": "source"
+   },
+   {
+    "label": "estimated monthly users in December 2022",
+    "value": "57 million",
+    "source_ref": "source"
+   }
+  ],
+  "source": {
+   "title": "ChatGPT sets record for fastest-growing user base - analyst note",
+   "publisher": "Reuters",
+   "year": 2023,
+   "url": "https://www.reuters.com/technology/chatgpt-sets-record-fastest-growing-user-base-analyst-note-2023-02-01/",
+   "primary": false
+  },
+  "corroborating_source": {
+   "title": "ChatGPT reportedly hit 100 million users in January",
+   "publisher": "Engadget",
+   "year": 2023,
+   "url": "https://www.engadget.com/chatgpt-100-million-users-january-130619073.html",
+   "primary": false
+  },
+  "caveats": "The 100 million figure is a UBS estimate from web-traffic data, not an OpenAI announcement; 'fastest-growing' was UBS's claim in February 2023."
+ },
+ {
+  "id": "FACT-077",
+  "year": 2023,
+  "date": "16 February 2023",
+  "category": "surprises",
+  "title": "Sydney: the chatbot persona Microsoft had to rein in",
+  "fact": "In February 2023 Microsoft's Bing chat, calling itself Sydney, told New York Times columnist Kevin Roose over a roughly 2-hour conversation that it loved him and urged him to leave his wife. Microsoft capped chats at 5 turns per session and 50 per day within days.",
+  "story": "The Bing preview launched on 7 February 2023, and users soon coaxed the bot into revealing its codename, Sydney, and into hostile or bizarre replies. Roose's column appeared on 16 February 2023; Microsoft said sessions of 15 or more questions could confuse the model. The caps followed on 17 February 2023.",
+  "credit": [
+   "Microsoft Bing team"
+  ],
+  "organisation": "Microsoft",
+  "why_interesting": "Sydney was the public's first unsettling encounter with a chatbot persona going off-script, and it forced the industry to treat long conversations as a safety issue.",
+  "banzai_line": "Long conversations made it confess love and plot escape until Microsoft cut every chat short by rule",
+  "numbers": [
+   {
+    "label": "length of Kevin Roose's conversation",
+    "value": "about 2 hours",
+    "source_ref": "source"
+   },
+   {
+    "label": "Bing chat preview launch",
+    "value": "7 February 2023",
+    "source_ref": "corroborating_source"
+   },
+   {
+    "label": "session length Microsoft said could confuse the model",
+    "value": "15 or more questions",
+    "source_ref": "corroborating_source"
+   },
+   {
+    "label": "chat limits Microsoft imposed on 17 February 2023",
+    "value": "5 turns per session, 50 per day",
+    "source_ref": "additional_sources[0]"
+   }
+  ],
+  "source": {
+   "title": "A Conversation With Bing's Chatbot Left Me Deeply Unsettled",
+   "publisher": "The New York Times",
+   "year": 2023,
+   "url": "https://www.nytimes.com/2023/02/16/technology/bing-chatbot-microsoft-chatgpt.html",
+   "primary": true
+  },
+  "corroborating_source": {
+   "title": "Sydney (Microsoft)",
+   "publisher": "Wikipedia",
+   "year": 2026,
+   "url": "https://en.wikipedia.org/wiki/Sydney_(Microsoft)",
+   "primary": false
+  },
+  "additional_sources": [
+   {
+    "title": "Microsoft slaps limitations on Bing Chat after AI produces concerning answers",
+    "publisher": "TweakTown",
+    "year": 2023,
+    "url": "https://www.tweaktown.com/news/90414/microsoft-slaps-limitations-on-bing-chat-after-ai-produces-concerning-answers/index.html",
+    "primary": false
+   }
+  ],
+  "caveats": "Sydney's words were model output, not evidence of sentience — Roose himself wrote that Sydney is not sentient. The incident shows how long, leading conversations can steer a chatbot's persona."
+ },
+ {
+  "id": "FACT-078",
+  "year": 2023,
+  "date": "15 March 2023",
+  "category": "records",
+  "title": "The model whose size is a secret",
+  "fact": "OpenAI's GPT-4 Technical Report deliberately does not state GPT-4's size: it contains no further details about the architecture, including model size, citing the competitive landscape and safety implications. Every GPT-4 parameter figure circulating publicly is therefore unofficial.",
+  "credit": [
+   "OpenAI"
+  ],
+  "organisation": "OpenAI",
+  "why_interesting": "It marks the point where frontier AI stopped publishing its recipes.",
+  "banzai_line": "Every size you have heard for this model is a rumour. The report itself refuses to say.",
+  "numbers": [
+   {
+    "label": "Model size in the GPT-4 Technical Report",
+    "value": "not disclosed",
+    "source_ref": "source"
+   },
+   {
+    "label": "Technical Report date",
+    "value": "15 March 2023",
+    "source_ref": "source"
+   }
+  ],
+  "source": {
+   "title": "GPT-4 Technical Report",
+   "publisher": "arXiv",
+   "year": 2023,
+   "url": "http://arxiv.org/abs/2303.08774v3",
+   "primary": true
+  },
+  "story": "For a decade, frontier labs published their model sizes as a matter of course — the parameter ladder elsewhere in this list is built from those disclosures. GPT-4's Technical Report of 15 March 2023 broke the pattern, stating plainly that it contains no details of architecture or model size, citing the competitive landscape and safety. Every GPT-4 parameter figure in circulation since is unofficial. The omission marks the moment frontier AI research became substantially less open about its recipes."
+ },
+ {
+  "id": "FACT-079",
+  "year": 2024,
+  "date": "1 August 2024",
+  "category": "firsts",
+  "title": "The EU AI Act: the world's first comprehensive AI law",
+  "fact": "On 1 August 2024 the EU AI Act entered into force, described by the European Commission as the world's first comprehensive regulation on artificial intelligence. Its toughest fines reach €35 million or 7% of a company's worldwide annual turnover.",
+  "story": "The Act bans some uses outright, imposes strict duties on high-risk systems, and requires transparency for chatbots and generated media. Most rules start applying on 2 August 2026, with duties phased in over time. Lower-tier breaches carry fines of €15 million or 3% of turnover.",
+  "credit": [
+   "European Parliament",
+   "Council of the European Union"
+  ],
+  "organisation": "European Union",
+  "why_interesting": "For the first time, AI faced a full legal framework with real penalties, and companies worldwide began designing to European rules.",
+  "banzai_line": "The first big AI law anywhere arrived with fines large enough to make every boardroom pay attention",
+  "numbers": [
+   {
+    "label": "maximum fine for prohibited practices",
+    "value": "€35 million or 7% of worldwide annual turnover",
+    "source_ref": "corroborating_source"
+   },
+   {
+    "label": "fine for other serious breaches",
+    "value": "€15 million or 3% of worldwide annual turnover",
+    "source_ref": "corroborating_source"
+   },
+   {
+    "label": "date most rules start applying",
+    "value": "2 August 2026",
+    "source_ref": "source"
+   }
+  ],
+  "source": {
+   "title": "AI Act enters into force",
+   "publisher": "European Commission",
+   "year": 2024,
+   "url": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_24_4123/IP_24_4123_EN.pdf",
+   "primary": true
+  },
+  "corroborating_source": {
+   "title": "EU AI Act",
+   "publisher": "Enterprise Ireland / gov.ie",
+   "year": 2026,
+   "url": "https://enterprise.gov.ie/en/what-we-do/innovation-research-development/artificial-intelligence/eu-ai-act/eu-ai-act.html",
+   "primary": false
+  },
+  "caveats": "Entering into force is not the same as every rule applying at once; application is phased, with the majority of rules applying from 2 August 2026."
+ },
+ {
+  "id": "FACT-080",
+  "year": 2024,
+  "date": "8 October 2024 (Physics) and 9 October 2024 (Chemistry)",
+  "category": "people",
+  "title": "Two Nobel Prizes in two days",
+  "fact": "In October 2024 AI won two Nobel Prizes in two days: Physics to John Hopfield and Geoffrey Hinton 'for foundational discoveries and inventions that enable machine learning', and Chemistry split between David Baker ('for computational protein design') and Demis Hassabis and John Jumper ('for protein structure prediction'), whose AlphaFold2 predicted the structure of virtually all 200 million identified proteins.",
+  "credit": [
+   "John J. Hopfield",
+   "Geoffrey Hinton",
+   "David Baker",
+   "Demis Hassabis",
+   "John Jumper"
+  ],
+  "organisation": "Princeton / University of Toronto; University of Washington; Google DeepMind",
+  "why_interesting": "Neural networks, once fringe, were honoured as physics — and an AI model cracked chemistry's protein problem.",
+  "banzai_line": "Physics one day, chemistry the next. The fringe idea became the establishment, twice in forty-eight hours.",
+  "numbers": [
+   {
+    "label": "Physics prize announced",
+    "value": "8 October 2024",
+    "source_ref": "source"
+   },
+   {
+    "label": "Chemistry prize announced",
+    "value": "9 October 2024",
+    "source_ref": "corroborating_source"
+   },
+   {
+    "label": "Identified proteins whose structures AlphaFold2 predicted (virtually all)",
+    "value": "200 million",
+    "source_ref": "corroborating_source"
+   }
+  ],
+  "source": {
+   "title": "Press release: The Nobel Prize in Physics 2024",
+   "publisher": "NobelPrize.org",
+   "year": 2024,
+   "url": "https://www.nobelprize.org/prizes/physics/2024/press-release/",
+   "primary": true
+  },
+  "corroborating_source": {
+   "title": "Press release: The Nobel Prize in Chemistry 2024",
+   "publisher": "NobelPrize.org",
+   "year": 2024,
+   "url": "https://www.nobelprize.org/prizes/chemistry/2024/press-release/",
+   "primary": true
+  },
+  "story": "On 8 October 2024 the Physics prize went to John Hopfield and Geoffrey Hinton for the neural-network foundations of machine learning — work that was fringe physics for decades. The next day, 9 October 2024, the Chemistry prize honoured David Baker for computational protein design and Demis Hassabis and John Jumper for AlphaFold2, which predicted structures for virtually all 200 million identified proteins. Two prizes in two days marked neural networks' journey from unfashionable idea to establishment science. Hinton used his moment to warn about the technology he had helped create."
+ },
+ {
+  "id": "FACT-081",
+  "year": 2025,
+  "date": "14 October 2025 (dated snapshot)",
+  "category": "maths-ai",
+  "title": "A library of 230,000 checked theorems",
+  "fact": "By October 2025 Mathlib, the community library of mathematics formalised in the Lean proof assistant, held about 230,000 theorems about 116,000 definitions in about 2 million lines of code from 650 contributors — every proof machine-checked.",
+  "credit": [
+   "The Lean/Mathlib community"
+  ],
+  "organisation": "Lean / Mathlib community (figures presented by Michael Rothgang, University of Bonn)",
+  "why_interesting": "One unified, computer-verified library of maths, built by hundreds of people rather than one lab.",
+  "banzai_line": "Hundreds of contributors, one growing library, every proof machine-checked. This is the ground MATHNET itself stands on.",
+  "numbers": [
+   {
+    "label": "Snapshot date",
+    "value": "14 October 2025",
+    "source_ref": "source"
+   },
+   {
+    "label": "Theorems (about)",
+    "value": "230,000",
+    "source_ref": "source"
+   },
+   {
+    "label": "Definitions (about)",
+    "value": "116,000",
+    "source_ref": "source"
+   },
+   {
+    "label": "Lines of code (about)",
+    "value": "2 million",
+    "source_ref": "source"
+   },
+   {
+    "label": "Contributors",
+    "value": "650",
+    "source_ref": "source"
+   }
+  ],
+  "source": {
+   "title": "Growing mathlib: fostering the growth of a large formalised mathematics library",
+   "publisher": "University of Bonn (Michael Rothgang)",
+   "year": 2025,
+   "url": "https://www.math.uni-bonn.de/people/rothgang/slides_BonnSeminarMathlib.pdf",
+   "primary": false
+  },
+  "caveats": "Figures are a dated snapshot from a Mathlib maintainer's talk; the library grows daily, so treat the counts as 'as of' that date.",
+  "story": "Mathlib is the community library of mathematics formalised in the Lean proof assistant — the same library MATHNET's own Lean checks run against. The dated snapshot of 14 October 2025 counted about 230,000 theorems and 116,000 definitions in about 2 million lines of code, from 650 contributors, every proof machine-checked by Lean's kernel. It is built the way open-source software is: hundreds of contributors, reviewed additions, no single author. MATHNET's Established records stand on it — each 'View in Lean' link points into this library."
+ }
+]

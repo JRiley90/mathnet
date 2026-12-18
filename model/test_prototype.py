@@ -218,7 +218,7 @@ _HERE = Path(__file__).resolve().parent
 # root and died with "cannot read html/model". The defaults are now
 # resolved from this file's own location, so the suite works from
 # ANY working directory.
-HTML = sys.argv[1] if len(sys.argv) > 1 else str(_HERE / "generated-prototype-v38.html")
+HTML = sys.argv[1] if len(sys.argv) > 1 else str(_HERE / "generated-prototype-v39.html")
 MODEL = sys.argv[2] if len(sys.argv) > 2 else str(_HERE / "mathnet-model-v1.json")
 
 DIM_LABELS = [
@@ -1055,7 +1055,7 @@ try:
         r12_ok = False
         r12_detail.append("ticker is not inside the sticky header")
     _meta12 = re.search(r'<meta name="mathnet-build" '
-                        r'content="(v38-[0-9a-f]{12})" />', html)
+                        r'content="(v39-[0-9a-f]{12})" />', html)
     if not _meta12 or f"Build: {_meta12.group(1)}" not in html:
         r12_ok = False
         r12_detail.append("footer Build token != build marker meta")
@@ -1550,7 +1550,8 @@ try:
         return html[_a:_b if _b != -1 else len(html)]
 
     _lab_region = _region('id="view-lab"', 'id="view-ai"')
-    _ai_region = _region('id="view-ai"', "<footer>")
+    _ai_region = _region('id="view-ai"', 'id="view-facts"')
+    _facts_region = _region('id="view-facts"', "<footer>")
     _model_text = Path(MODEL).read_text(encoding="utf-8")
     _lab_path = Path(MODEL).resolve().parent / "research-preprints.json"
     _ai_path = Path(MODEL).resolve().parent / "ai-breakthroughs.json"
@@ -1889,6 +1890,45 @@ try:
                 r18_ok = False
                 r18_detail.append(f"{_e['id']}: source link {_u} "
                                   "missing")
+    # R33 (v39 Facts, Option B lazy asset): 81 sourced facts ship
+    # as assets/ai-facts-v39.json fetched on first open, never
+    # inlined; FACT-063 canonical arXiv + Microsoft announcement.
+    _r33_detail = []
+    try:
+        _facts_data = json.loads((Path(MODEL).resolve().parent /
+            "ai-facts.json").read_text(encoding="utf-8"))
+        _asset = json.loads((Path(MODEL).resolve().parent / "assets" /
+            "ai-facts-v39.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError) as _e33:
+        _facts_data, _asset = [], []
+        _r33_detail.append(f"facts data/asset unreadable: {_e33}")
+    if len(_facts_data) != 81 or _asset != _facts_data:
+        _r33_detail.append("facts asset != 81-record source data")
+    if [e.get("id") for e in _facts_data] != \
+            [f"FACT-{i:03d}" for i in range(1, 82)]:
+        _r33_detail.append("fact ids not FACT-001..081 contiguous")
+    _f63 = next((e for e in _facts_data if e.get("id") == "FACT-063"), {})
+    if (_f63.get("source") or {}).get("url") != \
+            "https://arxiv.org/abs/2201.11990":
+        _r33_detail.append("FACT-063 source is not canonical arXiv")
+    if ((_f63.get("corroborating_source") or {}).get("url") or "") != \
+            ("https://www.microsoft.com/en-us/research/blog/"
+             "using-deepspeed-and-megatron-to-train-"
+             "megatron-turing-nlg-530b-the-worlds-largest-"
+             "and-most-powerful-generative-language-model/"):
+        _r33_detail.append("FACT-063 corroborating URL not exact "
+                           "canonical Microsoft URL")
+    if "Gwern" in json.dumps(_facts_data):
+        _r33_detail.append("Gwern mirror still in facts data")
+    for _need33 in ('id="view-facts"', "assets/ai-facts-v39.json",
+                    'data-view="facts"', "<b>81</b> facts"):
+        if _need33 not in html:
+            _r33_detail.append(f"facts shell missing {_need33!r}")
+    if 'id="fact-FACT-' in html:
+        _r33_detail.append("fact cards inlined (lazy asset breached)")
+    check("R33 AI/SI Facts lazy asset (81 facts, FACT-063 canonical)",
+          not _r33_detail, "; ".join(_r33_detail[:6]))
+
     check("R18 AI/SI Breakthroughs guards (schema, two distinct "
           "sources, status enum, sourced numbers, Banzai bubbles "
           "verbatim, segregation, no proof language)",
@@ -5580,7 +5620,7 @@ try:
                     r35_detail.append(
                         f"router link #{_a35} has no target "
                         f"element")
-            elif _kind35 not in ("view", "proof", "realm"):
+            elif _kind35 not in ("view", "proof", "realm", "fact"):
                 r35_detail.append(
                     f"unknown router fragment #{_a35}")
         elif _a35 not in _ids35:
@@ -5851,9 +5891,9 @@ try:
     _sheet_items37 = re.findall(r'class="more-item"',
                                 _sheet37.group(1)) \
         if _sheet37 else []
-    if len(_sheet_items37) != 9:
+    if len(_sheet_items37) != 10:
         r37_detail.append(
-            f"More sheet items {len(_sheet_items37)} != 9 "
+            f"More sheet items {len(_sheet_items37)} != 10 "
             "(monograph More)")
     if _sheet37 and "unref-badge" not in _sheet37.group(1):
         r37_detail.append("More sheet Lab UNREFEREED badge absent")
@@ -5863,9 +5903,9 @@ try:
     _pop37 = re.search(r'id="more-popover"[^>]*>(.*?)</div>',
                        html_shipped, re.S)
     if not _pop37 or len(re.findall(r'class="more-item"',
-                                    _pop37.group(1))) != 8:
-        r37_detail.append("More popover items != 8 (monograph)")
-    for _dest37 in ("explore", "journey", "lean", "lab", "ai",
+                                    _pop37.group(1))) != 9:
+        r37_detail.append("More popover items != 9 (monograph + Facts)")
+    for _dest37 in ("explore", "journey", "lean", "lab", "ai", "facts",
                     "contribute"):
         if f'data-view="{_dest37}"' not in html_shipped:
             r37_detail.append(
@@ -6014,11 +6054,11 @@ try:
                 if _it40.lower() not in (
                         "universe", "explore", "browse",
                         "map", "ask", "graph", "journey",
-                        "learn", "lean", "lab", "ai",
+                        "learn", "lean", "lab", "ai", "facts",
                         "contribute"):
                     r40_detail.append(
                         f"unknown view route #{_a40}")
-            elif _k40 not in ("proof", "realm"):
+            elif _k40 not in ("proof", "realm", "fact"):
                 r40_detail.append(
                     f"unknown router fragment #{_a40}")
         elif _a40 not in _ids40:
