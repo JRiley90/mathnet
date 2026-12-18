@@ -161,7 +161,7 @@ _REPO_TEMPLATE = (_HERE.parent / "cycle24-work" / "base-template"
                   / "mathnet-mathematical-intelligence-network.html")
 TEMPLATE = str(_REPO_TEMPLATE.resolve()) if _REPO_TEMPLATE.exists() else str(
     (_HERE / "../../../your_files/mathnet-mathematical-intelligence-network/mathnet-mathematical-intelligence-network.html").resolve())
-OUT = "generated-prototype-v37.html"
+OUT = "generated-prototype-v38.html"
 
 m = json.load(open(MODEL))
 html = open(TEMPLATE).read()
@@ -2885,7 +2885,7 @@ patch_once("document.querySelectorAll('.tab').forEach(function(t){\n"
 #     (39 unrefereed preprints, quarantined in their own view;
 #     R17 guards the segregation, incl. the regex quarantine —
 #     "Jensen's inequality" is classical content and stays);
-#   * model/ai-breakthroughs.json (14 documented milestones,
+#   * model/ai-breakthroughs.json (25 documented milestones,
 #     each introduced by a Banzai speech bubble; R18 guards);
 #   * model/assets/banzai-cutout.png (Jake's Banzai — the
 #     super-realistic version, no ring, not the cartoon, as a
@@ -2926,7 +2926,7 @@ else:
 assert len(_lab_items) == 49, f"expected 49 lab items, got {len(_lab_items)}"
 assert all(i["verification"]["human_refereed"] is False for i in _lab_items), \
     "a lab item claims human refereeing — refusing to build"
-assert len(_ai) == 14 and all(e.get("banzai_line") for e in _ai), \
+assert len(_ai) == 25 and all(e.get("banzai_line") for e in _ai), \
     "ai-breakthroughs.json incomplete — refusing to build"
 
 
@@ -3547,7 +3547,7 @@ _build_sha = hashlib.sha256()
 for _bi in _BUILD_INPUTS:
     _build_sha.update(_bi.encode("utf-8"))
     _build_sha.update((_HERE / _bi).read_bytes())
-_BUILD_MARKER = "v37-" + _build_sha.hexdigest()[:12]
+_BUILD_MARKER = "v38-" + _build_sha.hexdigest()[:12]
 patch_once('<meta name="color-scheme" content="dark light" />',
            '<meta name="color-scheme" content="dark light" />\n'
            f'<meta name="mathnet-build" '

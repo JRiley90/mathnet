@@ -218,7 +218,7 @@ _HERE = Path(__file__).resolve().parent
 # root and died with "cannot read html/model". The defaults are now
 # resolved from this file's own location, so the suite works from
 # ANY working directory.
-HTML = sys.argv[1] if len(sys.argv) > 1 else str(_HERE / "generated-prototype-v37.html")
+HTML = sys.argv[1] if len(sys.argv) > 1 else str(_HERE / "generated-prototype-v38.html")
 MODEL = sys.argv[2] if len(sys.argv) > 2 else str(_HERE / "mathnet-model-v1.json")
 
 DIM_LABELS = [
@@ -1055,7 +1055,7 @@ try:
         r12_ok = False
         r12_detail.append("ticker is not inside the sticky header")
     _meta12 = re.search(r'<meta name="mathnet-build" '
-                        r'content="(v37-[0-9a-f]{12})" />', html)
+                        r'content="(v38-[0-9a-f]{12})" />', html)
     if not _meta12 or f"Build: {_meta12.group(1)}" not in html:
         r12_ok = False
         r12_detail.append("footer Build token != build marker meta")
@@ -1817,6 +1817,34 @@ try:
     if re.search(r"MN-(THM|PRF|FML|VRF|SRC|DEP|CON)-\d{6}", _ai_region):
         r18_ok = False
         r18_detail.append("an MN id appears in the Breakthroughs view")
+    # R18 leak guard (v38 Gemini blocking 1, 18 Dec 2026):
+    # internal staging/TODO instructions must never render in
+    # public Breakthroughs copy (AI-020 caveats leak class).
+    _LEAK = re.compile(
+        r"\b(TODO|FIXME|TBD|XXX)\b|must be expanded|"
+        r"at staging|before staging|staging note|"
+        r"placeholder|lorem ipsum", re.I)
+    def _strings(_v):
+        if isinstance(_v, str):
+            yield _v
+        elif isinstance(_v, dict):
+            for _x in _v.values():
+                yield from _strings(_x)
+        elif isinstance(_v, list):
+            for _x in _v:
+                yield from _strings(_x)
+    for _e in _ai_data:
+        for _txt in _strings(_e):
+            _lm = _LEAK.search(_txt)
+            if _lm:
+                r18_ok = False
+                r18_detail.append(
+                    f"{_e.get('id')}: internal leak "
+                    f"{_lm.group(0)!r} in public copy")
+    if _LEAK.search(_ai_region):
+        r18_ok = False
+        r18_detail.append("internal leak text rendered in "
+                          "Breakthroughs view")
     _ai_low = _ai_region.lower()
     for _bad in ("verified proof", "lean-verified", "mathnet-verified"):
         if _bad in _ai_low:
