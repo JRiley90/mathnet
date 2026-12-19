@@ -161,7 +161,7 @@ _REPO_TEMPLATE = (_HERE.parent / "cycle24-work" / "base-template"
                   / "mathnet-mathematical-intelligence-network.html")
 TEMPLATE = str(_REPO_TEMPLATE.resolve()) if _REPO_TEMPLATE.exists() else str(
     (_HERE / "../../../your_files/mathnet-mathematical-intelligence-network/mathnet-mathematical-intelligence-network.html").resolve())
-OUT = "generated-prototype-v39.html"
+OUT = "generated-prototype-v40.html"
 
 m = json.load(open(MODEL))
 html = open(TEMPLATE).read()
@@ -2924,7 +2924,7 @@ else:
     _avatar_b64 = "".join(
         (_HERE / "assets" / "banzai-cutout.b64.txt").read_text(
             encoding="ascii").split())
-assert len(_lab_items) == 49, f"expected 49 lab items, got {len(_lab_items)}"
+assert len(_lab_items) == 59, f"expected 49 lab items, got {len(_lab_items)}"
 assert all(i["verification"]["human_refereed"] is False for i in _lab_items), \
     "a lab item claims human refereeing — refusing to build"
 assert len(_ai) == 25 and all(e.get("banzai_line") for e in _ai), \
@@ -2935,7 +2935,7 @@ assert len(_facts) == 81 and [e["id"] for e in _facts] == \
 # when the Facts view first opens (never inlined: rendered Facts
 # would breach the 2,450,000B ceiling).
 (_HERE / "assets").mkdir(exist_ok=True)
-(_HERE / "assets" / "ai-facts-v39.json").write_text(
+(_HERE / "assets" / "ai-facts-v40.json").write_text(
     json.dumps(_facts, ensure_ascii=False, separators=(",", ":")),
     encoding="utf-8")
 
@@ -3041,8 +3041,8 @@ for _fn, _txt in _lean_files.items():
 _LAB_DOC = ("https://docs.google.com/document/d/"
             "1_-K9cD3la-YI4AsjpRJNCY1PCZZMEXmqMXDkr-aH9vs/edit")
 _LAB_BANNER = ("AUTHOR'S RESEARCH PREPRINTS — NOT HUMAN-REFEREED. "
-               "These results are from Jake Riley's working manuscript "
-               "'From Grokking to Geometry'. They are strictly separated "
+               "These results are from J. Riley's working manuscripts "
+               "(From Grokking to Geometry, EMO and CCA_GAUGE). They are strictly separated "
                "from MATHNET's established classical collection and have "
                "NOT undergone independent human peer review. They are "
                "published here so anyone can check them.")
@@ -3093,8 +3093,11 @@ def _lab_empirical_chip(text):
 
 
 def _lab_part(item):
-    mo = re.search(r"(\d+)\.", item["paper_ref"])
-    return mo.group(1) if mo else "?"
+    if item["paper_ref"].startswith("EMO"):
+        return "EMO"
+    if item["paper_ref"].startswith("CCA"):
+        return "CCA"
+    return "Grokking"
 
 
 def _lab_card(item):
@@ -3121,20 +3124,13 @@ def _lab_card(item):
     out.append(f'<h3>{_esc(item["title"])}</h3>')
     out.append(f'<p class="lab-plain">{_esc(item["statement_plain"])}</p>')
     out.append('<div class="lab-chips">'
-               '<span class="lchip">Hand proof in manuscript</span>'
-               f'<span class="lchip {lean_cls}">Lean bundle: {lean_chip}</span>'
+               + ('<span class="lchip">Hand proof in manuscript</span>' if v.get('hand_proof_in_paper') else '<span class="lchip">Machine-checked declarations</span>')
+               + f'<span class="lchip {lean_cls}">Lean bundle: {lean_chip}</span>'
                f'<span class="lchip">Empirical checks: {emp_chip}</span>'
                '<span class="lchip review">Human peer review: None yet</span>'
                '</div>')
     out.append(f'<h4>Statement</h4><p class="lab-stmt">'
                f'{_esc(item["statement"])}</p>')
-    if item.get("figure"):
-        _f = item["figure"]
-        out.append('<figure class="mono-fig">' + _f["svg"] +
-                   '<figcaption>' + _esc(_f["caption"]) +
-                   '<span class="fig-prov">Deterministic figure — ' +
-                   _esc(_f["verified_by"]) +
-                   '</span></figcaption></figure>')
     if item.get("figure"):
         _f = item["figure"]
         out.append('<figure class="mono-fig">' + _f["svg"] +
@@ -3148,7 +3144,7 @@ def _lab_card(item):
                    f'{_paras(v["empirical_checks"])}')
     if item.get("notes"):
         out.append(f'<h4>Caveats &amp; part statuses</h4>{_paras(item["notes"])}')
-    if files:
+    if files or v["lean_bundle"] == "compiled":
         out.append(f'<h4>Lean bundle</h4>{_paras(v["lean_details"])}')
         for fn in files:
             pre_id = f'lean-{item["id"]}-{fn}'
@@ -3158,9 +3154,14 @@ def _lab_card(item):
                 f'{_esc(_lean_files[fn])}</pre>'
                 f'<button class="copy-btn" data-copy="{pre_id}">'
                 f'Copy Lean code</button></details>')
-    check = [f'<li><strong>Paper:</strong> {_esc(item["paper_location"])} in '
-             f'<a href="{_LAB_DOC}">From Grokking to Geometry</a> — the '
-             f'statement, proof and checks are in that section.</li>']
+    _src = ("EMO Paper A / S1 / S2" if _lab_part(item) == "EMO"
+            else "CCA_GAUGE frozen v1.9.3" if _lab_part(item) == "CCA"
+            else None)
+    check = [f'<li><strong>Paper:</strong> {_esc(item["paper_location"])}'
+             + (f' in {_src} — the statement and proof are there.</li>'
+                if _src else
+                f' in <a href="{_LAB_DOC}">From Grokking to Geometry</a> — the '
+                f'statement, proof and checks are in that section.</li>')]
     for fn in files:
         decls = [d for d in _lean_decls.get(fn, [])
                  if d in (v["lean_details"] or "")]
@@ -3188,9 +3189,10 @@ def _lab_card(item):
                      'found" above.</li>')
     out.append('<div class="lab-check"><h4>How to check this</h4><ul>'
                + "".join(check) + '</ul></div>')
-    out.append(f'<p class="lab-src">Source: {_esc(item["paper_location"])} — '
-               f'<a href="{_LAB_DOC}">From Grokking to Geometry</a> · '
-               f'<a href="#lab={item["id"]}">Link to this item</a></p>')
+    out.append(f'<p class="lab-src">Source: {_esc(item["paper_location"])}'
+               + (f' — {_src}' if _src else
+                  f' — <a href="{_LAB_DOC}">From Grokking to Geometry</a>')
+               + f' · <a href="#lab={item["id"]}">Link to this item</a></p>')
     out.append('</article>')
     return "".join(out)
 
@@ -3203,8 +3205,8 @@ _lab_html = (
     '    <h2 class="section">Research Lab (Unrefereed)</h2>\n'
     f'    <div class="lab-banner" role="note" aria-label="Research Lab status"><strong>{_esc(_LAB_BANNER.split(". ")[0])}.</strong> '
     f'{_esc(". ".join(_LAB_BANNER.split(". ")[1:]))}</div>\n'
-    '    <p class="section-sub">This is Jake Riley\'s own research: results '
-    'proved in his working manuscript <em>From Grokking to Geometry</em>, '
+    '    <p class="section-sub">This is J. Riley\'s own research: results '
+    'proved in his working manuscripts <em>From Grokking to Geometry</em>, EMO and CCA_GAUGE, '
     'published here so anyone can check them. Nothing in this tab has been '
     'through independent human peer review, and nothing here is part of '
     'MATHNET\'s established collection of classical proofs — the two are kept '
@@ -3214,9 +3216,9 @@ _lab_html = (
     f'<span><b>{_n_lab_lean}</b> with Lean bundles</span>'
     '<span><b>0</b> human-refereed</span></div>\n'
     '    <div class="lab-filters">'
-    '<select id="lab-filter-part" aria-label="Filter by paper section">'
-    '<option value="all">All sections</option>'
-    + "".join(f'<option value="{p}">Section {p}</option>' for p in _lab_parts)
+    '<select id="lab-filter-part" aria-label="Filter by work">'
+    '<option value="all">All works</option>'
+    + "".join(f'<option value="{p}">{p}</option>' for p in _lab_parts)
     + '</select>'
     '<select id="lab-filter-lean" aria-label="Filter by Lean bundle status">'
     '<option value="all">Any Lean status</option>'
@@ -3226,8 +3228,8 @@ _lab_html = (
     '    <p id="lab-count" class="section-sub" aria-live="polite"></p>\n'
     + "\n".join(_lab_card(i) for i in _lab_items)
     + '\n    <p class="lab-foot">Every item above is unrefereed author work '
-    f'from <a href="{_LAB_DOC}">From Grokking to Geometry</a>. If you find a '
-    'gap, that is the Lab working as intended — the paper records its own '
+    'from the manuscripts named on each card. If you find a '
+    'gap, that is the Lab working as intended — the papers record their own '
     'falsified sub-claims the same way.</p>\n  </section>\n\n  ')
 
 # --- AI/SI Breakthroughs rendering ---
@@ -3392,7 +3394,7 @@ function card(e){
 function load(){
  if(loaded||loading)return;loading=true;
  var st=document.getElementById("facts-status");if(st)st.textContent="Loading facts…";
- (typeof fetch==="function"?fetch("assets/ai-facts-v39.json"):Promise.reject(new Error("no fetch"))).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+ (typeof fetch==="function"?fetch("assets/ai-facts-v40.json"):Promise.reject(new Error("no fetch"))).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
  .then(function(d){loaded=true;loading=false;
   document.getElementById("facts-list").innerHTML=d.map(card).join("");
   if(st)st.textContent=d.length+" facts, loaded.";
@@ -3630,7 +3632,7 @@ _build_sha = hashlib.sha256()
 for _bi in _BUILD_INPUTS:
     _build_sha.update(_bi.encode("utf-8"))
     _build_sha.update((_HERE / _bi).read_bytes())
-_BUILD_MARKER = "v39-" + _build_sha.hexdigest()[:12]
+_BUILD_MARKER = "v40-" + _build_sha.hexdigest()[:12]
 patch_once('<meta name="color-scheme" content="dark light" />',
            '<meta name="color-scheme" content="dark light" />\n'
            f'<meta name="mathnet-build" '

@@ -1,15 +1,18 @@
 {
  "_meta": {
   "title": "MATHNET Research Lab — author's research preprints (unrefereed)",
-  "source_paper": "From Grokking to Geometry: New Discoveries in Intelligence and Mathematics",
+  "source_paper": "From Grokking to Geometry; EMO Paper A with S1/S2; CCA_GAUGE frozen v1.9.3",
   "source_doc_id": "1_-K9cD3la-YI4AsjpRJNCY1PCZZMEXmqMXDkr-aH9vs",
-  "author": "Jake Riley (with Muse and Gemini)",
-  "status": "NOT HUMAN-REFEREED. Every item is stated exactly as verified against the paper on 6 Dec 2026; nothing here is part of MATHNET's established classical collection.",
-  "item_count": 49,
+  "author": "J. Riley (with Muse and Gemini)",
+  "status": "NOT HUMAN-REFEREED. Grokking items verified against the paper; EMO/CCA items stated as in their manuscripts with checking labelled per card. Nothing here is part of MATHNET established classical collection.",
+  "item_count": 59,
   "lean_bundles": {
    "grokking_geometry_proofs.lean": "model/research-lab-lean/grokking_geometry_proofs.lean (as published in the Doc; FAILS at ridge_whitening_numerator — see RL-036; repaired copy: grokking_geometry_proofs.REPAIRED.lean)",
    "theorem331_proofs.lean": "model/research-lab-lean/theorem331_proofs.lean (compiles as published)",
-   "mathlib_suite_329_330.lean": "model/research-lab-lean/mathlib_suite_329_330.lean (Mathlib-dependent; algebra sympy-verified, not type-checked)"
+   "mathlib_suite_329_330.lean": "model/research-lab-lean/mathlib_suite_329_330.lean (Mathlib-dependent; algebra sympy-verified, not type-checked)",
+   "EMO_Completion_Cores.lean": "cycle24-work/emo-completion/EMO_Completion_Cores.lean SHA-256 4f3d15171e2071da23771f2ebca629f173b9db4b29eaa65cffbbd20966bedc87 (compiles exit 0, no sorry; tables layer SHA-pinned in evidence pack, not inlined)",
+   "EMO_Stage1_and_CA.lean": "cycle24-work/EMO_Stage1_and_CA.lean SHA-256 9dc9fdc50077f8f43eaefb017b97054366b4a14233a1e0d7ebe3505d9455e254 (as filed, erratum E-EMO-08 on RL-053)",
+   "EMO_Tables (table layer)": "cycle24-work/emo-completion/tables/EMO_Tables_Data.lean SHA-256 b85787107077b91a346bcb12d21008be7a38bc86a2f136e4d489c9d978a26419; cycle24-work/emo-completion/tables/EMO_Tables_Codes.lean SHA-256 18775573c2932577fd76bdcb0d3ac6ae5daa5d2601499fc3b791639fb6edd845; cycle24-work/emo-completion/tables/EMO_Tables.lean SHA-256 420a2a883e883b231dada85c282838d7ed07218c0fd318a67ce2d2ec0890c700; cycle24-work/emo-completion/tables/EMO_Tables_Bridge.lean SHA-256 ebc5abc91a6fb7497ff1ba50934d420e8f668e80cefe616df4c9c2781aa34fd4; cycle24-work/emo-completion/tables/EMO_Tables_Bridge_MSat.lean SHA-256 632cdef3d2ddc5d4fe4d4b89005a5c2cbc8924642644d745d70f6705ab486c9f; cycle24-work/emo-completion/tables/EMO_Tables_Connect.lean SHA-256 8b82d98f2f1ad0965a6b95ae22b28ab7496d198af3ee0129672808b5382d6764; cycle24-work/emo-completion/tables/AxiomCheck.lean SHA-256 06b23e2b3f9dcef94d7ca972875f6380e6cc55b4725afd5514f7aec02c1bdf8a"
   },
   "exclusions": "Quarantined and out-of-scope items are documented with reasons in research-lab-spec.md (the Lab data itself carries no quarantined references)."
  },
@@ -915,6 +918,246 @@
     "provenance_type": "deterministic-svg",
     "svg": "<svg viewBox=\"0 0 340 200\" width=\"340\" role=\"img\" aria-label=\"Figure 56\"><g font-family=\"Georgia,serif\" font-size=\"11\" fill=\"currentColor\"><text x=\"170\" y=\"18\" text-anchor=\"middle\" font-size=\"12\">Figure 56</text><line x1=\"46\" y1=\"158\" x2=\"330\" y2=\"158\" stroke=\"currentColor\"/><line x1=\"46\" y1=\"34\" x2=\"46\" y2=\"158\" stroke=\"currentColor\"/><rect x=\"60\" y=\"34.4\" width=\"66\" height=\"123.6\" fill=\"none\" stroke=\"currentColor\"/><text x=\"93.0\" y=\"30.4\" text-anchor=\"middle\">0.997</text><text x=\"93.0\" y=\"174\" text-anchor=\"middle\">p=23</text><rect x=\"146\" y=\"44.5\" width=\"66\" height=\"113.5\" fill=\"none\" stroke=\"currentColor\"/><text x=\"179.0\" y=\"40.5\" text-anchor=\"middle\">0.915</text><text x=\"179.0\" y=\"174\" text-anchor=\"middle\">p=31</text><rect x=\"232\" y=\"105.9\" width=\"66\" height=\"52.1\" fill=\"none\" stroke=\"currentColor\"/><text x=\"265.0\" y=\"101.9\" text-anchor=\"middle\">0.42</text><text x=\"265.0\" y=\"174\" text-anchor=\"middle\">Jaccard</text></g></svg>",
     "verified_by": "Muse (values transcribed from paper section; deterministic SVG; phone-readable labels)"
+   }
+  },
+  {
+   "id": "RL-050",
+   "paper_ref": "EMO S2 §7–§7B (Lemma D2, Lemmas M1–M4)",
+   "title": "M_SAT Decides SAT: All-Size Correctness, ERR-Freedom and Halting",
+   "statement": "For every n ≥ 1, m ≥ 0 and every valid encoded CNF ψ (all literal indices < n), the 59-state, 25-symbol machine M_SAT halts in ACC iff ψ is satisfiable and in REJ otherwise, in O(2^n(M_lit·n·k·L + L)) steps; ERR never occurs on encoded inputs (Lemma D2). Malformed encoded tapes (some literal index n ≤ u < 2^k) always halt in REJ, never ACC. Proof: D2 joint induction (invariants I-kind/I-sync/I-region, I-sync in its restated synchronisation-point form) plus §7B semantic correctness M1 (literal evaluation, with strengthened sat-hypothesis) – M4 (binary-counter exhaustion). The 93 saturated-unexercised transitions are evidence-not-proof and are not needed by D2/M1–M4 under the repaired invariants.",
+   "statement_plain": "A fixed small machine on a ring tape checks every assignment and accepts exactly the satisfiable formulas, never erroring on a properly encoded input. Hand proof plus machine-checked table layer; not human-refereed.",
+   "proof_summary": "D2 ERR-freedom by joint induction over kind/sync/region invariants with all partial read-sets discharged; M1–M4 evaluate literals, clauses, formula, then exhaust the binary counter. Seven text repairs (restated I-sync, six discharges, boundary correction, CA head-conservation, M1 hypothesis, malformed-index lemma, runtime cosmetics) are part of the record.",
+   "verification": {
+    "hand_proof_in_paper": true,
+    "lean_bundle": "compiled",
+    "lean_details": "Table layer machine-checked (Lean, kernel-verified): 999-row M_SAT table formalised, fixpoint closure/no-dangerous-rows on R=111, entry uniqueness with halting-REJ exemption, sigma_write in corrected disjunction form, firing census 827/999, undefined pairs 476/1,475, sync discharges in trace form. Counter-exhaustion core Lean-checked (counter_exhausts, counter_least_witness, total_bound). Positional/sweep induction remains hand-proof + batteries. Standard axioms only, no sorryAx, no native_decide. Bundle: EMO_Completion_Cores.lean SHA-256 4f3d15171e2071da23771f2ebca629f173b9db4b29eaa65cffbbd20966bedc87; table-layer files pinned below. Table-layer Lean files (not inlined, size): EMO_Tables_Data.lean SHA-256 b85787107077b91a346bcb12d21008be7a38bc86a2f136e4d489c9d978a26419; EMO_Tables_Codes.lean SHA-256 18775573c2932577fd76bdcb0d3ac6ae5daa5d2601499fc3b791639fb6edd845; EMO_Tables.lean SHA-256 420a2a883e883b231dada85c282838d7ed07218c0fd318a67ce2d2ec0890c700; EMO_Tables_Bridge.lean SHA-256 ebc5abc91a6fb7497ff1ba50934d420e8f668e80cefe616df4c9c2781aa34fd4; EMO_Tables_Bridge_MSat.lean SHA-256 632cdef3d2ddc5d4fe4d4b89005a5c2cbc8924642644d745d70f6705ab486c9f; EMO_Tables_Connect.lean SHA-256 8b82d98f2f1ad0965a6b95ae22b28ab7496d198af3ee0129672808b5382d6764; AxiomCheck.lean SHA-256 06b23e2b3f9dcef94d7ca972875f6380e6cc55b4725afd5514f7aec02c1bdf8a. CSV pins: M* tqbf_machine_table.csv SHA-256 36e27ee13500bb7a3ba31eb1b07ab9d6872cdf7d43ba7f7b3277e857c793db73; M_SAT CSV SHA-256 1f41af310362d866fc320d5f360c42d10bffd56a939a7157b2678442ec3e72b2.",
+    "empirical_checks": "Batteries reproduced 7 Dec 2026: 5,273 instances, 705,556,456 steps, 0 STUCK/OUT, 474 exercised transitions; exhaustive n=1..3 (1,123 instances) 0 verdict mismatches vs brute-force SAT; random seed 4242 (2,775) 0 mismatches; edge cases m=0→ACC, empty clause→REJ, malformed indices→REJ in all 7 tests.",
+    "human_refereed": false
+   },
+   "paper_location": "EMO Paper A + Supplementary Specification S2 (M_SAT), §7–§7B",
+   "notes": "Not human-refereed. Specialist human audit and independent human replication outstanding. Falsifier: one valid encoded instance on which M_SAT errors, accepts an unsatisfiable formula, or rejects/hangs on a satisfiable one; or a decide failure in the tables Lean on recompile.",
+   "figure": {
+    "caption": "Figure EMO-1. M_SAT transitions: 474 exercised in batteries, 93 saturated-unexercised (evidence, not proof) of 999; 5,273 instances, 0 STUCK.",
+    "alt_text": "Most M_SAT transitions exercised; 93 remain evidence-only.",
+    "provenance_type": "deterministic-svg",
+    "svg": "<svg viewBox=\"0 0 340 200\" role=\"img\" aria-label=\"M_SAT transitions of 999\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"170\" y=\"18\" text-anchor=\"middle\" font-family=\"Georgia,serif\" font-size=\"12\" fill=\"currentColor\">M_SAT transitions of 999</text><rect x=\"45\" y=\"35\" width=\"116\" height=\"120\" fill=\"none\" stroke=\"currentColor\"/><text x=\"103\" y=\"28\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\">474</text><text x=\"103\" y=\"172\" text-anchor=\"middle\" font-size=\"10\" fill=\"currentColor\">exercised</text><rect x=\"175\" y=\"131\" width=\"116\" height=\"24\" fill=\"none\" stroke=\"currentColor\"/><text x=\"233\" y=\"124\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\">93</text><text x=\"233\" y=\"172\" text-anchor=\"middle\" font-size=\"10\" fill=\"currentColor\">evidence-only</text><line x1=\"35\" y1=\"155\" x2=\"320\" y2=\"155\" stroke=\"currentColor\"/></svg>",
+    "verified_by": "builder deterministic generation; Gemini audit pending"
+   }
+  },
+  {
+   "id": "RL-051",
+   "paper_ref": "EMO S1 §7 (φ_M ERR-freedom)",
+   "title": "φ_M ERR-Freedom: Mark-Presence Fixpoint and Positional Induction",
+   "statement": "ERR never occurs on well-formed, ACC-free, single-head S1-encoded inputs under φ_M, at any t. Mark-presence half: 55-node control-graph fixpoint, 0 dangerous edges, 17/17 phase-mark table. Positional half: 17-case induction (invariant P: placement, lockstep, boundary safety, definedness), checked case-by-case against the filed 1,324-row table (1,892/1,892 (state,symbol) pair assertions — the older 1,924 figure is superseded). CA instantiation by the V1–V4 joint induction with head-conservation. 118 of 246 saturated-unexercised rows are proved WF-unreachable by the fixpoint (among 316 never-firing rows); proving 529 is exactly the WF-reachable set is not claimed.",
+   "statement_plain": "The cellular-automaton rule built from the TQBF machine never produces an error state on a properly encoded input. Not human-refereed.",
+   "proof_summary": "Fixpoint over abstract mark states (independently re-derived three ways, Grok blind corroboration + 278-row excluded-rows lemma) plus positional invariant P; V1–V4 lifts TM-level definedness/boundary facts to the CA rule.",
+   "verification": {
+    "hand_proof_in_paper": true,
+    "lean_bundle": "compiled",
+    "lean_details": "Table layer machine-checked (Lean, kernel-verified): R2=43/R1=55 fixpoint closure and no-dangerous-rows, entry uniqueness, no-duplicate pairs, kind preservation, firing census 1,008/1,324, undefined pairs 568/1,892, §3 rule identity on all 1,892 pairs, phiM_err_free in trace form. Positional induction remains hand-proof. Standard axioms only, no sorryAx, no native_decide. Bundle: EMO_Completion_Cores.lean SHA-256 4f3d15171e2071da23771f2ebca629f173b9db4b29eaa65cffbbd20966bedc87; table-layer files pinned below. Table-layer Lean files (not inlined, size): EMO_Tables_Data.lean SHA-256 b85787107077b91a346bcb12d21008be7a38bc86a2f136e4d489c9d978a26419; EMO_Tables_Codes.lean SHA-256 18775573c2932577fd76bdcb0d3ac6ae5daa5d2601499fc3b791639fb6edd845; EMO_Tables.lean SHA-256 420a2a883e883b231dada85c282838d7ed07218c0fd318a67ce2d2ec0890c700; EMO_Tables_Bridge.lean SHA-256 ebc5abc91a6fb7497ff1ba50934d420e8f668e80cefe616df4c9c2781aa34fd4; EMO_Tables_Bridge_MSat.lean SHA-256 632cdef3d2ddc5d4fe4d4b89005a5c2cbc8924642644d745d70f6705ab486c9f; EMO_Tables_Connect.lean SHA-256 8b82d98f2f1ad0965a6b95ae22b28ab7496d198af3ee0129672808b5382d6764; AxiomCheck.lean SHA-256 06b23e2b3f9dcef94d7ca972875f6380e6cc55b4725afd5514f7aec02c1bdf8a. CSV pins: M* tqbf_machine_table.csv SHA-256 36e27ee13500bb7a3ba31eb1b07ab9d6872cdf7d43ba7f7b3277e857c793db73; M_SAT CSV SHA-256 1f41af310362d866fc320d5f360c42d10bffd56a939a7157b2678442ec3e72b2.",
+    "empirical_checks": "D4-layout CA battery: 900 instances (600 exhaustive n≤3 + 300 random, seed 20261207), 0 ERR at any step, ACC reaches cell 0 iff the QBF is true, arrival exactly t_a+2, CA head tracks TM step-for-step. Package battery 13,402 instances, 0 failures, P checked at every step.",
+    "human_refereed": false
+   },
+   "paper_location": "EMO Paper A + Supplementary Specification S1 (M*), §7",
+   "notes": "Not human-refereed. Specialist audit + independent replication outstanding. Falsifier: ERR on any well-formed encoded input, or a decide failure in the tables Lean on recompile.",
+   "figure": {
+    "caption": "Figure EMO-2. M* rows: 1,008 firing, 316 proved never-firing of 1,324; fixpoint 55 nodes, 0 dangerous edges.",
+    "alt_text": "A quarter of M* rows provably never fire.",
+    "provenance_type": "deterministic-svg",
+    "svg": "<svg viewBox=\"0 0 340 200\" role=\"img\" aria-label=\"M* rows of 1,324\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"170\" y=\"18\" text-anchor=\"middle\" font-family=\"Georgia,serif\" font-size=\"12\" fill=\"currentColor\">M* rows of 1,324</text><rect x=\"45\" y=\"35\" width=\"116\" height=\"120\" fill=\"none\" stroke=\"currentColor\"/><text x=\"103\" y=\"28\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\">1,008</text><text x=\"103\" y=\"172\" text-anchor=\"middle\" font-size=\"10\" fill=\"currentColor\">firing</text><rect x=\"175\" y=\"117\" width=\"116\" height=\"38\" fill=\"none\" stroke=\"currentColor\"/><text x=\"233\" y=\"110\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\">316</text><text x=\"233\" y=\"172\" text-anchor=\"middle\" font-size=\"10\" fill=\"currentColor\">never-fire</text><line x1=\"35\" y1=\"155\" x2=\"320\" y2=\"155\" stroke=\"currentColor\"/></svg>",
+    "verified_by": "builder deterministic generation; Gemini audit pending"
+   }
+  },
+  {
+   "id": "RL-052",
+   "paper_ref": "EMO S1 §7 (L_semantic, L_term)",
+   "title": "M* Decides TQBF: All-Size Semantic Correctness, Halting and Exact Runtime",
+   "statement": "The 43-state, 44-symbol machine M* decides S1-form TQBF for all n ≥ 1, m ≥ 1: it reaches BTAT(val) per the quantifier-tree induction P(d), halts ACC iff the instance is true, in exactly steps(n,m) = 2^n·[(n+1)^2·m^2 + ((n+1)^2+5n+3)m + (2n+7)] − 2n − 4 = Θ(2^n·m^2·n^2) steps, value-oblivious and strictly below the horizon N·43·44^N + N. ERR-freedom is RL-051. Cite S1 §7 update text (27 Nov 2026), not the stale 'What is NOT proved' paragraph.",
+   "statement_plain": "A fixed small machine evaluates quantified Boolean formulas of any size, leaf by leaf up the quantifier tree, with an exact step count. Not human-refereed.",
+   "proof_summary": "Leaf-evaluation lemma (inner/outer induction; c=0 never satisfies) plus quantifier-tree induction P(d) with BTAT store/combine and RESET/RETURN; exactly 2^n leaves in binary-counter order.",
+   "verification": {
+    "hand_proof_in_paper": true,
+    "lean_bundle": "compiled",
+    "lean_details": "Abstract evaluator core Lean-checked: evalQ_correct (recursive quantifier evaluator = standard QBF semantics), semQ_congr, tautology_clause_true, tape_length_poly, mstar_step_factor; BTAT combine link evalQ_cons_combine connects table semantics to the evaluator. Table layer machine-checked as RL-051. Concrete sweep induction (reaching BTAT with correct child values) remains hand-proof + batteries. Standard axioms only, no sorryAx. Bundle: EMO_Completion_Cores.lean SHA-256 4f3d15171e2071da23771f2ebca629f173b9db4b29eaa65cffbbd20966bedc87; table-layer files pinned below. Table-layer Lean files (not inlined, size): EMO_Tables_Data.lean SHA-256 b85787107077b91a346bcb12d21008be7a38bc86a2f136e4d489c9d978a26419; EMO_Tables_Codes.lean SHA-256 18775573c2932577fd76bdcb0d3ac6ae5daa5d2601499fc3b791639fb6edd845; EMO_Tables.lean SHA-256 420a2a883e883b231dada85c282838d7ed07218c0fd318a67ce2d2ec0890c700; EMO_Tables_Bridge.lean SHA-256 ebc5abc91a6fb7497ff1ba50934d420e8f668e80cefe616df4c9c2781aa34fd4; EMO_Tables_Bridge_MSat.lean SHA-256 632cdef3d2ddc5d4fe4d4b89005a5c2cbc8924642644d745d70f6705ab486c9f; EMO_Tables_Connect.lean SHA-256 8b82d98f2f1ad0965a6b95ae22b28ab7496d198af3ee0129672808b5382d6764; AxiomCheck.lean SHA-256 06b23e2b3f9dcef94d7ca972875f6380e6cc55b4725afd5514f7aec02c1bdf8a. CSV pins: M* tqbf_machine_table.csv SHA-256 36e27ee13500bb7a3ba31eb1b07ab9d6872cdf7d43ba7f7b3277e857c793db73; M_SAT CSV SHA-256 1f41af310362d866fc320d5f360c42d10bffd56a939a7157b2678442ec3e72b2.",
+    "empirical_checks": "Package battery reproduced: 13,402 instances, 0 failures (5,610 true / 7,792 false), 529 exercised transitions, 41,831,336 steps; positional battery 9,402, 0 failures; extended battery 1,229 instances (n≤13, m≤20), 0 failures; runtime formula reproduces step totals exactly.",
+    "human_refereed": false
+   },
+   "paper_location": "EMO Paper A + Supplementary Specification S1 (M*), §7",
+   "notes": "Not human-refereed. Specialist audit + independent replication outstanding. Falsifier: a TQBF instance whose M* run disagrees with its truth value, or ERR on a well-formed encoded input.",
+   "figure": {
+    "caption": "Figure EMO-3. Exact M* runtime steps(n, 5) for n from 1 to 8, from the stated formula.",
+    "alt_text": "Runtime grows exponentially with variables.",
+    "provenance_type": "deterministic-svg",
+    "svg": "<svg viewBox=\"0 0 340 200\" role=\"img\" aria-label=\"M* exact runtime, m = 5\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"170\" y=\"18\" text-anchor=\"middle\" font-family=\"Georgia,serif\" font-size=\"12\" fill=\"currentColor\">M* exact runtime, m = 5</text><line x1=\"35\" y1=\"155\" x2=\"320\" y2=\"155\" stroke=\"currentColor\"/><line x1=\"45\" y1=\"35\" x2=\"45\" y2=\"155\" stroke=\"currentColor\"/><polyline points=\"45,155 82,155 119,154 156,153 194,148 231,138 268,110 305,43\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><circle cx=\"305\" cy=\"43\" r=\"4\" fill=\"currentColor\"/><text x=\"292\" y=\"34\" text-anchor=\"middle\" font-size=\"10\" fill=\"currentColor\">682,988</text><text x=\"45\" y=\"172\" text-anchor=\"middle\" font-size=\"10\" fill=\"currentColor\">n=1</text><text x=\"305\" y=\"172\" text-anchor=\"middle\" font-size=\"10\" fill=\"currentColor\">n=8</text></svg>",
+    "verified_by": "builder deterministic generation; Gemini audit pending"
+   }
+  },
+  {
+   "id": "RL-053",
+   "paper_ref": "EMO Stage-1/3 formalisation (L2, L3, L3b, E.2, E.3)",
+   "title": "Stage-1/3 Lean Theorems: Composition, Fibre Consistency, Quotient Descent, Six-Cell Counterexample and Gated Repair",
+   "statement": "Machine-checked declarations: L2 composition, L3 fibre consistency, L3b quotient descent (no axioms); Proposition E.2 six-cell counterexample and Theorem E.3 boundary-gated repair, cells 2–3 (propext only). Erratum E-EMO-08: the filed validBndTriple lists the sixth triple as (R,L,R); the correct triple is (L,INT,R). E.2/E.3 as filed are proved about the file's definitions as written; corrected analogues are re-proved in EMO_Completion_Cores.lean (ring_windows_valid', prop_E2_counterexample_cell2', thm_E3_gated_repair_cell2'). The module is a formal specification of Stage 1/3, expressly not a verification of Paper A's CA embedding.",
+   "statement_plain": "The stage-1/3 construction's basic theorems are machine-checked in Lean, with one recorded erratum in the filed file and the corrected version proved alongside. Not human-refereed.",
+   "proof_summary": "Lean 4 formalisation; window validity over the corrected V3 triple list; E.2 ring invalid exactly at cell 2; E.3 gated repair restores cell 2 while preserving cells 0,1,3,4,5.",
+   "verification": {
+    "hand_proof_in_paper": false,
+    "lean_bundle": "compiled",
+    "lean_details": "Both files compile exit 0 (Lean 4.36.0/Mathlib fc4f59e), no sorry; #print axioms: none for L2/L3/L3b, [propext] for E.2/E.3 and the corrected window theorems. EMO_Stage1_and_CA.lean is a reconstruction from Framework v0.19 Listing M3.1 (original missing; replace if found) and is staged as filed — do not silently patch. Bundle: EMO_Completion_Cores.lean SHA-256 4f3d15171e2071da23771f2ebca629f173b9db4b29eaa65cffbbd20966bedc87; table-layer files pinned below. EMO_Stage1_and_CA.lean SHA-256 9dc9fdc50077f8f43eaefb017b97054366b4a14233a1e0d7ebe3505d9455e254. Table-layer Lean files (not inlined, size): EMO_Tables_Data.lean SHA-256 b85787107077b91a346bcb12d21008be7a38bc86a2f136e4d489c9d978a26419; EMO_Tables_Codes.lean SHA-256 18775573c2932577fd76bdcb0d3ac6ae5daa5d2601499fc3b791639fb6edd845; EMO_Tables.lean SHA-256 420a2a883e883b231dada85c282838d7ed07218c0fd318a67ce2d2ec0890c700; EMO_Tables_Bridge.lean SHA-256 ebc5abc91a6fb7497ff1ba50934d420e8f668e80cefe616df4c9c2781aa34fd4; EMO_Tables_Bridge_MSat.lean SHA-256 632cdef3d2ddc5d4fe4d4b89005a5c2cbc8924642644d745d70f6705ab486c9f; EMO_Tables_Connect.lean SHA-256 8b82d98f2f1ad0965a6b95ae22b28ab7496d198af3ee0129672808b5382d6764; AxiomCheck.lean SHA-256 06b23e2b3f9dcef94d7ca972875f6380e6cc55b4725afd5514f7aec02c1bdf8a. CSV pins: M* tqbf_machine_table.csv SHA-256 36e27ee13500bb7a3ba31eb1b07ab9d6872cdf7d43ba7f7b3277e857c793db73; M_SAT CSV SHA-256 1f41af310362d866fc320d5f360c42d10bffd56a939a7157b2678442ec3e72b2.",
+    "empirical_checks": "Recompiled exit 0 on 7 Dec 2026 (completion pass) and originally 7 Dec 2026 proofs-only audit; axiom lists confirmed by #print axioms.",
+    "human_refereed": false
+   },
+   "paper_location": "EMO_Stage1_and_CA.lean; EMO_Completion_Cores.lean §window layer",
+   "notes": "Not human-refereed. Checking still needed: none for the declarations as written. Falsifier: failure of either file to compile exit-0 with standard axioms only.",
+   "figure": {
+    "caption": "Figure EMO-4. Six-cell ring: E.2 invalid exactly at cell 2; E.3 gated repair restores it (corrected triple L, INT, R; erratum E-EMO-08).",
+    "alt_text": "One bad cell in a six-cell ring, repaired by the gate.",
+    "provenance_type": "deterministic-svg",
+    "svg": "<svg viewBox=\"0 0 340 200\" role=\"img\" aria-label=\"Six-cell ring: E.2 / E.3\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"170\" y=\"22\" text-anchor=\"middle\" font-family=\"Georgia,serif\" font-size=\"12\" fill=\"currentColor\">Six-cell ring: E.2 / E.3</text><rect x=\"20\" y=\"80\" width=\"67\" height=\"44\" fill=\"none\" stroke=\"currentColor\"/><text x=\"54\" y=\"106\" text-anchor=\"middle\" font-size=\"10\" fill=\"currentColor\">cell 0</text><text x=\"91\" y=\"106\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\">→</text><rect x=\"95\" y=\"80\" width=\"67\" height=\"44\" fill=\"none\" stroke=\"currentColor\"/><text x=\"128\" y=\"106\" text-anchor=\"middle\" font-size=\"10\" fill=\"currentColor\">cell 1</text><text x=\"166\" y=\"106\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\">→</text><rect x=\"170\" y=\"80\" width=\"67\" height=\"44\" fill=\"none\" stroke=\"currentColor\"/><text x=\"204\" y=\"106\" text-anchor=\"middle\" font-size=\"10\" fill=\"currentColor\">cell 2 ✗→✓</text><text x=\"241\" y=\"106\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\">→</text><rect x=\"245\" y=\"80\" width=\"67\" height=\"44\" fill=\"none\" stroke=\"currentColor\"/><text x=\"278\" y=\"106\" text-anchor=\"middle\" font-size=\"10\" fill=\"currentColor\">cells 3–5</text></svg>",
+    "verified_by": "builder deterministic generation; Gemini audit pending"
+   }
+  },
+  {
+   "id": "RL-054",
+   "paper_ref": "EMO Paper A Theorem 5.1",
+   "title": "ETH-Conditional Lower Bound for the M_SAT Ring Predictor (Theorem 5.1)",
+   "statement": "Assuming ETH in the little-o form (no deterministic algorithm decides 3-SAT on v variables in time 2^{o(v)}), no standard deterministic multi-tape Turing machine decides the Theorem 5.1 ring-predictor problem (strict sparse 3-CNF encoded on a ring of N=L+2 cells, binary horizon T, does ACC reach cell 0 at some t ≤ T?) in time 2^{o(N/log N)}. The 2^{o(N)} bound is NOT claimed. ETH is a labelled hypothesis, never discharged — that is the theorem's content, not a gap; the theorem must not be quoted as unconditional. Sparsification constant in sourced form only: C(3,ε) ≤ C_exp(ε) = 4 + 2α₃ + (32/3)α₃² ≤ 2·(3/ε)^9 with α₃=(8/ε)·lg(128/ε), ε∈(0,1], named constant C₀=2 (Calabro 2009 Thm 5.15/Lemma 5.6 chain). The bare equality c(3,ε)=(3/ε)^9 is unsourced and false near ε=1 and must not appear.",
+   "statement_plain": "If the Exponential Time Hypothesis holds, predicting this cellular automaton's acceptance is provably hard — no fast algorithm exists. Conditional result; not human-refereed.",
+   "proof_summary": "Nine-link chain: M_SAT correctness (RL-050) → CA/TM step identity and horizon T_N=N·59·25^N+N (Lemmas 4.1/4.2/5.2, Lemma 4.2 proof supplied in records §2.2) → sparsify + Step-0 strict-sparse conversion (N=Θ(n log n)) → uniform dovetailing over ε=1/k against little-o ETH → contradiction assembly. Every link proved, Lean-checked at its core, cited, or labelled.",
+   "verification": {
+    "hand_proof_in_paper": true,
+    "lean_bundle": "compiled",
+    "lean_details": "Table layer machine-checked (Lean, kernel-verified) as RL-050. Cores Lean-checked: counter exhaustion, timing arithmetic (mstar_step_factor, space_bound), constant arithmetic (alpha3_le, cexp_le, constant_k3), ETH skeleton with ETH as explicit hypothesis hETH (eth_skeleton, eth_epsilon_choice) — never discharged. Positional induction hand-proof + batteries. Standard axioms only, no sorryAx, no native_decide. Bundle: EMO_Completion_Cores.lean SHA-256 4f3d15171e2071da23771f2ebca629f173b9db4b29eaa65cffbbd20966bedc87; table-layer files pinned below. Table-layer Lean files (not inlined, size): EMO_Tables_Data.lean SHA-256 b85787107077b91a346bcb12d21008be7a38bc86a2f136e4d489c9d978a26419; EMO_Tables_Codes.lean SHA-256 18775573c2932577fd76bdcb0d3ac6ae5daa5d2601499fc3b791639fb6edd845; EMO_Tables.lean SHA-256 420a2a883e883b231dada85c282838d7ed07218c0fd318a67ce2d2ec0890c700; EMO_Tables_Bridge.lean SHA-256 ebc5abc91a6fb7497ff1ba50934d420e8f668e80cefe616df4c9c2781aa34fd4; EMO_Tables_Bridge_MSat.lean SHA-256 632cdef3d2ddc5d4fe4d4b89005a5c2cbc8924642644d745d70f6705ab486c9f; EMO_Tables_Connect.lean SHA-256 8b82d98f2f1ad0965a6b95ae22b28ab7496d198af3ee0129672808b5382d6764; AxiomCheck.lean SHA-256 06b23e2b3f9dcef94d7ca972875f6380e6cc55b4725afd5514f7aec02c1bdf8a. CSV pins: M* tqbf_machine_table.csv SHA-256 36e27ee13500bb7a3ba31eb1b07ab9d6872cdf7d43ba7f7b3277e857c793db73; M_SAT CSV SHA-256 1f41af310362d866fc320d5f360c42d10bffd56a939a7157b2678442ec3e72b2.",
+    "empirical_checks": "M_SAT batteries as RL-050 (5,273 instances, 0 STUCK); Lemma 4.1 D4 check re-run 119/119. Corroboration only — the conditional proof does not rest on runs.",
+    "human_refereed": false
+   },
+   "paper_location": "EMO Paper A §5.1 (incorporated conversion proof) + S2; records emo-51-43-records.md §1–§3",
+   "notes": "Not human-refereed. Specialist (complexity-theory) audit and independent human replication outstanding. Minor text residuals (unscoped N/(n log₂n) line, C-2/C-3/C-4/C-7/C-9 wording) affect citability only. Falsifier: a 2^{o(N/log N)} predictor for the stated problem (which would refute ETH via the reduction), or a counterexample to any chain link; falsifying ETH falsifies the hypothesis, not the conditional.",
+   "figure": {
+    "caption": "Figure EMO-5. Theorem 5.1: assuming ETH, no 2^{o(N/log N)} predictor; the stronger 2^{o(N)} bound is not claimed.",
+    "alt_text": "Conditional hardness bound, stronger bound explicitly not claimed.",
+    "provenance_type": "deterministic-svg",
+    "svg": "<svg viewBox=\"0 0 340 200\" role=\"img\" aria-label=\"ETH-conditional bound\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"170\" y=\"22\" text-anchor=\"middle\" font-family=\"Georgia,serif\" font-size=\"12\" fill=\"currentColor\">ETH-conditional bound</text><rect x=\"10\" y=\"76\" width=\"52\" height=\"52\" fill=\"none\" stroke=\"currentColor\"/><text x=\"36\" y=\"106\" text-anchor=\"middle\" font-size=\"10\" fill=\"currentColor\">ETH</text><text x=\"69\" y=\"106\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\">→</text><rect x=\"75\" y=\"76\" width=\"66\" height=\"52\" fill=\"none\" stroke=\"currentColor\"/><text x=\"108\" y=\"106\" text-anchor=\"middle\" font-size=\"10\" fill=\"currentColor\">sparsify</text><text x=\"148\" y=\"106\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\">→</text><rect x=\"155\" y=\"76\" width=\"66\" height=\"52\" fill=\"none\" stroke=\"currentColor\"/><text x=\"188\" y=\"98\" text-anchor=\"middle\" font-size=\"10\" fill=\"currentColor\">M_SAT</text><text x=\"188\" y=\"114\" text-anchor=\"middle\" font-size=\"10\" fill=\"currentColor\">ring</text><text x=\"227\" y=\"106\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\">→</text><rect x=\"234\" y=\"76\" width=\"96\" height=\"52\" fill=\"none\" stroke=\"currentColor\"/><text x=\"282\" y=\"98\" text-anchor=\"middle\" font-size=\"10\" fill=\"currentColor\">no</text><text x=\"282\" y=\"114\" text-anchor=\"middle\" font-size=\"10\" fill=\"currentColor\">2^{o(N/log N)}</text></svg>",
+    "verified_by": "builder deterministic generation; Gemini audit pending"
+   }
+  },
+  {
+   "id": "RL-055",
+   "paper_ref": "EMO Paper A Theorem 4.3",
+   "title": "CA-PRED for φ_M Is PSPACE-Complete (Theorem 4.3)",
+   "statement": "CA-PRED_{φ_M} is PSPACE-complete. Membership (unconditional): O(N)-space simulation with a |Σ|^N-truncated counter — a repeat configuration means ACC never appears. Hardness: polynomial-time reduction from TQBF (PSPACE-complete, Stockmeyer–Meyer 1973; CNF-matrix form via end-∃ Tseitin, with m=0 / n=0 / tautology cases mapped to fixed instances) through M* (RL-052) at horizon N·43·44^N + N, with φ_M ERR-freedom (RL-051) giving ACC at cell 0 iff the QBF is true. Membership stands regardless of M*'s status; hardness stands on the labelled chain.",
+   "statement_plain": "Predicting this cellular automaton's acceptance is exactly as hard as the hardest problems solvable in polynomial space. Not human-refereed.",
+   "proof_summary": "Membership by truncated-counter simulation; hardness by TQBF → S1 form → M* in space L=(m+1)(n+1) → ring N=L+2 in linear time. Eleven-link chain, each link hand-proved, machine-verified, Lean-checked at core, or cited.",
+   "verification": {
+    "hand_proof_in_paper": true,
+    "lean_bundle": "compiled",
+    "lean_details": "Table layer machine-checked (Lean, kernel-verified) as RL-051, including §3 rule identity on all 1,892 pairs and phiM_err_free trace form. Cores: evalQ_correct, semQ_congr (Tseitin congruence core, axiom-free), tautology_clause_true (axiom-free), tape_length_poly, space_bound. Sweep induction hand-proof + batteries. Standard axioms only, no sorryAx, no native_decide. Bundle: EMO_Completion_Cores.lean SHA-256 4f3d15171e2071da23771f2ebca629f173b9db4b29eaa65cffbbd20966bedc87; table-layer files pinned below. Table-layer Lean files (not inlined, size): EMO_Tables_Data.lean SHA-256 b85787107077b91a346bcb12d21008be7a38bc86a2f136e4d489c9d978a26419; EMO_Tables_Codes.lean SHA-256 18775573c2932577fd76bdcb0d3ac6ae5daa5d2601499fc3b791639fb6edd845; EMO_Tables.lean SHA-256 420a2a883e883b231dada85c282838d7ed07218c0fd318a67ce2d2ec0890c700; EMO_Tables_Bridge.lean SHA-256 ebc5abc91a6fb7497ff1ba50934d420e8f668e80cefe616df4c9c2781aa34fd4; EMO_Tables_Bridge_MSat.lean SHA-256 632cdef3d2ddc5d4fe4d4b89005a5c2cbc8924642644d745d70f6705ab486c9f; EMO_Tables_Connect.lean SHA-256 8b82d98f2f1ad0965a6b95ae22b28ab7496d198af3ee0129672808b5382d6764; AxiomCheck.lean SHA-256 06b23e2b3f9dcef94d7ca972875f6380e6cc55b4725afd5514f7aec02c1bdf8a. CSV pins: M* tqbf_machine_table.csv SHA-256 36e27ee13500bb7a3ba31eb1b07ab9d6872cdf7d43ba7f7b3277e857c793db73; M_SAT CSV SHA-256 1f41af310362d866fc320d5f360c42d10bffd56a939a7157b2678442ec3e72b2.",
+    "empirical_checks": "M* batteries as RL-052 (13,402 instances, 0 failures); D4 CA battery 900/900 (RL-051). Corroboration only.",
+    "human_refereed": false
+   },
+   "paper_location": "EMO Paper A §4.3 + S1; cite §7 addenda / §9 status row, not superseded §§2–4 passages; records §6",
+   "notes": "Not human-refereed. Specialist audit and independent human replication outstanding; the filed S1 Lean draft remains an axiom skeleton, correctly labelled NOT COMPILED (its 'OPEN' comment predates the 27 Nov hand proof). Falsifier: a TQBF instance whose M* run disagrees with its truth value or ERRs on a well-formed encoding (breaks hardness transfer); membership falsified only by a CA-PRED instance needing super-polynomial space.",
+   "figure": {
+    "caption": "Figure EMO-6. Hardness reduction TQBF to M* to ring predictor; membership by O(N)-space simulation is unconditional.",
+    "alt_text": "Reduction chain from TQBF to the ring predictor.",
+    "provenance_type": "deterministic-svg",
+    "svg": "<svg viewBox=\"0 0 340 200\" role=\"img\" aria-label=\"PSPACE-completeness reduction\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"170\" y=\"22\" text-anchor=\"middle\" font-family=\"Georgia,serif\" font-size=\"12\" fill=\"currentColor\">PSPACE-completeness reduction</text><rect x=\"10\" y=\"76\" width=\"52\" height=\"52\" fill=\"none\" stroke=\"currentColor\"/><text x=\"36\" y=\"106\" text-anchor=\"middle\" font-size=\"10\" fill=\"currentColor\">TQBF</text><text x=\"70\" y=\"106\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\">→</text><rect x=\"78\" y=\"76\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\"/><text x=\"108\" y=\"106\" text-anchor=\"middle\" font-size=\"10\" fill=\"currentColor\">S1 form</text><text x=\"145\" y=\"106\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\">→</text><rect x=\"153\" y=\"76\" width=\"40\" height=\"52\" fill=\"none\" stroke=\"currentColor\"/><text x=\"173\" y=\"106\" text-anchor=\"middle\" font-size=\"10\" fill=\"currentColor\">M*</text><text x=\"201\" y=\"106\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\">→</text><rect x=\"210\" y=\"76\" width=\"46\" height=\"52\" fill=\"none\" stroke=\"currentColor\"/><text x=\"232\" y=\"106\" text-anchor=\"middle\" font-size=\"10\" fill=\"currentColor\">ring</text><text x=\"264\" y=\"106\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\">→</text><rect x=\"272\" y=\"76\" width=\"58\" height=\"52\" fill=\"none\" stroke=\"currentColor\"/><text x=\"301\" y=\"98\" text-anchor=\"middle\" font-size=\"10\" fill=\"currentColor\">ACC</text><text x=\"301\" y=\"114\" text-anchor=\"middle\" font-size=\"10\" fill=\"currentColor\">cell 0</text></svg>",
+    "verified_by": "builder deterministic generation; Gemini audit pending"
+   }
+  },
+  {
+   "id": "RL-056",
+   "paper_ref": "CCA_GAUGE frozen v1.9.3 §§2–3 (Class A)",
+   "title": "Gauss Projection and Logical Cycle-Flux Encoding (Class A)",
+   "statement": "Class A (exact analytic theorem in the stated finite model). For the star-electric Z₂ gauge constraints on a finite connected graph: P_G Z_e P_G = 0, [X_e, P_G] = 0, P_G X_e P_G = X_e P_G ≠ 0; dim H_phys = 2^{β₁}; the logical isometry gives U(P_G X_e P_G)U† = X_L(b_e) — a proof, not an assumption; single-edge gap Δ_e = 2(J + K·k_e). Complete short proofs printed in the manuscript. Lab admission ahead of Gate 4 was approved by Jake (7 Dec 2026); Gate 4 still blocks manuscript publication and this card does not claim otherwise.",
+   "statement_plain": "Projecting onto the physical (Gauss-law) space kills the electric term, keeps edge flips, and leaves exactly one logical qubit per independent cycle. Not human-refereed.",
+   "proof_summary": "Star constraints generate the cut space (dim |V|−1); physical dimension 2^{|E|−(|V|−1)}=2^{β₁}; cycle-basis columns b_e label logical translations.",
+   "verification": {
+    "hand_proof_in_paper": true,
+    "lean_bundle": "none",
+    "lean_details": "No Lean formalisation exists for this result; no Lean verification is claimed.",
+    "empirical_checks": "None claimed — exact analytic proof; all steps elementary. Specialist read outstanding.",
+    "human_refereed": false
+   },
+   "paper_location": "CCA_GAUGE frozen v1.9.3 manuscript gauge_cycle_multiplicity.tex §§2–3",
+   "notes": "Not human-refereed. Class A label must render on card. Gate 4 (manuscript publication) still BLOCKED — card must not imply it passed. Falsifier: a finite-model counterexample to any stated identity.",
+   "figure": {
+    "caption": "Figure CCA-1. Gauss projection: P_G Z_e P_G = 0, [X_e, P_G] = 0, dim H_phys = 2^{β₁} (schematic).",
+    "alt_text": "Projection leaves one logical qubit per cycle.",
+    "provenance_type": "deterministic-svg",
+    "svg": "<svg viewBox=\"0 0 340 200\" role=\"img\" aria-label=\"Gauss projection\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"170\" y=\"22\" text-anchor=\"middle\" font-family=\"Georgia,serif\" font-size=\"12\" fill=\"currentColor\">Gauss projection</text><rect x=\"20\" y=\"80\" width=\"92\" height=\"44\" fill=\"none\" stroke=\"currentColor\"/><text x=\"66\" y=\"106\" text-anchor=\"middle\" font-size=\"10\" fill=\"currentColor\">graph</text><text x=\"116\" y=\"106\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\">→</text><rect x=\"120\" y=\"80\" width=\"92\" height=\"44\" fill=\"none\" stroke=\"currentColor\"/><text x=\"166\" y=\"106\" text-anchor=\"middle\" font-size=\"10\" fill=\"currentColor\">P_G</text><text x=\"216\" y=\"106\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\">→</text><rect x=\"220\" y=\"80\" width=\"92\" height=\"44\" fill=\"none\" stroke=\"currentColor\"/><text x=\"266\" y=\"106\" text-anchor=\"middle\" font-size=\"10\" fill=\"currentColor\">2^{β₁} logical</text></svg>",
+    "verified_by": "builder deterministic generation; Gemini audit pending"
+   }
+  },
+  {
+   "id": "RL-057",
+   "paper_ref": "CCA_GAUGE frozen v1.9.3, Proposition (series classes) (Class A)",
+   "title": "Series Classes and m² Coherent-Addition Multiplicity (Class A)",
+   "statement": "Class A. For non-bridge edges, b_e = b_e' iff {e,e'} is a cut (2-edge cut / same cycles), hence X_e = X_e' on H_phys; the partition of edges into series classes is basis-independent (ker B = C⊥ for every basis), while mask labels, Hamming weights and cycle-parity terms do depend on the basis — basis independence of the full effective model is not claimed. Coherent addition gives the m(v)² second-order weight. Bridges (b_e=0, X_e=I on H_phys) are excluded from all sums. Lab admission ahead of Gate 4 approved by Jake (7 Dec 2026); Gate 4 still blocks manuscript publication.",
+   "statement_plain": "Edges that always appear together in cycles act identically on the physical space, so their amplitudes add coherently and the weight is the square of the multiplicity. Not human-refereed.",
+   "proof_summary": "ker B = C⊥ identifies equal columns with cut pairs for every cycle basis; identical logical action gives amplitude (not probability) addition, hence m².",
+   "verification": {
+    "hand_proof_in_paper": true,
+    "lean_bundle": "none",
+    "lean_details": "No Lean formalisation exists for this result; no Lean verification is claimed.",
+    "empirical_checks": "None claimed — exact analytic proof. Specialist read outstanding.",
+    "human_refereed": false
+   },
+   "paper_location": "CCA_GAUGE frozen v1.9.3 manuscript, series-classes proposition",
+   "notes": "Not human-refereed. Class A label on card; Gate 4 not passed. Falsifier: an edge pair violating the cut characterisation, or a basis change altering the partition.",
+   "figure": {
+    "caption": "Figure CCA-2. Series class: 2-edge cut gives b_e = b_e′, X_e = X_e′ on H_phys, coherent m² weight (schematic).",
+    "alt_text": "Series edges act identically, amplitudes add.",
+    "provenance_type": "deterministic-svg",
+    "svg": "<svg viewBox=\"0 0 340 200\" role=\"img\" aria-label=\"Series classes\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"170\" y=\"22\" text-anchor=\"middle\" font-family=\"Georgia,serif\" font-size=\"12\" fill=\"currentColor\">Series classes</text><rect x=\"20\" y=\"80\" width=\"67\" height=\"44\" fill=\"none\" stroke=\"currentColor\"/><text x=\"54\" y=\"106\" text-anchor=\"middle\" font-size=\"10\" fill=\"currentColor\">e</text><text x=\"91\" y=\"106\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\">→</text><rect x=\"95\" y=\"80\" width=\"67\" height=\"44\" fill=\"none\" stroke=\"currentColor\"/><text x=\"128\" y=\"106\" text-anchor=\"middle\" font-size=\"10\" fill=\"currentColor\">2-edge cut</text><text x=\"166\" y=\"106\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\">→</text><rect x=\"170\" y=\"80\" width=\"67\" height=\"44\" fill=\"none\" stroke=\"currentColor\"/><text x=\"204\" y=\"106\" text-anchor=\"middle\" font-size=\"10\" fill=\"currentColor\">e′</text><text x=\"241\" y=\"106\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\">→</text><rect x=\"245\" y=\"80\" width=\"67\" height=\"44\" fill=\"none\" stroke=\"currentColor\"/><text x=\"278\" y=\"106\" text-anchor=\"middle\" font-size=\"10\" fill=\"currentColor\">m² weight</text></svg>",
+    "verified_by": "builder deterministic generation; Gemini audit pending"
+   }
+  },
+  {
+   "id": "RL-058",
+   "paper_ref": "CCA_GAUGE frozen v1.9.3 CLM-004/005 (Class A|D)",
+   "title": "Exact Second-Order Crossing τ_c in the Attenuation Model (Class A|D)",
+   "statement": "Class A|D: exact within the explicitly defined effective model, whose Class D attenuation ansatz is a stated assumption, not a derived result. C₂(T₁₀,τ) = 5.5 + 8e^{−2τ} + 9e^{−4τ}, C₂(P₅) = 10, crossing at u_c = e^{−2τ_c} = (√226−8)/18 = 0.3907386876873838…, τ_c = −½ln u_c = 0.4698581301779167… (100-dp addendum). Caveat: τ_c is conditional on the minimum-length basis rule; invariance over all such bases is not proved (Class C sampling only, CLM-014). Lab admission ahead of Gate 4 approved by Jake (7 Dec 2026); Gate 4 still blocks manuscript publication.",
+   "statement_plain": "Inside the stated attenuation model, the two geometries' second-order weights cross at one exact, closed-form point. Not human-refereed.",
+   "proof_summary": "Multiplicity masks give the two exponentials; setting C₂(T₁₀)=10 is quadratic in u=e^{−2τ} with root (√226−8)/18.",
+   "verification": {
+    "hand_proof_in_paper": true,
+    "lean_bundle": "none",
+    "lean_details": "No Lean formalisation exists for this result; no Lean verification is claimed.",
+    "empirical_checks": "Independently recomputed 7 Dec 2026 at 50 digits, exact agreement; recomputed again this pass (u_c, τ_c, C₂(u_c)=10 exactly). Class B/C numerics are not part of this record.",
+    "human_refereed": false
+   },
+   "paper_location": "CCA_GAUGE frozen v1.9.3 manuscript, CLM-004/005 + Delta-C3 100-dp addendum",
+   "notes": "Not human-refereed. Class A|D label + ansatz statement must render on card; Gate 4 not passed. Falsifier: independent recomputation disagreeing with C₂/u_c/τ_c at stated precision. Class D ansatz failure would falsify the model's applicability, not the exact-within-model arithmetic — keep that distinction on the card.",
+   "figure": {
+    "caption": "Figure CCA-3. Second-order crossing (Class A|D model): C₂(T₁₀, τ) meets C₂(P₅) = 10 at τ_c = 0.4698581301779167…",
+    "alt_text": "Two curves cross at the exact τ_c.",
+    "provenance_type": "deterministic-svg",
+    "svg": "<svg viewBox=\"0 0 340 200\" role=\"img\" aria-label=\"Second-order crossing (A|D)\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"170\" y=\"18\" text-anchor=\"middle\" font-family=\"Georgia,serif\" font-size=\"12\" fill=\"currentColor\">Second-order crossing (A|D)</text><line x1=\"35\" y1=\"155\" x2=\"320\" y2=\"155\" stroke=\"currentColor\"/><line x1=\"45\" y1=\"30\" x2=\"45\" y2=\"155\" stroke=\"currentColor\"/><polyline points=\"45,42 58,54 71,65 84,73 97,80 110,87 123,92 136,97 149,100 162,104 175,107 188,109 201,111 214,113 227,115 240,116 253,118 266,119 279,120 292,121 305,121\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><polyline points=\"45,105 58,105 71,105 84,105 97,105 110,105 123,105 136,105 149,105 162,105 175,105 188,105 201,105 214,105 227,105 240,105 253,105 266,105 279,105 292,105 305,105\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><circle cx=\"167\" cy=\"105\" r=\"4\" fill=\"currentColor\"/><text x=\"167\" y=\"95\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\">τ_c</text></svg>",
+    "verified_by": "builder deterministic generation; Gemini audit pending"
+   }
+  },
+  {
+   "id": "RL-059",
+   "paper_ref": "CCA_GAUGE frozen v1.9.3 CLM-006 (Class A|D)",
+   "title": "Third-Order XOR Closure and Analytic Displacement a₁ (Class A|D)",
+   "statement": "Class A|D: exact within the Class D attenuation model (ansatz stated), resting on third-order truncation plus analyticity of the perturbation branch, as stated in the source. Five T₁₀ XOR closures {1,2,3}, {2,4,6}, {4,8,12}, {8,16,24}, {16,32,48}; C₃(T₁₀,τ) = 8 + 16e^{−τ} + 24e^{−3τ}; C₃(P₅) = 27.5; ΔC₃ = −3.63661174439125539…; a₁ = −ΔC₃/C₂′(τ_c) = −0.30954679241997721…. The coefficient a₂ is NOT derived analytically (Class C Richardson extrapolation ≈ −8.404, CLM-010) and must not be implied by this record. Lab admission ahead of Gate 4 approved by Jake (7 Dec 2026); Gate 4 still blocks manuscript publication.",
+   "statement_plain": "Third-order terms close exactly over five XOR triples, giving the exact first displacement of the crossing. Not human-refereed.",
+   "proof_summary": "XOR-closed mask triples enumerate the third-order functional in closed form; a₁ follows by implicit differentiation of the crossing condition at τ_c (RL-058).",
+   "verification": {
+    "hand_proof_in_paper": true,
+    "lean_bundle": "none",
+    "lean_details": "No Lean formalisation exists for this result; no Lean verification is claimed.",
+    "empirical_checks": "Independently recomputed 7 Dec 2026: closures enumerated exactly, mask-sum = closed form to 50 digits, a₁ agrees; recomputed this pass (ΔC₃, a₁ to shown digits).",
+    "human_refereed": false
+   },
+   "paper_location": "CCA_GAUGE frozen v1.9.3 manuscript, CLM-006 + Delta-C3 addendum",
+   "notes": "Not human-refereed. Class A|D label + truncation/analyticity rests on card; a₂ not derived; Gate 4 not passed. Falsifier: independent recomputation disagreeing with the closures/C₃/ΔC₃/a₁ at stated precision; ansatz failure falsifies applicability, not the arithmetic.",
+   "figure": {
+    "caption": "Figure CCA-4. Third-order functional (Class A|D): ΔC₃ = −3.63661174439125539… at τ_c, giving a₁ = −0.30954679241997721…; a₂ not derived.",
+    "alt_text": "Third-order gap at the crossing gives a₁.",
+    "provenance_type": "deterministic-svg",
+    "svg": "<svg viewBox=\"0 0 340 200\" role=\"img\" aria-label=\"Third-order functional (A|D)\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"170\" y=\"18\" text-anchor=\"middle\" font-family=\"Georgia,serif\" font-size=\"12\" fill=\"currentColor\">Third-order functional (A|D)</text><line x1=\"35\" y1=\"155\" x2=\"320\" y2=\"155\" stroke=\"currentColor\"/><line x1=\"45\" y1=\"30\" x2=\"45\" y2=\"155\" stroke=\"currentColor\"/><polyline points=\"45,40 58,50 71,58 84,66 97,73 110,79 123,84 136,89 149,93 162,96 175,100 188,103 201,105 214,108 227,110 240,112 253,113 266,115 279,116 292,118 305,119\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><polyline points=\"45,89 58,89 71,89 84,89 97,89 110,89 123,89 136,89 149,89 162,89 175,89 188,89 201,89 214,89 227,89 240,89 253,89 266,89 279,89 292,89 305,89\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><circle cx=\"167\" cy=\"98\" r=\"4\" fill=\"currentColor\"/><text x=\"167\" y=\"88\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\">ΔC₃</text></svg>",
+    "verified_by": "builder deterministic generation; Gemini audit pending"
    }
   }
  ]

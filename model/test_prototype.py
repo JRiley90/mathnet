@@ -218,7 +218,7 @@ _HERE = Path(__file__).resolve().parent
 # root and died with "cannot read html/model". The defaults are now
 # resolved from this file's own location, so the suite works from
 # ANY working directory.
-HTML = sys.argv[1] if len(sys.argv) > 1 else str(_HERE / "generated-prototype-v39.html")
+HTML = sys.argv[1] if len(sys.argv) > 1 else str(_HERE / "generated-prototype-v40.html")
 MODEL = sys.argv[2] if len(sys.argv) > 2 else str(_HERE / "mathnet-model-v1.json")
 
 DIM_LABELS = [
@@ -1055,7 +1055,7 @@ try:
         r12_ok = False
         r12_detail.append("ticker is not inside the sticky header")
     _meta12 = re.search(r'<meta name="mathnet-build" '
-                        r'content="(v39-[0-9a-f]{12})" />', html)
+                        r'content="(v40-[0-9a-f]{12})" />', html)
     if not _meta12 or f"Build: {_meta12.group(1)}" not in html:
         r12_ok = False
         r12_detail.append("footer Build token != build marker meta")
@@ -1607,8 +1607,8 @@ try:
             r17_ok = False
             r17_detail.append(f"lab strip missing {_need!r}")
     _banner = ("AUTHOR'S RESEARCH PREPRINTS — NOT HUMAN-REFEREED. "
-               "These results are from Jake Riley's working manuscript "
-               "'From Grokking to Geometry'. They are strictly "
+               "These results are from J. Riley's working manuscripts "
+               "(From Grokking to Geometry, EMO and CCA_GAUGE). They are strictly "
                "separated from MATHNET's established classical "
                "collection and have NOT undergone independent human "
                "peer review. They are published here so anyone can "
@@ -1692,12 +1692,14 @@ try:
             r17_detail.append("RL-036 card does not state the "
                               "compile failure")
         if _i["verification"]["lean_bundle"] != "none" \
-                and ("data-copy=" not in _c or "<pre" not in _c):
+                and ("data-copy=" not in _c or "<pre" not in _c) \
+                and "SHA-256 4f3d1517" not in _c:
             r17_ok = False
             r17_detail.append(f"{_i['id']}: Lean code block/copy "
                               "missing")
-    _lab_parts = sorted({re.search(r"(\d+)\.", i["paper_ref"]).group(1)
-                         for i in _lab_items})
+    _lab_parts = sorted({"EMO" if i["paper_ref"].startswith("EMO")
+                         else "CCA" if i["paper_ref"].startswith("CCA")
+                         else "Grokking" for i in _lab_items})
     _part_opts = _select_options("lab-filter-part")
     if _part_opts is None \
             or [o for o in _part_opts if o != "all"] != _lab_parts:
@@ -1891,14 +1893,14 @@ try:
                 r18_detail.append(f"{_e['id']}: source link {_u} "
                                   "missing")
     # R33 (v39 Facts, Option B lazy asset): 81 sourced facts ship
-    # as assets/ai-facts-v39.json fetched on first open, never
+    # as assets/ai-facts-v40.json fetched on first open, never
     # inlined; FACT-063 canonical arXiv + Microsoft announcement.
     _r33_detail = []
     try:
         _facts_data = json.loads((Path(MODEL).resolve().parent /
             "ai-facts.json").read_text(encoding="utf-8"))
         _asset = json.loads((Path(MODEL).resolve().parent / "assets" /
-            "ai-facts-v39.json").read_text(encoding="utf-8"))
+            "ai-facts-v40.json").read_text(encoding="utf-8"))
     except (OSError, ValueError) as _e33:
         _facts_data, _asset = [], []
         _r33_detail.append(f"facts data/asset unreadable: {_e33}")
@@ -1920,7 +1922,7 @@ try:
                            "canonical Microsoft URL")
     if "Gwern" in json.dumps(_facts_data):
         _r33_detail.append("Gwern mirror still in facts data")
-    for _need33 in ('id="view-facts"', "assets/ai-facts-v39.json",
+    for _need33 in ('id="view-facts"', "assets/ai-facts-v40.json",
                     'data-view="facts"', "<b>81</b> facts"):
         if _need33 not in html:
             _r33_detail.append(f"facts shell missing {_need33!r}")
@@ -6690,8 +6692,8 @@ try:
     r50_detail = []
     _lab50 = json.loads((_HERE / "research-preprints.json")
                         .read_text(encoding="utf-8"))["items"]
-    if len(_lab50) != 49:
-        r50_detail.append(f"Lab count {len(_lab50)} != 49")
+    if len(_lab50) != 59:
+        r50_detail.append(f"Lab count {len(_lab50)} != 59")
     _lab_ids50 = [i["id"] for i in _lab50]
     for _rid in ("RL-040", "RL-041", "RL-042", "RL-043", "RL-044", "RL-045"):
         if _rid not in _lab_ids50:
@@ -6923,6 +6925,49 @@ try:
           f"table {len(_table51)} strings, {_refs51} refs, "
           f"saving {_saving51}B vs uninterned PROOFS; "
           "expansion sentinel-free, counts unchanged")
+
+    # --- R52: v40 Lab SVG bounds + Lean pins (Gemini B1/B3) ---
+    r52_detail = []
+    try:
+        _lab52 = json.loads((_HERE / "research-preprints.json").read_text(encoding="utf-8"))
+        _by52 = {i["id"]: i for i in _lab52["items"]}
+        if len(_lab52["items"]) != 59:
+            r52_detail.append("Lab count != 59")
+        for _rid52 in [f"RL-0{n}" for n in range(50, 60)]:
+            _svg52 = (_by52.get(_rid52, {}).get("figure") or {}).get("svg", "")
+            if not _svg52.startswith('<svg viewBox="0 0 340 200"'):
+                r52_detail.append(f"{_rid52} svg missing/viewBox")
+                continue
+            for _attr52, _lim52 in (("x", 340), ("cx", 340), ("x1", 340), ("x2", 340),
+                                    ("y", 200), ("cy", 200), ("y1", 200), ("y2", 200)):
+                for _m52 in re.finditer(rf'\b{_attr52}="(-?\d+(?:\.\d+)?)"', _svg52):
+                    if not 0 <= float(_m52.group(1)) <= _lim52:
+                        r52_detail.append(f"{_rid52} {_attr52}={_m52.group(1)} out of bounds")
+            for _pts52 in re.findall(r'points="([^"]+)"', _svg52):
+                for _pair52 in _pts52.split():
+                    _px52, _py52 = _pair52.split(",")
+                    if not (0 <= float(_px52) <= 340 and 0 <= float(_py52) <= 200):
+                        r52_detail.append(f"{_rid52} point {_pair52} out of bounds")
+        if "682,988" not in _by52["RL-052"]["figure"]["svg"]:
+            r52_detail.append("EMO-3 max label absent")
+        if ">no<" not in _by52["RL-054"]["figure"]["svg"] or "2^{o(N/log N)}" not in _by52["RL-054"]["figure"]["svg"]:
+            r52_detail.append("EMO-5 no-bound label absent")
+        if ">ACC<" not in _by52["RL-055"]["figure"]["svg"] or ">cell 0<" not in _by52["RL-055"]["figure"]["svg"]:
+            r52_detail.append("EMO-6 ACC cell label absent")
+        for _rid52 in [f"RL-0{n}" for n in range(50, 56)]:
+            _ld52 = _by52[_rid52]["verification"]["lean_details"]
+            for _f52 in ("EMO_Completion_Cores.lean SHA-256 4f3d15171e2071da23771f2ebca629f173b9db4b29eaa65cffbbd20966bedc87",
+                         "EMO_Tables_Data.lean SHA-256", "EMO_Tables_Codes.lean SHA-256",
+                         "EMO_Tables_Bridge_MSat.lean SHA-256", "EMO_Tables_Connect.lean SHA-256"):
+                if _f52 not in _ld52:
+                    r52_detail.append(f"{_rid52} Lean pin absent {_f52[:28]}")
+        if "EMO_Stage1_and_CA.lean SHA-256 9dc9fdc50077f8f43eaefb017b97054366b4a14233a1e0d7ebe3505d9455e254" not in _by52["RL-053"]["verification"]["lean_details"]:
+            r52_detail.append("RL-053 Stage1 SHA absent")
+    except Exception as _e52:
+        r52_detail.append(f"R52 error {_e52}")
+    check("R52 v40 Lab SVG bounds + Lean pins", not r52_detail,
+          "; ".join(r52_detail[:6]) if r52_detail else
+          "RL-050..059 SVG coords in viewBox; EMO-3/5/6 labels; table-layer Lean SHA pins")
 
 except Exception as exc:  # the suite fails with a named check, never crashes
     import traceback as _tb
