@@ -2033,7 +2033,7 @@ ASK_GUIDE = [
      "see": []},
     {"label": "Research Lab vs Established",
      "text": "The Research Lab (Unrefereed) tab holds "
-             "[[LAB_COUNT]] of Jake Riley's working preprints "
+             "[[LAB_COUNT]] of J. Riley's working preprints "
              "from From Grokking to Geometry, under a permanent "
              "banner: “AUTHOR'S RESEARCH PREPRINTS — NOT "
              "HUMAN-REFEREED.” Lab items are strictly separated "

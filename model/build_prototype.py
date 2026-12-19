@@ -161,7 +161,7 @@ _REPO_TEMPLATE = (_HERE.parent / "cycle24-work" / "base-template"
                   / "mathnet-mathematical-intelligence-network.html")
 TEMPLATE = str(_REPO_TEMPLATE.resolve()) if _REPO_TEMPLATE.exists() else str(
     (_HERE / "../../../your_files/mathnet-mathematical-intelligence-network/mathnet-mathematical-intelligence-network.html").resolve())
-OUT = "generated-prototype-v40.html"
+OUT = "generated-prototype-v41.html"
 
 m = json.load(open(MODEL))
 html = open(TEMPLATE).read()
@@ -1633,18 +1633,18 @@ html = html.replace(_plain_p, _data_model_p + "\n    " + _latest_line, 1)
 # guards this block verbatim).
 _FOOTER_LEGAL = (
     '<div class="footer-legal" aria-label="Copyright and licence">\n'
-    '      <p class="footer-copyright"><strong>&copy; 2026 Jake '
+    '      <p class="footer-copyright"><strong>&copy; 2026 J. '
     'Riley. All rights reserved.</strong> The MATHNET name, site '
     'design, software, original prose, structured proof '
     'presentations, evidence records, and curated compilation '
-    'are the exclusive property of Jake Riley.</p>\n'
+    'are the exclusive property of J. Riley.</p>\n'
     '      <p class="footer-licence"><strong>Viewing and '
     'learning are free</strong> for personal, non-commercial '
     'study. Copying, scraping, duplicating, modifying, '
     'redistributing, mirroring, or commercially reusing '
     'MATHNET&rsquo;s compilation, evidence records, text, '
     'visualisations, or software without prior written '
-    'permission from Jake Riley is prohibited.</p>\n'
+    'permission from J. Riley is prohibited.</p>\n'
     '      <p class="footer-public-math"><strong>Public '
     'mathematics notice:</strong> This licence applies strictly '
     'to MATHNET&rsquo;s original presentation, software, and '
@@ -1901,7 +1901,7 @@ patch_once('        <div class="graph-stage" id="graph-stage">',
            '        <div class="graph-stage" id="graph-stage">',
            "C19-CHAIN-BANNER-DIV")
 patch_once('    <div class="cards" id="cards"></div>',
-           '    <p id="explore-count" class="section-sub" aria-live="polite"></p>\n'
+           '    <p id="explore-count" aria-live="polite"></p>\n'
            '    <div class="cards" id="cards"></div>',
            "C19-EXPLORE-COUNT-DIV")
 # renderGraph: apply the highlight (chain computed once per render).
@@ -2935,7 +2935,7 @@ assert len(_facts) == 81 and [e["id"] for e in _facts] == \
 # when the Facts view first opens (never inlined: rendered Facts
 # would breach the 2,450,000B ceiling).
 (_HERE / "assets").mkdir(exist_ok=True)
-(_HERE / "assets" / "ai-facts-v40.json").write_text(
+(_HERE / "assets" / "ai-facts-v41.json").write_text(
     json.dumps(_facts, ensure_ascii=False, separators=(",", ":")),
     encoding="utf-8")
 
@@ -3205,7 +3205,7 @@ _lab_html = (
     '    <h2 class="section">Research Lab (Unrefereed)</h2>\n'
     f'    <div class="lab-banner" role="note" aria-label="Research Lab status"><strong>{_esc(_LAB_BANNER.split(". ")[0])}.</strong> '
     f'{_esc(". ".join(_LAB_BANNER.split(". ")[1:]))}</div>\n'
-    '    <p class="section-sub">This is J. Riley\'s own research: results '
+    '    <p>This is J. Riley\'s own research: results '
     'proved in his working manuscripts <em>From Grokking to Geometry</em>, EMO and CCA_GAUGE, '
     'published here so anyone can check them. Nothing in this tab has been '
     'through independent human peer review, and nothing here is part of '
@@ -3225,7 +3225,7 @@ _lab_html = (
     '<option value="compiled">Lean bundle compiled</option>'
     '<option value="present_not_compiled">Lean bundle does not compile</option>'
     '<option value="none">No Lean bundle</option></select></div>\n'
-    '    <p id="lab-count" class="section-sub" aria-live="polite"></p>\n'
+    '    <p id="lab-count" aria-live="polite"></p>\n'
     + "\n".join(_lab_card(i) for i in _lab_items)
     + '\n    <p class="lab-foot">Every item above is unrefereed author work '
     'from the manuscripts named on each card. If you find a '
@@ -3323,7 +3323,7 @@ _ai_html = (
     '    <div class="ai-head"><span class="banzai-avatar" role="img" '
     'aria-label="Banzai, the MATHNET mascot"></span>'
     '<h2 class="section">AI/SI Breakthroughs</h2></div>\n'
-    f'    <p class="section-sub">{_AI_INTRO}</p>\n'
+    f'    <p>{_AI_INTRO}</p>\n'
     '    <div class="ai-legend"><strong>Status labels:</strong> '
     '<span class="ai-status st-peer-reviewed">Peer-reviewed</span> documented '
     'in a paper that passed peer review · '
@@ -3368,7 +3368,7 @@ _facts_html = (
               for c, lab in (("firsts","Firsts"),("people","People"),
                              ("records","Records"),("maths-ai","Maths &amp; AI"),
                              ("surprises","Surprises")))
-    + '</div>\n    <p id="facts-status" class="section-sub" aria-live="polite">'
+    + '</div>\n    <p id="facts-status" aria-live="polite">'
     'Facts load when you open this section.</p>\n'
     '    <div class="ai-timeline" id="facts-list"></div>\n  </section>\n\n  ')
 _facts_js = r"""
@@ -3394,7 +3394,7 @@ function card(e){
 function load(){
  if(loaded||loading)return;loading=true;
  var st=document.getElementById("facts-status");if(st)st.textContent="Loading facts…";
- (typeof fetch==="function"?fetch("assets/ai-facts-v40.json"):Promise.reject(new Error("no fetch"))).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+ (typeof fetch==="function"?fetch("assets/ai-facts-v41.json"):Promise.reject(new Error("no fetch"))).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
  .then(function(d){loaded=true;loading=false;
   document.getElementById("facts-list").innerHTML=d.map(card).join("");
   if(st)st.textContent=d.length+" facts, loaded.";
@@ -3413,11 +3413,48 @@ window.addEventListener("hashchange",hashCheck);hashCheck();
 })();
 </script>
 """
-patch_once("  <footer>", _lab_html + _ai_html + _facts_html + _facts_js + "  <footer>",
+
+# --- Tier I Mathlib Index (v41, lazy asset, Gemini IB1-5) ---
+_bridge_html = (
+ '<section class="view" id="view-bridge">'
+ '<div><h2>Mathlib Index</h2>'
+ '<p class="tierI"><strong>Indexed from Mathlib (commit fc4f59e) \u00b7 Not audited by MATHNET.</strong> '
+ '5,000 declarations, metadata only. Tier I: excluded from Established counts.</p>'
+ '</div>'
+ '<div class="tierI"><label>Search the index <input id="bridge-q" '
+ 'placeholder="prime, dvd" disabled></label>'
+ '<p id="bridge-status" aria-live="polite">'
+ 'Loads on open.</p><ul id="bridge-list"></ul>'
+ '<p>Third-Party Notices. '
+ 'Apache-2.0 only. <a href="assets/third-party-notices-v41.txt">Full notices '
+ '+ Apache-2.0 text</a> \u00b7 <a href="assets/mathlib-bridge-v41.manifest.json">'
+ 'Index manifest</a></p></div></section>\n  ')
+_bridge_js = r"""
+<script>(function(){var d=document,E=null,loading=false;function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&"+"quot;");}
+function href(u){return /^https:\/\//.test(u)?esc(u):"#";}
+function render(q){var t=performance.now(),all=E.filter(function(e){return (e.name+" "+e.module).toLowerCase().indexOf(q)>-1;}),hits=all.slice(0,20);
+d.getElementById("bridge-list").innerHTML=hits.map(function(e){var src="https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/"+e.file+"#L"+e.line,doc="https://leanprover-community.github.io/mathlib4_docs/"+e.module.replace(/\./g,"/")+".html#"+e.name;return "<li><code>"+esc(e.name)+"</code> ("+esc(e.kind)+") \u2014 "+esc(e.module)+" \u00b7 "+esc(e.authors_header)+" \u00b7 <a href=\""+href(src)+"\">View in Lean (pinned source)</a> \u00b7 <a href=\""+href(doc)+"\">documentation (online)</a> \u00b7 <a href=\"https://docs.google.com/forms/d/e/1FAIpQLScKvrLTCSO4Kquv_W-2bvOw7Z4BHNOQ4mrLXteFJCG-DqnbpA/viewform\">Nominate for MATHNET full bar</a></li>";}).join("");
+d.getElementById("bridge-status").textContent=hits.length+" shown of "+all.length+" matches ("+E.length+" indexed), "+(performance.now()-t).toFixed(1)+"ms.";}
+function load(){if(E||loading)return;loading=true;var st=d.getElementById("bridge-status");
+var gz=(typeof DecompressionStream==="function")?fetch("assets/mathlib-bridge-v41.json.gz").then(function(r){if(!r.ok)throw new Error(r.status);return new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).json();}):Promise.reject(new Error("no DS"));
+gz.catch(function(){return fetch("assets/mathlib-bridge-v41.json").then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});})
+.then(function(j){E=j.entries;loading=false;var q=d.getElementById("bridge-q");q.disabled=false;if(!q.value)q.value="prime";render(q.value.toLowerCase());})
+.catch(function(){loading=false;st.textContent="Index could not load.";});}
+d.addEventListener("click",function(ev){var t=ev.target.closest?ev.target.closest("[data-view]"):null;if(t&&t.getAttribute("data-view")==="bridge")load();});
+d.addEventListener("input",function(ev){if(ev.target.id==="bridge-q"&&E)render(ev.target.value.toLowerCase());});
+function hashCheck(){if(/#view=bridge/.test(location.hash)){if(typeof showView==="function")showView("bridge");load();}}
+window.addEventListener("hashchange",hashCheck);
+if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",hashCheck);else hashCheck();})();
+</script>
+"""
+patch_once("  <footer>", _lab_html + _ai_html + _facts_html + _facts_js + _bridge_html + _bridge_js + "  <footer>",
            "C19I-SECTIONS")
 
 # --- CSS for the integration ---
 _css = """
+  .tierI{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 14px}
+  .tierI input{width:100%;padding:10px;box-sizing:border-box}
+  .tierI li{margin:8px 0;overflow-wrap:anywhere}
   /* ---------- Cycle 19 integration ---------- */
   .brand{display:flex;align-items:center;gap:16px}
   .banzai-avatar{display:inline-block;width:56px;height:56px;background-image:url("data:image/png;base64,__AVATAR_B64__");background-size:contain;background-repeat:no-repeat;background-position:center bottom;flex:none}
@@ -3627,12 +3664,16 @@ _BUILD_INPUTS = (
     "layout-cache.json", "research-preprints.json",
     "ai-breakthroughs.json", "ai-facts.json", "evidence_layers.py",
     "learn_guide.py", "graph_layout.py",
-    "narrow_layout.py")
+    "narrow_layout.py",
+    "assets/mathlib-bridge-v41.json",
+    "assets/mathlib-bridge-v41.json.gz",
+    "assets/mathlib-bridge-v41.manifest.json",
+    "assets/third-party-notices-v41.txt")
 _build_sha = hashlib.sha256()
 for _bi in _BUILD_INPUTS:
     _build_sha.update(_bi.encode("utf-8"))
     _build_sha.update((_HERE / _bi).read_bytes())
-_BUILD_MARKER = "v40-" + _build_sha.hexdigest()[:12]
+_BUILD_MARKER = "v41-" + _build_sha.hexdigest()[:12]
 patch_once('<meta name="color-scheme" content="dark light" />',
            '<meta name="color-scheme" content="dark light" />\n'
            f'<meta name="mathnet-build" '
@@ -4093,7 +4134,7 @@ _contribute_html = (
     '  <section class="view" id="view-contribute" '
     'aria-label="Contribute to MATHNET">\n'
     '    <h2 class="section">Contribute</h2>\n'
-    '    <p class="section-sub">MATHNET Contribution '
+    '    <p>MATHNET Contribution '
     'Standards — High Bar, Public Trail.</p>\n'
     '    <div class="prose" style="max-width:760px"><p>Anyone '
     'may propose a theorem, submit an alternative proof, '
@@ -4150,8 +4191,8 @@ _contribute_html = (
     'verification record transfers no ownership, equity, or '
     'editorial control of MATHNET, its codebase, or its '
     'curated collection &mdash; MATHNET remains the sole '
-    'property of Jake Riley. By submitting, you confirm you '
-    'have the right to share your text and grant Jake Riley '
+    'property of J. Riley. By submitting, you confirm you '
+    'have the right to share your text and grant J. Riley '
     'non-exclusive permission to verify, record, and publish '
     'your contribution on MATHNET with attribution.</li>\n'
     '      </ul>\n'
@@ -4557,9 +4598,9 @@ patch_once(
     '        <div class="graph-stage" id="graph-stage">',
     "THEME-WOW-STRIP")
 patch_once(
-    '<p id="explore-count" class="section-sub" aria-live="polite"></p>',
+    '<p id="explore-count" aria-live="polite"></p>',
     '<p class="progress-pill" id="explore-progress"></p>\n'
-    '    <p id="explore-count" class="section-sub" '
+    '    <p id="explore-count" '
     'aria-live="polite"></p>',
     "THEME-EXPLORE-PROGRESS")
 patch_once(
@@ -4689,6 +4730,7 @@ _more_items_desktop = (
     '<span class="unref-badge">Unrefereed</span></button>'
     '<button class="more-item" data-view="ai">Briefings</button>'
     '<button class="more-item" data-view="facts">AI/SI Facts</button>'
+    '<button class="more-item" data-view="bridge">Mathlib Index</button>'
     '<button class="more-item" data-view="contribute">Submit a proof</button>')
 _more_items_phone = (
     _more_items_desktop +
@@ -5037,7 +5079,7 @@ for _t in m["theorems"]:
         f'<td>{_esc(_ax_text)}</td></tr>')
 _ax_table = (
     '<h3 class="block">Axiom footprint — every Established record</h3>'
-    '<p class="section-sub">Model-derived from the formal record: '
+    '<p>Model-derived from the formal record: '
     'the exact <code>#print axioms</code> closure for each theorem. '
     'Standard axioms are <code>propext</code>, '
     '<code>Classical.choice</code> and <code>Quot.sound</code>; '
@@ -5464,7 +5506,7 @@ _obs_html = (
     '<span>Lean 4.36.0 · Mathlib fc4f59e</span>'
     f'<span>Mean depth <b>{_MEAN_DEPTH:.1f}/6</b></span>'
     f'<span>Mean strength <b>{_MEAN_STRENGTH}/100</b></span>'
-    f'<span>Last check <b>{_last_vrf_s}</b></span></div></div>'
+    f'<span>Last formal check <b>{_last_vrf_s}</b></span></div></div>'
     '<div class="mono-facets">'
     '<label>Search<input type="search" id="cat-q" '
     'placeholder="Theorem, ID, Lean decl."></label>'
@@ -5517,7 +5559,7 @@ patch_once(
     _obs_html +
     '<h3 class="block fullmap-head">Dependency Graph — '
     'analytical view</h3>'
-    '<p class="section-sub">The recorded dependency web '
+    '<p>The recorded dependency web '
     'between established results. A structural tool, '
     'subordinate to the catalogue above.</p>',
     "MONO-ARCHIVE")

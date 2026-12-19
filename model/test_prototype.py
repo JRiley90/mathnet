@@ -218,7 +218,7 @@ _HERE = Path(__file__).resolve().parent
 # root and died with "cannot read html/model". The defaults are now
 # resolved from this file's own location, so the suite works from
 # ANY working directory.
-HTML = sys.argv[1] if len(sys.argv) > 1 else str(_HERE / "generated-prototype-v40.html")
+HTML = sys.argv[1] if len(sys.argv) > 1 else str(_HERE / "generated-prototype-v41.html")
 MODEL = sys.argv[2] if len(sys.argv) > 2 else str(_HERE / "mathnet-model-v1.json")
 
 DIM_LABELS = [
@@ -1055,7 +1055,7 @@ try:
         r12_ok = False
         r12_detail.append("ticker is not inside the sticky header")
     _meta12 = re.search(r'<meta name="mathnet-build" '
-                        r'content="(v40-[0-9a-f]{12})" />', html)
+                        r'content="(v41-[0-9a-f]{12})" />', html)
     if not _meta12 or f"Build: {_meta12.group(1)}" not in html:
         r12_ok = False
         r12_detail.append("footer Build token != build marker meta")
@@ -1893,14 +1893,14 @@ try:
                 r18_detail.append(f"{_e['id']}: source link {_u} "
                                   "missing")
     # R33 (v39 Facts, Option B lazy asset): 81 sourced facts ship
-    # as assets/ai-facts-v40.json fetched on first open, never
+    # as assets/ai-facts-v41.json fetched on first open, never
     # inlined; FACT-063 canonical arXiv + Microsoft announcement.
     _r33_detail = []
     try:
         _facts_data = json.loads((Path(MODEL).resolve().parent /
             "ai-facts.json").read_text(encoding="utf-8"))
         _asset = json.loads((Path(MODEL).resolve().parent / "assets" /
-            "ai-facts-v40.json").read_text(encoding="utf-8"))
+            "ai-facts-v41.json").read_text(encoding="utf-8"))
     except (OSError, ValueError) as _e33:
         _facts_data, _asset = [], []
         _r33_detail.append(f"facts data/asset unreadable: {_e33}")
@@ -1922,7 +1922,7 @@ try:
                            "canonical Microsoft URL")
     if "Gwern" in json.dumps(_facts_data):
         _r33_detail.append("Gwern mirror still in facts data")
-    for _need33 in ('id="view-facts"', "assets/ai-facts-v40.json",
+    for _need33 in ('id="view-facts"', "assets/ai-facts-v41.json",
                     'data-view="facts"', "<b>81</b> facts"):
         if _need33 not in html:
             _r33_detail.append(f"facts shell missing {_need33!r}")
@@ -4109,11 +4109,11 @@ try:
         r29_detail.append("<footer> section absent")
     else:
         for _needle, _label in (
-            ("&copy; 2026 Jake Riley. All rights reserved.",
+            ("&copy; 2026 J. Riley. All rights reserved.",
              "copyright line"),
             ("Viewing and learning are free",
              "free viewing/learning clause"),
-            ("without prior written permission from Jake Riley is prohibited",
+            ("without prior written permission from J. Riley is prohibited",
              "no-copying/redistribution clause"),
             ("does not claim ownership of the underlying mathematical theorems",
              "public-mathematics disclaimer"),
@@ -4121,6 +4121,10 @@ try:
             if _needle not in _footer_html29:
                 r29_detail.append(f"footer missing {_label}")
 
+    if "Jake Riley" in html:
+        r29_detail.append("public name rule: Jake Riley present (J. Riley only)")
+    if "Last formal check <b>" not in html:
+        r29_detail.append("landing ledger missing Last formal check label")
     _contrib_m29 = re.search(
         r'id="view-contribute"[^>]*>(.*?)</section>', html, re.S | re.I
     )
@@ -5893,9 +5897,9 @@ try:
     _sheet_items37 = re.findall(r'class="more-item"',
                                 _sheet37.group(1)) \
         if _sheet37 else []
-    if len(_sheet_items37) != 10:
+    if len(_sheet_items37) != 11:
         r37_detail.append(
-            f"More sheet items {len(_sheet_items37)} != 10 "
+            f"More sheet items {len(_sheet_items37)} != 11 "
             "(monograph More)")
     if _sheet37 and "unref-badge" not in _sheet37.group(1):
         r37_detail.append("More sheet Lab UNREFEREED badge absent")
@@ -5905,9 +5909,9 @@ try:
     _pop37 = re.search(r'id="more-popover"[^>]*>(.*?)</div>',
                        html_shipped, re.S)
     if not _pop37 or len(re.findall(r'class="more-item"',
-                                    _pop37.group(1))) != 9:
-        r37_detail.append("More popover items != 9 (monograph + Facts)")
-    for _dest37 in ("explore", "journey", "lean", "lab", "ai", "facts",
+                                    _pop37.group(1))) != 10:
+        r37_detail.append("More popover items != 10 (monograph + Facts + Index)")
+    for _dest37 in ("explore", "journey", "lean", "lab", "ai", "facts", "bridge",
                     "contribute"):
         if f'data-view="{_dest37}"' not in html_shipped:
             r37_detail.append(
@@ -5919,8 +5923,8 @@ try:
           "; ".join(r37_detail[:6]) if r37_detail else
           "bottom bar 4x48px + 8px gaps + 72px clearance; "
           "rail single-row 5-item incl. Full Map at "
-          "768/901/960/1280 (+10% labels); More sheet 8 / "
-          "popover 7; every destination <=2 taps")
+          "768/901/960/1280 (+10% labels); More sheet 11 / "
+          "popover 10; every destination <=2 taps")
 
     # --- R43: scroll-reachability / occlusion invariants
     # (RSI-49, re-scoped U2 per agent-V adjudication) ---
@@ -6056,7 +6060,7 @@ try:
                 if _it40.lower() not in (
                         "universe", "explore", "browse",
                         "map", "ask", "graph", "journey",
-                        "learn", "lean", "lab", "ai", "facts",
+                        "learn", "lean", "lab", "ai", "facts", "bridge",
                         "contribute"):
                     r40_detail.append(
                         f"unknown view route #{_a40}")
@@ -6968,6 +6972,152 @@ try:
     check("R52 v40 Lab SVG bounds + Lean pins", not r52_detail,
           "; ".join(r52_detail[:6]) if r52_detail else
           "RL-050..059 SVG coords in viewBox; EMO-3/5/6 labels; table-layer Lean SHA pins")
+
+
+    # --- R53: Tier I Mathlib Index (v41, Gemini IB1-5 + BF-2..BF-5) ---
+    r53_detail = []
+    _KINDS53={"theorem","lemma","def","instance","structure","class","abbrev"}
+    _KEYS53={"name","kind","module","file","line","license_spdx","copyright_header","authors_header","tier","audited"}
+    _REV53="fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+    def _r53(asset, shell, man=None, nots=""):
+        errs=[]
+        if asset.get("tier")!="I": errs.append("tier!=I")
+        if "Not audited by MATHNET" not in asset.get("label",""): errs.append("label")
+        if asset.get("mathlib_rev")!=_REV53: errs.append("rev")
+        if asset.get("excluded_from_established_counts") is not True: errs.append("asset segregation")
+        if asset.get("count")!=5000 or len(asset.get("entries",[]))!=5000: errs.append("count")
+        keys=set()
+        for e in asset.get("entries",[]):
+            if set(e)!=_KEYS53: errs.append(f"{e.get('name')} keys {sorted(set(e)^_KEYS53)}"); continue
+            if e["kind"] not in _KINDS53: errs.append(f"{e['name']} kind")
+            if not isinstance(e["line"],int) or e["line"]<1: errs.append(f"{e['name']} line")
+            if e["license_spdx"]!="Apache-2.0": errs.append(f"{e['name']} licence")
+            if not e["copyright_header"].startswith("Copyright"): errs.append(f"{e['name']} copyright")
+            if e["audited"] is not False or e["tier"]!="I": errs.append(f"{e['name']} flags")
+            if e["module"]!=e["file"][:-5].replace("/","."): errs.append(f"{e['name']} module/file")
+            src=f"https://github.com/leanprover-community/mathlib4/blob/{_REV53}/{e['file']}#L{e['line']}"
+            doc="https://leanprover-community.github.io/mathlib4_docs/"+e["module"].replace(".","/")+".html#"+e["name"]
+            if not src.startswith("https://") or _REV53 not in src or "/Mathlib/" not in src: errs.append(f"{e['name']} src url")
+            if not doc.startswith("https://") or ".html#" not in doc: errs.append(f"{e['name']} doc url")
+            keys.add((e["name"],e["module"],e["line"]))
+            if e["name"].startswith("_root_."): errs.append(f"{e['name']} _root_ not stripped")
+        if len(keys)!=5000: errs.append("duplicate keys")
+        # fully-qualified names: bare short names collide and doc anchors
+        # miss (e.g. #multinomial); pinned examples must be qualified
+        _names53={e["name"] for e in asset.get("entries",[])}
+        for _fq53 in ("Nat.multinomial","Finsupp.multinomial","List.multinomial"):
+            if _fq53 not in _names53: errs.append(f"missing fq {_fq53}")
+        if "multinomial" in _names53: errs.append("bare multinomial")
+        for need in ('id="view-bridge"',"assets/mathlib-bridge-v41.json.gz","DecompressionStream",
+                     'data-view="bridge"',"Not audited by MATHNET","excluded from Established counts",
+                     "Tier I","assets/third-party-notices-v41.txt","assets/mathlib-bridge-v41.manifest.json",
+                     "Nominate for MATHNET full bar","View in Lean (pinned source)","documentation (online)",
+                     _REV53,"63","59"):
+            if need not in shell: errs.append(f"shell missing {need}")
+        # segregation: Tier-I count never in Established hero/status text
+        if "5063" in shell or "5,063" in shell: errs.append("count segregation leak")
+        # 0 boot fetch: bridge fetch only inside load(), no preload/prefetch of bridge asset
+        if any("mathlib-bridge" in t for t in re.findall(r'<link[^>]*rel="(?:preload|prefetch)"[^>]*>', shell)): errs.append("bridge preload")
+        if shell.count("mathlib-bridge-v41.json")>3: errs.append("bridge fetch sites")
+        # R2 quarantine scan on bridge/notices/shell bridge section
+        blob=json.dumps(asset)+nots
+        for bad in ("8.7","NQE",'"proof_body"','"docstring"'):
+            if bad in blob: errs.append(f"quarantine {bad}")
+        if man is not None:
+            if man.get("raw_bytes")!=len(json.dumps(asset,separators=(",",":")).encode()): errs.append("manifest raw")
+            if man.get("license_allowlist")!=["Apache-2.0"]: errs.append("allowlist")
+            if "fully-qualified" not in man.get("name_semantics",""): errs.append("manifest name semantics")
+            if man.get("excluded_from_established_counts") is not True: errs.append("manifest segregation")
+            if not man.get("files_included") or man.get("per_file_licence_verified")!=len(man["files_included"]): errs.append("manifest files")
+        for need in ("Apache License","Version 2.0","Apache-2.0 only","CC-BY-NC-SA-4.0",
+                     "CC-BY-SA-3.0-US","Joyce ed. check","Modification notice","not audited by MATHNET",
+                     "END OF TERMS AND CONDITIONS","How to apply the Apache License"):
+            if need not in nots: errs.append(f"notices missing {need}")
+        return errs
+    try:
+        import gzip as _gz53, copy as _cp53
+        _raw53=(_HERE/"assets"/"mathlib-bridge-v41.json").read_bytes()
+        _man53=json.loads((_HERE/"assets"/"mathlib-bridge-v41.manifest.json").read_text())
+        _gzpath53=_HERE/"assets"/"mathlib-bridge-v41.json.gz"
+        if not _gzpath53.exists():
+            # Binary .gz cannot travel through the UTF-8 snapshot push;
+            # materialise it deterministically (gzip level 9, mtime 0,
+            # as build_bridge_v41.py) and verify against the manifest
+            # pin before writing. HTML/marker identity unchanged.
+            _gen53=_gz53.compress(_raw53,9,mtime=0)
+            if _hashlib19.sha256(_gen53).hexdigest()!=_man53.get("gzip_sha256"):
+                r53_detail.append("gz materialise sha")
+            else:
+                _gzpath53.write_bytes(_gen53)
+        _gzraw53=_gzpath53.read_bytes()
+        _asset53=json.loads(_raw53)
+        _not53=(_HERE/"assets"/"third-party-notices-v41.txt").read_text()
+        r53_detail+=_r53(_asset53,html,_man53,_not53)[:6]
+        if _man53.get("sha256")!=_hashlib19.sha256(_raw53).hexdigest(): r53_detail.append("manifest sha")
+        if _man53.get("gzip_bytes")!=len(_gzraw53) or _man53.get("raw_bytes")!=len(_raw53): r53_detail.append("manifest sizes")
+        if _gz53.decompress(_gzraw53)!=_raw53: r53_detail.append("gz roundtrip")
+        if len(_gzraw53)>250000: r53_detail.append("gzip >250KB G2")
+        if _man53.get("mathlib_license_sha256") not in _not53: r53_detail.append("LICENSE sha in notices")
+        # no entry name+module pair inlined in shell (all-entry check, sampled pairs exact)
+        _bsec53=html[html.index('id="view-bridge"'):html.index("<footer>",html.index('id="view-bridge"'))]
+        _codes53=set(re.findall(r"<code>([^<]{1,80})</code>",_bsec53))
+        _inlined53=sum(1 for e in _asset53["entries"] if e["name"] in _codes53)
+        if _inlined53: r53_detail.append(f"entries inlined {_inlined53}")
+        # BF-3b/BF-4b: execute shipped _bridge_js load() in Node DOM stub,
+        # gz DecompressionStream path + double-decomp plain-JSON fallback.
+        import subprocess as _sp53, tempfile as _tf53, os as _os53
+        _scripts53=[s for s in re.findall(r"<script>(.*?)</script>",html,re.S) if "bridge-q" in s]
+        if len(_scripts53)!=1: r53_detail.append(f"bridge script count {len(_scripts53)}")
+        else:
+            _stub53=r'''
+const fs=require("fs");const mode=process.argv[2],dir=process.argv[3];
+const els={"bridge-q":{disabled:true,value:""},"bridge-list":{innerHTML:""},"bridge-status":{textContent:""}};
+global.document={readyState:"complete",getElementById:id=>els[id],addEventListener:()=>{}};
+global.window={addEventListener:()=>{}};global.location={hash:"#view=bridge"};
+const gz=fs.readFileSync(dir+"/mathlib-bridge-v41.json.gz"),plain=fs.readFileSync(dir+"/mathlib-bridge-v41.json");
+global.fetch=u=>{if(u.endsWith(".gz")){const b=(mode==="gz")?gz:plain;
+ return Promise.resolve({ok:true,body:new ReadableStream({start(c){c.enqueue(new Uint8Array(b));c.close();}})});}
+ return Promise.resolve({ok:true,json:()=>Promise.resolve(JSON.parse(plain.toString()))});};
+eval(fs.readFileSync(dir+"/bridge-shipped.js","utf8"));
+setTimeout(()=>{const q=els["bridge-q"],li=(els["bridge-list"].innerHTML.match(/<li>/g)||[]).length;
+ const m=els["bridge-status"].textContent.match(/^20 shown of (\d+) matches \(5000 indexed\),/);
+ const ok=q.disabled===false&&q.value==="prime"&&li===20&&m&&+m[1]>20&&!els["bridge-status"].textContent.includes("could not load");
+ console.log("BRIDGE-EXEC",mode,"disabled="+q.disabled,"value="+q.value,"items="+li,"status="+JSON.stringify(els["bridge-status"].textContent),ok?"OK":"FAIL");
+ process.exit(ok?0:1);},1500);
+'''
+            with _tf53.TemporaryDirectory() as _td53:
+                _p53=Path(_td53); (_p53/"bridge-shipped.js").write_text(_scripts53[0])
+                (_p53/"stub.js").write_text(_stub53)
+                for _f53 in ("mathlib-bridge-v41.json","mathlib-bridge-v41.json.gz"):
+                    (_p53/_f53).write_bytes((_HERE/"assets"/_f53).read_bytes())
+                for _mode53 in ("gz","fallback"):
+                    _r53x=_sp53.run(["node",str(_p53/"stub.js"),_mode53,str(_p53)],
+                                     capture_output=True,text=True,timeout=30)
+                    print("   ",_r53x.stdout.strip() or _r53x.stderr.strip()[:200])
+                    if _r53x.returncode!=0: r53_detail.append(f"bridge exec {_mode53} rc={_r53x.returncode}")
+        _cases=[]
+        def _mut(fn):
+            b=_cp53.deepcopy(_asset53); fn(b); _cases.append(b)
+        _mut(lambda b: b["entries"][0].update(audited=True))
+        _mut(lambda b: b.update(label="Established"))
+        _mut(lambda b: b["entries"][0].update(license_spdx="CC-BY-SA-4.0"))
+        _mut(lambda b: b.update(count=999999))
+        _mut(lambda b: b["entries"].__setitem__(1,dict(b["entries"][0])))
+        _mut(lambda b: b["entries"][0].update(proof_body="x"))
+        _mut(lambda b: b["entries"][0].update(kind="axiom"))
+        _mut(lambda b: b["entries"][0].update(line=0))
+        _mut(lambda b: b["entries"][0].update(copyright_header=""))
+        _mut(lambda b: b.update(excluded_from_established_counts=False))
+        _mut(lambda b: b["entries"][0].update(module="Mathlib.Evil"))
+        _mut(lambda b: [e.update(name="multinomial") for e in b["entries"] if e["name"]=="Nat.multinomial"])
+        _caught=sum(1 for c in _cases if _r53(c,html,_man53,_not53))
+        if _r53(_asset53,html.replace("excluded from Established counts","counted"),_man53,_not53): _caught+=1
+        if _caught!=13: r53_detail.append(f"sabotage {_caught}/13")
+    except Exception as _e53:
+        r53_detail.append(f"R53 error {_e53}")
+    check("R53 Tier I Mathlib Index (5000, Apache-only, lazy gz, segregated, sabotage 13/13)",
+          not r53_detail, "; ".join(r53_detail[:6]) if r53_detail else
+          "5000 entries exact-keys audited=false tier=I Apache-2.0 copyright headers, manifest sha/sizes/files, gz roundtrip<=250KB, notices full Apache+Perseus+Joyce+4(b), sabotage 13/13")
 
 except Exception as exc:  # the suite fails with a named check, never crashes
     import traceback as _tb
