@@ -231,6 +231,31 @@ _SHORT_TITLES = {
     "taylor-remainder": "Taylor's Theorem",
     "exp-limit": "Exponential Limit",
     "weil-conjectures": "Weil Conjectures",
+    # v42 world-24 short forms (full titles on records).
+    "jensen-inequality": "Jensen's Inequality",
+    "holder-inequality": "Hölder's Inequality",
+    "minkowski-inequality": "Minkowski Inequality",
+    "bessel-inequality": "Bessel's Inequality",
+    "spectral-theorem-hermitian": "Spectral Theorem",
+    "halls-marriage-theorem": "Hall's Marriage Theorem",
+    "inclusion-exclusion": "Inclusion–Exclusion",
+    "mobius-inversion": "Möbius Inversion",
+    "handshaking-lemma": "Handshaking Lemma",
+    "youngs-inequality-products": "Young's Inequality",
+    "law-of-cosines": "Law of Cosines",
+    "gauss-lemma-primitive-product": "Gauss's Lemma",
+    "determinant-multiplicativity": "Determinant det(MN)",
+    "de-moivre-theorem": "De Moivre's Theorem",
+    "bayes-theorem": "Bayes' Theorem",
+    "markov-inequality": "Markov's Inequality",
+    "chebyshev-inequality": "Chebyshev's Inequality",
+    "liouville-theorem-complex": "Liouville's Theorem",
+    "eisenstein-criterion": "Eisenstein's Criterion",
+    "vieta-formulas": "Vieta's Formulas",
+    "orbit-stabilizer": "Orbit–Stabilizer",
+    "burnside-lemma": "Burnside's Lemma",
+    "sylow-first-existence": "Sylow's First Theorem",
+    "abel-summation": "Abel Summation",
 }
 
 
@@ -1985,7 +2010,8 @@ def compute_layout(model, labels=None, repair=True):
     # Large models take coarser steps (each step re-routes every
     # edge); the descent pass does the fine work there.
     if len(model["theorems"]) > 40:
-        steps = [(0, 0), (32, 0), (96, 20), (176, 80)]
+        steps = [(0, 0), (32, 0), (96, 20), (176, 80),
+                 (272, 80), (384, 80)]  # v42: taller stacks
     else:
         steps = [(0, 0), (16, 0), (32, 0), (48, 0), (64, 0),
                  (80, 20), (96, 20), (112, 40), (128, 40),
@@ -2025,8 +2051,8 @@ def compute_layout(model, labels=None, repair=True):
     # full multi-start budget; the 100-theorem deep-stack
     # measurement that motivated 60 does not apply here).
     large = len(edges) > 90
-    descent_kw = ({"max_iter": 48, "pair_moves": False,
-                   "route_budget": 4000} if large else
+    descent_kw = ({"max_iter": 192, "pair_moves": True,
+                   "route_budget": 24000} if large else
                   {"max_iter": 96, "pair_moves": True,
                    "route_budget": None})
     seen_pos = set()
@@ -2137,11 +2163,11 @@ def compute_layout(model, labels=None, repair=True):
         npos = {nid: (n["x"], n["y"])
                 for nid, n in narrow["nodes"].items()}
         npos = _descent(npos, kinds, nedges, labels, nm, N_W,
-                        narrow["h"], max_iter=48,
-                        shifts=(-24, -16, -10, 10, 16, 24),
-                        yshifts=(0, -16, 16, -32, 32),
-                        pair_moves=False,
-                        route_budget=4000)
+                        narrow["h"], max_iter=192,
+                        shifts=(-40, -24, -16, -10, 10, 16, 24, 40),
+                        yshifts=(0, -16, 16, -32, 32, -48, 48),
+                        pair_moves=True,
+                        route_budget=24000)
         nplaced = place_edge_labels(nedges, npos, kinds, labels,
                                     nm, N_W, narrow["h"])
         ncand = _emit(npos, kinds, nedges, nplaced, N_W,

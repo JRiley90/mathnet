@@ -392,6 +392,31 @@ EXPECTED_DECLS = [
     "ZMod.euler_criterion",
     "Affine.Triangle.volume_eq_sqrt_mul_sub_mul_sub_mul_sub",
     "EuclideanGeometry.mul_dist_add_mul_dist_eq_mul_dist_of_cospherical",
+    # v42 world-24 (MN-THM-000064..000087, 21 Dec 2026):
+    "ConvexOn.map_sum_le",
+    "Real.inner_le_Lp_mul_Lq",
+    "Real.Lp_add_le",
+    "Orthonormal.sum_inner_products_le",
+    "Matrix.IsHermitian.spectral_theorem",
+    "Finset.all_card_le_biUnion_card_iff_exists_injective",
+    "Finset.inclusion_exclusion_card_biUnion",
+    "ArithmeticFunction.sum_eq_iff_sum_mul_moebius_eq",
+    "SimpleGraph.sum_degrees_eq_twice_card_edges",
+    "Real.young_inequality_of_nonneg",
+    "EuclideanGeometry.law_cos",
+    "Polynomial.IsPrimitive.mul",
+    "Matrix.det_mul",
+    "Complex.cos_add_sin_mul_I_pow",
+    "ProbabilityTheory.cond_eq_inv_mul_cond_mul",
+    "MeasureTheory.mul_meas_ge_le_integral_of_nonneg",
+    "ProbabilityTheory.meas_ge_le_variance_div_sq",
+    "Differentiable.apply_eq_apply_of_bounded",
+    "Polynomial.irreducible_of_eisenstein_criterion",
+    "Polynomial.coeff_eq_esymm_roots_of_card",
+    "MulAction.card_orbit_mul_card_stabilizer_eq_card_group",
+    "MulAction.sum_card_fixedBy_eq_card_orbits_mul_card_group",
+    "Sylow.exists_subgroup_card_pow_prime",
+    "Finset.sum_range_by_parts",
 ]
 TEST_DECLS = [
     "two_plus_two",
@@ -628,6 +653,56 @@ VERIFY_MAX_AXIOMS = {
     "Affine.Triangle.volume_eq_sqrt_mul_sub_mul_sub_mul_sub":
         ["propext", "Classical.choice", "Quot.sound"],
     "EuclideanGeometry.mul_dist_add_mul_dist_eq_mul_dist_of_cospherical":
+        ["propext", "Classical.choice", "Quot.sound"],
+    # v42 world-24 bounds = probe-observed standard three
+    # (21 Dec 2026, pinned Mathlib fc4f59e).
+    "ConvexOn.map_sum_le":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "Real.inner_le_Lp_mul_Lq":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "Real.Lp_add_le":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "Orthonormal.sum_inner_products_le":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "Matrix.IsHermitian.spectral_theorem":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "Finset.all_card_le_biUnion_card_iff_exists_injective":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "Finset.inclusion_exclusion_card_biUnion":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "ArithmeticFunction.sum_eq_iff_sum_mul_moebius_eq":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "SimpleGraph.sum_degrees_eq_twice_card_edges":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "Real.young_inequality_of_nonneg":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "EuclideanGeometry.law_cos":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "Polynomial.IsPrimitive.mul":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "Matrix.det_mul":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "Complex.cos_add_sin_mul_I_pow":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "ProbabilityTheory.cond_eq_inv_mul_cond_mul":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "MeasureTheory.mul_meas_ge_le_integral_of_nonneg":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "ProbabilityTheory.meas_ge_le_variance_div_sq":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "Differentiable.apply_eq_apply_of_bounded":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "Polynomial.irreducible_of_eisenstein_criterion":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "Polynomial.coeff_eq_esymm_roots_of_card":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "MulAction.card_orbit_mul_card_stabilizer_eq_card_group":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "MulAction.sum_card_fixedBy_eq_card_orbits_mul_card_group":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "Sylow.exists_subgroup_card_pow_prime":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "Finset.sum_range_by_parts":
         ["propext", "Classical.choice", "Quot.sound"],
 }
 

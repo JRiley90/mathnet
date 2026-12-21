@@ -161,7 +161,7 @@ _REPO_TEMPLATE = (_HERE.parent / "cycle24-work" / "base-template"
                   / "mathnet-mathematical-intelligence-network.html")
 TEMPLATE = str(_REPO_TEMPLATE.resolve()) if _REPO_TEMPLATE.exists() else str(
     (_HERE / "../../../your_files/mathnet-mathematical-intelligence-network/mathnet-mathematical-intelligence-network.html").resolve())
-OUT = "generated-prototype-v41.html"
+OUT = "generated-prototype-v42.html"
 
 m = json.load(open(MODEL))
 html = open(TEMPLATE).read()
@@ -1298,6 +1298,31 @@ short["taylor-remainder"] = "Taylor's Theorem"
 short["exp-limit"] = "Exponential Limit"
 # v34 Weil narrow short form (full title stays on record).
 short["weil-conjectures"] = "Weil Conjectures"
+# v42 world-24 narrow short forms (full titles on records).
+short["jensen-inequality"] = "Jensen's Inequality"
+short["holder-inequality"] = "Hölder's Inequality"
+short["minkowski-inequality"] = "Minkowski Inequality"
+short["bessel-inequality"] = "Bessel's Inequality"
+short["spectral-theorem-hermitian"] = "Spectral Theorem"
+short["halls-marriage-theorem"] = "Hall's Marriage Theorem"
+short["inclusion-exclusion"] = "Inclusion–Exclusion"
+short["mobius-inversion"] = "Möbius Inversion"
+short["handshaking-lemma"] = "Handshaking Lemma"
+short["youngs-inequality-products"] = "Young's Inequality"
+short["law-of-cosines"] = "Law of Cosines"
+short["gauss-lemma-primitive-product"] = "Gauss's Lemma"
+short["determinant-multiplicativity"] = "Determinant det(MN)"
+short["de-moivre-theorem"] = "De Moivre's Theorem"
+short["bayes-theorem"] = "Bayes' Theorem"
+short["markov-inequality"] = "Markov's Inequality"
+short["chebyshev-inequality"] = "Chebyshev's Inequality"
+short["liouville-theorem-complex"] = "Liouville's Theorem"
+short["eisenstein-criterion"] = "Eisenstein's Criterion"
+short["vieta-formulas"] = "Vieta's Formulas"
+short["orbit-stabilizer"] = "Orbit–Stabilizer"
+short["burnside-lemma"] = "Burnside's Lemma"
+short["sylow-first-existence"] = "Sylow's First Theorem"
+short["abel-summation"] = "Abel Summation"
 short_js = "var SHORT_LABEL = " + json.dumps(short, ensure_ascii=False, separators=(",", ":")) + ";"
 # SHORT_LABEL is a single line — replace that line only (a block patch to the
 # next section header would delete the whole graph-logic section).
@@ -2924,7 +2949,7 @@ else:
     _avatar_b64 = "".join(
         (_HERE / "assets" / "banzai-cutout.b64.txt").read_text(
             encoding="ascii").split())
-assert len(_lab_items) == 59, f"expected 49 lab items, got {len(_lab_items)}"
+assert len(_lab_items) == 94, f"expected 94 lab items, got {len(_lab_items)}"
 assert all(i["verification"]["human_refereed"] is False for i in _lab_items), \
     "a lab item claims human refereeing — refusing to build"
 assert len(_ai) == 25 and all(e.get("banzai_line") for e in _ai), \
@@ -2935,7 +2960,7 @@ assert len(_facts) == 81 and [e["id"] for e in _facts] == \
 # when the Facts view first opens (never inlined: rendered Facts
 # would breach the 2,450,000B ceiling).
 (_HERE / "assets").mkdir(exist_ok=True)
-(_HERE / "assets" / "ai-facts-v41.json").write_text(
+(_HERE / "assets" / "ai-facts-v42.json").write_text(
     json.dumps(_facts, ensure_ascii=False, separators=(",", ":")),
     encoding="utf-8")
 
@@ -3394,7 +3419,7 @@ function card(e){
 function load(){
  if(loaded||loading)return;loading=true;
  var st=document.getElementById("facts-status");if(st)st.textContent="Loading facts…";
- (typeof fetch==="function"?fetch("assets/ai-facts-v41.json"):Promise.reject(new Error("no fetch"))).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+ (typeof fetch==="function"?fetch("assets/ai-facts-v42.json"):Promise.reject(new Error("no fetch"))).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
  .then(function(d){loaded=true;loading=false;
   document.getElementById("facts-list").innerHTML=d.map(card).join("");
   if(st)st.textContent=d.length+" facts, loaded.";
@@ -3426,8 +3451,8 @@ _bridge_html = (
  '<p id="bridge-status" aria-live="polite">'
  'Loads on open.</p><ul id="bridge-list"></ul>'
  '<p>Third-Party Notices. '
- 'Apache-2.0 only. <a href="assets/third-party-notices-v41.txt">Full notices '
- '+ Apache-2.0 text</a> \u00b7 <a href="assets/mathlib-bridge-v41.manifest.json">'
+ 'Apache-2.0 only. <a href="assets/third-party-notices-v42.txt">Full notices '
+ '+ Apache-2.0 text</a> \u00b7 <a href="assets/mathlib-bridge-v42.manifest.json">'
  'Index manifest</a></p></div></section>\n  ')
 _bridge_js = r"""
 <script>(function(){var d=document,E=null,loading=false;function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&"+"quot;");}
@@ -3436,8 +3461,8 @@ function render(q){var t=performance.now(),all=E.filter(function(e){return (e.na
 d.getElementById("bridge-list").innerHTML=hits.map(function(e){var src="https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/"+e.file+"#L"+e.line,doc="https://leanprover-community.github.io/mathlib4_docs/"+e.module.replace(/\./g,"/")+".html#"+e.name;return "<li><code>"+esc(e.name)+"</code> ("+esc(e.kind)+") \u2014 "+esc(e.module)+" \u00b7 "+esc(e.authors_header)+" \u00b7 <a href=\""+href(src)+"\">View in Lean (pinned source)</a> \u00b7 <a href=\""+href(doc)+"\">documentation (online)</a> \u00b7 <a href=\"https://docs.google.com/forms/d/e/1FAIpQLScKvrLTCSO4Kquv_W-2bvOw7Z4BHNOQ4mrLXteFJCG-DqnbpA/viewform\">Nominate for MATHNET full bar</a></li>";}).join("");
 d.getElementById("bridge-status").textContent=hits.length+" shown of "+all.length+" matches ("+E.length+" indexed), "+(performance.now()-t).toFixed(1)+"ms.";}
 function load(){if(E||loading)return;loading=true;var st=d.getElementById("bridge-status");
-var gz=(typeof DecompressionStream==="function")?fetch("assets/mathlib-bridge-v41.json.gz").then(function(r){if(!r.ok)throw new Error(r.status);return new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).json();}):Promise.reject(new Error("no DS"));
-gz.catch(function(){return fetch("assets/mathlib-bridge-v41.json").then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});})
+var gz=(typeof DecompressionStream==="function")?fetch("assets/mathlib-bridge-v42.json.gz").then(function(r){if(!r.ok)throw new Error(r.status);return new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).json();}):Promise.reject(new Error("no DS"));
+gz.catch(function(){return fetch("assets/mathlib-bridge-v42.json").then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});})
 .then(function(j){E=j.entries;loading=false;var q=d.getElementById("bridge-q");q.disabled=false;if(!q.value)q.value="prime";render(q.value.toLowerCase());})
 .catch(function(){loading=false;st.textContent="Index could not load.";});}
 d.addEventListener("click",function(ev){var t=ev.target.closest?ev.target.closest("[data-view]"):null;if(t&&t.getAttribute("data-view")==="bridge")load();});
@@ -3665,15 +3690,15 @@ _BUILD_INPUTS = (
     "ai-breakthroughs.json", "ai-facts.json", "evidence_layers.py",
     "learn_guide.py", "graph_layout.py",
     "narrow_layout.py",
-    "assets/mathlib-bridge-v41.json",
-    "assets/mathlib-bridge-v41.json.gz",
-    "assets/mathlib-bridge-v41.manifest.json",
-    "assets/third-party-notices-v41.txt")
+    "assets/mathlib-bridge-v42.json",
+    "assets/mathlib-bridge-v42.json.gz",
+    "assets/mathlib-bridge-v42.manifest.json",
+    "assets/third-party-notices-v42.txt")
 _build_sha = hashlib.sha256()
 for _bi in _BUILD_INPUTS:
     _build_sha.update(_bi.encode("utf-8"))
     _build_sha.update((_HERE / _bi).read_bytes())
-_BUILD_MARKER = "v41-" + _build_sha.hexdigest()[:12]
+_BUILD_MARKER = "v42-" + _build_sha.hexdigest()[:12]
 patch_once('<meta name="color-scheme" content="dark light" />',
            '<meta name="color-scheme" content="dark light" />\n'
            f'<meta name="mathnet-build" '
@@ -4883,77 +4908,7 @@ patch_once(
     "    try { realm = decodeURIComponent(realm); } catch (e) {}\n"
     "    return {view:'explore', proof:null, realm:realm}; }",
     "U1-PARSEHASH")
-_new_apply_hash = (
-    "function applyHash(){\n"
-    "  var r = parseHash(location.hash);\n"
-    "  if (!r){\n"
-    "    var wantHash = location.hash;\n"
-    "    var aid = wantHash ? wantHash.slice(1) : '';\n"
-    "    var anchorEl = aid? document.getElementById(aid): null;\n"
-    "    if (!anchorEl && aid){\n"
-    "      var ownerView = anchorOwnerView(aid);\n"
-    "      if (ownerView){ mountView(ownerView, true);\n"
-    "        anchorEl = document.getElementById(aid); }\n"
-    "    }\n"
-    "    if (!anchorEl && aid){\n"
-    "      for (var vi = 0; vi < SECONDARY_VIEWS.length && !anchorEl; vi++){\n"
-    "        mountView(SECONDARY_VIEWS[vi], true);\n"
-    "        anchorEl = document.getElementById(aid);\n"
-    "      }\n"
-    "    }\n"
-    "    if (anchorEl){\n"
-    "      var owner = anchorEl;\n"
-    "      while (owner && !(owner.classList &&\n"
-    "             owner.classList.contains('view')))\n"
-    "        owner = owner.parentNode;\n"
-    "      if (owner && !owner.classList.contains('active')){\n"
-    "        showView(owner.id.replace(/^view-/, ''));\n"
-    "        setHash(wantHash);\n"
-    "      }\n"
-    "      anchorEl.scrollIntoView();\n"
-    "      anchorEl.classList.add('flash');\n"
-    "      setTimeout(function(){\n"
-    "        anchorEl.classList.remove('flash'); }, 1800);\n"
-    "      return;\n"
-    "    }\n"
-    "    showView('universe'); return;\n"
-    "  }\n"
-    "  if (r.view === 'detail'){\n"
-    "    var pid = resolveProofRef(r.proofRef, PROOFS);\n"
-    "    if (pid){ hideRouteNotice(); openDetail(pid, 'explore'); return; }\n"
-    "    showRouteNotice('No proven record matches \"' + r.proofRef +\n"
-    "      '\". MATHNET only lists results with traceable proofs, so ' +\n"
-    "      'an empty result is an honest answer — try a search instead.');\n"
-    "    return;\n"
-    "  }\n"
-    "  if (r.view === 'map' || r.view === 'graph'){\n"
-    "    hideRouteNotice(); showView('universe');\n"
-    "    focusGraphStage(); setHash('#view=map'); return;\n"
-    "  }\n"
-    "  if (r.view === 'ask'){\n"
-    "    hideRouteNotice(); showView('universe');\n"
-    "    focusAsk(); setHash('#view=ask'); return;\n"
-    "  }\n"
-    "  if (r.view === 'explore' || r.view === 'browse'){\n"
-    "    hideRouteNotice(); showView('explore');\n"
-    "    if (r.realm !== undefined){ applyRealm(r.realm);\n"
-    "      setHash('#realm=' + encodeURIComponent(r.realm)); }\n"
-    "    return;\n"
-    "  }\n"
-    "  hideRouteNotice();\n"
-    "  showView(r.view);\n"
-    "  if (r.item){\n"
-    "    if (typeof completeMount === 'function') completeMount(r.view);\n"
-    "    var el = document.getElementById(r.item);\n"
-    "    if (el){ el.scrollIntoView(); el.classList.add('flash');\n"
-    "      setTimeout(function(){ el.classList.remove('flash'); }, 1800);\n"
-    "      setHash(r.hash); }\n"
-    "    else {\n"
-    "      showRouteNotice('No record matches \"' + r.item +\n"
-    "        '\" in this section. Try a search instead.', true);\n"
-    "    }\n"
-    "  }\n"
-    "}\n")
+_new_apply_hash = 'function applyHash(){\n  var r = parseHash(location.hash);\n  if (!r){\n    var wantHash = location.hash;\n    var aid = wantHash ? wantHash.slice(1) : \'\';\n    var showAnchor = function(anchorEl){\n      var owner = anchorEl;\n      while (owner && !(owner.classList &&\n             owner.classList.contains(\'view\')))\n        owner = owner.parentNode;\n      if (owner && !owner.classList.contains(\'active\')){\n        showView(owner.id.replace(/^view-/, \'\'));\n        setHash(wantHash);\n      }\n      anchorEl.scrollIntoView();\n      anchorEl.classList.add(\'flash\');\n      setTimeout(function(){\n        anchorEl.classList.remove(\'flash\'); }, 1800);\n    };\n    var anchorEl = aid ? document.getElementById(aid) : null;\n    if (anchorEl){ showAnchor(anchorEl); return; }\n    if (!aid){ showView(\'universe\'); return; }\n    /* v42 external islands: anchor deep links wait for the\n     * island fetch/mount (done callback), trying the owning\n     * view first, then the remaining secondary views. */\n    var ownerView = anchorOwnerView(aid);\n    /* Activate a view now (boot route invariant + honest\n     * loading state in the owning view while it fetches). */\n    showView(ownerView || \'universe\');\n    if (ownerView) setHash(wantHash);\n    var queue = ownerView ? [ownerView] : SECONDARY_VIEWS.slice();\n    if (ownerView)\n      SECONDARY_VIEWS.forEach(function(v){\n        if (v !== ownerView) queue.push(v); });\n    (function nextAnchor(i){\n      if (i >= queue.length){ showView(\'universe\'); return; }\n      mountView(queue[i], true, function(){\n        var el = document.getElementById(aid);\n        if (el){ showAnchor(el); return; }\n        nextAnchor(i + 1);\n      });\n    })(0);\n    return;\n  }\n  if (r.view === \'detail\'){\n    var pid = resolveProofRef(r.proofRef, PROOFS);\n    if (pid){ hideRouteNotice(); openDetail(pid, \'explore\'); return; }\n    showRouteNotice(\'No proven record matches "\' + r.proofRef +\n      \'". MATHNET only lists results with traceable proofs, so \' +\n      \'an empty result is an honest answer — try a search instead.\');\n    return;\n  }\n  if (r.view === \'map\' || r.view === \'graph\'){\n    hideRouteNotice(); showView(\'universe\');\n    focusGraphStage(); setHash(\'#view=map\'); return;\n  }\n  if (r.view === \'ask\'){\n    hideRouteNotice(); showView(\'universe\');\n    focusAsk(); setHash(\'#view=ask\'); return;\n  }\n  if (r.view === \'explore\' || r.view === \'browse\'){\n    hideRouteNotice(); showView(\'explore\');\n    if (r.realm !== undefined){ applyRealm(r.realm);\n      setHash(\'#realm=\' + encodeURIComponent(r.realm)); }\n    return;\n  }\n  hideRouteNotice();\n  showView(r.view);\n  if (r.item){\n    var itemId = r.item, itemHash = r.hash;\n    var showItem = function(){\n      var el = document.getElementById(itemId);\n      if (el){ el.scrollIntoView(); el.classList.add(\'flash\');\n        setTimeout(function(){ el.classList.remove(\'flash\'); }, 1800);\n        setHash(itemHash); }\n      else {\n        showRouteNotice(\'No record matches "\' + itemId +\n          \'" in this section. Try a search instead.\', true);\n      }\n    };\n    if (typeof completeMount === \'function\')\n      completeMount(r.view, showItem);\n    else showItem();\n  }\n}\n'
 _html_before = html
 html = re.sub(r"function applyHash\(\)\{.*?\n\}\n"
               r"window\.addEventListener\('hashchange', applyHash\);",
@@ -5203,6 +5158,13 @@ _u1_views = [
 _u1_expect = {"explore": {"sel": ".card",
                            "count": len(m["theorems"])}}
 _u1_islands = ""
+# v42: all six U1 islands externalised to lazy assets
+# (shell ceiling 2,450,000B + critical-path 2,150,000B;
+# journey/contribute externalised too — needed for crit).
+# Asset payload is the same JSON string the inline island carried;
+# u1_shell.js fetches it on first mount (async mountView).
+_U1_EXTERNAL = {"lab", "ai", "learn", "lean",
+                "journey", "contribute"}
 for _vname, _vid, _iid, _sel, _tok in _u1_views:
     _open_tag, _inner, _close_at = _u1_extract_section(_vid)
     if _tok is not None:
@@ -5212,10 +5174,15 @@ for _vname, _vid, _iid, _sel, _tok in _u1_views:
     assert _cnt > 0, f"U1-ISLAND: {_vname} expect count is 0"
     _u1_expect[_vname] = {"sel": _sel, "count": _cnt}
     _payload = json.dumps(_inner, ensure_ascii=False, separators=(",", ":"))
-    _payload = re.sub(r"</script", r"<\\/script", _payload, flags=re.I)
-    _u1_islands += (
-        f'<script type="application/json" id="{_iid}">'
-        f'{_payload}</script>\n')
+    if _vname in _U1_EXTERNAL:
+        (_HERE / "assets").mkdir(exist_ok=True)
+        (_HERE / "assets" / f"island-{_vname}-v42.json").write_text(
+            _payload, encoding="utf-8")
+    else:
+        _payload = re.sub(r"</script", r"<\\/script", _payload, flags=re.I)
+        _u1_islands += (
+            f'<script type="application/json" id="{_iid}">'
+            f'{_payload}</script>\n')
     html = (html[:len(html) - len(html)] + html)
     _m2 = re.search(r'<section[^>]*id="%s"[^>]*>' % _vid, html)
     html = (html[:_m2.end()] +
@@ -5256,31 +5223,43 @@ _OBS_MAP = {
         "crt", "euler", "division-algorithm", "sqrt-p",
         "euler-product", "prime-reciprocals", "bertrand",
         "quadratic-reciprocity", "sum-two-squares",
-        "four-squares", "flt-four"],
+        "four-squares", "flt-four", "mobius-inversion"],
     "Infinity & Change": ["harmonic", "completeness",
         "archimedean", "bolzano-weierstrass", "ivt",
         "rolle", "mvt", "squeeze", "evt",
         "fundamental-theorem-of-calculus", "taylor-remainder",
-        "exp-limit", "heine-cantor", "banach-fixed-point"],
+        "exp-limit", "heine-cantor", "banach-fixed-point", "jensen-inequality",
+        "holder-inequality", "minkowski-inequality",
+        "youngs-inequality-products", "bayes-theorem",
+        "markov-inequality", "chebyshev-inequality",
+        "liouville-theorem-complex", "abel-summation"],
     "Algebra & Patterns": ["sum", "geom-sum", "binomial",
         "am-gm", "rational-root", "pigeonhole",
         "basel-problem", "lagrange-group",
         "fundamental-theorem-of-algebra", "cayley-hamilton",
-        "rank-nullity", "bernoulli-inequality", "euler-criterion"],
+        "rank-nullity", "bernoulli-inequality", "euler-criterion",
+        "spectral-theorem-hermitian", "halls-marriage-theorem",
+        "inclusion-exclusion", "handshaking-lemma",
+        "gauss-lemma-primitive-product",
+        "determinant-multiplicativity", "de-moivre-theorem",
+        "eisenstein-criterion", "vieta-formulas",
+        "orbit-stabilizer", "burnside-lemma",
+        "sylow-first-existence"],
     "Frontiers": ["riemann-hypothesis",
         "fermat-last-theorem", "poincare-conjecture-3d",
         "prime-number-theorem", "dirichlet-theorem",
         "chebyshev-bounds", "weil-conjectures"],
     "Space & Geometry": ["pythagoras", "angle-sum",
         "cauchy-schwarz", "cantor", "well-ordering",
-        "schroeder-bernstein", "thales-theorem", "british-flag", "ceva", "heron", "ptolemy"],
+        "schroeder-bernstein", "thales-theorem", "british-flag", "ceva", "heron", "ptolemy",
+        "bessel-inequality", "law-of-cosines"],
 }
 _obs_flat = [x for v in _OBS_MAP.values() for x in v]
 assert sorted(_obs_flat) == sorted(
     t["legacy_id"] for t in m["theorems"]), \
-    "OBS-PARTITION: mapping is not a partition of 63"
+    "OBS-PARTITION: mapping is not a partition of 87"
 assert [len(v) for v in _OBS_MAP.values()] == \
-    [18, 14, 13, 7, 11], "OBS-PARTITION: sizes != 18/14/13/7/11"
+    [19, 23, 25, 7, 13], "OBS-PARTITION: sizes != 19/23/25/7/13"
 _by_legacy = {t["legacy_id"]: t for t in m["theorems"]}
 # foundational reach = descendant cone size (theorems)
 _dep_obs = {}
@@ -5581,11 +5560,17 @@ for _fig in _figures:
             _fig["svg"], "MONO-FIGURE: exact figure must be SVG"
 
 _mono_js = (_HERE / "mono.js").read_text(encoding="utf-8")
+# v42: FIGURES registry externalised to a lazy asset
+# (critical-path ceiling); mono.js fetches it on first
+# detail open and fills figure slots async.
+(_HERE / "assets" / "figures-v42.json").write_text(
+    json.dumps(_figures, ensure_ascii=False,
+               separators=(",", ":")), encoding="utf-8")
 patch_once(
     "/* MATHNET deterministic boot",
-    "var FIGURES = " + json.dumps(
-        _figures, ensure_ascii=False,
-        separators=(",", ":")) + ";\n" + _mono_js +
+    "var FIGURES = [];\n"
+    "var FIGURES_ASSET = \"assets/figures-v42.json\";\n"
+    + _mono_js +
     "\n/* MATHNET deterministic boot",
     "MONO-JS")
 print("Monograph catalogue rows:", len(_rows),
@@ -5683,7 +5668,7 @@ print("  MN ids present:", sum(1 for t in m['theorems'] if t['id'] in html), f"/
 print("  theorem->theorem edge present:", '"from":"sqrt2","to":"pythagoras"' in html)
 _banned = {p: len(re.findall(p, html, re.I)) for p in
            (r"\bNQE\b", r"Theorem\s+8\.7\b", r"Jensen\s+stability",
-            r"Theorem\s+8(?![.\d])", r"Nonlinear\s+Quantum\s+Extensions",
+            r"Theorem\s+8(?!\.\d|\d)", r"Nonlinear\s+Quantum\s+Extensions",
             r"\bThm\.?\s*8\.7\b")}
 print("  quarantine regex counts (must be 0):", _banned)
 print("  back-nav fix present:", "detailOrigin" in html and "Back to Graph" in html)

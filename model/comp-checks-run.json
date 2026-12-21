@@ -1,7 +1,7 @@
 {
   "script": "model/run_comp_checks.py",
-  "script_sha256": "720fe7b286b9dbc030ccc14f839a742778b4fc21ce8dc96929bdf1ba65ee583f",
-  "run_utc": "2026-12-17T00:51:17Z",
+  "script_sha256": "1bb4a50fecf69f8191564d4c491281584f216b7ac08092f9449293189b70e2a8",
+  "run_utc": "2026-12-21T03:19:21Z",
   "python_version": "3.12.3",
   "results": {
     "MN-THM-000001": {
@@ -375,6 +375,150 @@
       "summary": "Ptolemy both sides 30sqrt10 exact; pairing control",
       "detail": "",
       "note": "Exact surd equality; pairing control. Finite instance test."
+    },
+    "MN-THM-000064": {
+      "status": "pass",
+      "summary": "Jensen f(x)=x² weights 1/4,3/4 points 0,4: 9 ≤ 12; concave control −9 ≥ −12.",
+      "detail": "Exact Fraction arithmetic. Control: reversed inequality fails. Finite instance test — not a proof.",
+      "note": "Exact arithmetic; wrong-variant control in self-test. Finite instance test — not a proof."
+    },
+    "MN-THM-000065": {
+      "status": "pass",
+      "summary": "Hölder p=q=2: 11² = 121 ≤ 125 = 5 × 25; p=q=3 control 2 > 2^(2/3) exact by cubing.",
+      "detail": "Exact integer arithmetic (squared/cubed forms). Control: non-conjugate exponents fail. Finite instance test — not a proof.",
+      "note": "Exact arithmetic; wrong-variant control in self-test. Finite instance test — not a proof."
+    },
+    "MN-THM-000066": {
+      "status": "pass",
+      "summary": "Minkowski p=2: ‖(3,4)‖ = 5 ≤ 3 + 4; p=1/2 control gives 4 > 2.",
+      "detail": "Exact integer arithmetic. Control: p<1 fails. Finite instance test — not a proof.",
+      "note": "Exact arithmetic; wrong-variant control in self-test. Finite instance test — not a proof."
+    },
+    "MN-THM-000067": {
+      "status": "pass",
+      "summary": "Bessel x=(3,4): 9 ≤ 25, full basis 9+16 = 25; non-unit v=(2,0) gives 36 > 25.",
+      "detail": "Exact integer arithmetic. Control: unit length essential. Finite instance test — not a proof.",
+      "note": "Exact arithmetic; wrong-variant control in self-test. Finite instance test — not a proof."
+    },
+    "MN-THM-000068": {
+      "status": "pass",
+      "summary": "Spectral [[2,1],[1,2]] = U diag(3,1) Uᵀ exact in halves; trace 4, det 3.",
+      "detail": "Exact Fraction arithmetic. Control: off-diagonal is 1, not 0. Finite instance test — not a proof.",
+      "note": "Exact arithmetic; wrong-variant control in self-test. Finite instance test — not a proof."
+    },
+    "MN-THM-000069": {
+      "status": "pass",
+      "summary": "Hall {a,b},{b,c},{a,c}: condition holds for all subfamilies, transversal exists; {a},{a} obstructed 1<2.",
+      "detail": "Exact finite enumeration. Control: obstruction family fails. Finite instance test — not a proof.",
+      "note": "Exact arithmetic; wrong-variant control in self-test. Finite instance test — not a proof."
+    },
+    "MN-THM-000070": {
+      "status": "pass",
+      "summary": "Inclusion–exclusion: 7 − 2 + 0 = 5 = |{1,2,3,4,5}| exact.",
+      "detail": "Exact finite sets. Control: all-plus signs give 9 ≠ 5. Finite instance test — not a proof.",
+      "note": "Exact arithmetic; wrong-variant control in self-test. Finite instance test — not a proof."
+    },
+    "MN-THM-000071": {
+      "status": "pass",
+      "summary": "Möbius inversion φ(12) = 12 − 6 − 4 + 2 = 4, units {1,5,7,11} exact.",
+      "detail": "Exact integer arithmetic. Control: unsigned sum fails. Finite instance test — not a proof.",
+      "note": "Exact arithmetic; wrong-variant control in self-test. Finite instance test — not a proof."
+    },
+    "MN-THM-000072": {
+      "status": "pass",
+      "summary": "Handshaking path degrees 1,2,2,1 sum 6 = 2 × 3 edges; 2 odd-degree vertices.",
+      "detail": "Exact integer arithmetic. Control: sum ≠ edge count. Finite instance test — not a proof.",
+      "note": "Exact arithmetic; wrong-variant control in self-test. Finite instance test — not a proof."
+    },
+    "MN-THM-000073": {
+      "status": "pass",
+      "summary": "Young a=3,b=9,p=3,q=3/2: 27 = 9 + 18 equality; p=q=2 case 1 ≤ 1.",
+      "detail": "Exact Fraction arithmetic. Control: dropping a term fails. Finite instance test — not a proof.",
+      "note": "Exact arithmetic; wrong-variant control in self-test. Finite instance test — not a proof."
+    },
+    "MN-THM-000074": {
+      "status": "pass",
+      "summary": "Law of cosines sides 5,6 angle 60°: opposite² = 31 exact; 90° reduces to Pythagoras 61.",
+      "detail": "Exact Fraction arithmetic (cos 60° = 1/2). Control: sign flip fails. Finite instance test — not a proof.",
+      "note": "Exact arithmetic; wrong-variant control in self-test. Finite instance test — not a proof."
+    },
+    "MN-THM-000075": {
+      "status": "pass",
+      "summary": "Gauss lemma (2x+1)(3x+2) = 6x²+7x+2 coefficient gcd 1; (2x+2)(3x+3) gcd 6 control.",
+      "detail": "Exact integer gcd. Control: non-primitive factors fail. Finite instance test — not a proof.",
+      "note": "Exact arithmetic; wrong-variant control in self-test. Finite instance test — not a proof."
+    },
+    "MN-THM-000076": {
+      "status": "pass",
+      "summary": "det(M×N) = −42 = 6 × (−7) = det M × det N exact.",
+      "detail": "Exact integer arithmetic. Control: additive variant fails. Finite instance test — not a proof.",
+      "note": "Exact arithmetic; wrong-variant control in self-test. Finite instance test — not a proof."
+    },
+    "MN-THM-000077": {
+      "status": "pass",
+      "summary": "De Moivre (cos π/6 + i sin π/6)³ = i exact (real 0, imaginary 1).",
+      "detail": "Exact Fraction coefficients of √3. Control: sign flip fails. Finite instance test — not a proof.",
+      "note": "Exact arithmetic; wrong-variant control in self-test. Finite instance test — not a proof."
+    },
+    "MN-THM-000078": {
+      "status": "pass",
+      "summary": "Bayes disease test posterior exactly 1/6, far below 0.99 sensitivity (base rate).",
+      "detail": "Exact Fraction arithmetic. Control: ignoring base rate fails. Finite instance test — not a proof.",
+      "note": "Exact arithmetic; wrong-variant control in self-test. Finite instance test — not a proof."
+    },
+    "MN-THM-000079": {
+      "status": "pass",
+      "summary": "Markov E[X]=1: P(X≥5)=0.1 ≤ 0.2, tight at ε=10 (0.1 ≤ 0.1).",
+      "detail": "Exact Fraction arithmetic. Control: stronger bound fails at tight case. Finite instance test — not a proof.",
+      "note": "Exact arithmetic; wrong-variant control in self-test. Finite instance test — not a proof."
+    },
+    "MN-THM-000080": {
+      "status": "pass",
+      "summary": "Chebyshev tight example: variance 4, P(|X|≥4) = 1/4 = 4/16 equality.",
+      "detail": "Exact Fraction arithmetic. Control: stronger bound fails. Finite instance test — not a proof.",
+      "note": "Exact arithmetic; wrong-variant control in self-test. Finite instance test — not a proof."
+    },
+    "MN-THM-000081": {
+      "status": "pass",
+      "summary": "Liouville constant 2+i bounded (|·|² = 5); identity entire but |f(100)| = 100 unbounded control.",
+      "detail": "Exact integer arithmetic. Control: dropping boundedness fails. Finite instance test — not a proof.",
+      "note": "Exact arithmetic; wrong-variant control in self-test. Finite instance test — not a proof."
+    },
+    "MN-THM-000082": {
+      "status": "pass",
+      "summary": "Eisenstein x⁴+6x³+10x²+12x+6 at p=2: all conditions hold exact; 4 ∤ 6.",
+      "detail": "Exact integer divisibility. Control: p² dividing constant breaks criterion. Finite instance test — not a proof.",
+      "note": "Exact arithmetic; wrong-variant control in self-test. Finite instance test — not a proof."
+    },
+    "MN-THM-000083": {
+      "status": "pass",
+      "summary": "Vieta roots 2,3,5: esymm 10, 31, 30 giving x³−10x²+31x−30 exact.",
+      "detail": "Exact integer arithmetic. Control: sign flip fails. Finite instance test — not a proof.",
+      "note": "Exact arithmetic; wrong-variant control in self-test. Finite instance test — not a proof."
+    },
+    "MN-THM-000084": {
+      "status": "pass",
+      "summary": "Orbit–stabilizer S₃ on {1,2,3}: orbit 3 × stabilizer 2 = 6 = |S₃|.",
+      "detail": "Exact integer arithmetic. Control: additive variant fails. Finite instance test — not a proof.",
+      "note": "Exact arithmetic; wrong-variant control in self-test. Finite instance test — not a proof."
+    },
+    "MN-THM-000085": {
+      "status": "pass",
+      "summary": "Burnside 2 beads 2 colours flip: fixed 4+2 = 3 orbits × 2 exact.",
+      "detail": "Exact finite enumeration. Control: orbit count 2 fails. Finite instance test — not a proof.",
+      "note": "Exact arithmetic; wrong-variant control in self-test. Finite instance test — not a proof."
+    },
+    "MN-THM-000086": {
+      "status": "pass",
+      "summary": "Sylow S₄ order 24: prime-power orders 2,4,8,3 divide 24; 16 does not.",
+      "detail": "Exact integer divisibility. Control: non-dividing order fails. Finite instance test — not a proof.",
+      "note": "Exact arithmetic; wrong-variant control in self-test. Finite instance test — not a proof."
+    },
+    "MN-THM-000087": {
+      "status": "pass",
+      "summary": "Abel summation f=(1,2,3) g=(4,5,6): 32 = 45 − 13 exact.",
+      "detail": "Exact integer arithmetic. Control: dropping correction fails. Finite instance test — not a proof.",
+      "note": "Exact arithmetic; wrong-variant control in self-test. Finite instance test — not a proof."
     },
     "MN-THM-000051": {
       "status": "not_applicable",

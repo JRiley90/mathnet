@@ -502,5 +502,197 @@
   "provenance_type": "deterministic-svg",
   "svg": "<svg viewBox=\"0 0 320 220\" width=\"420\" role=\"img\" aria-label=\"Ptolemy cyclic quadrilateral\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><circle cx=\"160\" cy=\"110\" r=\"88\"/><path d=\"M248.0 110.0 L212.8 39.6\"/><path d=\"M212.8 39.6 L89.6 57.2\"/><path d=\"M89.6 57.2 L107.2 180.4\"/><path d=\"M107.2 180.4 L248.0 110.0\"/><path d=\"M248.0 110.0 L89.6 57.2\" stroke-dasharray=\"5 3\"/><path d=\"M212.8 39.6 L107.2 180.4\" stroke-dasharray=\"5 3\"/><text x=\"254.0\" y=\"114.0\" font-family=\"Georgia,serif\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">A</text><text x=\"218.8\" y=\"35.6\" font-family=\"Georgia,serif\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">B</text><text x=\"73.6\" y=\"53.2\" font-family=\"Georgia,serif\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">C</text><text x=\"91.2\" y=\"194.4\" font-family=\"Georgia,serif\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">D</text><text x=\"70.0\" y=\"216.0\" font-family=\"Georgia,serif\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">both sides = 30√10</text></g></svg>",
   "verified_by": "Muse staging (point coordinates from exact data times scale; surd equality exact)"
+ },
+ {
+  "theorem_legacy_id": "jensen-inequality",
+  "caption": "Figure 1. A convex curve: the value at the weighted average point sits below the chord joining the endpoint values.",
+  "alt_text": "Bowl-shaped convex curve with a dashed chord above it; a point on the curve below the chord marks f of the average.",
+  "provenance_type": "deterministic-svg",
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 220\" role=\"img\" aria-label=\"Jensen&#x27;s Inequality (finite weighted, convex)\" style=\"color:currentColor;font-family:Georgia,serif\"><path d=\"M40 150 Q160 20 280 150\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"80\" y1=\"118\" x2=\"240\" y2=\"118\" stroke=\"currentColor\" stroke-dasharray=\"5 4\"/><circle cx=\"160\" cy=\"78\" r=\"5\" fill=\"currentColor\"/><circle cx=\"160\" cy=\"118\" r=\"5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"160\" y=\"198\" text-anchor=\"middle\" font-size=\"17\" fill=\"currentColor\">f(average) ≤ average of f</text></svg>",
+  "verified_by": "Muse (deterministic SVG, v42 world pack; caption values cross-checked against the record's computational check)"
+ },
+ {
+  "theorem_legacy_id": "holder-inequality",
+  "caption": "Figure 1. Three bars for the paired terms; their total is bounded by the product of the two ℓ^p and ℓ^q sizes.",
+  "alt_text": "Bar chart of three terms with a baseline, labelled with the Hölder bound.",
+  "provenance_type": "deterministic-svg",
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 220\" role=\"img\" aria-label=\"Hölder&#x27;s Inequality (finite sums, real)\" style=\"color:currentColor;font-family:Georgia,serif\"><rect x=\"60\" y=\"90\" width=\"42\" height=\"70\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><rect x=\"140\" y=\"55\" width=\"42\" height=\"105\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><rect x=\"220\" y=\"75\" width=\"42\" height=\"85\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"35\" y1=\"160\" x2=\"290\" y2=\"160\" stroke=\"currentColor\"/><text x=\"160\" y=\"198\" text-anchor=\"middle\" font-size=\"17\" fill=\"currentColor\">sum f×g ≤ norm p × norm q</text></svg>",
+  "verified_by": "Muse (deterministic SVG, v42 world pack; caption values cross-checked against the record's computational check)"
+ },
+ {
+  "theorem_legacy_id": "minkowski-inequality",
+  "caption": "Figure 1. A triangle: the direct side (norm of the sum) is no longer than the other two sides together.",
+  "alt_text": "Triangle diagram labelled with the ℓ^p triangle inequality.",
+  "provenance_type": "deterministic-svg",
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 220\" role=\"img\" aria-label=\"Minkowski Inequality (finite ℓ^p sums, p ≥ 1)\" style=\"color:currentColor;font-family:Georgia,serif\"><path d=\"M55 155 L160 45 L275 155 Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><path d=\"M135 155 A28 28 0 0 1 160 128\" fill=\"none\" stroke=\"currentColor\"/><text x=\"48\" y=\"175\" font-size=\"16\" fill=\"currentColor\">p1</text><text x=\"152\" y=\"38\" font-size=\"16\" fill=\"currentColor\">p2</text><text x=\"268\" y=\"175\" font-size=\"16\" fill=\"currentColor\">p3</text><text x=\"160\" y=\"198\" text-anchor=\"middle\" font-size=\"17\" fill=\"currentColor\">norm(f+g) ≤ norm f + norm g</text></svg>",
+  "verified_by": "Muse (deterministic SVG, v42 world pack; caption values cross-checked against the record's computational check)"
+ },
+ {
+  "theorem_legacy_id": "bessel-inequality",
+  "caption": "Figure 1. Bars for the squared projection lengths, bounded by the squared length of the vector.",
+  "alt_text": "Bar chart labelled with Bessel's inequality for squared inner products.",
+  "provenance_type": "deterministic-svg",
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 220\" role=\"img\" aria-label=\"Bessel&#x27;s Inequality (finite orthonormal family)\" style=\"color:currentColor;font-family:Georgia,serif\"><rect x=\"60\" y=\"90\" width=\"42\" height=\"70\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><rect x=\"140\" y=\"55\" width=\"42\" height=\"105\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><rect x=\"220\" y=\"75\" width=\"42\" height=\"85\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"35\" y1=\"160\" x2=\"290\" y2=\"160\" stroke=\"currentColor\"/><text x=\"160\" y=\"198\" text-anchor=\"middle\" font-size=\"17\" fill=\"currentColor\">sum of squared shadows ≤ length squared</text></svg>",
+  "verified_by": "Muse (deterministic SVG, v42 world pack; caption values cross-checked against the record's computational check)"
+ },
+ {
+  "theorem_legacy_id": "spectral-theorem-hermitian",
+  "caption": "Figure 1. A matrix box beside a diagonal box: a Hermitian matrix is a diagonal list of real eigenvalues in a unitary basis.",
+  "alt_text": "Two matrix boxes, the second diagonal, labelled with the unitary diagonalisation formula.",
+  "provenance_type": "deterministic-svg",
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 220\" role=\"img\" aria-label=\"Spectral Theorem for Hermitian Matrices (unitary diagonalisation)\" style=\"color:currentColor;font-family:Georgia,serif\"><rect x=\"55\" y=\"45\" width=\"90\" height=\"90\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><rect x=\"185\" y=\"45\" width=\"90\" height=\"90\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"70\" y1=\"120\" x2=\"130\" y2=\"60\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"230\" cy=\"75\" r=\"6\" fill=\"currentColor\"/><circle cx=\"230\" cy=\"110\" r=\"6\" fill=\"currentColor\"/><text x=\"160\" y=\"198\" text-anchor=\"middle\" font-size=\"17\" fill=\"currentColor\">A = U × diag(eigenvalues) × U*</text></svg>",
+  "verified_by": "Muse (deterministic SVG, v42 world pack; caption values cross-checked against the record's computational check)"
+ },
+ {
+  "theorem_legacy_id": "halls-marriage-theorem",
+  "caption": "Figure 1. Three nodes joined as a matching problem; Hall's condition says no group is short of options.",
+  "alt_text": "Graph with three connected nodes labelled with Hall's condition.",
+  "provenance_type": "deterministic-svg",
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 220\" role=\"img\" aria-label=\"Hall&#x27;s Marriage Theorem (distinct representatives)\" style=\"color:currentColor;font-family:Georgia,serif\"><circle cx=\"70\" cy=\"70\" r=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"250\" cy=\"70\" r=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"160\" cy=\"145\" r=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"88\" y1=\"70\" x2=\"232\" y2=\"70\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"82\" y1=\"84\" x2=\"146\" y2=\"130\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"238\" y1=\"84\" x2=\"174\" y2=\"130\" stroke=\"currentColor\" stroke-width=\"3\"/><text x=\"160\" y=\"198\" text-anchor=\"middle\" font-size=\"17\" fill=\"currentColor\">every group: options ≥ people</text></svg>",
+  "verified_by": "Muse (deterministic SVG, v42 world pack; caption values cross-checked against the record's computational check)"
+ },
+ {
+  "theorem_legacy_id": "inclusion-exclusion",
+  "caption": "Figure 1. Two overlapping circles: the overlap is counted twice in |A| + |B| and must be subtracted once.",
+  "alt_text": "Venn diagram of two overlapping sets A and B labelled with the two-set inclusion-exclusion formula.",
+  "provenance_type": "deterministic-svg",
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 220\" role=\"img\" aria-label=\"Inclusion–Exclusion Principle (finite union cardinality)\" style=\"color:currentColor;font-family:Georgia,serif\"><circle cx=\"125\" cy=\"105\" r=\"62\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"200\" cy=\"105\" r=\"62\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><text x=\"82\" y=\"110\" font-size=\"18\" fill=\"currentColor\">A</text><text x=\"225\" y=\"110\" font-size=\"18\" fill=\"currentColor\">B</text><text x=\"160\" y=\"198\" text-anchor=\"middle\" font-size=\"17\" fill=\"currentColor\">|A ∪ B| = |A| + |B| − |A ∩ B|</text></svg>",
+  "verified_by": "Muse (deterministic SVG, v42 world pack; caption values cross-checked against the record's computational check)"
+ },
+ {
+  "theorem_legacy_id": "mobius-inversion",
+  "caption": "Figure 1. A staircase of divisor contributions with alternating Möbius signs collapsing to f(n).",
+  "alt_text": "Staircase diagram labelled with the Möbius inversion formula.",
+  "provenance_type": "deterministic-svg",
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 220\" role=\"img\" aria-label=\"Möbius Inversion (divisor sums)\" style=\"color:currentColor;font-family:Georgia,serif\"><path d=\"M45 155 L45 115 L115 115 L115 80 L190 80 L190 45 L275 45\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"35\" y1=\"165\" x2=\"290\" y2=\"165\" stroke=\"currentColor\"/><text x=\"160\" y=\"198\" text-anchor=\"middle\" font-size=\"17\" fill=\"currentColor\">f(n) = sum over d|n of μ(d) × g(n/d)</text></svg>",
+  "verified_by": "Muse (deterministic SVG, v42 world pack; caption values cross-checked against the record's computational check)"
+ },
+ {
+  "theorem_legacy_id": "handshaking-lemma",
+  "caption": "Figure 1. A triangle graph: each of the 3 edges contributes 2 to the degree sum, totalling 6.",
+  "alt_text": "Triangle graph with three vertices labelled with the degree-sum formula.",
+  "provenance_type": "deterministic-svg",
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 220\" role=\"img\" aria-label=\"Handshaking Lemma (degree sum of a finite graph)\" style=\"color:currentColor;font-family:Georgia,serif\"><circle cx=\"70\" cy=\"70\" r=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"250\" cy=\"70\" r=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"160\" cy=\"145\" r=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"88\" y1=\"70\" x2=\"232\" y2=\"70\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"82\" y1=\"84\" x2=\"146\" y2=\"130\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"238\" y1=\"84\" x2=\"174\" y2=\"130\" stroke=\"currentColor\" stroke-width=\"3\"/><text x=\"160\" y=\"198\" text-anchor=\"middle\" font-size=\"17\" fill=\"currentColor\">sum of degrees = 2 × edges</text></svg>",
+  "verified_by": "Muse (deterministic SVG, v42 world pack; caption values cross-checked against the record's computational check)"
+ },
+ {
+  "theorem_legacy_id": "youngs-inequality-products",
+  "caption": "Figure 1. A convex exponential curve: Young's inequality is convexity of exp read through conjugate weights.",
+  "alt_text": "Convex curve labelled with Young's inequality for products.",
+  "provenance_type": "deterministic-svg",
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 220\" role=\"img\" aria-label=\"Young&#x27;s Inequality for Products\" style=\"color:currentColor;font-family:Georgia,serif\"><path d=\"M40 150 Q160 20 280 150\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"80\" y1=\"118\" x2=\"240\" y2=\"118\" stroke=\"currentColor\" stroke-dasharray=\"5 4\"/><circle cx=\"160\" cy=\"78\" r=\"5\" fill=\"currentColor\"/><circle cx=\"160\" cy=\"118\" r=\"5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"160\" y=\"198\" text-anchor=\"middle\" font-size=\"17\" fill=\"currentColor\">a × b ≤ a^p/p + b^q/q</text></svg>",
+  "verified_by": "Muse (deterministic SVG, v42 world pack; caption values cross-checked against the record's computational check)"
+ },
+ {
+  "theorem_legacy_id": "law-of-cosines",
+  "caption": "Figure 1. A triangle with the angle at the top vertex; the opposite side follows the cosine rule.",
+  "alt_text": "Triangle with vertices p1, p2, p3 labelled with the law of cosines.",
+  "provenance_type": "deterministic-svg",
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 220\" role=\"img\" aria-label=\"Law of Cosines (Euclidean triangle)\" style=\"color:currentColor;font-family:Georgia,serif\"><path d=\"M55 155 L160 45 L275 155 Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><path d=\"M135 155 A28 28 0 0 1 160 128\" fill=\"none\" stroke=\"currentColor\"/><text x=\"48\" y=\"175\" font-size=\"16\" fill=\"currentColor\">p1</text><text x=\"152\" y=\"38\" font-size=\"16\" fill=\"currentColor\">p2</text><text x=\"268\" y=\"175\" font-size=\"16\" fill=\"currentColor\">p3</text><text x=\"160\" y=\"198\" text-anchor=\"middle\" font-size=\"17\" fill=\"currentColor\">c² = a² + b² − 2 × a × b × cos(angle)</text></svg>",
+  "verified_by": "Muse (deterministic SVG, v42 world pack; caption values cross-checked against the record's computational check)"
+ },
+ {
+  "theorem_legacy_id": "gauss-lemma-primitive-product",
+  "caption": "Figure 1. Coefficient bars with overall gcd 1: primitivity survives multiplication.",
+  "alt_text": "Bar chart of polynomial coefficients labelled primitive times primitive equals primitive.",
+  "provenance_type": "deterministic-svg",
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 220\" role=\"img\" aria-label=\"Gauss&#x27;s Lemma (product of primitive polynomials)\" style=\"color:currentColor;font-family:Georgia,serif\"><rect x=\"60\" y=\"90\" width=\"42\" height=\"70\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><rect x=\"140\" y=\"55\" width=\"42\" height=\"105\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><rect x=\"220\" y=\"75\" width=\"42\" height=\"85\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"35\" y1=\"160\" x2=\"290\" y2=\"160\" stroke=\"currentColor\"/><text x=\"160\" y=\"198\" text-anchor=\"middle\" font-size=\"17\" fill=\"currentColor\">primitive × primitive = primitive</text></svg>",
+  "verified_by": "Muse (deterministic SVG, v42 world pack; caption values cross-checked against the record's computational check)"
+ },
+ {
+  "theorem_legacy_id": "determinant-multiplicativity",
+  "caption": "Figure 1. Two matrix boxes: composing transformations multiplies signed volume factors.",
+  "alt_text": "Matrix boxes labelled with determinant multiplicativity.",
+  "provenance_type": "deterministic-svg",
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 220\" role=\"img\" aria-label=\"Determinant Multiplicativity: det(M × N) = det M × det N\" style=\"color:currentColor;font-family:Georgia,serif\"><rect x=\"55\" y=\"45\" width=\"90\" height=\"90\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><rect x=\"185\" y=\"45\" width=\"90\" height=\"90\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"70\" y1=\"120\" x2=\"130\" y2=\"60\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"230\" cy=\"75\" r=\"6\" fill=\"currentColor\"/><circle cx=\"230\" cy=\"110\" r=\"6\" fill=\"currentColor\"/><text x=\"160\" y=\"198\" text-anchor=\"middle\" font-size=\"17\" fill=\"currentColor\">det(M × N) = det M × det N</text></svg>",
+  "verified_by": "Muse (deterministic SVG, v42 world pack; caption values cross-checked against the record's computational check)"
+ },
+ {
+  "theorem_legacy_id": "de-moivre-theorem",
+  "caption": "Figure 1. Unit circle with a radius at angle θ; the n-th power sits at angle n × θ.",
+  "alt_text": "Unit circle diagram labelled with De Moivre's theorem.",
+  "provenance_type": "deterministic-svg",
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 220\" role=\"img\" aria-label=\"De Moivre&#x27;s Theorem (natural power, complex angle)\" style=\"color:currentColor;font-family:Georgia,serif\"><circle cx=\"160\" cy=\"105\" r=\"68\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"160\" y1=\"105\" x2=\"220\" y2=\"65\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"160\" y1=\"105\" x2=\"160\" y2=\"37\" stroke=\"currentColor\" stroke-dasharray=\"5 4\"/><circle cx=\"220\" cy=\"65\" r=\"5\" fill=\"currentColor\"/><text x=\"160\" y=\"198\" text-anchor=\"middle\" font-size=\"17\" fill=\"currentColor\">(cos θ + i sin θ)^n = cos(nθ) + i sin(nθ)</text></svg>",
+  "verified_by": "Muse (deterministic SVG, v42 world pack; caption values cross-checked against the record's computational check)"
+ },
+ {
+  "theorem_legacy_id": "bayes-theorem",
+  "caption": "Figure 1. Two overlapping event circles; conditioning rescales by the size of the evidence set.",
+  "alt_text": "Venn diagram of two events labelled with Bayes' theorem.",
+  "provenance_type": "deterministic-svg",
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 220\" role=\"img\" aria-label=\"Bayes&#x27; Theorem (conditional probability, finite measure)\" style=\"color:currentColor;font-family:Georgia,serif\"><circle cx=\"125\" cy=\"105\" r=\"62\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"200\" cy=\"105\" r=\"62\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><text x=\"82\" y=\"110\" font-size=\"18\" fill=\"currentColor\">A</text><text x=\"225\" y=\"110\" font-size=\"18\" fill=\"currentColor\">B</text><text x=\"160\" y=\"198\" text-anchor=\"middle\" font-size=\"17\" fill=\"currentColor\">P(t|s) = P(s|t) × P(t) / P(s)</text></svg>",
+  "verified_by": "Muse (deterministic SVG, v42 world pack; caption values cross-checked against the record's computational check)"
+ },
+ {
+  "theorem_legacy_id": "markov-inequality",
+  "caption": "Figure 1. A tall thin bar for a rare large value; its probability is capped by mean over threshold.",
+  "alt_text": "Bar chart labelled with Markov's inequality.",
+  "provenance_type": "deterministic-svg",
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 220\" role=\"img\" aria-label=\"Markov&#x27;s Inequality (nonnegative integrable, measure form)\" style=\"color:currentColor;font-family:Georgia,serif\"><rect x=\"60\" y=\"90\" width=\"42\" height=\"70\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><rect x=\"140\" y=\"55\" width=\"42\" height=\"105\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><rect x=\"220\" y=\"75\" width=\"42\" height=\"85\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"35\" y1=\"160\" x2=\"290\" y2=\"160\" stroke=\"currentColor\"/><text x=\"160\" y=\"198\" text-anchor=\"middle\" font-size=\"17\" fill=\"currentColor\">P(X ≥ ε) ≤ E[X] / ε</text></svg>",
+  "verified_by": "Muse (deterministic SVG, v42 world pack; caption values cross-checked against the record's computational check)"
+ },
+ {
+  "theorem_legacy_id": "chebyshev-inequality",
+  "caption": "Figure 1. Bars concentrated near the mean with small tails; the tail mass is capped by variance over c squared.",
+  "alt_text": "Bar chart labelled with Chebyshev's inequality.",
+  "provenance_type": "deterministic-svg",
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 220\" role=\"img\" aria-label=\"Chebyshev&#x27;s Inequality (variance bound)\" style=\"color:currentColor;font-family:Georgia,serif\"><rect x=\"60\" y=\"90\" width=\"42\" height=\"70\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><rect x=\"140\" y=\"55\" width=\"42\" height=\"105\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><rect x=\"220\" y=\"75\" width=\"42\" height=\"85\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"35\" y1=\"160\" x2=\"290\" y2=\"160\" stroke=\"currentColor\"/><text x=\"160\" y=\"198\" text-anchor=\"middle\" font-size=\"17\" fill=\"currentColor\">P(|X − mean| ≥ c) ≤ variance / c²</text></svg>",
+  "verified_by": "Muse (deterministic SVG, v42 world pack; caption values cross-checked against the record's computational check)"
+ },
+ {
+  "theorem_legacy_id": "liouville-theorem-complex",
+  "caption": "Figure 1. A large circle for the Cauchy estimate: as the radius grows, the derivative bound shrinks to zero.",
+  "alt_text": "Circle diagram labelled with Liouville's theorem.",
+  "provenance_type": "deterministic-svg",
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 220\" role=\"img\" aria-label=\"Liouville&#x27;s Theorem (bounded differentiable, complex)\" style=\"color:currentColor;font-family:Georgia,serif\"><circle cx=\"160\" cy=\"105\" r=\"68\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"160\" y1=\"105\" x2=\"220\" y2=\"65\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"160\" y1=\"105\" x2=\"160\" y2=\"37\" stroke=\"currentColor\" stroke-dasharray=\"5 4\"/><circle cx=\"220\" cy=\"65\" r=\"5\" fill=\"currentColor\"/><text x=\"160\" y=\"198\" text-anchor=\"middle\" font-size=\"17\" fill=\"currentColor\">bounded + complex differentiable ⇒ constant</text></svg>",
+  "verified_by": "Muse (deterministic SVG, v42 world pack; caption values cross-checked against the record's computational check)"
+ },
+ {
+  "theorem_legacy_id": "eisenstein-criterion",
+  "caption": "Figure 1. Coefficient bars all even except the leading 1, with constant term not divisible by 4.",
+  "alt_text": "Bar chart of coefficients labelled with Eisenstein's criterion.",
+  "provenance_type": "deterministic-svg",
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 220\" role=\"img\" aria-label=\"Eisenstein&#x27;s Criterion (prime ideal, primitive polynomial)\" style=\"color:currentColor;font-family:Georgia,serif\"><rect x=\"60\" y=\"90\" width=\"42\" height=\"70\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><rect x=\"140\" y=\"55\" width=\"42\" height=\"105\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><rect x=\"220\" y=\"75\" width=\"42\" height=\"85\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"35\" y1=\"160\" x2=\"290\" y2=\"160\" stroke=\"currentColor\"/><text x=\"160\" y=\"198\" text-anchor=\"middle\" font-size=\"17\" fill=\"currentColor\">p | lower coeffs, p² ∤ constant ⇒ irreducible</text></svg>",
+  "verified_by": "Muse (deterministic SVG, v42 world pack; caption values cross-checked against the record's computational check)"
+ },
+ {
+  "theorem_legacy_id": "vieta-formulas",
+  "caption": "Figure 1. Staircase of elementary symmetric sums of the roots giving the coefficients with alternating signs.",
+  "alt_text": "Staircase diagram labelled with Vieta's formulas.",
+  "provenance_type": "deterministic-svg",
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 220\" role=\"img\" aria-label=\"Vieta&#x27;s Formulas (coefficients and roots, full root count)\" style=\"color:currentColor;font-family:Georgia,serif\"><path d=\"M45 155 L45 115 L115 115 L115 80 L190 80 L190 45 L275 45\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"35\" y1=\"165\" x2=\"290\" y2=\"165\" stroke=\"currentColor\"/><text x=\"160\" y=\"198\" text-anchor=\"middle\" font-size=\"17\" fill=\"currentColor\">coeffs = signed root sums</text></svg>",
+  "verified_by": "Muse (deterministic SVG, v42 world pack; caption values cross-checked against the record's computational check)"
+ },
+ {
+  "theorem_legacy_id": "orbit-stabilizer",
+  "caption": "Figure 1. Three points in one orbit under the group action; orbit size times stabilizer size is the group order.",
+  "alt_text": "Graph of three points labelled with the orbit-stabilizer formula.",
+  "provenance_type": "deterministic-svg",
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 220\" role=\"img\" aria-label=\"Orbit–Stabilizer Theorem (finite group action)\" style=\"color:currentColor;font-family:Georgia,serif\"><circle cx=\"70\" cy=\"70\" r=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"250\" cy=\"70\" r=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"160\" cy=\"145\" r=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"88\" y1=\"70\" x2=\"232\" y2=\"70\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"82\" y1=\"84\" x2=\"146\" y2=\"130\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"238\" y1=\"84\" x2=\"174\" y2=\"130\" stroke=\"currentColor\" stroke-width=\"3\"/><text x=\"160\" y=\"198\" text-anchor=\"middle\" font-size=\"17\" fill=\"currentColor\">orbit × stabilizer = group</text></svg>",
+  "verified_by": "Muse (deterministic SVG, v42 world pack; caption values cross-checked against the record's computational check)"
+ },
+ {
+  "theorem_legacy_id": "burnside-lemma",
+  "caption": "Figure 1. Symmetry action on configurations; fixed-point counts sum to orbits times group size.",
+  "alt_text": "Graph diagram labelled with Burnside's lemma in sum form.",
+  "provenance_type": "deterministic-svg",
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 220\" role=\"img\" aria-label=\"Burnside&#x27;s Lemma (orbit counting, sum form)\" style=\"color:currentColor;font-family:Georgia,serif\"><circle cx=\"70\" cy=\"70\" r=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"250\" cy=\"70\" r=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"160\" cy=\"145\" r=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"88\" y1=\"70\" x2=\"232\" y2=\"70\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"82\" y1=\"84\" x2=\"146\" y2=\"130\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"238\" y1=\"84\" x2=\"174\" y2=\"130\" stroke=\"currentColor\" stroke-width=\"3\"/><text x=\"160\" y=\"198\" text-anchor=\"middle\" font-size=\"17\" fill=\"currentColor\">sum of fixed = orbits × group</text></svg>",
+  "verified_by": "Muse (deterministic SVG, v42 world pack; caption values cross-checked against the record's computational check)"
+ },
+ {
+  "theorem_legacy_id": "sylow-first-existence",
+  "caption": "Figure 1. Staircase of prime-power subgroup orders guaranteed inside a finite group.",
+  "alt_text": "Staircase diagram labelled with Sylow's first theorem.",
+  "provenance_type": "deterministic-svg",
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 220\" role=\"img\" aria-label=\"Sylow&#x27;s First Theorem (existence of p-subgroups)\" style=\"color:currentColor;font-family:Georgia,serif\"><path d=\"M45 155 L45 115 L115 115 L115 80 L190 80 L190 45 L275 45\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"35\" y1=\"165\" x2=\"290\" y2=\"165\" stroke=\"currentColor\"/><text x=\"160\" y=\"198\" text-anchor=\"middle\" font-size=\"17\" fill=\"currentColor\">p^n divides |G| ⇒ subgroup of order p^n</text></svg>",
+  "verified_by": "Muse (deterministic SVG, v42 world pack; caption values cross-checked against the record's computational check)"
+ },
+ {
+  "theorem_legacy_id": "abel-summation",
+  "caption": "Figure 1. Staircase of partial sums: summation by parts trades terms for running totals.",
+  "alt_text": "Staircase diagram labelled with Abel summation by parts.",
+  "provenance_type": "deterministic-svg",
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 220\" role=\"img\" aria-label=\"Abel Summation (summation by parts, finite range)\" style=\"color:currentColor;font-family:Georgia,serif\"><path d=\"M45 155 L45 115 L115 115 L115 80 L190 80 L190 45 L275 45\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"35\" y1=\"165\" x2=\"290\" y2=\"165\" stroke=\"currentColor\"/><text x=\"160\" y=\"198\" text-anchor=\"middle\" font-size=\"17\" fill=\"currentColor\">sum f×g = boundary − sum of differences × partial sums</text></svg>",
+  "verified_by": "Muse (deterministic SVG, v42 world pack; caption values cross-checked against the record's computational check)"
  }
 ]

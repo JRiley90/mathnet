@@ -1,4 +1,9 @@
--- MATHNET Dimension 3 (strong path): Lean verification of fifty classical theorems
+-- MATHNET Dimension 3 (strong path): Lean verification of classical theorems
+-- (v42: 24 world theorems MN-THM-000064..000087 added 21 Dec 2026 —
+-- Jensen/Hölder/Minkowski/Bessel/spectral/Hall/inclusion-exclusion/
+-- Möbius/handshaking/Young/law of cosines/Gauss lemma/det-mul/
+-- De Moivre/Bayes/Markov/Chebyshev/Liouville/Eisenstein/Vieta/
+-- orbit-stabilizer/Burnside/Sylow I/Abel summation;
 -- (Cycle 24 Increment 4: Prime Number Theorem + Dirichlet's theorem on
 -- primes in arithmetic progressions added 8 Dec 2026;
 -- Cycle 24 Increment 3: Batch A six — FTC, Euler product, Basel,
@@ -82,6 +87,25 @@ import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.SetTheory.Cardinal.SchroederBernstein
 import Mathlib.Geometry.Euclidean.Angle.Sphere
+import Mathlib.Algebra.BigOperators.Module
+import Mathlib.Analysis.Complex.Liouville
+import Mathlib.Analysis.Complex.Trigonometric
+import Mathlib.Analysis.Convex.Jensen
+import Mathlib.Analysis.InnerProductSpace.Orthonormal
+import Mathlib.Analysis.Matrix.Spectrum
+import Mathlib.Combinatorics.Enumerative.InclusionExclusion
+import Mathlib.Combinatorics.Hall.Basic
+import Mathlib.Combinatorics.SimpleGraph.DegreeSum
+import Mathlib.GroupTheory.GroupAction.Quotient
+import Mathlib.GroupTheory.Sylow
+import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import Mathlib.NumberTheory.ArithmeticFunction.Moebius
+import Mathlib.Probability.ConditionalProbability
+import Mathlib.Probability.Moments.Variance
+import Mathlib.RingTheory.Polynomial.Content
+import Mathlib.RingTheory.Polynomial.Eisenstein.Criterion
+import Mathlib.RingTheory.Polynomial.Vieta
 
 open Finset
 
@@ -1083,3 +1107,144 @@ example {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 #print axioms ZMod.euler_criterion
 #print axioms Affine.Triangle.volume_eq_sqrt_mul_sub_mul_sub_mul_sub
 #print axioms EuclideanGeometry.mul_dist_add_mul_dist_eq_mul_dist_of_cospherical
+
+-- v42 world-24 (MN-THM-000064..000087): exact kernel types from
+-- #check @decl against pinned Mathlib; proved by @decl itself.
+
+-- jensen-inequality: ConvexOn.map_sum_le
+example : ∀ {𝕜 : Type*} {E : Type*} {β : Type*} {ι : Type*} [inst : Field 𝕜] [inst_1 : LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] [inst_3 : AddCommGroup E] [inst_4 : AddCommGroup β] [inst_5 : PartialOrder β] [IsOrderedAddMonoid β] [inst_7 : Module 𝕜 E] [inst_8 : Module 𝕜 β] [IsStrictOrderedModule 𝕜 β] {s : Set E} {f : E → β} {t : Finset ι} {w : ι → 𝕜} {p : ι → E}, ConvexOn 𝕜 s f → (∀ i ∈ t, 0 ≤ w i) → ∑ i ∈ t, w i = 1 → (∀ i ∈ t, p i ∈ s) → f (∑ i ∈ t, w i • p i) ≤ ∑ i ∈ t, w i • f (p i) :=
+  @ConvexOn.map_sum_le
+
+-- holder-inequality: Real.inner_le_Lp_mul_Lq
+example : ∀ {ι : Type*} (s : Finset ι) (f g : ι → ℝ) {p q : ℝ}, p.HolderConjugate q → ∑ i ∈ s, f i * g i ≤ (∑ i ∈ s, |f i| ^ p) ^ (1 / p) * (∑ i ∈ s, |g i| ^ q) ^ (1 / q) :=
+  @Real.inner_le_Lp_mul_Lq
+
+-- minkowski-inequality: Real.Lp_add_le
+example : ∀ {ι : Type*} (s : Finset ι) (f g : ι → ℝ) {p : ℝ}, 1 ≤ p → (∑ i ∈ s, |f i + g i| ^ p) ^ (1 / p) ≤ (∑ i ∈ s, |f i| ^ p) ^ (1 / p) + (∑ i ∈ s, |g i| ^ p) ^ (1 / p) :=
+  @Real.Lp_add_le
+
+-- bessel-inequality: Orthonormal.sum_inner_products_le
+example : ∀ {𝕜 : Type*} {E : Type*} [inst : RCLike 𝕜] [inst_1 : SeminormedAddCommGroup E] [inst_2 : InnerProductSpace 𝕜 E] {ι : Type*} (x : E) {v : ι → E} {s : Finset ι}, Orthonormal 𝕜 v → ∑ i ∈ s, ‖inner 𝕜 (v i) x‖ ^ 2 ≤ ‖x‖ ^ 2 :=
+  @Orthonormal.sum_inner_products_le
+
+-- spectral-theorem-hermitian: Matrix.IsHermitian.spectral_theorem
+example : ∀ {𝕜 : Type*} [inst : RCLike 𝕜] {n : Type*} [inst_1 : Fintype n] {A : Matrix n n 𝕜} [inst_2 : DecidableEq n] (hA : A.IsHermitian), A = ((Unitary.conjStarAlgAut 𝕜 (Matrix n n 𝕜)) hA.eigenvectorUnitary) (Matrix.diagonal (RCLike.ofReal ∘ hA.eigenvalues)) :=
+  @Matrix.IsHermitian.spectral_theorem
+
+-- halls-marriage-theorem: Finset.all_card_le_biUnion_card_iff_exists_injective
+example : ∀ {ι : Type*} {α : Type*} [inst : DecidableEq α] (t : ι → Finset α), (∀ (s : Finset ι), s.card ≤ (s.biUnion t).card) ↔ ∃ f, Function.Injective f ∧ ∀ (x : ι), f x ∈ t x :=
+  @Finset.all_card_le_biUnion_card_iff_exists_injective
+
+-- inclusion-exclusion: Finset.inclusion_exclusion_card_biUnion
+example {ι α : Type*} [DecidableEq α] (s : Finset ι)
+    (S : ι → Finset α) :
+    ((s.biUnion S).card : ℤ) =
+      ∑ t : s.powerset.filter (·.Nonempty),
+        (-1 : ℤ) ^ (t.1.card + 1) *
+          ((t.1.inf' (Finset.mem_filter.1 t.2).2 S).card : ℤ) :=
+  Finset.inclusion_exclusion_card_biUnion s S
+
+-- mobius-inversion: ArithmeticFunction.sum_eq_iff_sum_mul_moebius_eq
+example : ∀ {R : Type*} [inst : NonAssocRing R] {f g : ℕ → R}, (∀ n > 0, ∑ i ∈ n.divisors, f i = g n) ↔ ∀ n > 0, ∑ x ∈ n.divisorsAntidiagonal, ↑(ArithmeticFunction.moebius x.1) * g x.2 = f n :=
+  @ArithmeticFunction.sum_eq_iff_sum_mul_moebius_eq
+
+-- handshaking-lemma: SimpleGraph.sum_degrees_eq_twice_card_edges
+example : ∀ {V : Type*} (G : SimpleGraph V) [inst : Fintype V] [inst_1 : DecidableRel G.Adj], ∑ v, G.degree v = 2 * G.edgeFinset.card :=
+  @SimpleGraph.sum_degrees_eq_twice_card_edges
+
+-- youngs-inequality-products: Real.young_inequality_of_nonneg
+example : ∀ {a b p q : ℝ}, 0 ≤ a → 0 ≤ b → p.HolderConjugate q → a * b ≤ a ^ p / p + b ^ q / q :=
+  @Real.young_inequality_of_nonneg
+
+-- law-of-cosines: EuclideanGeometry.law_cos
+example : ∀ {V : Type*} {P : Type*} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V] [inst_2 : MetricSpace P] [inst_3 : NormedAddTorsor V P] (p₁ p₂ p₃ : P), dist p₁ p₃ * dist p₁ p₃ = dist p₁ p₂ * dist p₁ p₂ + dist p₃ p₂ * dist p₃ p₂ - 2 * dist p₁ p₂ * dist p₃ p₂ * Real.cos (EuclideanGeometry.angle p₁ p₂ p₃) :=
+  @EuclideanGeometry.law_cos
+
+-- gauss-lemma-primitive-product: Polynomial.IsPrimitive.mul
+example : ∀ {R : Type*} [inst : CommRing R] [NormalizedGCDMonoid R] {p q : Polynomial R}, p.IsPrimitive → q.IsPrimitive → (p * q).IsPrimitive :=
+  @Polynomial.IsPrimitive.mul
+
+-- determinant-multiplicativity: Matrix.det_mul
+example : ∀ {n : Type*} [inst : DecidableEq n] [inst_1 : Fintype n] {R : Type*} [inst_2 : CommRing R] (M N : Matrix n n R), (M * N).det = M.det * N.det :=
+  @Matrix.det_mul
+
+-- de-moivre-theorem: Complex.cos_add_sin_mul_I_pow
+example : ∀ (n : ℕ) (z : ℂ), (Complex.cos z + Complex.sin z * Complex.I) ^ n = Complex.cos (↑n * z) + Complex.sin (↑n * z) * Complex.I :=
+  @Complex.cos_add_sin_mul_I_pow
+
+-- bayes-theorem: ProbabilityTheory.cond_eq_inv_mul_cond_mul
+open scoped ProbabilityTheory in
+example {Ω : Type*} {m : MeasurableSpace Ω} {s t : Set Ω}
+    (hms : MeasurableSet s) (hmt : MeasurableSet t)
+    (μ : MeasureTheory.Measure Ω)
+    [MeasureTheory.IsFiniteMeasure μ] :
+    μ[t | s] = (μ s)⁻¹ * μ[s | t] * μ t :=
+  ProbabilityTheory.cond_eq_inv_mul_cond_mul hms hmt μ
+
+-- markov-inequality: MeasureTheory.mul_meas_ge_le_integral_of_nonneg
+example : ∀ {α : Type*} {m : MeasurableSpace α} {μ : MeasureTheory.Measure α} {f : α → ℝ}, 0 ≤ᵐ[μ] f → MeasureTheory.Integrable f μ → ∀ (ε : ℝ), ε * μ.real {x | ε ≤ f x} ≤ ∫ (x : α), f x ∂μ :=
+  @MeasureTheory.mul_meas_ge_le_integral_of_nonneg
+
+-- chebyshev-inequality: ProbabilityTheory.meas_ge_le_variance_div_sq
+example : ∀ {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsFiniteMeasure μ] {X : Ω → ℝ}, MeasureTheory.MemLp X 2 μ → ∀ {c : ℝ}, 0 < c → μ {ω | c ≤ |X ω - ∫ (x : Ω), X x ∂μ|} ≤ ENNReal.ofReal (ProbabilityTheory.variance X μ / c ^ 2) :=
+  @ProbabilityTheory.meas_ge_le_variance_div_sq
+
+-- liouville-theorem-complex: Differentiable.apply_eq_apply_of_bounded
+example : ∀ {E : Type*} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E] {F : Type*} [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℂ F] {f : E → F}, Differentiable ℂ f → Bornology.IsBounded (Set.range f) → ∀ (z w : E), f z = f w :=
+  @Differentiable.apply_eq_apply_of_bounded
+
+-- eisenstein-criterion: Polynomial.irreducible_of_eisenstein_criterion
+example : ∀ {R : Type*} [inst : CommRing R] [IsDomain R] {f : Polynomial R} {P : Ideal R}, P.IsPrime → f.leadingCoeff ∉ P → (∀ (n : ℕ), ↑n < f.degree → f.coeff n ∈ P) → 0 < f.degree → f.coeff 0 ∉ P ^ 2 → f.IsPrimitive → Irreducible f :=
+  @Polynomial.irreducible_of_eisenstein_criterion
+
+-- vieta-formulas: Polynomial.coeff_eq_esymm_roots_of_card
+example : ∀ {R : Type*} [inst : CommRing R] [inst_1 : IsDomain R] {p : Polynomial R}, p.roots.card = p.natDegree → ∀ {k : ℕ}, k ≤ p.natDegree → p.coeff k = p.leadingCoeff * (-1) ^ (p.natDegree - k) * p.roots.esymm (p.natDegree - k) :=
+  @Polynomial.coeff_eq_esymm_roots_of_card
+
+-- orbit-stabilizer: MulAction.card_orbit_mul_card_stabilizer_eq_card_group
+example : ∀ (G : Type*) {X : Type*} [inst : Group G] [inst_1 : MulAction G X] (b : X) [inst_2 : Fintype G] [inst_3 : Fintype ↥(MulAction.orbit G b)] [inst_4 : Fintype ↥(MulAction.stabilizer G b)], Fintype.card ↥(MulAction.orbit G b) * Fintype.card ↥(MulAction.stabilizer G b) = Fintype.card G :=
+  @MulAction.card_orbit_mul_card_stabilizer_eq_card_group
+
+-- burnside-lemma: MulAction.sum_card_fixedBy_eq_card_orbits_mul_card_group
+example (G X : Type*) [Group G] [MulAction G X] [Fintype G]
+    [∀ g : G, Fintype (MulAction.fixedBy X g)]
+    [Fintype (@Quotient X (MulAction.orbitRel G X))] :
+    (∑ g : G, Fintype.card (MulAction.fixedBy X g)) =
+      Fintype.card (@Quotient X (MulAction.orbitRel G X)) *
+        Fintype.card G :=
+  MulAction.sum_card_fixedBy_eq_card_orbits_mul_card_group G X
+
+-- sylow-first-existence: Sylow.exists_subgroup_card_pow_prime
+example {G : Type*} [Group G] [Finite G] (p : ℕ) {n : ℕ}
+    [Fact (Nat.Prime p)] (hdvd : p ^ n ∣ Nat.card G) :
+    ∃ K : Subgroup G, Nat.card K = p ^ n :=
+  Sylow.exists_subgroup_card_pow_prime p hdvd
+
+-- abel-summation: Finset.sum_range_by_parts
+example : ∀ {R : Type*} {M : Type*} [inst : Ring R] [inst_1 : AddCommGroup M] [inst_2 : Module R M] (f : ℕ → R) (g : ℕ → M) (n : ℕ), ∑ i ∈ Finset.range n, f i • g i = f (n - 1) • ∑ i ∈ Finset.range n, g i - ∑ i ∈ Finset.range (n - 1), (f (i + 1) - f i) • ∑ i ∈ Finset.range (i + 1), g i :=
+  @Finset.sum_range_by_parts
+
+#print axioms ConvexOn.map_sum_le
+#print axioms Real.inner_le_Lp_mul_Lq
+#print axioms Real.Lp_add_le
+#print axioms Orthonormal.sum_inner_products_le
+#print axioms Matrix.IsHermitian.spectral_theorem
+#print axioms Finset.all_card_le_biUnion_card_iff_exists_injective
+#print axioms Finset.inclusion_exclusion_card_biUnion
+#print axioms ArithmeticFunction.sum_eq_iff_sum_mul_moebius_eq
+#print axioms SimpleGraph.sum_degrees_eq_twice_card_edges
+#print axioms Real.young_inequality_of_nonneg
+#print axioms EuclideanGeometry.law_cos
+#print axioms Polynomial.IsPrimitive.mul
+#print axioms Matrix.det_mul
+#print axioms Complex.cos_add_sin_mul_I_pow
+#print axioms ProbabilityTheory.cond_eq_inv_mul_cond_mul
+#print axioms MeasureTheory.mul_meas_ge_le_integral_of_nonneg
+#print axioms ProbabilityTheory.meas_ge_le_variance_div_sq
+#print axioms Differentiable.apply_eq_apply_of_bounded
+#print axioms Polynomial.irreducible_of_eisenstein_criterion
+#print axioms Polynomial.coeff_eq_esymm_roots_of_card
+#print axioms MulAction.card_orbit_mul_card_stabilizer_eq_card_group
+#print axioms MulAction.sum_card_fixedBy_eq_card_orbits_mul_card_group
+#print axioms Sylow.exists_subgroup_card_pow_prime
+#print axioms Finset.sum_range_by_parts

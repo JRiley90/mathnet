@@ -252,6 +252,30 @@ class TestParseAxioms(unittest.TestCase):
             "'ZMod.euler_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
             "'Affine.Triangle.volume_eq_sqrt_mul_sub_mul_sub_mul_sub' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
             "'EuclideanGeometry.mul_dist_add_mul_dist_eq_mul_dist_of_cospherical' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+            "'ConvexOn.map_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+            "'Real.inner_le_Lp_mul_Lq' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+            "'Real.Lp_add_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+            "'Orthonormal.sum_inner_products_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+            "'Matrix.IsHermitian.spectral_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+            "'Finset.all_card_le_biUnion_card_iff_exists_injective' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+            "'Finset.inclusion_exclusion_card_biUnion' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+            "'ArithmeticFunction.sum_eq_iff_sum_mul_moebius_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+            "'SimpleGraph.sum_degrees_eq_twice_card_edges' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+            "'Real.young_inequality_of_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+            "'EuclideanGeometry.law_cos' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+            "'Polynomial.IsPrimitive.mul' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+            "'Matrix.det_mul' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+            "'Complex.cos_add_sin_mul_I_pow' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+            "'ProbabilityTheory.cond_eq_inv_mul_cond_mul' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+            "'MeasureTheory.mul_meas_ge_le_integral_of_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+            "'ProbabilityTheory.meas_ge_le_variance_div_sq' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+            "'Differentiable.apply_eq_apply_of_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+            "'Polynomial.irreducible_of_eisenstein_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+            "'Polynomial.coeff_eq_esymm_roots_of_card' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+            "'MulAction.card_orbit_mul_card_stabilizer_eq_card_group' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+            "'MulAction.sum_card_fixedBy_eq_card_orbits_mul_card_group' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+            "'Sylow.exists_subgroup_card_pow_prime' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+            "'Finset.sum_range_by_parts' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
         )
         result = parse_axioms(out)
         self.assertEqual(set(result), set(EXPECTED_DECLS))
@@ -590,7 +614,7 @@ class TestPerDeclMaxAxiomGate(unittest.TestCase):
         # go stale silently.
         self.assertEqual(len(EXPECTED_DECLS),
                          len(VERIFY_MAX_AXIOMS))
-        self.assertEqual(len(EXPECTED_DECLS), 80)  # v37 emblem six
+        self.assertEqual(len(EXPECTED_DECLS), 104)  # v42 world-24
         for decl in ("Nat.isEquivalent_primeCounting",
                      "Chebyshev.isEquivalent_theta_id",
                      "Chebyshev.isEquivalent_psi_id",
