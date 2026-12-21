@@ -726,6 +726,18 @@ GLOSSARY = [
      "convention_note": "",
      "example": {"text": "Λ(n)", "theorem_id": "MN-THM-000032",
                  "occurrence": "model"}},
+    {"category": "E", "symbol": "λ", "key": "λ", "also_covers": [],
+     "name": "Lambda — eigenvalue scalar",
+     "read_aloud": "lambda",
+     "meaning": "λ is a scalar (a plain number) naming an "
+                "eigenvalue: a nonzero vector v with "
+                "A × v = λ • v is only stretched by λ, never "
+                "turned. For a Hermitian matrix every such λ "
+                "is real. Not the von Mangoldt Λ(n) — case "
+                "and context separate them.",
+     "convention_note": "",
+     "example": {"text": "λ • v", "theorem_id": "MN-THM-000068",
+                 "occurrence": "model"}},
     {"category": "D", "symbol": "θ(x)", "key": "θ(x)",
      "also_covers": ["Chebyshev.theta"],
      "name": "Chebyshev theta function",
