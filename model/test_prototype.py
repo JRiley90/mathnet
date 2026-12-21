@@ -218,7 +218,7 @@ _HERE = Path(__file__).resolve().parent
 # root and died with "cannot read html/model". The defaults are now
 # resolved from this file's own location, so the suite works from
 # ANY working directory.
-HTML = sys.argv[1] if len(sys.argv) > 1 else str(_HERE / "generated-prototype-v41.html")
+HTML = sys.argv[1] if len(sys.argv) > 1 else str(_HERE / "generated-prototype-v42.html")
 MODEL = sys.argv[2] if len(sys.argv) > 2 else str(_HERE / "mathnet-model-v1.json")
 
 DIM_LABELS = [
@@ -357,16 +357,24 @@ except (OSError, ValueError) as e:
     sys.exit(1)
 
 # U1 (v29a): secondary views ship as inert JSON islands.
-# Content guards run on the island-expanded page (the DOM
-# a reader gets after mountView); structural guards
-# (R36/R37/R40 + R35 shell pins) run on html_shipped.
+# v42: lab/ai/learn/lean islands are external lazy assets
+# (assets/island-*-v42.json, fetched on first mount);
+# journey/contribute stay inline. Content guards run on
+# the island-expanded page (the DOM a reader gets after
+# mountView, inline + external payloads); structural
+# guards (R36/R37/R40 + R35 shell pins) run on
+# html_shipped. A missing/corrupt external island leaves
+# its section empty here, so content guards fail loud;
+# R40 additionally pins asset presence/payload/counts.
 html_shipped = html
-_ISLAND_VIEW = {"data-journey": "view-journey",
-                "data-learn": "view-learn",
-                "data-lean": "view-lean",
-                "data-preprints": "view-lab",
-                "data-ai": "view-ai",
-                "data-contribute": "view-contribute"}
+_ISLAND_VIEW = {}
+_ISLAND_ASSET_VIEW = {"island-lab-v42.json": "view-lab",
+                      "island-ai-v42.json": "view-ai",
+                      "island-learn-v42.json": "view-learn",
+                      "island-lean-v42.json": "view-lean",
+                      "island-journey-v42.json": "view-journey",
+                      "island-contribute-v42.json": "view-contribute"}
+_html_dir = Path(HTML).resolve().parent
 for _iid, _vid in _ISLAND_VIEW.items():
     _im = re.search(r'<script type="application/json" id="'
                     + _iid + r'">(.*?)</script>', html, re.S)
@@ -382,6 +390,19 @@ for _iid, _vid in _ISLAND_VIEW.items():
             if _sm:
                 html = (html[:_sm.end()] + _payload
                         + html[_sm.end():])
+for _asset, _vid in _ISLAND_ASSET_VIEW.items():
+    try:
+        _payload = json.loads(
+            (_html_dir / "assets" / _asset).read_text(
+                encoding="utf-8"))
+    except (OSError, ValueError):
+        _payload = None
+    if isinstance(_payload, str):
+        _sm = re.search(r'<section[^>]*id="' + _vid
+                        + r'"[^>]*>', html)
+        if _sm:
+            html = (html[:_sm.end()] + _payload
+                    + html[_sm.end():])
 
 # v35 interning: content guards run on the canonical page a
 # reader gets after the runtime decoder expands PROOFS refs
@@ -1055,7 +1076,7 @@ try:
         r12_ok = False
         r12_detail.append("ticker is not inside the sticky header")
     _meta12 = re.search(r'<meta name="mathnet-build" '
-                        r'content="(v41-[0-9a-f]{12})" />', html)
+                        r'content="(v42-[0-9a-f]{12})" />', html)
     if not _meta12 or f"Build: {_meta12.group(1)}" not in html:
         r12_ok = False
         r12_detail.append("footer Build token != build marker meta")
@@ -1318,7 +1339,7 @@ try:
 
     r13_counts, r13_detail = _geom20("desktop")
     r13_detail = _label_drift20 + r13_detail
-    r13_ok = all(v == 0 for k, v in r13_counts.items() if k != "f_curve_crossings") and r13_counts.get("f_curve_crossings", 999) <= 59
+    r13_ok = all(v == 0 for k, v in r13_counts.items() if k != "f_curve_crossings") and r13_counts.get("f_curve_crossings", 999) <= 74  # v42 measured pin (63-thm cap was 59 = v41 measured; a-e stay zero)
     if isinstance(_nodes20, dict):
         for _nid, _lab in _labels20.items():
             _meta = _nodes20.get(_nid) or {}
@@ -1501,7 +1522,7 @@ try:
     # and the stage aspect/touch contract that keeps every
     # node visible at fit-all without trapping page scroll.
     r16_counts, r16_detail = _geom20("narrow")
-    r16_ok = all(v == 0 for k, v in r16_counts.items() if k != "f_curve_crossings") and r16_counts.get("f_curve_crossings", 999) <= 127
+    r16_ok = all(v == 0 for k, v in r16_counts.items() if k != "f_curve_crossings") and r16_counts.get("f_curve_crossings", 999) <= 221  # v42 measured pin (63-thm cap was 127 = v41 measured; a-e stay zero)
     if isinstance(_layout20, dict) and "narrow" in _layout20:
         _nw = _layout20["narrow"]["w"]
         _nf = _layout20["narrow"]["fonts"]
@@ -1893,14 +1914,14 @@ try:
                 r18_detail.append(f"{_e['id']}: source link {_u} "
                                   "missing")
     # R33 (v39 Facts, Option B lazy asset): 81 sourced facts ship
-    # as assets/ai-facts-v41.json fetched on first open, never
+    # as assets/ai-facts-v42.json fetched on first open, never
     # inlined; FACT-063 canonical arXiv + Microsoft announcement.
     _r33_detail = []
     try:
         _facts_data = json.loads((Path(MODEL).resolve().parent /
             "ai-facts.json").read_text(encoding="utf-8"))
         _asset = json.loads((Path(MODEL).resolve().parent / "assets" /
-            "ai-facts-v41.json").read_text(encoding="utf-8"))
+            "ai-facts-v42.json").read_text(encoding="utf-8"))
     except (OSError, ValueError) as _e33:
         _facts_data, _asset = [], []
         _r33_detail.append(f"facts data/asset unreadable: {_e33}")
@@ -1922,7 +1943,7 @@ try:
                            "canonical Microsoft URL")
     if "Gwern" in json.dumps(_facts_data):
         _r33_detail.append("Gwern mirror still in facts data")
-    for _need33 in ('id="view-facts"', "assets/ai-facts-v41.json",
+    for _need33 in ('id="view-facts"', "assets/ai-facts-v42.json",
                     'data-view="facts"', "<b>81</b> facts"):
         if _need33 not in html:
             _r33_detail.append(f"facts shell missing {_need33!r}")
@@ -4632,7 +4653,7 @@ try:
     _lc34 = _HERE / "layout-cache.json"
     _lc_sha34 = (_hl34.sha256(_lc34.read_bytes()).hexdigest()
                  if _lc34.exists() else "absent")
-    if _lc_sha34 != ("769f37280d4523d0b180728370b06ac4fadd3865748ccdc1f669de5de69193f9"):  # Batch C descent layout
+    if _lc_sha34 != ("813b761ed959ba82f4d07e055a54886858d0b82c5b6718b6a32428a46243517d"):  # v42 layout (87 theorems)
         r34_detail.append(
             f"layout-cache.json changed ({_lc_sha34[:12]}…) — "
             "theme increment must not move geometry")
@@ -4971,8 +4992,9 @@ try:
             not in html or "MathnetGraph.kickAtmo()" not in html:
         r35_detail.append(
             "showView('universe') atmosphere kick absent")
-    if "var anchorEl = aid? document.getElementById(aid): null;" \
-            not in html:
+    if "var anchorEl = aid ? document.getElementById(aid) : null;" \
+            not in html or "nextAnchor(i + 1)" not in html \
+            or "mountView(queue[i], true, function()" not in html:
         r35_detail.append(
             "anchor-aware hash router absent "
             "(element-id hashes would reroute to Universe)")
@@ -5991,17 +6013,16 @@ try:
           "toolbar never fixed; mirror sr-only 1px; "
           "footer cleared (adjudicated invariants)")
 
-    # --- R40: performance engine structure (Revamp U1) ---
+    # --- R40: performance engine structure (Revamp U1;
+    # v42 external islands lab/ai/learn/lean) ---
     r40_detail = []
     _islands40 = {}
-    for _iid40 in ("data-preprints", "data-ai", "data-learn",
-                   "data-lean", "data-journey",
-                   "data-contribute"):
+    for _iid40 in ():
         _im40 = re.search(
             r'<script type="application/json" id="' + _iid40
             + r'">(.*?)</script>', html_shipped, re.S)
         if not _im40:
-            r40_detail.append(f"island {_iid40} absent")
+            r40_detail.append(f"inline island {_iid40} absent")
             continue
         try:
             _pl40 = json.loads(_im40.group(1))
@@ -6012,6 +6033,53 @@ try:
                 f"island {_iid40} payload not a JSON string")
             continue
         _islands40[_iid40] = _im40.group(0)
+    # External islands: NOT inline in the shell, present as
+    # lazy assets with string payloads whose card counts
+    # match MOUNT_EXPECT (missing/corrupt asset = failure,
+    # sabotage-proved in the v42 evidence pack).
+    _expect40 = extract_js_array(html_shipped, "MOUNT_EXPECT")
+    _ext40 = {"lab": (".lab-card", "lab-card"),
+              "ai": (".ai-card", "ai-card"),
+              "learn": ('[id^="learn-part"]', None),
+              "lean": (".term", "term"),
+              "journey": (".guided-path", "guided-path"),
+              "contribute": (".contrib-card", "contrib-card")}
+    _asset_bytes40 = {}
+    for _v40, (_sel40, _tok40) in _ext40.items():
+        if f'id="data-{_v40}"' in html_shipped or \
+                'id="data-preprints"' in html_shipped:
+            r40_detail.append(
+                f"external island {_v40} still inline")
+        _apath40 = (_html_dir / "assets"
+                    / f"island-{_v40}-v42.json")
+        if f"assets/island-{_v40}-v42.json" not in html_shipped:
+            r40_detail.append(
+                f"shell does not reference island-{_v40}-v42")
+        try:
+            _raw40 = _apath40.read_bytes()
+            _pl40 = json.loads(_raw40.decode("utf-8"))
+        except (OSError, ValueError) as _e40:
+            r40_detail.append(
+                f"external island asset island-{_v40}-v42.json "
+                f"missing/corrupt: {_e40}")
+            continue
+        _asset_bytes40[_v40] = len(_raw40)
+        if not isinstance(_pl40, str) or not _pl40.strip():
+            r40_detail.append(
+                f"island-{_v40} payload not a non-empty string")
+            continue
+        if _tok40 is not None:
+            _cnt40 = sum(
+                1 for _cm40 in re.finditer(
+                    r'class="([^"]*)"', _pl40)
+                if _tok40 in _cm40.group(1).split())
+        else:
+            _cnt40 = len(re.findall(r'id="learn-part\d+"', _pl40))
+        _exp40 = ((_expect40 or {}).get(_v40) or {}).get("count")
+        if _cnt40 != _exp40:
+            r40_detail.append(
+                f"island-{_v40} payload count {_cnt40} != "
+                f"MOUNT_EXPECT {_exp40}")
     for _vid40 in ("view-journey", "view-learn", "view-lean",
                    "view-lab", "view-ai", "view-contribute"):
         _sm40 = re.search(r'<section[^>]*id="' + _vid40
@@ -6022,28 +6090,26 @@ try:
                 f"secondary section {_vid40} not empty "
                 "in shipped HTML (eager DOM)")
     _total40 = len(html_shipped.encode("utf-8"))
-    _excl40 = sum(len(_islands40[i].encode("utf-8"))
-                  for i in ("data-preprints", "data-ai",
-                            "data-learn", "data-lean")
-                  if i in _islands40)
-    _crit40 = _total40 - _excl40
-    _excl40b = sum(len(m.group(0).encode("utf-8"))
-                   for m in re.finditer(
-                       r'<script type="application/json" '
-                       r'id="data-(?:preprints|ai|learn|lean)">'
-                       r'.*?</script>', html_shipped, re.S))
-    if _excl40 != _excl40b:
+    # Critical path = shell bytes (external islands are not
+    # in the shell at all). Two methods: encoded length vs
+    # on-disk file size; both must agree.
+    _crit40 = _total40
+    try:
+        _disk40 = Path(HTML).stat().st_size
+    except OSError:
+        _disk40 = -1
+    if _disk40 != _total40:
         r40_detail.append(
-            f"critical-path methods disagree: {_excl40} "
-            f"vs {_excl40b}")
+            f"shell size methods disagree: {_total40} "
+            f"vs disk {_disk40}")
     if _crit40 > 2150000:
         r40_detail.append(
             f"critical-path {_crit40}B > 2,150,000B")
     if _total40 > 2450000:
         r40_detail.append(
-            f"total {_total40}B > monograph ceiling "
-            f"2,450,000B (Gemini GO v33 re-pin 14 Dec 2026: "
-            f"Lab 45 + Established 50 + figures)")
+            f"total {_total40}B > shell ceiling "
+            f"2,450,000B (v42: Established 87 + Lab 94, "
+            f"lab/ai/learn/lean externalised)")
     if _total40 > 2600000:
         r40_detail.append(
             f"total {_total40}B > hard ceiling 2,600,000B")
@@ -6138,8 +6204,9 @@ try:
     check("R40 performance engine structure (Revamp U1)",
           not r40_detail,
           "; ".join(r40_detail[:6]) if r40_detail else
-          f"islands inert + sections empty; total "
-          f"{_total40}B <= 2,450,000B (Gemini GO v33 re-pin); critical-path "
+          f"all six islands external lazy assets "
+          f"external assets {_asset_bytes40}, sections empty; total "
+          f"{_total40}B <= 2,450,000B; critical-path "
           f"{_crit40}B <= 2,150,000B (two methods agree); "
           f"anchors resolve over DOM+islands; perf medians "
           f"of 3 inside hard spec {_perf40}")
@@ -6401,15 +6468,16 @@ try:
                   if t["legacy_id"] == "bezout")
     _bez_desc39 = [x for x in _cone39(_bez39, _dep39)
                    if x in _thm_ids39]
-    if len(_bez_desc39) != 22:
+    if len(_bez_desc39) != 28:
         r39_detail.append(
-            f"Bézout knockout cone {len(_bez_desc39)} != 22 "
-            "at 63 theorems (Batch C Lagrange descendant)")
+            f"Bézout knockout cone {len(_bez_desc39)} != 28 "
+            "at 87 theorems (v42: +Möbius/Gauss lemma/"
+            "Eisenstein/orbit-stabilizer/Burnside/Sylow)")
     check("R39 Local Constellation parity (Revamp U2)",
           not r39_detail,
           "; ".join(r39_detail[:6]) if r39_detail else
           "Built on/Current/Unlocks + Knockout caveat + "
-          "Pin-a-Path consume U1 indexes; Bézout cone 22 "
+          "Pin-a-Path consume U1 indexes; Bézout cone 28 "
           "recomputed from model dependencies")
 
     # --- R42: Watch-the-proof locks (U2, Q3 Option A) ---
@@ -6516,12 +6584,19 @@ try:
         r47_detail.append("Banzai in Archive catalogue")
     # Figure registry: provenance/alt/caption mandatory,
     # exact figures deterministic SVG only, refs resolve.
-    _figm47 = re.search(r'var FIGURES = (\[.*?\]);\n',
-                        html_shipped, re.S)
-    if not _figm47:
+    # v42: FIGURES registry is a lazy asset; shell must
+    # reference it and ship an empty inline registry.
+    if "assets/figures-v42.json" not in html_shipped:
+        r47_detail.append("figures asset not referenced")
+    try:
+        _figs47 = json.loads((_html_dir / "assets"
+                              / "figures-v42.json")
+                             .read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        _figs47 = None
+    if not isinstance(_figs47, list):
         r47_detail.append("FIGURES registry absent")
     else:
-        _figs47 = json.loads(_figm47.group(1))
         _legacy47 = {t["legacy_id"] for t in model["theorems"]}
         for _f47 in _figs47:
             if _f47.get("theorem_legacy_id") not in _legacy47:
@@ -6574,7 +6649,10 @@ try:
              "Lab sober card CSS"),
             ('#view-lean .ver-box{border:1px solid',
              "Verification hairline CSS")):
-        if _frag48 not in html_shipped:
+        _hay48 = html if _why48 in ("axioms table",
+                                    "Lab sober notice") \
+            else html_shipped
+        if _frag48 not in _hay48:
             r48_detail.append(f"{_why48} absent")
     _bb48 = re.search(r'<nav class="bottom-bar".*?</nav>',
                       html_shipped, re.S)
@@ -6585,9 +6663,13 @@ try:
     _tier1 = {"riemann-hypothesis", "fermat-last-theorem",
               "poincare-conjecture-3d", "prime-number-theorem",
               "sqrt2", "primes"}
-    _figm48 = re.search(r'var FIGURES = (\[.*?\]);\n',
-                        html_shipped, re.S)
-    _figs48 = json.loads(_figm48.group(1)) if _figm48 else []
+    _figm48 = None  # v42: FIGURES is a lazy asset
+    try:
+        _figs48 = json.loads((_html_dir / "assets"
+                               / "figures-v42.json")
+                              .read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        _figs48 = []
     _have48 = {f["theorem_legacy_id"] for f in _figs48}
     if not _tier1 <= _have48:
         r48_detail.append(f"Tier 1 figures missing {_tier1 - _have48}")
@@ -6609,13 +6691,16 @@ try:
 
     # --- R49: Monograph Phase 3 + Tier 2 figures (v32) ---
     r49_detail = []
-    # Islands carry the mastheads (JSON-escaped quotes).
-    _ai49 = re.search(r'id="data-ai">(.*?)</script>',
-                      html_shipped, re.S)
-    _learn49 = re.search(r'id="data-learn">(.*?)</script>',
-                         html_shipped, re.S)
-    _ai49t = json.loads(_ai49.group(1)) if _ai49 else ""
-    _learn49t = json.loads(_learn49.group(1)) if _learn49 else ""
+    # v42: Briefings/Learn islands are external lazy assets.
+    def _island49(_name49):
+        try:
+            _v49 = json.loads((_html_dir / "assets" / _name49)
+                              .read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return ""
+        return _v49 if isinstance(_v49, str) else ""
+    _ai49t = _island49("island-ai-v42.json")
+    _learn49t = _island49("island-learn-v42.json")
     if not _ai49t or not _learn49t:
         r49_detail.append("Briefings/Learn island absent")
     for _frag49, _why49 in (
@@ -6662,9 +6747,13 @@ try:
               "fundamental-theorem-of-calculus",
               "bolzano-weierstrass", "completeness",
               "archimedean", "harmonic", "basel-problem"}
-    _figm49 = re.search(r'var FIGURES = (\[.*?\]);\n',
-                        html_shipped, re.S)
-    _figs49 = json.loads(_figm49.group(1)) if _figm49 else []
+    _figm49 = None  # v42: FIGURES is a lazy asset
+    try:
+        _figs49 = json.loads((_html_dir / "assets"
+                               / "figures-v42.json")
+                              .read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        _figs49 = []
     _have49 = {f["theorem_legacy_id"] for f in _figs49}
     if not _tier2 <= _have49:
         r49_detail.append(f"Tier 2 figures missing {_tier2 - _have49}")
@@ -6696,21 +6785,21 @@ try:
     r50_detail = []
     _lab50 = json.loads((_HERE / "research-preprints.json")
                         .read_text(encoding="utf-8"))["items"]
-    if len(_lab50) != 59:
-        r50_detail.append(f"Lab count {len(_lab50)} != 59")
+    if len(_lab50) != 94:
+        r50_detail.append(f"Lab count {len(_lab50)} != 94")
     _lab_ids50 = [i["id"] for i in _lab50]
     for _rid in ("RL-040", "RL-041", "RL-042", "RL-043", "RL-044", "RL-045"):
         if _rid not in _lab_ids50:
             r50_detail.append(f"{_rid} missing")
-        if _rid not in html_shipped:
-            r50_detail.append(f"{_rid} absent from shipped HTML")
+        if _rid not in html:
+            r50_detail.append(f"{_rid} absent from island-expanded HTML")
     if any(i["verification"]["human_refereed"] for i in _lab50):
         r50_detail.append("Lab item claims human refereeing")
     _rl038 = next((i for i in _lab50 if i["id"] == "RL-038"), {})
     if "√(2/3)" not in _rl038.get("statement", ""):
         r50_detail.append("RL-038 sqrt(2/3) fix absent")
-    if len(model["theorems"]) != 63:
-        r50_detail.append(f"Established {len(model["theorems"])} != 63")
+    if len(model["theorems"]) != 87:
+        r50_detail.append(f"Established {len(model["theorems"])} != 87")
     _legacy50 = {t["legacy_id"] for t in model["theorems"]}
     for _lid in ("quadratic-reciprocity", "sum-two-squares",
                  "four-squares", "flt-four", "taylor-remainder",
@@ -6718,14 +6807,18 @@ try:
                  "weil-conjectures"):
         if _lid not in _legacy50:
             r50_detail.append(f"{_lid} missing")
-    _figm50 = re.search(r'var FIGURES = (\[.*?\]);\n',
-                        html_shipped, re.S)
-    _figs50 = json.loads(_figm50.group(1)) if _figm50 else []
-    if len(_figs50) != 63 or len({f["theorem_legacy_id"]
-                                  for f in _figs50}) != 63:
-        r50_detail.append(f"figure registry {len(_figs50)} != 63 unique")
+    _figm50 = None  # v42: FIGURES is a lazy asset
+    try:
+        _figs50 = json.loads((_html_dir / "assets"
+                               / "figures-v42.json")
+                              .read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        _figs50 = []
+    if len(_figs50) != 87 or len({f["theorem_legacy_id"]
+                                  for f in _figs50}) != 87:
+        r50_detail.append(f"figure registry {len(_figs50)} != 87 unique")
     if {f["theorem_legacy_id"] for f in _figs50} != _legacy50:
-        r50_detail.append("figures do not cover exactly the 63 theorems")
+        r50_detail.append("figures do not cover exactly the 87 theorems")
     if any(f["theorem_legacy_id"].startswith("RL-")
            for f in _figs50):
         r50_detail.append("Lab record leaked into figures registry")
@@ -6789,7 +6882,10 @@ try:
              "Weil synonym"),
             ('"deligne": "weil-conjectures"',
              "Deligne synonym")):
-        if _frag50 not in html_shipped:
+        _hay50 = (json.dumps(_figs50, ensure_ascii=False)
+                  if _why50.startswith("Weil figure caption")
+                  else html_shipped)
+        if _frag50 not in _hay50:
             r50_detail.append(f"{_why50} absent ({_frag50})")
     _print50 = re.search(r"@media print\{(.*?)\n\}", html_shipped, re.S)
     if not _print50 or "--ink:#111827" not in _print50.group(1):
@@ -6830,11 +6926,11 @@ try:
                            ("weil-conjectures", "P₁(t) = 1 − 2t + 5t²")):
         if _val50 not in _cap50.get(_tid50, ""):
             r50_detail.append(f"{_tid50} caption value {_val50} absent")
-    check("R50 Lab49 Established51 Weil StudySheet print figures",
+    check("R50 Lab94 Established87 Weil StudySheet print figures",
           not r50_detail,
           "; ".join(r50_detail[:6]) if r50_detail else
-          "Lab 49 unrefereed + RL-038 fix; Established 51 "
-          "(Weil, Betti excluded); figures 51/51; blueprint "
+          "Lab 94 unrefereed + RL-038 fix; Established 87 "
+          "(Weil, Betti excluded); figures 87/87; blueprint "
           "palette + rain alphas; print exact values + light "
           "cascade; Study Sheet guarded print")
 
@@ -6935,9 +7031,9 @@ try:
     try:
         _lab52 = json.loads((_HERE / "research-preprints.json").read_text(encoding="utf-8"))
         _by52 = {i["id"]: i for i in _lab52["items"]}
-        if len(_lab52["items"]) != 59:
-            r52_detail.append("Lab count != 59")
-        for _rid52 in [f"RL-0{n}" for n in range(50, 60)]:
+        if len(_lab52["items"]) != 94:
+            r52_detail.append("Lab count != 94")
+        for _rid52 in [f"RL-{n:03d}" for n in range(50, 95)]:
             _svg52 = (_by52.get(_rid52, {}).get("figure") or {}).get("svg", "")
             if not _svg52.startswith('<svg viewBox="0 0 340 200"'):
                 r52_detail.append(f"{_rid52} svg missing/viewBox")
@@ -6969,9 +7065,18 @@ try:
             r52_detail.append("RL-053 Stage1 SHA absent")
     except Exception as _e52:
         r52_detail.append(f"R52 error {_e52}")
-    check("R52 v40 Lab SVG bounds + Lean pins", not r52_detail,
+    for _rid52 in [f"RL-{n:03d}" for n in range(60, 95)]:
+        _it52 = _by52.get(_rid52, {})
+        if (_it52.get("verification") or {}).get(
+                "lean_bundle") != "none":
+            r52_detail.append(f"{_rid52} lean_bundle != none")
+        if (_it52.get("verification") or {}).get(
+                "human_refereed"):
+            r52_detail.append(f"{_rid52} claims human refereeing")
+    check("R52 Lab SVG bounds + Lean pins (v42 RL-060..094)",
+          not r52_detail,
           "; ".join(r52_detail[:6]) if r52_detail else
-          "RL-050..059 SVG coords in viewBox; EMO-3/5/6 labels; table-layer Lean SHA pins")
+          "RL-050..094 SVG coords in viewBox; EMO-3/5/6 labels; table-layer Lean SHA pins; RL-060..094 hand-proof only")
 
 
     # --- R53: Tier I Mathlib Index (v41, Gemini IB1-5 + BF-2..BF-5) ---
@@ -7008,17 +7113,17 @@ try:
         for _fq53 in ("Nat.multinomial","Finsupp.multinomial","List.multinomial"):
             if _fq53 not in _names53: errs.append(f"missing fq {_fq53}")
         if "multinomial" in _names53: errs.append("bare multinomial")
-        for need in ('id="view-bridge"',"assets/mathlib-bridge-v41.json.gz","DecompressionStream",
+        for need in ('id="view-bridge"',"assets/mathlib-bridge-v42.json.gz","DecompressionStream",
                      'data-view="bridge"',"Not audited by MATHNET","excluded from Established counts",
-                     "Tier I","assets/third-party-notices-v41.txt","assets/mathlib-bridge-v41.manifest.json",
+                     "Tier I","assets/third-party-notices-v42.txt","assets/mathlib-bridge-v42.manifest.json",
                      "Nominate for MATHNET full bar","View in Lean (pinned source)","documentation (online)",
-                     _REV53,"63","59"):
+                     _REV53,"87","94"):
             if need not in shell: errs.append(f"shell missing {need}")
         # segregation: Tier-I count never in Established hero/status text
-        if "5063" in shell or "5,063" in shell: errs.append("count segregation leak")
+        if "5087" in shell or "5,087" in shell: errs.append("count segregation leak")
         # 0 boot fetch: bridge fetch only inside load(), no preload/prefetch of bridge asset
         if any("mathlib-bridge" in t for t in re.findall(r'<link[^>]*rel="(?:preload|prefetch)"[^>]*>', shell)): errs.append("bridge preload")
-        if shell.count("mathlib-bridge-v41.json")>3: errs.append("bridge fetch sites")
+        if shell.count("mathlib-bridge-v42.json")>3: errs.append("bridge fetch sites")
         # R2 quarantine scan on bridge/notices/shell bridge section
         blob=json.dumps(asset)+nots
         for bad in ("8.7","NQE",'"proof_body"','"docstring"'):
@@ -7036,9 +7141,9 @@ try:
         return errs
     try:
         import gzip as _gz53, copy as _cp53
-        _raw53=(_HERE/"assets"/"mathlib-bridge-v41.json").read_bytes()
-        _man53=json.loads((_HERE/"assets"/"mathlib-bridge-v41.manifest.json").read_text())
-        _gzpath53=_HERE/"assets"/"mathlib-bridge-v41.json.gz"
+        _raw53=(_HERE/"assets"/"mathlib-bridge-v42.json").read_bytes()
+        _man53=json.loads((_HERE/"assets"/"mathlib-bridge-v42.manifest.json").read_text())
+        _gzpath53=_HERE/"assets"/"mathlib-bridge-v42.json.gz"
         if not _gzpath53.exists():
             # Binary .gz cannot travel through the UTF-8 snapshot push;
             # materialise it deterministically (gzip level 9, mtime 0,
@@ -7051,7 +7156,7 @@ try:
                 _gzpath53.write_bytes(_gen53)
         _gzraw53=_gzpath53.read_bytes()
         _asset53=json.loads(_raw53)
-        _not53=(_HERE/"assets"/"third-party-notices-v41.txt").read_text()
+        _not53=(_HERE/"assets"/"third-party-notices-v42.txt").read_text()
         r53_detail+=_r53(_asset53,html,_man53,_not53)[:6]
         if _man53.get("sha256")!=_hashlib19.sha256(_raw53).hexdigest(): r53_detail.append("manifest sha")
         if _man53.get("gzip_bytes")!=len(_gzraw53) or _man53.get("raw_bytes")!=len(_raw53): r53_detail.append("manifest sizes")
@@ -7074,7 +7179,7 @@ const fs=require("fs");const mode=process.argv[2],dir=process.argv[3];
 const els={"bridge-q":{disabled:true,value:""},"bridge-list":{innerHTML:""},"bridge-status":{textContent:""}};
 global.document={readyState:"complete",getElementById:id=>els[id],addEventListener:()=>{}};
 global.window={addEventListener:()=>{}};global.location={hash:"#view=bridge"};
-const gz=fs.readFileSync(dir+"/mathlib-bridge-v41.json.gz"),plain=fs.readFileSync(dir+"/mathlib-bridge-v41.json");
+const gz=fs.readFileSync(dir+"/mathlib-bridge-v42.json.gz"),plain=fs.readFileSync(dir+"/mathlib-bridge-v42.json");
 global.fetch=u=>{if(u.endsWith(".gz")){const b=(mode==="gz")?gz:plain;
  return Promise.resolve({ok:true,body:new ReadableStream({start(c){c.enqueue(new Uint8Array(b));c.close();}})});}
  return Promise.resolve({ok:true,json:()=>Promise.resolve(JSON.parse(plain.toString()))});};
@@ -7088,7 +7193,7 @@ setTimeout(()=>{const q=els["bridge-q"],li=(els["bridge-list"].innerHTML.match(/
             with _tf53.TemporaryDirectory() as _td53:
                 _p53=Path(_td53); (_p53/"bridge-shipped.js").write_text(_scripts53[0])
                 (_p53/"stub.js").write_text(_stub53)
-                for _f53 in ("mathlib-bridge-v41.json","mathlib-bridge-v41.json.gz"):
+                for _f53 in ("mathlib-bridge-v42.json","mathlib-bridge-v42.json.gz"):
                     (_p53/_f53).write_bytes((_HERE/"assets"/_f53).read_bytes())
                 for _mode53 in ("gz","fallback"):
                     _r53x=_sp53.run(["node",str(_p53/"stub.js"),_mode53,str(_p53)],

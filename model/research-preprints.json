@@ -4,8 +4,8 @@
   "source_paper": "From Grokking to Geometry; EMO Paper A with S1/S2; CCA_GAUGE frozen v1.9.3",
   "source_doc_id": "1_-K9cD3la-YI4AsjpRJNCY1PCZZMEXmqMXDkr-aH9vs",
   "author": "J. Riley (with Muse and Gemini)",
-  "status": "NOT HUMAN-REFEREED. Grokking items verified against the paper; EMO/CCA items stated as in their manuscripts with checking labelled per card. Nothing here is part of MATHNET established classical collection.",
-  "item_count": 59,
+  "status": "NOT HUMAN-REFEREED. Grokking items verified against the paper (including Theorems 3.56-3.90, RL-060..RL-094, hand proofs only, not Lean-verified); EMO/CCA items stated as in their manuscripts with checking labelled per card. Nothing here is part of MATHNET established classical collection.",
+  "item_count": 94,
   "lean_bundles": {
    "grokking_geometry_proofs.lean": "model/research-lab-lean/grokking_geometry_proofs.lean (as published in the Doc; FAILS at ridge_whitening_numerator — see RL-036; repaired copy: grokking_geometry_proofs.REPAIRED.lean)",
    "theorem331_proofs.lean": "model/research-lab-lean/theorem331_proofs.lean (compiles as published)",
@@ -1158,6 +1158,846 @@
     "provenance_type": "deterministic-svg",
     "svg": "<svg viewBox=\"0 0 340 200\" role=\"img\" aria-label=\"Third-order functional (A|D)\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"170\" y=\"18\" text-anchor=\"middle\" font-family=\"Georgia,serif\" font-size=\"12\" fill=\"currentColor\">Third-order functional (A|D)</text><line x1=\"35\" y1=\"155\" x2=\"320\" y2=\"155\" stroke=\"currentColor\"/><line x1=\"45\" y1=\"30\" x2=\"45\" y2=\"155\" stroke=\"currentColor\"/><polyline points=\"45,40 58,50 71,58 84,66 97,73 110,79 123,84 136,89 149,93 162,96 175,100 188,103 201,105 214,108 227,110 240,112 253,113 266,115 279,116 292,118 305,119\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><polyline points=\"45,89 58,89 71,89 84,89 97,89 110,89 123,89 136,89 149,89 162,89 175,89 188,89 201,89 214,89 227,89 240,89 253,89 266,89 279,89 292,89 305,89\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><circle cx=\"167\" cy=\"98\" r=\"4\" fill=\"currentColor\"/><text x=\"167\" y=\"88\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\">ΔC₃</text></svg>",
     "verified_by": "builder deterministic generation; Gemini audit pending"
+   }
+  },
+  {
+   "id": "RL-060",
+   "paper_ref": "Theorem 3.56",
+   "title": "Parallel Relay Dimension Bound and Direct-Supervision Context-Expulsion Trade-Off",
+   "statement": "Let V_z, V_c be orthogonal readout subspaces of ranks r_z, r_c in R^d. Then dim(V_z + V_c) = r_z + r_c, so d ≥ r_z + r_c, and projecting onto V_z erases every linear c-readout. For J_alpha(h) = alpha||W_z h − Y_z||² + lambda||h||², lambda > 0, decomposing h = h_par + h_perp with h_perp in ker(W_z), the objective splits orthogonally and the unique minimiser has h_perp = 0; hence every context readout supported on ker(W_z) vanishes at the optimum.",
+   "statement_plain": "Perpendicular answer and context spaces cannot share dimensions, and a positive penalty expels whatever direct supervision cannot see at the exact static optimum. Not human-refereed.",
+   "proof_summary": "Orthogonality gives V_z ∩ V_c = {0}, so Grassmann dimension counting gives dim(V_z + V_c) = r_z + r_c. Pythagoras splits the norm and W_z h_perp = 0, so lambda||h_perp||² with lambda > 0 is minimised uniquely at h_perp = 0.",
+   "verification": {
+    "hand_proof_in_paper": true,
+    "lean_bundle": "none",
+    "lean_details": "No Lean formalisation exists for this theorem; no Lean verification is claimed.",
+    "empirical_checks": "No separate empirical check is stated in section 3.56. The paper presents this as the mechanism behind sections 3.49/3.54; those reported values are context only, not part of the proof.",
+    "human_refereed": false
+   },
+   "paper_location": "Part I, section 3.56 (Figure 65)",
+   "notes": "Not human-refereed. Not Lean-verified. Hand proof in paper section 3.56 (Figure 65). Two claims kept separate: the dimension bound, and expulsion at the exact static optimum. Training dynamics remain outside the static optimum, as the paper states.",
+   "figure": {
+    "caption": "Figure 65. Orthogonal readout spaces add in dimension. Schematic of the stated result; not measured data.",
+    "alt_text": "Figure 65. Orthogonal readout spaces add in dimension. d ≥ r_z + r_c.",
+    "provenance_type": "deterministic-svg",
+    "svg": "<svg viewBox=\"0 0 340 200\" width=\"340\" role=\"img\" aria-label=\"Figure 65\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"Georgia,serif\" font-size=\"11\" fill=\"currentColor\"><text x=\"170\" y=\"18\" text-anchor=\"middle\" font-size=\"12\">Figure 65 — Theorem 3.56</text><rect x=\"35\" y=\"60\" width=\"125\" height=\"70\" fill=\"none\" stroke=\"currentColor\"/><rect x=\"180\" y=\"60\" width=\"125\" height=\"70\" fill=\"none\" stroke=\"currentColor\"/><text x=\"97\" y=\"99\" text-anchor=\"middle\" font-size=\"10\">V_z: r_z dims</text><text x=\"242\" y=\"99\" text-anchor=\"middle\" font-size=\"10\">V_c: r_c dims</text><text x=\"170\" y=\"188\" text-anchor=\"middle\" font-size=\"11\">d ≥ r_z + r_c</text></g></svg>",
+    "verified_by": "Muse (statement and proof transcribed from paper snapshot section 3.56; deterministic SVG; short labels, checked for legibility and no clipping)"
+   }
+  },
+  {
+   "id": "RL-061",
+   "paper_ref": "Theorem 3.57",
+   "title": "Commutative vs Non-Commutative Input-Order Equivariance Obstruction",
+   "statement": "For odd prime p, y_nc = (a²b + c) mod p differs under swap on exactly (p−1)(p−2) bulk pairs per c (462 at p = 23, since 22 × 21 = 462), equality iff a = b, since a²b − b²a = ab(a−b). Any representation with exact linear readout W and class separation delta0 satisfies ||f(a,b,c) − f(b,a,c)|| ≥ delta0/||W||_op on asymmetric triples; unit-norm cosine is at most 1 − delta0²/(2||W||_op²) < 1, with mean bulk bound scaled by (p−2)/(p−1).",
+   "statement_plain": "Swap the inputs and a non-commutative answer can change, so the representation must change too; exact order-blind symmetry is impossible on the bulk. Not human-refereed.",
+   "proof_summary": "The field has no zero divisors, giving the exact count of asymmetric pairs from ab(a−b). The operator-norm Lipschitz bound for the readout converts class separation into the representation separation bound; averaging diagonal and off-diagonal cases gives the mean bulk bound.",
+   "verification": {
+    "hand_proof_in_paper": true,
+    "lean_bundle": "none",
+    "lean_details": "No Lean formalisation exists for this theorem; no Lean verification is claimed.",
+    "empirical_checks": "No separate empirical check is stated in section 3.57. The paper contrasts the commutative symmetrisation of section 3.52 with the non-commutative control of section 3.53 as context only.",
+    "human_refereed": false
+   },
+   "paper_location": "Part I, section 3.57 (Figure 66)",
+   "notes": "Not human-refereed. Not Lean-verified. Hand proof in paper section 3.57 (Figure 66). Exact linear readout and asymmetric triples only; the commutative case permits exact symmetrisation and is not obstructed.",
+   "figure": {
+    "caption": "Figure 66. Swap changes the non-commutative answer. Schematic of the stated result; not measured data.",
+    "alt_text": "Figure 66. Swap changes the non-commutative answer. (p−1) × (p−2) pairs differ.",
+    "provenance_type": "deterministic-svg",
+    "svg": "<svg viewBox=\"0 0 340 200\" width=\"340\" role=\"img\" aria-label=\"Figure 66\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"Georgia,serif\" font-size=\"11\" fill=\"currentColor\"><text x=\"170\" y=\"18\" text-anchor=\"middle\" font-size=\"12\">Figure 66 — Theorem 3.57</text><rect x=\"35\" y=\"60\" width=\"125\" height=\"70\" fill=\"none\" stroke=\"currentColor\"/><rect x=\"180\" y=\"60\" width=\"125\" height=\"70\" fill=\"none\" stroke=\"currentColor\"/><text x=\"97\" y=\"99\" text-anchor=\"middle\" font-size=\"10\">a²b + c</text><text x=\"242\" y=\"99\" text-anchor=\"middle\" font-size=\"10\">b²a + c</text><text x=\"170\" y=\"188\" text-anchor=\"middle\" font-size=\"11\">(p−1) × (p−2) pairs differ</text></g></svg>",
+    "verified_by": "Muse (statement and proof transcribed from paper snapshot section 3.57; deterministic SVG; short labels, checked for legibility and no clipping)"
+   }
+  },
+  {
+   "id": "RL-062",
+   "paper_ref": "Theorem 3.58",
+   "title": "Single-Token vs Relational TFI Spectral-Coupling Necessity",
+   "statement": "For shared embeddings E on Z_p, Parseval decomposes any single-token L2 objective into independent per-frequency subproblems; with disjoint Fourier supports or orthogonal readouts the primary optimum is invariant to the auxiliary task: zero TFI at optimum. By contrast chi_k(a+b) = chi_k(a)chi_k(b), so relational addition couples mode norms multiplicatively (quartic energy vs quadratic decay), enabling spectral hijack.",
+   "statement_plain": "Reading one token keeps Fourier modes separate, so there is no interference at the optimum; adding two tokens multiplies the modes together and coupling becomes possible. Not human-refereed.",
+   "proof_summary": "Character orthogonality and unitary DFT norm preservation (Parseval) decouple the single-token objective per frequency. The exponential addition law chi_k(a+b) = chi_k(a)chi_k(b) gives the multiplicative coupling in the relational case.",
+   "verification": {
+    "hand_proof_in_paper": true,
+    "lean_bundle": "none",
+    "lean_details": "No Lean formalisation exists for this theorem; no Lean verification is claimed.",
+    "empirical_checks": "No separate empirical check is stated in section 3.58. The paper presents it as explaining the section 3.45/3.51 nulls versus section 3.37 TFI; those results are context only.",
+    "human_refereed": false
+   },
+   "paper_location": "Part I, section 3.58 (Figure 67)",
+   "notes": "Not human-refereed. Not Lean-verified. Hand proof in paper section 3.58 (Figure 67). Linear single-token setting at the optimum, with disjoint Fourier supports or orthogonal readouts. Nonlinear finite-width coupling is outside this exact scope.",
+   "figure": {
+    "caption": "Figure 67. Relational addition couples Fourier modes. Schematic of the stated result; not measured data.",
+    "alt_text": "Figure 67. Relational addition couples Fourier modes. chi_k(a+b) = chi_k(a) × chi_k(b).",
+    "provenance_type": "deterministic-svg",
+    "svg": "<svg viewBox=\"0 0 340 200\" width=\"340\" role=\"img\" aria-label=\"Figure 67\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"Georgia,serif\" font-size=\"11\" fill=\"currentColor\"><text x=\"170\" y=\"18\" text-anchor=\"middle\" font-size=\"12\">Figure 67 — Theorem 3.58</text><rect x=\"35\" y=\"60\" width=\"125\" height=\"70\" fill=\"none\" stroke=\"currentColor\"/><rect x=\"180\" y=\"60\" width=\"125\" height=\"70\" fill=\"none\" stroke=\"currentColor\"/><text x=\"97\" y=\"99\" text-anchor=\"middle\" font-size=\"10\">single token</text><text x=\"242\" y=\"99\" text-anchor=\"middle\" font-size=\"10\">a + b coupled</text><text x=\"170\" y=\"188\" text-anchor=\"middle\" font-size=\"11\">chi_k(a+b) = chi_k(a) × chi_k(b)</text></g></svg>",
+    "verified_by": "Muse (statement and proof transcribed from paper snapshot section 3.58; deterministic SVG; short labels, checked for legibility and no clipping)"
+   }
+  },
+  {
+   "id": "RL-063",
+   "paper_ref": "Theorem 3.59",
+   "title": "Hysteresis Invariant Manifold in Two-Channel Regularized Gradient Flow",
+   "statement": "In two-channel gradient flow with loss coupling u_z, u_c through a product term, the manifold {u_c = 0} is invariant: gradient in u_c vanishes identically there. Once early supervision drives u_c to zero, removing supervision leaves the trajectory trapped; it cannot spontaneously re-form the context channel. Delaying supervision until the relay forms avoids the manifold.",
+   "statement_plain": "Once early supervision switches the context channel fully off, gradient flow cannot switch it back on by itself; delaying supervision avoids the trap. Not human-refereed.",
+   "proof_summary": "d/du_c (u_z²u_c²) = 2u_z²u_c = 0 at u_c = 0, and uniqueness of ODE solutions keeps the trajectory on the invariant manifold {u_c = 0}.",
+   "verification": {
+    "hand_proof_in_paper": true,
+    "lean_bundle": "none",
+    "lean_details": "No Lean formalisation exists for this theorem; no Lean verification is claimed.",
+    "empirical_checks": "No separate empirical check is stated in section 3.59. The paper presents it as the mechanism of the section 3.54-3.55 hysteresis measurements; those values are context only.",
+    "human_refereed": false
+   },
+   "paper_location": "Part I, section 3.59 (Figure 68)",
+   "notes": "Not human-refereed. Not Lean-verified. Hand proof in paper section 3.59 (Figure 68). Two-channel gradient flow with the stated product coupling; a claim about the flow, not about every optimiser or noise process.",
+   "figure": {
+    "caption": "Figure 68. The zero context channel is invariant. Schematic of the stated result; not measured data.",
+    "alt_text": "Figure 68. The zero context channel is invariant. gradient in u_c is 0 at u_c = 0.",
+    "provenance_type": "deterministic-svg",
+    "svg": "<svg viewBox=\"0 0 340 200\" width=\"340\" role=\"img\" aria-label=\"Figure 68\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"Georgia,serif\" font-size=\"11\" fill=\"currentColor\"><text x=\"170\" y=\"18\" text-anchor=\"middle\" font-size=\"12\">Figure 68 — Theorem 3.59</text><line x1=\"45\" y1=\"150\" x2=\"310\" y2=\"150\" stroke=\"currentColor\"/><line x1=\"45\" y1=\"35\" x2=\"45\" y2=\"150\" stroke=\"currentColor\"/><polyline points=\"55,45 110,80 170,112 230,133 300,145\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"105\" y=\"166\" text-anchor=\"middle\" font-size=\"10\">relay forms</text><text x=\"245\" y=\"166\" text-anchor=\"middle\" font-size=\"10\">u_c = 0 trap</text><text x=\"170\" y=\"188\" text-anchor=\"middle\" font-size=\"11\">gradient in u_c is 0 at u_c = 0</text></g></svg>",
+    "verified_by": "Muse (statement and proof transcribed from paper snapshot section 3.59; deterministic SVG; short labels, checked for legibility and no clipping)"
+   }
+  },
+  {
+   "id": "RL-064",
+   "paper_ref": "Theorem 3.60",
+   "title": "Depth-3 Skip-Connection Context-Rescue Bound",
+   "statement": "Projecting h_L1 at query onto V_z erases c; with no fresh attention to pos(c), accuracy caps at 1/p for fixed z. At depth ≥ 3, a Layer-2 head attending to unablated pos(c) with value map into V_z-perp reconstructs u_z + u_c exactly via residual additivity, restoring the parallel relay for Layer 3.",
+   "statement_plain": "Erase the context and guesswork caps accuracy at 1/p; a third layer that can look back at the untouched context token restores both channels exactly. Not human-refereed.",
+   "proof_summary": "After projection the output is constant in c, giving the 1/p cap for fixed z. The orthogonal decomposition of the rescued state recovers both channels, u_z + u_c, by residual additivity.",
+   "verification": {
+    "hand_proof_in_paper": true,
+    "lean_bundle": "none",
+    "lean_details": "No Lean formalisation exists for this theorem; no Lean verification is claimed.",
+    "empirical_checks": "No separate empirical check is stated in section 3.60. The paper cites L2 0.193 vs L3 0.827 as the explained observation; context only, not part of the proof.",
+    "human_refereed": false
+   },
+   "paper_location": "Part I, section 3.60 (Figure 69)",
+   "notes": "Not human-refereed. Not Lean-verified. Hand proof in paper section 3.60 (Figure 69). Near-duplicate family: see RL-080 (Theorem 3.76, same rescue bound restated) and RL-088 (Theorem 3.84, quantitative reconstruction-error version). This record is the original depth-3 statement; the three are cross-referenced, not merged.",
+   "figure": {
+    "caption": "Figure 69. Fresh attention rescues the context. Schematic of the stated result; not measured data.",
+    "alt_text": "Figure 69. Fresh attention rescues the context. u_z + u_c recovered exactly.",
+    "provenance_type": "deterministic-svg",
+    "svg": "<svg viewBox=\"0 0 340 200\" width=\"340\" role=\"img\" aria-label=\"Figure 69\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"Georgia,serif\" font-size=\"11\" fill=\"currentColor\"><text x=\"170\" y=\"18\" text-anchor=\"middle\" font-size=\"12\">Figure 69 — Theorem 3.60</text><line x1=\"45\" y1=\"150\" x2=\"310\" y2=\"150\" stroke=\"currentColor\"/><polyline points=\"55,135 140,135 140,95 225,95 225,55 300,55\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"105\" y=\"166\" text-anchor=\"middle\" font-size=\"10\">depth 2: cap 1/p</text><text x=\"245\" y=\"166\" text-anchor=\"middle\" font-size=\"10\">depth ≥ 3: rescued</text><text x=\"170\" y=\"188\" text-anchor=\"middle\" font-size=\"11\">u_z + u_c recovered exactly</text></g></svg>",
+    "verified_by": "Muse (statement and proof transcribed from paper snapshot section 3.60; deterministic SVG; short labels, checked for legibility and no clipping)"
+   }
+  },
+  {
+   "id": "RL-065",
+   "paper_ref": "Theorem 3.61",
+   "title": "Exact 2m-Dimensional Fourier Plane Rank Law",
+   "statement": "For frequency set K of size m, centered character embedding Phi_K has Gram (p/2)A²I_{2m} under equal amplitudes, hence exact rank 2m (12 for m = 6, since 2 × 6 = 12), effective rank at most 2m with equality iff equal power, and positive nearest-neighbour margin 2A sum sin²(pi k/p).",
+   "statement_plain": "Each frequency contributes exactly one two-dimensional plane; six frequencies need exactly twelve dimensions, no more and no less. Not human-refereed.",
+   "proof_summary": "Character orthogonality makes distinct Fourier planes orthogonal and each plane isotropic, so the Gram matrix is a scalar multiple of I_{2m} under equal amplitudes.",
+   "verification": {
+    "hand_proof_in_paper": true,
+    "lean_bundle": "none",
+    "lean_details": "No Lean formalisation exists for this theorem; no Lean verification is claimed.",
+    "empirical_checks": "No separate empirical check is stated in section 3.61. The paper presents it as proving the section 3.47 six-plane geometry; that observation is context only.",
+    "human_refereed": false
+   },
+   "paper_location": "Part I, section 3.61 (Figure 70)",
+   "notes": "Not human-refereed. Not Lean-verified. Hand proof in paper section 3.61 (Figure 70). Equal amplitudes for the stated Gram form; distinct non-aliased frequencies over a full period, as qualified in the supporting script. Compare RL-075 (Theorem 3.71) for the prime-invariance form.",
+   "figure": {
+    "caption": "Figure 70. Each frequency is one 2D plane. Schematic of the stated result; not measured data.",
+    "alt_text": "Figure 70. Each frequency is one 2D plane. m = 6 gives rank 12.",
+    "provenance_type": "deterministic-svg",
+    "svg": "<svg viewBox=\"0 0 340 200\" width=\"340\" role=\"img\" aria-label=\"Figure 70\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"Georgia,serif\" font-size=\"11\" fill=\"currentColor\"><text x=\"170\" y=\"18\" text-anchor=\"middle\" font-size=\"12\">Figure 70 — Theorem 3.61</text><line x1=\"40\" y1=\"150\" x2=\"310\" y2=\"150\" stroke=\"currentColor\"/><rect x=\"70\" y=\"95\" width=\"70\" height=\"55\" fill=\"none\" stroke=\"currentColor\"/><rect x=\"200\" y=\"55\" width=\"70\" height=\"95\" fill=\"none\" stroke=\"currentColor\"/><text x=\"105\" y=\"166\" text-anchor=\"middle\" font-size=\"10\">m planes</text><text x=\"235\" y=\"166\" text-anchor=\"middle\" font-size=\"10\">rank 2 × m</text><text x=\"170\" y=\"188\" text-anchor=\"middle\" font-size=\"11\">m = 6 gives rank 12</text></g></svg>",
+    "verified_by": "Muse (statement and proof transcribed from paper snapshot section 3.61; deterministic SVG; short labels, checked for legibility and no clipping)"
+   }
+  },
+  {
+   "id": "RL-066",
+   "paper_ref": "Theorem 3.62",
+   "title": "Exact DAS Collapse-Before-c-Expulsion Inequality",
+   "statement": "Rotating the causal subspace by principal angle theta at fixed ||u_c|| drives DAS transfer as cos²(theta) to zero while linear probe_c remains invariant (scale-invariant decodability) until ||u_c|| itself vanishes. Hence causal collapse strictly precedes c-expulsion.",
+   "statement_plain": "Causal transfer can collapse to zero by rotation alone while the context is still perfectly readable; expulsion comes later, if at all. Not human-refereed.",
+   "proof_summary": "DAS overlap is the squared principal cosine, cos²(theta). Probe existence depends only on the nonzero u_c direction, unchanged by rotation of the readout basis at fixed ||u_c||.",
+   "verification": {
+    "hand_proof_in_paper": true,
+    "lean_bundle": "none",
+    "lean_details": "No Lean formalisation exists for this theorem; no Lean verification is claimed.",
+    "empirical_checks": "No separate empirical check is stated in section 3.62. The paper cites alpha = 0.25 with DAS16 0.121 and probe_c 0.949 as the explained observation; context only.",
+    "human_refereed": false
+   },
+   "paper_location": "Part I, section 3.62 (Figure 71)",
+   "notes": "Not human-refereed. Not Lean-verified. Hand proof in paper section 3.62 (Figure 71). Fixed ||u_c|| rotation; decodability is claimed invariant only until ||u_c|| itself vanishes. See also RL-082 (Theorem 3.78) for the graded-alpha monotonicity form.",
+   "figure": {
+    "caption": "Figure 71. Rotation kills transfer, not readability. Schematic of the stated result; not measured data.",
+    "alt_text": "Figure 71. Rotation kills transfer, not readability. collapse before expulsion.",
+    "provenance_type": "deterministic-svg",
+    "svg": "<svg viewBox=\"0 0 340 200\" width=\"340\" role=\"img\" aria-label=\"Figure 71\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"Georgia,serif\" font-size=\"11\" fill=\"currentColor\"><text x=\"170\" y=\"18\" text-anchor=\"middle\" font-size=\"12\">Figure 71 — Theorem 3.62</text><line x1=\"45\" y1=\"150\" x2=\"310\" y2=\"150\" stroke=\"currentColor\"/><line x1=\"45\" y1=\"35\" x2=\"45\" y2=\"150\" stroke=\"currentColor\"/><polyline points=\"55,45 110,80 170,112 230,133 300,145\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"105\" y=\"166\" text-anchor=\"middle\" font-size=\"10\">DAS: cos²(theta)</text><text x=\"245\" y=\"166\" text-anchor=\"middle\" font-size=\"10\">probe_c: unchanged</text><text x=\"170\" y=\"188\" text-anchor=\"middle\" font-size=\"11\">collapse before expulsion</text></g></svg>",
+    "verified_by": "Muse (statement and proof transcribed from paper snapshot section 3.62; deterministic SVG; short labels, checked for legibility and no clipping)"
+   }
+  },
+  {
+   "id": "RL-067",
+   "paper_ref": "Theorem 3.63",
+   "title": "Non-Monotone Accuracy Valley Under Multi-Objective Basin Competition",
+   "statement": "Along any C1 path between two zero-primary-loss basins separated by a ridge with elevated L_y, intermediate alpha balancing grad L_y + alpha grad L_z = 0 stalls on the ridge, giving strictly worse primary accuracy than either endpoint basin. Hence accuracy in alpha is non-monotone with an intermediate valley.",
+   "statement_plain": "Half-hearted supervision can be worse than none or full: the balanced point stalls on the ridge between two good basins. Not human-refereed.",
+   "proof_summary": "Endpoints attain L_y = 0; the ridge point has L_y > 0 by the barrier hypothesis and is stationary for the balanced alpha, so intermediate alpha is strictly worse than either endpoint.",
+   "verification": {
+    "hand_proof_in_paper": true,
+    "lean_bundle": "none",
+    "lean_details": "No Lean formalisation exists for this theorem; no Lean verification is claimed.",
+    "empirical_checks": "No separate empirical check is stated in section 3.63. The paper cites alpha 0 / 0.25 / 1 accuracies 1.000 / 0.705 / 0.998 as the explained observation; context only.",
+    "human_refereed": false
+   },
+   "paper_location": "Part I, section 3.63 (Figure 72)",
+   "notes": "Not human-refereed. Not Lean-verified. Hand proof in paper section 3.63 (Figure 72). Conditional on the stated ridge/barrier hypothesis between the two basins; not a claim that every multi-objective path has a valley.",
+   "figure": {
+    "caption": "Figure 72. Balanced supervision stalls on the ridge. Schematic of the stated result; not measured data.",
+    "alt_text": "Figure 72. Balanced supervision stalls on the ridge. intermediate alpha: valley.",
+    "provenance_type": "deterministic-svg",
+    "svg": "<svg viewBox=\"0 0 340 200\" width=\"340\" role=\"img\" aria-label=\"Figure 72\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"Georgia,serif\" font-size=\"11\" fill=\"currentColor\"><text x=\"170\" y=\"18\" text-anchor=\"middle\" font-size=\"12\">Figure 72 — Theorem 3.63</text><line x1=\"45\" y1=\"150\" x2=\"310\" y2=\"150\" stroke=\"currentColor\"/><line x1=\"45\" y1=\"35\" x2=\"45\" y2=\"150\" stroke=\"currentColor\"/><polyline points=\"55,50 120,105 175,140 235,105 300,50\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"95\" y=\"166\" text-anchor=\"middle\" font-size=\"10\">alpha = 0: good</text><text x=\"250\" y=\"166\" text-anchor=\"middle\" font-size=\"10\">alpha = 1: good</text><text x=\"170\" y=\"188\" text-anchor=\"middle\" font-size=\"11\">intermediate alpha: valley</text></g></svg>",
+    "verified_by": "Muse (statement and proof transcribed from paper snapshot section 3.63; deterministic SVG; short labels, checked for legibility and no clipping)"
+   }
+  },
+  {
+   "id": "RL-068",
+   "paper_ref": "Theorem 3.64",
+   "title": "Composed-Sum Non-Identifiability and Cross-Context Zero-Transfer Law",
+   "statement": "A representation encoding only y = z + c cannot identify z across contexts: each sum fibre contains p pairs (z,c), and swapping in a donor with different c changes y deterministically, so cross-c z-transfer is exactly zero for sum-only codes while same-c transfer is perfect.",
+   "statement_plain": "If all you keep is the sum, you cannot tell which part was the answer; change the context and transfer of z fails completely. Not human-refereed.",
+   "proof_summary": "The map (z,c) to z + c is p-to-1; any function of y alone is constant on fibres, hence cannot recover z when c varies.",
+   "verification": {
+    "hand_proof_in_paper": true,
+    "lean_bundle": "none",
+    "lean_details": "No Lean formalisation exists for this theorem; no Lean verification is claimed.",
+    "empirical_checks": "No separate empirical check is stated in section 3.64. The paper presents it as proving the section 3.43-3.44 sum manifold and zero cross-c transfer; those measurements are context only.",
+    "human_refereed": false
+   },
+   "paper_location": "Part I, section 3.64 (Figure 73)",
+   "notes": "Not human-refereed. Not Lean-verified. Hand proof in paper section 3.64 (Figure 73). Near-duplicate: see RL-079 (Theorem 3.75), which restates the sum-fibre fact with given-c uniqueness. This record is the non-identifiability and zero-transfer form; a context side-channel breaks the hypothesis. Cross-referenced, not merged.",
+   "figure": {
+    "caption": "Figure 73. The sum alone cannot identify z. Schematic of the stated result; not measured data.",
+    "alt_text": "Figure 73. The sum alone cannot identify z. cross-c transfer = 0.",
+    "provenance_type": "deterministic-svg",
+    "svg": "<svg viewBox=\"0 0 340 200\" width=\"340\" role=\"img\" aria-label=\"Figure 73\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"Georgia,serif\" font-size=\"11\" fill=\"currentColor\"><text x=\"170\" y=\"18\" text-anchor=\"middle\" font-size=\"12\">Figure 73 — Theorem 3.64</text><rect x=\"35\" y=\"60\" width=\"125\" height=\"70\" fill=\"none\" stroke=\"currentColor\"/><rect x=\"180\" y=\"60\" width=\"125\" height=\"70\" fill=\"none\" stroke=\"currentColor\"/><text x=\"97\" y=\"99\" text-anchor=\"middle\" font-size=\"10\">p pairs (z,c)</text><text x=\"242\" y=\"99\" text-anchor=\"middle\" font-size=\"10\">one sum y</text><text x=\"170\" y=\"188\" text-anchor=\"middle\" font-size=\"11\">cross-c transfer = 0</text></g></svg>",
+    "verified_by": "Muse (statement and proof transcribed from paper snapshot section 3.64; deterministic SVG; short labels, checked for legibility and no clipping)"
+   }
+  },
+  {
+   "id": "RL-069",
+   "paper_ref": "Theorem 3.65",
+   "title": "Exact Parseval Transfer Identity for Strided Diagonal-Shift Averaging",
+   "statement": "Strided diagonal-shift averaging multiplies each Fourier mode by its Dirichlet transfer factor; Parseval gives exact variance transfer mode-by-mode, DC mode preserved exactly (factor 1), and total attenuation is conserved as sum of squared transfer factors.",
+   "statement_plain": "Averaging over shifted copies scales each frequency by an exact known factor; the constant part passes through untouched. Not human-refereed.",
+   "proof_summary": "Averaging is convolution, diagonalised by characters; the unitary DFT preserves norms (Parseval), yielding the pointwise mode-by-mode identity.",
+   "verification": {
+    "hand_proof_in_paper": true,
+    "lean_bundle": "none",
+    "lean_details": "No Lean formalisation exists for this theorem; no Lean verification is claimed.",
+    "empirical_checks": "No separate empirical check is stated in section 3.65; the identity is proved, not measured, in this section.",
+    "human_refereed": false
+   },
+   "paper_location": "Part I, section 3.65 (Figure 74)",
+   "notes": "Not human-refereed. Not Lean-verified. Hand proof in paper section 3.65 (Figure 74). Near-duplicate of RL-025 (Theorem 3.17), which gives the detailed Parseval variance identity with closed forms for D_2 and D_3 and measured checks. Theorem 3.65 restates the strided diagonal-shift identity with DC preservation; no new closed forms are claimed here. Cross-referenced, not merged.",
+   "figure": {
+    "caption": "Figure 74. Each mode scales by its transfer factor. Schematic of the stated result; not measured data.",
+    "alt_text": "Figure 74. Each mode scales by its transfer factor. variance transfer is exact.",
+    "provenance_type": "deterministic-svg",
+    "svg": "<svg viewBox=\"0 0 340 200\" width=\"340\" role=\"img\" aria-label=\"Figure 74\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"Georgia,serif\" font-size=\"11\" fill=\"currentColor\"><text x=\"170\" y=\"18\" text-anchor=\"middle\" font-size=\"12\">Figure 74 — Theorem 3.65</text><rect x=\"35\" y=\"60\" width=\"125\" height=\"70\" fill=\"none\" stroke=\"currentColor\"/><rect x=\"180\" y=\"60\" width=\"125\" height=\"70\" fill=\"none\" stroke=\"currentColor\"/><text x=\"97\" y=\"99\" text-anchor=\"middle\" font-size=\"10\">DC mode: factor 1</text><text x=\"242\" y=\"99\" text-anchor=\"middle\" font-size=\"10\">other modes scaled</text><text x=\"170\" y=\"188\" text-anchor=\"middle\" font-size=\"11\">variance transfer is exact</text></g></svg>",
+    "verified_by": "Muse (statement and proof transcribed from paper snapshot section 3.65; deterministic SVG; short labels, checked for legibility and no clipping)"
+   }
+  },
+  {
+   "id": "RL-070",
+   "paper_ref": "Theorem 3.66",
+   "title": "Residual Accumulation Valley Inequality",
+   "statement": "For residual stream h_L = A_L s_hat + R_L with R_L orthogonal to signal, ||h_L||² = A_L² + ||R_L||² exactly. If endpoints have R = 0 (purity 1) and interior ||R|| ≥ R_min > 0 with signal dipping to A_min, purity rho = A²/(A² + ||R||²) ≤ A_min²/(A_min² + R_min²) < 1: strict interior valley. Residual growth bounded by triangle inequality.",
+   "statement_plain": "Clean endpoints do not guarantee a clean middle: accumulated orthogonal residue forces a strict purity valley in between. Not human-refereed.",
+   "proof_summary": "Telescoping the residual stream, Pythagoras for the orthogonal split, and monotonicity of purity in ||R|| give the bound; residual growth is bounded by the triangle inequality.",
+   "verification": {
+    "hand_proof_in_paper": true,
+    "lean_bundle": "none",
+    "lean_details": "No Lean formalisation exists for this theorem; no Lean verification is claimed.",
+    "empirical_checks": "No separate empirical check is stated in section 3.66; the inequality is proved under the stated orthogonality hypothesis.",
+    "human_refereed": false
+   },
+   "paper_location": "Part I, section 3.66 (Figure 75)",
+   "notes": "Not human-refereed. Not Lean-verified. Hand proof in paper section 3.66 (Figure 75). Orthogonal decomposition only; correlated increments that cancel are outside the stated bound.",
+   "figure": {
+    "caption": "Figure 75. Orthogonal residue forces a valley. Schematic of the stated result; not measured data.",
+    "alt_text": "Figure 75. Orthogonal residue forces a valley. interior purity < 1.",
+    "provenance_type": "deterministic-svg",
+    "svg": "<svg viewBox=\"0 0 340 200\" width=\"340\" role=\"img\" aria-label=\"Figure 75\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"Georgia,serif\" font-size=\"11\" fill=\"currentColor\"><text x=\"170\" y=\"18\" text-anchor=\"middle\" font-size=\"12\">Figure 75 — Theorem 3.66</text><line x1=\"45\" y1=\"150\" x2=\"310\" y2=\"150\" stroke=\"currentColor\"/><line x1=\"45\" y1=\"35\" x2=\"45\" y2=\"150\" stroke=\"currentColor\"/><polyline points=\"55,50 120,105 175,140 235,105 300,50\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"95\" y=\"166\" text-anchor=\"middle\" font-size=\"10\">endpoints: purity 1</text><text x=\"250\" y=\"166\" text-anchor=\"middle\" font-size=\"10\">endpoints: purity 1</text><text x=\"170\" y=\"188\" text-anchor=\"middle\" font-size=\"11\">interior purity &lt; 1</text></g></svg>",
+    "verified_by": "Muse (statement and proof transcribed from paper snapshot section 3.66; deterministic SVG; short labels, checked for legibility and no clipping)"
+   }
+  },
+  {
+   "id": "RL-071",
+   "paper_ref": "Theorem 3.67",
+   "title": "Arity-k Bottleneck Contraction Under Symmetric Compositional Folding",
+   "statement": "With fixed total energy budget diluted symmetrically across k compositional slots, active Fourier modes above threshold tau number at most floor(B/(k tau)); hence rank bound r*(k) = 2|A_k| is monotone non-increasing in arity k.",
+   "statement_plain": "Spread a fixed energy budget over more slots and fewer modes can stay above threshold, so the rank bound can only shrink as arity grows. Not human-refereed.",
+   "proof_summary": "Summing threshold energies over active modes bounds their count by floor(B/(k tau)); floors preserve monotonicity in k; the factor 2 is from Theorem 3.61 (RL-065).",
+   "verification": {
+    "hand_proof_in_paper": true,
+    "lean_bundle": "none",
+    "lean_details": "No Lean formalisation exists for this theorem; no Lean verification is claimed.",
+    "empirical_checks": "No separate empirical check is stated in section 3.67. The paper cites arity 3 to 4 contraction r* 12 to 8 as the explained observation; context only.",
+    "human_refereed": false
+   },
+   "paper_location": "Part I, section 3.67 (Figure 76)",
+   "notes": "Not human-refereed. Not Lean-verified. Hand proof in paper section 3.67 (Figure 76). Symmetric dilution of a fixed budget and a fixed threshold tau; the bound is on modes above threshold, not a claim about every optimiser.",
+   "figure": {
+    "caption": "Figure 76. More slots, fewer surviving modes. Schematic of the stated result; not measured data.",
+    "alt_text": "Figure 76. More slots, fewer surviving modes. r*(k) non-increasing in k.",
+    "provenance_type": "deterministic-svg",
+    "svg": "<svg viewBox=\"0 0 340 200\" width=\"340\" role=\"img\" aria-label=\"Figure 76\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"Georgia,serif\" font-size=\"11\" fill=\"currentColor\"><text x=\"170\" y=\"18\" text-anchor=\"middle\" font-size=\"12\">Figure 76 — Theorem 3.67</text><line x1=\"45\" y1=\"150\" x2=\"310\" y2=\"150\" stroke=\"currentColor\"/><line x1=\"45\" y1=\"35\" x2=\"45\" y2=\"150\" stroke=\"currentColor\"/><polyline points=\"55,45 110,80 170,112 230,133 300,145\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"105\" y=\"166\" text-anchor=\"middle\" font-size=\"10\">arity k</text><text x=\"245\" y=\"166\" text-anchor=\"middle\" font-size=\"10\">arity k + 1</text><text x=\"170\" y=\"188\" text-anchor=\"middle\" font-size=\"11\">r*(k) non-increasing in k</text></g></svg>",
+    "verified_by": "Muse (statement and proof transcribed from paper snapshot section 3.67; deterministic SVG; short labels, checked for legibility and no clipping)"
+   }
+  },
+  {
+   "id": "RL-072",
+   "paper_ref": "Theorem 3.68",
+   "title": "Orthogonal Causal-Decodability Double-Dissociation Bound",
+   "statement": "Let R^d = V_causal + V_dark orthogonal, readout W_y with W_y P_dark = 0, and probe W_z supported on V_dark decoding z exactly. Then every dark perturbation or dark-component swap leaves task logits exactly invariant, while z remains fully linearly decodable: decodability does not imply causal use.",
+   "statement_plain": "A subspace can carry a perfectly readable copy of z and still have exactly zero effect on the answer. Not human-refereed.",
+   "proof_summary": "For delta in V_dark, f(h + delta) − f(h) = W_y delta = W_y P_dark delta = 0; the probe acts independently on V_dark, so decodability and causal effect separate exactly.",
+   "verification": {
+    "hand_proof_in_paper": true,
+    "lean_bundle": "none",
+    "lean_details": "No Lean formalisation exists for this theorem; no Lean verification is claimed.",
+    "empirical_checks": "No separate empirical check is stated in section 3.68. The measured dissociation values are on RL-048; they are context only for this abstract bound, not part of its proof.",
+    "human_refereed": false
+   },
+   "paper_location": "Part I, section 3.68 (Figure 77)",
+   "notes": "Not human-refereed. Not Lean-verified. Hand proof in paper section 3.68 (Figure 77). Abstract form of RL-048 (Theorem 3.46), where the 12D causal / 116D dark decomposition and measured probe and interchange values are recorded. Theorem 3.68 states the exact invariance bound under W_y P_dark = 0. Cross-referenced, not merged.",
+   "figure": {
+    "caption": "Figure 77. Readable does not mean used. Schematic of the stated result; not measured data.",
+    "alt_text": "Figure 77. Readable does not mean used. dark swap: logits unchanged.",
+    "provenance_type": "deterministic-svg",
+    "svg": "<svg viewBox=\"0 0 340 200\" width=\"340\" role=\"img\" aria-label=\"Figure 77\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"Georgia,serif\" font-size=\"11\" fill=\"currentColor\"><text x=\"170\" y=\"18\" text-anchor=\"middle\" font-size=\"12\">Figure 77 — Theorem 3.68</text><rect x=\"35\" y=\"60\" width=\"125\" height=\"70\" fill=\"none\" stroke=\"currentColor\"/><rect x=\"180\" y=\"60\" width=\"125\" height=\"70\" fill=\"none\" stroke=\"currentColor\"/><text x=\"97\" y=\"99\" text-anchor=\"middle\" font-size=\"10\">V_causal: drives y</text><text x=\"242\" y=\"99\" text-anchor=\"middle\" font-size=\"10\">V_dark: decodes z</text><text x=\"170\" y=\"188\" text-anchor=\"middle\" font-size=\"11\">dark swap: logits unchanged</text></g></svg>",
+    "verified_by": "Muse (statement and proof transcribed from paper snapshot section 3.68; deterministic SVG; short labels, checked for legibility and no clipping)"
+   }
+  },
+  {
+   "id": "RL-073",
+   "paper_ref": "Theorem 3.69",
+   "title": "Minimal Depth-2 Serial Composition for Non-Commutative Modular Polynomials",
+   "statement": "Target (a²b + c) mod p is degree-3 multiplicative; a single additive layer with tokenwise embeddings cannot represent the a²b interaction without bilinear composition or width blow-up, while depth-2 serial relay (form z = a²b at layer 1, add c at layer 2) represents it exactly.",
+   "statement_plain": "One additive layer cannot make the a²b interaction; two serial steps, form z then add c, do it exactly. Not human-refereed.",
+   "proof_summary": "Additive separable functions have zero mixed finite differences, whereas a²b has nonzero mixed differences for a, b nonzero and distinct; two-stage composition computes z then z + c exactly.",
+   "verification": {
+    "hand_proof_in_paper": true,
+    "lean_bundle": "none",
+    "lean_details": "No Lean formalisation exists for this theorem; no Lean verification is claimed.",
+    "empirical_checks": "No separate empirical check is stated in section 3.69. The paper cites L1 0.751 vs L2 1.000 as the explained observation; context only.",
+    "human_refereed": false
+   },
+   "paper_location": "Part I, section 3.69 (Figure 78)",
+   "notes": "Not human-refereed. Not Lean-verified. Hand proof in paper section 3.69 (Figure 78). Tokenwise additive single layer without bilinear composition or width blow-up; see RL-081 (Theorem 3.77) for the depth-1 obstruction form.",
+   "figure": {
+    "caption": "Figure 78. Serial composition beats one additive layer. Schematic of the stated result; not measured data.",
+    "alt_text": "Figure 78. Serial composition beats one additive layer. depth 2 represents it exactly.",
+    "provenance_type": "deterministic-svg",
+    "svg": "<svg viewBox=\"0 0 340 200\" width=\"340\" role=\"img\" aria-label=\"Figure 78\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"Georgia,serif\" font-size=\"11\" fill=\"currentColor\"><text x=\"170\" y=\"18\" text-anchor=\"middle\" font-size=\"12\">Figure 78 — Theorem 3.69</text><line x1=\"45\" y1=\"150\" x2=\"310\" y2=\"150\" stroke=\"currentColor\"/><polyline points=\"55,135 140,135 140,95 225,95 225,55 300,55\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"105\" y=\"166\" text-anchor=\"middle\" font-size=\"10\">layer 1: z = a²b</text><text x=\"245\" y=\"166\" text-anchor=\"middle\" font-size=\"10\">layer 2: z + c</text><text x=\"170\" y=\"188\" text-anchor=\"middle\" font-size=\"11\">depth 2 represents it exactly</text></g></svg>",
+    "verified_by": "Muse (statement and proof transcribed from paper snapshot section 3.69; deterministic SVG; short labels, checked for legibility and no clipping)"
+   }
+  },
+  {
+   "id": "RL-074",
+   "paper_ref": "Theorem 3.70",
+   "title": "Attention-Tied Task-Frequency Interference Onset Bound",
+   "statement": "With tied embeddings, gradient on shared E is grad L1 + grad L2 + wd E; auxiliary gradient projecting positively onto hijacking subspace scales effective coupling by 1 + c_tie, so critical weight decay satisfies wd_crit_tied ≤ wd_crit_untied/(1 + c_tie) < wd_crit_untied.",
+   "statement_plain": "Tying the embeddings lets the auxiliary task push on the same matrix, so interference starts at strictly lower weight decay. Not human-refereed.",
+   "proof_summary": "The chain rule gives the gradient sum on shared E; projecting stationarity onto the hijack subspace, the extra auxiliary term crosses the hijack condition at strictly smaller wd.",
+   "verification": {
+    "hand_proof_in_paper": true,
+    "lean_bundle": "none",
+    "lean_details": "No Lean formalisation exists for this theorem; no Lean verification is claimed.",
+    "empirical_checks": "No separate empirical check is stated in section 3.70. The paper cites onset wd = 1.0 tied versus higher untied as the explained observation; context only.",
+    "human_refereed": false
+   },
+   "paper_location": "Part I, section 3.70 (Figure 79)",
+   "notes": "Not human-refereed. Not Lean-verified. Hand proof in paper section 3.70 (Figure 79). Requires the stated positive projection of the auxiliary gradient onto the hijacking subspace (c_tie > 0 in effect); notation is as compressed in the paper section.",
+   "figure": {
+    "caption": "Figure 79. Tying lowers the interference onset. Schematic of the stated result; not measured data.",
+    "alt_text": "Figure 79. Tying lowers the interference onset. wd_crit tied < wd_crit untied.",
+    "provenance_type": "deterministic-svg",
+    "svg": "<svg viewBox=\"0 0 340 200\" width=\"340\" role=\"img\" aria-label=\"Figure 79\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"Georgia,serif\" font-size=\"11\" fill=\"currentColor\"><text x=\"170\" y=\"18\" text-anchor=\"middle\" font-size=\"12\">Figure 79 — Theorem 3.70</text><line x1=\"45\" y1=\"150\" x2=\"310\" y2=\"150\" stroke=\"currentColor\"/><line x1=\"45\" y1=\"35\" x2=\"45\" y2=\"150\" stroke=\"currentColor\"/><polyline points=\"55,45 110,80 170,112 230,133 300,145\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"105\" y=\"166\" text-anchor=\"middle\" font-size=\"10\">tied: earlier onset</text><text x=\"245\" y=\"166\" text-anchor=\"middle\" font-size=\"10\">untied: later onset</text><text x=\"170\" y=\"188\" text-anchor=\"middle\" font-size=\"11\">wd_crit tied &lt; wd_crit untied</text></g></svg>",
+    "verified_by": "Muse (statement and proof transcribed from paper snapshot section 3.70; deterministic SVG; short labels, checked for legibility and no clipping)"
+   }
+  },
+  {
+   "id": "RL-075",
+   "paper_ref": "Theorem 3.71",
+   "title": "Prime-Invariance of Minimal Character-Plane Representation",
+   "statement": "For m planes and any odd prime p ≥ 2m + 1, character embedding Phi_{p,K} has Gram (p/2)I_{2m}, exact rank and effective rank 2m independent of p, K and head partitioning, with strictly positive unique-argmax margin 2 sum sin²(pi k(y−y')/p) > 0 for y' ≠ y.",
+   "statement_plain": "The minimal representation needs exactly two dimensions per frequency whatever the prime, as long as the prime is large enough to fit the planes. Not human-refereed.",
+   "proof_summary": "Character orthogonality gives the Gram form; the cosine difference identity gives the margin, strictly positive since k(y−y') is not divisible by p for y' ≠ y.",
+   "verification": {
+    "hand_proof_in_paper": true,
+    "lean_bundle": "none",
+    "lean_details": "No Lean formalisation exists for this theorem; no Lean verification is claimed.",
+    "empirical_checks": "No separate empirical check is stated in section 3.71. The paper cites r* = 12 across p = 13/23/31 and heads 2/4/8 as the explained observation; context only.",
+    "human_refereed": false
+   },
+   "paper_location": "Part I, section 3.71 (Figure 80)",
+   "notes": "Not human-refereed. Not Lean-verified. Hand proof in paper section 3.71 (Figure 80). Gram normalisation as stated here (compare RL-065, Theorem 3.61, where equal amplitude A gives (p/2)A²I_{2m}); requires p ≥ 2m + 1.",
+   "figure": {
+    "caption": "Figure 80. Rank does not depend on the prime. Schematic of the stated result; not measured data.",
+    "alt_text": "Figure 80. Rank does not depend on the prime. rank = 2 × m for m = 6.",
+    "provenance_type": "deterministic-svg",
+    "svg": "<svg viewBox=\"0 0 340 200\" width=\"340\" role=\"img\" aria-label=\"Figure 80\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"Georgia,serif\" font-size=\"11\" fill=\"currentColor\"><text x=\"170\" y=\"18\" text-anchor=\"middle\" font-size=\"12\">Figure 80 — Theorem 3.71</text><line x1=\"40\" y1=\"150\" x2=\"310\" y2=\"150\" stroke=\"currentColor\"/><rect x=\"70\" y=\"60\" width=\"70\" height=\"90\" fill=\"none\" stroke=\"currentColor\"/><rect x=\"200\" y=\"60\" width=\"70\" height=\"90\" fill=\"none\" stroke=\"currentColor\"/><text x=\"105\" y=\"166\" text-anchor=\"middle\" font-size=\"10\">p = 13: rank 12</text><text x=\"235\" y=\"166\" text-anchor=\"middle\" font-size=\"10\">p = 31: rank 12</text><text x=\"170\" y=\"188\" text-anchor=\"middle\" font-size=\"11\">rank = 2 × m for m = 6</text></g></svg>",
+    "verified_by": "Muse (statement and proof transcribed from paper snapshot section 3.71; deterministic SVG; short labels, checked for legibility and no clipping)"
+   }
+  },
+  {
+   "id": "RL-076",
+   "paper_ref": "Theorem 3.72",
+   "title": "Exact Cross-Domain Non-Modular Boundary of Task-Frequency Interference",
+   "statement": "With orthogonal coarse/fine subspaces and separable losses, joint objective splits J1(W1) + J_solo(W2), cross-gradient and cross-Hessian zero, fine minimiser identical to solo at every wd > 0 and supported on V_fine: exact zero TFI.",
+   "statement_plain": "When the two tasks live in perpendicular subspaces with separable losses, interference is exactly zero, not merely small. Not human-refereed.",
+   "proof_summary": "The objective splits additively, so cross-gradient and cross-Hessian vanish; Pythagoras norm decomposition forces W2 P_coarse = 0 at the optimum for wd > 0.",
+   "verification": {
+    "hand_proof_in_paper": true,
+    "lean_bundle": "none",
+    "lean_details": "No Lean formalisation exists for this theorem; no Lean verification is claimed.",
+    "empirical_checks": "No separate empirical check is stated in section 3.72. The paper presents it as proving the section 3.45 null; that measurement is context only.",
+    "human_refereed": false
+   },
+   "paper_location": "Part I, section 3.72 (Figure 81)",
+   "notes": "Not human-refereed. Not Lean-verified. Hand proof in paper section 3.72 (Figure 81). Orthogonal subspaces and separable losses are essential hypotheses; coupled or non-orthogonal settings are outside the claim. Compare RL-062 (Theorem 3.58).",
+   "figure": {
+    "caption": "Figure 81. Separable tasks do not interfere. Schematic of the stated result; not measured data.",
+    "alt_text": "Figure 81. Separable tasks do not interfere. cross terms = 0 exactly.",
+    "provenance_type": "deterministic-svg",
+    "svg": "<svg viewBox=\"0 0 340 200\" width=\"340\" role=\"img\" aria-label=\"Figure 81\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"Georgia,serif\" font-size=\"11\" fill=\"currentColor\"><text x=\"170\" y=\"18\" text-anchor=\"middle\" font-size=\"12\">Figure 81 — Theorem 3.72</text><rect x=\"35\" y=\"60\" width=\"125\" height=\"70\" fill=\"none\" stroke=\"currentColor\"/><rect x=\"180\" y=\"60\" width=\"125\" height=\"70\" fill=\"none\" stroke=\"currentColor\"/><text x=\"97\" y=\"99\" text-anchor=\"middle\" font-size=\"10\">coarse: J1(W1)</text><text x=\"242\" y=\"99\" text-anchor=\"middle\" font-size=\"10\">fine: J_solo(W2)</text><text x=\"170\" y=\"188\" text-anchor=\"middle\" font-size=\"11\">cross terms = 0 exactly</text></g></svg>",
+    "verified_by": "Muse (statement and proof transcribed from paper snapshot section 3.72; deterministic SVG; short labels, checked for legibility and no clipping)"
+   }
+  },
+  {
+   "id": "RL-077",
+   "paper_ref": "Theorem 3.73",
+   "title": "Commutative Input-Order Symmetrization and Exact Zero Flip-Cost Identity",
+   "statement": "For commutative y = (ab + c) mod p, swap-invariant logits have exact zero flip cost and cos = 1; symmetrised average L+ strictly lowers cross-entropy by Jensen whenever antisymmetric part is not constant vector, since log-sum-exp strictly convex modulo ones.",
+   "statement_plain": "For a commutative task, averaging the two input orders costs nothing and strictly improves cross-entropy unless there was no asymmetry to remove. Not human-refereed.",
+   "proof_summary": "Argmax is unchanged under swap, giving zero flip cost; cross-entropy is strictly convex modulo span{1}, so Jensen gives the strict improvement for the symmetrised average.",
+   "verification": {
+    "hand_proof_in_paper": true,
+    "lean_bundle": "none",
+    "lean_details": "No Lean formalisation exists for this theorem; no Lean verification is claimed.",
+    "empirical_checks": "No separate empirical check is stated in section 3.73. The paper presents it as proving section 3.52; those measurements are context only.",
+    "human_refereed": false
+   },
+   "paper_location": "Part I, section 3.73 (Figure 82)",
+   "notes": "Not human-refereed. Not Lean-verified. Hand proof in paper section 3.73 (Figure 82). Commutative target only; the non-commutative obstruction is RL-061 (Theorem 3.57). Strictness requires the antisymmetric part not to be a constant vector.",
+   "figure": {
+    "caption": "Figure 82. Symmetrising a commutative task is free. Schematic of the stated result; not measured data.",
+    "alt_text": "Figure 82. Symmetrising a commutative task is free. flip cost = 0, cos = 1.",
+    "provenance_type": "deterministic-svg",
+    "svg": "<svg viewBox=\"0 0 340 200\" width=\"340\" role=\"img\" aria-label=\"Figure 82\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"Georgia,serif\" font-size=\"11\" fill=\"currentColor\"><text x=\"170\" y=\"18\" text-anchor=\"middle\" font-size=\"12\">Figure 82 — Theorem 3.73</text><rect x=\"35\" y=\"60\" width=\"125\" height=\"70\" fill=\"none\" stroke=\"currentColor\"/><rect x=\"180\" y=\"60\" width=\"125\" height=\"70\" fill=\"none\" stroke=\"currentColor\"/><text x=\"97\" y=\"99\" text-anchor=\"middle\" font-size=\"10\">order (a,b)</text><text x=\"242\" y=\"99\" text-anchor=\"middle\" font-size=\"10\">order (b,a)</text><text x=\"170\" y=\"188\" text-anchor=\"middle\" font-size=\"11\">flip cost = 0, cos = 1</text></g></svg>",
+    "verified_by": "Muse (statement and proof transcribed from paper snapshot section 3.73; deterministic SVG; short labels, checked for legibility and no clipping)"
+   }
+  },
+  {
+   "id": "RL-078",
+   "paper_ref": "Theorem 3.74",
+   "title": "General-Prime Quadratic-Residue Sign-Twin Multiplicity and Expected Wrong-QR Ceiling",
+   "statement": "For y2 = ((ab)² + c) mod p, each triple has exactly 3 sign-twins, true-class 2-way fiber count capped at 2, each wrong QR class has 4 witnesses Bin(4, 1/2), expected maximum over m = (p−3)/2 wrong classes sum_{k=0}^3 [1 − F(k)^m], = 3.4519 at p = 23 and > 2 for all p ≥ 7.",
+   "statement_plain": "Wrong quadratic-residue classes collect sign-twin witnesses by chance, and their expected maximum beats the true class cap of two. Not human-refereed.",
+   "proof_summary": "Sign flips are distinct, giving exactly 3 sign-twins; row/column solutions b' = ±a^-1 x give the witness counts; the tail-sum identity gives the expected maximum formula.",
+   "verification": {
+    "hand_proof_in_paper": true,
+    "lean_bundle": "none",
+    "lean_details": "No Lean formalisation exists for this theorem; no Lean verification is claimed.",
+    "empirical_checks": "No separate empirical check is stated in section 3.74; the value 3.4519 at p = 23 is the evaluated proved formula in the paper, not a measurement.",
+    "human_refereed": false
+   },
+   "paper_location": "Part I, section 3.74 (Figure 83)",
+   "notes": "Not human-refereed. Not Lean-verified. Hand proof in paper section 3.74 (Figure 83). F is the Bin(4, 1/2) cumulative distribution in the stated tail sum, with m = (p−3)/2 wrong classes; see RL-091 (Theorem 3.87) for the exchangeable sign-twin mean identity.",
+   "figure": {
+    "caption": "Figure 83. Chance witnesses beat the true cap. Schematic of the stated result; not measured data.",
+    "alt_text": "Figure 83. Chance witnesses beat the true cap. at p = 23, expected max > 2.",
+    "provenance_type": "deterministic-svg",
+    "svg": "<svg viewBox=\"0 0 340 200\" width=\"340\" role=\"img\" aria-label=\"Figure 83\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"Georgia,serif\" font-size=\"11\" fill=\"currentColor\"><text x=\"170\" y=\"18\" text-anchor=\"middle\" font-size=\"12\">Figure 83 — Theorem 3.74</text><line x1=\"40\" y1=\"150\" x2=\"310\" y2=\"150\" stroke=\"currentColor\"/><rect x=\"70\" y=\"95\" width=\"70\" height=\"55\" fill=\"none\" stroke=\"currentColor\"/><rect x=\"200\" y=\"55\" width=\"70\" height=\"95\" fill=\"none\" stroke=\"currentColor\"/><text x=\"105\" y=\"166\" text-anchor=\"middle\" font-size=\"10\">true cap: 2</text><text x=\"235\" y=\"166\" text-anchor=\"middle\" font-size=\"10\">wrong max: 3.4519</text><text x=\"170\" y=\"188\" text-anchor=\"middle\" font-size=\"11\">at p = 23, expected max &gt; 2</text></g></svg>",
+    "verified_by": "Muse (statement and proof transcribed from paper snapshot section 3.74; deterministic SVG; short labels, checked for legibility and no clipping)"
+   }
+  },
+  {
+   "id": "RL-079",
+   "paper_ref": "Theorem 3.75",
+   "title": "Exact Cross-Context Sum-Fibre Uniqueness and Linear-Probe Decodability Trade-Off",
+   "statement": "Sum map (z,c) to z + c mod p has fibres size p; given c, z = y − c uniquely, given y alone z non-identifiable; sum-only representation cross-c z-transfer exactly 0.",
+   "statement_plain": "Know the context and z is pinned down exactly; know only the sum and z could be anything in the fibre. Not human-refereed.",
+   "proof_summary": "There is a unique z per c by the translation bijection z = y − c; interchange decoding with a different c returns the recipient-context z, so sum-only cross-c transfer is exactly 0.",
+   "verification": {
+    "hand_proof_in_paper": true,
+    "lean_bundle": "none",
+    "lean_details": "No Lean formalisation exists for this theorem; no Lean verification is claimed.",
+    "empirical_checks": "No separate empirical check is stated in section 3.75. The paper presents it as proving the sections 3.43-3.44 trap; those measurements are context only.",
+    "human_refereed": false
+   },
+   "paper_location": "Part I, section 3.75 (Figure 84)",
+   "notes": "Not human-refereed. Not Lean-verified. Hand proof in paper section 3.75 (Figure 84). Near-duplicate of RL-068 (Theorem 3.64): same sum-fibre fact, here framed as given-c uniqueness versus given-y non-identifiability. Cross-referenced, not merged.",
+   "figure": {
+    "caption": "Figure 84. Context makes z unique. Schematic of the stated result; not measured data.",
+    "alt_text": "Figure 84. Context makes z unique. cross-c transfer = 0.",
+    "provenance_type": "deterministic-svg",
+    "svg": "<svg viewBox=\"0 0 340 200\" width=\"340\" role=\"img\" aria-label=\"Figure 84\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"Georgia,serif\" font-size=\"11\" fill=\"currentColor\"><text x=\"170\" y=\"18\" text-anchor=\"middle\" font-size=\"12\">Figure 84 — Theorem 3.75</text><rect x=\"35\" y=\"60\" width=\"125\" height=\"70\" fill=\"none\" stroke=\"currentColor\"/><rect x=\"180\" y=\"60\" width=\"125\" height=\"70\" fill=\"none\" stroke=\"currentColor\"/><text x=\"97\" y=\"99\" text-anchor=\"middle\" font-size=\"10\">given c: z = y − c</text><text x=\"242\" y=\"99\" text-anchor=\"middle\" font-size=\"10\">y alone: p options</text><text x=\"170\" y=\"188\" text-anchor=\"middle\" font-size=\"11\">cross-c transfer = 0</text></g></svg>",
+    "verified_by": "Muse (statement and proof transcribed from paper snapshot section 3.75; deterministic SVG; short labels, checked for legibility and no clipping)"
+   }
+  },
+  {
+   "id": "RL-080",
+   "paper_ref": "Theorem 3.76",
+   "title": "Skip-Assisted Context Rescue Bound at Depth L≥3",
+   "statement": "Zeroing complement of h_L1 caps L = 2 no-rescue accuracy at 1/p; depth ≥ 3 residual skip plus fresh attention to pos(c) restores (z,c) jointly permitting exact y readout, strictly dominating cap.",
+   "statement_plain": "Without a rescue path accuracy is capped at guessing; with a skip and fresh attention to the context, exact readout is back. Not human-refereed.",
+   "proof_summary": "A fibre-constant predictor hits at most one class, giving the 1/p cap; additive residual plus key-value re-attendance restores h_z + h_c jointly.",
+   "verification": {
+    "hand_proof_in_paper": true,
+    "lean_bundle": "none",
+    "lean_details": "No Lean formalisation exists for this theorem; no Lean verification is claimed.",
+    "empirical_checks": "No separate empirical check is stated in section 3.76. The paper presents it as proving section 3.50; that measurement is context only.",
+    "human_refereed": false
+   },
+   "paper_location": "Part I, section 3.76 (Figure 85)",
+   "notes": "Not human-refereed. Not Lean-verified. Hand proof in paper section 3.76 (Figure 85). Near-duplicate family: RL-064 (Theorem 3.60, original depth-3 rescue) and RL-088 (Theorem 3.84, quantitative error bound). This record is the L = 2 cap versus depth ≥ 3 restatement. Cross-referenced, not merged.",
+   "figure": {
+    "caption": "Figure 85. Skip plus fresh attention rescues context. Schematic of the stated result; not measured data.",
+    "alt_text": "Figure 85. Skip plus fresh attention rescues context. (z,c) restored jointly.",
+    "provenance_type": "deterministic-svg",
+    "svg": "<svg viewBox=\"0 0 340 200\" width=\"340\" role=\"img\" aria-label=\"Figure 85\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"Georgia,serif\" font-size=\"11\" fill=\"currentColor\"><text x=\"170\" y=\"18\" text-anchor=\"middle\" font-size=\"12\">Figure 85 — Theorem 3.76</text><line x1=\"45\" y1=\"150\" x2=\"310\" y2=\"150\" stroke=\"currentColor\"/><polyline points=\"55,135 140,135 140,95 225,95 225,55 300,55\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"105\" y=\"166\" text-anchor=\"middle\" font-size=\"10\">L = 2: cap 1/p</text><text x=\"245\" y=\"166\" text-anchor=\"middle\" font-size=\"10\">depth ≥ 3: exact</text><text x=\"170\" y=\"188\" text-anchor=\"middle\" font-size=\"11\">(z,c) restored jointly</text></g></svg>",
+    "verified_by": "Muse (statement and proof transcribed from paper snapshot section 3.76; deterministic SVG; short labels, checked for legibility and no clipping)"
+   }
+  },
+  {
+   "id": "RL-081",
+   "paper_ref": "Theorem 3.77",
+   "title": "Depth-1 Non-Commutative Bilinear Rank Obstruction",
+   "statement": "z = a²b mod p, p ≥ 5, has no additive separable or depth-1 tokenwise linear representation: mixed difference (a1²−a2²)(b1−b2) nonzero vs 0 additive; skew Delta = ab(a−b) rank ≥ 2.",
+   "statement_plain": "A single additive layer cannot represent a²b: its mixed difference is forced to zero, but the target's is not. Not human-refereed.",
+   "proof_summary": "Additive separable functions have zero mixed finite differences; a1 = 1, a2 = 2, b1 = 2, b2 = 1 gives mixed difference −3, nonzero mod p for p ≥ 5, and the skew part has rank at least 2.",
+   "verification": {
+    "hand_proof_in_paper": true,
+    "lean_bundle": "none",
+    "lean_details": "No Lean formalisation exists for this theorem; no Lean verification is claimed.",
+    "empirical_checks": "No separate empirical check is stated in section 3.77. The paper presents it as proving the section 3.53 stall; that measurement is context only.",
+    "human_refereed": false
+   },
+   "paper_location": "Part I, section 3.77 (Figure 86)",
+   "notes": "Not human-refereed. Not Lean-verified. Hand proof in paper section 3.77 (Figure 86). Depth-1 tokenwise linear / additive separable representations only; depth-2 serial composition succeeds by RL-073 (Theorem 3.69).",
+   "figure": {
+    "caption": "Figure 86. Mixed differences obstruct depth 1. Schematic of the stated result; not measured data.",
+    "alt_text": "Figure 86. Mixed differences obstruct depth 1. example mod p, p ≥ 5.",
+    "provenance_type": "deterministic-svg",
+    "svg": "<svg viewBox=\"0 0 340 200\" width=\"340\" role=\"img\" aria-label=\"Figure 86\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"Georgia,serif\" font-size=\"11\" fill=\"currentColor\"><text x=\"170\" y=\"18\" text-anchor=\"middle\" font-size=\"12\">Figure 86 — Theorem 3.77</text><line x1=\"40\" y1=\"150\" x2=\"310\" y2=\"150\" stroke=\"currentColor\"/><rect x=\"70\" y=\"95\" width=\"70\" height=\"55\" fill=\"none\" stroke=\"currentColor\"/><rect x=\"200\" y=\"55\" width=\"70\" height=\"95\" fill=\"none\" stroke=\"currentColor\"/><text x=\"105\" y=\"166\" text-anchor=\"middle\" font-size=\"10\">additive: difference 0</text><text x=\"235\" y=\"166\" text-anchor=\"middle\" font-size=\"10\">a²b: difference −3</text><text x=\"170\" y=\"188\" text-anchor=\"middle\" font-size=\"11\">example mod p, p ≥ 5</text></g></svg>",
+    "verified_by": "Muse (statement and proof transcribed from paper snapshot section 3.77; deterministic SVG; short labels, checked for legibility and no clipping)"
+   }
+  },
+  {
+   "id": "RL-082",
+   "paper_ref": "Theorem 3.78",
+   "title": "Graded Supervision-Weight Collapse Monotonicity Bound",
+   "statement": "If principal angles theta_j(alpha) nondecreasing in alpha, mean cos² and DAS transfer nonincreasing; DAS can collapse to floor while probe_c near 1, so collapse precedes expulsion.",
+   "statement_plain": "Turn supervision up gradually and causal transfer can only fall, collapsing long before the context stops being readable. Not human-refereed.",
+   "proof_summary": "cos² is decreasing on [0, pi/2] and averaging preserves order, so mean cos² and DAS transfer are nonincreasing in alpha; the probe is invariant to the rotation.",
+   "verification": {
+    "hand_proof_in_paper": true,
+    "lean_bundle": "none",
+    "lean_details": "No Lean formalisation exists for this theorem; no Lean verification is claimed.",
+    "empirical_checks": "No separate empirical check is stated in section 3.78. The paper presents it as proving sections 3.54-3.55; those measurements are context only.",
+    "human_refereed": false
+   },
+   "paper_location": "Part I, section 3.78 (Figure 87)",
+   "notes": "Not human-refereed. Not Lean-verified. Hand proof in paper section 3.78 (Figure 87). Conditional on principal angles being nondecreasing in alpha, as stated. Graded form of RL-066 (Theorem 3.62).",
+   "figure": {
+    "caption": "Figure 87. Collapse precedes expulsion. Schematic of the stated result; not measured data.",
+    "alt_text": "Figure 87. Collapse precedes expulsion. probe_c can stay near 1.",
+    "provenance_type": "deterministic-svg",
+    "svg": "<svg viewBox=\"0 0 340 200\" width=\"340\" role=\"img\" aria-label=\"Figure 87\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"Georgia,serif\" font-size=\"11\" fill=\"currentColor\"><text x=\"170\" y=\"18\" text-anchor=\"middle\" font-size=\"12\">Figure 87 — Theorem 3.78</text><line x1=\"45\" y1=\"150\" x2=\"310\" y2=\"150\" stroke=\"currentColor\"/><line x1=\"45\" y1=\"35\" x2=\"45\" y2=\"150\" stroke=\"currentColor\"/><polyline points=\"55,45 110,80 170,112 230,133 300,145\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"105\" y=\"166\" text-anchor=\"middle\" font-size=\"10\">alpha rises</text><text x=\"245\" y=\"166\" text-anchor=\"middle\" font-size=\"10\">DAS transfer falls</text><text x=\"170\" y=\"188\" text-anchor=\"middle\" font-size=\"11\">probe_c can stay near 1</text></g></svg>",
+    "verified_by": "Muse (statement and proof transcribed from paper snapshot section 3.78; deterministic SVG; short labels, checked for legibility and no clipping)"
+   }
+  },
+  {
+   "id": "RL-083",
+   "paper_ref": "Theorem 3.79",
+   "title": "Exact Capacity-Cutoff and Adaptive Mode-Pruning Bound at the Pigeonhole Boundary",
+   "statement": "Pairwise-orthogonal 2D planes in R^d number at most floor(d/2); if d < 2m_req no orthogonal packing of m_req planes exists, forcing pruning, rank collapse or overlap; d ≥ 2m_req permits pruning m_eff in [m_req, floor(d/2)] overlap-free.",
+   "statement_plain": "Perpendicular planes need two dimensions each; below that budget something must be pruned, collapsed, or overlapped. Not human-refereed.",
+   "proof_summary": "A direct sum of m pairwise-orthogonal 2D planes has dimension 2m, so 2m ≤ d is necessary; above the boundary the stated pruning range is overlap-free.",
+   "verification": {
+    "hand_proof_in_paper": true,
+    "lean_bundle": "none",
+    "lean_details": "No Lean formalisation exists for this theorem; no Lean verification is claimed.",
+    "empirical_checks": "No separate empirical check is stated in section 3.79. The paper presents it as proving the section 3.36 cutoff; that measurement is context only.",
+    "human_refereed": false
+   },
+   "paper_location": "Part I, section 3.79 (Figure 88)",
+   "notes": "Not human-refereed. Not Lean-verified. Hand proof in paper section 3.79 (Figure 88). Pairwise-orthogonal packing only; non-orthogonal superposition above the cutoff is a different claim. See RL-065 (Theorem 3.61) for the 2m rank law.",
+   "figure": {
+    "caption": "Figure 88. Two dimensions per plane, no exceptions. Schematic of the stated result; not measured data.",
+    "alt_text": "Figure 88. Two dimensions per plane, no exceptions. at most floor(d/2) planes.",
+    "provenance_type": "deterministic-svg",
+    "svg": "<svg viewBox=\"0 0 340 200\" width=\"340\" role=\"img\" aria-label=\"Figure 88\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"Georgia,serif\" font-size=\"11\" fill=\"currentColor\"><text x=\"170\" y=\"18\" text-anchor=\"middle\" font-size=\"12\">Figure 88 — Theorem 3.79</text><line x1=\"45\" y1=\"150\" x2=\"310\" y2=\"150\" stroke=\"currentColor\"/><polyline points=\"55,135 140,135 140,95 225,95 225,55 300,55\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"105\" y=\"166\" text-anchor=\"middle\" font-size=\"10\">d &lt; 2 × m_req: impossible</text><text x=\"245\" y=\"166\" text-anchor=\"middle\" font-size=\"10\">d ≥ 2 × m_req: fits</text><text x=\"170\" y=\"188\" text-anchor=\"middle\" font-size=\"11\">at most floor(d/2) planes</text></g></svg>",
+    "verified_by": "Muse (statement and proof transcribed from paper snapshot section 3.79; deterministic SVG; short labels, checked for legibility and no clipping)"
+   }
+  },
+  {
+   "id": "RL-084",
+   "paper_ref": "Theorem 3.80",
+   "title": "Exact Residual-Norm Conservation Under Orthogonal Complement Projections",
+   "statement": "Householder reflection in orthogonal complement preserves residual norm exactly, M1 monitor identical, AUROC 1/2, persists under LayerNorm when u mean-zero.",
+   "statement_plain": "Reflecting inside the orthogonal complement changes direction but not length, so a norm-based monitor sees literally nothing. Not human-refereed.",
+   "proof_summary": "Norm-squared expansion cancels for the Householder reflection in the complement; the complement projection commutes as stated, and the mean-zero condition carries the claim through LayerNorm.",
+   "verification": {
+    "hand_proof_in_paper": true,
+    "lean_bundle": "none",
+    "lean_details": "No Lean formalisation exists for this theorem; no Lean verification is claimed.",
+    "empirical_checks": "No separate empirical check is stated in section 3.80. The paper presents it as proving sections 2.6 and 3.35; those results are context only.",
+    "human_refereed": false
+   },
+   "paper_location": "Part I, section 3.80 (Figure 89)",
+   "notes": "Not human-refereed. Not Lean-verified. Hand proof in paper section 3.80 (Figure 89). Statement transcribed as compressed in the paper: M1 monitor and AUROC 1/2 are as defined in sections 2.6/3.35, not redefined in section 3.80, and no wider monitor claim is made here.",
+   "figure": {
+    "caption": "Figure 89. Reflection hides from a norm monitor. Schematic of the stated result; not measured data.",
+    "alt_text": "Figure 89. Reflection hides from a norm monitor. AUROC = 1/2 for M1 monitor.",
+    "provenance_type": "deterministic-svg",
+    "svg": "<svg viewBox=\"0 0 340 200\" width=\"340\" role=\"img\" aria-label=\"Figure 89\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"Georgia,serif\" font-size=\"11\" fill=\"currentColor\"><text x=\"170\" y=\"18\" text-anchor=\"middle\" font-size=\"12\">Figure 89 — Theorem 3.80</text><rect x=\"35\" y=\"60\" width=\"125\" height=\"70\" fill=\"none\" stroke=\"currentColor\"/><rect x=\"180\" y=\"60\" width=\"125\" height=\"70\" fill=\"none\" stroke=\"currentColor\"/><text x=\"97\" y=\"99\" text-anchor=\"middle\" font-size=\"10\">before: same norm</text><text x=\"242\" y=\"99\" text-anchor=\"middle\" font-size=\"10\">after: same norm</text><text x=\"170\" y=\"188\" text-anchor=\"middle\" font-size=\"11\">AUROC = 1/2 for M1 monitor</text></g></svg>",
+    "verified_by": "Muse (statement and proof transcribed from paper snapshot section 3.80; deterministic SVG; short labels, checked for legibility and no clipping)"
+   }
+  },
+  {
+   "id": "RL-085",
+   "paper_ref": "Theorem 3.81",
+   "title": "Exact Circulant Margin Lower Bound Under Odd-Harmonic Anti-Periodicity",
+   "statement": "Circulant margin Delta = 2 sum A_k sin²(pi k/p) ≥ 8/p² sum k²A_k by Jordan inequality; K = {1,3} curvature A1 + 9A3.",
+   "statement_plain": "The circulant margin is at least a clean quadratic lower bound in the harmonic weights; the third harmonic counts nine times. Not human-refereed.",
+   "proof_summary": "Half-angle identity gives Delta = 2 sum A_k sin²(pi k/p); Jordan's inequality sin(theta) ≥ 2theta/pi gives the 8/p² sum k²A_k lower bound; k = 3 contributes 9A3 since 3 × 3 = 9.",
+   "verification": {
+    "hand_proof_in_paper": true,
+    "lean_bundle": "none",
+    "lean_details": "No Lean formalisation exists for this theorem; no Lean verification is claimed.",
+    "empirical_checks": "No separate empirical check is stated in section 3.81. The paper presents it as proving sections 1.5-1.6; those results are context only.",
+    "human_refereed": false
+   },
+   "paper_location": "Part I, section 3.81 (Figure 90)",
+   "notes": "Not human-refereed. Not Lean-verified. Hand proof in paper section 3.81 (Figure 90). Amplitudes A_k and harmonic range are under the paper's conventions in sections 1.5-1.6, as compressed in section 3.81; no wider amplitude claim is added here.",
+   "figure": {
+    "caption": "Figure 90. Third harmonic counts ninefold. Schematic of the stated result; not measured data.",
+    "alt_text": "Figure 90. Third harmonic counts ninefold. Delta ≥ 8/p² × sum k²A_k.",
+    "provenance_type": "deterministic-svg",
+    "svg": "<svg viewBox=\"0 0 340 200\" width=\"340\" role=\"img\" aria-label=\"Figure 90\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"Georgia,serif\" font-size=\"11\" fill=\"currentColor\"><text x=\"170\" y=\"18\" text-anchor=\"middle\" font-size=\"12\">Figure 90 — Theorem 3.81</text><line x1=\"40\" y1=\"150\" x2=\"310\" y2=\"150\" stroke=\"currentColor\"/><rect x=\"70\" y=\"95\" width=\"70\" height=\"55\" fill=\"none\" stroke=\"currentColor\"/><rect x=\"200\" y=\"55\" width=\"70\" height=\"95\" fill=\"none\" stroke=\"currentColor\"/><text x=\"105\" y=\"166\" text-anchor=\"middle\" font-size=\"10\">K = {1}: A1</text><text x=\"235\" y=\"166\" text-anchor=\"middle\" font-size=\"10\">K = {1,3}: A1 + 9A3</text><text x=\"170\" y=\"188\" text-anchor=\"middle\" font-size=\"11\">Delta ≥ 8/p² × sum k²A_k</text></g></svg>",
+    "verified_by": "Muse (statement and proof transcribed from paper snapshot section 3.81; deterministic SVG; short labels, checked for legibility and no clipping)"
+   }
+  },
+  {
+   "id": "RL-086",
+   "paper_ref": "Theorem 3.82",
+   "title": "Exact Non-Monotone Dirichlet Resonance Ratio Bound",
+   "statement": "Post-averaging variance ratio ≥ alpha_m(Omega_res) f_res; pairwise ratio bound proves non-monotonicity when m2 divides dominant frequency while m1 cancels it.",
+   "statement_plain": "Averaging more can leave more noise, not less, when the averaging count resonates with the dominant frequency. Not human-refereed.",
+   "proof_summary": "Parseval sum restricted to the resonant subset, with nonnegative terms, gives the lower bound; comparing a resonant m2 against a cancelling m1 gives non-monotonicity.",
+   "verification": {
+    "hand_proof_in_paper": true,
+    "lean_bundle": "none",
+    "lean_details": "No Lean formalisation exists for this theorem; no Lean verification is claimed.",
+    "empirical_checks": "No separate empirical check is stated in section 3.82. The paper presents it as proving sections 3.16-3.17; those results are context only. See also RL-025 and RL-069 for the Parseval transfer identity.",
+    "human_refereed": false
+   },
+   "paper_location": "Part I, section 3.82 (Figure 91)",
+   "notes": "Not human-refereed. Not Lean-verified. Hand proof in paper section 3.82 (Figure 91). Notation alpha_m(Omega_res) and f_res is as defined in sections 3.16-3.17, compressed in section 3.82; the bound is stated for the resonant subset only.",
+   "figure": {
+    "caption": "Figure 91. Resonance breaks monotonicity. Schematic of the stated result; not measured data.",
+    "alt_text": "Figure 91. Resonance breaks monotonicity. more averaging, more variance.",
+    "provenance_type": "deterministic-svg",
+    "svg": "<svg viewBox=\"0 0 340 200\" width=\"340\" role=\"img\" aria-label=\"Figure 91\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"Georgia,serif\" font-size=\"11\" fill=\"currentColor\"><text x=\"170\" y=\"18\" text-anchor=\"middle\" font-size=\"12\">Figure 91 — Theorem 3.82</text><line x1=\"45\" y1=\"150\" x2=\"310\" y2=\"150\" stroke=\"currentColor\"/><line x1=\"45\" y1=\"35\" x2=\"45\" y2=\"150\" stroke=\"currentColor\"/><polyline points=\"55,50 120,105 175,140 235,105 300,50\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"95\" y=\"166\" text-anchor=\"middle\" font-size=\"10\">m1 cancels: low</text><text x=\"250\" y=\"166\" text-anchor=\"middle\" font-size=\"10\">m2 resonates: high</text><text x=\"170\" y=\"188\" text-anchor=\"middle\" font-size=\"11\">more averaging, more variance</text></g></svg>",
+    "verified_by": "Muse (statement and proof transcribed from paper snapshot section 3.82; deterministic SVG; short labels, checked for legibility and no clipping)"
+   }
+  },
+  {
+   "id": "RL-087",
+   "paper_ref": "Theorem 3.83",
+   "title": "Gauge-Divergent Frequency-Set Jaccard Concentration Bound",
+   "statement": "Random k-subsets of N frequencies overlap E = k²/N; pinned anchor E = 1 + (k−1)²/(N−1); Jaccard j/(2k−j) increasing and ≤ j/k.",
+   "statement_plain": "Two independently chosen frequency sets overlap only by chance, about k²/N, which is why independently trained gauges diverge. Not human-refereed.",
+   "proof_summary": "Indicator linearity gives expected overlap k²/N, and 1 + (k−1)²/(N−1) with a pinned anchor; j/(2k−j) has positive derivative in j and is at most j/k.",
+   "verification": {
+    "hand_proof_in_paper": true,
+    "lean_bundle": "none",
+    "lean_details": "No Lean formalisation exists for this theorem; no Lean verification is claimed.",
+    "empirical_checks": "No separate empirical check is stated in section 3.83; the expectation and Jaccard bounds are proved for random k-subsets as stated.",
+    "human_refereed": false
+   },
+   "paper_location": "Part I, section 3.83 (Figure 92)",
+   "notes": "Not human-refereed. Not Lean-verified. Hand proof in paper section 3.83 (Figure 92). Uniform random k-subsets of N frequencies; a pinned anchor changes the expectation exactly as stated. Not a claim about any particular trained pair beyond that model.",
+   "figure": {
+    "caption": "Figure 92. Chance overlap is small. Schematic of the stated result; not measured data.",
+    "alt_text": "Figure 92. Chance overlap is small. Jaccard ≤ j/k.",
+    "provenance_type": "deterministic-svg",
+    "svg": "<svg viewBox=\"0 0 340 200\" width=\"340\" role=\"img\" aria-label=\"Figure 92\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"Georgia,serif\" font-size=\"11\" fill=\"currentColor\"><text x=\"170\" y=\"18\" text-anchor=\"middle\" font-size=\"12\">Figure 92 — Theorem 3.83</text><line x1=\"40\" y1=\"150\" x2=\"310\" y2=\"150\" stroke=\"currentColor\"/><rect x=\"70\" y=\"95\" width=\"70\" height=\"55\" fill=\"none\" stroke=\"currentColor\"/><rect x=\"200\" y=\"55\" width=\"70\" height=\"95\" fill=\"none\" stroke=\"currentColor\"/><text x=\"105\" y=\"166\" text-anchor=\"middle\" font-size=\"10\">overlap k²/N</text><text x=\"235\" y=\"166\" text-anchor=\"middle\" font-size=\"10\">pinned anchor</text><text x=\"170\" y=\"188\" text-anchor=\"middle\" font-size=\"11\">Jaccard ≤ j/k</text></g></svg>",
+    "verified_by": "Muse (statement and proof transcribed from paper snapshot section 3.83; deterministic SVG; short labels, checked for legibility and no clipping)"
+   }
+  },
+  {
+   "id": "RL-088",
+   "paper_ref": "Theorem 3.84",
+   "title": "Minimal Depth-3 Skip-Rescue Residual Additivity Bound",
+   "statement": "Reconstruction error ≤ (1 − alpha_c) max leakage; alpha_c = 1 gives exact recovery h_L1.",
+   "statement_plain": "Rescue quality is controlled by how much attention lands on the context token; full attention recovers the state exactly. Not human-refereed.",
+   "proof_summary": "Leakage identity sum over t ≠ c of alpha_t(W_V e(t) − h_c), then triangle inequality, gives error at most (1 − alpha_c) times max leakage; alpha_c = 1 makes it zero.",
+   "verification": {
+    "hand_proof_in_paper": true,
+    "lean_bundle": "none",
+    "lean_details": "No Lean formalisation exists for this theorem; no Lean verification is claimed.",
+    "empirical_checks": "No separate empirical check is stated in section 3.84; the error bound is proved as stated.",
+    "human_refereed": false
+   },
+   "paper_location": "Part I, section 3.84 (Figure 93)",
+   "notes": "Not human-refereed. Not Lean-verified. Hand proof in paper section 3.84 (Figure 93). Near-duplicate family: quantitative form of RL-064 (Theorem 3.60) and RL-080 (Theorem 3.76). This record adds the (1 − alpha_c) error bound; cross-referenced, not merged.",
+   "figure": {
+    "caption": "Figure 93. Full attention, exact recovery. Schematic of the stated result; not measured data.",
+    "alt_text": "Figure 93. Full attention, exact recovery. error ≤ (1 − alpha_c) × max leakage.",
+    "provenance_type": "deterministic-svg",
+    "svg": "<svg viewBox=\"0 0 340 200\" width=\"340\" role=\"img\" aria-label=\"Figure 93\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"Georgia,serif\" font-size=\"11\" fill=\"currentColor\"><text x=\"170\" y=\"18\" text-anchor=\"middle\" font-size=\"12\">Figure 93 — Theorem 3.84</text><line x1=\"45\" y1=\"150\" x2=\"310\" y2=\"150\" stroke=\"currentColor\"/><line x1=\"45\" y1=\"35\" x2=\"45\" y2=\"150\" stroke=\"currentColor\"/><polyline points=\"55,45 110,80 170,112 230,133 300,145\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"105\" y=\"166\" text-anchor=\"middle\" font-size=\"10\">alpha_c rises to 1</text><text x=\"245\" y=\"166\" text-anchor=\"middle\" font-size=\"10\">error falls to 0</text><text x=\"170\" y=\"188\" text-anchor=\"middle\" font-size=\"11\">error ≤ (1 − alpha_c) × max leakage</text></g></svg>",
+    "verified_by": "Muse (statement and proof transcribed from paper snapshot section 3.84; deterministic SVG; short labels, checked for legibility and no clipping)"
+   }
+  },
+  {
+   "id": "RL-089",
+   "paper_ref": "Theorem 3.85",
+   "title": "Order-Head Band Concentration and Spearman Rank-Shift Bound",
+   "statement": "Band mass rho_w gives E[rank] ≤ rho_w(2w+1)/2 + (1−rho_w)p, below random when concentrated; positive rank covariance gives Spearman > 0.",
+   "statement_plain": "If the order head concentrates its mass in a narrow band, the expected rank beats random, and positive rank covariance means positive Spearman correlation. Not human-refereed.",
+   "proof_summary": "Total expectation over in-band and out-of-band cases gives the rank bound; Spearman correlation is Pearson correlation of ranks, so positive rank covariance gives Spearman > 0.",
+   "verification": {
+    "hand_proof_in_paper": true,
+    "lean_bundle": "none",
+    "lean_details": "No Lean formalisation exists for this theorem; no Lean verification is claimed.",
+    "empirical_checks": "No separate empirical check is stated in section 3.85; the bound is proved under the stated band-mass definition.",
+    "human_refereed": false
+   },
+   "paper_location": "Part I, section 3.85 (Figure 94)",
+   "notes": "Not human-refereed. Not Lean-verified. Hand proof in paper section 3.85 (Figure 94). Band mass rho_w and width w are as defined in the paper's order-head setting, compressed in section 3.85; below-random conclusion requires the stated concentration.",
+   "figure": {
+    "caption": "Figure 94. Concentrated mass beats random rank. Schematic of the stated result; not measured data.",
+    "alt_text": "Figure 94. Concentrated mass beats random rank. E[rank] bound as stated.",
+    "provenance_type": "deterministic-svg",
+    "svg": "<svg viewBox=\"0 0 340 200\" width=\"340\" role=\"img\" aria-label=\"Figure 94\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"Georgia,serif\" font-size=\"11\" fill=\"currentColor\"><text x=\"170\" y=\"18\" text-anchor=\"middle\" font-size=\"12\">Figure 94 — Theorem 3.85</text><line x1=\"40\" y1=\"150\" x2=\"310\" y2=\"150\" stroke=\"currentColor\"/><rect x=\"70\" y=\"95\" width=\"70\" height=\"55\" fill=\"none\" stroke=\"currentColor\"/><rect x=\"200\" y=\"55\" width=\"70\" height=\"95\" fill=\"none\" stroke=\"currentColor\"/><text x=\"105\" y=\"166\" text-anchor=\"middle\" font-size=\"10\">in band</text><text x=\"235\" y=\"166\" text-anchor=\"middle\" font-size=\"10\">out of band</text><text x=\"170\" y=\"188\" text-anchor=\"middle\" font-size=\"11\">E[rank] bound as stated</text></g></svg>",
+    "verified_by": "Muse (statement and proof transcribed from paper snapshot section 3.85; deterministic SVG; short labels, checked for legibility and no clipping)"
+   }
+  },
+  {
+   "id": "RL-090",
+   "paper_ref": "Theorem 3.86",
+   "title": "Sign-Aware Conditional Monitor Noncentrality Scaling",
+   "statement": "lambda_anti = 4q||r0||²/(m sigma²), lambda_rand = 4q||r0||²/(m² sigma²), ratio exactly m, AUROC to 1 noiseless.",
+   "statement_plain": "A sign-aware monitor is exactly m times as noncentral as a random-sign one; without noise its AUROC goes to one. Not human-refereed.",
+   "proof_summary": "Isotropic probe expectations and rotational symmetry give the two noncentrality formulas; their ratio is exactly m.",
+   "verification": {
+    "hand_proof_in_paper": true,
+    "lean_bundle": "none",
+    "lean_details": "No Lean formalisation exists for this theorem; no Lean verification is claimed.",
+    "empirical_checks": "No separate empirical check is stated in section 3.86; the scaling is proved in the stated isotropic setup.",
+    "human_refereed": false
+   },
+   "paper_location": "Part I, section 3.86 (Figure 95)",
+   "notes": "Not human-refereed. Not Lean-verified. Hand proof in paper section 3.86 (Figure 95). Isotropic / rotational setup as stated; AUROC to 1 is the noiseless limit only, not a noisy-regime claim.",
+   "figure": {
+    "caption": "Figure 95. Sign awareness multiplies signal. Schematic of the stated result; not measured data.",
+    "alt_text": "Figure 95. Sign awareness multiplies signal. ratio = m exactly.",
+    "provenance_type": "deterministic-svg",
+    "svg": "<svg viewBox=\"0 0 340 200\" width=\"340\" role=\"img\" aria-label=\"Figure 95\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"Georgia,serif\" font-size=\"11\" fill=\"currentColor\"><text x=\"170\" y=\"18\" text-anchor=\"middle\" font-size=\"12\">Figure 95 — Theorem 3.86</text><line x1=\"40\" y1=\"150\" x2=\"310\" y2=\"150\" stroke=\"currentColor\"/><rect x=\"70\" y=\"95\" width=\"70\" height=\"55\" fill=\"none\" stroke=\"currentColor\"/><rect x=\"200\" y=\"55\" width=\"70\" height=\"95\" fill=\"none\" stroke=\"currentColor\"/><text x=\"105\" y=\"166\" text-anchor=\"middle\" font-size=\"10\">random sign</text><text x=\"235\" y=\"166\" text-anchor=\"middle\" font-size=\"10\">sign-aware: m × larger</text><text x=\"170\" y=\"188\" text-anchor=\"middle\" font-size=\"11\">ratio = m exactly</text></g></svg>",
+    "verified_by": "Muse (statement and proof transcribed from paper snapshot section 3.86; deterministic SVG; short labels, checked for legibility and no clipping)"
+   }
+  },
+  {
+   "id": "RL-091",
+   "paper_ref": "Theorem 3.87",
+   "title": "Exact Exchangeable Sign-Twin Symmetry and Zero-Slope Mean Identity",
+   "statement": "Conditional on total twins t, each twin expectation t/3, s1 expectation 2t/3, additive margin expectation affine in t zero second difference even beta2 = 0.",
+   "statement_plain": "Given the total twin count, symmetry splits it evenly in expectation, so the mean margin is exactly affine with no quadratic term. Not human-refereed.",
+   "proof_summary": "Exchangeability over uniform weight-t triples gives each twin expectation t/3 and s1 expectation 2t/3 by linearity; an affine mean has zero second difference.",
+   "verification": {
+    "hand_proof_in_paper": true,
+    "lean_bundle": "none",
+    "lean_details": "No Lean formalisation exists for this theorem; no Lean verification is claimed.",
+    "empirical_checks": "No separate empirical check is stated in section 3.87; the identity is proved conditional on t as stated.",
+    "human_refereed": false
+   },
+   "paper_location": "Part I, section 3.87 (Figure 96)",
+   "notes": "Not human-refereed. Not Lean-verified. Hand proof in paper section 3.87 (Figure 96). Conditional on total twins t and exchangeability; see RL-078 (Theorem 3.74) for sign-twin multiplicity. Zero second difference is about the expectation, not each realisation.",
+   "figure": {
+    "caption": "Figure 96. Symmetry splits twins evenly. Schematic of the stated result; not measured data.",
+    "alt_text": "Figure 96. Symmetry splits twins evenly. mean affine in t, beta2 = 0.",
+    "provenance_type": "deterministic-svg",
+    "svg": "<svg viewBox=\"0 0 340 200\" width=\"340\" role=\"img\" aria-label=\"Figure 96\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"Georgia,serif\" font-size=\"11\" fill=\"currentColor\"><text x=\"170\" y=\"18\" text-anchor=\"middle\" font-size=\"12\">Figure 96 — Theorem 3.87</text><rect x=\"35\" y=\"60\" width=\"125\" height=\"70\" fill=\"none\" stroke=\"currentColor\"/><rect x=\"180\" y=\"60\" width=\"125\" height=\"70\" fill=\"none\" stroke=\"currentColor\"/><text x=\"97\" y=\"99\" text-anchor=\"middle\" font-size=\"10\">each twin: E = t/3</text><text x=\"242\" y=\"99\" text-anchor=\"middle\" font-size=\"10\">s1: E = 2t/3</text><text x=\"170\" y=\"188\" text-anchor=\"middle\" font-size=\"11\">mean affine in t, beta2 = 0</text></g></svg>",
+    "verified_by": "Muse (statement and proof transcribed from paper snapshot section 3.87; deterministic SVG; short labels, checked for legibility and no clipping)"
+   }
+  },
+  {
+   "id": "RL-092",
+   "paper_ref": "Theorem 3.88",
+   "title": "Exact Zero-Sum Residue Cancellation Under Complete Diagonal Orbits",
+   "statement": "Complete diagonal-orbit average equals sum profile identically, jitter zero; Fourier non-DC modes annihilated by roots-of-unity, DC zero by hypothesis.",
+   "statement_plain": "Average over a complete diagonal orbit and the jitter cancels exactly, leaving only the sum profile. Not human-refereed.",
+   "proof_summary": "a + b is invariant under diagonal shifts; roots-of-unity annihilation kills every non-DC Fourier mode and the DC mode is zero by hypothesis.",
+   "verification": {
+    "hand_proof_in_paper": true,
+    "lean_bundle": "none",
+    "lean_details": "No Lean formalisation exists for this theorem; no Lean verification is claimed.",
+    "empirical_checks": "No separate empirical check is stated in section 3.88; cancellation is proved exact under the complete-orbit hypothesis.",
+    "human_refereed": false
+   },
+   "paper_location": "Part I, section 3.88 (Figure 97)",
+   "notes": "Not human-refereed. Not Lean-verified. Hand proof in paper section 3.88 (Figure 97). Complete orbits and DC-zero hypothesis are essential; incomplete orbits do not cancel exactly. Compare RL-069 (Theorem 3.65) for strided averaging.",
+   "figure": {
+    "caption": "Figure 97. Complete orbits cancel jitter. Schematic of the stated result; not measured data.",
+    "alt_text": "Figure 97. Complete orbits cancel jitter. non-DC modes annihilated.",
+    "provenance_type": "deterministic-svg",
+    "svg": "<svg viewBox=\"0 0 340 200\" width=\"340\" role=\"img\" aria-label=\"Figure 97\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"Georgia,serif\" font-size=\"11\" fill=\"currentColor\"><text x=\"170\" y=\"18\" text-anchor=\"middle\" font-size=\"12\">Figure 97 — Theorem 3.88</text><rect x=\"35\" y=\"60\" width=\"125\" height=\"70\" fill=\"none\" stroke=\"currentColor\"/><rect x=\"180\" y=\"60\" width=\"125\" height=\"70\" fill=\"none\" stroke=\"currentColor\"/><text x=\"97\" y=\"99\" text-anchor=\"middle\" font-size=\"10\">complete orbit</text><text x=\"242\" y=\"99\" text-anchor=\"middle\" font-size=\"10\">jitter = 0 exactly</text><text x=\"170\" y=\"188\" text-anchor=\"middle\" font-size=\"11\">non-DC modes annihilated</text></g></svg>",
+    "verified_by": "Muse (statement and proof transcribed from paper snapshot section 3.88; deterministic SVG; short labels, checked for legibility and no clipping)"
+   }
+  },
+  {
+   "id": "RL-093",
+   "paper_ref": "Theorem 3.89",
+   "title": "Circulant-Bias Frobenius Orthogonality Bound",
+   "statement": "Pairwise Frobenius-orthogonal circulant, bias, residual components satisfy Pythagorean norm identity and variance shares sum to 1.",
+   "statement_plain": "When circulant, bias and residual parts are mutually perpendicular, their energies add exactly and the shares sum to one. Not human-refereed.",
+   "proof_summary": "Bilinear expansion of the squared Frobenius norm: pairwise orthogonality makes every cross term vanish; dividing by the total gives variance shares summing to 1.",
+   "verification": {
+    "hand_proof_in_paper": true,
+    "lean_bundle": "none",
+    "lean_details": "No Lean formalisation exists for this theorem; no Lean verification is claimed.",
+    "empirical_checks": "No separate empirical check is stated in section 3.89; the identity is proved under pairwise Frobenius orthogonality.",
+    "human_refereed": false
+   },
+   "paper_location": "Part I, section 3.89 (Figure 98)",
+   "notes": "Not human-refereed. Not Lean-verified. Hand proof in paper section 3.89 (Figure 98). Pairwise orthogonality only; any correlation between components revives cross terms and breaks the clean share decomposition.",
+   "figure": {
+    "caption": "Figure 98. Perpendicular parts add in energy. Schematic of the stated result; not measured data.",
+    "alt_text": "Figure 98. Perpendicular parts add in energy. norms add, shares sum to 1.",
+    "provenance_type": "deterministic-svg",
+    "svg": "<svg viewBox=\"0 0 340 200\" width=\"340\" role=\"img\" aria-label=\"Figure 98\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"Georgia,serif\" font-size=\"11\" fill=\"currentColor\"><text x=\"170\" y=\"18\" text-anchor=\"middle\" font-size=\"12\">Figure 98 — Theorem 3.89</text><rect x=\"35\" y=\"60\" width=\"125\" height=\"70\" fill=\"none\" stroke=\"currentColor\"/><rect x=\"180\" y=\"60\" width=\"125\" height=\"70\" fill=\"none\" stroke=\"currentColor\"/><text x=\"97\" y=\"99\" text-anchor=\"middle\" font-size=\"10\">circulant + bias</text><text x=\"242\" y=\"99\" text-anchor=\"middle\" font-size=\"10\">plus residual</text><text x=\"170\" y=\"188\" text-anchor=\"middle\" font-size=\"11\">norms add, shares sum to 1</text></g></svg>",
+    "verified_by": "Muse (statement and proof transcribed from paper snapshot section 3.89; deterministic SVG; short labels, checked for legibility and no clipping)"
+   }
+  },
+  {
+   "id": "RL-094",
+   "paper_ref": "Theorem 3.90",
+   "title": "Exact Zero-Leakage Row-Subspace Projection Invariance",
+   "statement": "Off-diagonal row-frequency projection vanishes on diagonal, preserving circulant diagonal identically while suppressing off-diagonal energy and reducing Frobenius norm by exactly masked energy.",
+   "statement_plain": "Mask the off-diagonal row frequencies and the circulant diagonal survives completely untouched; the energy drop is exactly what was masked. Not human-refereed.",
+   "proof_summary": "By the mask definition the projection is zero on diagonal entries, so the diagonal is preserved identically; unitarity makes the energy accounting exact, so squared Frobenius norm falls by precisely the masked energy.",
+   "verification": {
+    "hand_proof_in_paper": true,
+    "lean_bundle": "none",
+    "lean_details": "No Lean formalisation exists for this theorem; no Lean verification is claimed.",
+    "empirical_checks": "No separate empirical check is stated in section 3.90; invariance and the exact norm drop are proved for the stated projection and mask.",
+    "human_refereed": false
+   },
+   "paper_location": "Part I, section 3.90 (Figure 99)",
+   "notes": "Not human-refereed. Not Lean-verified. Hand proof in paper section 3.90 (Figure 99). Near-duplicate family with RL-020 (Theorem 3.12), the specific S = {±1, ±3} zero-leakage readout projection with conditional diagonal preservation. Theorem 3.90 is the abstract row-subspace mask invariance with exact masked-energy norm drop. Cross-referenced, not merged. A different mask is a different claim.",
+   "figure": {
+    "caption": "Figure 99. Diagonal untouched, leakage masked. Schematic of the stated result; not measured data.",
+    "alt_text": "Figure 99. Diagonal untouched, leakage masked. norm drop = masked energy.",
+    "provenance_type": "deterministic-svg",
+    "svg": "<svg viewBox=\"0 0 340 200\" width=\"340\" role=\"img\" aria-label=\"Figure 99\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"Georgia,serif\" font-size=\"11\" fill=\"currentColor\"><text x=\"170\" y=\"18\" text-anchor=\"middle\" font-size=\"12\">Figure 99 — Theorem 3.90</text><rect x=\"35\" y=\"60\" width=\"125\" height=\"70\" fill=\"none\" stroke=\"currentColor\"/><rect x=\"180\" y=\"60\" width=\"125\" height=\"70\" fill=\"none\" stroke=\"currentColor\"/><text x=\"97\" y=\"99\" text-anchor=\"middle\" font-size=\"10\">diagonal preserved</text><text x=\"242\" y=\"99\" text-anchor=\"middle\" font-size=\"10\">off-diagonal masked</text><text x=\"170\" y=\"188\" text-anchor=\"middle\" font-size=\"11\">norm drop = masked energy</text></g></svg>",
+    "verified_by": "Muse (statement and proof transcribed from paper snapshot section 3.90; deterministic SVG; short labels, checked for legibility and no clipping)"
    }
   }
  ]

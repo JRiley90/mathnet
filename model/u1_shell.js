@@ -1,18 +1,38 @@
 /* MATHNET Revamp U1 shell: lazy island mounters, search
  * keys, More sheet/popover, ticker + trust strip wiring,
  * route notices and realm routing (Gemini U1 rulings
- * Q1-Q12). Secondary views ship as inert JSON islands;
- * mountView parses each island exactly once on first
- * visit and fails loud inside that view only (Q7/Q8) —
- * healthy views are never taken down by a bad island. */
+ * Q1-Q12). All six secondary-view islands are external lazy
+ * assets (v42 shell ceiling) fetched on first mount.
+ * mountView is async for external islands: it shows an
+ * honest loading state, parses exactly once, fails loud
+ * inside that view only (Q7/Q8), and runs any done
+ * callback after mount/failure so anchor deep links wait
+ * for the content instead of scrolling to nothing. */
 window.__islandParseCount = 0;
 var MOUNT_EXPECT = __MOUNT_EXPECT_JSON__;
 var MOUNTED = {};
-var ISLAND_FOR = {
-  journey: "data-journey", learn: "data-learn",
-  lean: "data-lean", lab: "data-preprints",
-  ai: "data-ai", contribute: "data-contribute"
+var ISLAND_FOR = {};
+var ISLAND_ASSET = {
+  lab: "assets/island-lab-v42.json",
+  ai: "assets/island-ai-v42.json",
+  learn: "assets/island-learn-v42.json",
+  lean: "assets/island-lean-v42.json",
+  journey: "assets/island-journey-v42.json",
+  contribute: "assets/island-contribute-v42.json"
 };
+var MOUNT_WAITERS = {};
+var MOUNT_WANT_COMPLETE = {};
+function mountDone(name, ok) {
+  var waiters = MOUNT_WAITERS[name] || [];
+  delete MOUNT_WAITERS[name];
+  waiters.forEach(function (fn) {
+    try { fn(ok); } catch (e) { /* waiter fault stays local */ }
+  });
+}
+function queueMountDone(name, done) {
+  if (typeof done !== "function") return;
+  (MOUNT_WAITERS[name] = MOUNT_WAITERS[name] || []).push(done);
+}
 var SECONDARY_VIEWS = ["journey", "learn", "lean", "lab",
                        "ai", "contribute"];
 
@@ -125,10 +145,12 @@ function finishMount(name, sec) {
     }
     MOUNTED[name] = "ok";
     delete MOUNTING[name];
+    mountDone(name, true);
     return true;
   } catch (e) {
     delete MOUNTING[name];
     mountFail(name, e);
+    mountDone(name, false);
     return false;
   }
 }
@@ -154,9 +176,24 @@ function mountNextChunk(name) {
   });
 }
 
-function completeMount(name) {
+function completeMount(name, done) {
+  if (MOUNTED[name] === "ok") {
+    if (typeof done === "function") done(true);
+    return true;
+  }
+  if (MOUNTED[name] === "failed") {
+    if (typeof done === "function") done(false);
+    return false;
+  }
   var st = MOUNTING[name];
-  if (!st) return MOUNTED[name] === "ok";
+  if (!st) {
+    /* External island still fetching: complete synchronously
+     * when the payload lands, then run the waiter. */
+    MOUNT_WANT_COMPLETE[name] = true;
+    queueMountDone(name, done);
+    return false;
+  }
+  queueMountDone(name, done);
   var html = "";
   for (var i = st.idx; i < st.parts.length; i++)
     html += st.parts[i];
@@ -166,14 +203,64 @@ function completeMount(name) {
 }
 window.completeMount = completeMount;
 
-function mountView(name, sync) {
+function mountPayload(name, sec, payload, sync) {
+  var split = CHUNK_SPLIT[name];
+  if (!split || sync || MOUNT_WANT_COMPLETE[name]) {
+    delete MOUNT_WANT_COMPLETE[name];
+    sec.innerHTML = payload;
+    return finishMount(name, sec);
+  }
+  var parts = payload.split(split);
+  if (parts.length <= 2) {
+    sec.innerHTML = payload;
+    return finishMount(name, sec);
+  }
+  var cards = parts.length - 1;
+  var first = Math.min(2, cards);
+  var size = Math.max(1, Math.ceil((cards - first) / 6));
+  sec.innerHTML = parts[0] +
+    parts.slice(1, 1 + first).join("");
+  MOUNTING[name] = { sec: sec, parts: parts,
+                     idx: 1 + first, size: size };
+  MOUNTED[name] = "mounting";
+  /* Mid-stream interaction flush (Fix U1-2b): any
+   * filter/search/button interaction inside the view
+   * before streaming finishes completes the mount
+   * synchronously, so no control ever operates on a
+   * half-mounted card list. Capture phase: the flush
+   * (and finishMount wiring) runs before the target
+   * handlers; finishMount removes these listeners. */
+  var flush = function () { completeMount(name); };
+  MOUNTING[name].flush = flush;
+  sec.addEventListener("change", flush, true);
+  sec.addEventListener("input", flush, true);
+  sec.addEventListener("click", flush, true);
+  requestAnimationFrame(function () {
+    mountNextChunk(name);
+  });
+  return true;
+}
+
+function mountView(name, sync, done) {
   if (name === "browse") name = "explore";
-  if (MOUNTED[name] === "ok") return true;
-  if (MOUNTED[name] === "failed") return false;
-  if (MOUNTING[name]) return sync ? completeMount(name)
-                                  : true;
+  if (MOUNTED[name] === "ok") {
+    if (typeof done === "function") done(true);
+    return true;
+  }
+  if (MOUNTED[name] === "failed") {
+    if (typeof done === "function") done(false);
+    return false;
+  }
+  if (MOUNTING[name] || MOUNTED[name] === "fetching") {
+    queueMountDone(name, done);
+    if (sync) MOUNT_WANT_COMPLETE[name] = true;
+    return sync ? completeMount(name) : true;
+  }
   var sec = document.getElementById("view-" + name);
-  if (!sec) return false;
+  if (!sec) {
+    if (typeof done === "function") done(false);
+    return false;
+  }
   try {
     if (name === "explore") {
       renderCards();
@@ -182,6 +269,34 @@ function mountView(name, sync) {
         throw new Error("Browse rendered " + got +
           " cards, expected " + MOUNT_EXPECT.explore.count);
       MOUNTED[name] = "ok";
+      if (typeof done === "function") done(true);
+      return true;
+    }
+    if (ISLAND_ASSET[name]) {
+      MOUNTED[name] = "fetching";
+      if (sync) MOUNT_WANT_COMPLETE[name] = true;
+      queueMountDone(name, done);
+      sec.innerHTML = '<p class="mount-loading" role="status">' +
+        "Loading this section\u2026</p>";
+      var asset = ISLAND_ASSET[name];
+      (typeof fetch === "function"
+        ? fetch(asset)
+        : Promise.reject(new Error("no fetch")))
+        .then(function (r) {
+          if (!r.ok) throw new Error(asset + " HTTP " + r.status);
+          return r.json();
+        })
+        .then(function (payload) {
+          window.__islandParseCount++;
+          if (typeof payload !== "string")
+            throw new Error("island asset " + asset +
+              " payload is not a string");
+          mountPayload(name, sec, payload, sync);
+        })
+        .catch(function (err) {
+          mountFail(name, err);
+          mountDone(name, false);
+        });
       return true;
     }
     if (ISLAND_FOR[name]) {
@@ -193,45 +308,17 @@ function mountView(name, sync) {
       if (typeof payload !== "string")
         throw new Error("island " + ISLAND_FOR[name] +
           " payload is not a string");
-      var split = CHUNK_SPLIT[name];
-      if (!split || sync) {
-        sec.innerHTML = payload;
-        return finishMount(name, sec);
-      }
-      var parts = payload.split(split);
-      if (parts.length <= 2) {
-        sec.innerHTML = payload;
-        return finishMount(name, sec);
-      }
-      var cards = parts.length - 1;
-      var first = Math.min(2, cards);
-      var size = Math.max(1, Math.ceil((cards - first) / 6));
-      sec.innerHTML = parts[0] +
-        parts.slice(1, 1 + first).join("");
-      MOUNTING[name] = { sec: sec, parts: parts,
-                         idx: 1 + first, size: size };
-      MOUNTED[name] = "mounting";
-      /* Mid-stream interaction flush (Fix U1-2b): any
-       * filter/search/button interaction inside the view
-       * before streaming finishes completes the mount
-       * synchronously, so no control ever operates on a
-       * half-mounted card list. Capture phase: the flush
-       * (and finishMount wiring) runs before the target
-       * handlers; finishMount removes these listeners. */
-      var flush = function () { completeMount(name); };
-      MOUNTING[name].flush = flush;
-      sec.addEventListener("change", flush, true);
-      sec.addEventListener("input", flush, true);
-      sec.addEventListener("click", flush, true);
-      requestAnimationFrame(function () {
-        mountNextChunk(name);
-      });
-      return true;
+      queueMountDone(name, done);
+      return mountPayload(name, sec, payload, sync);
     }
     MOUNTED[name] = "ok";
+    if (typeof done === "function") done(true);
     return true;
   } catch (e) {
     mountFail(name, e);
+    mountDone(name, false);
+    if (typeof done === "function" && !MOUNT_WAITERS[name])
+      done(false);
     return false;
   }
 }

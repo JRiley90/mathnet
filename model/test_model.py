@@ -248,9 +248,15 @@ for f in m["formal_proofs"]:
           f"status={f.get('verification_status')} "
           f"latest={_latest_result} dim3={_od3}")
 
-# T7 no NQE as content. The model's scope_note names "NQE Theorem 8.7" once,
-# explicitly to say it is EXCLUDED — that mention is allowed. What must be
-# absent is any NQE/Jensen record, title, proof, or dependency.
+# T7 no NQE as content. The model's scope_note names "NQE 8.7" once,
+# explicitly to say it is EXCLUDED — that mention is allowed.
+# v42 narrowing (precise, sabotage-proved below): classical
+# "Jensen's Inequality" is an admitted Established record, so bare
+# "Jensen" is no longer banned. Still banned as content, regex-scoped
+# exactly as R2: /\bNQE\b/, /Theorem\s+8\.7\b/, /Jensen\s+stability/,
+# /Theorem\s+8(?!\.\d|\d)/, /Nonlinear\s+Quantum\s+Extensions/,
+# /\bThm\.?\s*8\.7\b/. Held out: NQE 8.1/8.5/8.6 pending ruling,
+# 8.7 quarantined, measured-only sections out.
 content_fields = []
 for t in m["theorems"]:
     content_fields += [t["title"], t["informal_statement"]]
@@ -259,8 +265,32 @@ for p in m["proofs"]:
 for d in m["dependencies"]:
     content_fields.append(d["notes"])
 blob_content = " ".join(content_fields)
-check("T7 no NQE / Theorem 8.7 as content", "NQE" not in blob_content and "Jensen" not in blob_content,
-      "scope_note exclusion mention only" if "NQE" not in blob_content else "NQE found in content")
+_T7_BANNED = (r"\bNQE\b", r"Theorem\s+8\.7\b", r"Jensen\s+stability",
+              r"Theorem\s+8(?!\.\d|\d)",
+              r"Nonlinear\s+Quantum\s+Extensions",
+              r"\bThm\.?\s*8\.7\b")
+_t7_hits = {pat: len(re.findall(pat, blob_content, re.I))
+            for pat in _T7_BANNED}
+# Sabotage proof of the narrowing: every banned form is caught,
+# the admitted classical record and decimal textbook references pass.
+_t7_self = (
+    all(re.search(pat, bad, re.I) for pat, bad in [
+        (r"\bNQE\b", "NQE Theorem"),
+        (r"Theorem\s+8\.7\b", "Theorem 8.7"),
+        (r"Jensen\s+stability", "Jensen stability"),
+        (r"Theorem\s+8(?!\.\d|\d)", "Theorem 8"),
+        (r"Nonlinear\s+Quantum\s+Extensions",
+         "Nonlinear Quantum Extensions"),
+        (r"\bThm\.?\s*8\.7\b", "Thm 8.7")])
+    and not any(re.search(pat, "Jensen's Inequality (finite "
+                          "weighted, convex)", re.I)
+                for pat in _T7_BANNED)
+    and not re.search(r"Theorem\s+8(?!\.\d|\d)", "Theorem 8.3", re.I)
+    and not re.search(r"Theorem\s+8(?!\.\d|\d)", "Theorem 81", re.I))
+check("T7 no NQE / Theorem 8.7 / Jensen stability as content "
+      "(Jensen's inequality admitted, regex-scoped, sabotage-proved)",
+      all(v == 0 for v in _t7_hits.values()) and _t7_self,
+      f"counts={_t7_hits} self_test={_t7_self}")
 check("T7b no theorem/proof record for NQE",
       not any("nqe" in t["id"].lower() or "nqe" in t.get("legacy_id", "") for t in m["theorems"])
       and not any("nqe" in p["id"].lower() for p in m["proofs"]))
@@ -955,7 +985,7 @@ check("T15 challenge_log schema on every theorem (L6)",
 _L5_NA_ALLOWLIST = {"MN-THM-000013", "MN-THM-000032",
                     "MN-THM-000034", "MN-THM-000051"}
 _COMP_SCRIPT_SHA256_PIN = (
-    "720fe7b286b9dbc030ccc14f839a742778b4fc21ce8dc96929bdf1ba65ee583f")
+    "1bb4a50fecf69f8191564d4c491281584f216b7ac08092f9449293189b70e2a8")
 _t16_bad = []
 try:
     _comp_path = _repo_root / "model" / "comp-checks-run.json"

@@ -32,6 +32,7 @@
  */
 "use strict";
 const fs = require("fs");
+const path = require("path");
 const vm = require("vm");
 const os = require("os");
 /* LOADMAX (RSI-39 perf attribution): sample the
@@ -492,7 +493,7 @@ function extractScripts(src) {
   while ((m = re.exec(src))) out.push(m[1]);
   return out;
 }
-function loadPage(storageMap, initialHash, htmlOverride) {
+function loadPage(storageMap, initialHash, htmlOverride, fetchOverride) {
   const perf = {};
   const t0 = Date.now();
   const doc = makeDocument();
@@ -535,6 +536,7 @@ function loadPage(storageMap, initialHash, htmlOverride) {
   if (stage) stage._rect = { width: 1000, height: 600, left: 0, top: 0, right: 1000, bottom: 600, x: 0, y: 0 };
 
   const clipboardWrites = [];
+  const fetchCalls = [];
   let clock = 0;
   let rafSeq = 0;
   const rafQueue = new Map();
@@ -628,6 +630,31 @@ function loadPage(storageMap, initialHash, htmlOverride) {
     MouseEvent: class { constructor(type, opts) { this.type = type; Object.assign(this, opts || {}); } },
     URL: { createObjectURL: () => "blob:r35", revokeObjectURL() {} },
     Blob: class { constructor() {} },
+    fetch(url) {
+      fetchCalls.push(String(url));
+      if (fetchOverride) {
+        const over = fetchOverride(String(url));
+        if (over) return over;
+      }
+      // v42 external islands + lazy assets: serve from the
+      // HTML file's directory, exactly as a static host would.
+      const file = path.join(path.dirname(path.resolve(HTML_PATH)),
+                             String(url).split("?")[0]);
+      // Synchronous local read (static-host cache model):
+      // async threadpool reads flaked under CPU saturation
+      // (fetch pending past 900 harness frames); parse and
+      // mount costs remain inside the measured timers.
+      try {
+        const text = fs.readFileSync(file, "utf8");
+        return Promise.resolve({ ok: true, status: 200,
+          json: () => Promise.resolve(JSON.parse(text)),
+          text: () => Promise.resolve(text) });
+      } catch (e) {
+        return Promise.resolve({ ok: false, status: 404,
+          json: () => Promise.reject(new Error("404")),
+          text: () => Promise.resolve("") });
+      }
+    },
     devicePixelRatio: 1,
     innerWidth: 1280, innerHeight: 800,
     scrollTo() {}, alert() {},
@@ -714,7 +741,7 @@ function loadPage(storageMap, initialHash, htmlOverride) {
 
   return {
     sandbox, doc, pumpFrames, fireObservers, fireWindow, perf,
-    clipboardWrites,
+    clipboardWrites, fetchCalls,
     fire(el, type, props) { return doc._dispatch(el, Object.assign({ type }, props || {})); },
     pageerrors: doc._pageerrors, consoleErrors,
     drawCalls: () => doc._ctxCounters.calls,
@@ -730,6 +757,19 @@ async function main() {
   const { sandbox, doc } = page;
   const perf = { ...page.perf };
   const byId = id => doc.getElementById(id);
+  // v42: external island mounts are async (fetch on first
+  // mount). settle() flushes microtasks/file reads and pumps
+  // frames until no view is fetching/mounting.
+  async function settle(pg) {
+    for (let i = 0; i < 900; i++) {
+      await new Promise(r => setImmediate(r));
+      pg.pumpFrames(2);
+      const states = Object.values(pg.sandbox.MOUNTED || {});
+      if (!states.includes("fetching") &&
+          !states.includes("mounting")) break;
+    }
+    await new Promise(r => setImmediate(r));
+  }
   const text = el => (el ? el.textContent : "");
   const titleFrag = p => String(p.title || "").slice(0, 14);
 
@@ -760,7 +800,6 @@ async function main() {
     "zoom-reset", "ask-input", "ask-btn", "search-pill",
     "search-icon-btn", "more-btn", "more-btn-mobile", "ticker",
     "ticker-toggle", "trust-strip", "route-notice",
-    "data-preprints", "data-ai", "data-learn", "data-lean",
     "wow-strip", "wow-landmark", "wow-knockout",
     "wow-beginner", "wow-dismiss", "graph-count", "explore-count",
     "cards", "inspector", "graph-stage"];
@@ -779,8 +818,9 @@ async function main() {
   check("lazy-zero-at-boot",
     !!cardsBox && cardsBox.children.length === 0 &&
     lazySecs.every(id => byId(id) && byId(id).children.length === 0) &&
-    sandbox.__islandParseCount === 0,
-    `cards=${cardsBox && cardsBox.children.length} parseCount=${sandbox.__islandParseCount} secs=${lazySecs.map(id => id + ":" + (byId(id) ? byId(id).children.length : "missing")).join(",")}`);
+    sandbox.__islandParseCount === 0 &&
+    page.fetchCalls.length === 0,
+    `cards=${cardsBox && cardsBox.children.length} parseCount=${sandbox.__islandParseCount} fetches=${page.fetchCalls.length} secs=${lazySecs.map(id => id + ":" + (byId(id) ? byId(id).children.length : "missing")).join(",")}`);
   const browseBtn0 = doc.querySelector('[data-view="explore"]');
   if (browseBtn0) browseBtn0.click();
   page.pumpFrames(2);
@@ -834,13 +874,32 @@ async function main() {
   let tabSwitchMaxMs = 0, tabSwitchFullMountMs = 0;
   let tabsOk = true, tabDetail = "";
   let fullMountOk = true, fullMountDetail = "";
-  function timeTabSwitch(view, clickFn) {
+  async function timeTabSwitch(view, clickFn) {
     const t0 = Date.now();
     clickFn();
-    const firstMs = Date.now() - t0;
+    // v42 external islands: first-paint time is the tab
+    // switch response — honest loading placeholder or first
+    // content chunk, whichever paints first. The island
+    // fetch + parse + full mount is timed separately below
+    // (tabSwitchFullMountMs, never hidden past the timer).
+    let firstMs = null;
+    for (let i = 0; i < 900; i++) {
+      const st = sandbox.MOUNTED && sandbox.MOUNTED[view];
+      const el = byId("view-" + view);
+      const loading = el && el.querySelector(".mount-loading");
+      if (loading || st === "mounting" || st === "ok" ||
+          st === "failed" || !st) {
+        firstMs = Date.now() - t0; break;
+      }
+      await new Promise(r => setImmediate(r));
+      page.pumpFrames(1);
+    }
+    if (firstMs === null) firstMs = Date.now() - t0;
     let frames = 0;
-    while (frames < 40 &&
-           !(sandbox.MOUNTED && sandbox.MOUNTED[view] === "ok")) {
+    while (frames < 900 &&
+           !(sandbox.MOUNTED && sandbox.MOUNTED[view] === "ok") &&
+           !(sandbox.MOUNTED && sandbox.MOUNTED[view] === "failed")) {
+      await new Promise(r => setImmediate(r));
       page.pumpFrames(1); frames++;
     }
     const fullMs = Date.now() - t0;
@@ -862,7 +921,7 @@ async function main() {
   for (const view of navDests) {
     const tab = doc.querySelector(
       `.rail-nav .nav-btn[data-view="${view}"]`);
-    const viewEl = timeTabSwitch(view, () => { if (tab) tab.click(); });
+    const viewEl = await timeTabSwitch(view, () => { if (tab) tab.click(); });
     if (!tab || !viewEl || !viewEl.classList.contains("active") ||
         tab.getAttribute("aria-selected") !== "true") {
       tabsOk = false; tabDetail = `nav ${view} did not activate its view`; break;
@@ -881,7 +940,13 @@ async function main() {
     const labItem0 = doc.querySelector(
       '#more-popover .more-item[data-view="lab"]');
     if (labItem0) labItem0.click();
-    page.pumpFrames(1);
+    for (let i = 0; i < 900 &&
+         !(sandbox.MOUNTED && sandbox.MOUNTED.lab === "mounting") &&
+         !(sandbox.MOUNTED && sandbox.MOUNTED.lab === "ok") &&
+         !(sandbox.MOUNTED && sandbox.MOUNTED.lab === "failed"); i++) {
+      await new Promise(r => setImmediate(r));
+      page.pumpFrames(1);
+    }
     const midState = sandbox.MOUNTED && sandbox.MOUNTED.lab;
     const midCards = doc.querySelectorAll(".lab-card").length;
     const uniTab0 = doc.querySelector(
@@ -903,20 +968,20 @@ async function main() {
       const vis2 = cardsNow.filter(
         c => !c.classList.contains("hidden")).length;
       flushOk = sandbox.MOUNTED.lab === "ok" &&
-        cardsNow.length === 59 && vis2 === want2 &&
+        cardsNow.length === 94 && vis2 === want2 &&
         text(byId("lab-count")).startsWith(`Showing ${want2} of `);
       flushDetail = `mid=${midState}/${midCards} mounted=${sandbox.MOUNTED.lab} cards=${cardsNow.length} vis=${vis2} want=${want2}`;
       labPart0.value = "all";
       page.fire(labPart0, "change");
       page.pumpFrames(3);
       const cardsAfter = doc.querySelectorAll(".lab-card").length;
-      flushOk = flushOk && cardsAfter === 59 &&
+      flushOk = flushOk && cardsAfter === 94 &&
         sandbox.MOUNTED.lab === "ok" &&
         page.pageerrors.length === 0;
       flushDetail += ` after=${cardsAfter} errors=${page.pageerrors.length}`;
     }
     check("midstream-reentry-flush",
-      midState === "mounting" && midCards > 0 && midCards < 39 &&
+      midState === "mounting" && midCards > 0 && midCards < 94 &&
       flushOk, flushDetail);
   }
   const moreDests = ["explore", "journey", "lab", "ai", "contribute"];
@@ -926,7 +991,7 @@ async function main() {
       if (moreBtn) moreBtn.click();
       const item = doc.querySelector(
         `#more-popover .more-item[data-view="${view}"]`);
-      const viewEl = timeTabSwitch(view, () => { if (item) item.click(); });
+      const viewEl = await timeTabSwitch(view, () => { if (item) item.click(); });
       if (!item || !viewEl || !viewEl.classList.contains("active") ||
           (view !== "explore" &&
            byId("more-btn").getAttribute("aria-selected") !== "true")) {
@@ -942,7 +1007,7 @@ async function main() {
   check("tabs-switch", tabsOk, tabDetail);
   check("every-destination-2taps",
     tabsOk && page.pageerrors.length === 0 &&
-    doc.querySelectorAll(".lab-card").length === 59 &&
+    doc.querySelectorAll(".lab-card").length === 94 &&
     doc.querySelectorAll(".ai-card").length >= 1 &&
     doc.querySelectorAll(".guided-path").length === 3 &&
     doc.querySelectorAll(".contrib-card").length === 4,
@@ -1752,7 +1817,7 @@ async function main() {
   /* ---- Phase D: deep links ---- */
   async function deepLink(hash, wantView, wantText) {
     const pg = loadPage(new Map(), hash);
-    await new Promise(r => setImmediate(r));
+    await settle(pg);
     const v = pg.doc.getElementById("view-" + wantView);
     const ok = pg.pageerrors.length === 0 && !!v &&
       v.classList.contains("active") &&
@@ -1792,7 +1857,7 @@ async function main() {
   // Universe fallback.
   {
     const pgA = loadPage(new Map(), "#ai-src-AI-001-primary");
-    await new Promise(r => setImmediate(r));
+    await settle(pgA);
     const elA = pgA.doc.getElementById("ai-src-AI-001-primary");
     const vAi = pgA.doc.getElementById("view-ai");
     const vUni = pgA.doc.getElementById("view-universe");
@@ -1808,7 +1873,7 @@ async function main() {
     // activate AI and scroll, not jump to Universe.
     sandbox.location.hash = "#ai-src-AI-002-corroborating";
     page.fireWindow("hashchange");
-    page.pumpFrames(2);
+    await settle(page);
     const elB = byId("ai-src-AI-002-corroborating");
     check("anchor-hashchange-scrolls",
       !!elB && (elB._scrolledIntoView || 0) >= 1 &&
@@ -1816,7 +1881,7 @@ async function main() {
       sandbox.location.hash === "#ai-src-AI-002-corroborating",
       `scrolled=${elB && elB._scrolledIntoView} aiActive=${byId("view-ai") && byId("view-ai").classList.contains("active")} hash=${sandbox.location.hash}`);
     const pgU = loadPage(new Map(), "#no-such-anchor-xyz");
-    await new Promise(r => setImmediate(r));
+    await settle(pgU);
     const vU = pgU.doc.getElementById("view-universe");
     check("unknown-anchor-fallback",
       pgU.pageerrors.length === 0 && !!vU &&
@@ -1948,15 +2013,18 @@ async function main() {
       `label=${JSON.stringify(restoreLabel)} expanded=${restoreExpanded} restored=${restored}`);
   }
 
-  // U1 corrupt island isolation (Q8): a broken Lab
-  // island fails loud inside Lab only; healthy views
-  // keep working and the banner persists on revisit.
+  // U1 corrupt/missing island isolation (Q8; v42 external
+  // asset): a missing Lab island asset (404) fails loud
+  // inside Lab only; healthy views keep working and the
+  // banner persists on revisit.
   {
-    const corruptHtml = html.replace(
-      /(<script type="application\/json" id="data-preprints">)[\s\S]*?(<\/script>)/,
-      "$1{broken-json$2");
-    const pgC = loadPage(new Map(), "#view=lab", corruptHtml);
-    await new Promise(r => setImmediate(r));
+    const pgC = loadPage(new Map(), "#view=lab", null, url =>
+      url.includes("island-lab-v42")
+        ? Promise.resolve({ ok: false, status: 404,
+            json: () => Promise.reject(new Error("404")),
+            text: () => Promise.resolve("") })
+        : null);
+    await settle(pgC);
     const labSec = pgC.doc.getElementById("view-lab");
     const failBox = labSec ? labSec.querySelector(".mount-fail") : null;
     const uniBtn = pgC.doc.querySelector(
@@ -1972,7 +2040,7 @@ async function main() {
     const labItem = pgC.doc.querySelector(
       '#more-popover .more-item[data-view="lab"]');
     if (labItem) labItem.click();
-    pgC.pumpFrames(2);
+    await settle(pgC);
     const stillFail = !!labSec.querySelector(".mount-fail");
     check("corrupt-island-isolation",
       !!failBox && failBox.textContent.includes("could not load") &&

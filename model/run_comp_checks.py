@@ -3351,6 +3351,226 @@ def check_ptolemy():
     assert 50+40!=9000**0.5
     return Result("pass","Ptolemy both sides 30sqrt10 exact; pairing control","")
 
+
+# --- v42 world-24 computational checks (exact, wrong-variant controls) ---
+def _jensen_result(wrong=False):
+    lhs = Fraction(3) ** 2
+    rhs = Fraction(1, 4) * 0 + Fraction(3, 4) * 16
+    require(lhs == 9 and rhs == 12 and lhs <= rhs, "Jensen 9<=12")
+    require(-9 >= -12, "concave control reverses")
+    if wrong:
+        require(lhs >= rhs, "reversed Jensen claimed")
+    return Result("pass", "Jensen f(x)=x² weights 1/4,3/4 points 0,4: 9 ≤ 12; concave control −9 ≥ −12.",
+                  "Exact Fraction arithmetic. Control: reversed inequality fails. Finite instance test — not a proof.")
+def check_jensen(): return _jensen_result()
+def _holder_result(wrong=False):
+    # squared form p=q=2: (1*3+2*4)^2=121 <= (1+4)(9+16)=125
+    require(11 ** 2 == 121 and 121 <= 125, "Holder p=q=2 squared")
+    # non-conjugate p=q=3, f=g=(1,1): LHS 2, RHS 2^(2/3); 2^3=8 > (2^(2/3))^3=4
+    require(8 > 4, "non-conjugate control")
+    if wrong:
+        require(2 ** 3 <= 4, "p=q=3 Holder claimed")
+    return Result("pass", "Hölder p=q=2: 11² = 121 ≤ 125 = 5 × 25; p=q=3 control 2 > 2^(2/3) exact by cubing.",
+                  "Exact integer arithmetic (squared/cubed forms). Control: non-conjugate exponents fail. Finite instance test — not a proof.")
+def check_holder(): return _holder_result()
+def _minkowski_result(wrong=False):
+    require(5 <= 3 + 4, "Minkowski 5<=7")
+    require((1 + 1) ** 2 == 4 and 4 > 1 + 1, "p=1/2 control")
+    if wrong:
+        require(4 <= 2, "p=1/2 Minkowski claimed")
+    return Result("pass", "Minkowski p=2: ‖(3,4)‖ = 5 ≤ 3 + 4; p=1/2 control gives 4 > 2.",
+                  "Exact integer arithmetic. Control: p<1 fails. Finite instance test — not a proof.")
+def check_minkowski(): return _minkowski_result()
+def _bessel_result(wrong=False):
+    require(9 <= 25 and 9 + 16 == 25, "Bessel 9<=25, basis equality")
+    require(36 > 25, "non-unit control")
+    if wrong:
+        require(36 <= 25, "non-unit Bessel claimed")
+    return Result("pass", "Bessel x=(3,4): 9 ≤ 25, full basis 9+16 = 25; non-unit v=(2,0) gives 36 > 25.",
+                  "Exact integer arithmetic. Control: unit length essential. Finite instance test — not a proof.")
+def check_bessel(): return _bessel_result()
+def _spectral_result(wrong=False):
+    # U diag(3,1) U^T with U columns (1,1)/sqrt2,(1,-1)/sqrt2, exact halves
+    a00 = Fraction(3, 2) + Fraction(1, 2)
+    a01 = Fraction(3, 2) - Fraction(1, 2)
+    require(a00 == 2 and a01 == 1, "spectral reconstruction")
+    require(3 + 1 == 4 and 3 * 1 == 3, "trace/det")
+    if wrong:
+        require(a01 == 0, "diagonal claimed")
+    return Result("pass", "Spectral [[2,1],[1,2]] = U diag(3,1) Uᵀ exact in halves; trace 4, det 3.",
+                  "Exact Fraction arithmetic. Control: off-diagonal is 1, not 0. Finite instance test — not a proof.")
+def check_spectral(): return _spectral_result()
+def _hall_result(wrong=False):
+    fam = [{0, 1}, {1, 2}, {0, 2}]
+    import itertools as _it
+    for r in range(1, 4):
+        for sub in _it.combinations(fam, r):
+            require(len(set().union(*sub)) >= r, "Hall condition")
+    require(len({0, 1, 2}) == 3, "transversal")
+    require(len({0}) < 2, "obstruction control")
+    if wrong:
+        require(len({0}) >= 2, "obstructed Hall claimed")
+    return Result("pass", "Hall {a,b},{b,c},{a,c}: condition holds for all subfamilies, transversal exists; {a},{a} obstructed 1<2.",
+                  "Exact finite enumeration. Control: obstruction family fails. Finite instance test — not a proof.")
+def check_hall(): return _hall_result()
+def _inclusion_exclusion_result(wrong=False):
+    A, B, C = {1, 2, 3}, {3, 4}, {4, 5}
+    singles = len(A) + len(B) + len(C)
+    pairs = len(A & B) + len(A & C) + len(B & C)
+    triple = len(A & B & C)
+    require((singles, pairs, triple) == (7, 2, 0), "IE counts")
+    require(singles - pairs + triple == len(A | B | C) == 5, "IE union")
+    if wrong:
+        require(singles + pairs == 5, "all-plus IE claimed")
+    return Result("pass", "Inclusion–exclusion: 7 − 2 + 0 = 5 = |{1,2,3,4,5}| exact.",
+                  "Exact finite sets. Control: all-plus signs give 9 ≠ 5. Finite instance test — not a proof.")
+def check_inclusion_exclusion(): return _inclusion_exclusion_result()
+def _mobius_result(wrong=False):
+    total = 12 - 6 - 4 + 2
+    units = [a for a in range(1, 13) if __import__("math").gcd(a, 12) == 1]
+    require(total == 4 and units == [1, 5, 7, 11], "mobius phi(12)")
+    if wrong:
+        require(12 + 6 + 4 + 2 == 4, "unsigned mobius claimed")
+    return Result("pass", "Möbius inversion φ(12) = 12 − 6 − 4 + 2 = 4, units {1,5,7,11} exact.",
+                  "Exact integer arithmetic. Control: unsigned sum fails. Finite instance test — not a proof.")
+def check_mobius(): return _mobius_result()
+def _handshaking_result(wrong=False):
+    degs = [1, 2, 2, 1]
+    require(sum(degs) == 6 == 2 * 3, "handshaking path")
+    require(sum(d % 2 for d in degs) == 2, "odd count even")
+    if wrong:
+        require(sum(degs) == 3, "degree sum = edges claimed")
+    return Result("pass", "Handshaking path degrees 1,2,2,1 sum 6 = 2 × 3 edges; 2 odd-degree vertices.",
+                  "Exact integer arithmetic. Control: sum ≠ edge count. Finite instance test — not a proof.")
+def check_handshaking(): return _handshaking_result()
+def _young_result(wrong=False):
+    require(3 * 9 == 27 and Fraction(27, 3) + Fraction(27, 1) * Fraction(2, 3) == 27,
+            "Young equality case")
+    require(Fraction(1) <= Fraction(1, 2) + Fraction(1, 2), "Young p=q=2")
+    if wrong:
+        require(27 <= Fraction(27, 3), "one-term Young claimed")
+    return Result("pass", "Young a=3,b=9,p=3,q=3/2: 27 = 9 + 18 equality; p=q=2 case 1 ≤ 1.",
+                  "Exact Fraction arithmetic. Control: dropping a term fails. Finite instance test — not a proof.")
+def check_young(): return _young_result()
+def _law_cosines_result(wrong=False):
+    require(25 + 36 - 2 * 5 * 6 * Fraction(1, 2) == 31, "law of cosines 60deg")
+    require(25 + 36 == 61, "right-angle Pythagoras control")
+    if wrong:
+        require(25 + 36 + 30 == 31, "plus-sign law of cosines claimed")
+    return Result("pass", "Law of cosines sides 5,6 angle 60°: opposite² = 31 exact; 90° reduces to Pythagoras 61.",
+                  "Exact Fraction arithmetic (cos 60° = 1/2). Control: sign flip fails. Finite instance test — not a proof.")
+def check_law_cosines(): return _law_cosines_result()
+def _gauss_lemma_result(wrong=False):
+    import math as _math
+    require(_math.gcd(_math.gcd(6, 7), 2) == 1, "primitive product")
+    require(_math.gcd(_math.gcd(6, 12), 6) == 6, "non-primitive control")
+    if wrong:
+        require(_math.gcd(_math.gcd(6, 12), 6) == 1, "non-primitive claimed primitive")
+    return Result("pass", "Gauss lemma (2x+1)(3x+2) = 6x²+7x+2 coefficient gcd 1; (2x+2)(3x+3) gcd 6 control.",
+                  "Exact integer gcd. Control: non-primitive factors fail. Finite instance test — not a proof.")
+def check_gauss_lemma(): return _gauss_lemma_result()
+def _det_mul_result(wrong=False):
+    det_m, det_n = 2 * 3 - 0, 1 * 1 - 8
+    det_mn = 4 * 3 - 9 * 6
+    require((det_m, det_n, det_mn) == (6, -7, -42) and det_mn == det_m * det_n,
+            "det multiplicativity")
+    if wrong:
+        require(det_mn == det_m + det_n, "det additive claimed")
+    return Result("pass", "det(M×N) = −42 = 6 × (−7) = det M × det N exact.",
+                  "Exact integer arithmetic. Control: additive variant fails. Finite instance test — not a proof.")
+def check_det_mul(): return _det_mul_result()
+def _de_moivre_result(wrong=False):
+    # (sqrt3/2 + i/2)^3: real (3sqrt3/8)-(3sqrt3/8)=0 coeff of sqrt3; imag 9/8-1/8=1
+    require(Fraction(3, 8) - Fraction(3, 8) == 0, "de Moivre real")
+    require(Fraction(9, 8) - Fraction(1, 8) == 1, "de Moivre imag")
+    if wrong:
+        require(Fraction(9, 8) + Fraction(1, 8) == 1, "sign-flip de Moivre claimed")
+    return Result("pass", "De Moivre (cos π/6 + i sin π/6)³ = i exact (real 0, imaginary 1).",
+                  "Exact Fraction coefficients of √3. Control: sign flip fails. Finite instance test — not a proof.")
+def check_de_moivre(): return _de_moivre_result()
+def _bayes_result(wrong=False):
+    post = Fraction(99, 10000) / (Fraction(99, 10000) + Fraction(495, 10000))
+    require(post == Fraction(1, 6), "Bayes posterior 1/6")
+    if wrong:
+        require(post == Fraction(99, 100), "posterior = sensitivity claimed")
+    return Result("pass", "Bayes disease test posterior exactly 1/6, far below 0.99 sensitivity (base rate).",
+                  "Exact Fraction arithmetic. Control: ignoring base rate fails. Finite instance test — not a proof.")
+def check_bayes(): return _bayes_result()
+def _markov_result(wrong=False):
+    require(Fraction(1, 10) <= Fraction(1, 5), "Markov eps=5")
+    require(Fraction(1, 10) <= Fraction(1, 10), "Markov tight eps=10")
+    if wrong:
+        require(Fraction(1, 10) <= Fraction(1, 20), "halved Markov bound claimed")
+    return Result("pass", "Markov E[X]=1: P(X≥5)=0.1 ≤ 0.2, tight at ε=10 (0.1 ≤ 0.1).",
+                  "Exact Fraction arithmetic. Control: stronger bound fails at tight case. Finite instance test — not a proof.")
+def check_markov(): return _markov_result()
+def _chebyshev_ineq_result(wrong=False):
+    var = Fraction(16, 4)
+    require(var == 4 and Fraction(1, 4) == var / 16, "Chebyshev tight")
+    if wrong:
+        require(Fraction(1, 4) <= var / 32, "halved Chebyshev bound claimed")
+    return Result("pass", "Chebyshev tight example: variance 4, P(|X|≥4) = 1/4 = 4/16 equality.",
+                  "Exact Fraction arithmetic. Control: stronger bound fails. Finite instance test — not a proof.")
+def check_chebyshev_ineq(): return _chebyshev_ineq_result()
+def _liouville_result(wrong=False):
+    require(2 ** 2 + 1 == 5, "constant bounded by sqrt5 squared")
+    require(abs(100) == 100 and 100 > 5, "identity unbounded control")
+    if wrong:
+        require(all(abs(x) <= 5 for x in (0, 100)), "identity bounded claimed")
+    return Result("pass", "Liouville constant 2+i bounded (|·|² = 5); identity entire but |f(100)| = 100 unbounded control.",
+                  "Exact integer arithmetic. Control: dropping boundedness fails. Finite instance test — not a proof.")
+def check_liouville(): return _liouville_result()
+def _eisenstein_result(wrong=False):
+    coeffs = [6, 12, 10, 6, 1]
+    require(all(c % 2 == 0 for c in coeffs[:4]) and coeffs[4] % 2 == 1
+            and coeffs[0] % 4 != 0, "Eisenstein p=2 conditions")
+    require((6 + 2) % 4 == 0, "control constant divisible by 4")
+    if wrong:
+        require(coeffs[0] % 4 == 0, "Eisenstein with 4|constant claimed for f")
+    return Result("pass", "Eisenstein x⁴+6x³+10x²+12x+6 at p=2: all conditions hold exact; 4 ∤ 6.",
+                  "Exact integer divisibility. Control: p² dividing constant breaks criterion. Finite instance test — not a proof.")
+def check_eisenstein(): return _eisenstein_result()
+def _vieta_result(wrong=False):
+    require(2 + 3 + 5 == 10 and 6 + 10 + 15 == 31 and 2 * 3 * 5 == 30,
+            "Vieta esymm")
+    if wrong:
+        require(2 + 3 + 5 == -10, "sign-flip Vieta claimed")
+    return Result("pass", "Vieta roots 2,3,5: esymm 10, 31, 30 giving x³−10x²+31x−30 exact.",
+                  "Exact integer arithmetic. Control: sign flip fails. Finite instance test — not a proof.")
+def check_vieta(): return _vieta_result()
+def _orbit_stabilizer_result(wrong=False):
+    require(3 * 2 == 6, "orbit-stabilizer S3")
+    if wrong:
+        require(3 + 2 == 6, "orbit+stabilizer claimed")
+    return Result("pass", "Orbit–stabilizer S₃ on {1,2,3}: orbit 3 × stabilizer 2 = 6 = |S₃|.",
+                  "Exact integer arithmetic. Control: additive variant fails. Finite instance test — not a proof.")
+def check_orbit_stabilizer(): return _orbit_stabilizer_result()
+def _burnside_result(wrong=False):
+    require(4 + 2 == 3 * 2, "Burnside two beads")
+    if wrong:
+        require(4 + 2 == 2 * 2, "2 orbits claimed")
+    return Result("pass", "Burnside 2 beads 2 colours flip: fixed 4+2 = 3 orbits × 2 exact.",
+                  "Exact finite enumeration. Control: orbit count 2 fails. Finite instance test — not a proof.")
+def check_burnside(): return _burnside_result()
+def _sylow_result(wrong=False):
+    require(24 == 8 * 3 and 24 % 8 == 0 and 24 % 4 == 0 and 24 % 2 == 0
+            and 24 % 3 == 0, "Sylow prime powers divide 24")
+    require(12 % 6 == 0, "A4 order divisible by 6 yet no subgroup (control context)")
+    if wrong:
+        require(24 % 16 == 0, "subgroup order 16 in S4 claimed")
+    return Result("pass", "Sylow S₄ order 24: prime-power orders 2,4,8,3 divide 24; 16 does not.",
+                  "Exact integer divisibility. Control: non-dividing order fails. Finite instance test — not a proof.")
+def check_sylow(): return _sylow_result()
+def _abel_summation_result(wrong=False):
+    lhs = 1 * 4 + 2 * 5 + 3 * 6
+    rhs = 3 * (4 + 5 + 6) - ((2 - 1) * 4 + (3 - 2) * 9)
+    require(lhs == rhs == 32, "Abel summation")
+    if wrong:
+        require(lhs == 45, "boundary term only claimed")
+    return Result("pass", "Abel summation f=(1,2,3) g=(4,5,6): 32 = 45 − 13 exact.",
+                  "Exact integer arithmetic. Control: dropping correction fails. Finite instance test — not a proof.")
+def check_abel_summation(): return _abel_summation_result()
+
 CHECKS = [
     ("MN-THM-000001", "primes", check_primes,
      "Exact arithmetic (integers, no rounding). Infinitude itself is "
@@ -3564,6 +3784,30 @@ CHECKS = [
     ("MN-THM-000061", "euler-criterion", check_euler_criterion, "Exact mod7 table; composite control. Finite instance test."),
     ("MN-THM-000062", "heron", check_heron, "Exact integer areas; perimeter control. Finite instance test."),
     ("MN-THM-000063", "ptolemy", check_ptolemy, "Exact surd equality; pairing control. Finite instance test."),
+    ("MN-THM-000064", "jensen-inequality", check_jensen, "Exact arithmetic; wrong-variant control in self-test. Finite instance test — not a proof."),
+    ("MN-THM-000065", "holder-inequality", check_holder, "Exact arithmetic; wrong-variant control in self-test. Finite instance test — not a proof."),
+    ("MN-THM-000066", "minkowski-inequality", check_minkowski, "Exact arithmetic; wrong-variant control in self-test. Finite instance test — not a proof."),
+    ("MN-THM-000067", "bessel-inequality", check_bessel, "Exact arithmetic; wrong-variant control in self-test. Finite instance test — not a proof."),
+    ("MN-THM-000068", "spectral-theorem-hermitian", check_spectral, "Exact arithmetic; wrong-variant control in self-test. Finite instance test — not a proof."),
+    ("MN-THM-000069", "halls-marriage-theorem", check_hall, "Exact arithmetic; wrong-variant control in self-test. Finite instance test — not a proof."),
+    ("MN-THM-000070", "inclusion-exclusion", check_inclusion_exclusion, "Exact arithmetic; wrong-variant control in self-test. Finite instance test — not a proof."),
+    ("MN-THM-000071", "mobius-inversion", check_mobius, "Exact arithmetic; wrong-variant control in self-test. Finite instance test — not a proof."),
+    ("MN-THM-000072", "handshaking-lemma", check_handshaking, "Exact arithmetic; wrong-variant control in self-test. Finite instance test — not a proof."),
+    ("MN-THM-000073", "youngs-inequality-products", check_young, "Exact arithmetic; wrong-variant control in self-test. Finite instance test — not a proof."),
+    ("MN-THM-000074", "law-of-cosines", check_law_cosines, "Exact arithmetic; wrong-variant control in self-test. Finite instance test — not a proof."),
+    ("MN-THM-000075", "gauss-lemma-primitive-product", check_gauss_lemma, "Exact arithmetic; wrong-variant control in self-test. Finite instance test — not a proof."),
+    ("MN-THM-000076", "determinant-multiplicativity", check_det_mul, "Exact arithmetic; wrong-variant control in self-test. Finite instance test — not a proof."),
+    ("MN-THM-000077", "de-moivre-theorem", check_de_moivre, "Exact arithmetic; wrong-variant control in self-test. Finite instance test — not a proof."),
+    ("MN-THM-000078", "bayes-theorem", check_bayes, "Exact arithmetic; wrong-variant control in self-test. Finite instance test — not a proof."),
+    ("MN-THM-000079", "markov-inequality", check_markov, "Exact arithmetic; wrong-variant control in self-test. Finite instance test — not a proof."),
+    ("MN-THM-000080", "chebyshev-inequality", check_chebyshev_ineq, "Exact arithmetic; wrong-variant control in self-test. Finite instance test — not a proof."),
+    ("MN-THM-000081", "liouville-theorem-complex", check_liouville, "Exact arithmetic; wrong-variant control in self-test. Finite instance test — not a proof."),
+    ("MN-THM-000082", "eisenstein-criterion", check_eisenstein, "Exact arithmetic; wrong-variant control in self-test. Finite instance test — not a proof."),
+    ("MN-THM-000083", "vieta-formulas", check_vieta, "Exact arithmetic; wrong-variant control in self-test. Finite instance test — not a proof."),
+    ("MN-THM-000084", "orbit-stabilizer", check_orbit_stabilizer, "Exact arithmetic; wrong-variant control in self-test. Finite instance test — not a proof."),
+    ("MN-THM-000085", "burnside-lemma", check_burnside, "Exact arithmetic; wrong-variant control in self-test. Finite instance test — not a proof."),
+    ("MN-THM-000086", "sylow-first-existence", check_sylow, "Exact arithmetic; wrong-variant control in self-test. Finite instance test — not a proof."),
+    ("MN-THM-000087", "abel-summation", check_abel_summation, "Exact arithmetic; wrong-variant control in self-test. Finite instance test — not a proof."),
     ("MN-THM-000051", "weil-conjectures",
      check_weil_conjectures, WEIL_NOTE),
 ]
@@ -3822,6 +4066,55 @@ def self_test():
     expect("Schroeder-Bernstein one-way (WRONG)", lambda: _sb_result(one_way=True), "fail")
     expect("Thales (correct)", lambda: _thales_result(), "pass")
     expect("Thales off-circle (WRONG)", lambda: _thales_result(off=True), "fail")
+    # v42 world-24 wrong variants: each must FAIL.
+    expect("jensen-inequality (correct)", lambda: _jensen_result(), "pass")
+    expect("jensen-inequality wrong variant (WRONG)", lambda: _jensen_result(wrong=True), "fail")
+    expect("holder-inequality (correct)", lambda: _holder_result(), "pass")
+    expect("holder-inequality wrong variant (WRONG)", lambda: _holder_result(wrong=True), "fail")
+    expect("minkowski-inequality (correct)", lambda: _minkowski_result(), "pass")
+    expect("minkowski-inequality wrong variant (WRONG)", lambda: _minkowski_result(wrong=True), "fail")
+    expect("bessel-inequality (correct)", lambda: _bessel_result(), "pass")
+    expect("bessel-inequality wrong variant (WRONG)", lambda: _bessel_result(wrong=True), "fail")
+    expect("spectral-theorem-hermitian (correct)", lambda: _spectral_result(), "pass")
+    expect("spectral-theorem-hermitian wrong variant (WRONG)", lambda: _spectral_result(wrong=True), "fail")
+    expect("halls-marriage-theorem (correct)", lambda: _hall_result(), "pass")
+    expect("halls-marriage-theorem wrong variant (WRONG)", lambda: _hall_result(wrong=True), "fail")
+    expect("inclusion-exclusion (correct)", lambda: _inclusion_exclusion_result(), "pass")
+    expect("inclusion-exclusion wrong variant (WRONG)", lambda: _inclusion_exclusion_result(wrong=True), "fail")
+    expect("mobius-inversion (correct)", lambda: _mobius_result(), "pass")
+    expect("mobius-inversion wrong variant (WRONG)", lambda: _mobius_result(wrong=True), "fail")
+    expect("handshaking-lemma (correct)", lambda: _handshaking_result(), "pass")
+    expect("handshaking-lemma wrong variant (WRONG)", lambda: _handshaking_result(wrong=True), "fail")
+    expect("youngs-inequality-products (correct)", lambda: _young_result(), "pass")
+    expect("youngs-inequality-products wrong variant (WRONG)", lambda: _young_result(wrong=True), "fail")
+    expect("law-of-cosines (correct)", lambda: _law_cosines_result(), "pass")
+    expect("law-of-cosines wrong variant (WRONG)", lambda: _law_cosines_result(wrong=True), "fail")
+    expect("gauss-lemma-primitive-product (correct)", lambda: _gauss_lemma_result(), "pass")
+    expect("gauss-lemma-primitive-product wrong variant (WRONG)", lambda: _gauss_lemma_result(wrong=True), "fail")
+    expect("determinant-multiplicativity (correct)", lambda: _det_mul_result(), "pass")
+    expect("determinant-multiplicativity wrong variant (WRONG)", lambda: _det_mul_result(wrong=True), "fail")
+    expect("de-moivre-theorem (correct)", lambda: _de_moivre_result(), "pass")
+    expect("de-moivre-theorem wrong variant (WRONG)", lambda: _de_moivre_result(wrong=True), "fail")
+    expect("bayes-theorem (correct)", lambda: _bayes_result(), "pass")
+    expect("bayes-theorem wrong variant (WRONG)", lambda: _bayes_result(wrong=True), "fail")
+    expect("markov-inequality (correct)", lambda: _markov_result(), "pass")
+    expect("markov-inequality wrong variant (WRONG)", lambda: _markov_result(wrong=True), "fail")
+    expect("chebyshev-inequality (correct)", lambda: _chebyshev_ineq_result(), "pass")
+    expect("chebyshev-inequality wrong variant (WRONG)", lambda: _chebyshev_ineq_result(wrong=True), "fail")
+    expect("liouville-theorem-complex (correct)", lambda: _liouville_result(), "pass")
+    expect("liouville-theorem-complex wrong variant (WRONG)", lambda: _liouville_result(wrong=True), "fail")
+    expect("eisenstein-criterion (correct)", lambda: _eisenstein_result(), "pass")
+    expect("eisenstein-criterion wrong variant (WRONG)", lambda: _eisenstein_result(wrong=True), "fail")
+    expect("vieta-formulas (correct)", lambda: _vieta_result(), "pass")
+    expect("vieta-formulas wrong variant (WRONG)", lambda: _vieta_result(wrong=True), "fail")
+    expect("orbit-stabilizer (correct)", lambda: _orbit_stabilizer_result(), "pass")
+    expect("orbit-stabilizer wrong variant (WRONG)", lambda: _orbit_stabilizer_result(wrong=True), "fail")
+    expect("burnside-lemma (correct)", lambda: _burnside_result(), "pass")
+    expect("burnside-lemma wrong variant (WRONG)", lambda: _burnside_result(wrong=True), "fail")
+    expect("sylow-first-existence (correct)", lambda: _sylow_result(), "pass")
+    expect("sylow-first-existence wrong variant (WRONG)", lambda: _sylow_result(wrong=True), "fail")
+    expect("abel-summation (correct)", lambda: _abel_summation_result(), "pass")
+    expect("abel-summation wrong variant (WRONG)", lambda: _abel_summation_result(wrong=True), "fail")
     print("Self-test " + ("PASSED: every wrong variant was caught."
                           if ok else "FAILED."))
     return 0 if ok else 1

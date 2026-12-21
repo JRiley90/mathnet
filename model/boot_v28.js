@@ -159,8 +159,9 @@ MATHNET_BOOT.register("data", function () {
    "view-journey", "view-learn", "view-lean", "view-lab",
    "view-ai", "view-contribute", "search-input",
    "search-field", "explore-count", "wow-strip",
-   "data-preprints", "data-ai", "data-learn", "data-lean",
-   "data-journey", "data-contribute"].forEach(function (id) {
+   /* v42: all U1 islands are external lazy assets
+    * (fetched on first mount, zero boot fetch). */
+   ].forEach(function (id) {
     bootAssert(document.getElementById(id),
       "required DOM node #" + id + " missing");
   });
