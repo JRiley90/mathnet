@@ -161,7 +161,7 @@ _REPO_TEMPLATE = (_HERE.parent / "cycle24-work" / "base-template"
                   / "mathnet-mathematical-intelligence-network.html")
 TEMPLATE = str(_REPO_TEMPLATE.resolve()) if _REPO_TEMPLATE.exists() else str(
     (_HERE / "../../../your_files/mathnet-mathematical-intelligence-network/mathnet-mathematical-intelligence-network.html").resolve())
-OUT = "generated-prototype-v42.html"
+OUT = "generated-prototype-v43.html"
 
 m = json.load(open(MODEL))
 html = open(TEMPLATE).read()
@@ -1023,11 +1023,7 @@ def proof_js(t):
         "sources": _sources_js, "widget": _widget,
         "formalAlt": _formal_alt,
         "humanReview": t["human_review_status"],
-        "publicLabel": (
-            "FORMALLY VERIFIED \u2014 INDEPENDENT MACHINE "
-            "CHECKING PASSED \u2014 HUMAN MATHEMATICAL "
-            "REVIEW ONGOING"
-            if t["legacy_id"] == "riemann-hypothesis" else ""),
+        "publicLabel": "",  # v43 N11: RH badge dropped (Gemini)
     }
     return "  " + json.dumps(obj, ensure_ascii=False, separators=(",", ":")) + ","
 
@@ -2843,9 +2839,8 @@ patch_once("document.querySelectorAll('.tab').forEach(function(t){\n"
            "  if (m) return {view:m[1], proof:null};\n"
            "  return null;\n"
            "}\n"
-           "function setHash(h){\n"
-           "  try { history.replaceState(null, '', h); } catch (e) {}\n"
-           "}\n"
+           "function setHash(h,p){try{history[p?'pushState':'replaceState'](null,'',h);}catch(e){}}\n"
+           "window.addEventListener('popstate',applyHash);\n"
            "function applyHash(){\n"
            "  var r = parseHash(location.hash);\n"
            "  if (!r){ showView('universe'); return; }\n"
@@ -2859,33 +2854,24 @@ patch_once("document.querySelectorAll('.tab').forEach(function(t){\n"
            "}\n"
            "window.addEventListener('hashchange', applyHash);\n"
            "function copyText(text, btn){\n"
-           "  function done(){\n"
-           "    if (!btn) return;\n"
+           "  function done(ok){ if (!btn) return;\n"
            "    var old = btn.textContent;\n"
-           "    btn.textContent = '\u2713 Copied';\n"
-           "    btn.classList.add('copied');\n"
+           "    btn.textContent = ok===false ? 'Copy failed - select and copy manually' : '\u2713 Copied'; if (ok!==false) btn.classList.add('copied');\n"
            "    var live = document.getElementById('copy-live');\n"
-           "    if (!live){ live = document.createElement('span');\n"
-           "      live.id = 'copy-live'; live.className = 'sr-only';\n"
-           "      live.setAttribute('aria-live', 'polite');\n"
-           "      document.body.appendChild(live); }\n"
-           "    live.textContent = 'Copied to clipboard';\n"
-           "    setTimeout(function(){ btn.textContent = old;\n"
-           "      btn.classList.remove('copied'); }, 1400);\n"
+           "    if (!live){ live = document.createElement('span'); live.id = 'copy-live'; live.className = 'sr-only'; live.setAttribute('aria-live', 'polite'); document.body.appendChild(live); }\n"
+           "    live.textContent = ok===false ? 'Copy failed - select and copy manually' : 'Copied to clipboard';\n"
+           "    setTimeout(function(){ btn.textContent = old; btn.classList.remove('copied'); }, 1400);\n"
            "  }\n"
            "  function fallback(){\n"
-           "    var ta = document.createElement('textarea');\n"
-           "    ta.value = text;\n"
+           "    var ta = document.createElement('textarea'); ta.value = text;\n"
            "    ta.style.position = 'fixed'; ta.style.opacity = '0';\n"
-           "    document.body.appendChild(ta);\n"
-           "    ta.select();\n"
-           "    try { document.execCommand('copy'); } catch (e) {}\n"
-           "    document.body.removeChild(ta);\n"
-           "    done();\n"
+           "    document.body.appendChild(ta); ta.select();\n"
+           "    var ok=false; try { ok=document.execCommand('copy'); } catch (e) {}\n"
+           "    document.body.removeChild(ta); done(ok); return ok;\n"
            "  }\n"
-           "  if (navigator.clipboard && navigator.clipboard.writeText){\n"
-           "    navigator.clipboard.writeText(text).then(done, fallback);\n"
-           "  } else { fallback(); }\n"
+           "  if (navigator.clipboard && navigator.clipboard.writeText)\n"
+           "    return navigator.clipboard.writeText(text).then(function(){done(true);return true;},fallback);\n"
+           "  return Promise.resolve(fallback());\n"
            "}\n"
            "document.querySelectorAll('.term').forEach(function(term){\n"
            "  var pre = term.querySelector('pre');\n"
@@ -2954,13 +2940,15 @@ assert all(i["verification"]["human_refereed"] is False for i in _lab_items), \
     "a lab item claims human refereeing — refusing to build"
 assert len(_ai) == 25 and all(e.get("banzai_line") for e in _ai), \
     "ai-breakthroughs.json incomplete — refusing to build"
-assert len(_facts) == 81 and [e["id"] for e in _facts] == \
-    [f"FACT-{i:03d}" for i in range(1, 82)], "ai-facts.json incomplete"
+assert len(_facts) == 131 and sorted(e["id"] for e in _facts) == \
+    [f"FACT-{i:03d}" for i in range(1, 132)], "ai-facts.json incomplete"
+assert [e["year"] for e in _facts] == sorted(e["year"] for e in _facts), \
+    "SI Facts not in chronological order"
 # Option B lazy asset: Facts ship beside the HTML, fetched only
 # when the Facts view first opens (never inlined: rendered Facts
 # would breach the 2,450,000B ceiling).
 (_HERE / "assets").mkdir(exist_ok=True)
-(_HERE / "assets" / "ai-facts-v42.json").write_text(
+(_HERE / "assets" / "ai-facts-v43.json").write_text(
     json.dumps(_facts, ensure_ascii=False, separators=(",", ":")),
     encoding="utf-8")
 
@@ -3064,7 +3052,7 @@ for _fn, _txt in _lean_files.items():
     _lean_decls[_fn] = re.findall(r"^(?:theorem|lemma|def)\s+(\S+)",
                                   _txt, re.M)
 _LAB_DOC = ("https://docs.google.com/document/d/"
-            "1_-K9cD3la-YI4AsjpRJNCY1PCZZMEXmqMXDkr-aH9vs/edit")
+            "1_-K9cD3la-YI4AsjpRJNCY1PCZZMEXmqMXDkr-aH9vs/view")
 _LAB_BANNER = ("AUTHOR'S RESEARCH PREPRINTS — NOT HUMAN-REFEREED. "
                "These results are from J. Riley's working manuscripts "
                "(From Grokking to Geometry, EMO and CCA_GAUGE). They are strictly separated "
@@ -3366,14 +3354,14 @@ _ai_html = (
     'meets.</p>\n  </section>\n\n  ')
 
 
-# --- AI/SI Facts (v39, Option B lazy asset) ---
+# --- SI Facts (v39 lazy asset; renamed +50 v43, Jake 22 Dec) ---
 from collections import Counter as _Counter
 _fc = _Counter(e["category"] for e in _facts)
 _facts_html = (
-    '<section class="view" id="view-facts" aria-label="AI/SI Facts">\n'
-    '    <div class="mono-mast mono-mast-sub"><h2>AI/SI Facts</h2>'
+    '<section class="view" id="view-facts" aria-label="SI Facts">\n'
+    '    <div class="mono-mast mono-mast-sub"><h2>SI Facts</h2>'
     '<p class="mono-scope">Interesting, sourced, and labelled. Short facts '
-    'about artificial intelligence: what happened, when, who did it, and '
+    'about synthetic intelligence: what happened, when, who did it, and '
     'where we read it. Every number comes from its named source; where a '
     'famous claim turned out to be folklore, the fact says so. Documented '
     'facts, not proofs — nothing here is counted in MATHNET proof '
@@ -3419,7 +3407,7 @@ function card(e){
 function load(){
  if(loaded||loading)return;loading=true;
  var st=document.getElementById("facts-status");if(st)st.textContent="Loading facts…";
- (typeof fetch==="function"?fetch("assets/ai-facts-v42.json"):Promise.reject(new Error("no fetch"))).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+ (typeof fetch==="function"?fetch("assets/ai-facts-v43.json"):Promise.reject(new Error("no fetch"))).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
  .then(function(d){loaded=true;loading=false;
   document.getElementById("facts-list").innerHTML=d.map(card).join("");
   if(st)st.textContent=d.length+" facts, loaded.";
@@ -3433,7 +3421,7 @@ document.addEventListener("click",function(ev){
  if(c){document.querySelectorAll(".facts-chip").forEach(function(x){x.setAttribute("aria-pressed",x===c?"true":"false");});
   var cat=c.getAttribute("data-cat");
   document.querySelectorAll(".fact-card").forEach(function(x){x.style.display=(cat==="all"||x.getAttribute("data-category")===cat)?"":"none";});}});
-function hashCheck(){if(/#view=facts|#fact=FACT-/.test(location.hash)){if(typeof showView==="function")showView("facts");load();}}
+function hashCheck(){if(/#view=(facts|si-facts|ai-si-facts)|#fact=FACT-/.test(location.hash)){if(typeof showView==="function")showView("facts");load();}}
 window.addEventListener("hashchange",hashCheck);hashCheck();
 })();
 </script>
@@ -3446,13 +3434,13 @@ _bridge_html = (
  '<p class="tierI"><strong>Indexed from Mathlib (commit fc4f59e) \u00b7 Not audited by MATHNET.</strong> '
  '5,000 declarations, metadata only. Tier I: excluded from Established counts.</p>'
  '</div>'
- '<div class="tierI"><label>Search the index <input id="bridge-q" '
+ '<div class="tierI"><label>Search the index <input id="bridge-q"' ' autocomplete=off autocapitalize=none spellcheck=false inputmode=search enterkeyhint=search '
  'placeholder="prime, dvd" disabled></label>'
  '<p id="bridge-status" aria-live="polite">'
  'Loads on open.</p><ul id="bridge-list"></ul>'
  '<p>Third-Party Notices. '
- 'Apache-2.0 only. <a href="assets/third-party-notices-v42.txt">Full notices '
- '+ Apache-2.0 text</a> \u00b7 <a href="assets/mathlib-bridge-v42.manifest.json">'
+ 'Apache-2.0 only. <a href="assets/third-party-notices-v43.txt">Full notices '
+ '+ Apache-2.0 text</a> \u00b7 <a href="assets/mathlib-bridge-v43.manifest.json">'
  'Index manifest</a></p></div></section>\n  ')
 _bridge_js = r"""
 <script>(function(){var d=document,E=null,loading=false;function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&"+"quot;");}
@@ -3461,8 +3449,8 @@ function render(q){var t=performance.now(),all=E.filter(function(e){return (e.na
 d.getElementById("bridge-list").innerHTML=hits.map(function(e){var src="https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/"+e.file+"#L"+e.line,doc="https://leanprover-community.github.io/mathlib4_docs/"+e.module.replace(/\./g,"/")+".html#"+e.name;return "<li><code>"+esc(e.name)+"</code> ("+esc(e.kind)+") \u2014 "+esc(e.module)+" \u00b7 "+esc(e.authors_header)+" \u00b7 <a href=\""+href(src)+"\">View in Lean (pinned source)</a> \u00b7 <a href=\""+href(doc)+"\">documentation (online)</a> \u00b7 <a href=\"https://docs.google.com/forms/d/e/1FAIpQLScKvrLTCSO4Kquv_W-2bvOw7Z4BHNOQ4mrLXteFJCG-DqnbpA/viewform\">Nominate for MATHNET full bar</a></li>";}).join("");
 d.getElementById("bridge-status").textContent=hits.length+" shown of "+all.length+" matches ("+E.length+" indexed), "+(performance.now()-t).toFixed(1)+"ms.";}
 function load(){if(E||loading)return;loading=true;var st=d.getElementById("bridge-status");
-var gz=(typeof DecompressionStream==="function")?fetch("assets/mathlib-bridge-v42.json.gz").then(function(r){if(!r.ok)throw new Error(r.status);return new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).json();}):Promise.reject(new Error("no DS"));
-gz.catch(function(){return fetch("assets/mathlib-bridge-v42.json").then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});})
+var gz=(typeof DecompressionStream==="function")?fetch("assets/mathlib-bridge-v43.json.gz").then(function(r){if(!r.ok)throw new Error(r.status);return new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).json();}):Promise.reject(new Error("no DS"));
+gz.catch(function(){return fetch("assets/mathlib-bridge-v43.json").then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});})
 .then(function(j){E=j.entries;loading=false;var q=d.getElementById("bridge-q");q.disabled=false;if(!q.value)q.value="prime";render(q.value.toLowerCase());})
 .catch(function(){loading=false;st.textContent="Index could not load.";});}
 d.addEventListener("click",function(ev){var t=ev.target.closest?ev.target.closest("[data-view]"):null;if(t&&t.getAttribute("data-view")==="bridge")load();});
@@ -3690,15 +3678,15 @@ _BUILD_INPUTS = (
     "ai-breakthroughs.json", "ai-facts.json", "evidence_layers.py",
     "learn_guide.py", "graph_layout.py",
     "narrow_layout.py",
-    "assets/mathlib-bridge-v42.json",
-    "assets/mathlib-bridge-v42.json.gz",
-    "assets/mathlib-bridge-v42.manifest.json",
-    "assets/third-party-notices-v42.txt")
+    "assets/mathlib-bridge-v43.json",
+    "assets/mathlib-bridge-v43.json.gz",
+    "assets/mathlib-bridge-v43.manifest.json",
+    "assets/third-party-notices-v43.txt")
 _build_sha = hashlib.sha256()
 for _bi in _BUILD_INPUTS:
     _build_sha.update(_bi.encode("utf-8"))
     _build_sha.update((_HERE / _bi).read_bytes())
-_BUILD_MARKER = "v42-" + _build_sha.hexdigest()[:12]
+_BUILD_MARKER = "v43-" + _build_sha.hexdigest()[:12]
 patch_once('<meta name="color-scheme" content="dark light" />',
            '<meta name="color-scheme" content="dark light" />\n'
            f'<meta name="mathnet-build" '
@@ -3743,7 +3731,7 @@ _bucket_opts = "".join(f'<option value="{_b}">{_b}</option>'
 _toolbar20 = (
     '<div class="graph-toolbar">\n'
     '          <span class="graph-search">'
-    '<input type="search" id="graph-search" '
+    '<input type="search" id="graph-search" autocomplete=off autocapitalize=none spellcheck=false inputmode=search enterkeyhint=search '
     'placeholder="Search theorems, people, ideas…" '
     'aria-label="Search the graph" /></span>\n'
     f'          <select id="filter-field" aria-label="Filter by '
@@ -3895,7 +3883,7 @@ _labels20 = (
     'answer names the records it came from.</p>\n'
     '      <div class="ask-row">\n'
     '        <span class="ask-chevron" aria-hidden="true">&gt;</span>\n'
-    '        <input type="text" id="ask-input" '
+    '        <input type="text" id="ask-input" autocapitalize=sentences spellcheck=true enterkeyhint=send '
     'placeholder="e.g. What does the Fundamental Theorem of '
     'Arithmetic depend on?" aria-label="Ask MATHNET a question '
     'about the recorded graph" />\n'
@@ -4304,9 +4292,11 @@ patch_once('<!-- ============ DETAIL ============ -->',
 # 21.10 Query engine embed + theme toggle wiring.
 _theme_js = (
     "(function(){var b=document.getElementById('theme-toggle');"
-    "if(!b)return;function label(){b.textContent="
-    "document.documentElement.getAttribute('data-theme')"
-    "==='light'?'Dark mode':'Light mode';}label();"
+    "if(!b)return;function label(){var t="
+    "document.documentElement.getAttribute('data-theme');"
+    "b.textContent=t==='light'?'Dark mode':'Light mode';"
+    "var m=document.querySelector('meta[name=theme-color]');"
+    "if(m)m.content=t==='light'?'#FAFAF8':'#0F1419';}label();"
     "b.addEventListener('click',function(){var cur="
     "document.documentElement.getAttribute('data-theme')"
     "==='light'?'dark':'light';"
@@ -4746,20 +4736,24 @@ _trust_detail = (
     'or ‘accepted by experts’. Every node here has a complete, '
     'inspectable evidence trail. Proposed frameworks stay '
     'proposed until they earn the right to glow.</p>')
-_more_items_desktop = (
-    '<button class="more-item" data-view="explore">Browse</button>'
-    '<button class="more-item" data-view="journey">Proof Journeys</button>'
-    '<button class="more-item" data-action="ask">Ask MATHNET</button>'
-    '<button class="more-item" data-view="lean">Verification</button>'
-    '<button class="more-item" data-view="lab">Research Lab'
+# v43 (Jake 22 Dec): every section has its own top-level
+# place — no More menu hiding anything, phone or desktop.
+_nav_items = (
+    '<button type="button" class="nav-btn" data-view="universe" '
+    'aria-current="page">Archive</button>'
+    '<button type="button" class="nav-btn" data-view="explore">Browse</button>'
+    '<button type="button" class="nav-btn" data-fullmap-btn>Dependency Graph</button>'
+    '<button type="button" class="nav-btn" data-view="journey">Proof Journeys</button>'
+    '<button type="button" class="nav-btn" data-action="ask">Ask MATHNET</button>'
+    '<button type="button" class="nav-btn" data-view="lean">Verification</button>'
+    '<button type="button" class="nav-btn" data-view="lab">Research Lab'
     '<span class="unref-badge">Unrefereed</span></button>'
-    '<button class="more-item" data-view="ai">Briefings</button>'
-    '<button class="more-item" data-view="facts">AI/SI Facts</button>'
-    '<button class="more-item" data-view="bridge">Mathlib Index</button>'
-    '<button class="more-item" data-view="contribute">Submit a proof</button>')
-_more_items_phone = (
-    _more_items_desktop +
-    '<button class="more-item" data-action="reset">'
+    '<button type="button" class="nav-btn" data-view="ai">Briefings</button>'
+    '<button type="button" class="nav-btn" data-view="facts">SI Facts</button>'
+    '<button type="button" class="nav-btn" data-view="bridge">Mathlib Index</button>'
+    '<button type="button" class="nav-btn" data-view="learn">Learn</button>'
+    '<button type="button" class="nav-btn" data-view="contribute">Submit a proof</button>'
+    '<button type="button" class="nav-btn" data-action="reset">'
     'Settings / Reset Prefs</button>')
 _u1_chrome = (
     '<header class="top">\n'
@@ -4769,14 +4763,7 @@ _u1_chrome = (
     '<p class="subtitle">The Mathematical Intelligence Network</p>'
     '</div></div>'
     '<nav class="rail-nav" aria-label="Main">'
-    '<button class="nav-btn" data-view="universe" aria-selected="true" '
-    'aria-current="page">Archive</button>'
-    '<button class="nav-btn" data-view="lean" aria-selected="false">Verification</button>'
-    '<button class="nav-btn" data-view="lab" aria-selected="false">Research Lab</button>'
-    '<button class="nav-btn" data-view="ai" aria-selected="false">Briefings</button>'
-    '<button class="nav-btn" data-view="learn" aria-selected="false">Learn</button>'
-    '<button class="nav-btn" id="more-btn" aria-haspopup="true" '
-    'aria-expanded="false">More ▾</button>'
+    + _nav_items +
     '</nav>'
     '<button class="search-pill" id="search-pill">'
     '<span class="search-pill-label">Search</span> <kbd>/</kbd></button>'
@@ -4794,18 +4781,9 @@ _u1_chrome = (
     'aria-expanded="true">Hide</button>'
     '</div></div>\n'
     '</header>\n'
-    '<div class="more-popover" id="more-popover" hidden>'
-    + _more_items_desktop + '</div>\n'
     '<nav class="bottom-bar" aria-label="Main">'
-    '<button class="nav-btn" data-view="universe" aria-selected="true" '
-    'aria-current="page">Archive</button>'
-    '<button class="nav-btn" data-view="lean" aria-selected="false">Verification</button>'
-    '<button class="nav-btn" data-view="learn" aria-selected="false">Learn</button>'
-    '<button class="nav-btn" id="more-btn-mobile" aria-haspopup="true" '
-    'aria-expanded="false">More</button>'
-    '</nav>\n'
-    '<div class="more-sheet" id="more-sheet" hidden>'
-    + _more_items_phone + '</div>\n')
+    + _nav_items +
+    '</nav>\n')
 _html_before = html
 html = re.sub(r'<header class="top">.*?</nav>',
               lambda _mm: _u1_chrome, html, count=1, flags=re.S)
@@ -4846,49 +4824,31 @@ patch_once("← Back to Explore", "← Back to Archive",
 # chrome, keeps the RSI-21 rain kicks verbatim.
 _new_show_view = (
     "var _viewSecs = null, _navBtns = null, _activeSec = null;\n"
-    "function syncNav(name){\n"
-    "  if (!_navBtns) _navBtns = document.querySelectorAll('.nav-btn[data-view]');\n"
-    "  _navBtns.forEach(function(t){\n"
-    "    var on = t.getAttribute('data-view') === name;\n"
-    "    t.setAttribute('aria-selected', on ? 'true' : 'false');\n"
-    "    if (on) t.setAttribute('aria-current','page');\n"
-    "    else t.removeAttribute('aria-current');\n"
-    "  });\n"
-    "  var inMore = ['journey','lean','lab','ai','contribute']"
-    ".indexOf(name) >= 0;\n"
-    "  ['more-btn','more-btn-mobile'].forEach(function(id){\n"
-    "    var b = document.getElementById(id);\n"
-    "    if (b) b.setAttribute('aria-selected', inMore ? 'true' : 'false');\n"
-    "  });\n"
+    "function syncNav(name){ if (!_navBtns) _navBtns = document.querySelectorAll('.nav-btn[data-view]');\n"
+    "  _navBtns.forEach(function(t){ var on = t.getAttribute('data-view') === name;\n"
+    "    t[on?'setAttribute':'removeAttribute']('aria-current','page');\n"
+    "    t.classList.toggle('nav-on', on); });\n"
+    "  document.querySelectorAll('.nav-btn[aria-current]').forEach(function(t){\n"
+    "    if (t.scrollIntoView) t.scrollIntoView({block:'nearest',inline:'nearest'}); });\n"
     "}\n"
-    "function showView(name){\n"
-    "  if (name === 'graph' || name === 'map') name = 'universe';\n"
-    "  if (name === 'browse') name = 'explore';\n"
-    "  if (name === 'ask') name = 'universe';\n"
-    "  if (name !== 'detail') mountView(name);\n"
-    "  if (!_viewSecs){\n"
-    "    _viewSecs = document.querySelectorAll('.view');\n"
-    "    _viewSecs.forEach(function(v){ v.classList.remove('active'); });\n"
-    "  } else if (_activeSec) _activeSec.classList.remove('active');\n"
+    "function showView(name,push){\n"
+    "  if (name === 'graph' || name === 'map' || name === 'ask') name = 'universe';\n"
+    "  if (name === 'browse') name = 'explore'; if (name !== 'detail') mountView(name);\n"
+    "  if (!_viewSecs){ _viewSecs = document.querySelectorAll('.view');\n"
+    "    _viewSecs.forEach(function(v){ v.classList.remove('active'); }); }\n"
+    "  else if (_activeSec) _activeSec.classList.remove('active');\n"
     "  var sec = document.getElementById('view-'+name);\n"
-    "  if (sec) sec.classList.add('active');\n"
-    "  _activeSec = sec;\n"
-    "  syncNav(name);\n"
+    "  if (sec) sec.classList.add('active'); _activeSec = sec;\n"
+    "  syncNav(name); document.title=((sec&&sec.getAttribute('aria-label'))||name)+' - MATHNET';\n"
     "  if (typeof closeMore === 'function') closeMore();\n"
-    "  if (name!==\"detail\") setHash('#view=' + (name === 'explore' ? 'browse' : name));\n"
-    "  if (name === \"universe\" && window.MathnetGraph){\n"
-    "    MathnetGraph.scheduleDraw();\n"
+    "  if (name!==\"detail\") setHash('#view=' + (name === 'explore' ? 'browse' : name),push);\n"
+    "  if (name === \"universe\" && window.MathnetGraph){ MathnetGraph.scheduleDraw();\n"
     "    if (MathnetGraph.kickAtmo) MathnetGraph.kickAtmo();\n"
-    "    requestAnimationFrame(function(){\n"
-    "      if (window.MathnetGraph && MathnetGraph.kickAtmo)\n"
-    "        MathnetGraph.kickAtmo();\n"
-    "    });\n"
-    "  }\n"
+    "    requestAnimationFrame(function(){ if (window.MathnetGraph && MathnetGraph.kickAtmo) MathnetGraph.kickAtmo(); }); }\n"
     "  if (name!==\"detail\") { if (backFromDetail) { backFromDetail = false; window.scrollTo({top:detailReturnScroll}); } else { window.scrollTo({top:0}); } }\n"
     "}\n"
     "document.querySelectorAll('.nav-btn[data-view]').forEach(function(t){\n"
-    "  t.addEventListener('click',function(){ showView(t.getAttribute('data-view')); });\n"
-    "});\n")
+    "  t.addEventListener('click',function(){ showView(t.getAttribute('data-view'),1); }); });\n")
 _html_before = html
 html = re.sub(
     r"function showView\(name\)\{.*?\n\}\n"
@@ -4901,7 +4861,7 @@ assert html != _html_before and "function syncNav" in html, \
 patch_once(
     "m = /^#view=(universe|explore|journey|learn|lean|lab|ai|contribute)$/i.exec(h);\n"
     "  if (m) return {view:m[1].toLowerCase(), proof:null};",
-    "m = /^#view=(universe|explore|browse|map|ask|graph|journey|learn|lean|lab|ai|contribute)$/i.exec(h);\n"
+    "m = /^#view=(universe|explore|browse|map|ask|graph|journey|learn|lean|lab|ai|facts|bridge|contribute)$/i.exec(h);\n"
     "  if (m) return {view:m[1].toLowerCase(), proof:null};\n"
     "  m = /^#realm=(.+)$/i.exec(h);\n"
     "  if (m){ var realm = m[1];\n"
@@ -5176,7 +5136,7 @@ for _vname, _vid, _iid, _sel, _tok in _u1_views:
     _payload = json.dumps(_inner, ensure_ascii=False, separators=(",", ":"))
     if _vname in _U1_EXTERNAL:
         (_HERE / "assets").mkdir(exist_ok=True)
-        (_HERE / "assets" / f"island-{_vname}-v42.json").write_text(
+        (_HERE / "assets" / f"island-{_vname}-v43.json").write_text(
             _payload, encoding="utf-8")
     else:
         _payload = re.sub(r"</script", r"<\\/script", _payload, flags=re.I)
@@ -5487,7 +5447,7 @@ _obs_html = (
     f'<span>Mean strength <b>{_MEAN_STRENGTH}/100</b></span>'
     f'<span>Last formal check <b>{_last_vrf_s}</b></span></div></div>'
     '<div class="mono-facets">'
-    '<label>Search<input type="search" id="cat-q" '
+    '<label>Search<input type="search" id="cat-q" autocomplete=off autocapitalize=none spellcheck=false inputmode=search enterkeyhint=search '
     'placeholder="Theorem, ID, Lean decl."></label>'
     '<label>Field<select id="cat-field">'
     '<option value="">All fields</option>' + _field_opts +
@@ -5503,7 +5463,8 @@ _obs_html = (
     '<option value="depth">Evidence depth</option>'
     '<option value="strength">Evidence strength</option>'
     '</select></label>'
-    '<span class="mono-count" id="cat-count"></span></div>'
+    '<span class="mono-count" id="cat-count" aria-live="polite"></span></div>'
+    '<p class="ai-legend"><strong>Formal basis:</strong> Local Lean verified = checked in MATHNET\'s own Lean run. Community certified = community formal proof, certified by its project; not re-run locally.</p>'
     '<table class="mono-cat"><thead><tr><th>Record</th>'
     '<th>Theorem</th><th>Field</th><th>Formal basis</th>'
     '<th>Evidence</th></tr></thead>'
@@ -5563,13 +5524,13 @@ _mono_js = (_HERE / "mono.js").read_text(encoding="utf-8")
 # v42: FIGURES registry externalised to a lazy asset
 # (critical-path ceiling); mono.js fetches it on first
 # detail open and fills figure slots async.
-(_HERE / "assets" / "figures-v42.json").write_text(
+(_HERE / "assets" / "figures-v43.json").write_text(
     json.dumps(_figures, ensure_ascii=False,
                separators=(",", ":")), encoding="utf-8")
 patch_once(
     "/* MATHNET deterministic boot",
     "var FIGURES = [];\n"
-    "var FIGURES_ASSET = \"assets/figures-v42.json\";\n"
+    "var FIGURES_ASSET = \"assets/figures-v43.json\";\n"
     + _mono_js +
     "\n/* MATHNET deterministic boot",
     "MONO-JS")
@@ -5577,20 +5538,11 @@ print("Monograph catalogue rows:", len(_rows),
       "figures:", len(_figures))
 
 
-# Desktop rail gains the visible Full Map item (Q1: the
-# button was deferred to U2; #view=map wired in U1).
-patch_once(
-    '<button class="nav-btn" data-view="learn" aria-selected="false">Learn</button>'
-    '<button class="nav-btn" id="more-btn"',
-    '<button class="nav-btn" data-view="learn" aria-selected="false">Learn</button>'
-    '<button class="nav-btn" id="more-btn"',
-    "U2-RAIL-FULLMAP")
-_more_journey = '<button class="more-item" data-view="journey">Proof Journeys</button>'
-assert html.count(_more_journey) == 2, "U2-MORE-FULLMAP: expected 2 More menus"
-html = html.replace(
-    _more_journey,
-    '<button class="more-item" data-fullmap-btn>Dependency Graph</button>'
-    + _more_journey)
+# v43: Dependency Graph is a top-level nav item (above).
+assert 'more-item' not in html and 'more-btn' not in html, \
+    "V43-NAV: a More menu survived — every section owns its place"
+assert html.count('data-view="facts">SI Facts</button>') == 2, \
+    "V43-NAV: SI Facts must be top-level on desktop AND phone"
 
 # Symbol Decoder data: glossary entries whose key (or
 # also_covers) actually occurs in proof text.
