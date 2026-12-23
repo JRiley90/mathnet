@@ -84,7 +84,7 @@ a{color:#111827;text-decoration:none}
 a[href^="http"]::after{content:" (" attr(href) ")";font-size:.78em;word-break:break-all}
 }
 .rail-nav .nav-btn{padding:8px 6px;font-size:.9rem}
-@media (max-width:1023px){.rail-nav{display:none}}
+@media (max-width:767px){.rail-nav{display:none}}
 
 /* Phase 2 (v31) */
 .mono-thm-title{font-family:var(--serif);font-weight:700;line-height:1.15}

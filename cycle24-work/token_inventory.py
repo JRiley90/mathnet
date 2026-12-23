@@ -69,6 +69,8 @@ ALLOWLIST = {
     ("model/boot_v28.js", "#5b1414"): {"count": 1, "reason": "boot-fail banner fallback must render if stylesheets fail"},
     ("model/boot_v28.js", "#ffe9e9"): {"count": 1, "reason": "boot-fail banner fallback must render if stylesheets fail"},
     ("model/boot_v28.js", "#ff7b7b"): {"count": 1, "reason": "boot-fail banner fallback must render if stylesheets fail"},
+    ("model/build_prototype.py", "#fafaf8"): {"count": 1, "reason": "v43 N22 theme-color must equal light --bg token; meta/JS cannot use CSS var"},
+    ("model/build_prototype.py", "#0f1419"): {"count": 1, "reason": "v43 N22 theme-color must equal dark --bg token; meta/JS cannot use CSS var"},
 }
 
 FUNC_COLOUR = re.compile(
