@@ -9324,7 +9324,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independently reproduced"
+    "Independent proof route"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -9418,6 +9418,13 @@
      "by": "MN-AGT-000001",
      "reason": "v42 admission: Established 64-87 (world 24), Lab RL-060..094 (Grokking 3.56-3.90); VerifyClassics v42 statements",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 14,
+     "date": "2026-12-22",
+     "by": "MN-AGT-000001",
+     "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
     }
    ],
    "levels": {
@@ -9598,7 +9605,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independently reproduced"
+    "Independent proof route"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -9720,6 +9727,13 @@
      "by": "MN-AGT-000001",
      "reason": "v42 admission: Established 64-87 (world 24), Lab RL-060..094 (Grokking 3.56-3.90); VerifyClassics v42 statements",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 18,
+     "date": "2026-12-22",
+     "by": "MN-AGT-000001",
+     "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
     }
    ],
    "levels": {
@@ -9878,7 +9892,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independently reproduced"
+    "Independent proof route"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -9979,6 +9993,13 @@
      "by": "MN-AGT-000001",
      "reason": "v42 admission: Established 64-87 (world 24), Lab RL-060..094 (Grokking 3.56-3.90); VerifyClassics v42 statements",
      "changes": "Changed field(s): computational_checks, dependents"
+    },
+    {
+     "version": 15,
+     "date": "2026-12-22",
+     "by": "MN-AGT-000001",
+     "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
     }
    ],
    "levels": {
@@ -10164,7 +10185,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independently reproduced"
+    "Independent proof route"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -10272,6 +10293,13 @@
      "by": "MN-AGT-000001",
      "reason": "v42 admission: Established 64-87 (world 24), Lab RL-060..094 (Grokking 3.56-3.90); VerifyClassics v42 statements",
      "changes": "Changed field(s): computational_checks, dependents"
+    },
+    {
+     "version": 16,
+     "date": "2026-12-22",
+     "by": "MN-AGT-000001",
+     "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
     }
    ],
    "levels": {
@@ -10465,7 +10493,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independently reproduced"
+    "Independent proof route"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -10573,6 +10601,13 @@
      "by": "MN-AGT-000001",
      "reason": "v42 admission: Established 64-87 (world 24), Lab RL-060..094 (Grokking 3.56-3.90); VerifyClassics v42 statements",
      "changes": "Changed field(s): computational_checks, dependents"
+    },
+    {
+     "version": 16,
+     "date": "2026-12-22",
+     "by": "MN-AGT-000001",
+     "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
     }
    ],
    "levels": {
@@ -10739,7 +10774,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independently reproduced"
+    "Independent proof route"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -10847,6 +10882,13 @@
      "by": "MN-AGT-000001",
      "reason": "v42 admission: Established 64-87 (world 24), Lab RL-060..094 (Grokking 3.56-3.90); VerifyClassics v42 statements",
      "changes": "Changed field(s): computational_checks, dependents"
+    },
+    {
+     "version": 16,
+     "date": "2026-12-22",
+     "by": "MN-AGT-000001",
+     "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
     }
    ],
    "levels": {
@@ -11028,7 +11070,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independently reproduced"
+    "Independent proof route"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -11122,6 +11164,13 @@
      "by": "MN-AGT-000001",
      "reason": "v42 admission: Established 64-87 (world 24), Lab RL-060..094 (Grokking 3.56-3.90); VerifyClassics v42 statements",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 14,
+     "date": "2026-12-22",
+     "by": "MN-AGT-000001",
+     "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
     }
    ],
    "levels": {
@@ -11298,7 +11347,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independently reproduced"
+    "Independent proof route"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -11399,6 +11448,13 @@
      "by": "MN-AGT-000001",
      "reason": "v42 admission: Established 64-87 (world 24), Lab RL-060..094 (Grokking 3.56-3.90); VerifyClassics v42 statements",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 15,
+     "date": "2026-12-22",
+     "by": "MN-AGT-000001",
+     "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
     }
    ],
    "levels": {
@@ -11566,7 +11622,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independently reproduced"
+    "Independent proof route"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -11660,6 +11716,13 @@
      "by": "MN-AGT-000001",
      "reason": "v42 admission: Established 64-87 (world 24), Lab RL-060..094 (Grokking 3.56-3.90); VerifyClassics v42 statements",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 14,
+     "date": "2026-12-22",
+     "by": "MN-AGT-000001",
+     "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
     }
    ],
    "levels": {
@@ -11824,7 +11887,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independently reproduced"
+    "Independent proof route"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -11925,6 +11988,13 @@
      "by": "MN-AGT-000001",
      "reason": "v42 admission: Established 64-87 (world 24), Lab RL-060..094 (Grokking 3.56-3.90); VerifyClassics v42 statements",
      "changes": "Changed field(s): computational_checks, dependents"
+    },
+    {
+     "version": 15,
+     "date": "2026-12-22",
+     "by": "MN-AGT-000001",
+     "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
     }
    ],
    "levels": {
@@ -12089,7 +12159,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independently reproduced"
+    "Independent proof route"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -12190,6 +12260,13 @@
      "by": "MN-AGT-000001",
      "reason": "v42 admission: Established 64-87 (world 24), Lab RL-060..094 (Grokking 3.56-3.90); VerifyClassics v42 statements",
      "changes": "Changed field(s): computational_checks, dependents"
+    },
+    {
+     "version": 15,
+     "date": "2026-12-22",
+     "by": "MN-AGT-000001",
+     "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
     }
    ],
    "levels": {
@@ -12355,7 +12432,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independently reproduced"
+    "Independent proof route"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -12456,6 +12533,13 @@
      "by": "MN-AGT-000001",
      "reason": "v42 admission: Established 64-87 (world 24), Lab RL-060..094 (Grokking 3.56-3.90); VerifyClassics v42 statements",
      "changes": "Changed field(s): computational_checks, dependents"
+    },
+    {
+     "version": 15,
+     "date": "2026-12-22",
+     "by": "MN-AGT-000001",
+     "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
     }
    ],
    "levels": {
@@ -12622,7 +12706,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independently reproduced"
+    "Independent proof route"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -12716,6 +12800,13 @@
      "by": "MN-AGT-000001",
      "reason": "v42 admission: Established 64-87 (world 24), Lab RL-060..094 (Grokking 3.56-3.90); VerifyClassics v42 statements",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 14,
+     "date": "2026-12-22",
+     "by": "MN-AGT-000001",
+     "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
     }
    ],
    "levels": {
@@ -12882,7 +12973,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independently reproduced"
+    "Independent proof route"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -12969,6 +13060,13 @@
      "by": "MN-AGT-000001",
      "reason": "v42 admission: Established 64-87 (world 24), Lab RL-060..094 (Grokking 3.56-3.90); VerifyClassics v42 statements",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 13,
+     "date": "2026-12-22",
+     "by": "MN-AGT-000001",
+     "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
     }
    ],
    "levels": {
@@ -13139,7 +13237,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independently reproduced"
+    "Independent proof route"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -13226,6 +13324,13 @@
      "by": "MN-AGT-000001",
      "reason": "v42 admission: Established 64-87 (world 24), Lab RL-060..094 (Grokking 3.56-3.90); VerifyClassics v42 statements",
      "changes": "Changed field(s): computational_checks, dependents"
+    },
+    {
+     "version": 13,
+     "date": "2026-12-22",
+     "by": "MN-AGT-000001",
+     "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
     }
    ],
    "levels": {
@@ -13400,7 +13505,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independently reproduced"
+    "Independent proof route"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -13487,6 +13592,13 @@
      "by": "MN-AGT-000001",
      "reason": "v42 admission: Established 64-87 (world 24), Lab RL-060..094 (Grokking 3.56-3.90); VerifyClassics v42 statements",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 13,
+     "date": "2026-12-22",
+     "by": "MN-AGT-000001",
+     "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
     }
    ],
    "levels": {
@@ -13653,7 +13765,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independently reproduced"
+    "Independent proof route"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -13740,6 +13852,13 @@
      "by": "MN-AGT-000001",
      "reason": "v42 admission: Established 64-87 (world 24), Lab RL-060..094 (Grokking 3.56-3.90); VerifyClassics v42 statements",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 13,
+     "date": "2026-12-22",
+     "by": "MN-AGT-000001",
+     "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
     }
    ],
    "levels": {
@@ -13909,7 +14028,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independently reproduced"
+    "Independent proof route"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -13989,6 +14108,13 @@
      "by": "MN-AGT-000001",
      "reason": "v42 admission: Established 64-87 (world 24), Lab RL-060..094 (Grokking 3.56-3.90); VerifyClassics v42 statements",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 12,
+     "date": "2026-12-22",
+     "by": "MN-AGT-000001",
+     "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
     }
    ],
    "levels": {
@@ -14161,7 +14287,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independently reproduced"
+    "Independent proof route"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -14241,6 +14367,13 @@
      "by": "MN-AGT-000001",
      "reason": "v42 admission: Established 64-87 (world 24), Lab RL-060..094 (Grokking 3.56-3.90); VerifyClassics v42 statements",
      "changes": "Changed field(s): computational_checks, dependents"
+    },
+    {
+     "version": 12,
+     "date": "2026-12-22",
+     "by": "MN-AGT-000001",
+     "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
     }
    ],
    "levels": {
@@ -14406,7 +14539,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independently reproduced"
+    "Independent proof route"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -14486,6 +14619,13 @@
      "by": "MN-AGT-000001",
      "reason": "v42 admission: Established 64-87 (world 24), Lab RL-060..094 (Grokking 3.56-3.90); VerifyClassics v42 statements",
      "changes": "Changed field(s): computational_checks, dependents"
+    },
+    {
+     "version": 12,
+     "date": "2026-12-22",
+     "by": "MN-AGT-000001",
+     "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
     }
    ],
    "levels": {
@@ -14655,7 +14795,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independently reproduced"
+    "Independent proof route"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -14735,6 +14875,13 @@
      "by": "MN-AGT-000001",
      "reason": "v42 admission: Established 64-87 (world 24), Lab RL-060..094 (Grokking 3.56-3.90); VerifyClassics v42 statements",
      "changes": "Changed field(s): computational_checks, dependents"
+    },
+    {
+     "version": 12,
+     "date": "2026-12-22",
+     "by": "MN-AGT-000001",
+     "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
     }
    ],
    "levels": {
@@ -14904,7 +15051,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independently reproduced"
+    "Independent proof route"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -14984,6 +15131,13 @@
      "by": "MN-AGT-000001",
      "reason": "v42 admission: Established 64-87 (world 24), Lab RL-060..094 (Grokking 3.56-3.90); VerifyClassics v42 statements",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 12,
+     "date": "2026-12-22",
+     "by": "MN-AGT-000001",
+     "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
     }
    ],
    "levels": {
@@ -15151,7 +15305,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independently reproduced"
+    "Independent proof route"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -15224,6 +15378,13 @@
      "by": "MN-AGT-000001",
      "reason": "v42 admission: Established 64-87 (world 24), Lab RL-060..094 (Grokking 3.56-3.90); VerifyClassics v42 statements",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 11,
+     "date": "2026-12-22",
+     "by": "MN-AGT-000001",
+     "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
     }
    ],
    "levels": {
@@ -15397,7 +15558,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independently reproduced"
+    "Independent proof route"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -15477,6 +15638,13 @@
      "by": "MN-AGT-000001",
      "reason": "v42 admission: Established 64-87 (world 24), Lab RL-060..094 (Grokking 3.56-3.90); VerifyClassics v42 statements",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 12,
+     "date": "2026-12-22",
+     "by": "MN-AGT-000001",
+     "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
     }
    ],
    "levels": {
@@ -15648,7 +15816,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independently reproduced"
+    "Independent proof route"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -15721,6 +15889,13 @@
      "by": "MN-AGT-000001",
      "reason": "v42 admission: Established 64-87 (world 24), Lab RL-060..094 (Grokking 3.56-3.90); VerifyClassics v42 statements",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 11,
+     "date": "2026-12-22",
+     "by": "MN-AGT-000001",
+     "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
     }
    ],
    "levels": {
@@ -15894,7 +16069,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independently reproduced"
+    "Independent proof route"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -15967,6 +16142,13 @@
      "by": "MN-AGT-000001",
      "reason": "v42 admission: Established 64-87 (world 24), Lab RL-060..094 (Grokking 3.56-3.90); VerifyClassics v42 statements",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 11,
+     "date": "2026-12-22",
+     "by": "MN-AGT-000001",
+     "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
     }
    ],
    "levels": {
@@ -16135,7 +16317,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independently reproduced"
+    "Independent proof route"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -16201,6 +16383,13 @@
      "by": "MN-AGT-000001",
      "reason": "v42 admission: Established 64-87 (world 24), Lab RL-060..094 (Grokking 3.56-3.90); VerifyClassics v42 statements",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 10,
+     "date": "2026-12-22",
+     "by": "MN-AGT-000001",
+     "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
     }
    ],
    "levels": {
@@ -16373,7 +16562,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independently reproduced"
+    "Independent proof route"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -16446,6 +16635,13 @@
      "by": "MN-AGT-000001",
      "reason": "v42 admission: Established 64-87 (world 24), Lab RL-060..094 (Grokking 3.56-3.90); VerifyClassics v42 statements",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 11,
+     "date": "2026-12-22",
+     "by": "MN-AGT-000001",
+     "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
     }
    ],
    "levels": {
@@ -16616,7 +16812,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independently reproduced"
+    "Independent proof route"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -16689,6 +16885,13 @@
      "by": "MN-AGT-000001",
      "reason": "v42 admission: Established 64-87 (world 24), Lab RL-060..094 (Grokking 3.56-3.90); VerifyClassics v42 statements",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 11,
+     "date": "2026-12-22",
+     "by": "MN-AGT-000001",
+     "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
     }
    ],
    "levels": {
@@ -16854,7 +17057,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independently reproduced"
+    "Independent proof route"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -16927,6 +17130,13 @@
      "by": "MN-AGT-000001",
      "reason": "v42 admission: Established 64-87 (world 24), Lab RL-060..094 (Grokking 3.56-3.90); VerifyClassics v42 statements",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 11,
+     "date": "2026-12-22",
+     "by": "MN-AGT-000001",
+     "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
     }
    ],
    "levels": {
@@ -17096,7 +17306,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independently reproduced"
+    "Independent proof route"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -17162,6 +17372,13 @@
      "by": "MN-AGT-000001",
      "reason": "v42 admission: Established 64-87 (world 24), Lab RL-060..094 (Grokking 3.56-3.90); VerifyClassics v42 statements",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 10,
+     "date": "2026-12-22",
+     "by": "MN-AGT-000001",
+     "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
     }
    ],
    "levels": {
@@ -17341,8 +17558,7 @@
    ],
    "badgeLabels": [
     "AI-assisted proof",
-    "Independently reproduced",
-    "FORMALLY VERIFIED — INDEPENDENT MACHINE CHECKING PASSED — HUMAN MATHEMATICAL REVIEW ONGOING"
+    "Independent proof route"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -17443,6 +17659,13 @@
      "by": "MN-AGT-000001",
      "reason": "v42 admission: Established 64-87 (world 24), Lab RL-060..094 (Grokking 3.56-3.90); VerifyClassics v42 statements",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 15,
+     "date": "2026-12-22",
+     "by": "MN-AGT-000001",
+     "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
     }
    ],
    "independent_reverification": {
@@ -17638,8 +17861,8 @@
     "repro"
    ],
    "badgeLabels": [
-    "AI-assisted proof",
-    "Independently reproduced"
+    "AI-assisted formalisation",
+    "Independent proof route"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -17705,6 +17928,13 @@
      "by": "MN-AGT-000001",
      "reason": "v42 admission: Established 64-87 (world 24), Lab RL-060..094 (Grokking 3.56-3.90); VerifyClassics v42 statements",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 10,
+     "date": "2026-12-22",
+     "by": "MN-AGT-000001",
+     "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
     }
    ],
    "independent_reverification": {
@@ -17892,8 +18122,8 @@
     "repro"
    ],
    "badgeLabels": [
-    "AI-assisted proof",
-    "Independently reproduced"
+    "AI-assisted formalisation",
+    "Independent proof route"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -17959,6 +18189,13 @@
      "by": "MN-AGT-000001",
      "reason": "v42 admission: Established 64-87 (world 24), Lab RL-060..094 (Grokking 3.56-3.90); VerifyClassics v42 statements",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 10,
+     "date": "2026-12-22",
+     "by": "MN-AGT-000001",
+     "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
     }
    ],
    "independent_reverification": {
@@ -18140,7 +18377,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independently reproduced"
+    "Independent proof route"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -18199,6 +18436,13 @@
      "by": "MN-AGT-000001",
      "reason": "v42 admission: Established 64-87 (world 24), Lab RL-060..094 (Grokking 3.56-3.90); VerifyClassics v42 statements",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 9,
+     "date": "2026-12-22",
+     "by": "MN-AGT-000001",
+     "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
     }
    ],
    "levels": {
@@ -18357,7 +18601,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independently reproduced"
+    "Independent proof route"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -18416,6 +18660,13 @@
      "by": "MN-AGT-000001",
      "reason": "v42 admission: Established 64-87 (world 24), Lab RL-060..094 (Grokking 3.56-3.90); VerifyClassics v42 statements",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 9,
+     "date": "2026-12-22",
+     "by": "MN-AGT-000001",
+     "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
     }
    ],
    "levels": {
@@ -18568,7 +18819,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independently reproduced"
+    "Independent proof route"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -18627,6 +18878,13 @@
      "by": "MN-AGT-000001",
      "reason": "v42 admission: Established 64-87 (world 24), Lab RL-060..094 (Grokking 3.56-3.90); VerifyClassics v42 statements",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 9,
+     "date": "2026-12-22",
+     "by": "MN-AGT-000001",
+     "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
     }
    ],
    "levels": {
@@ -18778,7 +19036,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independently reproduced"
+    "Independent proof route"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -18837,6 +19095,13 @@
      "by": "MN-AGT-000001",
      "reason": "v42 admission: Established 64-87 (world 24), Lab RL-060..094 (Grokking 3.56-3.90); VerifyClassics v42 statements",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 9,
+     "date": "2026-12-22",
+     "by": "MN-AGT-000001",
+     "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
     }
    ],
    "levels": {
@@ -18994,7 +19259,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independently reproduced"
+    "Independent proof route"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -19053,6 +19318,13 @@
      "by": "MN-AGT-000001",
      "reason": "v42 admission: Established 64-87 (world 24), Lab RL-060..094 (Grokking 3.56-3.90); VerifyClassics v42 statements",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 9,
+     "date": "2026-12-22",
+     "by": "MN-AGT-000001",
+     "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
     }
    ],
    "levels": {
@@ -19201,7 +19473,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independently reproduced"
+    "Independent proof route"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -19260,6 +19532,13 @@
      "by": "MN-AGT-000001",
      "reason": "v42 admission: Established 64-87 (world 24), Lab RL-060..094 (Grokking 3.56-3.90); VerifyClassics v42 statements",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 9,
+     "date": "2026-12-22",
+     "by": "MN-AGT-000001",
+     "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
     }
    ],
    "levels": {
@@ -19414,7 +19693,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independently reproduced"
+    "Independent proof route"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -19466,6 +19745,13 @@
      "by": "MN-AGT-000001",
      "reason": "v42 admission: Established 64-87 (world 24), Lab RL-060..094 (Grokking 3.56-3.90); VerifyClassics v42 statements",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 8,
+     "date": "2026-12-22",
+     "by": "MN-AGT-000001",
+     "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
     }
    ],
    "levels": {
@@ -19619,7 +19905,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independently reproduced"
+    "Independent proof route"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -19671,6 +19957,13 @@
      "by": "MN-AGT-000001",
      "reason": "v42 admission: Established 64-87 (world 24), Lab RL-060..094 (Grokking 3.56-3.90); VerifyClassics v42 statements",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 8,
+     "date": "2026-12-22",
+     "by": "MN-AGT-000001",
+     "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
     }
    ],
    "levels": {
@@ -21278,8 +21571,8 @@
     "repro"
    ],
    "badgeLabels": [
-    "AI-assisted proof",
-    "Independently reproduced"
+    "AI-assisted formalisation",
+    "Independent proof route"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -21331,6 +21624,13 @@
      "by": "MN-AGT-000001",
      "reason": "v42 admission: Established 64-87 (world 24), Lab RL-060..094 (Grokking 3.56-3.90); VerifyClassics v42 statements",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 8,
+     "date": "2026-12-22",
+     "by": "MN-AGT-000001",
+     "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
     }
    ],
    "levels": {
@@ -55580,260 +55880,260 @@
  "revision_chain": [
   {
    "record_id": "MN-THM-000001",
-   "version": 13,
+   "version": 14,
    "prev_revision_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-   "record_sha256": "c958a21214de246aae6671dadbe85aa277cc8ca9ba472ba68e1f06fe3e6a061c"
+   "record_sha256": "625b1c14c0f44cb4f9766ebbf00e5559abb7c9cf69df4b29cd55c49f5ebf6a96"
   },
   {
    "record_id": "MN-THM-000002",
-   "version": 17,
-   "prev_revision_sha256": "c958a21214de246aae6671dadbe85aa277cc8ca9ba472ba68e1f06fe3e6a061c",
-   "record_sha256": "f348bb61c29e00e98771c21edb94ec06dd0fed987b2232c802baa3aaf8853475"
+   "version": 18,
+   "prev_revision_sha256": "625b1c14c0f44cb4f9766ebbf00e5559abb7c9cf69df4b29cd55c49f5ebf6a96",
+   "record_sha256": "3ccd64fad38d7d9a233a0b701ca5be1c8475b288cb1cf957bc2263fbcd650e5f"
   },
   {
    "record_id": "MN-THM-000003",
-   "version": 14,
-   "prev_revision_sha256": "f348bb61c29e00e98771c21edb94ec06dd0fed987b2232c802baa3aaf8853475",
-   "record_sha256": "8a2a4aa13b1b7825134e1ef37a379d41f2abc3f51fff106df765cff301a9bdc4"
+   "version": 15,
+   "prev_revision_sha256": "3ccd64fad38d7d9a233a0b701ca5be1c8475b288cb1cf957bc2263fbcd650e5f",
+   "record_sha256": "592001f792d30f520c668a66630dc503be2d0b525ec0280fde492844b853a7c8"
   },
   {
    "record_id": "MN-THM-000004",
-   "version": 15,
-   "prev_revision_sha256": "8a2a4aa13b1b7825134e1ef37a379d41f2abc3f51fff106df765cff301a9bdc4",
-   "record_sha256": "9efb6091299c6e3c9bcaf743bb33efd4a3a53921ff18a6fa6aa21a1f1669da11"
+   "version": 16,
+   "prev_revision_sha256": "592001f792d30f520c668a66630dc503be2d0b525ec0280fde492844b853a7c8",
+   "record_sha256": "14f73e9277edb333aaf04e27ce94bac3767f6267f848e05d24176cd75a56b729"
   },
   {
    "record_id": "MN-THM-000005",
-   "version": 15,
-   "prev_revision_sha256": "9efb6091299c6e3c9bcaf743bb33efd4a3a53921ff18a6fa6aa21a1f1669da11",
-   "record_sha256": "83520dd4631b3d63e7c7a00f40f778bd3ad9783ebacb56da3ac4e69df00357b9"
+   "version": 16,
+   "prev_revision_sha256": "14f73e9277edb333aaf04e27ce94bac3767f6267f848e05d24176cd75a56b729",
+   "record_sha256": "a21a5a965be7ceacc2de23d12034396a776ddcee86b00804ab65481b37e24d2d"
   },
   {
    "record_id": "MN-THM-000006",
-   "version": 15,
-   "prev_revision_sha256": "83520dd4631b3d63e7c7a00f40f778bd3ad9783ebacb56da3ac4e69df00357b9",
-   "record_sha256": "cc27b4f3651f3f9112a619f390e63ce4b71bd704395e3c0efe105b0ce7aa8c57"
+   "version": 16,
+   "prev_revision_sha256": "a21a5a965be7ceacc2de23d12034396a776ddcee86b00804ab65481b37e24d2d",
+   "record_sha256": "ae65f5fee01a96d96b5d660765a61cfa1f1dc959ed3e74344c284f530f939bf0"
   },
   {
    "record_id": "MN-THM-000007",
-   "version": 13,
-   "prev_revision_sha256": "cc27b4f3651f3f9112a619f390e63ce4b71bd704395e3c0efe105b0ce7aa8c57",
-   "record_sha256": "546aa739942c9d42a685657a268a5d9e33455d35d87e18499a7691102192d748"
+   "version": 14,
+   "prev_revision_sha256": "ae65f5fee01a96d96b5d660765a61cfa1f1dc959ed3e74344c284f530f939bf0",
+   "record_sha256": "dc3c5f7b0ff036ce697fdfe339495c6adb74eb711a12aafc460fd423ab52fb5b"
   },
   {
    "record_id": "MN-THM-000008",
-   "version": 14,
-   "prev_revision_sha256": "546aa739942c9d42a685657a268a5d9e33455d35d87e18499a7691102192d748",
-   "record_sha256": "ce87e91f7db32543d45d6bde43a7409a596ea415adde02b39be28e6942a52654"
+   "version": 15,
+   "prev_revision_sha256": "dc3c5f7b0ff036ce697fdfe339495c6adb74eb711a12aafc460fd423ab52fb5b",
+   "record_sha256": "4f82cf6cc1475213b15b7a03f265a494d539f7a19fa838f2364de86f54f14ce3"
   },
   {
    "record_id": "MN-THM-000009",
-   "version": 13,
-   "prev_revision_sha256": "ce87e91f7db32543d45d6bde43a7409a596ea415adde02b39be28e6942a52654",
-   "record_sha256": "a47cd0c17a136716163f8b90d53773db0c30dec72fd862a7320930e433153bd8"
+   "version": 14,
+   "prev_revision_sha256": "4f82cf6cc1475213b15b7a03f265a494d539f7a19fa838f2364de86f54f14ce3",
+   "record_sha256": "05aa7dd3b074a01c2755efa24bb7f603676d48dff233af7865a645a68a2247eb"
   },
   {
    "record_id": "MN-THM-000010",
-   "version": 14,
-   "prev_revision_sha256": "a47cd0c17a136716163f8b90d53773db0c30dec72fd862a7320930e433153bd8",
-   "record_sha256": "b1da4ad2f6dfa95f5e8e73e61756e58b0d1091623e76529ccda3655b5eeaf7e1"
+   "version": 15,
+   "prev_revision_sha256": "05aa7dd3b074a01c2755efa24bb7f603676d48dff233af7865a645a68a2247eb",
+   "record_sha256": "a9d2ba74e5cdad1e5d568eeea39b77b3c0eb51764b2d6ee44250624482b76b2b"
   },
   {
    "record_id": "MN-THM-000011",
-   "version": 14,
-   "prev_revision_sha256": "b1da4ad2f6dfa95f5e8e73e61756e58b0d1091623e76529ccda3655b5eeaf7e1",
-   "record_sha256": "df046b1901ddf0d83ec3b049dd29381bf6e3f355fdd18644b75910c1efac2992"
+   "version": 15,
+   "prev_revision_sha256": "a9d2ba74e5cdad1e5d568eeea39b77b3c0eb51764b2d6ee44250624482b76b2b",
+   "record_sha256": "7177a95be169fa2f5b62dc92748ec8cfebddb70564590e058eb36e41026a059a"
   },
   {
    "record_id": "MN-THM-000012",
-   "version": 14,
-   "prev_revision_sha256": "df046b1901ddf0d83ec3b049dd29381bf6e3f355fdd18644b75910c1efac2992",
-   "record_sha256": "835908cb2931691bf69222e2a39c10dc50b75dd3f5c46964d09110e7c72b23ba"
+   "version": 15,
+   "prev_revision_sha256": "7177a95be169fa2f5b62dc92748ec8cfebddb70564590e058eb36e41026a059a",
+   "record_sha256": "e05a3191ba738b211ae6c38b44419811b75ffcde4d2f8a15fbc3cc31e9d3af33"
   },
   {
    "record_id": "MN-THM-000013",
-   "version": 13,
-   "prev_revision_sha256": "835908cb2931691bf69222e2a39c10dc50b75dd3f5c46964d09110e7c72b23ba",
-   "record_sha256": "b2f5a489e3f6592a28d892f3cfd527a87fce403e4b19192c4223a2ccd2e7abdd"
+   "version": 14,
+   "prev_revision_sha256": "e05a3191ba738b211ae6c38b44419811b75ffcde4d2f8a15fbc3cc31e9d3af33",
+   "record_sha256": "c5a9ed5e6c483a01a5324b0887edfad6c658b68c0ff51fcbb7306aa46413b8a1"
   },
   {
    "record_id": "MN-THM-000014",
-   "version": 12,
-   "prev_revision_sha256": "b2f5a489e3f6592a28d892f3cfd527a87fce403e4b19192c4223a2ccd2e7abdd",
-   "record_sha256": "8dad33a6c0a776dcda0601af4c71d566c204816e75f1237b518c3e5dbeb4324b"
+   "version": 13,
+   "prev_revision_sha256": "c5a9ed5e6c483a01a5324b0887edfad6c658b68c0ff51fcbb7306aa46413b8a1",
+   "record_sha256": "9a1285146180eab700666e49986d265e0836077f2644398680641d60f153c34e"
   },
   {
    "record_id": "MN-THM-000015",
-   "version": 12,
-   "prev_revision_sha256": "8dad33a6c0a776dcda0601af4c71d566c204816e75f1237b518c3e5dbeb4324b",
-   "record_sha256": "8adc4e866f151449d4cd9327aff84131f225c62be3964fd2a9a19a2b396a95cc"
+   "version": 13,
+   "prev_revision_sha256": "9a1285146180eab700666e49986d265e0836077f2644398680641d60f153c34e",
+   "record_sha256": "8c183aa1066835c8ba927a79f4ac0a740b5bb34ca1577eab4d4ee63cad5268df"
   },
   {
    "record_id": "MN-THM-000016",
-   "version": 12,
-   "prev_revision_sha256": "8adc4e866f151449d4cd9327aff84131f225c62be3964fd2a9a19a2b396a95cc",
-   "record_sha256": "7663301a11000d0d188a8fd5c3462e6b19d4497fbbea1f6189bee35a511138d0"
+   "version": 13,
+   "prev_revision_sha256": "8c183aa1066835c8ba927a79f4ac0a740b5bb34ca1577eab4d4ee63cad5268df",
+   "record_sha256": "944251663cf188ec8975c29143c92f4c21f0a863df8fefe07ec13d957ede375b"
   },
   {
    "record_id": "MN-THM-000017",
-   "version": 12,
-   "prev_revision_sha256": "7663301a11000d0d188a8fd5c3462e6b19d4497fbbea1f6189bee35a511138d0",
-   "record_sha256": "c3c2d3af4c9b49a8ead732a560e4ebed73ad397b50c46d20fe53b5a3163200ee"
+   "version": 13,
+   "prev_revision_sha256": "944251663cf188ec8975c29143c92f4c21f0a863df8fefe07ec13d957ede375b",
+   "record_sha256": "e7fb0b969e4e5d3f4f6389bd25c75e3670e6c0c70a5157301225d6eeb46f9e4c"
   },
   {
    "record_id": "MN-THM-000018",
-   "version": 11,
-   "prev_revision_sha256": "c3c2d3af4c9b49a8ead732a560e4ebed73ad397b50c46d20fe53b5a3163200ee",
-   "record_sha256": "3cee2cda3b14a665d3dedcebcbc8a22f5c42c85768c4bc665bc6cf2fd7ccec8e"
+   "version": 12,
+   "prev_revision_sha256": "e7fb0b969e4e5d3f4f6389bd25c75e3670e6c0c70a5157301225d6eeb46f9e4c",
+   "record_sha256": "0c08da2b84818b528baef720eb440846904266f22b4e50e3695f74fc7b961e51"
   },
   {
    "record_id": "MN-THM-000019",
-   "version": 11,
-   "prev_revision_sha256": "3cee2cda3b14a665d3dedcebcbc8a22f5c42c85768c4bc665bc6cf2fd7ccec8e",
-   "record_sha256": "942d986e5808c747b3d365cd3ddfde4c1bdf43525155be84dd9940afd8abd066"
+   "version": 12,
+   "prev_revision_sha256": "0c08da2b84818b528baef720eb440846904266f22b4e50e3695f74fc7b961e51",
+   "record_sha256": "83e8e9ee061846662c8fb81361af2866dc65a440398a3e461303a68ceb7cc172"
   },
   {
    "record_id": "MN-THM-000020",
-   "version": 11,
-   "prev_revision_sha256": "942d986e5808c747b3d365cd3ddfde4c1bdf43525155be84dd9940afd8abd066",
-   "record_sha256": "f759a7a8b119f97448ae743c0c2c77effc64a7cdf7b78ed93c1ccc3159dd2e9a"
+   "version": 12,
+   "prev_revision_sha256": "83e8e9ee061846662c8fb81361af2866dc65a440398a3e461303a68ceb7cc172",
+   "record_sha256": "1011c2dda33440c22899030cd76c9243bdc855d443e35f0b18ce13bcae3ff83e"
   },
   {
    "record_id": "MN-THM-000021",
-   "version": 11,
-   "prev_revision_sha256": "f759a7a8b119f97448ae743c0c2c77effc64a7cdf7b78ed93c1ccc3159dd2e9a",
-   "record_sha256": "4e070f3c9e58723c90d01a97389233848c4cc3786d060e616d42d9ea00061210"
+   "version": 12,
+   "prev_revision_sha256": "1011c2dda33440c22899030cd76c9243bdc855d443e35f0b18ce13bcae3ff83e",
+   "record_sha256": "bb43e3145ae0a9d26d5f632a6dc7aa11cbdfe5dbd65f297db30f1ed5a9526a16"
   },
   {
    "record_id": "MN-THM-000022",
-   "version": 11,
-   "prev_revision_sha256": "4e070f3c9e58723c90d01a97389233848c4cc3786d060e616d42d9ea00061210",
-   "record_sha256": "fbab47bed5f2c1acf5c4509332b0e82b69d9a14a501d35a8f361d03a77760499"
+   "version": 12,
+   "prev_revision_sha256": "bb43e3145ae0a9d26d5f632a6dc7aa11cbdfe5dbd65f297db30f1ed5a9526a16",
+   "record_sha256": "eeb096f88300f623f454bdbd51ed2bb3206b9a04b316d174e4965925c3c653aa"
   },
   {
    "record_id": "MN-THM-000023",
-   "version": 10,
-   "prev_revision_sha256": "fbab47bed5f2c1acf5c4509332b0e82b69d9a14a501d35a8f361d03a77760499",
-   "record_sha256": "5645d4495b818d13d358b3cb22a55e5b76c72f8f1da889829cc3e2006ee5c781"
+   "version": 11,
+   "prev_revision_sha256": "eeb096f88300f623f454bdbd51ed2bb3206b9a04b316d174e4965925c3c653aa",
+   "record_sha256": "98a33c246c746035265dcf005f16f6af75b6bcc1234a74dbcc2d641210da65bf"
   },
   {
    "record_id": "MN-THM-000024",
-   "version": 11,
-   "prev_revision_sha256": "5645d4495b818d13d358b3cb22a55e5b76c72f8f1da889829cc3e2006ee5c781",
-   "record_sha256": "da5aa08002965718d07f0565c5fdfc823b9c5931a0541fc3af58f5355ccbaaac"
+   "version": 12,
+   "prev_revision_sha256": "98a33c246c746035265dcf005f16f6af75b6bcc1234a74dbcc2d641210da65bf",
+   "record_sha256": "c5ea5b5ddebdf4855e0b57132e8e907e621d8aa7955fa882c19d55d11d7bfcb5"
   },
   {
    "record_id": "MN-THM-000025",
-   "version": 10,
-   "prev_revision_sha256": "da5aa08002965718d07f0565c5fdfc823b9c5931a0541fc3af58f5355ccbaaac",
-   "record_sha256": "12f3c6cd6adb489f7175535616974e60027cf5e551b992c1ec1724f60453ffe0"
+   "version": 11,
+   "prev_revision_sha256": "c5ea5b5ddebdf4855e0b57132e8e907e621d8aa7955fa882c19d55d11d7bfcb5",
+   "record_sha256": "c28cd27633d68d1971bd3a43fcf15969442ad5a3e2fc3f95b026665ee7769455"
   },
   {
    "record_id": "MN-THM-000026",
-   "version": 10,
-   "prev_revision_sha256": "12f3c6cd6adb489f7175535616974e60027cf5e551b992c1ec1724f60453ffe0",
-   "record_sha256": "de84e0588cb5cff19176ed8e5295500c217bacca34dceb600503d1ff6aa90b9d"
+   "version": 11,
+   "prev_revision_sha256": "c28cd27633d68d1971bd3a43fcf15969442ad5a3e2fc3f95b026665ee7769455",
+   "record_sha256": "b4b3bf5550bcfec17229b0fbc0742c8477b11a05210ad3a5d2ce7fb991dda0dc"
   },
   {
    "record_id": "MN-THM-000027",
-   "version": 9,
-   "prev_revision_sha256": "de84e0588cb5cff19176ed8e5295500c217bacca34dceb600503d1ff6aa90b9d",
-   "record_sha256": "0192382d95490c8c4e651fa4af05252872e414bab4af3f539c3d4008e7d2e71b"
+   "version": 10,
+   "prev_revision_sha256": "b4b3bf5550bcfec17229b0fbc0742c8477b11a05210ad3a5d2ce7fb991dda0dc",
+   "record_sha256": "1a1cb588e9023717740b0da9cc2b4b91725d48a79cc9ac47b8a572f40596134b"
   },
   {
    "record_id": "MN-THM-000028",
-   "version": 10,
-   "prev_revision_sha256": "0192382d95490c8c4e651fa4af05252872e414bab4af3f539c3d4008e7d2e71b",
-   "record_sha256": "9bcb49a355788f6953fc146b66781cc71fa24cb411ba86f1535109f6339e8e35"
+   "version": 11,
+   "prev_revision_sha256": "1a1cb588e9023717740b0da9cc2b4b91725d48a79cc9ac47b8a572f40596134b",
+   "record_sha256": "1569e5897606b9965b4fe87df00d0b6637e3fd908a6c818ae149d04864f95adb"
   },
   {
    "record_id": "MN-THM-000029",
-   "version": 10,
-   "prev_revision_sha256": "9bcb49a355788f6953fc146b66781cc71fa24cb411ba86f1535109f6339e8e35",
-   "record_sha256": "9663359ea6f2d27673c82a84a0a377a693abb672b0621f0427b43f94dca5b214"
+   "version": 11,
+   "prev_revision_sha256": "1569e5897606b9965b4fe87df00d0b6637e3fd908a6c818ae149d04864f95adb",
+   "record_sha256": "99aa004a63403add559405756b1003981fa47a21d6504b651dc529b70953da64"
   },
   {
    "record_id": "MN-THM-000030",
-   "version": 10,
-   "prev_revision_sha256": "9663359ea6f2d27673c82a84a0a377a693abb672b0621f0427b43f94dca5b214",
-   "record_sha256": "b89b038a843170032b1ad319a1f4c0baed64dbce7d332741cddb40b3d8898c8d"
+   "version": 11,
+   "prev_revision_sha256": "99aa004a63403add559405756b1003981fa47a21d6504b651dc529b70953da64",
+   "record_sha256": "65b1983976ffe7e015f2a0137d3a0a30a249bcf879d1ff82238460e8c5f6a4c0"
   },
   {
    "record_id": "MN-THM-000031",
-   "version": 9,
-   "prev_revision_sha256": "b89b038a843170032b1ad319a1f4c0baed64dbce7d332741cddb40b3d8898c8d",
-   "record_sha256": "43377066f8f10d25f854fe4015405e2beb0e7bf2204e0a6805cf3591e4bae65b"
+   "version": 10,
+   "prev_revision_sha256": "65b1983976ffe7e015f2a0137d3a0a30a249bcf879d1ff82238460e8c5f6a4c0",
+   "record_sha256": "8ed6455afbda74c3bb1f44563f23be219665ee990c6d450cfc036cd57a0f0389"
   },
   {
    "record_id": "MN-THM-000032",
-   "version": 14,
-   "prev_revision_sha256": "43377066f8f10d25f854fe4015405e2beb0e7bf2204e0a6805cf3591e4bae65b",
-   "record_sha256": "7151d131713b2e31819a5547d6a022c0dcac5096aaef3c17f3e8ecf7dc1b42ca"
+   "version": 15,
+   "prev_revision_sha256": "8ed6455afbda74c3bb1f44563f23be219665ee990c6d450cfc036cd57a0f0389",
+   "record_sha256": "fdd07d87382d472ad2fe70d03897b9761fbec4db3c1d09781012262d8bb289dc"
   },
   {
    "record_id": "MN-THM-000033",
-   "version": 9,
-   "prev_revision_sha256": "7151d131713b2e31819a5547d6a022c0dcac5096aaef3c17f3e8ecf7dc1b42ca",
-   "record_sha256": "dbe533f6a90897d25178495b4f9bd800d6a6812b235057757834f416b1e766bf"
+   "version": 10,
+   "prev_revision_sha256": "fdd07d87382d472ad2fe70d03897b9761fbec4db3c1d09781012262d8bb289dc",
+   "record_sha256": "711b72d05a5a9091360a08e3695ddf76237d660112a6f5e02713dbf8be763a94"
   },
   {
    "record_id": "MN-THM-000034",
-   "version": 9,
-   "prev_revision_sha256": "dbe533f6a90897d25178495b4f9bd800d6a6812b235057757834f416b1e766bf",
-   "record_sha256": "4ecd16293e2e3fb0284f0e84635163988cb2d72fee36cd25bf3925820432a0c7"
+   "version": 10,
+   "prev_revision_sha256": "711b72d05a5a9091360a08e3695ddf76237d660112a6f5e02713dbf8be763a94",
+   "record_sha256": "79554c83bf2871e3002160c33399a653c75e556bc01710541f33de851a523f5e"
   },
   {
    "record_id": "MN-THM-000035",
-   "version": 8,
-   "prev_revision_sha256": "4ecd16293e2e3fb0284f0e84635163988cb2d72fee36cd25bf3925820432a0c7",
-   "record_sha256": "3819e172b2e0b5fa3d91bb65f84f0d04245e3ce99f4804f1952734e96ace6b43"
+   "version": 9,
+   "prev_revision_sha256": "79554c83bf2871e3002160c33399a653c75e556bc01710541f33de851a523f5e",
+   "record_sha256": "e9ced24126a4b5c75d579611e3b373bd6a92c2deb6d002822a70add5f686cba4"
   },
   {
    "record_id": "MN-THM-000036",
-   "version": 8,
-   "prev_revision_sha256": "3819e172b2e0b5fa3d91bb65f84f0d04245e3ce99f4804f1952734e96ace6b43",
-   "record_sha256": "c6a72a05d9e5cdcfbc6378bc009513f7b3d1c76a4d2351a82ef6f4c83a3bba26"
+   "version": 9,
+   "prev_revision_sha256": "e9ced24126a4b5c75d579611e3b373bd6a92c2deb6d002822a70add5f686cba4",
+   "record_sha256": "67382c7793d21e373e9666f32c7152c8df377e231ed29b875d22413df07b80cd"
   },
   {
    "record_id": "MN-THM-000037",
-   "version": 8,
-   "prev_revision_sha256": "c6a72a05d9e5cdcfbc6378bc009513f7b3d1c76a4d2351a82ef6f4c83a3bba26",
-   "record_sha256": "af343e180a7c4df8c0716d4a19c9efc6295451d26d8169fae0c93d873f51a218"
+   "version": 9,
+   "prev_revision_sha256": "67382c7793d21e373e9666f32c7152c8df377e231ed29b875d22413df07b80cd",
+   "record_sha256": "c326243cc51a9eb778f7f1b3b2fa1cbd2f318d76e47ed5248180eddd5705c07e"
   },
   {
    "record_id": "MN-THM-000038",
-   "version": 8,
-   "prev_revision_sha256": "af343e180a7c4df8c0716d4a19c9efc6295451d26d8169fae0c93d873f51a218",
-   "record_sha256": "949fee21757942ba93fa7a2b135762c46f365d783a263cdee015e036c2a5d3a0"
+   "version": 9,
+   "prev_revision_sha256": "c326243cc51a9eb778f7f1b3b2fa1cbd2f318d76e47ed5248180eddd5705c07e",
+   "record_sha256": "74e3da64a4db2f074ccc18bde2ddb85ea24ac61600fda591ccf9ef4d8c97bd7b"
   },
   {
    "record_id": "MN-THM-000039",
-   "version": 8,
-   "prev_revision_sha256": "949fee21757942ba93fa7a2b135762c46f365d783a263cdee015e036c2a5d3a0",
-   "record_sha256": "88b3e187929792bb5917baee90ae6723238c8cdf1b87617a7b756f9175920ebc"
+   "version": 9,
+   "prev_revision_sha256": "74e3da64a4db2f074ccc18bde2ddb85ea24ac61600fda591ccf9ef4d8c97bd7b",
+   "record_sha256": "d343458c1e3cd4ec694e1238cebf5ad8b96152ae9de1e744129757a303077615"
   },
   {
    "record_id": "MN-THM-000040",
-   "version": 8,
-   "prev_revision_sha256": "88b3e187929792bb5917baee90ae6723238c8cdf1b87617a7b756f9175920ebc",
-   "record_sha256": "162e88fb487c05400e5abd3e7b3f63496c79a5a24123de025e496f61b903341f"
+   "version": 9,
+   "prev_revision_sha256": "d343458c1e3cd4ec694e1238cebf5ad8b96152ae9de1e744129757a303077615",
+   "record_sha256": "5cd2a20ce6d4f3763f0c6672017f6210dd4899b18a7f1d576b46a110c7d22517"
   },
   {
    "record_id": "MN-THM-000041",
-   "version": 7,
-   "prev_revision_sha256": "162e88fb487c05400e5abd3e7b3f63496c79a5a24123de025e496f61b903341f",
-   "record_sha256": "a43828a5247cc5e81074b8397114e162ef0a591ff982a3809f8930bed89ce3c1"
+   "version": 8,
+   "prev_revision_sha256": "5cd2a20ce6d4f3763f0c6672017f6210dd4899b18a7f1d576b46a110c7d22517",
+   "record_sha256": "de1ce577077e359cd5ebda7ca34da0c6a96485a3cfe5e846a4bd046338cbf58b"
   },
   {
    "record_id": "MN-THM-000042",
-   "version": 7,
-   "prev_revision_sha256": "a43828a5247cc5e81074b8397114e162ef0a591ff982a3809f8930bed89ce3c1",
-   "record_sha256": "b56bff2a88684004c56d18387522a69fd62db095109407809e7cc615429cf202"
+   "version": 8,
+   "prev_revision_sha256": "de1ce577077e359cd5ebda7ca34da0c6a96485a3cfe5e846a4bd046338cbf58b",
+   "record_sha256": "4aab45fb1e003d6c43b499c01b79cde7a1010afcdc5703074056b06cc313eadf"
   },
   {
    "record_id": "MN-THM-000043",
    "version": 5,
-   "prev_revision_sha256": "b56bff2a88684004c56d18387522a69fd62db095109407809e7cc615429cf202",
+   "prev_revision_sha256": "4aab45fb1e003d6c43b499c01b79cde7a1010afcdc5703074056b06cc313eadf",
    "record_sha256": "a57504b2567768a7fceb3685ca43adfe20bcea0ef307ff54297b0989d4a79b71"
   },
   {
@@ -55880,14 +56180,14 @@
   },
   {
    "record_id": "MN-THM-000051",
-   "version": 7,
+   "version": 8,
    "prev_revision_sha256": "4e09474ccc5ac6b900890791b3073543133af9134dde895abde1a09b96cc12b0",
-   "record_sha256": "44ecdc5392d1262b387f5bac13e346aa904dae2ad57be2fc93f7705726e973d4"
+   "record_sha256": "1ef6eac504f8138211165555c38e82771c4f5cad6cd3a568140fd9af9d9fb377"
   },
   {
    "record_id": "MN-THM-000052",
    "version": 3,
-   "prev_revision_sha256": "44ecdc5392d1262b387f5bac13e346aa904dae2ad57be2fc93f7705726e973d4",
+   "prev_revision_sha256": "1ef6eac504f8138211165555c38e82771c4f5cad6cd3a568140fd9af9d9fb377",
    "record_sha256": "825071d35977176ba5a0512df4c5cf023fcf3b99634a6f27025a69774b43a77a"
   },
   {
