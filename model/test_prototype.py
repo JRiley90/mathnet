@@ -218,7 +218,7 @@ _HERE = Path(__file__).resolve().parent
 # root and died with "cannot read html/model". The defaults are now
 # resolved from this file's own location, so the suite works from
 # ANY working directory.
-HTML = sys.argv[1] if len(sys.argv) > 1 else str(_HERE / "generated-prototype-v42.html")
+HTML = sys.argv[1] if len(sys.argv) > 1 else str(_HERE / "generated-prototype-v43.html")
 MODEL = sys.argv[2] if len(sys.argv) > 2 else str(_HERE / "mathnet-model-v1.json")
 
 DIM_LABELS = [
@@ -358,7 +358,7 @@ except (OSError, ValueError) as e:
 
 # U1 (v29a): secondary views ship as inert JSON islands.
 # v42: lab/ai/learn/lean islands are external lazy assets
-# (assets/island-*-v42.json, fetched on first mount);
+# (assets/island-*-v43.json, fetched on first mount);
 # journey/contribute stay inline. Content guards run on
 # the island-expanded page (the DOM a reader gets after
 # mountView, inline + external payloads); structural
@@ -368,12 +368,12 @@ except (OSError, ValueError) as e:
 # R40 additionally pins asset presence/payload/counts.
 html_shipped = html
 _ISLAND_VIEW = {}
-_ISLAND_ASSET_VIEW = {"island-lab-v42.json": "view-lab",
-                      "island-ai-v42.json": "view-ai",
-                      "island-learn-v42.json": "view-learn",
-                      "island-lean-v42.json": "view-lean",
-                      "island-journey-v42.json": "view-journey",
-                      "island-contribute-v42.json": "view-contribute"}
+_ISLAND_ASSET_VIEW = {"island-lab-v43.json": "view-lab",
+                      "island-ai-v43.json": "view-ai",
+                      "island-learn-v43.json": "view-learn",
+                      "island-lean-v43.json": "view-lean",
+                      "island-journey-v43.json": "view-journey",
+                      "island-contribute-v43.json": "view-contribute"}
 _html_dir = Path(HTML).resolve().parent
 for _iid, _vid in _ISLAND_VIEW.items():
     _im = re.search(r'<script type="application/json" id="'
@@ -1076,7 +1076,7 @@ try:
         r12_ok = False
         r12_detail.append("ticker is not inside the sticky header")
     _meta12 = re.search(r'<meta name="mathnet-build" '
-                        r'content="(v42-[0-9a-f]{12})" />', html)
+                        r'content="(v43-[0-9a-f]{12})" />', html)
     if not _meta12 or f"Build: {_meta12.group(1)}" not in html:
         r12_ok = False
         r12_detail.append("footer Build token != build marker meta")
@@ -1395,7 +1395,7 @@ try:
         'npv-title', 'onSelectEdge', 'edge-info', 'ei-title',
         'chain-banner', 'chain-clear', 'edgeInChain',
         "getElementById('zoom-in')", 'Escape',
-        '#view=(universe|explore|browse|map|ask|graph|journey|learn|lean|lab|ai|contribute)',
+        '#view=(universe|explore|browse|map|ask|graph|journey|learn|lean|lab|ai|facts|bridge|contribute)',
         'depth-dial', 'trust-pill', 'data-knockout-local',
         'data-level',
         'data-step-mode', 'data-step-next', 'data-copy-src',
@@ -1913,23 +1913,51 @@ try:
                 r18_ok = False
                 r18_detail.append(f"{_e['id']}: source link {_u} "
                                   "missing")
-    # R33 (v39 Facts, Option B lazy asset): 81 sourced facts ship
-    # as assets/ai-facts-v42.json fetched on first open, never
+    # R33 (v43 SI Facts, lazy asset): 131 sourced facts ship
+    # as assets/ai-facts-v43.json fetched on first open, never
     # inlined; FACT-063 canonical arXiv + Microsoft announcement.
     _r33_detail = []
     try:
         _facts_data = json.loads((Path(MODEL).resolve().parent /
             "ai-facts.json").read_text(encoding="utf-8"))
         _asset = json.loads((Path(MODEL).resolve().parent / "assets" /
-            "ai-facts-v42.json").read_text(encoding="utf-8"))
+            "ai-facts-v43.json").read_text(encoding="utf-8"))
     except (OSError, ValueError) as _e33:
         _facts_data, _asset = [], []
         _r33_detail.append(f"facts data/asset unreadable: {_e33}")
-    if len(_facts_data) != 81 or _asset != _facts_data:
-        _r33_detail.append("facts asset != 81-record source data")
-    if [e.get("id") for e in _facts_data] != \
-            [f"FACT-{i:03d}" for i in range(1, 82)]:
-        _r33_detail.append("fact ids not FACT-001..081 contiguous")
+    if len(_facts_data) != 131 or _asset != _facts_data:
+        _r33_detail.append("facts asset != 131-record source data")
+    if sorted(e.get("id") for e in _facts_data) != \
+            [f"FACT-{i:03d}" for i in range(1, 132)]:
+        _r33_detail.append("fact ids not FACT-001..131 complete")
+    def _skey33(e):
+        _p = str(e.get("sort_date", "")).split("-")
+        return (int(_p[0]) if _p and _p[0].isdigit() else 0,
+                int(_p[1]) if len(_p) > 1 else 0,
+                int(_p[2]) if len(_p) > 2 else 0,
+                {"year": 0, "month": 1, "day": 2}.get(
+                    e.get("date_precision"), 9), e.get("id", ""))
+    if any(not e.get("sort_date") or not e.get("date_precision")
+           or not e.get("date_anchor_type") for e in _facts_data):
+        _r33_detail.append("sort_date/precision/anchor missing")
+    if [_skey33(e) for e in _facts_data] != sorted(
+            _skey33(e) for e in _facts_data):
+        _r33_detail.append("SI Facts not chronological by sort_key")
+    _purls33 = [(e.get("source") or {}).get("url") for e in _facts_data]
+    if len(set(_purls33)) != len(_purls33):
+        _r33_detail.append("duplicate primary source URLs")
+    if re.search(r"\bNQE\b|Theorem\s+8\.7\b",
+                 json.dumps(_facts_data)):
+        _r33_detail.append("quarantine breach in facts JSON")
+    _titles33 = [str(e.get("title", "")).strip().lower()
+                 for e in _facts_data]
+    if len(set(_titles33)) != len(_titles33):
+        _r33_detail.append("duplicate SI Fact titles")
+    for _e33b in _facts_data:
+        if not (_e33b.get("source") or {}).get("url"):
+            _r33_detail.append(f"{_e33b.get('id')}: source missing")
+        if not _e33b.get("story") or not _e33b.get("credit"):
+            _r33_detail.append(f"{_e33b.get('id')}: story/credit missing")
     _f63 = next((e for e in _facts_data if e.get("id") == "FACT-063"), {})
     if (_f63.get("source") or {}).get("url") != \
             "https://arxiv.org/abs/2201.11990":
@@ -1943,13 +1971,16 @@ try:
                            "canonical Microsoft URL")
     if "Gwern" in json.dumps(_facts_data):
         _r33_detail.append("Gwern mirror still in facts data")
-    for _need33 in ('id="view-facts"', "assets/ai-facts-v42.json",
-                    'data-view="facts"', "<b>81</b> facts"):
+    for _need33 in ('id="view-facts"', "assets/ai-facts-v43.json",
+                    'data-view="facts">SI Facts</button>',
+                    "<b>131</b> facts", "<h2>SI Facts</h2>"):
         if _need33 not in html:
             _r33_detail.append(f"facts shell missing {_need33!r}")
     if 'id="fact-FACT-' in html:
         _r33_detail.append("fact cards inlined (lazy asset breached)")
-    check("R33 AI/SI Facts lazy asset (81 facts, FACT-063 canonical)",
+    if "AI/SI Facts" in html:
+        _r33_detail.append("old AI/SI Facts name still user-facing")
+    check("R33 SI Facts lazy asset (131 facts chronological, FACT-063 canonical)",
           not _r33_detail, "; ".join(_r33_detail[:6]))
 
     check("R18 AI/SI Breakthroughs guards (schema, two distinct "
@@ -3175,7 +3206,8 @@ try:
     _need25("refitToVisible();", "refit called")
     _need25("animateTo(fitView())", "reset fit-all")
     # 5. Deep links: selection writes hash via replaceState.
-    _need25("history.replaceState", "replaceState")
+    _need25("history[p?'pushState':'replaceState']", "push/replaceState (N23)")
+    _need25("addEventListener('popstate',applyHash)", "popstate (N23)")
     if html.count("setHash('#proof=' + id)") < 2:
         r25_ok = False
         r25_detail.append("selection->hash wiring: expected "
@@ -5625,9 +5657,9 @@ try:
                     "< 1000")
     except Exception as _e35b:
         r35_detail.append(f"banzai pixel gate: {_e35b}")
-    if ".bottom-bar .nav-btn{flex:1" not in html:
+    if ".bottom-bar .nav-btn{flex:0 0 auto" not in html:
         r35_detail.append(
-            "390px bottom-bar flex rule absent")
+            "390px bottom-bar scrollable flex rule absent")
     if 'name="viewport" content="width=device-width' not in html:
         r35_detail.append("viewport meta absent")
     _p0_35 = html.find("paintStep0(s, th, nowMs);")
@@ -5811,15 +5843,15 @@ try:
     _bb37 = re.search(r'<nav class="bottom-bar".*?</nav>',
                       html_shipped, re.S)
     _bb_btns37 = re.findall(
-        r'class="nav-btn"[^>]*>([^<]+)</button>',
+        r'class="nav-btn"[^>]*>([^<]+)(?:<|</button>)',
         _bb37.group(0)) if _bb37 else []
-    if _bb_btns37 != ["Archive", "Verification", "Learn", "More"]:
+    if _bb_btns37 != ["Archive", "Browse", "Dependency Graph", "Proof Journeys", "Ask MATHNET", "Verification", "Research Lab", "Briefings", "SI Facts", "Mathlib Index", "Learn", "Submit a proof", "Settings / Reset Prefs"]:
         r37_detail.append(
-            f"bottom bar items {_bb_btns37} != "
-            "[Archive, Verification, Learn, More]")
+            f"bottom bar items {_bb_btns37} != all-sections nav")
     for _frag37, _why37 in (
-            (".bottom-bar .nav-btn{flex:1;min-height:48px;"
+            (".bottom-bar .nav-btn{flex:0 0 auto;min-height:48px;"
              "min-width:48px", "bottom targets >=48px"),
+            ("overflow-x:auto", "phone nav scrolls, nothing hidden"),
             (".search-icon-btn{display:inline-flex",
              "phone search icon shown"),
             (".rail-nav{display:none}", "phone rail nav hidden"),
@@ -5873,12 +5905,11 @@ try:
     _rail37 = re.search(r'<nav class="rail-nav".*?</nav>',
                         html_shipped, re.S)
     _rail_labels37 = re.findall(
-        r'class="nav-btn"[^>]*>([^<]+)</button>',
+        r'class="nav-btn"[^>]*>([^<]+)(?:<|</button>)',
         _rail37.group(0)) if _rail37 else []
-    if _rail_labels37 != ["Archive", "Verification", "Research Lab",
-                           "Briefings", "Learn", "More ▾"]:
+    if _rail_labels37 != ["Archive", "Browse", "Dependency Graph", "Proof Journeys", "Ask MATHNET", "Verification", "Research Lab", "Briefings", "SI Facts", "Mathlib Index", "Learn", "Submit a proof", "Settings / Reset Prefs"]:
         r37_detail.append(
-            f"rail items {_rail_labels37} != 6-item monograph rail")
+            f"rail items {_rail_labels37} != all-sections rail")
     def _rail_width37(labels, viewport):
         # Width model from shipped CSS: tablet band
         # (768-1023px) hides the brand subtitle, tightens
@@ -5897,16 +5928,9 @@ try:
         _w += 8 * max(0, len(labels) - 1)
         _w += _brand + _pill + _toggle + 32
         return _w * 1.10
-    for _vp37 in (1024, 1280):
-        _inner37 = min(_vp37, 1180) - 40
-        if _rail_width37(_rail_labels37, _vp37) > _inner37:
-            r37_detail.append(
-                f"rail wraps at {_vp37}px (projected "
-                f"{_rail_width37(_rail_labels37, _vp37):.0f}px "
-                f"> {_inner37}px)")
-        # U2: the 5-item rail is real (Full Map landed);
-        # the width model above already projects the real
-        # labels, so no synthetic projection remains.
+    if ".rail-nav{display:flex" not in html_shipped or \
+            "flex-wrap:wrap" not in html_shipped:
+        r37_detail.append("desktop rail does not wrap all sections")
     _rail_h37 = re.search(
         r"\.rail-inner\{[^}]*min-height:(\d+)px",
         html_shipped)
@@ -5914,39 +5938,33 @@ try:
         r37_detail.append(
             "rail height exceeds 64px guard: "
             f"{_rail_h37.group(1) if _rail_h37 else 'absent'}")
-    _sheet37 = re.search(r'id="more-sheet"[^>]*>(.*?)</div>',
-                         html_shipped, re.S)
-    _sheet_items37 = re.findall(r'class="more-item"',
-                                _sheet37.group(1)) \
-        if _sheet37 else []
-    if len(_sheet_items37) != 11:
-        r37_detail.append(
-            f"More sheet items {len(_sheet_items37)} != 11 "
-            "(monograph More)")
-    if _sheet37 and "unref-badge" not in _sheet37.group(1):
-        r37_detail.append("More sheet Lab UNREFEREED badge absent")
-    if _sheet37 and "Settings / Reset Prefs" not in \
-            _sheet37.group(1):
-        r37_detail.append("More sheet Settings item absent")
-    _pop37 = re.search(r'id="more-popover"[^>]*>(.*?)</div>',
-                       html_shipped, re.S)
-    if not _pop37 or len(re.findall(r'class="more-item"',
-                                    _pop37.group(1))) != 10:
-        r37_detail.append("More popover items != 10 (monograph + Facts + Index)")
-    for _dest37 in ("explore", "journey", "lean", "lab", "ai", "facts", "bridge",
-                    "contribute"):
-        if f'data-view="{_dest37}"' not in html_shipped:
+    for _gone37 in ('id="more-sheet"', 'id="more-popover"',
+                    'class="more-item"', 'id="more-btn"',
+                    'id="more-btn-mobile"', ">More</button>",
+                    ">More ▾</button>"):
+        if _gone37 in html_shipped:
+            r37_detail.append(f"More menu survivor {_gone37!r}")
+    if html_shipped.count('data-view="facts">SI Facts</button>') != 2:
+        r37_detail.append("SI Facts not top-level in both navs")
+    if "unref-badge" not in html_shipped:
+        r37_detail.append("Lab UNREFEREED badge absent")
+    for _dest37 in ("explore", "journey", "lean", "lab", "ai", "facts",
+                    "bridge", "contribute", "learn", "universe"):
+        if html_shipped.count(f'data-view="{_dest37}"') < 2:
             r37_detail.append(
-                f"More destination {_dest37} unreachable")
-    if 'data-action="ask"' not in html_shipped:
-        r37_detail.append("More Ask MATHNET action absent")
+                f"destination {_dest37} not in both navs")
+    if html_shipped.count('data-action="ask"') != 2:
+        r37_detail.append("Ask MATHNET action not in both navs")
+    if html_shipped.count('data-action="reset"') != 2:
+        r37_detail.append("Settings action not in both navs")
+    if html_shipped.count('data-fullmap-btn') < 2:
+        r37_detail.append("Dependency Graph not in both navs")
     check("R37 navigation shell geometry (Revamp U1)",
           not r37_detail,
           "; ".join(r37_detail[:6]) if r37_detail else
-          "bottom bar 4x48px + 8px gaps + 72px clearance; "
-          "rail single-row 5-item incl. Full Map at "
-          "768/901/960/1280 (+10% labels); More sheet 11 / "
-          "popover 10; every destination <=2 taps")
+          "all 13 sections top-level in desktop rail (wraps) "
+          "and phone bottom bar (scrolls, 48px targets, 72px "
+          "clearance); no More menu; SI Facts own place")
 
     # --- R43: scroll-reachability / occlusion invariants
     # (RSI-49, re-scoped U2 per agent-V adjudication) ---
@@ -6051,16 +6069,16 @@ try:
             r40_detail.append(
                 f"external island {_v40} still inline")
         _apath40 = (_html_dir / "assets"
-                    / f"island-{_v40}-v42.json")
-        if f"assets/island-{_v40}-v42.json" not in html_shipped:
+                    / f"island-{_v40}-v43.json")
+        if f"assets/island-{_v40}-v43.json" not in html_shipped:
             r40_detail.append(
-                f"shell does not reference island-{_v40}-v42")
+                f"shell does not reference island-{_v40}-v43")
         try:
             _raw40 = _apath40.read_bytes()
             _pl40 = json.loads(_raw40.decode("utf-8"))
         except (OSError, ValueError) as _e40:
             r40_detail.append(
-                f"external island asset island-{_v40}-v42.json "
+                f"external island asset island-{_v40}-v43.json "
                 f"missing/corrupt: {_e40}")
             continue
         _asset_bytes40[_v40] = len(_raw40)
@@ -6586,11 +6604,11 @@ try:
     # exact figures deterministic SVG only, refs resolve.
     # v42: FIGURES registry is a lazy asset; shell must
     # reference it and ship an empty inline registry.
-    if "assets/figures-v42.json" not in html_shipped:
+    if "assets/figures-v43.json" not in html_shipped:
         r47_detail.append("figures asset not referenced")
     try:
         _figs47 = json.loads((_html_dir / "assets"
-                              / "figures-v42.json")
+                              / "figures-v43.json")
                              .read_text(encoding="utf-8"))
     except (OSError, ValueError):
         _figs47 = None
@@ -6656,9 +6674,9 @@ try:
             r48_detail.append(f"{_why48} absent")
     _bb48 = re.search(r'<nav class="bottom-bar".*?</nav>',
                       html_shipped, re.S)
-    _bb_labels48 = re.findall(r'class="nav-btn"[^>]*>([^<]+)</button>',
+    _bb_labels48 = re.findall(r'class="nav-btn"[^>]*>([^<]+)(?:<|</button>)',
                               _bb48.group(0)) if _bb48 else []
-    if _bb_labels48 != ["Archive", "Verification", "Learn", "More"]:
+    if _bb_labels48 != ["Archive", "Browse", "Dependency Graph", "Proof Journeys", "Ask MATHNET", "Verification", "Research Lab", "Briefings", "SI Facts", "Mathlib Index", "Learn", "Submit a proof", "Settings / Reset Prefs"]:
         r48_detail.append(f"bottom bar {_bb_labels48} != monograph parity")
     _tier1 = {"riemann-hypothesis", "fermat-last-theorem",
               "poincare-conjecture-3d", "prime-number-theorem",
@@ -6666,7 +6684,7 @@ try:
     _figm48 = None  # v42: FIGURES is a lazy asset
     try:
         _figs48 = json.loads((_html_dir / "assets"
-                               / "figures-v42.json")
+                               / "figures-v43.json")
                               .read_text(encoding="utf-8"))
     except (OSError, ValueError):
         _figs48 = []
@@ -6699,8 +6717,8 @@ try:
         except (OSError, ValueError):
             return ""
         return _v49 if isinstance(_v49, str) else ""
-    _ai49t = _island49("island-ai-v42.json")
-    _learn49t = _island49("island-learn-v42.json")
+    _ai49t = _island49("island-ai-v43.json")
+    _learn49t = _island49("island-learn-v43.json")
     if not _ai49t or not _learn49t:
         r49_detail.append("Briefings/Learn island absent")
     for _frag49, _why49 in (
@@ -6750,7 +6768,7 @@ try:
     _figm49 = None  # v42: FIGURES is a lazy asset
     try:
         _figs49 = json.loads((_html_dir / "assets"
-                               / "figures-v42.json")
+                               / "figures-v43.json")
                               .read_text(encoding="utf-8"))
     except (OSError, ValueError):
         _figs49 = []
@@ -6810,7 +6828,7 @@ try:
     _figm50 = None  # v42: FIGURES is a lazy asset
     try:
         _figs50 = json.loads((_html_dir / "assets"
-                               / "figures-v42.json")
+                               / "figures-v43.json")
                               .read_text(encoding="utf-8"))
     except (OSError, ValueError):
         _figs50 = []
@@ -7113,9 +7131,9 @@ try:
         for _fq53 in ("Nat.multinomial","Finsupp.multinomial","List.multinomial"):
             if _fq53 not in _names53: errs.append(f"missing fq {_fq53}")
         if "multinomial" in _names53: errs.append("bare multinomial")
-        for need in ('id="view-bridge"',"assets/mathlib-bridge-v42.json.gz","DecompressionStream",
+        for need in ('id="view-bridge"',"assets/mathlib-bridge-v43.json.gz","DecompressionStream",
                      'data-view="bridge"',"Not audited by MATHNET","excluded from Established counts",
-                     "Tier I","assets/third-party-notices-v42.txt","assets/mathlib-bridge-v42.manifest.json",
+                     "Tier I","assets/third-party-notices-v43.txt","assets/mathlib-bridge-v43.manifest.json",
                      "Nominate for MATHNET full bar","View in Lean (pinned source)","documentation (online)",
                      _REV53,"87","94"):
             if need not in shell: errs.append(f"shell missing {need}")
@@ -7123,7 +7141,7 @@ try:
         if "5087" in shell or "5,087" in shell: errs.append("count segregation leak")
         # 0 boot fetch: bridge fetch only inside load(), no preload/prefetch of bridge asset
         if any("mathlib-bridge" in t for t in re.findall(r'<link[^>]*rel="(?:preload|prefetch)"[^>]*>', shell)): errs.append("bridge preload")
-        if shell.count("mathlib-bridge-v42.json")>3: errs.append("bridge fetch sites")
+        if shell.count("mathlib-bridge-v43.json")>3: errs.append("bridge fetch sites")
         # R2 quarantine scan on bridge/notices/shell bridge section
         blob=json.dumps(asset)+nots
         for bad in ("8.7","NQE",'"proof_body"','"docstring"'):
@@ -7141,9 +7159,9 @@ try:
         return errs
     try:
         import gzip as _gz53, copy as _cp53
-        _raw53=(_HERE/"assets"/"mathlib-bridge-v42.json").read_bytes()
-        _man53=json.loads((_HERE/"assets"/"mathlib-bridge-v42.manifest.json").read_text())
-        _gzpath53=_HERE/"assets"/"mathlib-bridge-v42.json.gz"
+        _raw53=(_HERE/"assets"/"mathlib-bridge-v43.json").read_bytes()
+        _man53=json.loads((_HERE/"assets"/"mathlib-bridge-v43.manifest.json").read_text())
+        _gzpath53=_HERE/"assets"/"mathlib-bridge-v43.json.gz"
         if not _gzpath53.exists():
             # Binary .gz cannot travel through the UTF-8 snapshot push;
             # materialise it deterministically (gzip level 9, mtime 0,
@@ -7156,7 +7174,7 @@ try:
                 _gzpath53.write_bytes(_gen53)
         _gzraw53=_gzpath53.read_bytes()
         _asset53=json.loads(_raw53)
-        _not53=(_HERE/"assets"/"third-party-notices-v42.txt").read_text()
+        _not53=(_HERE/"assets"/"third-party-notices-v43.txt").read_text()
         r53_detail+=_r53(_asset53,html,_man53,_not53)[:6]
         if _man53.get("sha256")!=_hashlib19.sha256(_raw53).hexdigest(): r53_detail.append("manifest sha")
         if _man53.get("gzip_bytes")!=len(_gzraw53) or _man53.get("raw_bytes")!=len(_raw53): r53_detail.append("manifest sizes")
@@ -7179,7 +7197,7 @@ const fs=require("fs");const mode=process.argv[2],dir=process.argv[3];
 const els={"bridge-q":{disabled:true,value:""},"bridge-list":{innerHTML:""},"bridge-status":{textContent:""}};
 global.document={readyState:"complete",getElementById:id=>els[id],addEventListener:()=>{}};
 global.window={addEventListener:()=>{}};global.location={hash:"#view=bridge"};
-const gz=fs.readFileSync(dir+"/mathlib-bridge-v42.json.gz"),plain=fs.readFileSync(dir+"/mathlib-bridge-v42.json");
+const gz=fs.readFileSync(dir+"/mathlib-bridge-v43.json.gz"),plain=fs.readFileSync(dir+"/mathlib-bridge-v43.json");
 global.fetch=u=>{if(u.endsWith(".gz")){const b=(mode==="gz")?gz:plain;
  return Promise.resolve({ok:true,body:new ReadableStream({start(c){c.enqueue(new Uint8Array(b));c.close();}})});}
  return Promise.resolve({ok:true,json:()=>Promise.resolve(JSON.parse(plain.toString()))});};
@@ -7193,7 +7211,7 @@ setTimeout(()=>{const q=els["bridge-q"],li=(els["bridge-list"].innerHTML.match(/
             with _tf53.TemporaryDirectory() as _td53:
                 _p53=Path(_td53); (_p53/"bridge-shipped.js").write_text(_scripts53[0])
                 (_p53/"stub.js").write_text(_stub53)
-                for _f53 in ("mathlib-bridge-v42.json","mathlib-bridge-v42.json.gz"):
+                for _f53 in ("mathlib-bridge-v43.json","mathlib-bridge-v43.json.gz"):
                     (_p53/_f53).write_bytes((_HERE/"assets"/_f53).read_bytes())
                 for _mode53 in ("gz","fallback"):
                     _r53x=_sp53.run(["node",str(_p53/"stub.js"),_mode53,str(_p53)],

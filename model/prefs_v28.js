@@ -178,10 +178,14 @@ if (typeof module !== "undefined" && module.exports) {
 
   function prefsInit() {
     var p = prefsRead();
-    var reduced = window.matchMedia &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    /* Theme: prefs mirror wins when set (head script already
-       applied mathnet-theme pre-paint; keep the two in sync). */
+    var _mq = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
+    var reduced = window.__mnReduced = _mq && _mq.matches;
+    if (_mq) {
+      var _rm = function (e) { reduced = window.__mnReduced = e.matches; };
+      _mq.addEventListener ? _mq.addEventListener("change", _rm)
+        : _mq.addListener && _mq.addListener(_rm);
+    }
+    /* Theme: prefs mirror wins when set. */
     var themeNow = (p.themeExplicit && p.theme) ? p.theme : "light";
     document.documentElement.setAttribute("data-theme", themeNow);
     if (p.themeExplicit && p.theme) {
@@ -189,57 +193,43 @@ if (typeof module !== "undefined" && module.exports) {
       catch (e) { /* storage unavailable */ }
     }
     var tb = document.getElementById("theme-toggle");
-    if (tb) tb.textContent =
-      themeNow === "light" ? "Dark mode" : "Light mode";
-    /* Atmosphere: stored choice wins; otherwise ON unless
-       reduced-motion (spec (c)1(ii)). */
+    if (tb) tb.textContent = themeNow === "light" ? "Dark mode" : "Light mode";
+    /* Atmosphere: stored choice wins. */
     var atmo = p.atmosphereSet ? p.atmosphere : false;
     var atmoBox = document.getElementById("toggle-atmosphere");
     if (atmoBox) atmoBox.checked = atmo;
-    if (window.MathnetGraph &&
-        typeof MathnetGraph.setAtmosphere === "function")
+    if (window.MathnetGraph && typeof MathnetGraph.setAtmosphere === "function")
       MathnetGraph.setAtmosphere(atmo);
-    /* Concept links + collapsed fields restore. */
+    /* Concept links + collapsed fields. */
     var cc = document.getElementById("toggle-concepts");
     if (cc) cc.checked = p.showConcepts;
     if (window.MathnetGraph) {
-      if (typeof MathnetGraph.setShowConcepts === "function")
-        MathnetGraph.setShowConcepts(p.showConcepts);
+      if (typeof MathnetGraph.setShowConcepts === "function") MathnetGraph.setShowConcepts(p.showConcepts);
       if (typeof MathnetGraph.setFieldCollapsed === "function")
-        p.collapsedFields.forEach(function (f) {
-          MathnetGraph.setFieldCollapsed(f, true);
-        });
+        p.collapsedFields.forEach(function (f) { MathnetGraph.setFieldCollapsed(f, true); });
     }
-    /* Wow strip visibility. */
+    /* Wow strip. */
     var wow = document.getElementById("wow-strip");
-    if (wow) wow.hidden = p.wowDismissed;
-    refreshProgressPills();
-    /* Footer reset: clears stored prefs and restores the
-       defaults live (theme follows the system next load). */
+    if (wow) wow.hidden = p.wowDismissed; refreshProgressPills();
+    /* Footer reset: clears prefs, restores defaults live. */
     var resetBtn = document.getElementById("reset-prefs");
     if (resetBtn) resetBtn.addEventListener("click", function () {
       window.MathnetPrefs.reset();
       var atmo = !reduced;
       if (atmoBox) atmoBox.checked = atmo;
       if (window.MathnetGraph) {
-        if (typeof MathnetGraph.setAtmosphere === "function")
-          MathnetGraph.setAtmosphere(atmo);
-        if (typeof MathnetGraph.setShowConcepts === "function")
-          MathnetGraph.setShowConcepts(true);
-        if (typeof MathnetGraph.setAllFieldsCollapsed === "function")
-          MathnetGraph.setAllFieldsCollapsed(false);
+        if (typeof MathnetGraph.setAtmosphere === "function") MathnetGraph.setAtmosphere(atmo);
+        if (typeof MathnetGraph.setShowConcepts === "function") MathnetGraph.setShowConcepts(true);
+        if (typeof MathnetGraph.setAllFieldsCollapsed === "function") MathnetGraph.setAllFieldsCollapsed(false);
       }
       if (cc) cc.checked = true;
-      if (wow) wow.hidden = false;
-      refreshProgressPills();
+      if (wow) wow.hidden = false; refreshProgressPills();
       if (typeof renderCards === "function") renderCards();
     });
-    /* First-visit lattice reveal (once, interruptible). */
+    /* First-visit reveal (once). */
     if (!p.seenReveal && !reduced && window.MathnetGraph &&
-        typeof MathnetGraph.startReveal === "function")
-      MathnetGraph.startReveal();
-    else if (!p.seenReveal && reduced)
-      prefsSet({ seenReveal: true });
+        typeof MathnetGraph.startReveal === "function") MathnetGraph.startReveal();
+    else if (!p.seenReveal && reduced) prefsSet({ seenReveal: true });
   }
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", prefsInit);

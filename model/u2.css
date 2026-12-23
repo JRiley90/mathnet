@@ -31,7 +31,7 @@
 .watch-title{font-weight:700}
 .watch-dur{font-family:var(--mono);color:var(--teal)}
 @media (min-width:1024px){
-#view-detail.active{position:fixed;right:0;top:0;bottom:0;width:600px;max-width:92vw;overflow-y:auto;background:var(--bg);border-left:1px solid var(--line);z-index:40;padding:20px 22px 60px}
+#view-detail.active{position:fixed;right:0;top:0;bottom:0;width:600px;max-width:92vw;overflow-y:auto;background:var(--bg);border-left:1px solid var(--line);z-index:40;padding:20px 22px 60pxoverscroll-behavior:contain;}
 #view-detail.active.sheet-full{position:static;width:auto;max-width:none;overflow:visible;border-left:none;padding:0}
 }
 @media (max-width:1023px){.sheet-expand{display:none}}

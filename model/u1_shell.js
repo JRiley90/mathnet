@@ -1,5 +1,5 @@
 /* MATHNET Revamp U1 shell: lazy island mounters, search
- * keys, More sheet/popover, ticker + trust strip wiring,
+ * keys, all-sections nav, ticker + trust strip wiring,
  * route notices and realm routing (Gemini U1 rulings
  * Q1-Q12). All six secondary-view islands are external lazy
  * assets (v42 shell ceiling) fetched on first mount.
@@ -13,12 +13,12 @@ var MOUNT_EXPECT = __MOUNT_EXPECT_JSON__;
 var MOUNTED = {};
 var ISLAND_FOR = {};
 var ISLAND_ASSET = {
-  lab: "assets/island-lab-v42.json",
-  ai: "assets/island-ai-v42.json",
-  learn: "assets/island-learn-v42.json",
-  lean: "assets/island-lean-v42.json",
-  journey: "assets/island-journey-v42.json",
-  contribute: "assets/island-contribute-v42.json"
+  lab: "assets/island-lab-v43.json",
+  ai: "assets/island-ai-v43.json",
+  learn: "assets/island-learn-v43.json",
+  lean: "assets/island-lean-v43.json",
+  journey: "assets/island-journey-v43.json",
+  contribute: "assets/island-contribute-v43.json"
 };
 var MOUNT_WAITERS = {};
 var MOUNT_WANT_COMPLETE = {};
@@ -451,71 +451,31 @@ document.addEventListener("keydown", function (ev) {
   if (ev.key === "Escape") closeMore();
 });
 
-function closeMore() {
-  ["more-popover", "more-sheet"].forEach(function (id) {
-    var el = document.getElementById(id);
-    if (el) el.hidden = true;
-  });
-  ["more-btn", "more-btn-mobile"].forEach(function (id) {
-    var b = document.getElementById(id);
-    if (b) b.setAttribute("aria-expanded", "false");
-  });
-}
-
-function toggleMore(panelId, btnId) {
-  var panel = document.getElementById(panelId);
-  var btn = document.getElementById(btnId);
-  if (!panel) return;
-  var willOpen = panel.hidden;
-  closeMore();
-  panel.hidden = !willOpen;
-  if (btn) btn.setAttribute("aria-expanded",
-    willOpen ? "true" : "false");
-}
+function closeMore() { /* v43: no More menu — kept as no-op for showView */ }
 
 (function wireShell() {
   var pill = document.getElementById("search-pill");
   if (pill) pill.addEventListener("click", focusSearch);
   var icon = document.getElementById("search-icon-btn");
   if (icon) icon.addEventListener("click", focusSearch);
-  var moreBtn = document.getElementById("more-btn");
-  if (moreBtn) moreBtn.addEventListener("click", function (ev) {
-    ev.stopPropagation();
-    toggleMore("more-popover", "more-btn");
-  });
-  var moreMobile = document.getElementById("more-btn-mobile");
-  if (moreMobile)
-    moreMobile.addEventListener("click", function (ev) {
-      ev.stopPropagation();
-      toggleMore("more-sheet", "more-btn-mobile");
+  document.querySelectorAll(".nav-btn[data-action]")
+    .forEach(function (item) {
+      item.addEventListener("click", function () {
+        var action = item.getAttribute("data-action");
+        if (action === "ask") {
+          showView("universe");
+          focusAsk();
+          setHash("#view=ask");
+          return;
+        }
+        if (action === "reset") {
+          var footerBtn = document.getElementById("reset-prefs");
+          if (footerBtn) footerBtn.click();
+          else if (window.MathnetPrefs && MathnetPrefs.reset)
+            MathnetPrefs.reset();
+        }
+      });
     });
-  document.querySelectorAll(".more-item").forEach(function (item) {
-    item.addEventListener("click", function () {
-      var action = item.getAttribute("data-action");
-      closeMore();
-      if (action === "ask") {
-        showView("universe");
-        focusAsk();
-        setHash("#view=ask");
-        return;
-      }
-      if (action === "reset") {
-        var footerBtn = document.getElementById("reset-prefs");
-        if (footerBtn) footerBtn.click();
-        else if (window.MathnetPrefs && MathnetPrefs.reset)
-          MathnetPrefs.reset();
-        return;
-      }
-      var view = item.getAttribute("data-view");
-      if (view) showView(view);
-    });
-  });
-  document.addEventListener("click", function (ev) {
-    var t = ev.target;
-    var inPanel = t && t.closest &&
-      (t.closest("#more-popover") || t.closest("#more-sheet"));
-    if (!inPanel) closeMore();
-  });
   var toggle = document.getElementById("ticker-toggle");
   var tickerText = document.getElementById("ticker-text");
   function applyTicker(collapsed) {

@@ -897,16 +897,13 @@ function statusBarHTML(p) {
       'Human review: unreviewed · No journal publication · ' +
       'Clay status: Active · GRH scope: Dirichlet ' +
       'L-functions only.</div>';
-  var basis = p.formal && p.formal.basis ===
-      "community_certification"
-    ? "Community-certified Lean formalisation"
-    : "Locally Lean-checked formalisation";
+  var basis = p.formal && p.formal.basis === "community_certification"
+    ? "Community-certified Lean formalisation" : "Locally Lean-checked formalisation";
   return '<div class="mono-status"><strong>' +
-    (p.gate === "UNDER_CHALLENGE" ? "UNDER CHALLENGE"
-      : "ESTABLISHED") + '</strong> · ' + basis +
-    ' · Human review: ' + escHTML(p.humanReview || "unreviewed") +
-    ' · Evidence ' + p.depth + '/6 · Strength ' +
-    p.strength + '/100.</div>';
+    (p.gate === "UNDER_CHALLENGE" ? "UNDER CHALLENGE" : "ESTABLISHED") +
+    '</strong> · ' + basis + ' · Human review: ' +
+    escHTML(p.humanReview || "unreviewed") + ' · Evidence ' + p.depth +
+    '/6 · Strength ' + p.strength + '/100.</div>';
 }
 function detailHTML(p, state) {
   var backLabel = detailOrigin === 'graph' ? '← Back to Graph'
@@ -1109,14 +1106,12 @@ function studySheetHTML(p) {
   var standalone = (typeof window !== "undefined" &&
     window.self === window.top);
   var layers = LAYER_META.map(function (m) {
-    var st = p.layers && p.layers[m[0]]
-      ? p.layers[m[0]].status : "absent";
+    var st = p.layers && p.layers[m[0]] ? p.layers[m[0]].status : "absent";
     return '<li>' + escHTML(m[1]) + ': ' + escHTML(st) + '</li>';
   }).join("");
   var sources = (p.sources || []).map(function (s) {
     return '<li>' + escHTML(s.id) + ' ' + escHTML(s.title) +
-      ' — <a href="' + escHTML(s.url) + '">' +
-      escHTML(s.url) + '</a></li>';
+      ' — <a href="' + escHTML(s.url) + '">' + escHTML(s.url) + '</a></li>';
   }).join("");
   var steps = (p.proofSteps || []).map(function (s) {
     return '<div class="study-step">' + s + '</div>';
@@ -1125,7 +1120,7 @@ function studySheetHTML(p) {
     document.querySelector)
     ? document.querySelector('meta[name="mathnet-build"]')
     : null;
-  return '<section class="study-sheet" aria-label="Study Sheet">' +
+  return '<section class="study-sheet" role=dialog aria-modal=true aria-label="Study Sheet">' +
     '<h3>' + escHTML(p.title) + '</h3>' +
     '<p>' + escHTML(p.mnId) + ' · ' + escHTML(p.author) +
     ' · ' + escHTML(p.when) + '</p>' +
@@ -1139,10 +1134,8 @@ function studySheetHTML(p) {
     '<h4>Six-layer evidence summary</h4><ul>' + layers +
     '</ul><p>Evidence ' + p.depth + '/6 · Strength ' +
     p.strength + '/100</p>' +
-    '<h4>Sources</h4><ul>' + sources + '</ul>' +
-    '<p>MATHNET build: ' +
-    escHTML(meta ? meta.getAttribute("content") : "unknown") +
-    '</p>' +
+    '<h4>Sources</h4><ul>' + sources + '</ul><p>MATHNET build: ' +
+    escHTML(meta ? meta.getAttribute("content") : "unknown") + '</p>' +
     '<p><button class="copy-btn" data-study-copy>' +
     'Copy Study Sheet</button> ' +
     (standalone
@@ -1157,48 +1150,42 @@ function studySheetHTML(p) {
     '</section>';
 }
 function wireStudySheet(container, p) {
-  container.querySelectorAll('[data-study-sheet]')
-    .forEach(function (b) {
+  container.querySelectorAll('[data-study-sheet]').forEach(function (b) {
       b.addEventListener('click', function () {
         var wrap = container.querySelector('[data-study-wrap]');
         if (!wrap) return;
-        wrap.innerHTML = studySheetHTML(p);
-        wrap.hidden = false;
+        wrap.innerHTML = studySheetHTML(p); wrap.hidden = false;
         var live = wrap.querySelector('[data-study-live]');
         var copyBtn = wrap.querySelector('[data-study-copy]');
-        if (copyBtn) copyBtn.addEventListener('click',
-          function () {
+        if (copyBtn) copyBtn.addEventListener('click', function () {
             var text = studySheetText(p);
-            if (typeof copyText === "function") {
-              copyText(text, copyBtn);
-            } else if (window.navigator &&
-                window.navigator.clipboard) {
-              window.navigator.clipboard.writeText(text);
-            }
-            if (live) live.textContent = "Study Sheet copied.";
-          });
+            if (typeof copyText === "function")
+              copyText(text, copyBtn).then(function (ok) {
+                if (live) live.textContent = ok ? "Study Sheet copied."
+                  : "Copy failed - select and copy manually";
+              });
+            else if (navigator.clipboard)
+              navigator.clipboard.writeText(text).then(
+                function () { if (live) live.textContent = "Study Sheet copied."; },
+                function () { if (live) live.textContent = "Copy failed - select and copy manually"; });
+            else if (live) live.textContent = "Copy failed - select and copy manually";
+        });
         var printBtn = wrap.querySelector('[data-study-print]');
-        if (printBtn) printBtn.addEventListener('click',
-          function () {
-            if (window.self === window.top && window.print) {
-              window.print();
-            }
-          });
+        if (printBtn) printBtn.addEventListener('click', function () {
+          if (window.self === window.top && window.print) window.print();
+        });
         var closeBtn = wrap.querySelector('[data-study-close]');
-        function closeSheet() {
-          wrap.hidden = true;
-          wrap.innerHTML = "";
-        }
-        if (closeBtn) closeBtn.addEventListener('click',
-          closeSheet);
+        function closeSheet() { wrap.hidden = true; wrap.innerHTML = ""; b.focus(); }
+        if (closeBtn) { closeBtn.focus(); closeBtn.addEventListener('click', closeSheet); }
         wrap.addEventListener('keydown', function (ev) {
-          if (ev.key === "Escape" || ev.keyCode === 27) {
-            closeSheet();
+          if (ev.key === "Escape" || ev.keyCode === 27) closeSheet();
+          else if (ev.key === "Tab") {
+            var f = wrap.querySelectorAll("button,a[href]");
+            if (f.length && document.activeElement === f[ev.shiftKey ? 0 : f.length - 1]) {
+              ev.preventDefault(); f[ev.shiftKey ? f.length - 1 : 0].focus(); }
           }
         });
-        if (wrap.scrollIntoView) {
-          wrap.scrollIntoView({ block: "start" });
-        }
+        if (wrap.scrollIntoView) wrap.scrollIntoView({ block: "start" });
       });
     });
 }

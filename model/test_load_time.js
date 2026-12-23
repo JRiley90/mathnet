@@ -789,16 +789,18 @@ async function main() {
   const railBtns0 = doc.querySelectorAll(".rail-nav .nav-btn");
   const bottomBtns0 = doc.querySelectorAll(".bottom-bar .nav-btn");
   check("first-load-tabs",
-    railBtns0.length === 6 && bottomBtns0.length === 4 &&
+    railBtns0.length === 13 && bottomBtns0.length === 13 &&
     railBtns0.every(t => text(t).trim().length > 0) &&
     bottomBtns0.map(t => text(t).trim()).join("/") ===
-      "Archive/Verification/Learn/More",
+      "Archive/Browse/Dependency Graph/Proof Journeys/Ask MATHNET/Verification/Research LabUnrefereed/Briefings/SI Facts/Mathlib Index/Learn/Submit a proof/Settings / Reset Prefs" &&
+    railBtns0.map(t => text(t).trim()).join("/") ===
+      bottomBtns0.map(t => text(t).trim()).join("/"),
     `rail=${railBtns0.length} bottom=${bottomBtns0.length} labels=${bottomBtns0.map(t => text(t).trim()).join("/")}`);
   const controls0 = ["theme-toggle", "search-input", "search-field",
     "graph-search", "filter-field", "filter-technique",
     "toggle-atmosphere", "toggle-concepts", "zoom-in", "zoom-out",
     "zoom-reset", "ask-input", "ask-btn", "search-pill",
-    "search-icon-btn", "more-btn", "more-btn-mobile", "ticker",
+    "search-icon-btn", "ticker",
     "ticker-toggle", "trust-strip", "route-notice",
     "wow-strip", "wow-landmark", "wow-knockout",
     "wow-beginner", "wow-dismiss", "graph-count", "explore-count",
@@ -923,7 +925,7 @@ async function main() {
       `.rail-nav .nav-btn[data-view="${view}"]`);
     const viewEl = await timeTabSwitch(view, () => { if (tab) tab.click(); });
     if (!tab || !viewEl || !viewEl.classList.contains("active") ||
-        tab.getAttribute("aria-selected") !== "true") {
+        tab.getAttribute("aria-current") !== "page") {
       tabsOk = false; tabDetail = `nav ${view} did not activate its view`; break;
     }
   }
@@ -935,10 +937,8 @@ async function main() {
   // false MOUNT_EXPECT failure, filter applied to the
   // full list).
   if (tabsOk) {
-    const moreBtn0 = byId("more-btn");
-    if (moreBtn0) moreBtn0.click();
     const labItem0 = doc.querySelector(
-      '#more-popover .more-item[data-view="lab"]');
+      '.rail-nav .nav-btn[data-view="lab"]');
     if (labItem0) labItem0.click();
     for (let i = 0; i < 900 &&
          !(sandbox.MOUNTED && sandbox.MOUNTED.lab === "mounting") &&
@@ -953,7 +953,6 @@ async function main() {
       '.rail-nav .nav-btn[data-view="universe"]');
     if (uniTab0) uniTab0.click();
     page.pumpFrames(1);
-    if (moreBtn0) moreBtn0.click();
     if (labItem0) labItem0.click();
     page.pumpFrames(1);
     const labPart0 = byId("lab-filter-part");
@@ -984,18 +983,15 @@ async function main() {
       midState === "mounting" && midCards > 0 && midCards < 94 &&
       flushOk, flushDetail);
   }
-  const moreDests = ["explore", "journey", "lab", "ai", "contribute"];
+  const railDests = ["explore", "journey", "lab", "ai", "contribute"];
   if (tabsOk) {
-    for (const view of moreDests) {
-      const moreBtn = byId("more-btn");
-      if (moreBtn) moreBtn.click();
+    for (const view of railDests) {
       const item = doc.querySelector(
-        `#more-popover .more-item[data-view="${view}"]`);
+        `.rail-nav .nav-btn[data-view="${view}"]`);
       const viewEl = await timeTabSwitch(view, () => { if (item) item.click(); });
       if (!item || !viewEl || !viewEl.classList.contains("active") ||
-          (view !== "explore" &&
-           byId("more-btn").getAttribute("aria-selected") !== "true")) {
-        tabsOk = false; tabDetail = `more ${view} did not activate its view`; break;
+          item.getAttribute("aria-current") !== "page") {
+        tabsOk = false; tabDetail = `rail ${view} did not activate its view`; break;
       }
     }
   }
@@ -2019,7 +2015,7 @@ async function main() {
   // banner persists on revisit.
   {
     const pgC = loadPage(new Map(), "#view=lab", null, url =>
-      url.includes("island-lab-v42")
+      url.includes("island-lab-v43")
         ? Promise.resolve({ ok: false, status: 404,
             json: () => Promise.reject(new Error("404")),
             text: () => Promise.resolve("") })
@@ -2035,10 +2031,8 @@ async function main() {
       .classList.contains("active") &&
       pgC.doc.getElementById("graph-count").textContent
         .includes(`Showing ${EXPECTED} of ${EXPECTED}`);
-    const moreC = pgC.doc.getElementById("more-btn");
-    if (moreC) moreC.click();
     const labItem = pgC.doc.querySelector(
-      '#more-popover .more-item[data-view="lab"]');
+      '.rail-nav .nav-btn[data-view="lab"]');
     if (labItem) labItem.click();
     await settle(pgC);
     const stillFail = !!labSec.querySelector(".mount-fail");
