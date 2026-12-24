@@ -161,7 +161,7 @@ _REPO_TEMPLATE = (_HERE.parent / "cycle24-work" / "base-template"
                   / "mathnet-mathematical-intelligence-network.html")
 TEMPLATE = str(_REPO_TEMPLATE.resolve()) if _REPO_TEMPLATE.exists() else str(
     (_HERE / "../../../your_files/mathnet-mathematical-intelligence-network/mathnet-mathematical-intelligence-network.html").resolve())
-OUT = "generated-prototype-v43.html"
+OUT = "generated-prototype-v44.html"
 
 m = json.load(open(MODEL))
 html = open(TEMPLATE).read()
@@ -1023,7 +1023,14 @@ def proof_js(t):
         "sources": _sources_js, "widget": _widget,
         "formalAlt": _formal_alt,
         "humanReview": t["human_review_status"],
-        "publicLabel": "",  # v43 N11: RH badge dropped (Gemini)
+        "publicLabel": "",  # v43 N11: RH badge dropped; v44 no revert
+        # v44 RH safe line (status line + Study Sheet print
+        # label, NOT a badge/publicLabel):
+        "statusLine": ("Community machine-checked (not re-run "
+                       "locally) \u00b7 No complete human "
+                       "read-through yet \u00b7 Clay prize Active"
+                       if t["legacy_id"] == "riemann-hypothesis"
+                       else ""),
     }
     return "  " + json.dumps(obj, ensure_ascii=False, separators=(",", ":")) + ","
 
@@ -2926,6 +2933,17 @@ _lab = json.load(open(_HERE / "research-preprints.json", encoding="utf-8"))
 _lab_items = _lab["items"]
 _ai = json.load(open(_HERE / "ai-breakthroughs.json", encoding="utf-8"))
 _facts = json.load(open(_HERE / "ai-facts.json", encoding="utf-8"))
+# v44: single canonical physics-bridge source. Learn Part 4
+# and the PHYS-BRIDGE-001 Briefings shelf card both render
+# from this one dict (drift gate below); never transcribe.
+_physics = json.load(open(_HERE / "physics-bridge.json",
+                          encoding="utf-8"))
+assert _physics["briefing_card"]["id"] == "PHYS-BRIDGE-001"
+assert len(_physics["sections"]) == 9
+assert len(_physics["lab_theorems"]) == 9 and all(
+    t["human_refereed"] is False
+    and t["experiments_claimed"] is False
+    for t in _physics["lab_theorems"])
 _avatar_path = _HERE / "assets" / "banzai-cutout.png"
 if _avatar_path.exists():
     _avatar_b64 = _b64.b64encode(_avatar_path.read_bytes()).decode("ascii")
@@ -2935,20 +2953,21 @@ else:
     _avatar_b64 = "".join(
         (_HERE / "assets" / "banzai-cutout.b64.txt").read_text(
             encoding="ascii").split())
-assert len(_lab_items) == 94, f"expected 94 lab items, got {len(_lab_items)}"
+assert len(_lab_items) == 105, f"expected 105 lab items, got {len(_lab_items)}"  # v44 locked count
 assert all(i["verification"]["human_refereed"] is False for i in _lab_items), \
     "a lab item claims human refereeing — refusing to build"
-assert len(_ai) == 25 and all(e.get("banzai_line") for e in _ai), \
+# v44: AI-026 Weil (26 Briefings)
+assert len(_ai) == 26 and all(e.get("banzai_line") for e in _ai), \
     "ai-breakthroughs.json incomplete — refusing to build"
-assert len(_facts) == 131 and sorted(e["id"] for e in _facts) == \
-    [f"FACT-{i:03d}" for i in range(1, 132)], "ai-facts.json incomplete"
+assert len(_facts) == 135 and sorted(e["id"] for e in _facts) == \
+    [f"FACT-{i:03d}" for i in range(1, 136)], "ai-facts.json incomplete"  # v44 core4
 assert [e["year"] for e in _facts] == sorted(e["year"] for e in _facts), \
     "SI Facts not in chronological order"
 # Option B lazy asset: Facts ship beside the HTML, fetched only
 # when the Facts view first opens (never inlined: rendered Facts
 # would breach the 2,450,000B ceiling).
 (_HERE / "assets").mkdir(exist_ok=True)
-(_HERE / "assets" / "ai-facts-v43.json").write_text(
+(_HERE / "assets" / "ai-facts-v44.json").write_text(
     json.dumps(_facts, ensure_ascii=False, separators=(",", ":")),
     encoding="utf-8")
 
@@ -3331,6 +3350,48 @@ def _ai_card(e):
         'breakthrough</a></p></article>')
 
 
+def _phys_card(card):
+    # v44 Physics Bridge shelf card: rendered from the same
+    # canonical physics-bridge.json dict as Learn Part 4.
+    # Deliberately NOT class ai-card: MOUNT ai stays 26,
+    # phys_bridge is a separate count of 1.
+    nums = "".join(
+        f'<li><span class="ai-num-label">{_esc(k["label"])}</span>'
+        f'<b>{_esc(k["value"])}</b></li>'
+        for k in card["key_numbers"])
+    ps, cs = card["primary_source"], card["corroborating_source"]
+    sources = (
+        f'<p><strong>Primary source:</strong> '
+        f'<a href="{_esc(ps["url"])}">{_esc(ps["title"])}</a> — '
+        f'{_esc(ps["authors"])}, {_esc(ps["venue"])}, {ps["year"]}.</p>'
+        f'<p><strong>Corroborating source:</strong> '
+        f'<a href="{_esc(cs["url"])}">{_esc(cs["title"])}</a>'
+        f' — {_esc(cs["publisher"])}.</p>')
+    for a in card.get("additional_sources") or []:
+        sources += (f'<p><strong>Further source:</strong> '
+                    f'<a href="{_esc(a["url"])}">{_esc(a["title"])}</a>'
+                    f' — {_esc(a["publisher"])}.</p>')
+    return (
+        f'<article class="phys-card" id="phys-{card["id"]}">'
+        f'<div class="ai-year">Physics Bridge shelf · {card["id"]}</div>'
+        f'<h3>{_esc(card["title"])}</h3>'
+        '<div class="banzai-row"><span class="banzai-avatar" role="img" '
+        'aria-label="Banzai, the MATHNET mascot"></span>'
+        f'<div class="speech-bubble"><p>{_esc(card["banzai_line"])}</p></div></div>'
+        f'<p class="ai-people">{_esc(", ".join(card["people"]))} · '
+        f'{_esc(card["organisation"])}</p>'
+        f'<p>{_esc(card["what_happened"])}</p>'
+        f'<p><strong>Why it matters.</strong> {_esc(card["why_it_matters"])}</p>'
+        f'<ul class="ai-numbers">{nums}</ul>'
+        '<span class="ai-status">Essay — Physics Bridge shelf '
+        '(separate from the Briefings count)</span>'
+        f'<div class="ai-caveats"><strong>Worth knowing.</strong> '
+        f'{_esc(card["caveats"])}</div>'
+        f'<div class="ai-sources">{sources}</div>'
+        '<p class="ai-src-line">Full essay: Learn, Part 4 — '
+        'The Physics Bridge.</p></article>')
+
+
 _ai_html = (
     '<section class="view" id="view-ai" aria-label="AI/SI Breakthroughs">\n'
     '    <div class="ai-head"><span class="banzai-avatar" role="img" '
@@ -3349,6 +3410,12 @@ _ai_html = (
     '    <div class="ai-timeline">\n'
     + "\n".join(_ai_card(e) for e in _ai)
     + '\n    </div>\n'
+    '    <h3 class="block">Physics Bridge shelf</h3>'
+    '    <p>One essay, shelved separately from the documented '
+    'milestones above and not counted in their number: how '
+    'proof connects to physics. The full essay is Learn '
+    'Part 4.</p>\n'
+    + _phys_card(_physics["briefing_card"]) + '\n'
     '    <p class="lab-foot">Entries are added only with a primary source '
     'and an independent corroborating source — the same bar every card above '
     'meets.</p>\n  </section>\n\n  ')
@@ -3407,7 +3474,7 @@ function card(e){
 function load(){
  if(loaded||loading)return;loading=true;
  var st=document.getElementById("facts-status");if(st)st.textContent="Loading facts…";
- (typeof fetch==="function"?fetch("assets/ai-facts-v43.json"):Promise.reject(new Error("no fetch"))).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+ (typeof fetch==="function"?fetch("assets/ai-facts-v44.json"):Promise.reject(new Error("no fetch"))).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
  .then(function(d){loaded=true;loading=false;
   document.getElementById("facts-list").innerHTML=d.map(card).join("");
   if(st)st.textContent=d.length+" facts, loaded.";
@@ -3439,8 +3506,8 @@ _bridge_html = (
  '<p id="bridge-status" aria-live="polite">'
  'Loads on open.</p><ul id="bridge-list"></ul>'
  '<p>Third-Party Notices. '
- 'Apache-2.0 only. <a href="assets/third-party-notices-v43.txt">Full notices '
- '+ Apache-2.0 text</a> \u00b7 <a href="assets/mathlib-bridge-v43.manifest.json">'
+ 'Apache-2.0 only. <a href="assets/third-party-notices-v44.txt">Full notices '
+ '+ Apache-2.0 text</a> \u00b7 <a href="assets/mathlib-bridge-v44.manifest.json">'
  'Index manifest</a></p></div></section>\n  ')
 _bridge_js = r"""
 <script>(function(){var d=document,E=null,loading=false;function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&"+"quot;");}
@@ -3449,8 +3516,8 @@ function render(q){var t=performance.now(),all=E.filter(function(e){return (e.na
 d.getElementById("bridge-list").innerHTML=hits.map(function(e){var src="https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/"+e.file+"#L"+e.line,doc="https://leanprover-community.github.io/mathlib4_docs/"+e.module.replace(/\./g,"/")+".html#"+e.name;return "<li><code>"+esc(e.name)+"</code> ("+esc(e.kind)+") \u2014 "+esc(e.module)+" \u00b7 "+esc(e.authors_header)+" \u00b7 <a href=\""+href(src)+"\">View in Lean (pinned source)</a> \u00b7 <a href=\""+href(doc)+"\">documentation (online)</a> \u00b7 <a href=\"https://docs.google.com/forms/d/e/1FAIpQLScKvrLTCSO4Kquv_W-2bvOw7Z4BHNOQ4mrLXteFJCG-DqnbpA/viewform\">Nominate for MATHNET full bar</a></li>";}).join("");
 d.getElementById("bridge-status").textContent=hits.length+" shown of "+all.length+" matches ("+E.length+" indexed), "+(performance.now()-t).toFixed(1)+"ms.";}
 function load(){if(E||loading)return;loading=true;var st=d.getElementById("bridge-status");
-var gz=(typeof DecompressionStream==="function")?fetch("assets/mathlib-bridge-v43.json.gz").then(function(r){if(!r.ok)throw new Error(r.status);return new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).json();}):Promise.reject(new Error("no DS"));
-gz.catch(function(){return fetch("assets/mathlib-bridge-v43.json").then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});})
+var gz=(typeof DecompressionStream==="function")?fetch("assets/mathlib-bridge-v44.json.gz").then(function(r){if(!r.ok)throw new Error(r.status);return new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).json();}):Promise.reject(new Error("no DS"));
+gz.catch(function(){return fetch("assets/mathlib-bridge-v44.json").then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});})
 .then(function(j){E=j.entries;loading=false;var q=d.getElementById("bridge-q");q.disabled=false;if(!q.value)q.value="prime";render(q.value.toLowerCase());})
 .catch(function(){loading=false;st.textContent="Index could not load.";});}
 d.addEventListener("click",function(ev){var t=ev.target.closest?ev.target.closest("[data-view]"):null;if(t&&t.getAttribute("data-view")==="bridge")load();});
@@ -3505,6 +3572,9 @@ _css = """
   .ai-head{display:flex;align-items:center;gap:14px}
   .ai-head .banzai-avatar{width:48px;height:48px}
   .ai-legend{color:var(--ink-dim);font-size:.9rem;margin:0 0 18px;line-height:2}
+  .phys-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin:0 0 14px}
+  .phys-card h3{font-family:var(--serif);font-weight:500;font-size:1.3rem;margin:4px 0 0;line-height:1.25}
+  .phys-card p{color:var(--ink-dim);margin:0 0 8px;overflow-wrap:anywhere}
   .ai-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin:0 0 14px}
   .ai-year{font-family:var(--mono);color:var(--cyan);letter-spacing:.14em;font-size:.8rem}
   .ai-card h3{font-family:var(--serif);font-weight:500;font-size:1.3rem;margin:4px 0 0;line-height:1.25}
@@ -3676,17 +3746,17 @@ _BUILD_INPUTS = (
     "widgets.js", "query_engine.js", "query_ui.js",
     "layout-cache.json", "research-preprints.json",
     "ai-breakthroughs.json", "ai-facts.json", "evidence_layers.py",
-    "learn_guide.py", "graph_layout.py",
+    "learn_guide.py", "graph_layout.py", "physics-bridge.json",
     "narrow_layout.py",
-    "assets/mathlib-bridge-v43.json",
-    "assets/mathlib-bridge-v43.json.gz",
-    "assets/mathlib-bridge-v43.manifest.json",
-    "assets/third-party-notices-v43.txt")
+    "assets/mathlib-bridge-v44.json",
+    "assets/mathlib-bridge-v44.json.gz",
+    "assets/mathlib-bridge-v44.manifest.json",
+    "assets/third-party-notices-v44.txt")
 _build_sha = hashlib.sha256()
 for _bi in _BUILD_INPUTS:
     _build_sha.update(_bi.encode("utf-8"))
     _build_sha.update((_HERE / _bi).read_bytes())
-_BUILD_MARKER = "v43-" + _build_sha.hexdigest()[:12]
+_BUILD_MARKER = "v44-" + _build_sha.hexdigest()[:12]
 patch_once('<meta name="color-scheme" content="dark light" />',
            '<meta name="color-scheme" content="dark light" />\n'
            f'<meta name="mathnet-build" '
@@ -4540,7 +4610,24 @@ _learn_stats = {
     "mean_depth": _MEAN_DEPTH,
     "mean_strength": _MEAN_STRENGTH,
 }
-_learn_html = _lg.render_learn_html(None, _learn_stats)
+_learn_html = _lg.render_learn_html(None, _learn_stats, _physics)
+# v44 drift gate: Learn Part 4 and the shelf card must both
+# carry the canonical physics-bridge.json content verbatim
+# (escaped); a transcribed/forked copy fails the build.
+import html as _hl44
+for _sec44 in _physics["sections"]:
+    assert _hl44.escape(_sec44["heading"]) in _learn_html, \
+        "PHYS-DRIFT: section heading missing from Learn Part 4"
+    for _para44 in _sec44["paragraphs"]:
+        assert _hl44.escape(_para44["text"]) in _learn_html, \
+            "PHYS-DRIFT: paragraph missing from Learn Part 4"
+assert _hl44.escape(_physics["honesty_banner"]) in _learn_html
+assert _esc(_physics["briefing_card"]["title"]) in html, \
+    "PHYS-DRIFT: shelf card title missing"
+assert _esc(_physics["briefing_card"]["caveats"]) in html, \
+    "PHYS-DRIFT: shelf card caveats missing"
+assert html.count('class="phys-card"') == 1, \
+    "PHYS-DRIFT: phys-card count != 1"
 patch_once("<!-- ============ LEAN ============ -->",
            "<!-- ============ LEARN ============ -->\n"
            '  <section class="view" id="view-learn" '
@@ -5014,7 +5101,19 @@ patch_once('<h2 class="section">Lean Verification Centre</h2>',
     '<div class="mono-ledger"><span>Lean 4.36.0</span>'
     '<span>Mathlib fc4f59e</span>'
     f'<span><b>{_EST_COUNT}</b> Established</span>'
-    '<span>Human review: unreviewed unless stated</span></div></div>'
+    '<span>Human review: unreviewed unless stated</span></div>'
+    # v44 ledger reconciliation, mechanically derived:
+    # formal_proofs = local VerifyClassics #print-axioms
+    # declarations + community-certified external landmarks.
+    f'<p class="ai-legend">Ledger: {len(m["formal_proofs"])} '
+    f'formal proofs = {len(_local_formal)} local '
+    f'VerifyClassics #print-axioms declarations + '
+    f'{len(m["formal_proofs"]) - len(_local_formal)} '
+    'community-certified external landmarks (not re-run '
+    f'locally). Catalogue ledger regenerated {_last_vrf_s} '
+    'from the model. L4 means independent re-checking of '
+    'the formal proof. A second literature proof route is '
+    'L1 evidence, not L4.</p></div>'
     '<h2 class="section">Lean Verification Centre</h2>',
     "MONO2-VERIFICATION-MAST")
 patch_once('<h2 class="section">Research Lab (Unrefereed)</h2>',
@@ -5048,6 +5147,8 @@ patch_once(
     'collection.</p>'
     '<div class="mono-ledger">'
     f'<span><b>{len(_ai)}</b> documented milestones</span>'
+    '<span><b>1</b> Physics Bridge essay (separate shelf, '
+    'not counted above)</span>'
     f'<span>{min(_ai_years)}–{max(_ai_years)}</span>'
     '<span>Primary + corroborating source per entry</span>'
     '<span>Not proofs</span></div></div>'
@@ -5062,7 +5163,7 @@ patch_once(
     'mathematical statements and symbols, and how to build '
     'proofs yourself.</p>'
     '<div class="mono-ledger">'
-    '<span><b>3</b> parts</span>'
+    '<span><b>4</b> parts</span>'  # v44 Part 4 physics bridge
     f'<span><b>{len(_lg.GLOSSARY)}</b> glossary entries</span>'
     f'<span><b>{_EST_COUNT}</b> Established theorems linked</span>'
     f'<span><b>{len(m["guided_paths"])}</b> guided paths</span>'
@@ -5136,7 +5237,7 @@ for _vname, _vid, _iid, _sel, _tok in _u1_views:
     _payload = json.dumps(_inner, ensure_ascii=False, separators=(",", ":"))
     if _vname in _U1_EXTERNAL:
         (_HERE / "assets").mkdir(exist_ok=True)
-        (_HERE / "assets" / f"island-{_vname}-v43.json").write_text(
+        (_HERE / "assets" / f"island-{_vname}-v44.json").write_text(
             _payload, encoding="utf-8")
     else:
         _payload = re.sub(r"</script", r"<\\/script", _payload, flags=re.I)
@@ -5152,6 +5253,10 @@ patch_once(
     "</main>",
     _u1_islands + "</main>",
     "U1-ISLANDS")
+assert _u1_expect["ai"]["count"] == 26, _u1_expect
+assert _u1_expect["lab"]["count"] == 105, _u1_expect
+assert _u1_expect["learn"]["count"] == 4, _u1_expect
+_u1_expect["phys_bridge"] = {"sel": ".phys-card", "count": 1}
 _u1_js = (_HERE / "u1_shell.js").read_text(encoding="utf-8")
 _u1_js = _u1_js.replace(
     "__MOUNT_EXPECT_JSON__",
@@ -5524,13 +5629,13 @@ _mono_js = (_HERE / "mono.js").read_text(encoding="utf-8")
 # v42: FIGURES registry externalised to a lazy asset
 # (critical-path ceiling); mono.js fetches it on first
 # detail open and fills figure slots async.
-(_HERE / "assets" / "figures-v43.json").write_text(
+(_HERE / "assets" / "figures-v44.json").write_text(
     json.dumps(_figures, ensure_ascii=False,
                separators=(",", ":")), encoding="utf-8")
 patch_once(
     "/* MATHNET deterministic boot",
     "var FIGURES = [];\n"
-    "var FIGURES_ASSET = \"assets/figures-v43.json\";\n"
+    "var FIGURES_ASSET = \"assets/figures-v44.json\";\n"
     + _mono_js +
     "\n/* MATHNET deterministic boot",
     "MONO-JS")

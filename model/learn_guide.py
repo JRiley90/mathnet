@@ -2198,7 +2198,7 @@ def _bullet_list(link_fn, stats, items):
     return "".join(out)
 
 
-def render_learn_html(link_fn=None, stats=None):
+def render_learn_html(link_fn=None, stats=None, physics=None):
     """Return inner HTML for <section id="view-learn">.
 
     link_fn(mn_id, label) -> button HTML (see module docstring for
@@ -2217,9 +2217,10 @@ def render_learn_html(link_fn=None, stats=None):
         '<div class="prose"><p>Welcome to MATHNET. Whether you '
         "have never read a formal proof before or you are brushing "
         "up on university mathematics, this guide walks you "
-        "through three things: how to use MATHNET, how to read "
-        "mathematical statements and symbols, and how to build "
-        "proofs yourself. Every symbol below is explained against "
+        "through four things: how to use MATHNET, how to read "
+        "mathematical statements and symbols, how to build "
+        "proofs yourself, and how proof connects to physics "
+        "(the physics bridge). Every symbol below is explained against "
         "the notation MATHNET actually uses, and every example "
         "marked as MATHNET's own occurs verbatim in the cited "
         "theorem's record.</p></div>")
@@ -2229,7 +2230,9 @@ def render_learn_html(link_fn=None, stats=None):
         '<li><a href="#learn-part2">Part 2: Reading a Theorem &amp; '
         "Symbol Glossary</a></li>"
         '<li><a href="#learn-part3">Part 3: Doing Proofs '
-        "Yourself</a></li></ul></nav>")
+        "Yourself</a></li>"
+        '<li><a href="#learn-part4">Part 4: The Physics '
+        "Bridge</a></li></ul></nav>")
 
     # ---- Part 1 ----
     out.append('<h3 class="block" id="learn-part1">Part 1: How to '
@@ -2416,6 +2419,64 @@ def render_learn_html(link_fn=None, stats=None):
               "answer</summary><p>" + e(x["answer"])
             + "</p></details></li>")
     out.append("</ol>")
+
+    # ---- Part 4: Physics Bridge (v44) ----
+    # Rendered ONLY from the single canonical
+    # model/physics-bridge.json dict passed in by the builder
+    # (same dict that renders the PHYS-BRIDGE-001 shelf card
+    # in Briefings; drift gate in build_prototype.py + R28c).
+    # No physics copy is transcribed here.
+    if physics is not None:
+        out.append('<h3 class="block" id="learn-part4">Part 4: '
+                   "The Physics Bridge — "
+                   + e(physics["title"]) + "</h3>")
+        out.append('<div class="prose"><p><strong>'
+                   + e(physics["honesty_banner"])
+                   + "</strong></p></div>")
+        for _sec in physics["sections"]:
+            out.append('<h4 class="sub-block">4.'
+                       + str(_sec["n"]) + " "
+                       + e(_sec["heading"]) + "</h4>")
+            for _para in _sec["paragraphs"]:
+                out.append('<div class="prose"><p>'
+                           + e(_para["text"]) + "</p></div>")
+        out.append('<h4 class="sub-block">4.10 The Lab theorems '
+                   "in assumption / consequence / falsifier "
+                   "form</h4>")
+        out.append('<div class="prose"><p>Each entry below is '
+                   "a Research Lab theorem (not human-refereed, "
+                   "no experiments claimed), read as a bridge "
+                   "claim: the assumption a real system would "
+                   "have to supply, the consequence proof then "
+                   "forces, and what would falsify or remedy "
+                   "the premise package.</p></div>")
+        for _lt in physics["lab_theorems"]:
+            assert _lt["human_refereed"] is False
+            assert _lt["experiments_claimed"] is False
+            out.append(
+                '<div class="prose"><p><strong>'
+                + e(_lt["lab_id"]) + " · Theorem "
+                + e(_lt["theorem"]) + " — "
+                + e(_lt["title"]) + "</strong> "
+                + "(not human-refereed; no experiments "
+                + "claimed)</p>"
+                + "<p><strong>Assumption.</strong> "
+                + e(_lt["assumption"]) + "</p>"
+                + "<p><strong>Consequence.</strong> "
+                + e(_lt["consequence"]) + "</p>"
+                + "<p><strong>Falsifier or remedy.</strong> "
+                + e(_lt["falsifier_or_remedy"]) + "</p>"
+                + "<p>Source: " + e(_lt["source"])
+                + "</p></div>")
+        out.append('<h4 class="sub-block">4.11 Sources for '
+                   "Part 4</h4><ul>")
+        for _src in physics["sources"]:
+            out.append('<li><a href="' + e(_src["url"]) + '">'
+                       + e(_src["title"]) + "</a> — "
+                       + e(_src["authors"]) + ", "
+                       + e(_src["venue"]) + " ("
+                       + str(_src["year"]) + ").</li>")
+        out.append("</ul>")
     out.append(
         '<div class="prose"><p>Standards followed in this guide: '
         "ISO 80000-2:2019 (mathematical signs and symbols) for "
