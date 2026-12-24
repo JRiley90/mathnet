@@ -1,10 +1,10 @@
 {
  "anchor_version": 1,
  "model_file": "model/mathnet-model-v1.json",
- "model_sha256": "3845e849140ff8653163427ebdd33562bba51f18b10b83685d3854720764b592",
+ "model_sha256": "60d1cc1ec7a3fb3c349502f49a4838dbafebe0427272efcf9d4777a3efd40792",
  "chain_tip_record_id": "MN-GP-000003",
  "chain_tip_sha256": "3fa4ad582726901a1dc63de2bbc615feabe8046c4be309fcdba7681490c43956",
- "chain_cumulative_sha256": "579cf8fa167400e2d3f7936f5d055b678bde387517a9029dbc234dec4c96780e",
+ "chain_cumulative_sha256": "650381242e8731c003137f72f3ce097b7cfeadb79a216386e6ba3fcc3b67bb7c",
  "chain_length": 975,
  "manifest_counts": {
   "theorems": 87,
@@ -20,7 +20,7 @@
   "guided_paths": 3
  },
  "prev_chain_tip_sha256": "3fa4ad582726901a1dc63de2bbc615feabe8046c4be309fcdba7681490c43956",
- "prev_chain_cumulative_sha256": "48e7c02aac150c5ea782231aaaddbdffce9f432dbd1fbc9e195d33ebd3a2e523",
+ "prev_chain_cumulative_sha256": "579cf8fa167400e2d3f7936f5d055b678bde387517a9029dbc234dec4c96780e",
  "prev_chain_length": 975,
  "tombstones_sha256": "3f7472b17ed6b2a126b620f2a385c752c673dcd3884312423954c8d50187b478",
  "environment_sha256": "23a830bfef34e151b695e01736ee8134b4c8998460d77fdf294a415b0cf6a448",
@@ -30,7 +30,7 @@
  ],
  "prev_tombstones_sha256": "3f7472b17ed6b2a126b620f2a385c752c673dcd3884312423954c8d50187b478",
  "prev_environment_sha256": "23a830bfef34e151b695e01736ee8134b4c8998460d77fdf294a415b0cf6a448",
- "anchored_utc": "2026-12-22T10:15:31.309012+00:00",
+ "anchored_utc": "2026-12-24T06:46:44.870936+00:00",
  "anchored_by": "MN-AGT-000001",
- "anchor_reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)"
+ "anchor_reason": "MATHNET v44 badge literals corrected to Gemini lock: Multiple proof routes x31, Independent machine replay (L4) x4; prev_* squashed to last pushed v43 anchor (two disk-only re-anchors, neither pushed)"
 }
