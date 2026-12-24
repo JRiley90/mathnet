@@ -897,6 +897,9 @@ function statusBarHTML(p) {
       'Human review: unreviewed · No journal publication · ' +
       'Clay status: Active · GRH scope: Dirichlet ' +
       'L-functions only.</div>';
+  if (p.statusLine)
+    return '<div class="mono-status"><strong>ESTABLISHED</strong> · ' +
+      escHTML(p.statusLine) + '</div>';
   var basis = p.formal && p.formal.basis === "community_certification"
     ? "Community-certified Lean formalisation" : "Locally Lean-checked formalisation";
   return '<div class="mono-status"><strong>' +
@@ -935,7 +938,9 @@ function detailHTML(p, state) {
     '">Copy citation</button>' +
     '<button class="copy-btn" data-copy-bibtex="' + p.id +
     '">Copy BibTeX</button>' +
-    '<button class="copy-btn" data-print data-study-sheet>Study Sheet / Print</button>' +
+    '<button class="copy-btn" data-print data-study-sheet>' +
+    ((typeof window !== "undefined" && window.self !== window.top)
+      ? 'Study Sheet' : 'Study Sheet / Print') + '</button>' +
     '<button class="copy-btn" data-contribute="challenge" ' +
     'data-target="' + p.mnId + '">Challenge this record</button>' +
     watchHTML(p) +
@@ -1062,6 +1067,7 @@ function studySheetText(p) {
   var lines = [];
   lines.push(p.title + " (" + p.mnId + ")");
   lines.push(p.author + " · " + p.when + " · " + p.field);
+  if (p.statusLine) lines.push(p.statusLine);
   lines.push("");
   lines.push("Plain English");
   lines.push(p.plain);
@@ -1124,6 +1130,8 @@ function studySheetHTML(p) {
     '<h3>' + escHTML(p.title) + '</h3>' +
     '<p>' + escHTML(p.mnId) + ' · ' + escHTML(p.author) +
     ' · ' + escHTML(p.when) + '</p>' +
+    (p.statusLine ? '<p><strong>' + escHTML(p.statusLine) +
+      '</strong></p>' : '') +
     '<h4>Plain English</h4><p>' + escHTML(p.plain) + '</p>' +
     '<h4>Proof steps</h4>' + steps +
     '<h4>Formal Lean declaration</h4>' +

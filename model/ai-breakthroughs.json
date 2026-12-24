@@ -694,7 +694,7 @@
       {
         "title": "Applying and improving AlphaFold at CASP14",
         "publisher": "Proteins: Structure, Function, and Bioinformatics (Wiley)",
-        "url": "http://onlinelibrary.wiley.com/doi/10.1002/prot.26257"
+        "url": "https://onlinelibrary.wiley.com/doi/10.1002/prot.26257"
       },
       {
         "title": "The Nobel Prize in Chemistry 2024 (press release)",
@@ -1424,5 +1424,70 @@
       }
     ],
     "caveats": "Status note: an announcement with independent community certification, not a peer-reviewed paper — as of 3 December 2026 no complete human-readable account of the proof exists and no mathematician has read it through; the Clay prize process is separate. The Grand Riemann Hypothesis, the Extended Riemann Hypothesis and Selberg-class GRH remain unproven. MATHNET's proof record states the full boundary. Related proof record: the Riemann Hypothesis record in the Established collection (labelled related milestone, not a proof, per spec §5)."
+  },
+  {
+    "id": "AI-026",
+    "year": 2026,
+    "title": "The Weil Conjectures formalised in Lean, community-certified",
+    "people": [
+      "Bin Dong",
+      "Nailin Guan",
+      "Jiedong Jiang",
+      "Ruochuan Liu",
+      "Christian Merten",
+      "Xiangyu Pan",
+      "Tingxiao Shi",
+      "Bin Wu",
+      "Edison Xie",
+      "Wei Yang",
+      "Junyan Xu"
+    ],
+    "organisation": "formal-arithmetic-geometry (ten human authors orchestrating Claude Code agents, Claude Opus 5.5 and earlier, Anthropic); statement by Junyan Xu for LeanEval (Lean project); submitted by @littlebin530",
+    "what_happened": "In November 2026 a team of ten mathematicians, orchestrating Claude Code agents, formalised in Lean the proof of the Weil Conjectures — the historical name of proved theorems (Dwork 1960, Grothendieck 1965, Deligne 1974) on rationality, the functional equation and the Riemann hypothesis for smooth proper varieties over finite fields. LeanEval's Comparator CI accepted it on 10 November 2026 as the first accepted solution to Junyan Xu's vetted statement, checking statement identity, standard axioms and the Lean kernel. MATHNET did not replay this proof locally; the checking recorded here is the community certification, with its caveats stated on the record.",
+    "why_it_matters": "A landmark of twentieth-century algebraic geometry, whose human proof runs through ℓ-adic cohomology and Deligne's weight bound, became a machine-checked formal proof — with the honesty boundary stated plainly: community certification by a separate reproducible process, not a local replay, and the Betti-number comparison outside the formal statement.",
+    "banzai_line": "Deligne proved it on paper. Machines now check the formal proof instead.",
+    "key_numbers": [
+      {
+        "label": "LeanEval acceptance, first accepted solution (Verification Passed)",
+        "source_ref": "primary_source",
+        "value": "10 November 2026"
+      },
+      {
+        "label": "Human authors in the formalisation team (README)",
+        "source_ref": "corroborating_source",
+        "value": "10"
+      },
+      {
+        "label": "Betti-number comparison in the formal statement",
+        "source_ref": "additional_sources[0]",
+        "value": "not included"
+      }
+    ],
+    "status": "industry report",
+    "primary_source": {
+      "title": "Weil conjectures in terms of point counts — LeanEval leaderboard (accepted solution)",
+      "authors": "LeanEval / Lean project; statement by Junyan Xu; accepted solution by Claude Opus 5.5 and earlier Claude Opus models (human-orchestrated), submitter @littlebin530",
+      "venue": "LeanEval problem page, accepted 10 November 2026, Verification Passed",
+      "year": 2026,
+      "url": "https://lean-lang.org/eval/problems/weil_conjectures/"
+    },
+    "corroborating_source": {
+      "title": "weil-conjectures Statement.lean — AlgebraicGeometry.Scheme.weil_conjectures (commit 8323c3ca)",
+      "publisher": "formal-arithmetic-geometry/weil-conjectures (GitHub, pinned commit, Statement.lean:125)",
+      "url": "https://github.com/formal-arithmetic-geometry/weil-conjectures/blob/8323c3caafae4dda4627e2cd5cba7df8d8b5dc54/WeilConjectures/Statement.lean#L125"
+    },
+    "additional_sources": [
+      {
+        "title": "LeanEval WeilConjectures.lean — vetted statement (Junyan Xu, commit 4990f12e)",
+        "publisher": "leanprover/lean-eval (GitHub, pinned commit, WeilConjectures.lean:59)",
+        "url": "https://github.com/leanprover/lean-eval/blob/4990f12e3debe7ecdd87bc5c53de49077c2a549b/LeanEval/AlgebraicGeometry/WeilConjectures.lean#L59"
+      },
+      {
+        "title": "La conjecture de Weil. I (Deligne, 1974)",
+        "publisher": "Publications Mathématiques de l'IHÉS 43 (1974), 273–307 (Numdam)",
+        "url": "https://www.numdam.org/item/PMIHES_1974__43__273_0.pdf"
+      }
+    ],
+    "caveats": "Status note: a community-certified formalisation accepted by LeanEval's Comparator CI, not peer-reviewed, not a peer-reviewed paper and not replayed by MATHNET locally. Scope: rationality, functional equation and the Riemann hypothesis for smooth proper varieties over finite fields; the Betti-number comparison is not part of this formal statement. Certification caveats from the Established record: the external-kernel (con-ron) run was on an ancestor commit, not the verified development itself; the independent build used the shared Lake build cache, not a from-scratch build; proof bodies were not human-reviewed line by line; the LeanEval CI log is not public and the leaderboard entry is the public acceptance record. AxiomMath/Weil is a claimed-unverified second formalisation, not LeanEval-accepted, and is not counted here. 'Conjectures' in the title is the historical name of proved theorems, not an open problem."
   }
 ]
