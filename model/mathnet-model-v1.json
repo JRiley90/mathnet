@@ -26,7 +26,7 @@
     "MN-CON-000001"
    ],
    "publication_reference": "Euclid, Elements, Book IX, Proposition 20 (Heath translation, ed. D. E. Joyce, Clark University)",
-   "source_url": "http://aleph0.clarku.edu/~djoyce/java/elements/bookIX/propIX20.html",
+   "source_url": "https://aleph0.clarku.edu/~djoyce/java/elements/bookIX/propIX20.html",
    "second_url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0086:book=9:type=Prop:number=20",
    "date": "c. 300 BCE",
    "peer_reviewed": "no",
@@ -43,6 +43,13 @@
      "by": "MN-AGT-000001",
      "reason": "Initial entry in the relational model (Step 1, 5 Dec 2026); revision_history v1 added Cycle 8 (5 Dec 2026) to bring this record under spec §3.1 — no content change.",
      "changes": "Added revision_history v1 (no content change)."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): source_url"
     }
    ]
   },
@@ -54,7 +61,7 @@
     "MN-CON-000001"
    ],
    "publication_reference": "Euclid, Elements, Book I, Proposition 47 (Heath translation, ed. D. E. Joyce)",
-   "source_url": "http://aleph0.clarku.edu/~djoyce/elements/bookI/propI47.html",
+   "source_url": "https://aleph0.clarku.edu/~djoyce/elements/bookI/propI47.html",
    "date": "c. 300 BCE",
    "peer_reviewed": "no",
    "source_party": "Euclid / Heath-Joyce edition",
@@ -70,6 +77,13 @@
      "by": "MN-AGT-000001",
      "reason": "Initial entry in the relational model (Step 1, 5 Dec 2026); revision_history v1 added Cycle 8 (5 Dec 2026) to bring this record under spec §3.1 — no content change.",
      "changes": "Added revision_history v1 (no content change)."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): source_url"
     }
    ]
   },
@@ -81,7 +95,7 @@
     "MN-CON-000001"
    ],
    "publication_reference": "Euclid, Elements, Book I, Proposition 48 (Heath translation, ed. D. E. Joyce)",
-   "source_url": "http://aleph0.clarku.edu/~djoyce/elements/bookI/propI48.html",
+   "source_url": "https://aleph0.clarku.edu/~djoyce/elements/bookI/propI48.html",
    "date": "c. 300 BCE",
    "peer_reviewed": "no",
    "source_party": "Euclid / Heath-Joyce edition",
@@ -97,6 +111,13 @@
      "by": "MN-AGT-000001",
      "reason": "Initial entry in the relational model (Step 1, 5 Dec 2026); revision_history v1 added Cycle 8 (5 Dec 2026) to bring this record under spec §3.1 — no content change.",
      "changes": "Added revision_history v1 (no content change)."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): source_url"
     }
    ]
   },
@@ -108,8 +129,8 @@
     "MN-CON-000002"
    ],
    "publication_reference": "Aristotle, Prior Analytics I.23, 41a26-27; quoted in Ivor Thomas, Selections Illustrating the History of Greek Mathematics, Loeb Classical Library 335, p. 110",
-   "source_url": "http://fmwww.bc.edu/gross/MT007/NumSqrt2.html",
-   "second_url": "http://classics.mit.edu/Aristotle/prior.1.i.html",
+   "source_url": "https://fmwww.bc.edu/gross/MT007/NumSqrt2.html",
+   "second_url": "https://classics.mit.edu/Aristotle/prior.1.i.html",
    "date": "c. 350 BCE",
    "peer_reviewed": "no",
    "source_party": "Aristotle / Loeb-Thomas edition",
@@ -125,6 +146,13 @@
      "by": "MN-AGT-000001",
      "reason": "Initial entry in the relational model (Step 1, 5 Dec 2026); revision_history v1 added Cycle 8 (5 Dec 2026) to bring this record under spec §3.1 — no content change.",
      "changes": "Added revision_history v1 (no content change)."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): second_url, source_url"
     }
    ]
   },
@@ -136,7 +164,7 @@
     "unknown"
    ],
    "publication_reference": "Euclid, Elements, Book X, Appendix 27 in Heiberg's edition (formerly numbered X.117); widely agreed since Heiberg's 19th-century edition to be a later interpolation, not Euclid's original text. Recorded as SECONDARY-SOURCE-ONLY (Cycle 4): secondary literature (Sangalli, Pythagoras' Revenge, 2009; arXiv:2501.08708) reports Heiberg relegated it to Appendix 27, but Heath Vol. 3 was NOT read verbatim, and a live fetch of Joyce's Book X contents page (5 Dec 2026) could not confirm that Book X ends at Prop. X.115 — so the Appendix 27 claim rests on secondary sources, not on a primary source read live.",
-   "source_url": "http://fmwww.bc.edu/gross/MT007/NumSqrt2.html",
+   "source_url": "https://fmwww.bc.edu/gross/MT007/NumSqrt2.html",
    "date": "unknown (interpolation; date unknown)",
    "peer_reviewed": "no",
    "source_party": "Euclidean tradition / Heiberg edition",
@@ -152,6 +180,13 @@
      "by": "MN-AGT-000001",
      "reason": "Initial entry in the relational model (Step 1, 5 Dec 2026); revision_history v1 added Cycle 8 (5 Dec 2026) to bring this record under spec §3.1 — no content change.",
      "changes": "Added revision_history v1 (no content change)."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): source_url"
     }
    ]
   },
@@ -563,7 +598,7 @@
     "MN-CON-000002"
    ],
    "publication_reference": "Aristotle, Prior Analytics I.23, translated by A. J. Jenkinson (Logos Virtual Library) — 'e.g. that the diagonal of the square is incommensurate with the side, because odd numbers are equal to evens if it is supposed to be commensurate.' Aristotle is the earliest surviving textual witness citing an already-known odd/even reductio, NOT its discoverer/author. Bekker numbers 41a23–30 were NOT displayed on the fetched page.",
-   "source_url": "http://www.logoslibrary.org/aristotle/prior/123.html",
+   "source_url": "https://www.logoslibrary.org/aristotle/prior/123.html",
    "date": "c. 350 BCE",
    "peer_reviewed": "no",
    "source_party": "Aristotle / Jenkinson translation",
@@ -579,6 +614,13 @@
      "by": "MN-AGT-000001",
      "reason": "Initial entry in the relational model (Step 1, 5 Dec 2026); revision_history v1 added Cycle 8 (5 Dec 2026) to bring this record under spec §3.1 — no content change.",
      "changes": "Added revision_history v1 (no content change)."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): source_url"
     }
    ]
   },
@@ -618,7 +660,7 @@
     "MN-CON-000001"
    ],
    "publication_reference": "Euclid, Elements, Book VII, Proposition 30 (Heath translation, ed. D. E. Joyce, Clark University)",
-   "source_url": "http://aleph0.clarku.edu/~djoyce/elements/bookVII/propVII30.html",
+   "source_url": "https://aleph0.clarku.edu/~djoyce/elements/bookVII/propVII30.html",
    "date": "c. 300 BCE",
    "peer_reviewed": "no",
    "source_party": "Euclid / Heath-Joyce edition",
@@ -642,6 +684,13 @@
      "by": "MN-AGT-000001",
      "reason": "Cycle 14: admit Euclid's Lemma (MN-THM-000006) as theorem #6 + FTA data fixes per Gemini Cycle 14 verdict (a)1-(a)2 (VRF-000007 duration 13.3->18.1; THM-000005 dependents []->[MN-THM-000002]) + T13f prerequisites/dependents symmetry check",
      "changes": "Changed field(s): supports_theorems"
+    },
+    {
+     "version": 3,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): source_url"
     }
    ]
   },
@@ -653,7 +702,7 @@
     "MN-CON-000001"
    ],
    "publication_reference": "Euclid, Elements, Book IX, Proposition 14 (Heath translation, ed. D. E. Joyce, Clark University)",
-   "source_url": "http://aleph0.clarku.edu/~djoyce/elements/bookIX/propIX14.html",
+   "source_url": "https://aleph0.clarku.edu/~djoyce/elements/bookIX/propIX14.html",
    "date": "c. 300 BCE",
    "peer_reviewed": "no",
    "source_party": "Euclid / Heath-Joyce edition",
@@ -669,6 +718,13 @@
      "by": "MN-AGT-000001",
      "reason": "Cycle 13: admitted with FTA (MN-THM-000005) — Euclid's uniqueness result for least multiples.",
      "changes": "Created."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): source_url"
     }
    ]
   },
@@ -901,7 +957,7 @@
     "unknown"
    ],
    "publication_reference": "Euclid, Elements, Book I, Proposition 32 — 'In any triangle, if one of the sides be produced, the exterior angle is equal to the two interior and opposite angles, and the three interior angles of the triangle are equal to two right angles.' (Heath-Joyce edition, David E. Joyce, Clark University.)",
-   "source_url": "http://aleph0.clarku.edu/~djoyce/elements/bookI/propI32.html",
+   "source_url": "https://aleph0.clarku.edu/~djoyce/elements/bookI/propI32.html",
    "date": "c. 300 BCE",
    "peer_reviewed": "no",
    "source_party": "Euclid / Heath-Joyce edition",
@@ -918,6 +974,13 @@
      "by": "MN-AGT-000001",
      "reason": "Cycle 17: admitted with the Sum of Angles of a Triangle (MN-THM-000009) — the primary source, Euclid I.32.",
      "changes": "Created."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): source_url"
     }
    ]
   },
@@ -957,7 +1020,7 @@
     "unknown"
    ],
    "publication_reference": "Euclid, Elements, Book IX, Proposition 35 — 'If as many numbers as we please be in continued proportion, and there be subtracted from the second and the last numbers equal to the first, then the excess of the second is to the first as the excess of the last is to the sum of all those before it.' (Heath-Joyce edition, David E. Joyce, Clark University.) The guide states it in modern form: the sum of a finite geometric progression with first term a and ratio r.",
-   "source_url": "http://aleph0.clarku.edu/~djoyce/java/elements/bookIX/propIX35.html",
+   "source_url": "https://aleph0.clarku.edu/~djoyce/java/elements/bookIX/propIX35.html",
    "date": "c. 300 BCE",
    "peer_reviewed": "no",
    "source_party": "Euclid / Heath-Joyce edition",
@@ -974,6 +1037,13 @@
      "by": "MN-AGT-000001",
      "reason": "Cycle 17: admitted with the Sum of a Geometric Series (MN-THM-000010) — the primary source, Euclid IX.35.",
      "changes": "Created."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): source_url"
     }
    ]
   },
@@ -2812,7 +2882,7 @@
     "MN-CON-000044"
    ],
    "publication_reference": "Zenodo record 23288534, v1.0.0, 10 October 2026 (creators: FrenzyMath authors; check by Deep Bhattacharjee)",
-   "source_url": "http://zenodo.org/records/23288534",
+   "source_url": "https://zenodo.org/records/23288534",
    "date": "2026-10-10",
    "peer_reviewed": "no",
    "source_party": "Deep Bhattacharjee",
@@ -2828,6 +2898,13 @@
      "by": "MN-AGT-000001",
      "reason": "Cycle 23: Poincaré conjecture (3D) admission (WS-J dossier, community-certified formal proofs, Sept–Oct 2026).",
      "changes": "Created."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): source_url"
     }
    ],
    "note": "Independent rebuild + leanchecker replay + statement audit + static scan (23,559 files, 3,061,741 lines); Regina/object checks; md5 4c736287f47521f0f109e84528bf09af. L4 evidence."
@@ -3708,7 +3785,7 @@
     "unknown"
    ],
    "publication_reference": "ETSU Gardner Dudley notes — Fermat's Last Theorem for n = 4: statement/proof/attribution opened and quote-checked 14 Dec 2026 (sources-v33.json). Theorem 17.1 no nontrivial solutions of x^4+y^4=z^2; minimal z, coprime opposite parity, Pythagorean parametrisation twice, smaller solution r^4+s^4=t^2, contradiction.",
-   "source_url": "http://faculty.etsu.edu/gardnerr/3120/Beamer-Dudley/Proofs-Dudley-17.pdf",
+   "source_url": "https://faculty.etsu.edu/gardnerr/3120/Beamer-Dudley/Proofs-Dudley-17.pdf",
    "second_url": "https://math.iisc.ac.in/~gadgil/descs/Mathlib.NumberTheory.FLT.Four.html",
    "date": "March 19, 2022 (shown); author name not clearly shown, queue party Gardner/ETSU",
    "peer_reviewed": "no",
@@ -3725,6 +3802,13 @@
      "by": "MN-AGT-000001",
      "reason": "v33 (Gemini GO with corrections): Lab RL-040..045 + RL-038 fix; Established ranks 4-11 (42 -> 50)",
      "changes": "Created."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): source_url"
     }
    ],
    "note": "Deep URL (exact page/section), not a homepage. Mathlib docs second_url is a labelled mirror, not official docs; formal authority is the pinned fc4f59e replay."
@@ -3824,7 +3908,7 @@
     "Lior Bary-Soroker and Eli Leher"
    ],
    "publication_reference": "Bary-Soroker and Leher, Tel-Aviv University (arXiv) — Taylor's Theorem (Lagrange Remainder): statement/proof/attribution opened and quote-checked 14 Dec 2026 (sources-v33.json). Short proof of remainder bound then deduces Lagrange formula; Corollary 4 exactly Lagrange remainder; proof via bound theorem, induction, Darboux IVP.",
-   "source_url": "http://arxiv.org/pdf/0801.1271v1",
+   "source_url": "https://arxiv.org/pdf/0801.1271v1",
    "second_url": "https://physlib.io/docs/Mathlib/Analysis/Calculus/Taylor.html",
    "date": "unknown",
    "peer_reviewed": "no",
@@ -3841,6 +3925,13 @@
      "by": "MN-AGT-000001",
      "reason": "v33 (Gemini GO with corrections): Lab RL-040..045 + RL-038 fix; Established ranks 4-11 (42 -> 50)",
      "changes": "Created."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): source_url"
     }
    ],
    "note": "Deep URL (exact page/section), not a homepage. Mathlib docs second_url is a labelled mirror, not official docs; formal authority is the pinned fc4f59e replay."
@@ -3940,7 +4031,7 @@
     "unknown"
    ],
    "publication_reference": "Georgia Tech lecture notes — Heine–Cantor Theorem: statement/proof/attribution opened and quote-checked 14 Dec 2026 (sources-v33.json). Lemma 11 Heine-Cantor: continuous f:X->Y, X compact metric, then uniformly continuous; finite subcover by B_X(x,delta_x/2), delta=min delta_{x_i}/2, triangle inequality.",
-   "source_url": "http://people.math.gatech.edu/~ghomi/LectureNotes/LectureNotes1U.pdf",
+   "source_url": "https://people.math.gatech.edu/~ghomi/LectureNotes/LectureNotes1U.pdf",
    "second_url": "https://math.iisc.ac.in/~gadgil/descs/Mathlib.Topology.UniformSpace.Compact.html",
    "date": "Aug 28, 2007; Last revised August 21, 2025",
    "peer_reviewed": "no",
@@ -3957,6 +4048,13 @@
      "by": "MN-AGT-000001",
      "reason": "v33 (Gemini GO with corrections): Lab RL-040..045 + RL-038 fix; Established ranks 4-11 (42 -> 50)",
      "changes": "Created."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): source_url"
     }
    ],
    "note": "Deep URL (exact page/section), not a homepage. Mathlib docs second_url is a labelled mirror, not official docs; formal authority is the pinned fc4f59e replay."
@@ -4349,7 +4447,7 @@
     "unknown"
    ],
    "publication_reference": "Lancaster MATH220 — Cayley–Hamilton Theorem: statement/proof/attribution opened and quote-checked 16 Dec 2026 (v36 packs). Theorem 6.2; note its c_A(x)=det(A−xI) convention is opposite sign to Mathlib det(xI−M).",
-   "source_url": "http://lancaster.ac.uk/~prendivs/accessible/math220/MATH220-Complete-Notes-2017.tex/Ch6.S1.html",
+   "source_url": "https://lancaster.ac.uk/~prendivs/accessible/math220/MATH220-Complete-Notes-2017.tex/Ch6.S1.html",
    "second_url": "https://leansearch.net/doc/Matrix.aeval_self_charpoly.html",
    "date": "unknown",
    "peer_reviewed": "no",
@@ -4366,6 +4464,13 @@
      "by": "MN-AGT-000001",
      "reason": "Batch C admission (Gemini APPROVE corrections 1-4): Established 52-57, Lab 45 unchanged",
      "changes": "Created."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): source_url"
     }
    ],
    "note": "Deep URL (exact page/section), not a homepage. Mathlib docs second_url is a labelled mirror, not official docs; formal authority is the pinned fc4f59e replay."
@@ -5451,7 +5556,7 @@
     "unknown"
    ],
    "publication_reference": "Wikipedia — Möbius Inversion (divisor sums): Statement, Möbius function values, and 1832 introduction. Verified: web search/fetch 21 Dec 2026; facts and link only, no copied prose",
-   "source_url": "http://en.wikipedia.org/wiki/Möbius_inversion_formula",
+   "source_url": "https://en.wikipedia.org/wiki/Möbius_inversion_formula",
    "second_url": "https://leansearch.net/doc/ArithmeticFunction.sum_eq_iff_sum_mul_moebius_eq.html",
    "date": "unknown",
    "peer_reviewed": "no",
@@ -5468,6 +5573,13 @@
      "by": "MN-AGT-000001",
      "reason": "v42 admission: Established 64-87 (world 24), Lab RL-060..094 (Grokking 3.56-3.90)",
      "changes": "Created."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): source_url"
     }
    ],
    "note": "Deep URL (exact page/section), not a homepage. Mathlib docs second_url is a labelled mirror, not official docs; formal authority is the pinned fc4f59e replay."
@@ -6002,7 +6114,7 @@
     "unknown"
    ],
    "publication_reference": "Wikipedia — Markov's Inequality (nonnegative integrable, measure form): Statement for nonnegative random variables and measure form. Verified: web search/fetch 21 Dec 2026; facts and link only, no copied prose",
-   "source_url": "http://en.wikipedia.org/wiki/Markov%27s_inequality",
+   "source_url": "https://en.wikipedia.org/wiki/Markov%27s_inequality",
    "second_url": "https://leansearch.net/doc/MeasureTheory.mul_meas_ge_le_integral_of_nonneg.html",
    "date": "unknown",
    "peer_reviewed": "no",
@@ -6019,6 +6131,13 @@
      "by": "MN-AGT-000001",
      "reason": "v42 admission: Established 64-87 (world 24), Lab RL-060..094 (Grokking 3.56-3.90)",
      "changes": "Created."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): source_url"
     }
    ],
    "note": "Deep URL (exact page/section), not a homepage. Mathlib docs second_url is a labelled mirror, not official docs; formal authority is the pinned fc4f59e replay."
@@ -6525,7 +6644,7 @@
     "author"
    ],
    "affiliation": "Alexandria, c. 300 BCE",
-   "source_url": "http://aleph0.clarku.edu/~djoyce/java/elements/bookIX/propIX20.html",
+   "source_url": "https://aleph0.clarku.edu/~djoyce/java/elements/bookIX/propIX20.html",
    "revision_history": [
     {
      "version": 1,
@@ -6533,6 +6652,13 @@
      "by": "MN-AGT-000001",
      "reason": "Initial entry in the relational model (Step 1, 5 Dec 2026); revision_history v1 added Cycle 8 (5 Dec 2026) to bring this record under spec §3.1 — no content change.",
      "changes": "Added revision_history v1 (no content change)."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): source_url"
     }
    ]
   },
@@ -6543,7 +6669,7 @@
     "author"
    ],
    "affiliation": "unknown",
-   "source_url": "http://fmwww.bc.edu/gross/MT007/NumSqrt2.html",
+   "source_url": "https://fmwww.bc.edu/gross/MT007/NumSqrt2.html",
    "revision_history": [
     {
      "version": 1,
@@ -6551,6 +6677,13 @@
      "by": "MN-AGT-000001",
      "reason": "Initial entry in the relational model (Step 1, 5 Dec 2026); revision_history v1 added Cycle 8 (5 Dec 2026) to bring this record under spec §3.1 — no content change.",
      "changes": "Added revision_history v1 (no content change)."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): source_url"
     }
    ]
   },
@@ -7297,7 +7430,7 @@
     "verifier"
    ],
    "affiliation": "Independent checker (d.bhattacharjee@erl-forschung.de); rebuild + kernel replay + statement audit, 10 Oct 2026",
-   "source_url": "http://zenodo.org/records/23288534",
+   "source_url": "https://zenodo.org/records/23288534",
    "revision_history": [
     {
      "version": 1,
@@ -7305,6 +7438,13 @@
      "by": "MN-AGT-000001",
      "reason": "Cycle 23: Poincaré conjecture (3D) admission (WS-J dossier, community-certified formal proofs, Sept–Oct 2026).",
      "changes": "Created."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): source_url"
     }
    ]
   },
@@ -9294,7 +9434,7 @@
     "MN-SRC-000001"
    ],
    "source_url": [
-    "http://aleph0.clarku.edu/~djoyce/java/elements/bookIX/propIX20.html"
+    "https://aleph0.clarku.edu/~djoyce/java/elements/bookIX/propIX20.html"
    ],
    "formalisation_status": "formalised_and_verified",
    "verification_status": "verified",
@@ -9324,7 +9464,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independent proof route"
+    "Multiple proof routes"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -9424,6 +9564,20 @@
      "date": "2026-12-22",
      "by": "MN-AGT-000001",
      "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 15,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): badgeLabels, source_url"
+    },
+    {
+     "version": 16,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 badge literals corrected to Gemini lock: Multiple proof routes x31, Independent machine replay (L4) x4",
      "changes": "Changed field(s): badgeLabels"
     }
    ],
@@ -9576,7 +9730,7 @@
     "MN-SRC-000015"
    ],
    "source_url": [
-    "http://fmwww.bc.edu/gross/MT007/NumSqrt2.html"
+    "https://fmwww.bc.edu/gross/MT007/NumSqrt2.html"
    ],
    "formalisation_status": "formalised_and_verified",
    "verification_status": "verified",
@@ -9605,7 +9759,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independent proof route"
+    "Multiple proof routes"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -9733,6 +9887,20 @@
      "date": "2026-12-22",
      "by": "MN-AGT-000001",
      "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 19,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): badgeLabels, source_url"
+    },
+    {
+     "version": 20,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 badge literals corrected to Gemini lock: Multiple proof routes x31, Independent machine replay (L4) x4",
      "changes": "Changed field(s): badgeLabels"
     }
    ],
@@ -9892,7 +10060,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independent proof route"
+    "Multiple proof routes"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -9999,6 +10167,20 @@
      "date": "2026-12-22",
      "by": "MN-AGT-000001",
      "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 16,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 17,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 badge literals corrected to Gemini lock: Multiple proof routes x31, Independent machine replay (L4) x4",
      "changes": "Changed field(s): badgeLabels"
     }
    ],
@@ -10185,7 +10367,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independent proof route"
+    "Multiple proof routes"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -10299,6 +10481,20 @@
      "date": "2026-12-22",
      "by": "MN-AGT-000001",
      "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 17,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 18,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 badge literals corrected to Gemini lock: Multiple proof routes x31, Independent machine replay (L4) x4",
      "changes": "Changed field(s): badgeLabels"
     }
    ],
@@ -10454,7 +10650,7 @@
     "MN-SRC-000018"
    ],
    "source_url": [
-    "http://aleph0.clarku.edu/~djoyce/elements/bookIX/propIX14.html",
+    "https://aleph0.clarku.edu/~djoyce/elements/bookIX/propIX14.html",
     "https://ancientlibrary.net/carl-friedrich-gauss-disquisitiones-arithmeticae-sectiones-iii/2/"
    ],
    "formalisation_status": "formalised_and_verified",
@@ -10488,12 +10684,10 @@
    "field": "Number theory",
    "technique_main": "Proof by contradiction via Euclid's lemma (VII.30)",
    "badges": [
-    "human",
-    "repro"
+    "human"
    ],
    "badgeLabels": [
-    "Human-discovered",
-    "Independent proof route"
+    "Human-discovered"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -10608,6 +10802,13 @@
      "by": "MN-AGT-000001",
      "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
      "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 17,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): badgeLabels, badges, source_url"
     }
    ],
    "levels": {
@@ -10740,7 +10941,7 @@
     "MN-SRC-000019"
    ],
    "source_url": [
-    "http://aleph0.clarku.edu/~djoyce/elements/bookVII/propVII30.html",
+    "https://aleph0.clarku.edu/~djoyce/elements/bookVII/propVII30.html",
     "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0086%3Avolume%3D2%3Apage%3D331"
    ],
    "formalisation_status": "formalised_and_verified",
@@ -10769,12 +10970,10 @@
    "field": "Number theory",
    "technique_main": "Case argument via relative primality (VII.29) and least ratios (VII.20–21)",
    "badges": [
-    "human",
-    "repro"
+    "human"
    ],
    "badgeLabels": [
-    "Human-discovered",
-    "Independent proof route"
+    "Human-discovered"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -10889,6 +11088,13 @@
      "by": "MN-AGT-000001",
      "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
      "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 17,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): badgeLabels, badges, source_url"
     }
    ],
    "levels": {
@@ -11065,12 +11271,10 @@
    "field": "Number theory",
    "technique_main": "Extended Euclidean algorithm (running Euclid's algorithm backwards)",
    "badges": [
-    "human",
-    "repro"
+    "human"
    ],
    "badgeLabels": [
-    "Human-discovered",
-    "Independent proof route"
+    "Human-discovered"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -11171,6 +11375,13 @@
      "by": "MN-AGT-000001",
      "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
      "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 15,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): badgeLabels, badges"
     }
    ],
    "levels": {
@@ -11342,12 +11553,10 @@
    "field": "Number theory",
    "technique_main": "Permutation of residues (multiplying 1..p−1 by a shuffles them)",
    "badges": [
-    "human",
-    "repro"
+    "human"
    ],
    "badgeLabels": [
-    "Human-discovered",
-    "Independent proof route"
+    "Human-discovered"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -11455,6 +11664,13 @@
      "by": "MN-AGT-000001",
      "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
      "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 16,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): badgeLabels, badges"
     }
    ],
    "levels": {
@@ -11597,7 +11813,7 @@
     "MN-SRC-000028"
    ],
    "source_url": [
-    "http://aleph0.clarku.edu/~djoyce/elements/bookI/propI32.html",
+    "https://aleph0.clarku.edu/~djoyce/elements/bookI/propI32.html",
     "https://en.wikipedia.org/wiki/Sum_of_angles_of_a_triangle"
    ],
    "formalisation_status": "formalised_and_verified",
@@ -11617,12 +11833,10 @@
    "field": "Geometry",
    "technique_main": "Parallel line through a vertex (alternate interior angles) — Euclid I.32",
    "badges": [
-    "human",
-    "repro"
+    "human"
    ],
    "badgeLabels": [
-    "Human-discovered",
-    "Independent proof route"
+    "Human-discovered"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -11723,6 +11937,13 @@
      "by": "MN-AGT-000001",
      "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
      "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 15,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): badgeLabels, badges, source_url"
     }
    ],
    "levels": {
@@ -11860,7 +12081,7 @@
     "MN-SRC-000030"
    ],
    "source_url": [
-    "http://aleph0.clarku.edu/~djoyce/java/elements/bookIX/propIX35.html",
+    "https://aleph0.clarku.edu/~djoyce/java/elements/bookIX/propIX35.html",
     "https://openstax.org/books/calculus-volume-2/pages/5-2-infinite-series"
    ],
    "formalisation_status": "formalised_and_verified",
@@ -11882,12 +12103,10 @@
    "field": "Algebra & series",
    "technique_main": "Multiply by the ratio and subtract — the middle terms telescope away",
    "badges": [
-    "human",
-    "repro"
+    "human"
    ],
    "badgeLabels": [
-    "Human-discovered",
-    "Independent proof route"
+    "Human-discovered"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -11995,6 +12214,13 @@
      "by": "MN-AGT-000001",
      "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
      "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 16,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): badgeLabels, badges, source_url"
     }
    ],
    "levels": {
@@ -12154,12 +12380,10 @@
    "field": "Combinatorics",
    "technique_main": "Counting by contradiction — if every hole held at most one pigeon, the total could not exceed the number of holes",
    "badges": [
-    "human",
-    "repro"
+    "human"
    ],
    "badgeLabels": [
-    "Human-discovered",
-    "Independent proof route"
+    "Human-discovered"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -12267,6 +12491,13 @@
      "by": "MN-AGT-000001",
      "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
      "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 16,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): badgeLabels, badges"
     }
    ],
    "levels": {
@@ -12432,7 +12663,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independent proof route"
+    "Multiple proof routes"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -12539,6 +12770,20 @@
      "date": "2026-12-22",
      "by": "MN-AGT-000001",
      "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 16,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 17,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 badge literals corrected to Gemini lock: Multiple proof routes x31, Independent machine replay (L4) x4",
      "changes": "Changed field(s): badgeLabels"
     }
    ],
@@ -12701,12 +12946,10 @@
    "field": "Set theory & logic",
    "technique_main": "Diagonalisation — build the subset that disagrees with every label at its own diagonal entry",
    "badges": [
-    "human",
-    "repro"
+    "human"
    ],
    "badgeLabels": [
-    "Human-discovered",
-    "Independent proof route"
+    "Human-discovered"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -12807,6 +13050,13 @@
      "by": "MN-AGT-000001",
      "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
      "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 15,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): badgeLabels, badges"
     }
    ],
    "levels": {
@@ -12973,7 +13223,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independent proof route"
+    "Multiple proof routes"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -13066,6 +13316,20 @@
      "date": "2026-12-22",
      "by": "MN-AGT-000001",
      "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 14,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 15,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 badge literals corrected to Gemini lock: Multiple proof routes x31, Independent machine replay (L4) x4",
      "changes": "Changed field(s): badgeLabels"
     }
    ],
@@ -13237,7 +13501,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independent proof route"
+    "Multiple proof routes"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -13330,6 +13594,20 @@
      "date": "2026-12-22",
      "by": "MN-AGT-000001",
      "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 14,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 15,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 badge literals corrected to Gemini lock: Multiple proof routes x31, Independent machine replay (L4) x4",
      "changes": "Changed field(s): badgeLabels"
     }
    ],
@@ -13505,7 +13783,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independent proof route"
+    "Multiple proof routes"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -13598,6 +13876,20 @@
      "date": "2026-12-22",
      "by": "MN-AGT-000001",
      "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 14,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 15,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 badge literals corrected to Gemini lock: Multiple proof routes x31, Independent machine replay (L4) x4",
      "changes": "Changed field(s): badgeLabels"
     }
    ],
@@ -13765,7 +14057,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independent proof route"
+    "Multiple proof routes"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -13858,6 +14150,20 @@
      "date": "2026-12-22",
      "by": "MN-AGT-000001",
      "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 14,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 15,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 badge literals corrected to Gemini lock: Multiple proof routes x31, Independent machine replay (L4) x4",
      "changes": "Changed field(s): badgeLabels"
     }
    ],
@@ -14028,7 +14334,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independent proof route"
+    "Multiple proof routes"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -14114,6 +14420,20 @@
      "date": "2026-12-22",
      "by": "MN-AGT-000001",
      "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 13,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 14,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 badge literals corrected to Gemini lock: Multiple proof routes x31, Independent machine replay (L4) x4",
      "changes": "Changed field(s): badgeLabels"
     }
    ],
@@ -14287,7 +14607,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independent proof route"
+    "Multiple proof routes"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -14373,6 +14693,20 @@
      "date": "2026-12-22",
      "by": "MN-AGT-000001",
      "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 13,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 14,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 badge literals corrected to Gemini lock: Multiple proof routes x31, Independent machine replay (L4) x4",
      "changes": "Changed field(s): badgeLabels"
     }
    ],
@@ -14539,7 +14873,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independent proof route"
+    "Multiple proof routes"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -14625,6 +14959,20 @@
      "date": "2026-12-22",
      "by": "MN-AGT-000001",
      "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 13,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 14,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 badge literals corrected to Gemini lock: Multiple proof routes x31, Independent machine replay (L4) x4",
      "changes": "Changed field(s): badgeLabels"
     }
    ],
@@ -14795,7 +15143,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independent proof route"
+    "Multiple proof routes"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -14881,6 +15229,20 @@
      "date": "2026-12-22",
      "by": "MN-AGT-000001",
      "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 13,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 14,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 badge literals corrected to Gemini lock: Multiple proof routes x31, Independent machine replay (L4) x4",
      "changes": "Changed field(s): badgeLabels"
     }
    ],
@@ -15051,7 +15413,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independent proof route"
+    "Multiple proof routes"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -15137,6 +15499,20 @@
      "date": "2026-12-22",
      "by": "MN-AGT-000001",
      "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 13,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 14,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 badge literals corrected to Gemini lock: Multiple proof routes x31, Independent machine replay (L4) x4",
      "changes": "Changed field(s): badgeLabels"
     }
    ],
@@ -15305,7 +15681,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independent proof route"
+    "Multiple proof routes"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -15384,6 +15760,20 @@
      "date": "2026-12-22",
      "by": "MN-AGT-000001",
      "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 12,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 13,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 badge literals corrected to Gemini lock: Multiple proof routes x31, Independent machine replay (L4) x4",
      "changes": "Changed field(s): badgeLabels"
     }
    ],
@@ -15558,7 +15948,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independent proof route"
+    "Multiple proof routes"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -15644,6 +16034,20 @@
      "date": "2026-12-22",
      "by": "MN-AGT-000001",
      "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 13,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 14,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 badge literals corrected to Gemini lock: Multiple proof routes x31, Independent machine replay (L4) x4",
      "changes": "Changed field(s): badgeLabels"
     }
    ],
@@ -15816,7 +16220,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independent proof route"
+    "Multiple proof routes"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -15895,6 +16299,20 @@
      "date": "2026-12-22",
      "by": "MN-AGT-000001",
      "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 12,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 13,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 badge literals corrected to Gemini lock: Multiple proof routes x31, Independent machine replay (L4) x4",
      "changes": "Changed field(s): badgeLabels"
     }
    ],
@@ -16069,7 +16487,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independent proof route"
+    "Multiple proof routes"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -16148,6 +16566,20 @@
      "date": "2026-12-22",
      "by": "MN-AGT-000001",
      "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 12,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 13,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 badge literals corrected to Gemini lock: Multiple proof routes x31, Independent machine replay (L4) x4",
      "changes": "Changed field(s): badgeLabels"
     }
    ],
@@ -16317,7 +16749,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independent proof route"
+    "Multiple proof routes"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -16389,6 +16821,20 @@
      "date": "2026-12-22",
      "by": "MN-AGT-000001",
      "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 11,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 12,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 badge literals corrected to Gemini lock: Multiple proof routes x31, Independent machine replay (L4) x4",
      "changes": "Changed field(s): badgeLabels"
     }
    ],
@@ -16562,7 +17008,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independent proof route"
+    "Multiple proof routes"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -16641,6 +17087,20 @@
      "date": "2026-12-22",
      "by": "MN-AGT-000001",
      "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 12,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 13,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 badge literals corrected to Gemini lock: Multiple proof routes x31, Independent machine replay (L4) x4",
      "changes": "Changed field(s): badgeLabels"
     }
    ],
@@ -16812,7 +17272,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independent proof route"
+    "Multiple proof routes"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -16891,6 +17351,20 @@
      "date": "2026-12-22",
      "by": "MN-AGT-000001",
      "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 12,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 13,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 badge literals corrected to Gemini lock: Multiple proof routes x31, Independent machine replay (L4) x4",
      "changes": "Changed field(s): badgeLabels"
     }
    ],
@@ -17057,7 +17531,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independent proof route"
+    "Multiple proof routes"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -17136,6 +17610,20 @@
      "date": "2026-12-22",
      "by": "MN-AGT-000001",
      "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 12,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 13,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 badge literals corrected to Gemini lock: Multiple proof routes x31, Independent machine replay (L4) x4",
      "changes": "Changed field(s): badgeLabels"
     }
    ],
@@ -17306,7 +17794,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independent proof route"
+    "Multiple proof routes"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -17378,6 +17866,20 @@
      "date": "2026-12-22",
      "by": "MN-AGT-000001",
      "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 11,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 12,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 badge literals corrected to Gemini lock: Multiple proof routes x31, Independent machine replay (L4) x4",
      "changes": "Changed field(s): badgeLabels"
     }
    ],
@@ -17545,7 +18047,7 @@
     "MN-SRC-000119",
     "MN-SRC-000120"
    ],
-   "status_sources_note": "PROVED rests on primary sources from distinct parties: Alpöge's Remark and Lean archive (claimant), the Lean FRO + Mathlib Initiative joint certification (21 Nov 2026), Andrew Sutherland's MIT verification logs for the original and shorter proofs (independent compilation, kernel replays, comparator matching, standard axioms only), Sernau's grh-lean editions (distinct formalisation text, same Anthropic circle — corroboration, not independent authorship), Wikipedia (secondary map/reception), and Mathlib's vetted RiemannHypothesis definition (MN-SRC-000008, grepped at fc4f59e). Verification independence rests on the Lean FRO/Mathlib Initiative and Sutherland, not on the claimant circle. No journal publication exists yet; no human has read the proof through. Arithmetic consequences cross-check the statement from outside the zeta definition: composing the proved riemannHypothesis with the independent Robin1984 formalisation (MN-SRC-000100) yields robin_inequality and lagarias_inequality, and Schoenfeld's psi bound (MN-SRC-000099) was Lean-checked as an equivalence (MN-SRC-000101) and derived from Sernau's compact edition in Nov 2026 (MN-SRC-000083).",
+   "status_sources_note": "PROVED rests on primary sources from distinct parties: Alpöge's Remark and Lean archive (claimant), the Lean FRO + Mathlib Initiative joint certification (21 Nov 2026), Andrew Sutherland's MIT verification logs for the original and shorter proofs (independent compilation, kernel replays, comparator matching, standard axioms only), Sernau's grh-lean editions (distinct formalisation text, same Anthropic circle — corroboration, not independent authorship), Wikipedia (secondary map/reception), and Mathlib's vetted RiemannHypothesis definition (MN-SRC-000008, grepped at fc4f59e). Verification independence rests on the Lean FRO/Mathlib Initiative, Sutherland (MIT) and Rubinstein (Waterloo) independent machine re-verification, with Clay Mathematics Institute's 4 Dec statement and Active listing on record; not on the claimant circle. No journal publication exists yet; no human has read the proof through. Arithmetic consequences cross-check the statement from outside the zeta definition: composing the proved riemannHypothesis with the independent Robin1984 formalisation (MN-SRC-000100) yields robin_inequality and lagarias_inequality, and Schoenfeld's psi bound (MN-SRC-000099) was Lean-checked as an equivalence (MN-SRC-000101) and derived from Sernau's compact edition in Nov 2026 (MN-SRC-000083). Community machine-checked (not re-run locally) · No complete human read-through yet · Clay prize Active.",
    "prerequisites": [
     "MN-THM-000001"
    ],
@@ -17558,7 +18060,7 @@
    ],
    "badgeLabels": [
     "AI-assisted proof",
-    "Independent proof route"
+    "Independent machine replay (L4)"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -17666,12 +18168,26 @@
      "by": "MN-AGT-000001",
      "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
      "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 16,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): badgeLabels, independent_reverification, status_sources_note"
+    },
+    {
+     "version": 17,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 badge literals corrected to Gemini lock: Multiple proof routes x31, Independent machine replay (L4) x4",
+     "changes": "Changed field(s): badgeLabels"
     }
    ],
    "independent_reverification": {
     "status": "present",
     "external_party": "Andrew Sutherland (MIT), Michael Rubinstein (Waterloo) + Lean FRO/Mathlib Initiative",
-    "note": "Independent re-verification is machine re-verification: Andrew Sutherland (MIT) and Michael Rubinstein (Waterloo) independently recompiled the proof (sandboxed rebuild reproducing the export byte for byte), replayed every module through the Lean kernel, and obtained acceptance from Lean's default and paranoid kernels and the independent kernels nanoda, con-leche, con-ron and lean4lean, with comparator statement matching and standard axioms only, for the original proof (20–25 Nov 2026) and both Sernau editions (25–26 Nov 2026); the Lean FRO and Mathlib Initiative separately certified the statement and proof on 21 Nov 2026. No human has read the proof through and no complete human-readable proof exists yet (as of 3 Dec 2026); this layer records independent machine checking, not human understanding. MATHNET's collection is therefore still not 'human checked'. Rubinstein's checks of the original proof completed 21 Nov 2026 (independent compile, kernel replay of every module, nanoda acceptance) and his compact-edition check passed 26 Nov 2026."
+    "note": "Independent re-verification is machine re-verification: Andrew Sutherland (MIT) and Michael Rubinstein (Waterloo) independently recompiled the proof (sandboxed rebuild reproducing the export byte for byte), replayed every module through the Lean kernel, and obtained acceptance from Lean's default and paranoid kernels and the independent kernels nanoda, con-leche, con-ron and lean4lean, with comparator statement matching and standard axioms only, for the original proof (20–25 Nov 2026) and both Sernau editions (25–26 Nov 2026); the Lean FRO and Mathlib Initiative separately certified the statement and proof on 21 Nov 2026. No human has read the proof through and no complete human-readable proof exists yet (as of 12 Dec 2026); this layer records independent machine checking, not human understanding. MATHNET's collection is therefore still not 'human checked'. Rubinstein's checks of the original proof completed 21 Nov 2026 (independent compile, kernel replay of every module, nanoda acceptance) and his compact-edition check passed 26 Nov 2026."
    },
    "levels": {
     "0": {
@@ -17862,7 +18378,7 @@
    ],
    "badgeLabels": [
     "AI-assisted formalisation",
-    "Independent proof route"
+    "Independent machine replay (L4)"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -17934,6 +18450,20 @@
      "date": "2026-12-22",
      "by": "MN-AGT-000001",
      "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 11,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 12,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 badge literals corrected to Gemini lock: Multiple proof routes x31, Independent machine replay (L4) x4",
      "changes": "Changed field(s): badgeLabels"
     }
    ],
@@ -18112,7 +18642,7 @@
     "MN-SRC-000098",
     "MN-SRC-000008"
    ],
-   "status_sources_note": "Status PROVED rests on: Perelman's 2002–03 proof with peer-reviewed expansions (Kleiner–Lott 2008; Morgan–Tian 2007) and the Clay Prize (2010); two independent Lean formalisations of Mathlib's proof_wanted statement (Qin et al. 27 Sept 2026; FrenzyMath 6 Oct 2026 with comparator + Nanoda); Bhattacharjee's independent rebuild + leanchecker replay (10 Oct 2026). MATHNET did not type-check these proofs locally; verification is community certification via a separate reproducible process. The smooth 4D Poincaré disproof claim (OpenAI, 4 Dec 2026) is a different problem, claimed-unverified, and plays no part in this record.",
+   "status_sources_note": "Status PROVED rests on: Perelman's 2002–03 proof with peer-reviewed expansions (Kleiner–Lott 2008; Morgan–Tian 2007) and the Clay Prize (2010); two independent Lean formalisations of Mathlib's proof_wanted statement (Qin et al. 27 Sept 2026; FrenzyMath 6 Oct 2026 with comparator + Nanoda); Bhattacharjee's independent rebuild + leanchecker replay (10 Oct 2026). MATHNET did not type-check these proofs locally; verification is community certification via a separate reproducible process. The smooth 4D Poincaré disproof claim (OpenAI, 4 Dec 2026) is a different problem, claimed-unverified, and plays no part in this record. Tool provenance: the FrenzyMath formalisation record (MN-SRC-000093) names GPT-6-Astra + Fable 5.1 roles; no AI tool is named in the Qin et al. source record, so none is claimed here.",
    "prerequisites": [],
    "dependents": [],
    "field": "Geometry",
@@ -18123,7 +18653,7 @@
    ],
    "badgeLabels": [
     "AI-assisted formalisation",
-    "Independent proof route"
+    "Independent machine replay (L4)"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -18195,6 +18725,20 @@
      "date": "2026-12-22",
      "by": "MN-AGT-000001",
      "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 11,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): badgeLabels, status_sources_note"
+    },
+    {
+     "version": 12,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 badge literals corrected to Gemini lock: Multiple proof routes x31, Independent machine replay (L4) x4",
      "changes": "Changed field(s): badgeLabels"
     }
    ],
@@ -18377,7 +18921,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independent proof route"
+    "Multiple proof routes"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -18442,6 +18986,20 @@
      "date": "2026-12-22",
      "by": "MN-AGT-000001",
      "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 10,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 11,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 badge literals corrected to Gemini lock: Multiple proof routes x31, Independent machine replay (L4) x4",
      "changes": "Changed field(s): badgeLabels"
     }
    ],
@@ -18601,7 +19159,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independent proof route"
+    "Multiple proof routes"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -18666,6 +19224,20 @@
      "date": "2026-12-22",
      "by": "MN-AGT-000001",
      "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 10,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 11,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 badge literals corrected to Gemini lock: Multiple proof routes x31, Independent machine replay (L4) x4",
      "changes": "Changed field(s): badgeLabels"
     }
    ],
@@ -18819,7 +19391,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independent proof route"
+    "Multiple proof routes"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -18884,6 +19456,20 @@
      "date": "2026-12-22",
      "by": "MN-AGT-000001",
      "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 10,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 11,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 badge literals corrected to Gemini lock: Multiple proof routes x31, Independent machine replay (L4) x4",
      "changes": "Changed field(s): badgeLabels"
     }
    ],
@@ -19036,7 +19622,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independent proof route"
+    "Multiple proof routes"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -19101,6 +19687,20 @@
      "date": "2026-12-22",
      "by": "MN-AGT-000001",
      "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 10,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 11,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 badge literals corrected to Gemini lock: Multiple proof routes x31, Independent machine replay (L4) x4",
      "changes": "Changed field(s): badgeLabels"
     }
    ],
@@ -19259,7 +19859,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independent proof route"
+    "Multiple proof routes"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -19324,6 +19924,20 @@
      "date": "2026-12-22",
      "by": "MN-AGT-000001",
      "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 10,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 11,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 badge literals corrected to Gemini lock: Multiple proof routes x31, Independent machine replay (L4) x4",
      "changes": "Changed field(s): badgeLabels"
     }
    ],
@@ -19473,7 +20087,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independent proof route"
+    "Multiple proof routes"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -19538,6 +20152,20 @@
      "date": "2026-12-22",
      "by": "MN-AGT-000001",
      "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 10,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 11,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 badge literals corrected to Gemini lock: Multiple proof routes x31, Independent machine replay (L4) x4",
      "changes": "Changed field(s): badgeLabels"
     }
    ],
@@ -19693,7 +20321,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independent proof route"
+    "Multiple proof routes"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -19751,6 +20379,20 @@
      "date": "2026-12-22",
      "by": "MN-AGT-000001",
      "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 9,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 10,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 badge literals corrected to Gemini lock: Multiple proof routes x31, Independent machine replay (L4) x4",
      "changes": "Changed field(s): badgeLabels"
     }
    ],
@@ -19905,7 +20547,7 @@
    ],
    "badgeLabels": [
     "Human-discovered",
-    "Independent proof route"
+    "Multiple proof routes"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -19963,6 +20605,20 @@
      "date": "2026-12-22",
      "by": "MN-AGT-000001",
      "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 9,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 10,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 badge literals corrected to Gemini lock: Multiple proof routes x31, Independent machine replay (L4) x4",
      "changes": "Changed field(s): badgeLabels"
     }
    ],
@@ -20619,7 +21275,7 @@
     "MN-SRC-000128"
    ],
    "source_url": [
-    "http://faculty.etsu.edu/gardnerr/3120/Beamer-Dudley/Proofs-Dudley-17.pdf",
+    "https://faculty.etsu.edu/gardnerr/3120/Beamer-Dudley/Proofs-Dudley-17.pdf",
     "https://en.wikipedia.org/w/index.php?title=Fermat%27s_Last_Theorem&oldid=1346178883"
    ],
    "formalisation_status": "formalised_and_verified",
@@ -20682,6 +21338,13 @@
      "by": "MN-AGT-000001",
      "reason": "v42 admission: Established 64-87 (world 24), Lab RL-060..094 (Grokking 3.56-3.90); VerifyClassics v42 statements",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 6,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): source_url"
     }
    ],
    "levels": {
@@ -20804,7 +21467,7 @@
    "source_url": [
     "https://en.wikipedia.org/wiki/Taylor's_theorem",
     "https://kconrad.math.uconn.edu/blurbs/analysis/TaylorRemainder.pdf",
-    "http://arxiv.org/pdf/0801.1271v1"
+    "https://arxiv.org/pdf/0801.1271v1"
    ],
    "formalisation_status": "formalised_and_verified",
    "verification_status": "verified",
@@ -20866,6 +21529,13 @@
      "by": "MN-AGT-000001",
      "reason": "v42 admission: Established 64-87 (world 24), Lab RL-060..094 (Grokking 3.56-3.90); VerifyClassics v42 statements",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 6,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): source_url"
     }
    ],
    "levels": {
@@ -21166,7 +21836,7 @@
     "MN-SRC-000137"
    ],
    "source_url": [
-    "http://people.math.gatech.edu/~ghomi/LectureNotes/LectureNotes1U.pdf",
+    "https://people.math.gatech.edu/~ghomi/LectureNotes/LectureNotes1U.pdf",
     "https://web.math.princeton.edu/~js129/PDFs/teaching/analysis_1_fall_2014/Recitation_Week_9.pdf",
     "https://mathshistory.st-andrews.ac.uk/Biographies/Heine/"
    ],
@@ -21229,6 +21899,13 @@
      "by": "MN-AGT-000001",
      "reason": "v42 admission: Established 64-87 (world 24), Lab RL-060..094 (Grokking 3.56-3.90); VerifyClassics v42 statements",
      "changes": "Changed field(s): computational_checks"
+    },
+    {
+     "version": 6,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): source_url"
     }
    ],
    "levels": {
@@ -21572,7 +22249,7 @@
    ],
    "badgeLabels": [
     "AI-assisted formalisation",
-    "Independent proof route"
+    "Independent machine replay (L4)"
    ],
    "checkTag": "lean",
    "revision_history": [
@@ -21630,6 +22307,20 @@
      "date": "2026-12-22",
      "by": "MN-AGT-000001",
      "reason": "v43 polish: badge label honesty N8/N9/N11 (Gemini BUILD CLEARED disk only, branch N10A+N7 dropped)",
+     "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 9,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): badgeLabels"
+    },
+    {
+     "version": 10,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 badge literals corrected to Gemini lock: Multiple proof routes x31, Independent machine replay (L4) x4",
      "changes": "Changed field(s): badgeLabels"
     }
    ],
@@ -22104,7 +22795,7 @@
    ],
    "source_url": [
     "https://en.wikipedia.org/wiki/Cayley%E2%80%93Hamilton_theorem",
-    "http://lancaster.ac.uk/~prendivs/accessible/math220/MATH220-Complete-Notes-2017.tex/Ch6.S1.html"
+    "https://lancaster.ac.uk/~prendivs/accessible/math220/MATH220-Complete-Notes-2017.tex/Ch6.S1.html"
    ],
    "formalisation_status": "formalised_and_verified",
    "verification_status": "verified",
@@ -22152,6 +22843,13 @@
      "by": "MN-AGT-000001",
      "reason": "v42 admission: Established 64-87 (world 24), Lab RL-060..094 (Grokking 3.56-3.90); VerifyClassics v42 statements",
      "changes": "Changed field(s): computational_checks, dependents"
+    },
+    {
+     "version": 4,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): source_url"
     }
    ],
    "levels": {
@@ -24954,7 +25652,7 @@
    ],
    "source_url": [
     "https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ArithmeticFunction/Moebius.html#ArithmeticFunction.sum_eq_iff_sum_mul_moebius_eq",
-    "http://en.wikipedia.org/wiki/Möbius_inversion_formula"
+    "https://en.wikipedia.org/wiki/Möbius_inversion_formula"
    ],
    "formalisation_status": "formalised_and_verified",
    "verification_status": "verified",
@@ -24986,6 +25684,13 @@
      "by": "MN-AGT-000001",
      "reason": "v42 admission: Established 64-87 (world 24), Lab RL-060..094 (Grokking 3.56-3.90)",
      "changes": "Created."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): source_url"
     }
    ],
    "levels": {
@@ -26296,7 +27001,7 @@
    ],
    "source_url": [
     "https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/Integral/Bochner/Basic.html#MeasureTheory.mul_meas_ge_le_integral_of_nonneg",
-    "http://en.wikipedia.org/wiki/Markov%27s_inequality"
+    "https://en.wikipedia.org/wiki/Markov%27s_inequality"
    ],
    "formalisation_status": "formalised_and_verified",
    "verification_status": "verified",
@@ -26325,6 +27030,13 @@
      "by": "MN-AGT-000001",
      "reason": "v42 admission: Established 64-87 (world 24), Lab RL-060..094 (Grokking 3.56-3.90)",
      "changes": "Created."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): source_url"
     }
    ],
    "levels": {
@@ -27814,7 +28526,7 @@
     "MN-SRC-000001"
    ],
    "source_url": [
-    "http://aleph0.clarku.edu/~djoyce/java/elements/bookIX/propIX20.html"
+    "https://aleph0.clarku.edu/~djoyce/java/elements/bookIX/propIX20.html"
    ],
    "formalisation": "MN-FML-000001",
    "verification_status": "verified",
@@ -27923,6 +28635,13 @@
      "by": "MN-AGT-000001",
      "reason": "Initial entry in the relational model (Step 1).",
      "changes": "Created."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): source_url"
     }
    ]
   },
@@ -28296,7 +29015,7 @@
     "MN-SRC-000005"
    ],
    "source_url": [
-    "http://fmwww.bc.edu/gross/MT007/NumSqrt2.html"
+    "https://fmwww.bc.edu/gross/MT007/NumSqrt2.html"
    ],
    "formalisation": "MN-FML-000002",
    "verification_status": "verified",
@@ -28405,6 +29124,13 @@
      "by": "MN-AGT-000001",
      "reason": "Initial entry in the relational model (Step 1).",
      "changes": "Created."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): source_url"
     }
    ]
   },
@@ -28425,7 +29151,7 @@
     "MN-SRC-000005"
    ],
    "source_url": [
-    "http://fmwww.bc.edu/gross/MT007/NumSqrt2.html"
+    "https://fmwww.bc.edu/gross/MT007/NumSqrt2.html"
    ],
    "formalisation": null,
    "verification_status": "not_attempted",
@@ -28530,6 +29256,13 @@
      "by": "MN-AGT-000001",
      "reason": "Cycle 13: admit FTA (MN-THM-000005) as theorem #5 and mint MN-VRF-000007 from the pipeline PASS run run-20261206T003638496123Z.json (23 checks, 0 failures) — closes the unmodelled unique-factorisation dependency of MN-PRF-000006 (theorem-to-theorem edge sqrt2 -> fta). Single regeneration: the two-phase staging is folded into one anchored step so the anchor's prev_* fields pin the Cycle 12 base.",
      "changes": "Changed field(s): ancestry_logical"
+    },
+    {
+     "version": 3,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): source_url"
     }
    ]
   },
@@ -29433,7 +30166,7 @@
     "MN-SRC-000017"
    ],
    "source_url": [
-    "http://aleph0.clarku.edu/~djoyce/elements/bookVII/propVII30.html"
+    "https://aleph0.clarku.edu/~djoyce/elements/bookVII/propVII30.html"
    ],
    "formalisation": "MN-FML-000007",
    "verification_status": "verified",
@@ -29545,6 +30278,13 @@
      "by": "MN-AGT-000001",
      "reason": "Cycle 14: admitted with Euclid's Lemma (MN-THM-000006) — Euclid VII.30, the main proof.",
      "changes": "Created."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): source_url"
     }
    ]
   },
@@ -29844,7 +30584,7 @@
     "MN-SRC-000027"
    ],
    "source_url": [
-    "http://aleph0.clarku.edu/~djoyce/elements/bookI/propI32.html"
+    "https://aleph0.clarku.edu/~djoyce/elements/bookI/propI32.html"
    ],
    "formalisation": "MN-FML-000010",
    "verification_status": "verified",
@@ -29945,6 +30685,13 @@
      "by": "MN-AGT-000001",
      "reason": "Cycle 17: admitted with the Sum of Angles of a Triangle (MN-THM-000009) — parallel-line proof, the main proof.",
      "changes": "Created."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): source_url"
     }
    ]
   },
@@ -37535,7 +38282,7 @@
     "MN-SRC-000128"
    ],
    "source_url": [
-    "http://faculty.etsu.edu/gardnerr/3120/Beamer-Dudley/Proofs-Dudley-17.pdf",
+    "https://faculty.etsu.edu/gardnerr/3120/Beamer-Dudley/Proofs-Dudley-17.pdf",
     "https://en.wikipedia.org/w/index.php?title=Fermat%27s_Last_Theorem&oldid=1346178883"
    ],
    "formalisation": "MN-FML-000062",
@@ -37623,6 +38370,13 @@
      "by": "MN-AGT-000001",
      "reason": "v33 (Gemini GO with corrections): Lab RL-040..045 + RL-038 fix; Established ranks 4-11 (42 -> 50)",
      "changes": "Created."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): source_url"
     }
    ]
   },
@@ -37653,7 +38407,7 @@
    "source_url": [
     "https://en.wikipedia.org/wiki/Taylor's_theorem",
     "https://kconrad.math.uconn.edu/blurbs/analysis/TaylorRemainder.pdf",
-    "http://arxiv.org/pdf/0801.1271v1"
+    "https://arxiv.org/pdf/0801.1271v1"
    ],
    "formalisation": "MN-FML-000063",
    "verification_status": "verified",
@@ -37734,6 +38488,13 @@
      "by": "MN-AGT-000001",
      "reason": "v33 (Gemini GO with corrections): Lab RL-040..045 + RL-038 fix; Established ranks 4-11 (42 -> 50)",
      "changes": "Created."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): source_url"
     }
    ]
   },
@@ -37883,7 +38644,7 @@
     "MN-SRC-000137"
    ],
    "source_url": [
-    "http://people.math.gatech.edu/~ghomi/LectureNotes/LectureNotes1U.pdf",
+    "https://people.math.gatech.edu/~ghomi/LectureNotes/LectureNotes1U.pdf",
     "https://web.math.princeton.edu/~js129/PDFs/teaching/analysis_1_fall_2014/Recitation_Week_9.pdf",
     "https://mathshistory.st-andrews.ac.uk/Biographies/Heine/"
    ],
@@ -37960,6 +38721,13 @@
      "by": "MN-AGT-000001",
      "reason": "v33 (Gemini GO with corrections): Lab RL-040..045 + RL-038 fix; Established ranks 4-11 (42 -> 50)",
      "changes": "Created."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): source_url"
     }
    ]
   },
@@ -38483,7 +39251,7 @@
    ],
    "source_url": [
     "https://en.wikipedia.org/wiki/Cayley%E2%80%93Hamilton_theorem",
-    "http://lancaster.ac.uk/~prendivs/accessible/math220/MATH220-Complete-Notes-2017.tex/Ch6.S1.html"
+    "https://lancaster.ac.uk/~prendivs/accessible/math220/MATH220-Complete-Notes-2017.tex/Ch6.S1.html"
    ],
    "formalisation": "MN-FML-000075",
    "verification_status": "verified",
@@ -38568,6 +39336,13 @@
      "by": "MN-AGT-000001",
      "reason": "Batch C admission (Gemini APPROVE corrections 1-4): Established 52-57, Lab 45 unchanged",
      "changes": "Created."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): source_url"
     }
    ]
   },
@@ -40247,7 +41022,7 @@
    ],
    "source_url": [
     "https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ArithmeticFunction/Moebius.html#ArithmeticFunction.sum_eq_iff_sum_mul_moebius_eq",
-    "http://en.wikipedia.org/wiki/Möbius_inversion_formula"
+    "https://en.wikipedia.org/wiki/Möbius_inversion_formula"
    ],
    "formalisation": "MN-FML-000092",
    "verification_status": "verified",
@@ -40328,6 +41103,13 @@
      "by": "MN-AGT-000001",
      "reason": "v42 admission: Established 64-87 (world 24), Lab RL-060..094 (Grokking 3.56-3.90)",
      "changes": "Created."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): source_url"
     }
    ]
   },
@@ -41076,7 +41858,7 @@
    ],
    "source_url": [
     "https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/Integral/Bochner/Basic.html#MeasureTheory.mul_meas_ge_le_integral_of_nonneg",
-    "http://en.wikipedia.org/wiki/Markov%27s_inequality"
+    "https://en.wikipedia.org/wiki/Markov%27s_inequality"
    ],
    "formalisation": "MN-FML-000100",
    "verification_status": "verified",
@@ -41151,6 +41933,13 @@
      "by": "MN-AGT-000001",
      "reason": "v42 admission: Established 64-87 (world 24), Lab RL-060..094 (Grokking 3.56-3.90)",
      "changes": "Created."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): source_url"
     }
    ]
   },
@@ -43678,7 +44467,7 @@
     "source_urls": [
      "https://arxiv.org/pdf/2609.33842v1",
      "https://arxiv.org/pdf/2610.08329",
-     "http://zenodo.org/records/23288534"
+     "https://zenodo.org/records/23288534"
     ],
     "criteria": [
      "1. Statement correct: Mathlib proof_wanted SimplyConnectedSpace.nonempty_homeomorph_sphere_three (Wanted/…:32) + smooth (:37) grepped at fc4f59e; Qin endpoints applied directly to the Mathlib statements with no additional hypotheses; FrenzyMath comparator targets written using only Mathlib; Bhattacharjee statement audit vs Comparator challenge.",
@@ -43731,6 +44520,13 @@
      "by": "MN-AGT-000001",
      "reason": "Cycle 23: Poincaré conjecture (3D) admission (WS-J dossier, community-certified formal proofs, Sept–Oct 2026).",
      "changes": "Created."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-24",
+     "by": "MN-AGT-000001",
+     "reason": "MATHNET v44 disk-only: Tier0 badge A-split, RH safe line/status note/as-of, Poincare tool provenance, https source upgrades",
+     "changes": "Changed field(s): certification"
     }
    ]
   },
@@ -55880,260 +56676,260 @@
  "revision_chain": [
   {
    "record_id": "MN-THM-000001",
-   "version": 14,
+   "version": 16,
    "prev_revision_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-   "record_sha256": "625b1c14c0f44cb4f9766ebbf00e5559abb7c9cf69df4b29cd55c49f5ebf6a96"
+   "record_sha256": "2740cc7b7206588954c3904e9f5a3460eb983451b7c807fb8c0d7e4afdd97e91"
   },
   {
    "record_id": "MN-THM-000002",
-   "version": 18,
-   "prev_revision_sha256": "625b1c14c0f44cb4f9766ebbf00e5559abb7c9cf69df4b29cd55c49f5ebf6a96",
-   "record_sha256": "3ccd64fad38d7d9a233a0b701ca5be1c8475b288cb1cf957bc2263fbcd650e5f"
+   "version": 20,
+   "prev_revision_sha256": "2740cc7b7206588954c3904e9f5a3460eb983451b7c807fb8c0d7e4afdd97e91",
+   "record_sha256": "2a601a825152a6e6c65b17d7800da376a3f4a9b234c79848ba6c0cc86a9ed653"
   },
   {
    "record_id": "MN-THM-000003",
-   "version": 15,
-   "prev_revision_sha256": "3ccd64fad38d7d9a233a0b701ca5be1c8475b288cb1cf957bc2263fbcd650e5f",
-   "record_sha256": "592001f792d30f520c668a66630dc503be2d0b525ec0280fde492844b853a7c8"
+   "version": 17,
+   "prev_revision_sha256": "2a601a825152a6e6c65b17d7800da376a3f4a9b234c79848ba6c0cc86a9ed653",
+   "record_sha256": "76e5940defe85fb150f0598ce153c7e7906f5d206f7f89c279eaf0627a6e2ce5"
   },
   {
    "record_id": "MN-THM-000004",
-   "version": 16,
-   "prev_revision_sha256": "592001f792d30f520c668a66630dc503be2d0b525ec0280fde492844b853a7c8",
-   "record_sha256": "14f73e9277edb333aaf04e27ce94bac3767f6267f848e05d24176cd75a56b729"
+   "version": 18,
+   "prev_revision_sha256": "76e5940defe85fb150f0598ce153c7e7906f5d206f7f89c279eaf0627a6e2ce5",
+   "record_sha256": "a96d99c4fc6c4121828b201375c531569fd171e8f9a702328edbc3658202cf28"
   },
   {
    "record_id": "MN-THM-000005",
-   "version": 16,
-   "prev_revision_sha256": "14f73e9277edb333aaf04e27ce94bac3767f6267f848e05d24176cd75a56b729",
-   "record_sha256": "a21a5a965be7ceacc2de23d12034396a776ddcee86b00804ab65481b37e24d2d"
+   "version": 17,
+   "prev_revision_sha256": "a96d99c4fc6c4121828b201375c531569fd171e8f9a702328edbc3658202cf28",
+   "record_sha256": "982dc168ae781bebcb6bf5a66e887baf5ebaebc28cdaa647ce7b1ac13ae98f5b"
   },
   {
    "record_id": "MN-THM-000006",
-   "version": 16,
-   "prev_revision_sha256": "a21a5a965be7ceacc2de23d12034396a776ddcee86b00804ab65481b37e24d2d",
-   "record_sha256": "ae65f5fee01a96d96b5d660765a61cfa1f1dc959ed3e74344c284f530f939bf0"
+   "version": 17,
+   "prev_revision_sha256": "982dc168ae781bebcb6bf5a66e887baf5ebaebc28cdaa647ce7b1ac13ae98f5b",
+   "record_sha256": "e8f84c7a2cf1da435cd8b68f44d6dfcae7eb1e324d7189fc7c524814656c0163"
   },
   {
    "record_id": "MN-THM-000007",
-   "version": 14,
-   "prev_revision_sha256": "ae65f5fee01a96d96b5d660765a61cfa1f1dc959ed3e74344c284f530f939bf0",
-   "record_sha256": "dc3c5f7b0ff036ce697fdfe339495c6adb74eb711a12aafc460fd423ab52fb5b"
+   "version": 15,
+   "prev_revision_sha256": "e8f84c7a2cf1da435cd8b68f44d6dfcae7eb1e324d7189fc7c524814656c0163",
+   "record_sha256": "977e57cec81017ab05feff5e27210637a693c3c223833a64e150233a534c1773"
   },
   {
    "record_id": "MN-THM-000008",
-   "version": 15,
-   "prev_revision_sha256": "dc3c5f7b0ff036ce697fdfe339495c6adb74eb711a12aafc460fd423ab52fb5b",
-   "record_sha256": "4f82cf6cc1475213b15b7a03f265a494d539f7a19fa838f2364de86f54f14ce3"
+   "version": 16,
+   "prev_revision_sha256": "977e57cec81017ab05feff5e27210637a693c3c223833a64e150233a534c1773",
+   "record_sha256": "72b7d47cd28c057b9c87db0adb3bdd665e8ebc9a0d1064598c89d23bc0be3f7f"
   },
   {
    "record_id": "MN-THM-000009",
-   "version": 14,
-   "prev_revision_sha256": "4f82cf6cc1475213b15b7a03f265a494d539f7a19fa838f2364de86f54f14ce3",
-   "record_sha256": "05aa7dd3b074a01c2755efa24bb7f603676d48dff233af7865a645a68a2247eb"
+   "version": 15,
+   "prev_revision_sha256": "72b7d47cd28c057b9c87db0adb3bdd665e8ebc9a0d1064598c89d23bc0be3f7f",
+   "record_sha256": "0cb53ce36f16e92e807f3ddc730849664ba641b0bcc76187083639534e383c2a"
   },
   {
    "record_id": "MN-THM-000010",
-   "version": 15,
-   "prev_revision_sha256": "05aa7dd3b074a01c2755efa24bb7f603676d48dff233af7865a645a68a2247eb",
-   "record_sha256": "a9d2ba74e5cdad1e5d568eeea39b77b3c0eb51764b2d6ee44250624482b76b2b"
+   "version": 16,
+   "prev_revision_sha256": "0cb53ce36f16e92e807f3ddc730849664ba641b0bcc76187083639534e383c2a",
+   "record_sha256": "4dca008bb54b415d67ea0e2ab1ffc6c3e572a9238ee121ef89b0e03b6e05323d"
   },
   {
    "record_id": "MN-THM-000011",
-   "version": 15,
-   "prev_revision_sha256": "a9d2ba74e5cdad1e5d568eeea39b77b3c0eb51764b2d6ee44250624482b76b2b",
-   "record_sha256": "7177a95be169fa2f5b62dc92748ec8cfebddb70564590e058eb36e41026a059a"
+   "version": 16,
+   "prev_revision_sha256": "4dca008bb54b415d67ea0e2ab1ffc6c3e572a9238ee121ef89b0e03b6e05323d",
+   "record_sha256": "0ef39558153e832163e3caee6e043ffc0c3b6fa747745821f002fbd9258050cf"
   },
   {
    "record_id": "MN-THM-000012",
-   "version": 15,
-   "prev_revision_sha256": "7177a95be169fa2f5b62dc92748ec8cfebddb70564590e058eb36e41026a059a",
-   "record_sha256": "e05a3191ba738b211ae6c38b44419811b75ffcde4d2f8a15fbc3cc31e9d3af33"
+   "version": 17,
+   "prev_revision_sha256": "0ef39558153e832163e3caee6e043ffc0c3b6fa747745821f002fbd9258050cf",
+   "record_sha256": "295d8cafa02f02ab11d78ac990fa06796a3e6b7e9a1f6687326ce3f6a4a22971"
   },
   {
    "record_id": "MN-THM-000013",
-   "version": 14,
-   "prev_revision_sha256": "e05a3191ba738b211ae6c38b44419811b75ffcde4d2f8a15fbc3cc31e9d3af33",
-   "record_sha256": "c5a9ed5e6c483a01a5324b0887edfad6c658b68c0ff51fcbb7306aa46413b8a1"
+   "version": 15,
+   "prev_revision_sha256": "295d8cafa02f02ab11d78ac990fa06796a3e6b7e9a1f6687326ce3f6a4a22971",
+   "record_sha256": "dd99d87182c8e1634951c1ff5c3121c957c325f897fb1ca0191937aed19ac2e7"
   },
   {
    "record_id": "MN-THM-000014",
-   "version": 13,
-   "prev_revision_sha256": "c5a9ed5e6c483a01a5324b0887edfad6c658b68c0ff51fcbb7306aa46413b8a1",
-   "record_sha256": "9a1285146180eab700666e49986d265e0836077f2644398680641d60f153c34e"
+   "version": 15,
+   "prev_revision_sha256": "dd99d87182c8e1634951c1ff5c3121c957c325f897fb1ca0191937aed19ac2e7",
+   "record_sha256": "c3b0d8ebf77a0436bb51d1c99275fec154ba0b215fbf71ed6d82593fd9840699"
   },
   {
    "record_id": "MN-THM-000015",
-   "version": 13,
-   "prev_revision_sha256": "9a1285146180eab700666e49986d265e0836077f2644398680641d60f153c34e",
-   "record_sha256": "8c183aa1066835c8ba927a79f4ac0a740b5bb34ca1577eab4d4ee63cad5268df"
+   "version": 15,
+   "prev_revision_sha256": "c3b0d8ebf77a0436bb51d1c99275fec154ba0b215fbf71ed6d82593fd9840699",
+   "record_sha256": "17c06d60ef251be2e067989d08d74a566ee00aabe662dc4d3a1e3530bbc1374b"
   },
   {
    "record_id": "MN-THM-000016",
-   "version": 13,
-   "prev_revision_sha256": "8c183aa1066835c8ba927a79f4ac0a740b5bb34ca1577eab4d4ee63cad5268df",
-   "record_sha256": "944251663cf188ec8975c29143c92f4c21f0a863df8fefe07ec13d957ede375b"
+   "version": 15,
+   "prev_revision_sha256": "17c06d60ef251be2e067989d08d74a566ee00aabe662dc4d3a1e3530bbc1374b",
+   "record_sha256": "1417d533e6ff2e431d470165f9658fda8c6a02e08aa691688df4f677c149612a"
   },
   {
    "record_id": "MN-THM-000017",
-   "version": 13,
-   "prev_revision_sha256": "944251663cf188ec8975c29143c92f4c21f0a863df8fefe07ec13d957ede375b",
-   "record_sha256": "e7fb0b969e4e5d3f4f6389bd25c75e3670e6c0c70a5157301225d6eeb46f9e4c"
+   "version": 15,
+   "prev_revision_sha256": "1417d533e6ff2e431d470165f9658fda8c6a02e08aa691688df4f677c149612a",
+   "record_sha256": "a08e90c60f3db3efe02455f6e4b54e6a831e0bba6ec3db2c253f344c13cbdca7"
   },
   {
    "record_id": "MN-THM-000018",
-   "version": 12,
-   "prev_revision_sha256": "e7fb0b969e4e5d3f4f6389bd25c75e3670e6c0c70a5157301225d6eeb46f9e4c",
-   "record_sha256": "0c08da2b84818b528baef720eb440846904266f22b4e50e3695f74fc7b961e51"
+   "version": 14,
+   "prev_revision_sha256": "a08e90c60f3db3efe02455f6e4b54e6a831e0bba6ec3db2c253f344c13cbdca7",
+   "record_sha256": "ff9cae76037e43f05c8ffa2994804b56913a0f087cdf81a97df366fde7237a8a"
   },
   {
    "record_id": "MN-THM-000019",
-   "version": 12,
-   "prev_revision_sha256": "0c08da2b84818b528baef720eb440846904266f22b4e50e3695f74fc7b961e51",
-   "record_sha256": "83e8e9ee061846662c8fb81361af2866dc65a440398a3e461303a68ceb7cc172"
+   "version": 14,
+   "prev_revision_sha256": "ff9cae76037e43f05c8ffa2994804b56913a0f087cdf81a97df366fde7237a8a",
+   "record_sha256": "9db433522188580f023fe184dc3369a7d26410f3afb579bfe73b4788ccff433f"
   },
   {
    "record_id": "MN-THM-000020",
-   "version": 12,
-   "prev_revision_sha256": "83e8e9ee061846662c8fb81361af2866dc65a440398a3e461303a68ceb7cc172",
-   "record_sha256": "1011c2dda33440c22899030cd76c9243bdc855d443e35f0b18ce13bcae3ff83e"
+   "version": 14,
+   "prev_revision_sha256": "9db433522188580f023fe184dc3369a7d26410f3afb579bfe73b4788ccff433f",
+   "record_sha256": "559d93c71ac527e268a103726c37962fb87031f2c9a6dbfe229379540651e1db"
   },
   {
    "record_id": "MN-THM-000021",
-   "version": 12,
-   "prev_revision_sha256": "1011c2dda33440c22899030cd76c9243bdc855d443e35f0b18ce13bcae3ff83e",
-   "record_sha256": "bb43e3145ae0a9d26d5f632a6dc7aa11cbdfe5dbd65f297db30f1ed5a9526a16"
+   "version": 14,
+   "prev_revision_sha256": "559d93c71ac527e268a103726c37962fb87031f2c9a6dbfe229379540651e1db",
+   "record_sha256": "32e7c63a853a8439a3c0a43c3056f879ff64587778b14e6faae6587d3580b5ea"
   },
   {
    "record_id": "MN-THM-000022",
-   "version": 12,
-   "prev_revision_sha256": "bb43e3145ae0a9d26d5f632a6dc7aa11cbdfe5dbd65f297db30f1ed5a9526a16",
-   "record_sha256": "eeb096f88300f623f454bdbd51ed2bb3206b9a04b316d174e4965925c3c653aa"
+   "version": 14,
+   "prev_revision_sha256": "32e7c63a853a8439a3c0a43c3056f879ff64587778b14e6faae6587d3580b5ea",
+   "record_sha256": "a330890f2d3a579bef94f0c36c9b4025bf41216819f38c75677045f87342757b"
   },
   {
    "record_id": "MN-THM-000023",
-   "version": 11,
-   "prev_revision_sha256": "eeb096f88300f623f454bdbd51ed2bb3206b9a04b316d174e4965925c3c653aa",
-   "record_sha256": "98a33c246c746035265dcf005f16f6af75b6bcc1234a74dbcc2d641210da65bf"
+   "version": 13,
+   "prev_revision_sha256": "a330890f2d3a579bef94f0c36c9b4025bf41216819f38c75677045f87342757b",
+   "record_sha256": "c511d9bc69aaa26698c6bfd3ef0e218fb5b6a0eaf9e1e288e7156fcfa615d292"
   },
   {
    "record_id": "MN-THM-000024",
-   "version": 12,
-   "prev_revision_sha256": "98a33c246c746035265dcf005f16f6af75b6bcc1234a74dbcc2d641210da65bf",
-   "record_sha256": "c5ea5b5ddebdf4855e0b57132e8e907e621d8aa7955fa882c19d55d11d7bfcb5"
+   "version": 14,
+   "prev_revision_sha256": "c511d9bc69aaa26698c6bfd3ef0e218fb5b6a0eaf9e1e288e7156fcfa615d292",
+   "record_sha256": "1fc0a28655d7e07c3092d7a9c355ed6da9812b73c14b3011d1399993894ff50e"
   },
   {
    "record_id": "MN-THM-000025",
-   "version": 11,
-   "prev_revision_sha256": "c5ea5b5ddebdf4855e0b57132e8e907e621d8aa7955fa882c19d55d11d7bfcb5",
-   "record_sha256": "c28cd27633d68d1971bd3a43fcf15969442ad5a3e2fc3f95b026665ee7769455"
+   "version": 13,
+   "prev_revision_sha256": "1fc0a28655d7e07c3092d7a9c355ed6da9812b73c14b3011d1399993894ff50e",
+   "record_sha256": "8cd740bf9cde4a339b5a8714274eb4faa33360280c255078afa85b778fa0b619"
   },
   {
    "record_id": "MN-THM-000026",
-   "version": 11,
-   "prev_revision_sha256": "c28cd27633d68d1971bd3a43fcf15969442ad5a3e2fc3f95b026665ee7769455",
-   "record_sha256": "b4b3bf5550bcfec17229b0fbc0742c8477b11a05210ad3a5d2ce7fb991dda0dc"
+   "version": 13,
+   "prev_revision_sha256": "8cd740bf9cde4a339b5a8714274eb4faa33360280c255078afa85b778fa0b619",
+   "record_sha256": "8a9ae82c029e63193fab94edc984750fc33a2bb4f4dca0d70309448e524145c5"
   },
   {
    "record_id": "MN-THM-000027",
-   "version": 10,
-   "prev_revision_sha256": "b4b3bf5550bcfec17229b0fbc0742c8477b11a05210ad3a5d2ce7fb991dda0dc",
-   "record_sha256": "1a1cb588e9023717740b0da9cc2b4b91725d48a79cc9ac47b8a572f40596134b"
+   "version": 12,
+   "prev_revision_sha256": "8a9ae82c029e63193fab94edc984750fc33a2bb4f4dca0d70309448e524145c5",
+   "record_sha256": "da64a17ce48cf977eac16e538658d219cbfdd01cf60f6cadbbc85e4d7e180158"
   },
   {
    "record_id": "MN-THM-000028",
-   "version": 11,
-   "prev_revision_sha256": "1a1cb588e9023717740b0da9cc2b4b91725d48a79cc9ac47b8a572f40596134b",
-   "record_sha256": "1569e5897606b9965b4fe87df00d0b6637e3fd908a6c818ae149d04864f95adb"
+   "version": 13,
+   "prev_revision_sha256": "da64a17ce48cf977eac16e538658d219cbfdd01cf60f6cadbbc85e4d7e180158",
+   "record_sha256": "b744c3dd9b46d75262149ff9cc1b3b83ef58ac11a5e3a3886f088bbee56cfa2f"
   },
   {
    "record_id": "MN-THM-000029",
-   "version": 11,
-   "prev_revision_sha256": "1569e5897606b9965b4fe87df00d0b6637e3fd908a6c818ae149d04864f95adb",
-   "record_sha256": "99aa004a63403add559405756b1003981fa47a21d6504b651dc529b70953da64"
+   "version": 13,
+   "prev_revision_sha256": "b744c3dd9b46d75262149ff9cc1b3b83ef58ac11a5e3a3886f088bbee56cfa2f",
+   "record_sha256": "34b4a2c3618687528039c8a27c7dc0d95886d1957e01733618af735fad7cc905"
   },
   {
    "record_id": "MN-THM-000030",
-   "version": 11,
-   "prev_revision_sha256": "99aa004a63403add559405756b1003981fa47a21d6504b651dc529b70953da64",
-   "record_sha256": "65b1983976ffe7e015f2a0137d3a0a30a249bcf879d1ff82238460e8c5f6a4c0"
+   "version": 13,
+   "prev_revision_sha256": "34b4a2c3618687528039c8a27c7dc0d95886d1957e01733618af735fad7cc905",
+   "record_sha256": "51d51f7dedb60a7a9b7c2a8a5135a0f3b3195cb8a3f778f648b91aaa264b3cdd"
   },
   {
    "record_id": "MN-THM-000031",
-   "version": 10,
-   "prev_revision_sha256": "65b1983976ffe7e015f2a0137d3a0a30a249bcf879d1ff82238460e8c5f6a4c0",
-   "record_sha256": "8ed6455afbda74c3bb1f44563f23be219665ee990c6d450cfc036cd57a0f0389"
+   "version": 12,
+   "prev_revision_sha256": "51d51f7dedb60a7a9b7c2a8a5135a0f3b3195cb8a3f778f648b91aaa264b3cdd",
+   "record_sha256": "8f09f5076c728850910f2378a8c0721f83fb9e707d410f16ae9925052ef6b641"
   },
   {
    "record_id": "MN-THM-000032",
-   "version": 15,
-   "prev_revision_sha256": "8ed6455afbda74c3bb1f44563f23be219665ee990c6d450cfc036cd57a0f0389",
-   "record_sha256": "fdd07d87382d472ad2fe70d03897b9761fbec4db3c1d09781012262d8bb289dc"
+   "version": 17,
+   "prev_revision_sha256": "8f09f5076c728850910f2378a8c0721f83fb9e707d410f16ae9925052ef6b641",
+   "record_sha256": "18ccc9f5123e73d7adc3b8c7ae7ad0b5fab2a73cb9fc7de8ad1346d8d37f5159"
   },
   {
    "record_id": "MN-THM-000033",
-   "version": 10,
-   "prev_revision_sha256": "fdd07d87382d472ad2fe70d03897b9761fbec4db3c1d09781012262d8bb289dc",
-   "record_sha256": "711b72d05a5a9091360a08e3695ddf76237d660112a6f5e02713dbf8be763a94"
+   "version": 12,
+   "prev_revision_sha256": "18ccc9f5123e73d7adc3b8c7ae7ad0b5fab2a73cb9fc7de8ad1346d8d37f5159",
+   "record_sha256": "df79146984a7304c702e2754317cc34b1c81f92c79f7bfd486bd07d2c0f27bc9"
   },
   {
    "record_id": "MN-THM-000034",
-   "version": 10,
-   "prev_revision_sha256": "711b72d05a5a9091360a08e3695ddf76237d660112a6f5e02713dbf8be763a94",
-   "record_sha256": "79554c83bf2871e3002160c33399a653c75e556bc01710541f33de851a523f5e"
+   "version": 12,
+   "prev_revision_sha256": "df79146984a7304c702e2754317cc34b1c81f92c79f7bfd486bd07d2c0f27bc9",
+   "record_sha256": "08e3c5cb9648cfc14ce22c84d42f8886a60bcbabacf7cef94313940e80ae19e5"
   },
   {
    "record_id": "MN-THM-000035",
-   "version": 9,
-   "prev_revision_sha256": "79554c83bf2871e3002160c33399a653c75e556bc01710541f33de851a523f5e",
-   "record_sha256": "e9ced24126a4b5c75d579611e3b373bd6a92c2deb6d002822a70add5f686cba4"
+   "version": 11,
+   "prev_revision_sha256": "08e3c5cb9648cfc14ce22c84d42f8886a60bcbabacf7cef94313940e80ae19e5",
+   "record_sha256": "47919a004ea62edce2cb4f95cf3a516543eae2ad63a5dcb683d731b1d926efdc"
   },
   {
    "record_id": "MN-THM-000036",
-   "version": 9,
-   "prev_revision_sha256": "e9ced24126a4b5c75d579611e3b373bd6a92c2deb6d002822a70add5f686cba4",
-   "record_sha256": "67382c7793d21e373e9666f32c7152c8df377e231ed29b875d22413df07b80cd"
+   "version": 11,
+   "prev_revision_sha256": "47919a004ea62edce2cb4f95cf3a516543eae2ad63a5dcb683d731b1d926efdc",
+   "record_sha256": "7bae6b39e376af5f04fa4db890757ec3a20b4da22828d74aa9257ff459feb613"
   },
   {
    "record_id": "MN-THM-000037",
-   "version": 9,
-   "prev_revision_sha256": "67382c7793d21e373e9666f32c7152c8df377e231ed29b875d22413df07b80cd",
-   "record_sha256": "c326243cc51a9eb778f7f1b3b2fa1cbd2f318d76e47ed5248180eddd5705c07e"
+   "version": 11,
+   "prev_revision_sha256": "7bae6b39e376af5f04fa4db890757ec3a20b4da22828d74aa9257ff459feb613",
+   "record_sha256": "7ec47c7341257478ef316a1789ad009459c85be6480b467f7acc86e148ff58b5"
   },
   {
    "record_id": "MN-THM-000038",
-   "version": 9,
-   "prev_revision_sha256": "c326243cc51a9eb778f7f1b3b2fa1cbd2f318d76e47ed5248180eddd5705c07e",
-   "record_sha256": "74e3da64a4db2f074ccc18bde2ddb85ea24ac61600fda591ccf9ef4d8c97bd7b"
+   "version": 11,
+   "prev_revision_sha256": "7ec47c7341257478ef316a1789ad009459c85be6480b467f7acc86e148ff58b5",
+   "record_sha256": "1965762223b7d17bdc148b4af8ee94de8d1fc61ba75d065b35fa9adf6b23f78a"
   },
   {
    "record_id": "MN-THM-000039",
-   "version": 9,
-   "prev_revision_sha256": "74e3da64a4db2f074ccc18bde2ddb85ea24ac61600fda591ccf9ef4d8c97bd7b",
-   "record_sha256": "d343458c1e3cd4ec694e1238cebf5ad8b96152ae9de1e744129757a303077615"
+   "version": 11,
+   "prev_revision_sha256": "1965762223b7d17bdc148b4af8ee94de8d1fc61ba75d065b35fa9adf6b23f78a",
+   "record_sha256": "461e50f3aeab74ea36ac5e18ddcb6134949340035de7be825536a902fd8d9015"
   },
   {
    "record_id": "MN-THM-000040",
-   "version": 9,
-   "prev_revision_sha256": "d343458c1e3cd4ec694e1238cebf5ad8b96152ae9de1e744129757a303077615",
-   "record_sha256": "5cd2a20ce6d4f3763f0c6672017f6210dd4899b18a7f1d576b46a110c7d22517"
+   "version": 11,
+   "prev_revision_sha256": "461e50f3aeab74ea36ac5e18ddcb6134949340035de7be825536a902fd8d9015",
+   "record_sha256": "19042155e79c39404803fc0200bf78f765d23db5c376f132b5c4c102a8b27af7"
   },
   {
    "record_id": "MN-THM-000041",
-   "version": 8,
-   "prev_revision_sha256": "5cd2a20ce6d4f3763f0c6672017f6210dd4899b18a7f1d576b46a110c7d22517",
-   "record_sha256": "de1ce577077e359cd5ebda7ca34da0c6a96485a3cfe5e846a4bd046338cbf58b"
+   "version": 10,
+   "prev_revision_sha256": "19042155e79c39404803fc0200bf78f765d23db5c376f132b5c4c102a8b27af7",
+   "record_sha256": "05108cd82b149764481026c5cc9fb0785ea5ce80d98933a43ebd4efd81b505fa"
   },
   {
    "record_id": "MN-THM-000042",
-   "version": 8,
-   "prev_revision_sha256": "de1ce577077e359cd5ebda7ca34da0c6a96485a3cfe5e846a4bd046338cbf58b",
-   "record_sha256": "4aab45fb1e003d6c43b499c01b79cde7a1010afcdc5703074056b06cc313eadf"
+   "version": 10,
+   "prev_revision_sha256": "05108cd82b149764481026c5cc9fb0785ea5ce80d98933a43ebd4efd81b505fa",
+   "record_sha256": "9d458e8fe25debe2b1ae856492e482682fee25fdeec0eb0140f5029a1416845b"
   },
   {
    "record_id": "MN-THM-000043",
    "version": 5,
-   "prev_revision_sha256": "4aab45fb1e003d6c43b499c01b79cde7a1010afcdc5703074056b06cc313eadf",
+   "prev_revision_sha256": "9d458e8fe25debe2b1ae856492e482682fee25fdeec0eb0140f5029a1416845b",
    "record_sha256": "a57504b2567768a7fceb3685ca43adfe20bcea0ef307ff54297b0989d4a79b71"
   },
   {
@@ -56150,44 +56946,44 @@
   },
   {
    "record_id": "MN-THM-000046",
-   "version": 5,
+   "version": 6,
    "prev_revision_sha256": "95b9affabd1fa1f5a48e56d67074a470dc155a76f4def681a33d8b1a82d801b9",
-   "record_sha256": "5def351bc60f088de3ac8bf727c84af8a3aca2c09091aea5bdd71da92ae734ae"
+   "record_sha256": "d244a78db3a04fa47f96bed4c040a5370ef4741293efcceb2eb5466896627dfd"
   },
   {
    "record_id": "MN-THM-000047",
-   "version": 5,
-   "prev_revision_sha256": "5def351bc60f088de3ac8bf727c84af8a3aca2c09091aea5bdd71da92ae734ae",
-   "record_sha256": "a8b3c1f254138f1cd0cbc62fbd8c41bfcd48427124e1a88cc16cf04e17e8805a"
+   "version": 6,
+   "prev_revision_sha256": "d244a78db3a04fa47f96bed4c040a5370ef4741293efcceb2eb5466896627dfd",
+   "record_sha256": "1fcc7fa89ba0b839a419216b6615faeeb3fc7e996b1079ee16fe54103c49930b"
   },
   {
    "record_id": "MN-THM-000048",
    "version": 5,
-   "prev_revision_sha256": "a8b3c1f254138f1cd0cbc62fbd8c41bfcd48427124e1a88cc16cf04e17e8805a",
+   "prev_revision_sha256": "1fcc7fa89ba0b839a419216b6615faeeb3fc7e996b1079ee16fe54103c49930b",
    "record_sha256": "6553a1259abfb67c7b4d1bb40a4cd5a88f2280a7670553bf5d3c7eaa457e257a"
   },
   {
    "record_id": "MN-THM-000049",
-   "version": 5,
+   "version": 6,
    "prev_revision_sha256": "6553a1259abfb67c7b4d1bb40a4cd5a88f2280a7670553bf5d3c7eaa457e257a",
-   "record_sha256": "43bf3d884ee2f24480e5c7471cfde1ed17e15fafafa6148390741a3c91567377"
+   "record_sha256": "f4ea210a9d4fef91d502abd5a05b8dc3827b917f7b2f926c038a874cee9aca74"
   },
   {
    "record_id": "MN-THM-000050",
    "version": 5,
-   "prev_revision_sha256": "43bf3d884ee2f24480e5c7471cfde1ed17e15fafafa6148390741a3c91567377",
+   "prev_revision_sha256": "f4ea210a9d4fef91d502abd5a05b8dc3827b917f7b2f926c038a874cee9aca74",
    "record_sha256": "4e09474ccc5ac6b900890791b3073543133af9134dde895abde1a09b96cc12b0"
   },
   {
    "record_id": "MN-THM-000051",
-   "version": 8,
+   "version": 10,
    "prev_revision_sha256": "4e09474ccc5ac6b900890791b3073543133af9134dde895abde1a09b96cc12b0",
-   "record_sha256": "1ef6eac504f8138211165555c38e82771c4f5cad6cd3a568140fd9af9d9fb377"
+   "record_sha256": "4a4246ba2e1ffa5967b1d3890b840a18d61b4fb5a839e3da7af48f13aadbab3a"
   },
   {
    "record_id": "MN-THM-000052",
    "version": 3,
-   "prev_revision_sha256": "1ef6eac504f8138211165555c38e82771c4f5cad6cd3a568140fd9af9d9fb377",
+   "prev_revision_sha256": "4a4246ba2e1ffa5967b1d3890b840a18d61b4fb5a839e3da7af48f13aadbab3a",
    "record_sha256": "825071d35977176ba5a0512df4c5cf023fcf3b99634a6f27025a69774b43a77a"
   },
   {
@@ -56198,14 +56994,14 @@
   },
   {
    "record_id": "MN-THM-000054",
-   "version": 3,
+   "version": 4,
    "prev_revision_sha256": "359199df42aa186174b112b90948d7214b2efa689cd604a02d16f3b467c7ac3f",
-   "record_sha256": "6dafd6138f53b745241a54965a6144525e2a9212a5e68e28ab6a97435009208e"
+   "record_sha256": "6fb84fbcf78c80cc7fd2a0f058b5b567b59202b7f313c0138801e66d547cce72"
   },
   {
    "record_id": "MN-THM-000055",
    "version": 3,
-   "prev_revision_sha256": "6dafd6138f53b745241a54965a6144525e2a9212a5e68e28ab6a97435009208e",
+   "prev_revision_sha256": "6fb84fbcf78c80cc7fd2a0f058b5b567b59202b7f313c0138801e66d547cce72",
    "record_sha256": "be6ea0da4c2c6f91ab6b62c6bf4f91b5c80f636ff0f69b43b7b3f493c353c21f"
   },
   {
@@ -56300,14 +57096,14 @@
   },
   {
    "record_id": "MN-THM-000071",
-   "version": 1,
+   "version": 2,
    "prev_revision_sha256": "65ba4f4b5dbe406433dd095409d7c0495d3e2fb760e8757f66595a6a84acbabb",
-   "record_sha256": "593571cddcce63dc4e59946f915a03b85aad791a05bb86185620d1c0cd0a792a"
+   "record_sha256": "e11acc1f473acd9436d6336bf3aa9ea754142b9787644425fd6b8bd9c40791a2"
   },
   {
    "record_id": "MN-THM-000072",
    "version": 1,
-   "prev_revision_sha256": "593571cddcce63dc4e59946f915a03b85aad791a05bb86185620d1c0cd0a792a",
+   "prev_revision_sha256": "e11acc1f473acd9436d6336bf3aa9ea754142b9787644425fd6b8bd9c40791a2",
    "record_sha256": "591b28d028fa3fa00216dffdecfeae7d8f4045f12536cbbab7d1a8efc7d414eb"
   },
   {
@@ -56348,14 +57144,14 @@
   },
   {
    "record_id": "MN-THM-000079",
-   "version": 1,
+   "version": 2,
    "prev_revision_sha256": "1283958c86495dc265d2131bc7aee53394c6dc371bf865f70e905ca7b61a0bfd",
-   "record_sha256": "76a1f0a00e74b0c17e960abff2dc79f44d79df77ef17b8eab8aa2f427f6abe2b"
+   "record_sha256": "44fe2ccadadfc923ae0b0727dddf19ab0197fcab1a450ccb2ac010e4ea527826"
   },
   {
    "record_id": "MN-THM-000080",
    "version": 1,
-   "prev_revision_sha256": "76a1f0a00e74b0c17e960abff2dc79f44d79df77ef17b8eab8aa2f427f6abe2b",
+   "prev_revision_sha256": "44fe2ccadadfc923ae0b0727dddf19ab0197fcab1a450ccb2ac010e4ea527826",
    "record_sha256": "c003ef14abcdc7b60cb60214a4e5ed5f6742999d2a52f062e3c6f0e5598a2b7b"
   },
   {
@@ -56402,14 +57198,14 @@
   },
   {
    "record_id": "MN-PRF-000001",
-   "version": 1,
+   "version": 2,
    "prev_revision_sha256": "568e0f4603069481dce37c761008cf24837fd61d975dc7edd6f6e32f2ad6aa85",
-   "record_sha256": "8e61b22ee23239a3d2644dd065d378429f4523ec3c90068fbd9b9b1d1ddd962f"
+   "record_sha256": "1434ec06ca594eb6b341317d9f92052ba104233cc29677fb037255f58694efb0"
   },
   {
    "record_id": "MN-PRF-000002",
    "version": 1,
-   "prev_revision_sha256": "8e61b22ee23239a3d2644dd065d378429f4523ec3c90068fbd9b9b1d1ddd962f",
+   "prev_revision_sha256": "1434ec06ca594eb6b341317d9f92052ba104233cc29677fb037255f58694efb0",
    "record_sha256": "afe7fbffc37cb4cead20127ad5cf0c5f613f41a9acdbbd4d879afa3178487c46"
   },
   {
@@ -56426,20 +57222,20 @@
   },
   {
    "record_id": "MN-PRF-000005",
-   "version": 1,
+   "version": 2,
    "prev_revision_sha256": "008bc23085d9d0b234948f7fb3bc7acdcfffdbc3357936f7757ebe05a542fd20",
-   "record_sha256": "8587654a4fc4c4269e416c73e35ec570f25baa06b091382901623a4bc8aa7f7e"
+   "record_sha256": "80f6a33357f42466034aef1d6fe853cc815721146a10c4bb2bc2ded57d9d13c1"
   },
   {
    "record_id": "MN-PRF-000006",
-   "version": 2,
-   "prev_revision_sha256": "8587654a4fc4c4269e416c73e35ec570f25baa06b091382901623a4bc8aa7f7e",
-   "record_sha256": "8fe4395751c645da8b20aa233db7f04564ec46b06ed9fb2600fa78dd2636ceb4"
+   "version": 3,
+   "prev_revision_sha256": "80f6a33357f42466034aef1d6fe853cc815721146a10c4bb2bc2ded57d9d13c1",
+   "record_sha256": "1beda23b97445f4508f3d5a9b2b941e4735acf773a8fa0e1d0f3b4437f123a2b"
   },
   {
    "record_id": "MN-PRF-000007",
    "version": 1,
-   "prev_revision_sha256": "8fe4395751c645da8b20aa233db7f04564ec46b06ed9fb2600fa78dd2636ceb4",
+   "prev_revision_sha256": "1beda23b97445f4508f3d5a9b2b941e4735acf773a8fa0e1d0f3b4437f123a2b",
    "record_sha256": "b93d8751e21553acab3d0a86110d0122d345d5fa2fbe67a6647174c3eba9f869"
   },
   {
@@ -56480,14 +57276,14 @@
   },
   {
    "record_id": "MN-PRF-000014",
-   "version": 1,
+   "version": 2,
    "prev_revision_sha256": "4c2201c60483ba1f2d7773002f9749a27b337376ebe225a813f29d3ebf136237",
-   "record_sha256": "51b54b156bf28f4156bc1c76eea88921492384aab3cb51c4609fc73005afa8ac"
+   "record_sha256": "928d5978e3d980c3128edba7aedc5bcb1f75560cf6e29db856f803117563d444"
   },
   {
    "record_id": "MN-PRF-000015",
    "version": 1,
-   "prev_revision_sha256": "51b54b156bf28f4156bc1c76eea88921492384aab3cb51c4609fc73005afa8ac",
+   "prev_revision_sha256": "928d5978e3d980c3128edba7aedc5bcb1f75560cf6e29db856f803117563d444",
    "record_sha256": "a5b56b259c61173957dca10a7fd7c375c3d02eafc5d2ef5c946df070d2370cea"
   },
   {
@@ -56498,14 +57294,14 @@
   },
   {
    "record_id": "MN-PRF-000017",
-   "version": 1,
+   "version": 2,
    "prev_revision_sha256": "890587ba5640f12fb6e01f3175a2ea8df09e657b5f41367be50b657d61e17267",
-   "record_sha256": "b4d93669c8518694991f5c7e60d335f49ff552561ececc30a450cf5faa32ff2f"
+   "record_sha256": "ab74daba678941d8906f44f216dc9f1a4f217208be2e5cec384756a4a9bcf378"
   },
   {
    "record_id": "MN-PRF-000018",
    "version": 1,
-   "prev_revision_sha256": "b4d93669c8518694991f5c7e60d335f49ff552561ececc30a450cf5faa32ff2f",
+   "prev_revision_sha256": "ab74daba678941d8906f44f216dc9f1a4f217208be2e5cec384756a4a9bcf378",
    "record_sha256": "4cc2e4c48beb6c1cfb369e7ff3f5dd283003a7d86757dfa8fbc35c67fa531bc8"
   },
   {
@@ -56882,32 +57678,32 @@
   },
   {
    "record_id": "MN-PRF-000081",
-   "version": 1,
+   "version": 2,
    "prev_revision_sha256": "3c274ea4ee9a1f6e2b8a9428b421b99ad3d7283454cf2355361af0736bae9626",
-   "record_sha256": "eef274f9fbf1ff3b6ce7ac7733ed6ee535fdc53cb31ade2499101b875a1cae7c"
+   "record_sha256": "f47a64ecd7de887789fa7d97b382db80e82453bac47f890e75b49416d337980a"
   },
   {
    "record_id": "MN-PRF-000082",
-   "version": 1,
-   "prev_revision_sha256": "eef274f9fbf1ff3b6ce7ac7733ed6ee535fdc53cb31ade2499101b875a1cae7c",
-   "record_sha256": "1ac5b9c926df7fc69144cc97b8526dff5d718ea7d7e4053709c72bb0dce6dafd"
+   "version": 2,
+   "prev_revision_sha256": "f47a64ecd7de887789fa7d97b382db80e82453bac47f890e75b49416d337980a",
+   "record_sha256": "40b44c62cd0f27ecfc37ebc9f1483608f017b354fd4e8e6127e83f1019cbdc3f"
   },
   {
    "record_id": "MN-PRF-000083",
    "version": 1,
-   "prev_revision_sha256": "1ac5b9c926df7fc69144cc97b8526dff5d718ea7d7e4053709c72bb0dce6dafd",
+   "prev_revision_sha256": "40b44c62cd0f27ecfc37ebc9f1483608f017b354fd4e8e6127e83f1019cbdc3f",
    "record_sha256": "8fa5b384b05236cf4733881236889d7a0acf778e77a9c59ab4b7e43bccf93f43"
   },
   {
    "record_id": "MN-PRF-000084",
-   "version": 1,
+   "version": 2,
    "prev_revision_sha256": "8fa5b384b05236cf4733881236889d7a0acf778e77a9c59ab4b7e43bccf93f43",
-   "record_sha256": "ae09679273872fd89a24ea28afc31930b46f1c8476c13ecfc97b865e473b13da"
+   "record_sha256": "4c575945e7e3abce46cb77b5ff73b718731b5cb840de469adf9e9c49c594dccd"
   },
   {
    "record_id": "MN-PRF-000085",
    "version": 1,
-   "prev_revision_sha256": "ae09679273872fd89a24ea28afc31930b46f1c8476c13ecfc97b865e473b13da",
+   "prev_revision_sha256": "4c575945e7e3abce46cb77b5ff73b718731b5cb840de469adf9e9c49c594dccd",
    "record_sha256": "f060e81f2cd881616bfe0621199bd271e6097a89073701051b76e556053b88dd"
   },
   {
@@ -56930,14 +57726,14 @@
   },
   {
    "record_id": "MN-PRF-000089",
-   "version": 1,
+   "version": 2,
    "prev_revision_sha256": "68fd0a2eea10365d943e54cc1647dbaa603326af3ac368a21818840a8827629a",
-   "record_sha256": "c30a4be708a56f729d773bc9a4b67c4f373d444baaa162a414fa24107f32e859"
+   "record_sha256": "15ff1bd090f2684b483741e5ef246334f77d8c605aac71a42042459e9171e447"
   },
   {
    "record_id": "MN-PRF-000090",
    "version": 1,
-   "prev_revision_sha256": "c30a4be708a56f729d773bc9a4b67c4f373d444baaa162a414fa24107f32e859",
+   "prev_revision_sha256": "15ff1bd090f2684b483741e5ef246334f77d8c605aac71a42042459e9171e447",
    "record_sha256": "29bf3d502264396ad38e462f92fd489a7e238a28177061da1ea51ec2845f1b54"
   },
   {
@@ -57032,14 +57828,14 @@
   },
   {
    "record_id": "MN-PRF-000106",
-   "version": 1,
+   "version": 2,
    "prev_revision_sha256": "8fbc13f7c5dfffa2ed83d6e3be4448494657cb5f7c39e86a13b625fba885b832",
-   "record_sha256": "cf05dfe427e15f9e41cffce2046d9c84e98be6388f6f2f9a6b23514f2447dd4d"
+   "record_sha256": "e2eb9b4833187ce320b30344471ea7dc015662c57b2efedc150f18498821060c"
   },
   {
    "record_id": "MN-PRF-000107",
    "version": 1,
-   "prev_revision_sha256": "cf05dfe427e15f9e41cffce2046d9c84e98be6388f6f2f9a6b23514f2447dd4d",
+   "prev_revision_sha256": "e2eb9b4833187ce320b30344471ea7dc015662c57b2efedc150f18498821060c",
    "record_sha256": "f03f84d4043d2cb21d3f236ac16520e619c95d7694ef7dbfe005f3293dab7208"
   },
   {
@@ -57080,14 +57876,14 @@
   },
   {
    "record_id": "MN-PRF-000114",
-   "version": 1,
+   "version": 2,
    "prev_revision_sha256": "883275319db0127236f8abae782afc631f652c539cb0c447ef6d072ee080e693",
-   "record_sha256": "4de8b9c08eee4bf79aceea1116e4f485c214cd9085de5911b579f39c89a9de08"
+   "record_sha256": "14fa3e9e52fac5ebfe66f11d80dbfbbe6a8e8b83e972044b94ebb575f67106cb"
   },
   {
    "record_id": "MN-PRF-000115",
    "version": 1,
-   "prev_revision_sha256": "4de8b9c08eee4bf79aceea1116e4f485c214cd9085de5911b579f39c89a9de08",
+   "prev_revision_sha256": "14fa3e9e52fac5ebfe66f11d80dbfbbe6a8e8b83e972044b94ebb575f67106cb",
    "record_sha256": "38898f47a83bf0fc319cc3d16cb8eaad5a616ce61067deb3ace44408563753c6"
   },
   {
@@ -57386,14 +58182,14 @@
   },
   {
    "record_id": "MN-FML-000043",
-   "version": 1,
+   "version": 2,
    "prev_revision_sha256": "aa550085c240dcefc2cce2708b268c95f0f13a7881b878bc45f5c0541ef3b66e",
-   "record_sha256": "eb76182de4d77925458b005f24f9d92ed4d563f1763f99343d60e541c330e863"
+   "record_sha256": "dd567bd93ee79af5d3edd0ff9a68e4821dc1389a7870a7d2058daf324161efc6"
   },
   {
    "record_id": "MN-FML-000044",
    "version": 1,
-   "prev_revision_sha256": "eb76182de4d77925458b005f24f9d92ed4d563f1763f99343d60e541c330e863",
+   "prev_revision_sha256": "dd567bd93ee79af5d3edd0ff9a68e4821dc1389a7870a7d2058daf324161efc6",
    "record_sha256": "0597269af01b2d4d8b78e5b6b3068c0277ec93f3281c703c5f9806bf03b1085b"
   },
   {
@@ -58436,38 +59232,38 @@
   },
   {
    "record_id": "MN-SRC-000001",
-   "version": 1,
+   "version": 2,
    "prev_revision_sha256": "b6eebdcfd2ea2ffb0b44db5cdc0bd3ea1c511e5cd61fe79fa8ad57e8240c1548",
-   "record_sha256": "1573097c592c4a1d080aa71d4086293ddc1e8e0f38258e1e9c9696bbfa5feac1"
+   "record_sha256": "9e8d80467974d49b2a163961a94f127dc62107fed4e53a42c382e7641ac23c87"
   },
   {
    "record_id": "MN-SRC-000002",
-   "version": 1,
-   "prev_revision_sha256": "1573097c592c4a1d080aa71d4086293ddc1e8e0f38258e1e9c9696bbfa5feac1",
-   "record_sha256": "069510a46c8e4515f9fce89d8662f3a7cbfeffcd6370508d0369438277ad8a61"
+   "version": 2,
+   "prev_revision_sha256": "9e8d80467974d49b2a163961a94f127dc62107fed4e53a42c382e7641ac23c87",
+   "record_sha256": "ae5837d2724fe23da01f23e83d26be5cb7e055e87736195a8e816012d3cf4726"
   },
   {
    "record_id": "MN-SRC-000003",
-   "version": 1,
-   "prev_revision_sha256": "069510a46c8e4515f9fce89d8662f3a7cbfeffcd6370508d0369438277ad8a61",
-   "record_sha256": "fb81ef418e68f2845e760b33676f79dc1dcce0d6ad8e369f61160b413e377f50"
+   "version": 2,
+   "prev_revision_sha256": "ae5837d2724fe23da01f23e83d26be5cb7e055e87736195a8e816012d3cf4726",
+   "record_sha256": "3ef28e793ea973868023c28249be7f5e2317fd0d8a16552f856ee61c71572a3e"
   },
   {
    "record_id": "MN-SRC-000004",
-   "version": 1,
-   "prev_revision_sha256": "fb81ef418e68f2845e760b33676f79dc1dcce0d6ad8e369f61160b413e377f50",
-   "record_sha256": "8ab3002cb58d241cb13966e252b0c719209d6448f80d88c3dd0de651778035f6"
+   "version": 2,
+   "prev_revision_sha256": "3ef28e793ea973868023c28249be7f5e2317fd0d8a16552f856ee61c71572a3e",
+   "record_sha256": "81da6647811dfa98a478c97bc99f009e93edac8d8a37b8c28e471ba85648c4ac"
   },
   {
    "record_id": "MN-SRC-000005",
-   "version": 1,
-   "prev_revision_sha256": "8ab3002cb58d241cb13966e252b0c719209d6448f80d88c3dd0de651778035f6",
-   "record_sha256": "c7136ed306c07fe96acdbf3c38fa0ab0403dc450634a308d736e6fc3e6da5353"
+   "version": 2,
+   "prev_revision_sha256": "81da6647811dfa98a478c97bc99f009e93edac8d8a37b8c28e471ba85648c4ac",
+   "record_sha256": "c91c6dc5ed830b7517a445ee667352b80c488f4142f2f79ff2c2ced9a6bea32e"
   },
   {
    "record_id": "MN-SRC-000006",
    "version": 1,
-   "prev_revision_sha256": "c7136ed306c07fe96acdbf3c38fa0ab0403dc450634a308d736e6fc3e6da5353",
+   "prev_revision_sha256": "c91c6dc5ed830b7517a445ee667352b80c488f4142f2f79ff2c2ced9a6bea32e",
    "record_sha256": "5a4905472a05abe8cb27b4e7afa41e212edda5f0c981222e167c2de6c3b65a0c"
   },
   {
@@ -58520,32 +59316,32 @@
   },
   {
    "record_id": "MN-SRC-000015",
-   "version": 1,
+   "version": 2,
    "prev_revision_sha256": "f93e31322500b2c583cd4406acc95be82377ee22aed4dffae7a7a84175c42c0c",
-   "record_sha256": "eccbdf4d515a658647ff1c46656677059fef9944c4e81d6f64a61e138e25d4b0"
+   "record_sha256": "a11257c72e365386038aa94f55e2e15ba8df7303e561ec49cd30183f452d1709"
   },
   {
    "record_id": "MN-SRC-000016",
    "version": 1,
-   "prev_revision_sha256": "eccbdf4d515a658647ff1c46656677059fef9944c4e81d6f64a61e138e25d4b0",
+   "prev_revision_sha256": "a11257c72e365386038aa94f55e2e15ba8df7303e561ec49cd30183f452d1709",
    "record_sha256": "01d20a9f3da585db8e58e0e3f61835b8b9facfd03f14d3001c4ec9de2a72eb9f"
   },
   {
    "record_id": "MN-SRC-000017",
-   "version": 2,
+   "version": 3,
    "prev_revision_sha256": "01d20a9f3da585db8e58e0e3f61835b8b9facfd03f14d3001c4ec9de2a72eb9f",
-   "record_sha256": "b6a097bba8100d61fabfa97192ee470fafffe51bc795814754b2f334a8031f70"
+   "record_sha256": "6f70ba7a9b973bc8ca8713033f3e459066df3a88cd2c536408730c5814463ed1"
   },
   {
    "record_id": "MN-SRC-000018",
-   "version": 1,
-   "prev_revision_sha256": "b6a097bba8100d61fabfa97192ee470fafffe51bc795814754b2f334a8031f70",
-   "record_sha256": "1aad5f990aaa0d4a070df25033618a783b8aec0a2bb78f03a855fc54cf1ca413"
+   "version": 2,
+   "prev_revision_sha256": "6f70ba7a9b973bc8ca8713033f3e459066df3a88cd2c536408730c5814463ed1",
+   "record_sha256": "2cda3de7aa2b28d11a2897f8400a34984361db225863d6ca2adf07398939e734"
   },
   {
    "record_id": "MN-SRC-000019",
    "version": 1,
-   "prev_revision_sha256": "1aad5f990aaa0d4a070df25033618a783b8aec0a2bb78f03a855fc54cf1ca413",
+   "prev_revision_sha256": "2cda3de7aa2b28d11a2897f8400a34984361db225863d6ca2adf07398939e734",
    "record_sha256": "a785d481dbf509c35b44d98bf19e3921553864d73ece18c9089f7ea823bb141f"
   },
   {
@@ -58592,26 +59388,26 @@
   },
   {
    "record_id": "MN-SRC-000027",
-   "version": 1,
+   "version": 2,
    "prev_revision_sha256": "a16a24937e8505d363798a50d88bf10cff6ad7019b2d4d0c77789fa2a68e1db8",
-   "record_sha256": "2eaa67d669130cb3332ff15125f1e21293eeb9c76558affb6683e5f06e13a019"
+   "record_sha256": "fc494e6bc56ef14a0627b4748ef82d70dea52e36520c7ecbeada3bcf049b6ae3"
   },
   {
    "record_id": "MN-SRC-000028",
    "version": 1,
-   "prev_revision_sha256": "2eaa67d669130cb3332ff15125f1e21293eeb9c76558affb6683e5f06e13a019",
+   "prev_revision_sha256": "fc494e6bc56ef14a0627b4748ef82d70dea52e36520c7ecbeada3bcf049b6ae3",
    "record_sha256": "af1b8f3223f2fc779d9e25118e3d906c0b18192b6a2b4886b36a9f8132bed893"
   },
   {
    "record_id": "MN-SRC-000029",
-   "version": 1,
+   "version": 2,
    "prev_revision_sha256": "af1b8f3223f2fc779d9e25118e3d906c0b18192b6a2b4886b36a9f8132bed893",
-   "record_sha256": "5f74eb3c4b1542259d6649efe703bafdd908524b1dc302f72c442087bee5c5df"
+   "record_sha256": "c63e5c8c52d45b0f32c9a16489f861f30fde2f20fb822a5aa54a89921ffa70c7"
   },
   {
    "record_id": "MN-SRC-000030",
    "version": 1,
-   "prev_revision_sha256": "5f74eb3c4b1542259d6649efe703bafdd908524b1dc302f72c442087bee5c5df",
+   "prev_revision_sha256": "c63e5c8c52d45b0f32c9a16489f861f30fde2f20fb822a5aa54a89921ffa70c7",
    "record_sha256": "e338ac0991285987984e0bb9ec6d195f98016f9527c1026a132561bb410bc51e"
   },
   {
@@ -59000,14 +59796,14 @@
   },
   {
    "record_id": "MN-SRC-000095",
-   "version": 1,
+   "version": 2,
    "prev_revision_sha256": "1f5376b15a338bfed5f522d08b0204fb442471819eab8d93aaaacef7bc481139",
-   "record_sha256": "a6a786be7129542e63d77faa0057bd033c38727ea22a446816eaf1f500797119"
+   "record_sha256": "149038a147a70be0f128934c1e88b5329791d44d84017625ea6763de4a8f0b37"
   },
   {
    "record_id": "MN-SRC-000096",
    "version": 1,
-   "prev_revision_sha256": "a6a786be7129542e63d77faa0057bd033c38727ea22a446816eaf1f500797119",
+   "prev_revision_sha256": "149038a147a70be0f128934c1e88b5329791d44d84017625ea6763de4a8f0b37",
    "record_sha256": "9347c3f2726dbcf9c07f698c32dc7c3ea3f223691a02cc2f7ea945d12ea022c5"
   },
   {
@@ -59192,14 +59988,14 @@
   },
   {
    "record_id": "MN-SRC-000127",
-   "version": 1,
+   "version": 2,
    "prev_revision_sha256": "44b5f1795fdb89402f429831500ed3433e181e9165743df900589297e960d7d2",
-   "record_sha256": "2cd9ec28ee67e14c85d7da9daf2ee6c4610d4878238c9e567ed5236b3bba4df7"
+   "record_sha256": "0c0226136729b9de0cb98b941df6734c9975400dab789ae65afca817bdd204e6"
   },
   {
    "record_id": "MN-SRC-000128",
    "version": 1,
-   "prev_revision_sha256": "2cd9ec28ee67e14c85d7da9daf2ee6c4610d4878238c9e567ed5236b3bba4df7",
+   "prev_revision_sha256": "0c0226136729b9de0cb98b941df6734c9975400dab789ae65afca817bdd204e6",
    "record_sha256": "149a852850f12ca747b0c89721cd967b7a550726f9dca8cf869c419020c6cf76"
   },
   {
@@ -59216,14 +60012,14 @@
   },
   {
    "record_id": "MN-SRC-000131",
-   "version": 1,
+   "version": 2,
    "prev_revision_sha256": "b028c563cd75f5d2d7ceab3ac202e62d7db1362d9568d7138eb2f6c257961763",
-   "record_sha256": "d3c6bf66fcd190487fad1f00469cbce1480eec466ef71739cd6bada0080944f9"
+   "record_sha256": "d5c31e1ffe505870e65c26722ede7b71f9b54490c80c0da5bdf57ea99ee6c50e"
   },
   {
    "record_id": "MN-SRC-000132",
    "version": 1,
-   "prev_revision_sha256": "d3c6bf66fcd190487fad1f00469cbce1480eec466ef71739cd6bada0080944f9",
+   "prev_revision_sha256": "d5c31e1ffe505870e65c26722ede7b71f9b54490c80c0da5bdf57ea99ee6c50e",
    "record_sha256": "f13d6d74f6e871cf6d0e6f17ea2ff00b832ba424c774c23941bae6bcf3889e47"
   },
   {
@@ -59240,14 +60036,14 @@
   },
   {
    "record_id": "MN-SRC-000135",
-   "version": 1,
+   "version": 2,
    "prev_revision_sha256": "fd0ba9d531a3e2429782eef15945f57558116a4a3fe0eb288f6b27d099411f28",
-   "record_sha256": "076cb5a4960b2ea801e72177d7f3d7d6bd09fe783af8531ee41f132ea0ed6b14"
+   "record_sha256": "beeb416eef6e62773065d68cd84c97bf27ca0e3544e2fb90817708e8c84c3fb2"
   },
   {
    "record_id": "MN-SRC-000136",
    "version": 1,
-   "prev_revision_sha256": "076cb5a4960b2ea801e72177d7f3d7d6bd09fe783af8531ee41f132ea0ed6b14",
+   "prev_revision_sha256": "beeb416eef6e62773065d68cd84c97bf27ca0e3544e2fb90817708e8c84c3fb2",
    "record_sha256": "26c20c8e78e2a62b345071b879ba6caff19130963a955d910578b04f5368b7ab"
   },
   {
@@ -59324,14 +60120,14 @@
   },
   {
    "record_id": "MN-SRC-000149",
-   "version": 1,
+   "version": 2,
    "prev_revision_sha256": "bf201ca34e2a4124cf404dbff0a98fe790f604863c3e30a36842298b2d4da4de",
-   "record_sha256": "f89c3c1e057697f583daea54ca3a0423de8216b2342b6b444c51f38b5375914d"
+   "record_sha256": "cd77411075296e439afc24848c578c14dd581db3fcd2eced4288db5972c56de4"
   },
   {
    "record_id": "MN-SRC-000150",
    "version": 1,
-   "prev_revision_sha256": "f89c3c1e057697f583daea54ca3a0423de8216b2342b6b444c51f38b5375914d",
+   "prev_revision_sha256": "cd77411075296e439afc24848c578c14dd581db3fcd2eced4288db5972c56de4",
    "record_sha256": "9e0859991e99c63a151985031ccab174fc1f139abd4b91dc5d5a28ca19e507af"
   },
   {
@@ -59552,14 +60348,14 @@
   },
   {
    "record_id": "MN-SRC-000187",
-   "version": 1,
+   "version": 2,
    "prev_revision_sha256": "392e3dc999e18c806945834842d3adb57c6730d1fe470ffaa2b5d13d4d621a08",
-   "record_sha256": "7d8ab480f8afd7bc4cb4c3a0573b2ee20d0f62d27235766af86736ba86b4a7b2"
+   "record_sha256": "28d016ebe756531dbf9946a0ef595c8690297582d8334a4d943e6ba20b99519a"
   },
   {
    "record_id": "MN-SRC-000188",
    "version": 1,
-   "prev_revision_sha256": "7d8ab480f8afd7bc4cb4c3a0573b2ee20d0f62d27235766af86736ba86b4a7b2",
+   "prev_revision_sha256": "28d016ebe756531dbf9946a0ef595c8690297582d8334a4d943e6ba20b99519a",
    "record_sha256": "4fc34b3ab92bede865cbcd574f69e1d13f44ac243dd64fe8c73aef8c19cd3003"
   },
   {
@@ -59666,14 +60462,14 @@
   },
   {
    "record_id": "MN-SRC-000206",
-   "version": 1,
+   "version": 2,
    "prev_revision_sha256": "097a926372a6c90f08f182f5e745c26a43c4c76a6140c69bb3b9b643f1b0a4ec",
-   "record_sha256": "42e73c41828d758cf5e44edd7a69d8dcc55034780be6a2fbfaf9277137067bf1"
+   "record_sha256": "74d44679ebe3d3ab280f3692ffae114962f27bc781c3b6c6d3e3eadf42a9c022"
   },
   {
    "record_id": "MN-SRC-000207",
    "version": 1,
-   "prev_revision_sha256": "42e73c41828d758cf5e44edd7a69d8dcc55034780be6a2fbfaf9277137067bf1",
+   "prev_revision_sha256": "74d44679ebe3d3ab280f3692ffae114962f27bc781c3b6c6d3e3eadf42a9c022",
    "record_sha256": "ec227cd8096c6e0af5e9175b0921810339e83ec32939acfb9777c39375910956"
   },
   {
@@ -60914,20 +61710,20 @@
   },
   {
    "record_id": "MN-CON-000001",
-   "version": 1,
+   "version": 2,
    "prev_revision_sha256": "8cd37a4aba44f54982ff3b8f76467bb870ec042ed2566c51d843fa8e5c80a0bc",
-   "record_sha256": "81afe4aa9891bfe42ba83df16c48b5ee3611ff1cb50c7c8a7b7e8a97e415c79b"
+   "record_sha256": "29f31e07e56dae48ca4c807b2e46db1a5199b57cc00c623ce1663939f8b49766"
   },
   {
    "record_id": "MN-CON-000002",
-   "version": 1,
-   "prev_revision_sha256": "81afe4aa9891bfe42ba83df16c48b5ee3611ff1cb50c7c8a7b7e8a97e415c79b",
-   "record_sha256": "9e285b06b38c35e0fa57539ec764779097dd9ad27bbf55c03c75ab3772b7e8d0"
+   "version": 2,
+   "prev_revision_sha256": "29f31e07e56dae48ca4c807b2e46db1a5199b57cc00c623ce1663939f8b49766",
+   "record_sha256": "6a783cdad4677e0f8629e22edd81b7eb90167fbc54feb54683d4ed5e99afbe34"
   },
   {
    "record_id": "MN-CON-000003",
    "version": 1,
-   "prev_revision_sha256": "9e285b06b38c35e0fa57539ec764779097dd9ad27bbf55c03c75ab3772b7e8d0",
+   "prev_revision_sha256": "6a783cdad4677e0f8629e22edd81b7eb90167fbc54feb54683d4ed5e99afbe34",
    "record_sha256": "bc13d507c631ddb192b634bac0b4171ebc6cf9fbb841ebc30658b95f155f1137"
   },
   {
@@ -61172,14 +61968,14 @@
   },
   {
    "record_id": "MN-CON-000044",
-   "version": 1,
+   "version": 2,
    "prev_revision_sha256": "981ecdda0164b9b66a98f61f75a159e3696db415e2d430ededae010914634d9a",
-   "record_sha256": "be0b4b9c0211064416f0d7e6e0c052e285cca04b169c64059fe243c18e8b23f1"
+   "record_sha256": "195c53f6b8bf29090f7dff006a953174da6bffc48f457bad7d75afc15b9e68a7"
   },
   {
    "record_id": "MN-CON-000045",
    "version": 1,
-   "prev_revision_sha256": "be0b4b9c0211064416f0d7e6e0c052e285cca04b169c64059fe243c18e8b23f1",
+   "prev_revision_sha256": "195c53f6b8bf29090f7dff006a953174da6bffc48f457bad7d75afc15b9e68a7",
    "record_sha256": "62587f6894f912b87f22d2ecb199e5faf85b30f7170ef2c4e3afe26c3438e7c9"
   },
   {
