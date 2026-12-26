@@ -61,7 +61,25 @@ function renderAnswer(ans) {
 }
 
 function askSubmit(q) {
-  renderAnswer(answerQuery(askData(), q));
+  /* v45a: gate only explain queries (qExplain reads lazy
+     levels/proofSteps); every other Ask form is inline-only
+     and must not fetch the detail asset. Fail safe: if the
+     predicate is missing, gate everything. */
+  var needsDetail = (typeof queryNeedsEstablishedDetail ===
+    "function") ? queryNeedsEstablishedDetail(q) : true;
+  if (!needsDetail || __estDetailLoaded) {
+    renderAnswer(answerQuery(askData(), q));
+    return;
+  }
+  var box = document.getElementById('ask-answer');
+  if (box) box.innerHTML = '<p class="mount-loading" ' +
+    'role="status">Loading proof detail\u2026</p>';
+  ensureEstablishedDetail().then(function () {
+    renderAnswer(answerQuery(askData(), q));
+  }).catch(function () {
+    if (box) box.innerHTML = '<p>Proof detail could not ' +
+      'load — check your connection and ask again.</p>';
+  });
 }
 
 (function () {

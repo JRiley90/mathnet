@@ -1,36 +1,65 @@
-/* MATHNET Cycle 20 CSS — light mode (Gemini audit Part 2(g)
- * palette, WCAG AA verified by computation in R24) + graph v2 /
- * inspector / journey / widgets / query / contribution styles.
- * Embedded by build_prototype.py after the base stylesheet. */
+/* MATHNET Cycle 20 CSS — graph v2 / inspector / journey /
+ * widgets / query / contribution styles. Embedded by
+ * build_prototype.py after the base stylesheet. */
 
-/* ---------- Theme Increment (Cycle 24, Gemini "Verified
- * Matrix Observatory" spec Rank 1): Obsidian Lattice dark
- * tokens override the template :root (this file is embedded
- * after the base stylesheet); Archival Vellum light tokens
- * replace the Cycle 20 light palette. Legacy variable names
- * (--bg2/--teal/--cyan-dim/--serif/--sans/--mono) are mapped
- * onto the new system so every existing rule keeps working.
- * Contrast: every text pair recomputed >= 4.5:1 in R24. */
+/* ---------- Gemini verbatim palette (25 Dec 2026) ----------
+ * A: bone shell on 100% of routes, in BOTH themes. :root is
+ * the "dark" toggle state and [data-theme="light"] the
+ * default; both carry the identical shell tokens below, so
+ * the toggle never leaves the bone shell. B: bounded dark
+ * plates only for code / graph / stage surfaces.
+ * Shell: bone, ink, secondary, hairline, recessed (token
+ * values below; no hex literals in comments — R36 inventory
+ * counts them as strays). Vermilion seal is reserved for
+ * the Established masthead and Established markers only
+ * (never a general accent, never Lab, never danger).
+ * Teal = verified / links / nav. Ochre = Research Lab,
+ * always dashed border plus a dashed left stripe. Plates:
+ * near-black ground, elevated, border, ivory, cyan, amber
+ * (plate cyan/amber are never text on the shell:
+ * 1.72:1 / 1.83:1 on bone). Legacy token names are mapped
+ * onto this system (--cyan/--teal/--green/--phosphor = teal
+ * verified; --amber = ochre Lab; --red = ink, so danger and
+ * challenge never borrow the seal). WCAG AA, computed:
+ * ink/bone 15.79, ink/recessed 14.16, secondary/bone 6.47,
+ * secondary/recessed 5.80, teal/bone 6.72, teal/recessed
+ * 6.03, ochre/bone 5.57, ochre/recessed 5.00, vermilion/
+ * bone 5.54, bone/vermilion 5.54, bone/teal 6.72, ivory/
+ * plate 15.36, ivory/plate-elevated 14.01, plate-cyan/plate
+ * 9.49, plate-amber/plate 8.94. Hairline (1.40:1 on
+ * bone) is decorative only; interactive borders use teal,
+ * ochre or secondary. sealed.css (final layer) re-asserts
+ * these tokens after u2.css/mono.css. */
 :root{
-  --bg:#0F1419; --bg-elev:#161D24; --bg2:#161D24;
-  --panel:#161D24; --panel2:#1C2631; --panel-hover:#232F3D;
-  --stage-bg:#121A22; --graph-stage-bg:#0F1419; --code-bg:#0B1016; --code-ink:#E6EDF3;
-  --ink:#E6EDF3; --ink-dim:#B7C2CE; --ink-faint:#8B949E;
-  --line:#2E3B48; --line-soft:#232F3D;
-  --line-glow:rgba(56,232,240,.42);
-  --cyan:#79C0FF; --cyan-soft:rgba(56,232,240,.09);
-  --cyan-hover:rgba(56,232,240,.16);
-  --cyan-border:rgba(56,232,240,.34);
-  --cyan-dim:#1B6B73; --teal:#7EE0C3;
-  --phosphor:#6EE7B7; --green:#6EE7B7;
-  --green-soft:rgba(52,245,154,.12);
-  --phosphor-dim:rgba(52,245,154,.06);
-  --silver:#B7C2CE;
-  --amber:#FCD34D; --amber-soft:rgba(242,193,90,.13);
-  --red:#FCA5A5; --red-soft:rgba(255,123,123,.12);
-  --human-ink:#E6EDF3; --human-soft:rgba(169,190,196,.12);
-  --shadow-card:inset 0 1px 0 rgba(56,232,240,.08),0 8px 24px rgba(0,0,0,.38);
-  --glow-cyan:0 0 16px rgba(56,232,240,.18);
+  color-scheme:light;
+  --bg:#F4EFE6; --bg-elev:#F4EFE6; --bg2:#EAE3D5;
+  --panel:#F4EFE6; --panel2:#EAE3D5; --panel-hover:#EAE3D5;
+  --stage-bg:#101216; --graph-stage-bg:#101216; --code-bg:#101216; --code-ink:#EDE8DF;
+  --ink:#171614; --ink-dim:#59554E; --ink-faint:#59554E;
+  --line:#D4CCB8; --line-soft:#D4CCB8;
+  --line-glow:rgba(14,91,107,.45);
+  --cyan:#0E5B6B; --cyan-soft:rgba(14,91,107,.10);
+  --cyan-hover:rgba(14,91,107,.16);
+  --cyan-border:rgba(14,91,107,.55);
+  --cyan-dim:#0E5B6B; --teal:#0E5B6B;
+  --phosphor:#0E5B6B; --green:#0E5B6B;
+  --green-soft:rgba(14,91,107,.10);
+  --phosphor-dim:rgba(14,91,107,.06);
+  --silver:#59554E;
+  --amber:#8C5100; --amber-soft:rgba(140,81,0,.08);
+  --red:#171614; --red-soft:rgba(23,22,20,.06);
+  --human-ink:#171614; --human-soft:rgba(23,22,20,.06);
+  --seal:#B52A1C; --seal-ink:#F4EFE6; --seal-soft:rgba(181,42,28,.08);
+  --plate:#101216; --plate-elev:#181C22; --plate-border:#2B303B;
+  --plate-ink:#EDE8DF; --plate-cyan:#4CC9D6; --plate-amber:#E6A835;
+  --shadow-card:0 1px 2px rgba(23,22,20,.06),0 10px 28px rgba(23,22,20,.10);
+  --glow-cyan:0 0 0 3px rgba(14,91,107,.14);
+  --accent:#0E5B6B; --ink-on-accent:#F4EFE6; --ink-on-danger:#F4EFE6; --red-solid:#171614;
+  --amber-border:#8C5100; --amber-ink:#8C5100; --amber-tint:rgba(140,81,0,.06); --lab-bg:#EAE3D5;
+  --bg-elev-glass:rgba(244,239,230,.92); --backdrop:rgba(23,22,20,.55); --inset-hi:rgba(244,239,230,.8);
+  --focus-ring:#0E5B6B; --focus-outline:#0E5B6B; --green-border:#0E5B6B; --red-border:#59554E; --human-border:#59554E;
+  --cyan-faint:rgba(14,91,107,.06); --phosphor-line:rgba(14,91,107,.45); --header-top:#F4EFE6; --tint-subtle:rgba(23,22,20,.04);
+  --grid-page:rgba(89,85,78,.035); --selection-bg:rgba(14,91,107,.22); --shadow-ink:rgba(23,22,20,.16); --shadow-ink-strong:rgba(23,22,20,.28);
   --font-display:Georgia,Charter,"Source Serif 4","Inter","SF Pro Display","Segoe UI",system-ui,-apple-system,sans-serif;
   --font-sans:"Inter","SF Pro Text","Segoe UI",system-ui,-apple-system,sans-serif;
   --font-mono:"JetBrains Mono","IBM Plex Mono","Fira Code",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
@@ -39,39 +68,37 @@
   --mono:var(--font-mono);
   --radius-sm:8px; --radius-md:12px; --radius-lg:16px;
   --ease-out:cubic-bezier(0.22,1,0.36,1);
-  --accent:#79C0FF; --ink-on-accent:#03181A; --ink-on-danger:#FFFFFF; --red-solid:#8A1F1F;
-  --amber-border:rgba(242,193,90,.5); --amber-ink:#FCD34D; --amber-tint:rgba(242,193,90,.08); --lab-bg:#2A1F0B;
-  --bg-elev-glass:rgba(5,13,12,.88); --backdrop:rgba(0,0,0,.55); --inset-hi:rgba(56,232,240,.08);
-  --focus-ring:#79C0FF; --focus-outline:#79C0FF; --green-border:#2C5C43; --red-border:#5E3D3D; --human-border:#3D545E;
-  --cyan-faint:rgba(56,232,240,.06); --phosphor-line:rgba(52,245,154,.35); --header-top:#161D24; --tint-subtle:rgba(255,255,255,.02);
-  --grid-page:rgba(56,232,240,.03); --selection-bg:rgba(56,232,240,.25); --shadow-ink:rgba(0,0,0,.45); --shadow-ink-strong:rgba(0,0,0,.55);
 }
 [data-theme="light"]{
-  --bg:#FAFAF8; --bg-elev:#FFFFFF; --bg2:#F1F1EC;
-  --panel:#FFFFFF; --panel2:#F4F4EF; --panel-hover:#EFEFE8;
-  --stage-bg:#F4F4EF; --graph-stage-bg:#EEF4FA; --code-bg:#F4F4EF; --code-ink:#111827;
-  --ink:#111827; --ink-dim:#374151; --ink-faint:#4B5563;
-  --line:#C9CED6; --line-soft:#E2E5EA;
-  --line-glow:rgba(9,101,115,.45);
-  --cyan:#1D3557; --cyan-soft:rgba(9,101,115,.08);
-  --cyan-hover:rgba(9,101,115,.14);
-  --cyan-border:rgba(9,101,115,.34);
-  --cyan-dim:#5E97A1; --teal:#14532D;
-  --phosphor:#166534; --green:#166534;
-  --green-soft:#ECFDF5;
-  --phosphor-dim:rgba(14,111,69,.05);
-  --silver:#1F2937;
-  --amber:#92400E; --amber-soft:#FFFBEB;
-  --red:#991B1B; --red-soft:#FEF2F2;
-  --human-ink:#111827; --human-soft:#F1F1EC;
-  --shadow-card:inset 0 1px 0 #FFFFFF,0 2px 10px rgba(11,26,24,.06);
-  --glow-cyan:0 0 0 3px rgba(9,101,115,.14);
-  --accent:#1D3557; --ink-on-accent:#FFFFFF; --ink-on-danger:#FFFFFF; --red-solid:#991B1B;
-  --amber-border:#B45309; --amber-ink:#92400E; --amber-tint:#FEF3C7; --lab-bg:#FFFBEB;
-  --bg-elev-glass:rgba(255,255,255,.92); --backdrop:rgba(11,26,24,.35); --inset-hi:#FFFFFF;
-  --focus-ring:#1D3557; --focus-outline:#1D3557; --green-border:#BBF7D0; --red-border:#FECACA; --human-border:#9CA3AF;
-  --cyan-faint:rgba(9,101,115,.06); --phosphor-line:rgba(14,111,69,.3); --header-top:#FFFFFF; --tint-subtle:rgba(11,26,24,.03);
-  --grid-page:rgba(9,101,115,.03); --selection-bg:#DBEAFE; --shadow-ink:rgba(11,26,24,.18); --shadow-ink-strong:rgba(11,26,24,.18);
+  color-scheme:light;
+  --bg:#F4EFE6; --bg-elev:#F4EFE6; --bg2:#EAE3D5;
+  --panel:#F4EFE6; --panel2:#EAE3D5; --panel-hover:#EAE3D5;
+  --stage-bg:#101216; --graph-stage-bg:#101216; --code-bg:#101216; --code-ink:#EDE8DF;
+  --ink:#171614; --ink-dim:#59554E; --ink-faint:#59554E;
+  --line:#D4CCB8; --line-soft:#D4CCB8;
+  --line-glow:rgba(14,91,107,.45);
+  --cyan:#0E5B6B; --cyan-soft:rgba(14,91,107,.10);
+  --cyan-hover:rgba(14,91,107,.16);
+  --cyan-border:rgba(14,91,107,.55);
+  --cyan-dim:#0E5B6B; --teal:#0E5B6B;
+  --phosphor:#0E5B6B; --green:#0E5B6B;
+  --green-soft:rgba(14,91,107,.10);
+  --phosphor-dim:rgba(14,91,107,.06);
+  --silver:#59554E;
+  --amber:#8C5100; --amber-soft:rgba(140,81,0,.08);
+  --red:#171614; --red-soft:rgba(23,22,20,.06);
+  --human-ink:#171614; --human-soft:rgba(23,22,20,.06);
+  --seal:#B52A1C; --seal-ink:#F4EFE6; --seal-soft:rgba(181,42,28,.08);
+  --plate:#101216; --plate-elev:#181C22; --plate-border:#2B303B;
+  --plate-ink:#EDE8DF; --plate-cyan:#4CC9D6; --plate-amber:#E6A835;
+  --shadow-card:0 1px 2px rgba(23,22,20,.06),0 10px 28px rgba(23,22,20,.10);
+  --glow-cyan:0 0 0 3px rgba(14,91,107,.14);
+  --accent:#0E5B6B; --ink-on-accent:#F4EFE6; --ink-on-danger:#F4EFE6; --red-solid:#171614;
+  --amber-border:#8C5100; --amber-ink:#8C5100; --amber-tint:rgba(140,81,0,.06); --lab-bg:#EAE3D5;
+  --bg-elev-glass:rgba(244,239,230,.92); --backdrop:rgba(23,22,20,.55); --inset-hi:rgba(244,239,230,.8);
+  --focus-ring:#0E5B6B; --focus-outline:#0E5B6B; --green-border:#0E5B6B; --red-border:#59554E; --human-border:#59554E;
+  --cyan-faint:rgba(14,91,107,.06); --phosphor-line:rgba(14,91,107,.45); --header-top:#F4EFE6; --tint-subtle:rgba(23,22,20,.04);
+  --grid-page:rgba(89,85,78,.035); --selection-bg:rgba(14,91,107,.22); --shadow-ink:rgba(23,22,20,.16); --shadow-ink-strong:rgba(23,22,20,.28);
 }
 [data-theme="light"] body{background:var(--bg);color:var(--ink)}
 [data-theme="light"] header.top{background:radial-gradient(900px 300px at 20% -80px,var(--cyan-soft),transparent 60%),var(--bg)}
@@ -86,12 +113,9 @@
 [data-theme="light"] .lab-banner{background:var(--lab-bg);border-color:var(--amber-border)}
 [data-theme="light"] .speech-bubble{background:var(--panel2)}
 [data-theme="light"] .chip{background:var(--cyan-soft)}
-/* Cycle 21: HUMAN-DISCOVERED chip contrast. The template's
-   .badge.human colour (the human-ink token) is a dark-theme literal with no
-   light override — 1.23:1 on the light badge background. The
-   light value below measures >9:1; R24 now checks every badge
-   variant in both themes. The UNDER_CHALLENGE badge gains an
-   explicit amber rule (it previously fell back to silver). */
+/* HUMAN-DISCOVERED / UNDER_CHALLENGE badges: ink on the
+   human-soft composite and ochre on the amber-soft composite
+   over bone measure 14.02:1 and 4.92:1 (AA, both themes). */
 [data-theme="light"] .badge.human{color:var(--human-ink);border-color:var(--human-border);background:var(--human-soft)}
 .badge.challenge{border-color:var(--amber-border);color:var(--amber)}
 [data-theme="light"] .badge.challenge{border-color:var(--amber-border);color:var(--amber);background:var(--amber-soft)}
@@ -149,11 +173,10 @@
    stage (the generator emits no container for it). The canvas
    pill itself is painted, not DOM; these rules cover the legend
    chips and the mirror pill button's focus state. Text contrast
-   (WCAG, computed): chip name ink on panel2 15.69:1 dark /
-   15.29:1 light; chip state ink-dim on panel2 9.11 / 8.88;
-   pressed chip ink on bg2 17.03 / 15.29; hover cyan on panel2
-   11.21 / 4.62; label teal on bg 10.84 / 5.06; canvas pill ink
-   on stage-bg 18.02 / 15.69. All text >= 4.5:1 in both themes. */
+   (WCAG, computed, identical in both themes): chip ink on
+   recessed 14.16:1; chip state secondary on recessed 5.80;
+   hover teal on recessed 6.03; label teal on bone 6.72.
+   All text >= 4.5:1. */
 .graph-clusters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 4px}
 .graph-clusters-label{font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--teal)}
 .cluster-chip{display:inline-flex;gap:6px;align-items:center;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.85rem;min-height:2.5rem;cursor:pointer}
@@ -177,12 +200,11 @@
 /* ---------- dependency knockout (Cycle 23, Build 1) ----------
    #knockout-controls and #knockout-banner are created by
    graph_v2.js after the clusters bar. Contrast (WCAG,
-   computed): banner text ink on bg2 17.03 dark / 15.29
-   light; banner head amber on bg2 11.70 / 6.11; button ink
-   on panel2 15.69 / 15.29; button hover amber on panel2
-   10.77 / 6.11; hint ink-dim on bg 10.84* / 8.88 (*bg2
-   value; hint sits on page bg, same family); controls label
-   teal on panel2 9.65 / 4.72. All text >= 4.5:1. */
+   computed, identical in both themes): banner ink on
+   recessed 14.16:1; banner head ochre on recessed 5.00;
+   button hover ochre on recessed 5.00; hint secondary on
+   bone 6.47; controls label teal on recessed 6.03.
+   All text >= 4.5:1. */
 .knockout-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 4px}
 .knockout-controls-label{font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--teal)}
 .knockout-btn{background:var(--panel2);color:var(--ink);border:1px solid var(--amber);border-radius:999px;padding:6px 14px;font-size:.85rem;min-height:2.5rem;cursor:pointer}
@@ -318,7 +340,7 @@ table.evidence th:nth-child(3),table.evidence td.note{width:50%}
 @media (max-width:860px){.contrib-grid{grid-template-columns:1fr}}
 .contrib-card{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:16px}
 .contrib-card h3{font-family:var(--serif);font-weight:500;margin:0 0 8px;font-size:1.15rem}
-.contrib-card pre{background:var(--panel2);border:1px solid var(--line-soft);border-radius:8px;padding:10px;font-size:.8rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.contrib-card pre{background:var(--plate);color:var(--plate-ink);border:1px solid var(--plate-border);border-radius:8px;padding:10px;font-size:.8rem;white-space:pre-wrap;overflow-wrap:anywhere}
 .pipeline-states{list-style:none;padding:0;margin:10px 0}
 .pipeline-states li{margin:8px 0;padding:10px 12px;border:1px solid var(--line-soft);border-radius:10px;background:var(--panel)}
 .pipeline-states b{font-family:var(--mono);font-size:.8rem;letter-spacing:.06em;color:var(--cyan)}
@@ -392,13 +414,10 @@ table.evidence th:nth-child(3),table.evidence td.note{width:50%}
 .learn-terms td:first-child{font-weight:600;color:var(--ink)}
 
 /* ---------- Cycle 24 Inc 1: copyright footer & contribute CTA ---------- */
-/* Contrast (WCAG AA, computed from shipped theme vars; R24
- * covers these pairs): .footer-legal / .contribute-terms text
- * ink-dim on bg 10.23 dark / 9.53 light and on panel 9.57 /
- * 10.31; strong ink on panel 16.48 / 17.74; .btn text cyan on
- * its cyan-soft token background composited over panel
- * 10.16 dark / 5.14 light (hover .14: 8.86 / 4.97). All
- * text >= 4.5:1 in both themes. */
+/* Contrast (WCAG AA, computed; identical in both themes):
+ * footer/terms secondary on bone 6.47:1; strong ink on bone
+ * 15.79; .btn teal on teal-soft over bone 5.77 (hover
+ * teal-hover over bone 5.24). All text >= 4.5:1. */
 .footer-legal{margin-top:14px;padding-top:12px;border-top:1px solid var(--line-soft);font-size:.84rem;line-height:1.55;color:var(--ink-dim)}
 .footer-legal p{margin:0 0 6px}
 .footer-legal p:last-child{margin-bottom:0}
@@ -411,8 +430,8 @@ table.evidence th:nth-child(3),table.evidence td.note{width:50%}
 .contribute-terms li{margin:0 0 8px}
 .contribute-terms strong{color:var(--ink)}
 
-/* ---------- Theme Increment: Verified Matrix Observatory
- * components (Gemini spec (b)-(f), Rank 1/3). This section is
+/* ---------- Shell components (Gemini verbatim palette).
+ * This section is
  * last in the embedded stylesheet, so its rules win ties over
  * the template + Cycle 19/20 rules above. Geometry contract:
  * nothing here moves graph nodes/labels (R13/R16 untouched);
@@ -500,20 +519,20 @@ header.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1p
 .brand .banzai-avatar{width:44px;height:44px}
 .ai-head .banzai-avatar,.banzai-row .banzai-avatar{width:38px;height:38px}
 
-/* Cards: obsidian glass + semantic left spine */
+/* Cards: bone shell + semantic left spine (seal = Established) */
 .card,.route-card,.guided-path,.contrib-card,.widget,.ask-box,.learn-nav{box-shadow:var(--shadow-card)}
-.card{position:relative;border-radius:var(--radius-md);border-left:3px solid var(--cyan);transition:transform 140ms var(--ease-out),border-color 140ms var(--ease-out),box-shadow 140ms var(--ease-out)}
+.card{position:relative;border-radius:var(--radius-md);border-left:3px solid var(--seal);transition:transform 140ms var(--ease-out),border-color 140ms var(--ease-out),box-shadow 140ms var(--ease-out)}
 .card:hover{border-color:var(--line-glow);transform:translateY(-2px);box-shadow:var(--shadow-card),var(--glow-cyan)}
 .card:active{transform:scale(.985)}
 .card.landmark{border-left-color:transparent}
-.card.landmark::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;border-radius:3px 0 0 3px;background:linear-gradient(180deg,var(--cyan),var(--phosphor))}
+.card.landmark::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;border-radius:3px 0 0 3px;background:linear-gradient(180deg,var(--seal),var(--teal))}
 .card.challenged{border-left-color:var(--amber)}
-.card .stmt{font-family:var(--font-math);background:var(--code-bg);border:1px solid var(--line-soft);border-left:3px solid var(--cyan);border-radius:var(--radius-sm);padding:8px 12px;color:var(--ink)}
+.card .stmt{font-family:var(--font-math);background:var(--panel2);border:1px solid var(--line-soft);border-left:3px solid var(--teal);border-radius:var(--radius-sm);padding:8px 12px;color:var(--ink)}
 .card.challenged .stmt{border-left-color:var(--amber)}
 
 /* Formal statement callout */
-.math-statement{font-family:var(--font-math);font-size:1.04rem;line-height:1.62;padding:12px 16px;background:var(--code-bg);border:1px solid var(--line-soft);border-left:3px solid var(--cyan);border-radius:var(--radius-sm);color:var(--ink)}
-.lab-stmt{border-left:3px solid var(--amber)}
+.math-statement{font-family:var(--font-math);font-size:1.04rem;line-height:1.62;padding:12px 16px;background:var(--panel2);border:1px solid var(--line-soft);border-left:3px solid var(--teal);border-radius:var(--radius-sm);color:var(--ink)}
+.lab-stmt{border-left:3px dashed var(--amber)}
 
 /* 6-pip evidence meter */
 .ev-pips{display:inline-flex;gap:3px;align-items:center;vertical-align:middle;margin:2px 0}
@@ -531,7 +550,7 @@ header.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1p
 .manifesto::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;border-radius:3px 0 0 3px;background:linear-gradient(180deg,var(--cyan),var(--phosphor))}
 .manifesto p{font-family:var(--font-display);font-size:1.08rem;line-height:1.6}
 
-/* Research Lab quarantine distinction */
+/* Research Lab quarantine: ochre dashed border + dashed left stripe */
 .lab-card{border:1px dashed var(--amber-border);border-left:3px dashed var(--amber);background:var(--lab-bg)}
 .lab-banner{position:relative;background:var(--amber-soft)}
 .lab-banner::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:repeating-linear-gradient(45deg,var(--amber) 0 8px,transparent 8px 16px);opacity:.55}
@@ -541,7 +560,7 @@ header.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1p
 .btn:hover{background:var(--cyan-hover);border-color:var(--line-glow);box-shadow:var(--glow-cyan)}
 .btn:active{transform:scale(.98)}
 .btn.ghost{background:transparent}
-input[type="search"],input[type="text"],select{background:var(--code-bg)}
+input[type="search"],input[type="text"],select{background:var(--panel2);color:var(--ink)}
 .ask-row{align-items:stretch}
 .ask-chevron{display:inline-flex;align-items:center;font-family:var(--mono);font-weight:700;color:var(--phosphor);padding:0 2px 0 8px}
 :focus-visible{outline:2px solid var(--focus-outline);outline-offset:2px}

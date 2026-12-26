@@ -1,7 +1,7 @@
 {
   "script": "model/run_comp_checks.py",
-  "script_sha256": "1bb4a50fecf69f8191564d4c491281584f216b7ac08092f9449293189b70e2a8",
-  "run_utc": "2026-12-21T03:19:21Z",
+  "script_sha256": "2d9ad38458312a266132908b76d1cc09adc2375fa674509fb8585aea805d25ef",
+  "run_utc": "2026-12-25T03:34:40Z",
   "python_version": "3.12.3",
   "results": {
     "MN-THM-000001": {
@@ -519,6 +519,78 @@
       "summary": "Abel summation f=(1,2,3) g=(4,5,6): 32 = 45 − 13 exact.",
       "detail": "Exact integer arithmetic. Control: dropping correction fails. Finite instance test — not a proof.",
       "note": "Exact arithmetic; wrong-variant control in self-test. Finite instance test — not a proof."
+    },
+    "MN-THM-000088": {
+      "status": "pass",
+      "summary": "Finite diagonal instance: for every 4-row halt/loop table (2^16 = 65536 tables enumerated), the flipped-diagonal row differs from row i at column i for all i in 0..3.",
+      "detail": "Exhaustive exact enumeration over all 65536 binary 4×4 tables; wrong-variant control: the unflipped diagonal row agrees with some row on at least one table (e.g. all-halt), so the flip is load-bearing. Finite shadow of the diagonal step — not a proof of undecidability. Exact arithmetic; wrong-variant control included. Finite instance test — not a proof.",
+      "note": "Exact arithmetic; wrong-variant control included. Finite instance test."
+    },
+    "MN-THM-000089": {
+      "status": "pass",
+      "summary": "Exact permutation enumeration: derived series of S3 has orders 6, 3, 1; of S4 orders 24, 12, 4, 1; of S5 orders 120, 60, 60 (stall).",
+      "detail": "Commutator subgroups computed exactly over all permutations (120 elements max); wrong-variant control: S5 does not reach 1, so 'every symmetric group is solvable' fails. Finite group-theory shadow — the polynomial statement itself is the Lean declaration. Exact arithmetic; wrong-variant control included. Finite instance test — not a proof.",
+      "note": "Exact arithmetic; wrong-variant control included. Finite instance test."
+    },
+    "MN-THM-000090": {
+      "status": "pass",
+      "summary": "V4 subgroup lattice enumerated exactly: 5 subgroups with orders 4, 2, 2, 2, 1; index/degree products 4×1 = 2×2 = 1×4 = 4.",
+      "detail": "Exact finite-group enumeration of the Klein four-group; wrong-variant control: a cyclic group C4 has only 3 subgroups, so the 5-node lattice is specific to V4. Finite shadow of the example, not a proof of the correspondence. Exact arithmetic; wrong-variant control included. Finite instance test — not a proof.",
+      "note": "Exact arithmetic; wrong-variant control included. Finite instance test."
+    },
+    "MN-THM-000091": {
+      "status": "pass",
+      "summary": "Exact binomial probabilities: n=100 P(S≤55)=0.8643734880; n=1000 P(S≤515)=0.8365316588; n=10000 P(S≤5050)=0.8437523952; Φ(1)=0.8413447461; errors shrink 0.0230 → 0.0048 → 0.0024.",
+      "detail": "Exact rational binomial sums (Fraction arithmetic) at three n; wrong-variant control: scaling by 1/n instead of 1/√n sends the same probability to 1, not Φ(1). Finite shadow labelled as such. Exact arithmetic; wrong-variant control included. Finite instance test — not a proof.",
+      "note": "Exact arithmetic; wrong-variant control included. Finite instance test."
+    },
+    "MN-THM-000092": {
+      "status": "pass",
+      "summary": "Exact binomial tail at n=400, ε=0.1: P(|S/400 − 1/2| ≥ 0.1) = 7.4266×10⁻⁵ < Chebyshev bound 0.0625; tail strictly decreases n=100 → 400 → 1600 at fixed ε.",
+      "detail": "Exact rational binomial tails; wrong-variant control: ε shrinking like 1/n keeps the tail bounded away from 0, so fixed-ε is load-bearing. Finite shadow — a.e. convergence itself is the Lean statement. Exact arithmetic; wrong-variant control included. Finite instance test — not a proof.",
+      "note": "Exact arithmetic; wrong-variant control included. Finite instance test."
+    },
+    "MN-THM-000093": {
+      "status": "pass",
+      "summary": "Exact instance check: sup of |g| on unit circle points (cos θ, sin θ) at 720 exact rational-angle grid points ≤ 1 with equality at θ=0; g restricted to x-axis equals f at x = −2,−1,0,1,2.",
+      "detail": "Exact rational points on the unit circle (720 of them, parametrised by t = i/180) plus the analytic norm bound |x| ≤ √(x²+y²); the 720-angle grid is also evaluated in float (tolerance 1e-12). Wrong-variant control: g'(x,y)=x+y extends f but has norm √2 > 1, so norm-preservation is a real constraint. Finite instance, not a proof. Exact arithmetic; wrong-variant control included. Finite instance test — not a proof.",
+      "note": "Exact arithmetic; wrong-variant control included. Finite instance test."
+    },
+    "MN-THM-000094": {
+      "status": "pass",
+      "summary": "Bernstein centre values exact: B_10(1/2)=0.123046875, B_20(1/2)=0.0880985, B_40(1/2)=0.0626853, strictly decreasing to 0; grid max error on 2001 rational points equals centre error.",
+      "detail": "Exact binomial-sum evaluation at the centre, exact forward-difference monotonicity certificate for the grid maximum, float grid cross-check (tolerance 1e-12); wrong-variant control: constant-only algebra has best uniform error 1/4 for |x−1/2|, so separating points is load-bearing. Finite instance of density, not a proof. Exact arithmetic; wrong-variant control included. Finite instance test — not a proof.",
+      "note": "Exact arithmetic; wrong-variant control included. Finite instance test."
+    },
+    "MN-THM-000095": {
+      "status": "not_applicable",
+      "summary": "No exact finite instance procedure decides compactness of arbitrary (possibly uncountable) products; finite-product checks verify a different (finite) statement.",
+      "detail": "Universal statement over arbitrary index types and topological spaces: checking finitely many (or finite) products verifies a different, finite statement, so no exact finite instance check is recorded as an L5 pass. Allowlisted for MN-THM-000095 in T16 and evidence_layers.py, justified like Cantor MN-THM-000013; the evidence score renormalises. Coverage is L1 + L2 + L3 (Lean, standard axioms).",
+      "note": "Not applicable in principle: universal statement over arbitrary index types and topological spaces, with no exact finite instance test (cf. Cantor MN-THM-000013). Allowlisted for MN-THM-000095 in T16 and evidence_layers.py."
+    },
+    "MN-THM-000096": {
+      "status": "pass",
+      "summary": "Exact rational partial sums for exp(1): S4=65/24=2.708333, S6=1957/720=2.718056, S8=109601/40320=2.718279; tail bound 1/(9·8!)·(1/(1−1/10)) < 3.1×10⁻⁶ brackets e.",
+      "detail": "Exact Fraction arithmetic with geometric tail bound; wrong-variant control: real flat function exp(−1/x²) Taylor series at 0 is identically 0 ≠ function (exp(−1) > 0.36 at x = 1), showing the complex hypothesis is load-bearing. Finite instance, not a proof. Exact arithmetic; wrong-variant control included. Finite instance test — not a proof.",
+      "note": "Exact arithmetic; wrong-variant control included. Finite instance test."
+    },
+    "MN-THM-000097": {
+      "status": "pass",
+      "summary": "Ratios recomputed exactly from integer factorials: n=10 ratio 1.00836536, n=20 ratio 1.00417501, n=50 ratio 1.00166803, monotone decreasing toward 1 on tested range.",
+      "detail": "Integer factorial exact, transcendental factor to 10+ digits (n=1..100 for monotonicity); wrong-variant control: omitting √(2πn) gives ratio √(2πn)·(1+o(1)) → ∞, failing equivalence. Finite values, not a proof of the limit. Exact arithmetic; wrong-variant control included. Finite instance test — not a proof.",
+      "note": "Exact arithmetic; wrong-variant control included. Finite instance test."
+    },
+    "MN-THM-000098": {
+      "status": "pass",
+      "summary": "Exact comparisons: 22/7 − π = 0.0012644893 > 0; 355/113 − π = 2.6676×10⁻⁷ > 0 (π < 355/113 < 22/7); Niven I₂ = 12 − π² = 2.1303955989, I₃ = 120 − 12π² = 1.5647471869.",
+      "detail": "High-precision π with exact fractions; wrong-variant control: 355/113 = π would force error 0, contradicted by 2.67×10⁻⁷ gap. Finite numerics illustrate, never prove, irrationality. Exact arithmetic; wrong-variant control included. Finite instance test — not a proof.",
+      "note": "Exact arithmetic; wrong-variant control included. Finite instance test."
+    },
+    "MN-THM-000099": {
+      "status": "pass",
+      "summary": "Exact enumeration: integer points in open (−1,1)² = {(0,0)} only, area 4; in (−1.1,1.1)² = 9 points including (1,0), area 4.84 > 4; disc radius 1.2 area π·1.44=4.5239 > 4 contains (1,0).",
+      "detail": "Exact rational bounds (1.1=11/10, area 121/25); wrong-variant control: equality-area open square has no nonzero point, so strict inequality is load-bearing. Finite instance, not a proof. Exact arithmetic; wrong-variant control included. Finite instance test — not a proof.",
+      "note": "Exact arithmetic; wrong-variant control included. Finite instance test."
     },
     "MN-THM-000051": {
       "status": "not_applicable",

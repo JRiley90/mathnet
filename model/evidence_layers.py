@@ -128,6 +128,13 @@ L5_NOT_APPLICABLE_ALLOWLIST = {
         "triangulations verifies a different (finite) "
         "statement. Coverage is L1 + L2 + L3 (community "
         "certification) + L4."),
+    "MN-THM-000095": (
+        "Universal statement over arbitrary index types and "
+        "topological spaces (Tychonoff): no exact finite "
+        "instance procedure decides compactness of arbitrary "
+        "(possibly uncountable) products, and checking finite "
+        "products verifies a different (finite) statement. "
+        "Coverage is L1 + L2 + L3 (Lean, standard axioms)."),
 }
 
 # Proof-technique filter buckets (Gemini audit Part 2(b)3). The map
@@ -227,6 +234,18 @@ TECHNIQUE_BUCKET = {
     "burnside-lemma": "Counting / Combinatorial",
     "sylow-first-existence": "Counting / Combinatorial",
     "abel-summation": "Modular / Algebraic",
+    "halting-problem-undecidability": "Diagonalisation",
+    "abel-ruffini-criterion-one-direction": "Induction",
+    "galois-correspondence": "Modular / Algebraic",
+    "central-limit-theorem-iid": "Direct / Constructive",
+    "strong-law-of-large-numbers": "Direct / Constructive",
+    "hahn-banach-normed-extension": "Direct / Constructive",
+    "stone-weierstrass-real": "Direct / Constructive",
+    "tychonoff-product-compactness": "Direct / Constructive",
+    "holomorphic-implies-analytic": "Direct / Constructive",
+    "stirling-formula": "Direct / Constructive",
+    "irrationality-of-pi": "Contradiction",
+    "minkowski-convex-body": "Counting / Combinatorial",
 }
 
 

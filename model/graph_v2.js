@@ -658,40 +658,40 @@ function chainPillFields(pills, chainIdSet){
    never drift apart. Pure helpers are Node-tested in R34. */
 var CANVAS_THEME = {
   dark: {
-    bg: "#0F1419", bgCenter: "#161D24",
-    gridMinor: "rgba(121,192,255,0.035)",
-    gridMajor: "rgba(121,192,255,0.075)",
-    rainGlyph: "rgba(121,192,255,0.11)",
-    rainHead: "rgba(121,192,255,0.22)",
-    cyan: "#79C0FF", cyanFill: "#161D24",
-    cyanHalo: "rgba(121,192,255,0.22)",
-    phosphor: "#34F59A", silver: "#A9BEC4",
-    silverFill: "#161D24",
-    amber: "#F2C15A", amberHalo: "rgba(242,193,90,0.24)",
-    red: "#FF7B7B", ink: "#E6EDF3", inkDim: "#9AB8B2",
-    desc: "#7FB2E5", line: "#2A3644",
-    edgeThm: "rgba(121,192,255,0.62)",
-    edgeCon: "rgba(169,190,196,0.30)",
-    edgeBundle: "rgba(121,192,255,0.35)",
-    labelHalo: "#0F1419"
+    bg: "#101216", bgCenter: "#181C22",
+    gridMinor: "rgba(76,201,214,0.035)",
+    gridMajor: "rgba(76,201,214,0.075)",
+    rainGlyph: "rgba(76,201,214,0.11)",
+    rainHead: "rgba(76,201,214,0.22)",
+    cyan: "#4CC9D6", cyanFill: "#181C22",
+    cyanHalo: "rgba(76,201,214,0.22)",
+    phosphor: "#4CC9D6", silver: "#D1CCC4",
+    silverFill: "#181C22",
+    amber: "#E6A835", amberHalo: "rgba(230,168,53,0.24)",
+    red: "#F87171", ink: "#EDE8DF", inkDim: "#D1CCC4",
+    desc: "#4CC9D6", line: "#2B303B",
+    edgeThm: "rgba(76,201,214,0.62)",
+    edgeCon: "rgba(209,204,196,0.30)",
+    edgeBundle: "rgba(76,201,214,0.35)",
+    labelHalo: "#101216"
   },
   light: {
-    bg: "#EEF4FA", bgCenter: "#F4F4EF",
-    gridMinor: "rgba(29,53,87,0.04)",
-    gridMajor: "rgba(29,53,87,0.08)",
-    rainGlyph: "rgba(29,53,87,0.20)",
-    rainHead: "rgba(29,53,87,0.32)",
-    cyan: "#1D3557", cyanFill: "#FFFFFF",
-    cyanHalo: "rgba(29,53,87,0.14)",
-    phosphor: "#0E6F45", silver: "#1F2937",
-    silverFill: "#F8FAF9",
-    amber: "#8F4700", amberHalo: "rgba(143,71,0,0.16)",
-    red: "#A61B1B", ink: "#1D3557", inkDim: "#2B423E",
-    desc: "#2F5D8A", line: "#C5D6D2",
-    edgeThm: "rgba(29,53,87,0.62)",
-    edgeCon: "rgba(66,84,100,0.30)",
-    edgeBundle: "rgba(29,53,87,0.35)",
-    labelHalo: "#EEF4FA"
+    bg: "#101216", bgCenter: "#181C22",
+    gridMinor: "rgba(76,201,214,0.04)",
+    gridMajor: "rgba(76,201,214,0.11)",
+    rainGlyph: "rgba(76,201,214,0.20)",
+    rainHead: "rgba(76,201,214,0.32)",
+    cyan: "#4CC9D6", cyanFill: "#181C22",
+    cyanHalo: "rgba(76,201,214,0.17)",
+    phosphor: "#4CC9D6", silver: "#D1CCC4",
+    silverFill: "#181C22",
+    amber: "#E6A835", amberHalo: "rgba(230,168,53,0.20)",
+    red: "#F87171", ink: "#EDE8DF", inkDim: "#D1CCC4",
+    desc: "#4CC9D6", line: "#2B303B",
+    edgeThm: "rgba(76,201,214,0.62)",
+    edgeCon: "rgba(209,204,196,0.30)",
+    edgeBundle: "rgba(76,201,214,0.35)",
+    labelHalo: "#101216"
   }
 };
 /* Proof-symbol rain alphabet: ONLY symbols from MATHNET's
@@ -1149,13 +1149,13 @@ function theme(){
     === 'light' ? 'light' : 'dark';
   var ct = CANVAS_THEME[name];
   return { name: name, ct: ct,
-           cyan: v('--cyan', ct.cyan), silver: v('--silver', ct.silver),
-           amber: v('--amber', ct.amber),
-           red: v('--red', ct.red),
-           phosphor: v('--phosphor', ct.phosphor),
-           ink: v('--ink', ct.ink), bg: v('--stage-bg', ct.bg),
-           line: v('--line', ct.line), desc: ct.desc,
-           muted: v('--ink-dim', ct.inkDim) };
+           cyan: v('--plate-cyan', ct.cyan), silver: v('--plate-silver', ct.silver),
+           amber: v('--plate-amber', ct.amber),
+           red: v('--alert', ct.red),
+           phosphor: v('--plate-cyan', ct.phosphor),
+           ink: v('--plate-ink', ct.ink), bg: v('--plate', ct.bg),
+           line: v('--plate-border', ct.line), desc: ct.desc,
+           muted: v('--plate-silver', ct.inkDim) };
 }
 
 /* ---- Theme Increment atmosphere machinery ----

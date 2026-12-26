@@ -154,7 +154,7 @@ MATHNET_BOOT.register("data", function () {
     Array.isArray(LEVEL_NAMES) && LEVEL_NAMES.length === 5,
     "LEVEL_NAMES missing");
   ["cards", "graph-stage", "graph-count",
-   "theme-toggle", "ask-input", "ask-btn", "inspector",
+"ask-input", "ask-btn", "inspector",
    "view-universe", "view-explore", "view-detail",
    "view-journey", "view-learn", "view-lean", "view-lab",
    "view-ai", "view-contribute", "search-input",
@@ -168,7 +168,8 @@ MATHNET_BOOT.register("data", function () {
   /* Freeze the record data: rendering and interaction
    * read records, never mutate them (interaction state
    * lives in detailState / prefs / graph pos copies). */
-  [PROOFS, CONCEPTS, EDGES].forEach(function (arr) {
+  Object.freeze(PROOFS); /* v45: array frozen, records unfrozen until lazy detail merge (loader freezes records) */
+  [CONCEPTS, EDGES].forEach(function (arr) {
     arr.forEach(function (rec) {
       if (rec && typeof rec === "object") Object.freeze(rec);
     });
@@ -178,7 +179,7 @@ MATHNET_BOOT.register("data", function () {
 
 MATHNET_BOOT.register("hydrate", function () {
   var theme = document.documentElement.getAttribute("data-theme");
-  bootAssert(theme === "dark" || theme === "light",
+  bootAssert(theme === "light" && !document.getElementById("theme-toggle"),
     "data-theme not hydrated (got " + theme + ")");
   var cs = window.getComputedStyle(document.documentElement);
   ["--bg", "--panel", "--cyan", "--phosphor", "--amber",
