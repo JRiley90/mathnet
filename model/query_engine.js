@@ -219,7 +219,41 @@ var SYNONYMS = {
   "burnside": "burnside-lemma",
   "sylow": "sylow-first-existence",
   "abel summation": "abel-summation",
-  "summation by parts": "abel-summation"
+  "summation by parts": "abel-summation",
+  /* v45 Core12 aliases. Specific phrases must outrank the
+   * generic ones above ("banach", "irrational", "minkowski")
+   * that also occur inside these theorems' full titles;
+   * longest-phrase matching in matchTheorem does that. */
+  "halting problem": "halting-problem-undecidability",
+  "halting": "halting-problem-undecidability",
+  "abel–ruffini": "abel-ruffini-criterion-one-direction",
+  "abel-ruffini": "abel-ruffini-criterion-one-direction",
+  "abel ruffini": "abel-ruffini-criterion-one-direction",
+  "galois correspondence": "galois-correspondence",
+  "fundamental theorem of galois theory": "galois-correspondence",
+  "galois theory": "galois-correspondence",
+  "central limit theorem": "central-limit-theorem-iid",
+  "central limit": "central-limit-theorem-iid",
+  "strong law of large numbers": "strong-law-of-large-numbers",
+  "strong law": "strong-law-of-large-numbers",
+  "hahn–banach": "hahn-banach-normed-extension",
+  "hahn-banach": "hahn-banach-normed-extension",
+  "hahn banach": "hahn-banach-normed-extension",
+  "stone–weierstrass": "stone-weierstrass-real",
+  "stone-weierstrass": "stone-weierstrass-real",
+  "stone weierstrass": "stone-weierstrass-real",
+  "tychonoff's theorem": "tychonoff-product-compactness",
+  "tychonoff": "tychonoff-product-compactness",
+  "holomorphic ⇒ analytic": "holomorphic-implies-analytic",
+  "holomorphic implies analytic": "holomorphic-implies-analytic",
+  "holomorphic": "holomorphic-implies-analytic",
+  "stirling's formula": "stirling-formula",
+  "stirling": "stirling-formula",
+  "irrationality of π": "irrationality-of-pi",
+  "irrationality of pi": "irrationality-of-pi",
+  "minkowski's convex body": "minkowski-convex-body",
+  "minkowski convex body": "minkowski-convex-body",
+  "convex body theorem": "minkowski-convex-body"
 };
 
 function norm(s) {
@@ -251,6 +285,13 @@ function matchTheorem(data, frag) {
     p = data.proofs[i];
     if (f === p.id || f === norm(p.mnId)) return p;
   }
+  /* Longest match wins across BOTH synonym phrases and full
+   * titles: a generic synonym occurring inside another
+   * theorem's title ("banach" in the Strong Law's
+   * "Banach-valued form", "irrational" in "Irrationality of
+   * π", "minkowski" in "Minkowski's Convex Body Theorem")
+   * must not hijack a query that carries that full title.
+   * Ties keep the curated synonym. */
   var best = null, bestLen = -1;
   Object.keys(SYNONYMS).forEach(function (phrase) {
     if (f.indexOf(phrase) !== -1 && phrase.length > bestLen) {
@@ -258,7 +299,6 @@ function matchTheorem(data, frag) {
       if (hit) { best = hit; bestLen = phrase.length; }
     }
   });
-  if (best) return best;
   for (i = 0; i < data.proofs.length; i++) {
     p = data.proofs[i];
     var title = norm(p.title.split(" — ")[0]);
@@ -952,6 +992,13 @@ function qKnockout(data, frag) {
     indirectCount: indirect.length };
 }
 
+/* v45a: only the explain forms reach qExplain, the sole
+   lazy-field reader (levels/proofSteps). Kept beside the
+   dispatch below so the gate cannot drift from it. */
+function queryNeedsEstablishedDetail(raw) {
+  return /^explain /.test(norm(raw).replace(/[?.!]+$/, ""));
+}
+
 function answerQuery(data, raw) {
   /* Trailing sentence punctuation is not part of any catalogue
    * form: "…depend on?" must dispatch like "…depend on". */
@@ -1034,7 +1081,8 @@ if (typeof module !== "undefined" && module.exports) {
   module.exports = {
     answerQuery: answerQuery, matchTheorem: matchTheorem,
     adjacency: adjacency, bfsPath: bfsPath, closure: closure,
-    qExplain: qExplain, qPath: qPath, qFoundational: qFoundational,
+    qExplain: qExplain, queryNeedsEstablishedDetail: queryNeedsEstablishedDetail,
+    qPath: qPath, qFoundational: qFoundational,
     qWeakest: qWeakest, qMissing: qMissing,
     qZeroAxiom: qZeroAxiom, qSearch: qSearch,
     qDeps: qDeps, qDependents: qDependents,

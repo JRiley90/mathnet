@@ -161,7 +161,7 @@ _REPO_TEMPLATE = (_HERE.parent / "cycle24-work" / "base-template"
                   / "mathnet-mathematical-intelligence-network.html")
 TEMPLATE = str(_REPO_TEMPLATE.resolve()) if _REPO_TEMPLATE.exists() else str(
     (_HERE / "../../../your_files/mathnet-mathematical-intelligence-network/mathnet-mathematical-intelligence-network.html").resolve())
-OUT = "generated-prototype-v44.html"
+OUT = "generated-prototype-v45.html"
 
 m = json.load(open(MODEL))
 html = open(TEMPLATE).read()
@@ -1092,8 +1092,80 @@ def patch_block(start_re, end_marker, new_text, label):
 # uninterned emission. Fail loud on sentinel collision or a
 # non-positive saving — interning must never lose content or
 # silently grow the file.
-_proof_objs = [json.loads(proof_js(t).strip().rstrip(","))
+_proof_objs_full = [json.loads(proof_js(t).strip().rstrip(","))
                for t in m["theorems"]]
+# ---- v45a Established slimming (Round4 schema, measured) ----
+# Inline = boot/cards/search/graph/filters/Ask facets only.
+# Lazy = detail/inspector/Ask-explain only, shipped as
+# assets/established-detail-v45.json and merged in place by
+# ensureEstablishedDetail() before any lazy reader renders.
+# Every top-level/formal/layers field is on exactly one side;
+# an uncovered field fails the build (never silently dropped).
+_INLINE_TOP = {"id", "mnId", "title", "proofCount", "field",
+    "discipline", "level", "statement", "plain", "technique",
+    "source", "author", "when", "badges", "badgeLabels",
+    "checkTag", "techniqueBucket", "foundationalDepth",
+    "strength", "depth", "gate", "humanReview", "publicLabel",
+    "statusLine"}
+_INLINE_FORMAL = {"basis", "axioms", "declaration"}
+_INLINE_LAYER = {"status"}
+_LAZY_TOP = {"evidence", "logical", "historical",
+    "alternatives", "routes", "proofSteps", "mistakes",
+    "aiDetail", "buildsOn", "usedBy", "gateReason", "levels",
+    "compCheck", "vrfHistory", "sources", "widget", "formalAlt"}
+_LAZY_FORMAL = {"leanSource", "file", "line", "home",
+    "githubUrl", "docsUrl", "certification", "externalProofUrl"}
+_LAZY_LAYER = {"note", "parties", "peerReviewed", "reviews",
+    "challenges"}
+assert not (_INLINE_TOP & _LAZY_TOP)
+assert not (_INLINE_FORMAL & _LAZY_FORMAL)
+assert not (_INLINE_LAYER & _LAZY_LAYER)
+def _split_established(p):
+    inline, lazy = {}, {}
+    for k, v in p.items():  # preserve proof_js key order
+        if k == "formal":
+            assert isinstance(v, dict), (
+                "v45a SLIM: formal is null for " + p["id"] +
+                " — loader merge contract needs inline formal")
+            assert set(v) == _INLINE_FORMAL | _LAZY_FORMAL, (
+                "v45a SLIM: formal subfields uncovered " + p["id"])
+            inline[k] = {a: b for a, b in v.items()
+                         if a in _INLINE_FORMAL}
+            lazy[k] = {a: b for a, b in v.items()
+                       if a in _LAZY_FORMAL}
+        elif k == "layers":
+            inline[k], lazy[k] = {}, {}
+            for layer, lv in v.items():
+                assert set(lv) <= _INLINE_LAYER | _LAZY_LAYER, (
+                    "v45a SLIM: layer subfield uncovered " + p["id"])
+                inline[k][layer] = {a: b for a, b in lv.items()
+                                    if a in _INLINE_LAYER}
+                lazy[k][layer] = {a: b for a, b in lv.items()
+                                  if a in _LAZY_LAYER}
+        elif k in _INLINE_TOP:
+            inline[k] = v
+        elif k in _LAZY_TOP:
+            lazy[k] = v
+        else:
+            raise AssertionError(
+                "v45a SLIM: uncovered field %r in %s" % (k, p["id"]))
+    assert set(inline) | set(lazy) == set(p)
+    return inline, lazy
+_proof_objs, _est_detail = [], {}
+for _po_full in _proof_objs_full:
+    _inline, _lazy = _split_established(_po_full)
+    assert _po_full["id"] not in _est_detail
+    _proof_objs.append(_inline)
+    _est_detail[_po_full["id"]] = _lazy
+assert len(_est_detail) == len(m["theorems"]) == 99, (
+    "v45 locked Established count")
+(_HERE / "assets").mkdir(exist_ok=True)
+(_HERE / "assets" / "established-detail-v45.json").write_text(
+    json.dumps({"version": "v45a-established-detail-1",
+                "count": len(_est_detail), "detail": _est_detail},
+               ensure_ascii=False, separators=(",", ":")),
+    encoding="utf-8")
+print("Established detail lazy asset:", len(_est_detail), "records")
 _intern_counts = {}
 _intern_order = []
 def _intern_count(x):
@@ -1159,6 +1231,42 @@ proofs_js = ("var PROOFS = [\n" + "\n".join(
     "ex(PROOFS);})();\n"
     "/* INTERNED-STRINGS-END */")
 proofs_js = _intern_decoder + proofs_js
+# v45a loader: emitted with PROOFS so it is defined before
+# detail/query/graph wiring; defines only — zero boot fetch.
+# __estDetailLoaded lets gated entry points render
+# synchronously once merged (no loading flash on re-entry).
+proofs_js += (
+    "/* v45a Established detail lazy island: detail-only "
+    "PROOFS fields live in assets/established-detail-v45.json. "
+    "openDetail/renderInspector/Ask-explain MUST gate on "
+    "ensureEstablishedDetail() before reading lazy fields; "
+    "boot/cards/search/graph/filters read inline fields only. "
+    "Merge is in place, once, fail-loud; a failed fetch clears "
+    "the cached promise so a retry is possible. */\n"
+    "var __estDetailPromise=null;var __estDetailLoaded=false;\n"
+    "function ensureEstablishedDetail(){"
+    "if(__estDetailPromise)return __estDetailPromise;"
+    "__estDetailPromise=(typeof fetch===\"function\"?"
+    "fetch(\"assets/established-detail-v45.json\"):"
+    "Promise.reject(new Error(\"no fetch\")))"
+    ".then(function(r){if(!r.ok)throw new Error("
+    "\"established detail asset HTTP \"+r.status);"
+    "return r.json();})"
+    ".then(function(a){"
+    "if(!a||a.version!==\"v45a-established-detail-1\"||"
+    "!a.detail||a.count!==PROOFS.length)"
+    "throw new Error(\"established detail asset shape\");"
+    "PROOFS.forEach(function(p){var d=a.detail[p.id];"
+    "if(!d)throw new Error(\"established detail missing \"+p.id);"
+    "Object.keys(d).forEach(function(k){"
+    "if(k===\"layers\"&&p.layers&&d.layers){"
+    "Object.keys(d.layers).forEach(function(L){"
+    "Object.assign(p.layers[L],d.layers[L]);});}"
+    "else if(k===\"formal\"&&p.formal&&d.formal){"
+    "Object.assign(p.formal,d.formal);}"
+    "else p[k]=d[k];});});PROOFS.forEach(function(p){Object.freeze(p);});__estDetailLoaded=true;return true;})"
+    ".catch(function(e){__estDetailPromise=null;throw e;});"
+    "return __estDetailPromise;}\n")
 print("Interned strings:", len(_intern_table),
       "refs:", sum(_intern_counts[_s] for _s in _intern_table))
 patch_block(r"var PROOFS = \[", "/* ================= GRAPH ================= */", proofs_js + "\n\n", "PROOFS")
@@ -1326,6 +1434,19 @@ short["orbit-stabilizer"] = "Orbit–Stabilizer"
 short["burnside-lemma"] = "Burnside's Lemma"
 short["sylow-first-existence"] = "Sylow's First Theorem"
 short["abel-summation"] = "Abel Summation"
+# v45 Core12 short forms (full scoped titles on records).
+short["halting-problem-undecidability"] = "Halting Problem"
+short["abel-ruffini-criterion-one-direction"] = "Abel–Ruffini Criterion"
+short["galois-correspondence"] = "Galois Correspondence"
+short["central-limit-theorem-iid"] = "Central Limit Theorem"
+short["strong-law-of-large-numbers"] = "Strong Law"
+short["hahn-banach-normed-extension"] = "Hahn–Banach Theorem"
+short["stone-weierstrass-real"] = "Stone–Weierstrass"
+short["tychonoff-product-compactness"] = "Tychonoff's Theorem"
+short["holomorphic-implies-analytic"] = "Holomorphic ⇒ Analytic"
+short["stirling-formula"] = "Stirling's Formula"
+short["irrationality-of-pi"] = "Irrationality of π"
+short["minkowski-convex-body"] = "Minkowski Convex Body"
 short_js = "var SHORT_LABEL = " + json.dumps(short, ensure_ascii=False, separators=(",", ":")) + ";"
 # SHORT_LABEL is a single line — replace that line only (a block patch to the
 # next section header would delete the whole graph-logic section).
@@ -1369,8 +1490,30 @@ assert _n4 == 1, "C20-LEVEL4: LEVELS array end not found"
 # no LEVELS entry in the template fails loudly here — a genuinely
 # new level needs template copy (name/lede/skills/scaffold), which
 # is a template concern, not a silent omission.
+# v45: the Core12 theorems were admitted to the model (with a
+# recorded level each) but never added to any pathway's steps, so
+# pathway-only derivation silently dropped all 12 from every
+# visit array (R8). A theorem in no pathway is therefore appended,
+# in model order, to the visit array of its own recorded level —
+# the same level its proof page displays. Pathway order and
+# membership are otherwise untouched (incl. the recorded
+# sqrt2 repeat across Levels 2/3), and a level with no pathway
+# still fails loudly below rather than dropping the theorem.
+_in_pathway = {s for _pth in m["pathways"] for s in _pth["steps"]}
+_pathway_levels = {p["level"] for p in m["pathways"]}
+_extra_visit = {}
+for _t in m["theorems"]:
+    if _t["id"] in _in_pathway:
+        continue
+    assert _t["level"] in _pathway_levels, (
+        f"LEVELS: {_t['legacy_id']} is in no pathway and its "
+        f"level {_t['level']} has no pathway/LEVELS entry")
+    _extra_visit.setdefault(_t["level"], []).append(_t["legacy_id"])
+_visit_union = set()
 for _pth in sorted(m["pathways"], key=lambda p: p["level"]):
-    _visit = [LEGACY[s] for s in _pth["steps"]]
+    _visit = ([LEGACY[s] for s in _pth["steps"]]
+              + _extra_visit.get(_pth["level"], []))
+    _visit_union |= set(_visit)
     _pat = re.compile(r"(\{ n:%d,.*?visit:)\[[^\]]*\]"
                        % _pth["level"], re.S)
     html, _n = _pat.subn(
@@ -1379,10 +1522,15 @@ for _pth in sorted(m["pathways"], key=lambda p: p["level"]):
         html, count=1)
     assert _n == 1, (f"LEVELS entry n={_pth['level']} not found exactly "
                      f"once in the template")
-# Cross-check: every theorem legacy id now appears in some visit array
-# (the R8 suite check asserts the same from the built page).
-for legacy in LEGACY.values():
-    assert f'"{legacy}"' in html, f"LEVELS missing legacy id {legacy}"
+# Cross-check the visit arrays themselves (the R8 suite check
+# asserts the same from the built page). The old substring check
+# over the whole page could never fail for an admitted theorem —
+# its id already occurs in PROOFS/POS — which is how the Core12
+# omission shipped to the v45 build undetected by the builder.
+assert _visit_union == set(LEGACY.values()), (
+    "LEVELS visit arrays missing legacy ids "
+    f"{sorted(set(LEGACY.values()) - _visit_union)} / unknown "
+    f"{sorted(_visit_union - set(LEGACY.values()))}")
 
 # ---- 7. Back-nav fix (§19.1, build v4) ----
 # NOTE: the v3 export on disk ALREADY contains the full fix — the summary's
@@ -2953,7 +3101,7 @@ else:
     _avatar_b64 = "".join(
         (_HERE / "assets" / "banzai-cutout.b64.txt").read_text(
             encoding="ascii").split())
-assert len(_lab_items) == 105, f"expected 105 lab items, got {len(_lab_items)}"  # v44 locked count
+assert len(_lab_items) == 123, f"expected 123 lab items, got {len(_lab_items)}"  # v45 locked count
 assert all(i["verification"]["human_refereed"] is False for i in _lab_items), \
     "a lab item claims human refereeing — refusing to build"
 # v44: AI-026 Weil (26 Briefings)
@@ -2967,7 +3115,7 @@ assert [e["year"] for e in _facts] == sorted(e["year"] for e in _facts), \
 # when the Facts view first opens (never inlined: rendered Facts
 # would breach the 2,450,000B ceiling).
 (_HERE / "assets").mkdir(exist_ok=True)
-(_HERE / "assets" / "ai-facts-v44.json").write_text(
+(_HERE / "assets" / "ai-facts-v45.json").write_text(
     json.dumps(_facts, ensure_ascii=False, separators=(",", ":")),
     encoding="utf-8")
 
@@ -3335,6 +3483,7 @@ def _ai_card(e):
         f'<article class="ai-card" id="ai-{eid}">'
         f'<div class="ai-year">{e["year"]}</div>'
         f'<h3>{e["year"]} — {_esc(e["title"])}</h3>'
+        f'<p class="provenance-strip">Provenance: {_AI_STATUS_LABEL[e["status"]]} documented milestone — not Established, not Research Lab.</p>'
         '<div class="banzai-row"><span class="banzai-avatar" role="img" '
         'aria-label="Banzai, the MATHNET mascot"></span>'
         f'<div class="speech-bubble"><p>{_esc(e["banzai_line"])}</p></div></div>'
@@ -3373,7 +3522,7 @@ def _phys_card(card):
                     f' — {_esc(a["publisher"])}.</p>')
     return (
         f'<article class="phys-card" id="phys-{card["id"]}">'
-        f'<div class="ai-year">Physics Bridge shelf · {card["id"]}</div>'
+        f'<div class="ai-year">PHYS-BRIDGE-001 · Physics Bridge shelf · {card["id"]}</div>'
         f'<h3>{_esc(card["title"])}</h3>'
         '<div class="banzai-row"><span class="banzai-avatar" role="img" '
         'aria-label="Banzai, the MATHNET mascot"></span>'
@@ -3382,6 +3531,10 @@ def _phys_card(card):
         f'{_esc(card["organisation"])}</p>'
         f'<p>{_esc(card["what_happened"])}</p>'
         f'<p><strong>Why it matters.</strong> {_esc(card["why_it_matters"])}</p>'
+        '<div class="phys-split"><span class="phys-badge">Formal mathematical bound</span>'
+        '<p>Theorems prove consequences of stated assumptions and symmetries.</p></div>'
+        '<div class="phys-split bridge"><span class="phys-badge">PHYSICS BRIDGE · INTERPRETATION</span>'
+        '<p>Experiment decides whether the physical assumptions hold; interpretation is not a peer-reviewed physics canon.</p></div>'
         f'<ul class="ai-numbers">{nums}</ul>'
         '<span class="ai-status">Essay — Physics Bridge shelf '
         '(separate from the Briefings count)</span>'
@@ -3463,6 +3616,7 @@ function card(e){
   .filter(function(x){return x[1];}).map(function(x){return '<p><strong>'+x[0]+':</strong> <a href="'+esc(x[1].url)+'">'+esc(x[1].title)+'</a> — '+esc(x[1].publisher)+', '+esc(x[1].year)+'.</p>';}).join("");
  return '<article class="ai-card fact-card" id="fact-'+esc(e.id)+'" data-category="'+esc(e.category)+'">'
  +'<div class="ai-year">'+esc(e.year)+'</div><h3>'+esc(e.year)+' — '+esc(e.title)+'</h3>'
+ +'<p class="provenance-strip">Provenance: documented SI fact — not a proof, not Established, not Research Lab.</p>'
  +'<div class="banzai-row"><span class="banzai-avatar" role="img" aria-label="Banzai, the MATHNET mascot"></span><div class="speech-bubble"><p>'+esc(e.banzai_line)+'</p></div></div>'
  +'<p class="ai-people">'+esc((e.credit||[]).join(", "))+' · '+esc(e.organisation||"")+' · '+esc(e.date||"")+'</p>'
  +'<p>'+esc(e.fact)+'</p><p><strong>Why it is interesting.</strong> '+esc(e.why_interesting)+'</p>'
@@ -3474,7 +3628,7 @@ function card(e){
 function load(){
  if(loaded||loading)return;loading=true;
  var st=document.getElementById("facts-status");if(st)st.textContent="Loading facts…";
- (typeof fetch==="function"?fetch("assets/ai-facts-v44.json"):Promise.reject(new Error("no fetch"))).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+ (typeof fetch==="function"?fetch("assets/ai-facts-v45.json"):Promise.reject(new Error("no fetch"))).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
  .then(function(d){loaded=true;loading=false;
   document.getElementById("facts-list").innerHTML=d.map(card).join("");
   if(st)st.textContent=d.length+" facts, loaded.";
@@ -3506,8 +3660,8 @@ _bridge_html = (
  '<p id="bridge-status" aria-live="polite">'
  'Loads on open.</p><ul id="bridge-list"></ul>'
  '<p>Third-Party Notices. '
- 'Apache-2.0 only. <a href="assets/third-party-notices-v44.txt">Full notices '
- '+ Apache-2.0 text</a> \u00b7 <a href="assets/mathlib-bridge-v44.manifest.json">'
+ 'Apache-2.0 only. <a href="assets/third-party-notices-v45.txt">Full notices '
+ '+ Apache-2.0 text</a> \u00b7 <a href="assets/mathlib-bridge-v45.manifest.json">'
  'Index manifest</a></p></div></section>\n  ')
 _bridge_js = r"""
 <script>(function(){var d=document,E=null,loading=false;function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&"+"quot;");}
@@ -3516,8 +3670,8 @@ function render(q){var t=performance.now(),all=E.filter(function(e){return (e.na
 d.getElementById("bridge-list").innerHTML=hits.map(function(e){var src="https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/"+e.file+"#L"+e.line,doc="https://leanprover-community.github.io/mathlib4_docs/"+e.module.replace(/\./g,"/")+".html#"+e.name;return "<li><code>"+esc(e.name)+"</code> ("+esc(e.kind)+") \u2014 "+esc(e.module)+" \u00b7 "+esc(e.authors_header)+" \u00b7 <a href=\""+href(src)+"\">View in Lean (pinned source)</a> \u00b7 <a href=\""+href(doc)+"\">documentation (online)</a> \u00b7 <a href=\"https://docs.google.com/forms/d/e/1FAIpQLScKvrLTCSO4Kquv_W-2bvOw7Z4BHNOQ4mrLXteFJCG-DqnbpA/viewform\">Nominate for MATHNET full bar</a></li>";}).join("");
 d.getElementById("bridge-status").textContent=hits.length+" shown of "+all.length+" matches ("+E.length+" indexed), "+(performance.now()-t).toFixed(1)+"ms.";}
 function load(){if(E||loading)return;loading=true;var st=d.getElementById("bridge-status");
-var gz=(typeof DecompressionStream==="function")?fetch("assets/mathlib-bridge-v44.json.gz").then(function(r){if(!r.ok)throw new Error(r.status);return new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).json();}):Promise.reject(new Error("no DS"));
-gz.catch(function(){return fetch("assets/mathlib-bridge-v44.json").then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});})
+var gz=(typeof DecompressionStream==="function")?fetch("assets/mathlib-bridge-v45.json.gz").then(function(r){if(!r.ok)throw new Error(r.status);return new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).json();}):Promise.reject(new Error("no DS"));
+gz.catch(function(){return fetch("assets/mathlib-bridge-v45.json").then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});})
 .then(function(j){E=j.entries;loading=false;var q=d.getElementById("bridge-q");q.disabled=false;if(!q.value)q.value="prime";render(q.value.toLowerCase());})
 .catch(function(){loading=false;st.textContent="Index could not load.";});}
 d.addEventListener("click",function(ev){var t=ev.target.closest?ev.target.closest("[data-view]"):null;if(t&&t.getAttribute("data-view")==="bridge")load();});
@@ -3723,12 +3877,8 @@ _c22_stepper_css = (
 patch_once("</style>", _c22_stepper_css + "\n</style>",
            "C22-STEPPER-CSS")
 patch_once('<meta name="color-scheme" content="dark" />',
-           '<meta name="color-scheme" content="dark light" />\n'
-           '<script>(function(){try{var t=localStorage.getItem('
-           '"mathnet-theme-v31");if(t!=="light"&&t!=="dark"){'
-           't="light";}document.documentElement.setAttribute('
-           '"data-theme",t);}catch(e){document.documentElement.'
-           'setAttribute("data-theme","light");}})();</script>',
+           '<meta name="color-scheme" content="light" />\n'
+           '<script>document.documentElement.setAttribute("data-theme","light");</script>',
            "C20-THEME-INIT")
 # RSI-14 build marker (Gemini N1 hardening, Fix A1 round,
 # 9 Dec 2026): a deterministic short SHA over every build
@@ -3742,23 +3892,24 @@ _BUILD_INPUTS = (
     "graph_v2.js", "graph_wiring.js", "cycle20.css",
     "boot_v28.js", "u1_shell.js", "prefs_v28.js", "detail_v20.js",
     "u2_shell.js", "u2.css", "proof-videos.json", "obs.js",
-    "mono.css", "mono.js", "figures.json",
+    "mono.css", "mono.js", "sealed.css", "sealed_plates.js",
+    "figures.json",
     "widgets.js", "query_engine.js", "query_ui.js",
     "layout-cache.json", "research-preprints.json",
     "ai-breakthroughs.json", "ai-facts.json", "evidence_layers.py",
     "learn_guide.py", "graph_layout.py", "physics-bridge.json",
     "narrow_layout.py",
-    "assets/mathlib-bridge-v44.json",
-    "assets/mathlib-bridge-v44.json.gz",
-    "assets/mathlib-bridge-v44.manifest.json",
-    "assets/third-party-notices-v44.txt")
+    "assets/mathlib-bridge-v45.json",
+    "assets/mathlib-bridge-v45.json.gz",
+    "assets/mathlib-bridge-v45.manifest.json",
+    "assets/third-party-notices-v45.txt")
 _build_sha = hashlib.sha256()
 for _bi in _BUILD_INPUTS:
     _build_sha.update(_bi.encode("utf-8"))
     _build_sha.update((_HERE / _bi).read_bytes())
-_BUILD_MARKER = "v44-" + _build_sha.hexdigest()[:12]
-patch_once('<meta name="color-scheme" content="dark light" />',
-           '<meta name="color-scheme" content="dark light" />\n'
+_BUILD_MARKER = "v45-" + _build_sha.hexdigest()[:12]
+patch_once('<meta name="color-scheme" content="light" />',
+           '<meta name="color-scheme" content="light" />\n'
            f'<meta name="mathnet-build" '
            f'content="{_BUILD_MARKER}" />',
            "C24-BUILD-MARKER")
@@ -4359,21 +4510,8 @@ patch_once('<!-- ============ DETAIL ============ -->',
            _contribute_html + '\n  <!-- ============ DETAIL '
            '============ -->',
            "C20-CONTRIBUTE-VIEW")
-# 21.10 Query engine embed + theme toggle wiring.
-_theme_js = (
-    "(function(){var b=document.getElementById('theme-toggle');"
-    "if(!b)return;function label(){var t="
-    "document.documentElement.getAttribute('data-theme');"
-    "b.textContent=t==='light'?'Dark mode':'Light mode';"
-    "var m=document.querySelector('meta[name=theme-color]');"
-    "if(m)m.content=t==='light'?'#FAFAF8':'#0F1419';}label();"
-    "b.addEventListener('click',function(){var cur="
-    "document.documentElement.getAttribute('data-theme')"
-    "==='light'?'dark':'light';"
-    "document.documentElement.setAttribute('data-theme',cur);"
-    "try{localStorage.setItem('mathnet-theme-v31',cur);}catch(e){}"
-    "if(window.MathnetPrefs)MathnetPrefs.set({theme:cur,themeExplicit:true});"
-    "label();if(window.MathnetGraph)MathnetGraph.redraw();});})();")
+# 21.10 Query engine embed. Sealed Archive is permanent bone shell: no theme toggle.
+_theme_js = ""
 _query_js = (_HERE / "query_engine.js").read_text(encoding="utf-8")
 _query_ui = (_HERE / "query_ui.js").read_text(encoding="utf-8")
 # _tq_entries was loaded in the Cycle 20 header (PART 1).
@@ -4439,14 +4577,7 @@ patch_once("labFilter();\nvar TARGET_QUEUE",
            "labFilter();\nvar TARGET_QUEUE",
            "C20-PATH-QUEUE-WIRING")
 
-# 21.1b Theme toggle button in the header.
-patch_once('<p class="subtitle">The Mathematical Intelligence '
-           'Network</p></div></div>',
-           '<p class="subtitle">The Mathematical Intelligence '
-           'Network</p></div><button class="theme-toggle" '
-           'id="theme-toggle" aria-label="Toggle light/dark '
-           'theme">Light mode</button></div>',
-           "C20-THEME-BUTTON")
+# 21.1b No theme toggle: bone shell permanent.
 
 # ---- 22. Cycle 21 Part A: deep links + journey copy ----
 # 22.1 Hash scheme: #proof= accepts the legacy slug AND the
@@ -4859,8 +4990,6 @@ _u1_chrome = (
     'stroke="currentColor" stroke-width="2" aria-hidden="true">'
     '<circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>'
     '</button>'
-    '<button class="theme-toggle" id="theme-toggle" '
-    'aria-label="Toggle light/dark theme">Light mode</button>'
     '</div></div>\n'
     '  <div class="ticker" id="ticker"><div class="ticker-inner">'
     f'<span id="ticker-text">{_ticker_text}</span>'
@@ -5237,7 +5366,7 @@ for _vname, _vid, _iid, _sel, _tok in _u1_views:
     _payload = json.dumps(_inner, ensure_ascii=False, separators=(",", ":"))
     if _vname in _U1_EXTERNAL:
         (_HERE / "assets").mkdir(exist_ok=True)
-        (_HERE / "assets" / f"island-{_vname}-v44.json").write_text(
+        (_HERE / "assets" / f"island-{_vname}-v45.json").write_text(
             _payload, encoding="utf-8")
     else:
         _payload = re.sub(r"</script", r"<\\/script", _payload, flags=re.I)
@@ -5254,7 +5383,7 @@ patch_once(
     _u1_islands + "</main>",
     "U1-ISLANDS")
 assert _u1_expect["ai"]["count"] == 26, _u1_expect
-assert _u1_expect["lab"]["count"] == 105, _u1_expect
+assert _u1_expect["lab"]["count"] == 123, _u1_expect
 assert _u1_expect["learn"]["count"] == 4, _u1_expect
 _u1_expect["phys_bridge"] = {"sel": ".phys-card", "count": 1}
 _u1_js = (_HERE / "u1_shell.js").read_text(encoding="utf-8")
@@ -5288,7 +5417,7 @@ _OBS_MAP = {
         "crt", "euler", "division-algorithm", "sqrt-p",
         "euler-product", "prime-reciprocals", "bertrand",
         "quadratic-reciprocity", "sum-two-squares",
-        "four-squares", "flt-four", "mobius-inversion"],
+        "four-squares", "flt-four", "mobius-inversion", "irrationality-of-pi"],
     "Infinity & Change": ["harmonic", "completeness",
         "archimedean", "bolzano-weierstrass", "ivt",
         "rolle", "mvt", "squeeze", "evt",
@@ -5297,7 +5426,7 @@ _OBS_MAP = {
         "holder-inequality", "minkowski-inequality",
         "youngs-inequality-products", "bayes-theorem",
         "markov-inequality", "chebyshev-inequality",
-        "liouville-theorem-complex", "abel-summation"],
+        "liouville-theorem-complex", "abel-summation", "central-limit-theorem-iid", "strong-law-of-large-numbers", "hahn-banach-normed-extension", "stone-weierstrass-real", "tychonoff-product-compactness", "holomorphic-implies-analytic", "stirling-formula"],
     "Algebra & Patterns": ["sum", "geom-sum", "binomial",
         "am-gm", "rational-root", "pigeonhole",
         "basel-problem", "lagrange-group",
@@ -5309,22 +5438,22 @@ _OBS_MAP = {
         "determinant-multiplicativity", "de-moivre-theorem",
         "eisenstein-criterion", "vieta-formulas",
         "orbit-stabilizer", "burnside-lemma",
-        "sylow-first-existence"],
+        "sylow-first-existence", "abel-ruffini-criterion-one-direction", "galois-correspondence"],
     "Frontiers": ["riemann-hypothesis",
         "fermat-last-theorem", "poincare-conjecture-3d",
         "prime-number-theorem", "dirichlet-theorem",
-        "chebyshev-bounds", "weil-conjectures"],
+        "chebyshev-bounds", "weil-conjectures", "halting-problem-undecidability"],
     "Space & Geometry": ["pythagoras", "angle-sum",
         "cauchy-schwarz", "cantor", "well-ordering",
         "schroeder-bernstein", "thales-theorem", "british-flag", "ceva", "heron", "ptolemy",
-        "bessel-inequality", "law-of-cosines"],
+        "bessel-inequality", "law-of-cosines", "minkowski-convex-body"],
 }
 _obs_flat = [x for v in _OBS_MAP.values() for x in v]
 assert sorted(_obs_flat) == sorted(
     t["legacy_id"] for t in m["theorems"]), \
-    "OBS-PARTITION: mapping is not a partition of 87"
+    "OBS-PARTITION: mapping is not a partition of 99"
 assert [len(v) for v in _OBS_MAP.values()] == \
-    [19, 23, 25, 7, 13], "OBS-PARTITION: sizes != 19/23/25/7/13"
+    [20, 30, 27, 8, 14], "OBS-PARTITION: sizes != 20/30/27/8/14"
 _by_legacy = {t["legacy_id"]: t for t in m["theorems"]}
 # foundational reach = descendant cone size (theorems)
 _dep_obs = {}
@@ -5492,6 +5621,11 @@ _pills = (
 # subordinate Dependency Graph.
 _mono_css = (_HERE / "mono.css").read_text(encoding="utf-8")
 patch_once("</style>", _mono_css + "\n</style>", "MONO-CSS")
+# Sealed Archive + Obsidian Plates (25 Dec 2026, Gemini hybrid):
+# final presentation layer, screen-only, after mono.css.
+_sealed_css = (_HERE / "sealed.css").read_text(encoding="utf-8")
+patch_once("</style>", _sealed_css + "\n</style>", "SEALED-CSS")
+html = re.sub(r'<meta name="theme-color" content="#[0-9A-Fa-f]+">', '<meta name="theme-color" content="#F4EFE6">', html, count=1)
 _proof_thm = {pr["id"]: pr["theorem_id"] for pr in m["proofs"]}
 _formal_by_thm = {}
 for _f in m["formal_proofs"]:
@@ -5629,13 +5763,13 @@ _mono_js = (_HERE / "mono.js").read_text(encoding="utf-8")
 # v42: FIGURES registry externalised to a lazy asset
 # (critical-path ceiling); mono.js fetches it on first
 # detail open and fills figure slots async.
-(_HERE / "assets" / "figures-v44.json").write_text(
+(_HERE / "assets" / "figures-v45.json").write_text(
     json.dumps(_figures, ensure_ascii=False,
                separators=(",", ":")), encoding="utf-8")
 patch_once(
     "/* MATHNET deterministic boot",
     "var FIGURES = [];\n"
-    "var FIGURES_ASSET = \"assets/figures-v44.json\";\n"
+    "var FIGURES_ASSET = \"assets/figures-v45.json\";\n"
     + _mono_js +
     "\n/* MATHNET deterministic boot",
     "MONO-JS")
@@ -5709,6 +5843,14 @@ patch_once(
     "/* MATHNET deterministic boot",
     _decoder_js + _u2_js + "\n/* MATHNET deterministic boot",
     "U2-SHELL-JS")
+# Sealed Instrument Plates JS (v45 Gemini mandatory):
+# plate chrome/modal, Lab search toggle, mobile 1-hop graph.
+_sealed_plates_js = (_HERE / "sealed_plates.js").read_text(
+    encoding="utf-8")
+patch_once(
+    "/* MATHNET deterministic boot",
+    _sealed_plates_js + "\n/* MATHNET deterministic boot",
+    "SEALED-PLATES-JS")
 print("U2 decoder symbols:", len(_decoder),
       "videos:", len(_videos))
 

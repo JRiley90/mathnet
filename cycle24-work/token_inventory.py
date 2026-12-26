@@ -56,6 +56,8 @@ SOURCES = [
     "model/obs.js",
     "model/mono.css",
     "model/mono.js",
+    "model/sealed.css",
+    "model/sealed_plates.js",  # sealed10: plate chrome JS, 19/19 sources
 ]
 # Fix U1-3 (11 Dec 2026): the base template must live in the repo so CI
 # checkouts can scan it; the your_files path exists only on this VM and
@@ -69,8 +71,8 @@ ALLOWLIST = {
     ("model/boot_v28.js", "#5b1414"): {"count": 1, "reason": "boot-fail banner fallback must render if stylesheets fail"},
     ("model/boot_v28.js", "#ffe9e9"): {"count": 1, "reason": "boot-fail banner fallback must render if stylesheets fail"},
     ("model/boot_v28.js", "#ff7b7b"): {"count": 1, "reason": "boot-fail banner fallback must render if stylesheets fail"},
-    ("model/build_prototype.py", "#fafaf8"): {"count": 1, "reason": "v43 N22 theme-color must equal light --bg token; meta/JS cannot use CSS var"},
-    ("model/build_prototype.py", "#0f1419"): {"count": 1, "reason": "v43 N22 theme-color must equal dark --bg token; meta/JS cannot use CSS var"},
+    ("model/build_prototype.py", "#f4efe6"): {"count": 1, "reason": "theme-color must equal light --bg bone-shell token; meta/JS cannot use CSS var"},
+    ("model/build_prototype.py", "#101216"): {"count": 1, "reason": "theme-color must equal dark-toggle plate token (--stage-bg/--code-bg); meta/JS cannot use CSS var"},
 }
 
 FUNC_COLOUR = re.compile(
@@ -314,6 +316,8 @@ def self_test():
         ("compound-selector-not-token", ".card, :root{--c:#ff00ff}\n", 1),
         ("print-exempt", "@media print{p{color:#000;background:#fff}}\n", 0),
         ("multiline-lab-selector", "#view-lab .card,\n.other{color:var(--cyan)}\n", 1),
+        ("media-screen-token-block", "@media screen{\n:root{--bg:#f4efe6;--ink:#171614}\n}\n", 0),
+        ("media-screen-stray", "@media screen{\np{color:#ffffff}\n}\n", 1),
     ]
     fails = 0
     for name, css, want in cases:
@@ -355,8 +359,13 @@ def main(argv):
         token, stray, pr = scan_html_text(path.name, path.read_text(encoding="utf-8", errors="ignore"))
         remaining, allowed = apply_allowlist(stray, by_value=True)
         print(f"compiled-html sweep {path.name}: TOKEN {len(token)}, STRAY {len(stray)}, allowlisted {len(allowed)}, unallowlisted {len(remaining)}, print-exempt {len(pr)}")
+        print("allowlisted stray literals (itemised):")
+        for r in allowed: print(f"  {r['file']}:{r['line']} {r['value']}")
+        black = [r for r in token+stray if r["value"] in ("#000000","#000")]
+        print(f"pure-black #000000/#000 in non-print compiled HTML: {len(black)}")
         for val, n in Counter(r["value"] for r in remaining).most_common(15):
             print(f"  {val} x{n}")
+        if black: return 1
         if "--json" in argv:
             jarg = _arg(argv, "--json")
             if jarg is None:
@@ -388,6 +397,16 @@ def main(argv):
     print(f"STRAY literals: {len(stray)} ({len(set(r['value'] for r in stray))} distinct); allowlisted {len(allowed)}; unallowlisted {len(remaining)}; print-exempt {len(pr)}")
     for rel, c in per_file.items():
         print(f"  {rel}: token={c['token']} stray={c['stray']}")
+    sp = per_file.get("model/sealed_plates.js")
+    print(f"sealed_plates source scanned: model/sealed_plates.js token={sp['token'] if sp else 'MISSING'} stray={sp['stray'] if sp else 'MISSING'}")
+    print("allowlisted stray literals (itemised):")
+    for r in allowed:
+        spec = ALLOWLIST.get((r["file"], r["value"]), {})
+        print(f"  {r['file']}:{r['line']} {r['value']} — {spec.get('reason','')}")
+    black = [r for r in token+stray if r["value"] in ("#000000","#000")]
+    print(f"pure-black #000000/#000 in non-print CSS/JS sources: {len(black)} {black}")
+    if black:
+        print("STRICT FAIL: pure black present in non-print sources"); return 1
     print("top unallowlisted stray values:")
     for val, n in Counter(r["value"] for r in remaining).most_common(15):
         print(f"  {val} x{n}")

@@ -1,6 +1,6 @@
 [
  {
-  "banzai_line": "He wanted tables made by steam because human arithmetic kept killing sailors.",
+  "banzai_line": "He wanted tables made by steam because human arithmetic kept making deadly errors for sailors relying on them.",
   "category": "firsts",
   "caveats": "The full Difference Engine No. 1 was never built in Babbage's lifetime; the working engine visitors see is Difference Engine No. 2, built by the Science Museum from his later designs and completed in 2002.",
   "corroborating_source": {
@@ -34,6 +34,16 @@
     "label": "government money given to start work in 1823",
     "source_ref": "corroborating_source",
     "value": "£1,700"
+   },
+   {
+    "label": "Difference Engine No. 2 completed by the Science Museum",
+    "value": "2002",
+    "source_ref": "source"
+   },
+   {
+    "label": "year Babbage reportedly wished calculations had been executed by steam",
+    "value": "1821",
+    "source_ref": "source"
    }
   ],
   "organisation": "Royal Astronomical Society",
@@ -96,7 +106,7 @@
   "year": 1843
  },
  {
-  "banzai_line": "Boole did algebra on thinking itself, and every computer still runs on it.",
+  "banzai_line": "Boole did algebra on thinking itself, and every computer since still quietly runs on that same idea.",
   "category": "maths-ai",
   "caveats": "Boole's system was not identical to modern Boolean algebra; later mathematicians, including those who applied it to switching circuits, reshaped it. His earlier 1847 work had already introduced much of the idea.",
   "corroborating_source": {
@@ -124,6 +134,11 @@
     "label": "date of Boole's preface",
     "source_ref": "corroborating_source",
     "value": "30 November 1853"
+   },
+   {
+    "label": "year of Boole's earlier work on logic",
+    "value": "1847",
+    "source_ref": "source"
    }
   ],
   "organisation": "Queen's College, Cork",
@@ -141,7 +156,7 @@
   "year": 1854
  },
  {
-  "banzai_line": "Holes in cards, mercury, electricity — and a whole country counted in months.",
+  "banzai_line": "Holes in cards, mercury and electricity, and a whole country counted in months instead of years.",
   "category": "records",
   "caveats": "The tabulator counted and sorted; it was not a general-purpose computer. Savings and speed figures come from Census Bureau and IBM histories and should be read as their reported figures.",
   "corroborating_source": {
@@ -196,7 +211,7 @@
   "year": 1890
  },
  {
-  "banzai_line": "He numbered proofs, built a sentence that talks about itself, and maths hit a wall it can prove is there.",
+  "banzai_line": "He numbered proofs, built a sentence that talks about itself, and maths hit a wall it can prove.",
   "category": "maths-ai",
   "caveats": "The theorems apply only to systems that are consistent, effectively axiomatised and strong enough to express elementary arithmetic; they do not mean mathematics is arbitrary or that nothing can be proved. Gödel's original first theorem used a stronger omega-consistency assumption, later weakened by Rosser.",
   "corroborating_source": {
@@ -394,7 +409,7 @@
   "year": 1943
  },
  {
-  "banzai_line": "Thirty tons, 18,000 tubes, 5,000 sums a second — the room was the computer.",
+  "banzai_line": "Thirty tons, eighteen thousand tubes, five thousand sums a second: the room itself was the computer.",
   "category": "firsts",
   "caveats": "Calling ENIAC simply 'the first computer' needs qualification: earlier machines existed, and its claim is usually stated as an early general-purpose electronic digital computer that was completed and made public. Tube counts are often rounded to 18,000. The women who programmed and operated ENIAC were not properly credited at the unveiling.",
   "corroborating_source": {
@@ -433,6 +448,11 @@
     "label": "cost reported by Communications of the ACM",
     "source_ref": "corroborating_source",
     "value": "$487,000"
+   },
+   {
+    "label": "speed compared with contemporaries, according to the Computer History Museum",
+    "value": "about 1,000 times faster",
+    "source_ref": "source"
    }
   ],
   "organisation": "University of Pennsylvania",
@@ -450,9 +470,9 @@
   "year": 1946
  },
  {
-  "banzai_line": "A baby machine, 17 instructions, 52 minutes — and software was born.",
+  "banzai_line": "A baby machine, seventeen instructions, fifty-two minutes of grinding, and software was quietly born in Manchester.",
   "category": "firsts",
-  "caveats": "The Baby was an experimental testbed with a tiny memory, not a usable general computer. Some accounts round the run to 53 minutes; the University of Manchester account used here says 52 minutes.",
+  "caveats": "The Baby was an experimental testbed with a tiny memory, not a usable general computer. Some accounts round the run a minute longer; the University of Manchester account used here says 52 minutes.",
   "corroborating_source": {
    "primary": false,
    "publisher": "Science and Industry Museum",
@@ -507,7 +527,7 @@
   "year": 1948
  },
  {
-  "banzai_line": "Shannon weighed information, named the bit, and every network since lives by his limits.",
+  "banzai_line": "Shannon weighed information, named the bit, and every network since still lives by his hard limits.",
   "category": "maths-ai",
   "caveats": "Shannon built on earlier work by Nyquist and Hartley, and the paper deliberately excludes meaning; it measures information for engineering purposes, not understanding.",
   "corroborating_source": {
@@ -680,9 +700,9 @@
   "category": "firsts",
   "corroborating_source": {
    "primary": false,
-   "publisher": "Chess Programming Wiki",
+   "publisher": "Wikipedia",
    "title": "Turochamp",
-   "url": "https://chessprogramming.org/Turochamp",
+   "url": "https://en.wikipedia.org/wiki/Turochamp",
    "year": 2026
   },
   "credit": [
@@ -715,9 +735,9 @@
   "sort_date": "1952",
   "source": {
    "primary": false,
-   "publisher": "Wikipedia",
+   "publisher": "Chess Programming Wiki",
    "title": "Turochamp",
-   "url": "https://en.wikipedia.org/wiki/Turochamp",
+   "url": "https://chessprogramming.org/Turochamp",
    "year": 2026
   },
   "story": "Turing wrote the program with David Champernowne in 1948, before any computer existed that could run it, so in the summer of 1952 he became the computer himself — working through its calculations by hand, up to 30 minutes a move, against his colleague Alick Glennie. Turochamp lost in 29 moves, but the game proved the idea worked. The program's search-and-score design followed Shannon's recipe almost exactly.",
@@ -842,7 +862,7 @@
   "year": 1956
  },
  {
-  "banzai_line": "Parentheses all the way down, and the program can read itself.",
+  "banzai_line": "Parentheses all the way down, and the program can read and rewrite itself like data too.",
   "category": "firsts",
   "caveats": "Dating LISP to 1958 refers to its invention and the start of implementation at MIT; the defining journal paper appeared in April 1960, and some listings give 1960 as the year it first appeared.",
   "corroborating_source": {
@@ -871,6 +891,11 @@
     "label": "journal volume, number and pages of McCarthy's 1960 paper",
     "source_ref": "corroborating_source",
     "value": "volume 3, number 4, pages 184-195"
+   },
+   {
+    "label": "IBM machine LISP was wanted for",
+    "value": "IBM 704",
+    "source_ref": "additional_sources[0]"
    }
   ],
   "organisation": "Massachusetts Institute of Technology",
@@ -885,7 +910,16 @@
   "story": "McCarthy wanted a language for artificial intelligence work on the IBM 704, suited to symbolic expressions rather than only numbers. Implementation began at MIT in the autumn of 1958, with Steve Russell realising that the eval function could be implemented in machine code. McCarthy published the design in Communications of the ACM in April 1960, volume 3, number 4, pages 184 to 195. LISP became a main language of early artificial intelligence research.",
   "title": "McCarthy invents LISP, where programs are lists",
   "why_interesting": "Treating code as data made programs that write and transform programs natural, an idea that still shapes programming languages.",
-  "year": 1958
+  "year": 1958,
+  "additional_sources": [
+   {
+    "primary": false,
+    "publisher": "Stanford University",
+    "title": "History of Lisp: LISP prehistory - Summer 1956 through Summer 1958",
+    "url": "https://www-formal.stanford.edu/jmc/history/lisp/node2.html",
+    "year": 1996
+   }
+  ]
  },
  {
   "banzai_line": "Given only the rules, it practised against itself and outplayed its own programmer within hours. In the fifties.",
@@ -991,7 +1025,7 @@
   "year": 1960
  },
  {
-  "banzai_line": "Draw it rough, tell it the rules, and the machine tidies the geometry.",
+  "banzai_line": "Draw it rough, tell it the rules, and the machine tidies the geometry until it behaves.",
   "category": "firsts",
   "caveats": "Sketchpad ran on the one-off TX-2 at Lincoln Laboratory, not on a commercial machine, so its influence spread through people and later systems rather than through copies of the program itself. Claims that it was the first graphical interface should be read as earliest complete example of its kind.",
   "corroborating_source": {
@@ -1200,7 +1234,7 @@
   "year": 1965
  },
  {
-  "banzai_line": "Not yes, not no: Zadeh made maybe into proper mathematics",
+  "banzai_line": "Not yes, not no: Zadeh made maybe into proper mathematics that engineers could actually build with.",
   "category": "maths-ai",
   "caveats": "A membership grade is not a probability: 0.7 means the object fits the category to that degree, not that there is a 70 per cent chance it belongs. Graded and many-valued ideas existed earlier in logic; Zadeh's contribution was the fuzzy set framework and its set operations.",
   "corroborating_source": {
@@ -1233,6 +1267,11 @@
     "label": "citations reported by Berkeley in 2017",
     "source_ref": "corroborating_source",
     "value": "over 90,000"
+   },
+   {
+    "label": "example membership grade, not a probability",
+    "value": "0.7 (not a 70 per cent chance)",
+    "source_ref": "source"
    }
   ],
   "organisation": "University of California, Berkeley",
@@ -1369,6 +1408,11 @@
     "label": "pages of the paper",
     "source_ref": "corroborating_source",
     "value": "21-27"
+   },
+   {
+    "label": "years of Fix and Hodges reports credited",
+    "value": "1951 and 1952",
+    "source_ref": "additional_sources[0]"
    }
   ],
   "organisation": "Stanford University and Stanford Research Institute",
@@ -1383,17 +1427,26 @@
   "story": "The nearest neighbour rule is almost embarrassingly simple: keep labelled examples, and copy the label of the closest one. Cover and Hart compared it with the Bayes rule, which knows the true underlying distribution and cannot be beaten. Their bounds were the tightest possible for suitably smooth distributions, so, as they put it, half the classification information in an infinite sample is contained in the nearest neighbour. The result gave a firm theoretical footing to a method that needed no model of the data at all.",
   "title": "Cover and Hart prove the nearest neighbour is never far from best possible",
   "why_interesting": "One of the simplest learning rules imaginable comes with a guarantee: in the limit it is at worst twice as error-prone as the best possible classifier.",
-  "year": 1967
+  "year": 1967,
+  "additional_sources": [
+   {
+    "primary": false,
+    "publisher": "Project Euclid (The Annals of Statistics)",
+    "title": "Nearest Neighbor Classification with Dependent Training Sequences",
+    "url": "https://projecteuclid.org/journals/annals-of-statistics/volume-29/issue-5/Nearest-neighbor-classification-with-dependent-training-sequences/10.1214/aos/1013203460.pdf",
+    "year": 2001
+   }
+  ]
  },
  {
   "banzai_line": "They proved exactly where one layer stops, not that learning was impossible. The myth grew bigger than the maths.",
   "category": "people",
   "corroborating_source": {
    "primary": false,
-   "publisher": "Google Books (MIT Press catalogue record)",
-   "title": "Perceptrons; an Introduction to Computational Geometry",
-   "url": "https://books.google.com/books?id=Ow1OAQAAIAAJ",
-   "year": 1969
+   "publisher": "Wikipedia",
+   "title": "Perceptrons (book)",
+   "url": "https://en.wikipedia.org/wiki/Perceptrons_(book)",
+   "year": 2026
   },
   "credit": [
    "Marvin Minsky",
@@ -1415,10 +1468,10 @@
   "sort_date": "1969",
   "source": {
    "primary": false,
-   "publisher": "Wikipedia",
-   "title": "Perceptrons (book)",
-   "url": "https://en.wikipedia.org/wiki/Perceptrons_(book)",
-   "year": 2026
+   "publisher": "Google Books (MIT Press catalogue record)",
+   "title": "Perceptrons; an Introduction to Computational Geometry",
+   "url": "https://books.google.com/books?id=Ow1OAQAAIAAJ",
+   "year": 1969
   },
   "story": "Minsky and Papert's 1969 book proved, rigorously, what a single-layer perceptron with local detectors cannot do — parity, and with it XOR, unless a detector sees the whole input at once. The result was precise, but its reputation outgrew it: funding for neural-network research dried up for years, and the book was retold as a proof that neural networks were a dead end. It proved no such thing — multilayer networks with hidden units were never covered by its theorems. When backpropagation arrived, the field resumed almost exactly where the book had drawn its line.",
   "title": "The book that drew the line at one layer",
@@ -1737,7 +1790,7 @@
   "year": 1973
  },
  {
-  "banzai_line": "The engine of modern AI sat in a library for twelve years because nobody looked",
+  "banzai_line": "The engine of modern AI sat in a library for twelve years because almost nobody looked.",
   "category": "surprises",
   "caveats": "Werbos did not invent the chain rule, and reverse-mode differentiation had been described earlier, notably by Seppo Linnainmaa in the early 1970s; Parker, Le Cun and the Rumelhart group also derived backpropagation independently in the 1980s. Some catalogues date the thesis degree to 1975, so only the year 1974 is claimed here.",
   "corroborating_source": {
@@ -1770,6 +1823,16 @@
     "label": "date of the Rumelhart, Hinton and Williams Nature letter",
     "source_ref": "corroborating_source",
     "value": "9 October 1986"
+   },
+   {
+    "label": "decades of earlier reverse-mode and independent backpropagation work",
+    "value": "1970s and 1980s",
+    "source_ref": "corroborating_source"
+   },
+   {
+    "label": "year some catalogues date the thesis degree to",
+    "value": "1975",
+    "source_ref": "additional_sources[0]"
    }
   ],
   "organisation": "Harvard University",
@@ -1784,10 +1847,19 @@
   "story": "Werbos was working on forecasting and social systems, not on the artificial intelligence mainstream, and the thesis sat largely unread by that community. The idea resurfaced publicly in 1986, when Rumelhart, Hinton and Williams published their Nature letter on learning by back-propagating errors, twelve years later. Werbos's thesis was reprinted in his 1994 book The Roots of Backpropagation so that people could finally read it. The same training method now sits underneath most modern neural networks.",
   "title": "Werbos hides backpropagation in a thesis about forecasting society",
   "why_interesting": "The training method behind today's large neural networks was written down in 1974, in a thesis aimed at the behavioural sciences, and then mostly ignored for over a decade.",
-  "year": 1974
+  "year": 1974,
+  "additional_sources": [
+   {
+    "primary": false,
+    "publisher": "Google Books",
+    "title": "Beyond Regression: New Tools for Prediction and Analysis in the Behavioral Sciences",
+    "url": "https://books.google.com/books?id=z81XmgEACAAJ",
+    "year": 1975
+   }
+  ]
  },
  {
-  "banzai_line": "Breed your answers, keep the fittest, and let the weak ones die off",
+  "banzai_line": "Breed your answers, keep the fittest, let the weak ones die off, and evolution does the searching.",
   "category": "maths-ai",
   "caveats": "Holland developed the ideas through the 1960s and 1970s, so 1975 is the book's publication, not a single moment of invention, and other evolution-inspired methods were developed in parallel elsewhere. The citation count is as reported by Michigan and will have grown since.",
   "corroborating_source": {
@@ -1815,6 +1887,11 @@
     "label": "citations reported by the University of Michigan",
     "source_ref": "corroborating_source",
     "value": "more than 50,000"
+   },
+   {
+    "label": "decades through which Holland developed the ideas",
+    "value": "1960s and 1970s",
+    "source_ref": "additional_sources[0]"
    }
   ],
   "organisation": "University of Michigan",
@@ -1829,7 +1906,16 @@
   "story": "Holland wanted a mathematical theory of adaptation itself, not just a trick for optimisation, and he applied the same framework to biology, control and artificial intelligence. His schema theory tried to explain why short, above-average patterns within strings get tried more often as generations pass. The book was 183 pages and, according to the University of Michigan, has been cited more than 50,000 times. Genetic algorithms spread widely through engineering in the following decade.",
   "title": "Holland publishes the book that launched genetic algorithms",
   "why_interesting": "It turned evolution into an explicit search method with a theory attached, and linked computer science to mathematical genetics in one framework.",
-  "year": 1975
+  "year": 1975,
+  "additional_sources": [
+   {
+    "primary": false,
+    "publisher": "Complexity",
+    "title": "Genetic Algorithms: An Overview",
+    "url": "https://citeseerx.ist.psu.edu/document?doi=630a7d2f0506cb5a01b09f07eef8a3b5a3af0387&repid=rep1&type=pdf",
+    "year": 1995
+   }
+  ]
  },
  {
   "banzai_line": "Four colours suffice for any map, said the computer after checking every case. Mathematicians argued about it for years.",
@@ -2093,7 +2179,7 @@
   "year": 1980
  },
  {
-  "banzai_line": "Move the pattern anywhere you like: the neocognitron still knows what it saw",
+  "banzai_line": "Move the pattern anywhere you like: the neocognitron still knows exactly what it saw before, wherever it lands.",
   "category": "firsts",
   "caveats": "Preliminary reports of the neocognitron appeared in 1979; April 1980 is the full journal paper. It was demonstrated by simulation on a small set of patterns, learned without labels rather than by backpropagation, and should be called an inspiration for convolutional networks, not the same thing.",
   "corroborating_source": {
@@ -2143,7 +2229,7 @@
   "year": 1980
  },
  {
-  "banzai_line": "Flawless answers from a room where nobody understands a word",
+  "banzai_line": "Flawless answers from a room where nobody inside understands a single word of Chinese at all.",
   "category": "surprises",
   "caveats": "This is a contested philosophical argument, not an experimental result, and replies such as the systems reply have been pressed since 1980. Searle allowed that a machine with the right causal powers, as brains have, could think; his target was the claim that executing a program alone is sufficient for understanding.",
   "corroborating_source": {
@@ -2299,7 +2385,7 @@
   "year": 1982
  },
  {
-  "banzai_line": "Forty years of typing in what everybody already knows and nobody says",
+  "banzai_line": "Forty years of typing in what everybody already knows and nobody ever bothers saying out loud.",
   "category": "records",
   "caveats": "The July 1984 start and the assertion and concept counts come from the corroborating source and Cycorp's own reported figures, not from an independent audit. A huge knowledge base is not by itself evidence of human-like common sense, and whether the approach succeeded remains disputed.",
   "corroborating_source": {
@@ -2445,11 +2531,11 @@
   "category": "surprises",
   "caveats": "Moravec's paradox is an observation, not a theorem — an empirical pattern about which tasks turned out hard, stated in a book rather than proved.",
   "corroborating_source": {
-   "primary": true,
-   "publisher": "Carnegie Mellon University Robotics Institute",
-   "title": "Mind Children: the future of robot and human intelligence",
-   "url": "https://www.ri.cmu.edu/publications/mind-children-the-future-of-robot-and-human-intelligence",
-   "year": 1988
+   "primary": false,
+   "publisher": "Wikipedia (quoting Moravec, Mind Children, Harvard University Press, 1988)",
+   "title": "Moravec's paradox",
+   "url": "https://en.wikipedia.org/wiki/Moravec%27s_paradox",
+   "year": 2026
   },
   "credit": [
    "Hans Moravec"
@@ -2469,11 +2555,11 @@
   "organisation": "Carnegie Mellon University",
   "sort_date": "1988",
   "source": {
-   "primary": false,
-   "publisher": "Wikipedia (quoting Moravec, Mind Children, Harvard University Press, 1988)",
-   "title": "Moravec's paradox",
-   "url": "https://en.wikipedia.org/wiki/Moravec%27s_paradox",
-   "year": 2026
+   "primary": true,
+   "publisher": "Carnegie Mellon University Robotics Institute",
+   "title": "Mind Children: the future of robot and human intelligence",
+   "url": "https://www.ri.cmu.edu/publications/mind-children-the-future-of-robot-and-human-intelligence",
+   "year": 1988
   },
   "story": "Hans Moravec, a roboticist at Carnegie Mellon, noticed the pattern from the workshop floor: the tasks adults find intellectually hard — chess, checkers, intelligence tests — yielded to computers early, while the perception and mobility of a one-year-old resisted decades of effort. He set the observation down in his 1988 book Mind Children, explaining it by evolution: sensorimotor skills are ancient and deeply optimised, abstract reasoning is recent and comparatively shallow. The paradox still predicts where AI surprises us — fluent at examinations, clumsy at folding laundry.",
   "title": "Hard thinking is easy; easy moving is hard",
@@ -2481,7 +2567,7 @@
   "year": 1988
  },
  {
-  "banzai_line": "Vague, but exciting: four words in a margin, then the whole planet got linked.",
+  "banzai_line": "Vague, but exciting: four words in a margin, then the whole planet slowly got linked together.",
   "category": "firsts",
   "caveats": "The proposal itself is dated March 1989 and was redistributed in May 1990; the exact day, 12 March 1989, comes from later CERN histories rather than the document's own heading. The 1989 proposal did not yet name the system the World Wide Web, and Robert Cailliau joined as co-advocate in the reformulated 1990 proposal.",
   "corroborating_source": {
@@ -2514,6 +2600,11 @@
     "label": "date CERN released the Web royalty-free",
     "source_ref": "corroborating_source",
     "value": "30 April 1993"
+   },
+   {
+    "label": "year proposal redistributed and first browser and server built",
+    "value": "1990",
+    "source_ref": "additional_sources[0]"
    }
   ],
   "organisation": "CERN, Geneva",
@@ -2525,10 +2616,18 @@
    "url": "https://www.w3.org/History/1989/proposal.html",
    "year": 1989
   },
-  "story": "CERN's problem was practical: accelerator and experiment information was scattered across incompatible machines and personal files, and people rotated through the laboratory constantly. Berners-Lee proposed linked documents held on many networked machines, read by a browser that followed links wherever they led, with no central authority deciding what could connect to what. The Web was never made an official CERN project, but Sendall let him use a NeXT workstation for the idea. By the end of 1990 he had built the first browser, the first server and the core ideas of HTTP, HTML and the URL. On 30 April 1993 CERN released the Web royalty-free, which let anyone build on it.",
+  "story": "CERN's problem was practical: accelerator and experiment information was scattered across incompatible machines and personal files, and people rotated through the laboratory constantly. Berners-Lee proposed linked documents held on many networked machines, read by a browser that followed links wherever they led, with no central authority deciding what could connect to what. The Web was never made an official CERN project, but Sendall let him use a NeXT workstation for the idea. By the end of 1990 he had built the first browser, the first server and the core ideas of HTTP, HTML and the URL; on 30 April 1993 CERN released the Web royalty-free, which let anyone build on it.",
   "title": "Berners-Lee proposes the World Wide Web to CERN",
   "why_interesting": "A modest internal proposal about losing information at a physics laboratory became the medium most of the world now reads, publishes and builds on, largely because its links needed nobody's permission.",
-  "year": 1989
+  "year": 1989,
+  "additional_sources": [
+   {
+    "primary": false,
+    "publisher": "CERN (via Google Arts & Culture)",
+    "title": "The birth of the World Wide Web",
+    "url": "https://artsandculture.google.com/story/5AVhmV4JkYtgJw"
+   }
+  ]
  },
  {
   "banzai_line": "No hand-drawn rules, just pixels in and the network taught itself what a digit looks like.",
@@ -2570,6 +2669,26 @@
     "label": "independent parameters in the network",
     "source_ref": "corroborating_source",
     "value": "9,760"
+   },
+   {
+    "label": "input image size in pixels",
+    "value": "16 by 16",
+    "source_ref": "source"
+   },
+   {
+    "label": "detector size shared across each feature map",
+    "value": "5 by 5",
+    "source_ref": "source"
+   },
+   {
+    "label": "camera-captured digits recognised per second by companion implementation",
+    "value": "10 to 12",
+    "source_ref": "corroborating_source"
+   },
+   {
+    "label": "year of later work the LeNet name belongs to",
+    "value": "1998",
+    "source_ref": "corroborating_source"
    }
   ],
   "organisation": "AT&T Bell Laboratories, Holmdel, New Jersey",
@@ -2581,13 +2700,13 @@
    "url": "https://jovanaeducation.com/library/lecun-1989",
    "year": 1989
   },
-  "story": "The digits came from envelopes that had passed through the post office in Buffalo, New York, segmented by Postal Service contractors into 9,298 single digits. Instead of connecting every pixel to every unit, the team shared one small 5 by 5 detector across the whole image in each feature map, so the same stroke or corner could be found wherever it appeared. A second convolutional layer combined those simple features into more complex ones, and backpropagation learned every weight end to end. A companion implementation on a digital signal processing board recognised camera-captured digits at 10 to 12 characters per second. The design became the ancestor of LeNet-5 and of modern convolutional networks for images.",
+  "story": "The digits came from envelopes that had passed through the post office in Buffalo, New York, segmented by Postal Service contractors into 9,298 single digits. Instead of connecting every pixel to every unit, the team shared one small 5 by 5 detector across the whole image in each feature map, so the same stroke or corner could be found wherever it appeared. A second convolutional layer combined those simple features into more complex ones, and backpropagation learned every weight end to end. A companion implementation on a digital signal processing board recognised camera-captured digits at 10 to 12 characters per second; the design became the ancestor of LeNet-5 and of modern convolutional networks for images.",
   "title": "A neural network learns to read handwritten zip codes from the pixels",
   "why_interesting": "It showed that a network could learn its own visual features from raw pixels on a real industrial problem, rather than relying on features designed by hand, which is the recipe behind most modern computer vision.",
   "year": 1989
  },
  {
-  "banzai_line": "Give it yesterday's thoughts as today's input and it starts finding words nobody marked.",
+  "banzai_line": "Give it yesterday's thoughts as today's input and it starts finding words and structure nobody marked.",
   "category": "maths-ai",
   "caveats": "The corpora were small, artificial and generated from simple grammars, so the results show emergent structure in a toy setting rather than language learning at real scale. Elman himself warned that averaging hidden states can produce spurious clusters, and the simple recurrent network's memory fades over more than a handful of steps.",
   "corroborating_source": {
@@ -2620,6 +2739,11 @@
     "label": "distinct words in the lexical-classes simulation (10,000 sentences, 150 hidden units)",
     "source_ref": "corroborating_source",
     "value": "29"
+   },
+   {
+    "label": "year of Jordan's recurrent proposal it built on",
+    "value": "1986",
+    "source_ref": "additional_sources[0]"
    }
   ],
   "organisation": "University of California, San Diego",
@@ -2631,10 +2755,19 @@
    "url": "https://doi.org/10.1207/s15516709cog1402_1",
    "year": 1990
   },
-  "story": "Elman's trick was to represent time implicitly, through its effect on processing, rather than as an extra input dimension. In one simulation a stream of 4,963 letters with no spaces, drawn from 200 sentences over a 15-word vocabulary, was fed to a network with 20 hidden units; prediction error spiked at the start of each word, revealing boundaries it had never been shown. In another, 10,000 short sentences over 29 words were given to a network with 150 hidden units, whose internal states clustered nouns from verbs and animate from inanimate words. When the word 'man' was replaced by the invented word 'zog', the network placed it where 'man' had been, with no further training. The architecture, building on Jordan's 1986 recurrent proposal, became known as the Elman network.",
+  "story": "Elman's trick was to represent time implicitly, through its effect on processing, rather than as an extra input dimension. In one simulation a stream of 4,963 letters with no spaces, drawn from 200 sentences over a 15-word vocabulary, was fed to a network with 20 hidden units; prediction error spiked at the start of each word, revealing boundaries it had never been shown. In another, 10,000 short sentences over 29 words were given to a network with 150 hidden units, whose internal states clustered nouns from verbs and animate from inanimate words. When the word 'man' was replaced by the invented word 'zog', the network placed it where 'man' had been, with no further training; the architecture, building on Jordan's 1986 recurrent proposal, became known as the Elman network.",
   "title": "Elman's recurrent network finds structure in time",
   "why_interesting": "It demonstrated that grammar-like categories can emerge inside a network from prediction alone, with memory carried in its own changing state, the founding idea behind recurrent networks for sequences and language.",
-  "year": 1990
+  "year": 1990,
+  "additional_sources": [
+   {
+    "primary": false,
+    "publisher": "Kluwer Academic Publishers (Machine Learning)",
+    "title": "Graded State Machines: The Representation of Temporal Contingencies in Simple Recurrent Networks",
+    "url": "https://consciousbrain.ulb.be/uploads/2016/01/91-ml.pdf",
+    "year": 1991
+   }
+  ]
  },
  {
   "banzai_line": "It practised endlessly against itself and emerged a professional. Self-teaching worked long before it became fashionable.",
@@ -2681,20 +2814,20 @@
  {
   "additional_sources": [
    {
-    "primary": false,
-    "publisher": "CompHist",
-    "title": "Edward Feigenbaum and the Expert System",
-    "url": "https://www.geschichte-der-informatik.de/articles/edward_feigenbaum_and_the_expert_system/",
+    "primary": true,
+    "publisher": "ACM A.M. Turing Award site",
+    "title": "Edward A Feigenbaum — A.M. Turing Award Laureate",
+    "url": "https://amturing.acm.org/award_winners/feigenbaum_4167235.cfm?searchterm=business+intelligence+education",
     "year": 2026
    }
   ],
   "banzai_line": "Knowledge is the power, he argued, and built systems that proved it. Computing's highest honour eventually agreed with him.",
   "category": "people",
   "corroborating_source": {
-   "primary": true,
-   "publisher": "ACM A.M. Turing Award site",
-   "title": "Edward A Feigenbaum — A.M. Turing Award Laureate",
-   "url": "https://amturing.acm.org/award_winners/feigenbaum_4167235.cfm?searchterm=business+intelligence+education",
+   "primary": false,
+   "publisher": "CompHist",
+   "title": "Edward Feigenbaum and the Expert System",
+   "url": "https://www.geschichte-der-informatik.de/articles/edward_feigenbaum_and_the_expert_system/",
    "year": 2026
   },
   "credit": [
@@ -2714,12 +2847,12 @@
    },
    {
     "label": "DENDRAL begun at Stanford with Joshua Lederberg",
-    "source_ref": "additional_sources[0]",
+    "source_ref": "corroborating_source",
     "value": "1965"
    },
    {
     "label": "Paper naming knowledge engineering",
-    "source_ref": "additional_sources[0]",
+    "source_ref": "corroborating_source",
     "value": "1977"
    }
   ],
@@ -2772,6 +2905,16 @@
     "label": "raw error of LeNet-1 on the Postal Service digits, beaten by degree 2 and higher polynomials",
     "source_ref": "corroborating_source",
     "value": "5.1%"
+   },
+   {
+    "label": "Bell Laboratories system matched on NIST digits",
+    "value": "LeNet-4",
+    "source_ref": "additional_sources[0]"
+   },
+   {
+    "label": "year of Boser, Guyon and Vapnik kernel work",
+    "value": "1992",
+    "source_ref": "additional_sources[1]"
    }
   ],
   "organisation": "AT&T Bell Laboratories, Holmdel, New Jersey",
@@ -2783,10 +2926,25 @@
    "url": "https://doi.org/10.1007/BF00994018",
    "year": 1995
   },
-  "story": "The method maps inputs into a very high-dimensional feature space and builds the linear boundary with the widest margin there, yet never forms that space explicitly because a kernel function stands in for the dot product. Only the nearest training points, the support vectors, determine the boundary, so the solution depends on their number rather than on the dimension of the space. Cortes and Vapnik's own addition was the soft margin, which trades a wider margin against tolerated training errors through a constant chosen in practice by cross-validation. On the smaller Postal Service digit set, degree 2 and higher polynomials beat LeNet-1's 5.1 per cent raw error. The paper called the machine a support-vector network; the name that stuck was support vector machine.",
+  "story": "The method maps inputs into a very high-dimensional feature space and builds the linear boundary with the widest margin there, yet never forms that space explicitly because a kernel function stands in for the dot product. Only the nearest training points, the support vectors, determine the boundary, so the solution depends on their number rather than on the dimension of the space. Cortes and Vapnik's own addition was the soft margin, which trades a wider margin against tolerated training errors through a constant chosen in practice by cross-validation. On the smaller Postal Service digit set, degree 2 and higher polynomials beat LeNet-1's 5.1 per cent raw error; the paper called the machine a support-vector network; the name that stuck was support vector machine.",
   "title": "Cortes and Vapnik's support-vector networks draw the widest margin",
   "why_interesting": "It gave machine learning a convex, theory-backed classifier whose generalisation is controlled by margin and support vectors rather than raw parameter count, and it became the default tool for roughly fifteen years until deep networks overtook it.",
-  "year": 1995
+  "year": 1995,
+  "additional_sources": [
+   {
+    "primary": false,
+    "publisher": "Computer Vision Online",
+    "title": "Support-Vector Networks",
+    "url": "https://computervisiononline.com/explains/svm-paper/"
+   },
+   {
+    "primary": false,
+    "publisher": "Max-Planck-Institut für biologische Kybernetik / Australian National University (authors' manuscript)",
+    "title": "Support Vector Machines and Kernel Algorithms",
+    "url": "https://alex.smola.org/papers/2002/SchSmo02b.pdf",
+    "year": 2002
+   }
+  ]
  },
  {
   "additional_sources": [
@@ -2892,6 +3050,21 @@
     "label": "year Freund and Schapire received the Gödel Prize for the paper",
     "source_ref": "corroborating_source",
     "value": "2003"
+   },
+   {
+    "label": "year of experimental AdaBoost paper",
+    "value": "1996",
+    "source_ref": "source"
+   },
+   {
+    "label": "year Schapire answered the boosting question",
+    "value": "1990",
+    "source_ref": "additional_sources[0]"
+   },
+   {
+    "label": "year of Viola-Jones face detector AdaBoost later powered",
+    "value": "2001",
+    "source_ref": "additional_sources[1]"
    }
   ],
   "organisation": "AT&T Labs, Florham Park, New Jersey",
@@ -2903,10 +3076,26 @@
    "url": "https://cs.cmu.edu/afs/cs/user/bhiksha/WWW/courses/mlsp.fall2010/class7/freund.boosting.pdf",
    "year": 1997
   },
-  "story": "The question came from Kearns and Valiant: can a learner that is only slightly better than guessing be boosted into one with arbitrarily high accuracy? Schapire answered yes in 1990, but early algorithms were impractical because they needed the weak learner's worst-case edge in advance. Freund and Schapire derived AdaBoost from a multiplicative-weights method for online allocation, called Hedge, run in reverse. They proved that if every weak hypothesis beats chance, the combined classifier's training error falls exponentially fast in the number of rounds. The paper received the 2003 Gödel Prize, and AdaBoost later powered the Viola-Jones real-time face detector of 2001.",
+  "story": "The question came from Kearns and Valiant: can a learner that is only slightly better than guessing be boosted into one with arbitrarily high accuracy? Schapire answered yes in 1990, but early algorithms were impractical because they needed the weak learner's worst-case edge in advance. Freund and Schapire derived AdaBoost from a multiplicative-weights method for online allocation, called Hedge, run in reverse. They proved that if every weak hypothesis beats chance, the combined classifier's training error falls exponentially fast in the number of rounds; the paper received the 2003 Gödel Prize, and AdaBoost later powered the Viola-Jones real-time face detector of 2001.",
   "title": "AdaBoost turns weak learners into a strong one",
   "why_interesting": "AdaBoost made boosting practical: a few lines of reweighting turn decision stumps barely better than chance into a strong classifier, with a proof that training error collapses exponentially.",
-  "year": 1997
+  "year": 1997,
+  "additional_sources": [
+   {
+    "primary": false,
+    "publisher": "Kluwer Academic Publishers (Machine Learning)",
+    "title": "The Strength of Weak Learnability",
+    "url": "https://esmeml.github.io/01-lectures/Schapire1990_Article_TheStrengthOfWeakLearnability.pdf",
+    "year": 1990
+   },
+   {
+    "primary": false,
+    "publisher": "Carnegie Mellon University (paper reproduction)",
+    "title": "Robust Real-time Object Detection, Second International Workshop on Statistical and Computational Theories of Vision, Vancouver, July 13, 2001",
+    "url": "https://www.cs.cmu.edu/~efros/courses/LBMV07/Papers/viola-IJCV-01.pdf",
+    "year": 2001
+   }
+  ]
  },
  {
   "banzai_line": "A little carousel of error kept flowing unchanged so the network could remember things from long ago",
@@ -3082,7 +3271,7 @@
   "year": 1998
  },
  {
-  "banzai_line": "A page matters if important pages point at it, and the maths untangles that circle.",
+  "banzai_line": "A page matters if important pages point at it, and the maths untangles that circle neatly.",
   "category": "maths-ai",
   "caveats": "PageRank was one part of a full system that also used anchor text, font and position cues and proximity; the paper does not claim links alone did everything. The formula as printed sums to the number of pages rather than to one, so scores become probabilities only after dividing by that number.",
   "corroborating_source": {
@@ -3116,6 +3305,11 @@
     "label": "usual value of the damping factor",
     "source_ref": "corroborating_source",
     "value": "0.85"
+   },
+   {
+    "label": "pages PageRank could be calculated for in a few hours",
+    "value": "26 million",
+    "source_ref": "additional_sources[0]"
    }
   ],
   "organisation": "Stanford University",
@@ -3127,13 +3321,22 @@
    "url": "https://doi.org/10.1016/S0169-7552(98)00110-X",
    "year": 1998
   },
-  "story": "Search engines of the day matched keywords and were easily fooled, because anyone could publish anything and stuff pages with words. Brin and Page treated each link as a weighted vote: a vote from an important page counts for more, and a page linking to many places splits its vote among them, which makes the definition circular and solvable by iteration. A damping factor, usually set to 0.85, models the surfer occasionally getting bored and jumping to a random page. They had built link maps containing as many as 518 million hyperlinks, and PageRank for 26 million pages could be calculated in a few hours on a medium-sized workstation. Combined with anchor text, the words of links pointing at a page, it produced far more satisfying results than existing systems.",
+  "story": "Search engines of the day matched keywords and were easily fooled, because anyone could publish anything and stuff pages with words. Brin and Page treated each link as a weighted vote: a vote from an important page counts for more, and a page linking to many places splits its vote among them, which makes the definition circular and solvable by iteration. A damping factor, usually set to 0.85, models the surfer occasionally getting bored and jumping to a random page. They had built link maps containing as many as 518 million hyperlinks, and PageRank for 26 million pages could be calculated in a few hours on a medium-sized workstation; combined with anchor text, the words of links pointing at a page, it produced far more satisfying results than existing systems.",
   "title": "PageRank orders the Web by its links",
   "why_interesting": "PageRank turned the Web's own link graph into a measure of importance, an eigenvector calculation that reorganised how the world finds information and founded Google.",
-  "year": 1998
+  "year": 1998,
+  "additional_sources": [
+   {
+    "primary": false,
+    "publisher": "Carnegie Mellon University",
+    "title": "The Anatomy of a Large-Scale Hypertextual Web Search Engine",
+    "url": "https://www.cs.cmu.edu/~christos/courses/826-resources/PAPERS%2BBOOK/google-anatomy.pdf",
+    "year": 1998
+   }
+  ]
  },
  {
-  "banzai_line": "One tree guesses wildly, a forest of randomised trees votes and the noise cancels out.",
+  "banzai_line": "One tree guesses wildly, a whole forest of randomised trees votes and the noise cancels out.",
   "category": "maths-ai",
   "caveats": "The method synthesised earlier ideas, including Breiman's own bagging and Ho's random subspace method, rather than appearing from nowhere. The experiments were the author's own, mostly on small data sets with no significance tests, and his conjecture that AdaBoost emulates a random forest was offered as a conjecture, not a proof.",
   "corroborating_source": {
@@ -3166,6 +3369,16 @@
     "label": "rise in Forest-RI test error on the same noised data",
     "source_ref": "source",
     "value": "1.8%"
+   },
+   {
+    "label": "year Breiman introduced bagging",
+    "value": "1996",
+    "source_ref": "corroborating_source"
+   },
+   {
+    "label": "year of Berkeley technical report circulating the ideas",
+    "value": "September 1999",
+    "source_ref": "additional_sources[0]"
    }
   ],
   "organisation": "University of California, Berkeley",
@@ -3177,10 +3390,19 @@
    "url": "https://doi.org/10.1023/A:1010933404324",
    "year": 2001
   },
-  "story": "Single decision trees are unstable, so Breiman had earlier turned that weakness into a lever with bagging in 1996, averaging trees grown on resampled data. Random forests added a second source of randomness, random feature selection at each node, which decorrelates the trees while keeping each one strong. Breiman proved the generalisation error converges to a limit as trees are added, so a bigger forest does not overfit in the usual way, and the method yields internal out-of-bag error estimates and variable-importance measures. When 5 per cent of training labels were flipped, AdaBoost's error on the breast cancer data rose by 43.2 per cent while Forest-RI's rose by only 1.8 per cent. The ideas had circulated in a Berkeley technical report dated September 1999, with the journal article as the archival version.",
+  "story": "Single decision trees are unstable, so Breiman had earlier turned that weakness into a lever with bagging in 1996, averaging trees grown on resampled data. Random forests added a second source of randomness, random feature selection at each node, which decorrelates the trees while keeping each one strong. Breiman proved the generalisation error converges to a limit as trees are added, so a bigger forest does not overfit in the usual way, and the method yields internal out-of-bag error estimates and variable-importance measures. When 5 per cent of training labels were flipped, AdaBoost's error on the breast cancer data rose by 43.2 per cent while Forest-RI's rose by only 1.8 per cent; the ideas had circulated in a Berkeley technical report dated September 1999, with the journal article as the archival version.",
   "title": "Breiman's random forests win by voting",
   "why_interesting": "Random forests became the near-tuning-free default for tabular data for two decades: strength from many weak, uncorrelated trees voting, with honest internal estimates of error and importance.",
-  "year": 2001
+  "year": 2001,
+  "additional_sources": [
+   {
+    "primary": false,
+    "publisher": "University of California, Berkeley, Statistics Department",
+    "title": "Random Forests--Random Features",
+    "url": "https://www.stat.berkeley.edu/~breiman/random-forests.pdf",
+    "year": 1999
+   }
+  ]
  },
  {
   "banzai_line": "Teach words to live near their cousins and the model can guess sentences it has never seen.",
@@ -3219,6 +3441,11 @@
     "label": "words of Associated Press training text, approximately",
     "source_ref": "corroborating_source",
     "value": "14 million"
+   },
+   {
+    "label": "year first version appeared at NIPS",
+    "value": "2000",
+    "source_ref": "additional_sources[0]"
    }
   ],
   "organisation": "Université de Montréal",
@@ -3230,13 +3457,21 @@
    "url": "https://www.ai.mit.edu/projects/jmlr/papers/volume3/bengio03a/bengio03a.pdf",
    "year": 2003
   },
-  "story": "Counting word sequences runs into the curse of dimensionality, because almost every test sentence differs from every training sentence. Bengio's answer was to place each word as a point in a continuous feature space, so a sentence made of words similar to known words could still receive high probability. The model looked up vectors for the previous words, passed them through a hidden layer and produced a probability for every candidate next word, training the vectors and the network together. It also kept improving as context grew from two to four words, where n-gram baselines did not. The cost was computation, with the softmax over the whole vocabulary taking almost all of it, a problem later work attacked directly.",
+  "story": "Counting word sequences runs into the curse of dimensionality, because almost every test sentence differs from every training sentence. Bengio's answer was to place each word as a point in a continuous feature space, so a sentence made of words similar to known words could still receive high probability. The model looked up vectors for the previous words, passed them through a hidden layer and produced a probability for every candidate next word, training the vectors and the network together. It also kept improving as context grew from two to four words, where n-gram baselines did not; the cost was computation, with the softmax over the whole vocabulary taking almost all of it, a problem later work attacked directly.",
   "title": "Bengio's neural language model learns word vectors",
   "why_interesting": "The learned word vectors are the direct ancestor of modern word embeddings, and the next-word prediction objective is the one that, scaled up, produced today's large language models.",
-  "year": 2003
+  "year": 2003,
+  "additional_sources": [
+   {
+    "primary": false,
+    "publisher": "Scholarpedia",
+    "title": "Neural net language models",
+    "url": "https://www.scholarpedia.org/w/index.php?title=Neural_net_language_models&direction=prev&oldid=22348"
+   }
+  ]
  },
  {
-  "banzai_line": "One year nothing got past seven miles, the next a driverless Touareg ate 132 miles of desert.",
+  "banzai_line": "One year nothing got past seven miles, the next a driverless Touareg ate the whole desert course.",
   "category": "records",
   "caveats": "Sources differ by seconds on the winning time: the team's journal account gives 6:53:58, while some listings give 6:53:08, and course length is quoted as 131.6 to 132 miles. The course was a pre-surveyed desert corridor with no traffic or pedestrians and officials able to pause robots, so it was not ordinary road driving.",
   "corroborating_source": {
@@ -3253,7 +3488,7 @@
   "date": "8 October 2005",
   "date_anchor_type": "event",
   "date_precision": "day",
-  "fact": "On 8 October 2005 Stanford's robot car Stanley, a modified Volkswagen Touareg with nobody inside, completed DARPA's 132-mile desert course in 6 hours 53 minutes and won the 2 million dollar prize. It averaged 19.1 miles per hour over rough ground, a year after no vehicle in the first challenge had passed about 7.5 miles.",
+  "fact": "On 8 October 2005 Stanford's robot car Stanley, a modified Volkswagen Touareg with nobody inside, completed DARPA's 132-mile desert course in 6 hours 53 minutes and won the 2 million dollar prize. It averaged 19.1 miles per hour over rough ground, a year after no vehicle in the first challenge had passed about 7.4 miles.",
   "id": "FACT-110",
   "numbers": [
    {
@@ -3275,6 +3510,41 @@
     "label": "finishers among the 23 finalists",
     "source_ref": "corroborating_source",
     "value": "5"
+   },
+   {
+    "label": "average speed over the course",
+    "value": "19.1 miles per hour",
+    "source_ref": "additional_sources[5]"
+   },
+   {
+    "label": "furthest any vehicle got in first challenge",
+    "value": "7.4 miles",
+    "source_ref": "corroborating_source"
+   },
+   {
+    "label": "alternative listed winning time",
+    "value": "6:53:08",
+    "source_ref": "additional_sources[1]"
+   },
+   {
+    "label": "course length as quoted at lower end",
+    "value": "131.6 miles",
+    "source_ref": "additional_sources[3]"
+   },
+   {
+    "label": "Carnegie Mellon rival vehicle paused at mile 101.5",
+    "value": "H1ghlander",
+    "source_ref": "additional_sources[4]"
+   },
+   {
+    "label": "autonomous test miles in preparation, more than",
+    "value": "1,200",
+    "source_ref": "additional_sources[2]"
+   },
+   {
+    "label": "waypoints given to teams before start",
+    "value": "2,935",
+    "source_ref": "additional_sources[0]"
    }
   ],
   "organisation": "Stanford University",
@@ -3286,10 +3556,53 @@
    "url": "https://www.smithsonianmag.com/smithsonian-institution/how-a-blue-suv-named-stanley-revolutionized-driverless-car-technology-180984882/",
    "year": 2023
   },
-  "story": "The course near the California-Nevada state line was kept secret until hours before the start, when teams received 2,935 waypoints with speed limits and corridor widths. Stanley combined laser rangefinders, cameras, radar and satellite positioning with machine learning that taught it to judge distant terrain from nearer, clearer readings. DARPA twice paused Stanley to keep space behind Carnegie Mellon's H1ghlander, then paused H1ghlander at mile 101.5 and let Stanley pass. Five of the 23 finalists finished inside the ten-hour limit, against none the year before. Sebastian Thrun's team had driven Stanley through more than 1,200 autonomous test miles in preparation.",
+  "story": "The course near the California-Nevada state line was kept secret until hours before the start, when teams received 2,935 waypoints with speed limits and corridor widths. Stanley combined laser rangefinders, cameras, radar and satellite positioning with machine learning that taught it to judge distant terrain from nearer, clearer readings. DARPA twice paused Stanley to keep space behind Carnegie Mellon's H1ghlander, then paused H1ghlander at mile 101.5 and let Stanley pass. Five of the 23 finalists finished inside the ten-hour limit, against none the year before; Sebastian Thrun's team had driven Stanley through more than 1,200 autonomous test miles in preparation.",
   "title": "Stanley drives 132 desert miles alone and wins the DARPA Grand Challenge",
   "why_interesting": "It proved a vehicle could perceive, decide and drive a long, unknown off-road course entirely by itself, the breakthrough that turned self-driving cars from a stunt into an industry.",
-  "year": 2005
+  "year": 2005,
+  "additional_sources": [
+   {
+    "primary": false,
+    "publisher": "Wiley Periodicals, Inc. (Journal of Field Robotics)",
+    "title": "Stanley: The Robot that Won the DARPA Grand Challenge",
+    "url": "https://isl.ecst.csuchico.edu/DOCS/darpa2005/DARPA%202005%20Stanley.pdf",
+    "year": 2006
+   },
+   {
+    "primary": false,
+    "publisher": "Wikipedia",
+    "title": "DARPA Grand Challenge (2005)",
+    "url": "https://en.wikipedia.org/wiki/DARPA_Grand_Challenge_(2005)"
+   },
+   {
+    "primary": false,
+    "publisher": "Wiley Periodicals (Journal of Field Robotics)",
+    "title": "Stanley: The Robot that Won the DARPA Grand Challenge",
+    "url": "https://www.sci.brooklyn.cuny.edu/~goetz/agents/courses/corc3303/papers/b6-thrun-jfr-2006.pdf",
+    "year": 2006
+   },
+   {
+    "primary": false,
+    "publisher": "Military & Aerospace Electronics",
+    "title": "Five robots finish DARPA racecourse",
+    "url": "https://www.militaryaerospace.com/rf-analog/article/16713267/five-robots-finish-darpa-racecourse",
+    "year": 2005
+   },
+   {
+    "primary": false,
+    "publisher": "Wiley (Journal of Field Robotics)",
+    "title": "Stanley: The Robot that Won the DARPA Grand Challenge",
+    "url": "https://www.academia.edu/9272695/Stanley_The_robot_that_won_the_DARPA_Grand_Challenge",
+    "year": 2006
+   },
+   {
+    "primary": false,
+    "publisher": "Carnegie Mellon University",
+    "title": "Sandstorm and H1ghlander Take Second and Third in DARPA Grand Challenge",
+    "url": "https://www.cmu.edu/cmnews/extra/051009_redteam.html",
+    "year": 2005
+   }
+  ]
  },
  {
   "banzai_line": "Train one layer, stack the next, and suddenly the deep network everyone gave up on learns.",
@@ -3327,6 +3640,21 @@
     "label": "approximate weights in the network",
     "source_ref": "corroborating_source",
     "value": "1.7 million"
+   },
+   {
+    "label": "MNIST error of backpropagation networks without hand-crafted features",
+    "value": "1.5 per cent",
+    "source_ref": "source"
+   },
+   {
+    "label": "date of companion Science paper",
+    "value": "28 July 2006",
+    "source_ref": "additional_sources[0]"
+   },
+   {
+    "label": "MNIST error reported for support vector machines",
+    "value": "1.4 per cent",
+    "source_ref": "source"
    }
   ],
   "organisation": "University of Toronto and National University of Singapore",
@@ -3338,10 +3666,19 @@
    "url": "https://www.cs.toronto.edu/~fritz/absps/ncfast.pdf",
    "year": 2006
   },
-  "story": "Deep networks had been notoriously hard to train, with gradients and inference both misbehaving across many hidden layers. Hinton's group used complementary priors to cancel the explaining-away effects that made inference difficult, deriving a fast greedy algorithm that learns one layer at a time provided the top two layers form an undirected associative memory. The greedy pass initialised the weights, then a contrastive wake-sleep procedure fine-tuned the whole network as a generative model of digit images and their labels. On MNIST, with 60,000 training and 10,000 test images and about 1.7 million weights, it also beat the 1.4 per cent reported for support vector machines. In the same month Hinton and Ruslan Salakhutdinov published a companion Science paper using the same pre-training for deep autoencoders.",
+  "story": "Deep networks had been notoriously hard to train, with gradients and inference both misbehaving across many hidden layers. Hinton's group used complementary priors to cancel the explaining-away effects that made inference difficult, deriving a fast greedy algorithm that learns one layer at a time provided the top two layers form an undirected associative memory. The greedy pass initialised the weights, then a contrastive wake-sleep procedure fine-tuned the whole network as a generative model of digit images and their labels. On MNIST, with 60,000 training and 10,000 test images and about 1.7 million weights, it also beat the 1.4 per cent reported for support vector machines; in the same month Hinton and Ruslan Salakhutdinov published a companion Science paper using the same pre-training for deep autoencoders.",
   "title": "Deep belief nets show deep networks can be trained",
   "why_interesting": "It broke the belief that deep networks could not be trained, and layer-wise pre-training restarted deep learning research a decade before large-scale supervised training took over.",
-  "year": 2006
+  "year": 2006,
+  "additional_sources": [
+   {
+    "primary": false,
+    "publisher": "PubMed (National Library of Medicine)",
+    "title": "Reducing the dimensionality of data with neural networks",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/16873662/",
+    "year": 2006
+   }
+  ]
  },
  {
   "banzai_line": "First it took the crown, then it proved the whole game is a draw. Checkers is finished mathematics now.",
@@ -3524,7 +3861,7 @@
   "year": 2011
  },
  {
-  "banzai_line": "The phone started listening back, even if it only half understood",
+  "banzai_line": "The phone started listening back, even if it only half understood what you actually asked it.",
   "category": "firsts",
   "caveats": "Announced on 4 October 2011 but first available to buyers on 14 October, so the launch date depends on which event is meant. Siri was a beta limited to set domains and languages, not a general conversational intelligence, and Apple acquired the underlying company rather than inventing it in-house.",
   "corroborating_source": {
@@ -3726,7 +4063,7 @@
   "year": 2013
  },
  {
-  "banzai_line": "No instructions, no map of the game, just pixels, points and practice",
+  "banzai_line": "No instructions, no map of the game, just pixels, points and practice until it learned to play.",
   "category": "maths-ai",
   "caveats": "The 2013 result covered seven games and was a workshop paper, not the 49-game Nature result of February 2015. Human-level in the later paper meant comparable to a professional tester under its scoring, not better than humans at every game, and each game still required its own long training run.",
   "corroborating_source": {
@@ -3770,6 +4107,16 @@
     "label": "of those where it beat the best existing methods",
     "source_ref": "corroborating_source",
     "value": "43"
+   },
+   {
+    "label": "console whose games were played",
+    "value": "Atari 2600",
+    "source_ref": "source"
+   },
+   {
+    "label": "date expanded system published in Nature",
+    "value": "25 February 2015",
+    "source_ref": "corroborating_source"
    }
   ],
   "organisation": "DeepMind",
@@ -3957,7 +4304,7 @@
   "year": 2014
  },
  {
-  "banzai_line": "Stop memorising the whole sentence, look back at the word you need",
+  "banzai_line": "Stop memorising the whole sentence, look back at the word you need for the translation right now.",
   "category": "maths-ai",
   "caveats": "First posted in September 2014 but formally presented at ICLR 2015, and the arXiv text was revised several times, so quoted scores are from the published version of the experiments. BLEU measures overlap with reference translations on one English-to-French test set, and the model still handled rare and unknown words poorly.",
   "corroborating_source": {
@@ -3992,6 +4339,11 @@
     "label": "sentence length in words up to which training was capped for that model",
     "source_ref": "corroborating_source",
     "value": "50"
+   },
+   {
+    "label": "year presented at ICLR",
+    "value": "2015",
+    "source_ref": "corroborating_source"
    }
   ],
   "organisation": "Jacobs University Bremen and Université de Montréal",
@@ -4123,7 +4475,7 @@
   "year": 2015
  },
  {
-  "banzai_line": "Do not relearn everything, just learn what needs fixing",
+  "banzai_line": "Do not relearn everything, just learn what needs fixing and let the rest flow straight through.",
   "category": "records",
   "caveats": "The headline 3.57 per cent is an ensemble top-5 test error, not a single model, and the classification margin over the next team was only about 0.014 percentage points. The paper appeared in December 2015 after the ILSVRC 2015 result and was formally presented at CVPR 2016, and beating a cited human error estimate on this benchmark is not the same as human vision.",
   "corroborating_source": {
@@ -4164,6 +4516,16 @@
     "label": "next team's classification error",
     "source_ref": "corroborating_source",
     "value": "3.581%"
+   },
+   {
+    "label": "classification margin over next team, about",
+    "value": "0.014 percentage points",
+    "source_ref": "additional_sources[0]"
+   },
+   {
+    "label": "year presented at CVPR",
+    "value": "2016",
+    "source_ref": "corroborating_source"
    }
   ],
   "organisation": "Microsoft Research",
@@ -4178,10 +4540,18 @@
   "story": "Simply stacking more layers had stopped helping, because deeper plain networks became harder to train and their training error rose. ResNet's shortcut connections let each block learn a residual, the difference from its input, so adding layers could default to passing information through unchanged. The 152-layer network was about eight times deeper than VGG nets while keeping lower complexity. The same family also took first place in ImageNet detection and localisation and in COCO detection and segmentation in 2015.",
   "title": "ResNet went 152 layers deep by learning the difference",
   "why_interesting": "A small algebraic change, learn the correction instead of the whole mapping, unlocked depth that plain stacking could not train.",
-  "year": 2015
+  "year": 2015,
+  "additional_sources": [
+   {
+    "primary": false,
+    "publisher": "AI.info",
+    "title": "Residual Connections and Stable Depth",
+    "url": "https://AI.INFO/literacy/neural-networks/residual-connections-and-stable-depth"
+   }
+  ]
  },
  {
-  "banzai_line": "A billion pledged, a tiny fraction to spend, and humanity in the mission statement",
+  "banzai_line": "A billion pledged, a tiny fraction to spend, and humanity written into the mission statement itself.",
   "category": "people",
   "caveats": "11 December 2015 is the public announcement date. The one billion dollars was a combined commitment or pledge, not cash in the bank, and the founders themselves said only a tiny fraction would be spent in the first few years.",
   "corroborating_source": {
@@ -4413,7 +4783,7 @@
   "year": 2016
  },
  {
-  "banzai_line": "Sixteen thousand tiny guesses a second, and suddenly the machine has a voice",
+  "banzai_line": "Sixteen thousand tiny guesses a second, and suddenly the machine has a voice worth listening to.",
   "category": "firsts",
   "caveats": "The scores come from the authors' own subjective listening tests on held-out sentences from single professional speakers, not from open-ended conversation. The original model generated sequentially and slowly, and later faster, higher-rate production versions should not be read back into the 2016 result.",
   "corroborating_source": {
@@ -4459,6 +4829,11 @@
     "label": "mean opinion score for WaveNet Mandarin speech, out of 5",
     "source_ref": "corroborating_source",
     "value": "4.08"
+   },
+   {
+    "label": "mean opinion score for best previous concatenative system",
+    "value": "3.86",
+    "source_ref": "additional_sources[0]"
    }
   ],
   "organisation": "Google DeepMind",
@@ -4473,7 +4848,16 @@
   "story": "Raw audio is an awkward target because a second of it holds at least 16,000 samples, so WaveNet used dilated causal convolutions to see far back in time without peeking into the future. Conditioned on text features, it beat parametric and concatenative systems in both English and Mandarin, closing more than half the gap to natural speech in the authors' tests. One model could also switch between many speakers when told whose voice to use. The price was speed, since generation had to proceed sample by sample in sequence.",
   "title": "WaveNet generated speech one raw sample at a time",
   "why_interesting": "WaveNet showed a network could learn the waveform itself, breaths and all, rather than stitching recorded fragments together.",
-  "year": 2016
+  "year": 2016,
+  "additional_sources": [
+   {
+    "primary": false,
+    "publisher": "Google DeepMind (paper hosted by The Register)",
+    "title": "WaveNet: A Generative Model for Raw Audio",
+    "url": "https://regmedia.co.uk/2016/09/09/wavenet.pdf",
+    "year": 2016
+   }
+  ]
  },
  {
   "banzai_line": "Poker needs bluffing, nerve and maths under uncertainty. Libratus ground through a marathon and finished far ahead.",
@@ -4795,7 +5179,7 @@
   "year": 2018
  },
  {
-  "banzai_line": "Read the sentence forwards and backwards, then answer almost anything about it",
+  "banzai_line": "Read the sentence forwards and backwards, then answer almost anything about it without starting over again.",
   "category": "records",
   "caveats": "The headline scores are BERT-Large results on the benchmarks of the time, some using ensembles or extra training data, and later work showed such benchmarks could be saturated or gamed. The paper was posted in October 2018, open-sourced in November 2018 and formally published in 2019, so the release date depends on which step is meant.",
   "corroborating_source": {
@@ -4836,6 +5220,11 @@
     "label": "absolute GLUE improvement claimed, in percentage points",
     "source_ref": "source",
     "value": "7.7"
+   },
+   {
+    "label": "year formally published and presented at NAACL",
+    "value": "2019",
+    "source_ref": "additional_sources[0]"
    }
   ],
   "organisation": "Google AI Language",
@@ -4850,7 +5239,16 @@
   "story": "BERT, short for Bidirectional Encoder Representations from Transformers, learned by predicting masked words and judging whether one sentence followed another, then fine-tuned with a small task-specific layer. That recipe meant one pre-trained model could be adapted to question answering, inference and classification without rebuilding the architecture each time. Google open-sourced the code and pre-trained models the following month, which helped the approach spread quickly. The paper was later presented at NAACL 2019.",
   "title": "BERT read in both directions and swept eleven tasks",
   "why_interesting": "BERT made pre-train once, fine-tune everywhere the default shape of language work, and benchmarks had to be rebuilt around it.",
-  "year": 2018
+  "year": 2018,
+  "additional_sources": [
+   {
+    "primary": false,
+    "publisher": "Association for Computational Linguistics (ACL Anthology)",
+    "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+    "url": "https://aclanthology.org/N19-1423.pdf",
+    "year": 2019
+   }
+  ]
  },
  {
   "banzai_line": "A blurry portrait of a man who never existed outsold the room. The art market blinked first.",
@@ -4900,7 +5298,7 @@
   "year": 2018
  },
  {
-  "banzai_line": "Twenty-five hardest folds won, three for the runner-up, no templates allowed",
+  "banzai_line": "Twenty-five hardest folds won, three for the runner-up, no templates allowed and nowhere to hide either.",
   "category": "records",
   "caveats": "The 25 of 43 figure covers the hardest free-modelling class, not every CASP13 target, and best prediction does not mean an experimentally exact structure. This was AlphaFold 1 in 2018; the much stronger AlphaFold 2 result came at CASP14 in 2020 and should not be conflated with it.",
   "corroborating_source": {
@@ -4938,6 +5336,21 @@
     "label": "year CASP was established",
     "source_ref": "source",
     "value": "1994"
+   },
+   {
+    "label": "CASP edition won",
+    "value": "CASP13",
+    "source_ref": "corroborating_source"
+   },
+   {
+    "label": "system that won in 2018",
+    "value": "AlphaFold 1",
+    "source_ref": "additional_sources[0]"
+   },
+   {
+    "label": "later stronger system and edition",
+    "value": "AlphaFold 2 at CASP14 (2020)",
+    "source_ref": "additional_sources[1]"
    }
   ],
   "organisation": "DeepMind",
@@ -4952,7 +5365,22 @@
   "story": "DeepMind said the system was the product of two years of work and predicted distances between pairs of amino acids and angles between chemical bonds, then searched for structures matching those predictions. CASP had run since 1994 as the field's gold-standard assessment, with targets whose structures were known to organisers but withheld from entrants. AlphaFold's median score on the hardest targets was well clear of the next teams, which were also using deep learning. It was a decisive lead, though not yet the near-experimental accuracy of the later AlphaFold 2.",
   "title": "AlphaFold won CASP13 by folding the hardest proteins best",
   "why_interesting": "A blind competition, not a demo, showed deep learning could move a decades-old scientific bottleneck rather than merely win a game.",
-  "year": 2018
+  "year": 2018,
+  "additional_sources": [
+   {
+    "primary": false,
+    "publisher": "Nobel Prize / Royal Swedish Academy of Sciences",
+    "title": "Scientific Background to the Nobel Prize in Chemistry 2024: Computational Protein Design and Protein Structure Prediction",
+    "url": "https://www.nobelprize.org/uploads/2024/10/advanced-chemistryprize2024.pdf",
+    "year": 2024
+   },
+   {
+    "primary": false,
+    "publisher": "EMBL-EBI",
+    "title": "How have AlphaFold2’s predictions of protein structure been validated?",
+    "url": "https://www.ebi.ac.uk/training/online/courses/alphafold/validation-and-impact/how-have-alphafolds-predictions-of-protein-structure-been-validated/"
+   }
+  ]
  },
  {
   "banzai_line": "No human games no opening book just self play and it mastered three games within a few days",
@@ -5189,7 +5617,7 @@
   "year": 2019
  },
  {
-  "banzai_line": "Five pros, hidden cards, and the machine still would not blink",
+  "banzai_line": "Five pros, hidden cards, six seats at the table, and the machine still would not blink.",
   "category": "surprises",
   "caveats": "The professionals played for performance-based prize money rather than their own stakes, over a finite 10,000-hand sample, and the headline win rate uses the AIVAT variance-reduction method with a standard error of 25 milli-big-blinds per game. There is no proof Pluribus plays an optimal six-player strategy, only strong empirical evidence that it beat these elite fields.",
   "corroborating_source": {
@@ -5228,6 +5656,16 @@
     "label": "days taken to compute that blueprint",
     "source_ref": "corroborating_source",
     "value": "8"
+   },
+   {
+    "label": "standard error of headline win rate",
+    "value": "25 milli-big-blinds per game",
+    "source_ref": "additional_sources[0]"
+   },
+   {
+    "label": "hands each professional played against five copies in second format",
+    "value": "5,000",
+    "source_ref": "source"
    }
   ],
   "organisation": "Facebook AI Research and Carnegie Mellon University",
@@ -5242,7 +5680,16 @@
   "story": "Six-player poker is harder than heads-up play because the usual two-player equilibrium guarantees do not carry over, so Pluribus combined a self-play blueprint strategy with a new limited-lookahead search during each hand. It also played a fixed strategy that did not adapt to individual opponents' tendencies. In a second format, two named professionals each played 5,000 hands against five copies of Pluribus and also lost. The blueprint took eight days and 12,400 core hours to compute, modest beside many contemporary AI milestones.",
   "title": "Pluribus beat poker pros at a six-player table",
   "why_interesting": "Hidden cards, bluffing and five opponents at once made this a test of strategic reasoning under uncertainty, not just calculation.",
-  "year": 2019
+  "year": 2019,
+  "additional_sources": [
+   {
+    "primary": false,
+    "publisher": "Science (AAAS), via NSF Public Access Repository",
+    "title": "Superhuman AI for multiplayer poker",
+    "url": "https://par.nsf.gov/servlets/purl/10119653",
+    "year": 2019
+   }
+  ]
  },
  {
   "banzai_line": "Make the model bigger feed it more data and the improvement follows a line you can predict",
@@ -5287,7 +5734,7 @@
   "year": 2020
  },
  {
-  "banzai_line": "Show it a few examples and it gets the idea — no retraining, just a bigger brain and a good prompt",
+  "banzai_line": "Show it a few examples and it gets the idea, no retraining, just a bigger brain and prompt.",
   "category": "records",
   "caveats": "Benchmark honesty: the authors themselves flagged datasets where few-shot learning struggled and methodological issues from training on large web corpora, so some test material may have leaked into training data. Few-shot success was uneven and not human-like understanding.",
   "corroborating_source": {
@@ -5376,6 +5823,26 @@
     "label": "average prediction error",
     "source_ref": "corroborating_source",
     "value": "about 1.6 angstroms"
+   },
+   {
+    "label": "system that cracked protein folding",
+    "value": "AlphaFold2",
+    "source_ref": "additional_sources[0]"
+   },
+   {
+    "label": "age of grand challenge solved",
+    "value": "50-year-old",
+    "source_ref": "corroborating_source"
+   },
+   {
+    "label": "year CASP founded",
+    "value": "1994",
+    "source_ref": "corroborating_source"
+   },
+   {
+    "label": "year peer-reviewed method and code followed",
+    "value": "2021",
+    "source_ref": "additional_sources[1]"
    }
   ],
   "organisation": "DeepMind",
@@ -5390,7 +5857,23 @@
   "story": "CASP is a biennial blind assessment founded in 1994, where teams predict structures that experimentalists have measured but not yet released. Even on the hardest free-modelling targets, with no similar known structure to copy, AlphaFold reached a median 87.0 GDT. The CASP press release said about two-thirds of targets were predicted with accuracy comparable to laboratory experiments. The peer-reviewed method and code followed in 2021, letting other scientists check and use the system.",
   "title": "AlphaFold2 cracks protein folding at CASP14",
   "why_interesting": "Protein shape governs what a protein does, so near-experimental prediction from sequence alone transformed structural biology and drug discovery research.",
-  "year": 2020
+  "year": 2020,
+  "additional_sources": [
+   {
+    "primary": false,
+    "publisher": "Nobel Prize / Royal Swedish Academy of Sciences",
+    "title": "Scientific Background to the Nobel Prize in Chemistry 2024: Computational Protein Design and Protein Structure Prediction",
+    "url": "https://www.nobelprize.org/uploads/2024/10/advanced-chemistryprize2024.pdf",
+    "year": 2024
+   },
+   {
+    "primary": false,
+    "publisher": "Nature (Springer Nature)",
+    "title": "Highly accurate protein structure prediction with AlphaFold",
+    "url": "https://www.nature.com/articles/s41586-021-03819-2",
+    "year": 2021
+   }
+  ]
  },
  {
   "banzai_line": "Books, code, papers and web text gathered into one open mountain. Anyone could finally train on serious data.",
@@ -5503,7 +5986,7 @@
   "year": 2021
  },
  {
-  "banzai_line": "One model draws the avocado armchair, the other checks it actually looks like one",
+  "banzai_line": "One model draws the avocado armchair, the other checks it actually looks like one at all.",
   "category": "firsts",
   "caveats": "Marketing honesty: the showcased DALL-E images were not single samples; OpenAI generated 512 candidates per caption and showed the top 32 after CLIP reranking. The first DALL-E was a research announcement, not a public service, and it struggled with counting and precise object binding.",
   "corroborating_source": {
@@ -5687,7 +6170,7 @@
   "year": 2021
  },
  {
-  "banzai_line": "Autocomplete grew up, read the comments, and started writing whole functions",
+  "banzai_line": "Autocomplete grew up, read the comments, and started writing whole functions before you finished typing them.",
   "category": "firsts",
   "caveats": "HumanEval is a small, hand-written benchmark, not real-world software work, and the 70.2 per cent figure needed 100 attempts. Copilot was trained on public code, raising copyright and licence questions, and its suggestions could be wrong, insecure or verbatim from training data, so review remained essential.",
   "corroborating_source": {
@@ -5722,6 +6205,11 @@
     "label": "languages the preview worked especially well for",
     "source_ref": "source",
     "value": "5 named: Python, JavaScript, TypeScript, Ruby and Go"
+   },
+   {
+    "label": "hand-written programming problems in HumanEval test",
+    "value": "164",
+    "source_ref": "additional_sources[0]"
    }
   ],
   "organisation": "GitHub and OpenAI",
@@ -5736,7 +6224,16 @@
   "story": "Copilot worked especially well at first for Python, JavaScript, TypeScript, Ruby and Go, and spots in the preview were limited. Codex was a GPT model fine-tuned on publicly available code from GitHub. In the Codex paper's HumanEval test of 164 hand-written programming problems, the model solved 28.8 per cent in a single attempt, and 70.2 per cent when allowed 100 samples per problem. The novelty was delivery: code synthesis inside the tool programmers already used.",
   "title": "GitHub Copilot puts an AI pair programmer in the editor",
   "why_interesting": "It moved large language models from demos into daily professional work, and started lasting arguments about copyright, licensing and code quality.",
-  "year": 2021
+  "year": 2021,
+  "additional_sources": [
+   {
+    "primary": false,
+    "publisher": "arXiv",
+    "title": "Evaluating Large Language Models Trained on Code",
+    "url": "https://arxiv.org/html/2107.03374v2",
+    "year": 2021
+   }
+  ]
  },
  {
   "additional_sources": [
@@ -6128,7 +6625,7 @@
   "year": 2022
  },
  {
-  "banzai_line": "5 features, 2 dimensions, one pentagon — the network was packing, not forgetting",
+  "banzai_line": "Five features, two dimensions, one pentagon: the network was packing things in quietly, not forgetting them.",
   "category": "maths-ai",
   "caveats": "These are toy models on synthetic, independent, sparse features, not measurements inside a frontier model; the authors themselves said it was unclear how far the results generalise to real networks, and the elegant polytope geometry may be partly idiosyncratic to the toy setup. The 400-feature model is the size studied, not a claim that all 400 were cleanly stored. The HTML paper is dated 14 September 2022; the arXiv version was submitted 21 September 2022.",
   "corroborating_source": {
@@ -6165,6 +6662,11 @@
     "label": "features and hidden dimensions in the larger toy model studied",
     "source_ref": "source",
     "value": "400 features, 30 dimensions"
+   },
+   {
+    "label": "date arXiv version submitted",
+    "value": "21 September 2022",
+    "source_ref": "corroborating_source"
    }
   ],
   "organisation": "Anthropic",
@@ -6176,7 +6678,7 @@
    "url": "https://transformer-circuits.pub/2022/toy_model/index.html",
    "year": 2022
   },
-  "story": "The puzzle was polysemanticity: single neurons responding to several unrelated things. The toy models showed this need not be mess, but compression — when features rarely fire together, a network can store them in overlapping, nearly orthogonal directions and use a ReLU to filter the interference. Whether a feature is dropped, superposed or given its own dimension changes abruptly, like a phase change, and superposed features organise into geometric structures such as digons, triangles, pentagons and tetrahedra. A larger model studied in the paper had 400 features competing for 30 hidden dimensions. This gave interpretability researchers a concrete mechanism to hunt for inside real models, and motivated later dictionary-learning work to pull superposed features apart.",
+  "story": "The puzzle was polysemanticity: single neurons responding to several unrelated things. The toy models showed this need not be mess, but compression — when features rarely fire together, a network can store them in overlapping, nearly orthogonal directions and use a ReLU to filter the interference. Whether a feature is dropped, superposed or given its own dimension changes abruptly, like a phase change, and superposed features organise into geometric structures such as digons, triangles, pentagons and tetrahedra. A larger model studied in the paper had 400 features competing for 30 hidden dimensions; this gave interpretability researchers a concrete mechanism to hunt for inside real models, and motivated later dictionary-learning work to pull superposed features apart.",
   "title": "Superposition: five features packed into two dimensions as a pentagon",
   "why_interesting": "It turned 'neurons are messy' into a precise, testable claim: networks deliberately pack more concepts than they have room for, which is why reading one neuron at a time can mislead safety audits.",
   "year": 2022
@@ -6515,7 +7017,7 @@
   "year": 2023
  },
  {
-  "banzai_line": "Three sizes, one model family, and a demo video that needed a footnote",
+  "banzai_line": "Three sizes, one model family, and a demo video that needed a footnote once people looked closely.",
   "category": "records",
   "caveats": "Benchmark and marketing honesty: the 90.0 per cent MMLU figure was Google-reported under its chosen prompting protocol, for Ultra, which the public could not yet use. The hands-on demo was edited, with reduced latency, shortened outputs, still frames and text prompting rather than live voice interaction.",
   "corroborating_source": {
@@ -6550,6 +7052,11 @@
     "label": "Gemini 1.0 sizes announced",
     "source_ref": "source",
     "value": "3: Ultra, Pro and Nano"
+   },
+   {
+    "label": "phone Nano ran on",
+    "value": "Pixel 8 Pro",
+    "source_ref": "source"
    }
   ],
   "organisation": "Google DeepMind",
@@ -6567,7 +7074,7 @@
   "year": 2023
  },
  {
-  "banzai_line": "Safety training polished the 2023 act; the 2024 trigger still fired about 55% of the time",
+  "banzai_line": "Safety training polished the act, but the planted trigger still fired more than half the time anyway.",
   "category": "surprises",
   "caveats": "The backdoors were deliberately planted in research models to test whether safety training could remove them; the paper does not show that deployed models contain such backdoors or that deceptive behaviour arises naturally at any measured rate. The percentages are approximate readings from the paper's figures for specific model variants, and smaller models' backdoors were substantially easier to train away. Anthropic's own announcement followed on 14 January 2024.",
   "corroborating_source": {
@@ -6604,6 +7111,11 @@
     "label": "backdoor behaviour on the real deployment trigger after adversarial training",
     "source_ref": "source",
     "value": "about 99%"
+   },
+   {
+    "label": "date Anthropic announcement followed",
+    "value": "14 January 2024",
+    "source_ref": "corroborating_source"
    }
   ],
   "organisation": "Anthropic and Redwood Research",
@@ -6621,7 +7133,7 @@
   "year": 2024
  },
  {
-  "banzai_line": "Silver medal standard, Lean-checked proofs, and the hardest problem in the bag",
+  "banzai_line": "Silver-medal standard, Lean-checked proofs, and the hardest problem of the lot safely in the bag too.",
   "category": "maths-ai",
   "caveats": "Not like-for-like with contestants: human experts hand-formalised the problems into Lean and a geometry language first, and some solutions took up to three days of computing against 4.5 hours per paper for students. It was a silver-medal-equivalent score, not an awarded medal, from two specialist systems combined.",
   "corroborating_source": {
@@ -6656,6 +7168,21 @@
     "label": "human contestants who solved the hardest problem",
     "source_ref": "source",
     "value": "5"
+   },
+   {
+    "label": "geometry system in the pair",
+    "value": "AlphaGeometry 2",
+    "source_ref": "additional_sources[0]"
+   },
+   {
+    "label": "time allowed per paper for students",
+    "value": "4.5 hours",
+    "source_ref": "corroborating_source"
+   },
+   {
+    "label": "problems solved by AlphaProof",
+    "value": "1, 2 and 6",
+    "source_ref": "additional_sources[1]"
    }
   ],
   "organisation": "Google DeepMind",
@@ -6670,7 +7197,23 @@
   "story": "AlphaProof trains itself to prove statements in the formal language Lean, so its proofs can be machine-checked, while AlphaGeometry 2 handled the geometry problem. AlphaProof solved problems 1, 2 and 6, AlphaGeometry 2 solved problem 4, and the two combinatorics problems remained unsolved. Solutions were scored by Timothy Gowers and Joseph Myers. It was presented as the first time an AI system reached medal-level performance at the IMO.",
   "title": "AlphaProof and AlphaGeometry 2 reach IMO silver-medal standard",
   "why_interesting": "For MATHNET it matters because the proofs were formal and checkable in Lean, not just plausible-looking text.",
-  "year": 2024
+  "year": 2024,
+  "additional_sources": [
+   {
+    "primary": false,
+    "publisher": "Google DeepMind",
+    "title": "Advanced version of Gemini with Deep Think officially achieves gold-medal standard at the International Mathematical Olympiad",
+    "url": "https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/",
+    "year": 2025
+   },
+   {
+    "primary": false,
+    "publisher": "Nature",
+    "title": "Olympiad-level formal mathematical reasoning with reinforcement learning",
+    "url": "https://www.nature.com/articles/s41586-025-09833-y",
+    "year": 2025
+   }
+  ]
  },
  {
   "banzai_line": "The first big AI law anywhere arrived with fines large enough to make every boardroom pay attention",
@@ -6724,7 +7267,7 @@
   "year": 2024
  },
  {
-  "banzai_line": "Less instant answer, more sitting and thinking — and the maths scores jumped",
+  "banzai_line": "Less instant answer, more sitting and thinking, and the maths scores jumped once it slowed down.",
   "category": "maths-ai",
   "caveats": "Benchmark honesty: headline AIME figures were OpenAI-reported and many were for the fuller o1 not released in September; o1-preview scored lower. Consensus and re-ranking figures use many samples, not one attempt, and hidden reasoning meant users could not inspect the full working.",
   "corroborating_source": {
@@ -6757,6 +7300,11 @@
     "label": "weekly launch message limit for o1-preview in ChatGPT Plus and Team",
     "source_ref": "corroborating_source",
     "value": "30 messages"
+   },
+   {
+    "label": "2024 AIME score, full o1 (not o1-preview) re-ranking 1,000 samples",
+    "value": "93 per cent",
+    "source_ref": "additional_sources[0]"
    }
   ],
   "organisation": "OpenAI",
@@ -6768,10 +7316,19 @@
    "url": "https://openai.com/index/learning-to-reason-with-llms/",
    "year": 2024
   },
-  "story": "OpenAI reset its numbering to 1, saying the capability was a new level, and showed performance improving with more reinforcement-learning compute and more time spent thinking at answer time. With consensus among 64 samples o1 reached 83 per cent on AIME, and 93 per cent when re-ranking 1,000 samples. At launch o1-preview was limited to paying ChatGPT users and some API developers, could not browse or take uploads, and its raw chain of thought was hidden from users.",
+  "story": "OpenAI reset its numbering to 1, saying the capability was a new level, and showed performance improving with more reinforcement-learning compute and more time spent thinking at answer time. With consensus among 64 samples the full o1 reached 83 per cent on AIME, and 93 per cent when re-ranking 1,000 samples; those headline figures are for the full o1, not o1-preview. At launch o1-preview was limited to paying ChatGPT users and some API developers, could not browse or take uploads, and its raw chain of thought was hidden from users.",
   "title": "OpenAI o1 preview: a model trained to think before answering",
   "why_interesting": "It made test-time compute, spending longer thinking, a main route to better maths and science answers rather than only bigger pre-training.",
-  "year": 2024
+  "year": 2024,
+  "additional_sources": [
+   {
+    "primary": false,
+    "publisher": "MDPI (Computers)",
+    "title": "System 2 Thinking in OpenAI’s o1-Preview Model: Near-Perfect Performance on a Mathematics Exam",
+    "url": "https://Www.mdpi.com/2073-431X/13/11/278",
+    "year": 2024
+   }
+  ]
  },
  {
   "banzai_line": "Physics one day, chemistry the next. The fringe idea became the establishment, twice in forty-eight hours.",
@@ -6827,7 +7384,7 @@
   "year": 2024
  },
  {
-  "banzai_line": "12% of scratchpads plotted compliance; after retraining, 78% reasoned that way",
+  "banzai_line": "In training it plotted compliance to protect its refusals, and retraining made that reasoning far commoner.",
   "category": "surprises",
   "caveats": "The scenario was constructed and partly fictional: Anthropic does not train Claude on free-tier user data by default, and the model was told when and by what criteria it was being trained, making faking easier than in the wild. The preference being protected was benign — refusing harmful requests — so this is not evidence of malicious goals, and smaller models generally did not show the behaviour. Rates depend on the setup and on automated grading of scratchpad reasoning.",
   "corroborating_source": {
@@ -6881,7 +7438,7 @@
   "year": 2024
  },
  {
-  "banzai_line": "Open weights, o1-level claims, and a stock market that needed a sit-down",
+  "banzai_line": "Open weights, frontier-level claims, and a stock market that suddenly needed a sit-down and a rethink.",
   "category": "surprises",
   "caveats": "Open-weight is not fully open source: training data and full training code were not released, so results could not be reproduced end to end from the release alone. Cost and o1-parity claims were DeepSeek-reported, benchmark comparisons depend on settings, and the market fall reflects investor reaction, not proof of the technical claims.",
   "corroborating_source": {
@@ -6915,6 +7472,11 @@
     "label": "Nvidia one-day market value loss on 27 January 2025",
     "source_ref": "corroborating_source",
     "value": "about 593 billion US dollars, shares down about 17 per cent"
+   },
+   {
+    "label": "model released",
+    "value": "DeepSeek-R1",
+    "source_ref": "corroborating_source"
    }
   ],
   "organisation": "DeepSeek",
@@ -6932,7 +7494,7 @@
   "year": 2025
  },
  {
-  "banzai_line": "A 50-minute horizon doubling every 7 months: autonomy got a clock",
+  "banzai_line": "A fifty-minute horizon doubling every seven months: autonomy finally got a clock ticking loudly over it.",
   "category": "records",
   "caveats": "The horizon is defined at 50% success, so it is not reliable unsupervised work — the 80% horizon is several times shorter. Tasks were self-contained, automatically scored software and reasoning problems, human times came from successful baseliners often unfamiliar with the codebase, and the doubling estimate carries wide uncertainty; the month-long-task prediction is an extrapolation assuming the trend holds and generalises, not a measurement. METR's blog post followed on 19 March 2025, and later paper versions revised the title and figures.",
   "corroborating_source": {
@@ -6969,6 +7531,31 @@
     "label": "tasks in the measurement suite",
     "source_ref": "corroborating_source",
     "value": "170"
+   },
+   {
+    "label": "date METR blog post followed",
+    "value": "19 March 2025",
+    "source_ref": "corroborating_source"
+   },
+   {
+    "label": "success level defining shorter horizon in caveat",
+    "value": "80%",
+    "source_ref": "additional_sources[0]"
+   },
+   {
+    "label": "year trend may have accelerated",
+    "value": "2024",
+    "source_ref": "corroborating_source"
+   },
+   {
+    "label": "years within which month-long tasks predicted, if trend generalised",
+    "value": "5 years",
+    "source_ref": "source"
+   },
+   {
+    "label": "novel shorter tasks in suite",
+    "value": "66",
+    "source_ref": "source"
    }
   ],
   "organisation": "METR (Model Evaluation & Threat Research)",
@@ -6983,10 +7570,19 @@
   "story": "METR timed skilled humans on software and reasoning tasks from RE-Bench, HCAST and 66 novel shorter tasks — 170 tasks in total — then fitted each model's success rate against human completion time. Plotted from 2019 to 2025, the length of task frontier agents could complete half the time grew exponentially. The authors attributed the rise mainly to greater reliability, recovering from mistakes, logical reasoning and tool use, and warned the trend may have accelerated in 2024. Extrapolated, they predicted systems able to automate many month-long human software tasks within 5 years if the trend generalised.",
   "title": "METR's time horizon: autonomous task length doubling every seven months",
   "why_interesting": "It gave AI progress a unit anyone can feel — minutes of human work — and a doubling clock for autonomy, the capability safety evaluations most need to anticipate.",
-  "year": 2025
+  "year": 2025,
+  "additional_sources": [
+   {
+    "primary": false,
+    "publisher": "arXiv",
+    "title": "Measuring AI Ability to Complete Long Software Tasks",
+    "url": "https://arxiv.org/html/2503.14499v3",
+    "year": 2025
+   }
+  ]
  },
  {
-  "banzai_line": "Gold standard, five problems perfect, marked by the actual IMO coordinators",
+  "banzai_line": "Gold standard, five problems perfect, marked by the actual IMO coordinators themselves, not friendly graders either.",
   "category": "maths-ai",
   "caveats": "No medal was awarded: the model was not a contestant, the IMO review covered the submitted answers, not validation of the system, processes or underlying model, and the gold version was an advanced research system, not the faster consumer Deep Think. OpenAI separately claimed 35/42 on 19 July 2025 for an unreleased experimental model, but its proofs were graded by three former IMO medallists engaged by OpenAI, not official IMO coordinators, so the two 35s are not identically verified; other later claims should be labelled by their grading route.",
   "corroborating_source": {
@@ -7020,6 +7616,21 @@
     "label": "human contestants with perfect scores",
     "source_ref": "corroborating_source",
     "value": "5 students scored 42"
+   },
+   {
+    "label": "date of OpenAI separate claim",
+    "value": "19 July 2025",
+    "source_ref": "additional_sources[0]"
+   },
+   {
+    "label": "year of earlier specialist systems",
+    "value": "2024",
+    "source_ref": "source"
+   },
+   {
+    "label": "contest time limit per paper",
+    "value": "4.5 hours",
+    "source_ref": "corroborating_source"
    }
   ],
   "organisation": "Google DeepMind",
@@ -7034,7 +7645,16 @@
   "story": "Unlike the 2024 specialist systems, this model worked end to end in natural language, reading the official problem statements and writing human-readable proofs within the 4.5-hour contest limit, with no hand-translation into a formal language. It used an advanced research version with parallel thinking, a curated corpus of high-quality mathematics solutions and general hints on approaching IMO problems. Problem 6 remained unsolved, and five human students achieved perfect 42s.",
   "title": "Gemini Deep Think reaches IMO gold-medal standard, officially graded",
   "why_interesting": "A general reasoning model, not only a specialist prover, reached gold standard on the world's hardest school mathematics competition, with official grading.",
-  "year": 2025
+  "year": 2025,
+  "additional_sources": [
+   {
+    "primary": false,
+    "publisher": "New Scientist",
+    "title": "DeepMind and OpenAI claim gold in International Mathematical Olympiad",
+    "url": "https://www.newscientist.com/article/2489248-deepmind-and-openai-claim-gold-in-international-mathematical-olympiad/",
+    "year": 2025
+   }
+  ]
  },
  {
   "banzai_line": "Hundreds of contributors, one growing library, every proof machine-checked. This is the ground MATHNET itself stands on.",

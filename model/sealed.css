@@ -1,0 +1,309 @@
+/* MATHNET Gemini verbatim palette — final CSS layer (25 Dec
+ * 2026), after mono.css. Presentation only.
+ * A: bone shell on 100% of routes in BOTH themes
+ * (:root = "dark" toggle state, [data-theme="light"] =
+ * default; identical shell tokens, re-asserted here because
+ * u2.css/mono.css load after cycle20.css). Ink, secondary,
+ * hairline (decorative only), recessed — token values
+ * below; no hex literals in comments (R36 inventory counts
+ * them as strays). Vermilion seal ONLY on the Established
+ * masthead and Established markers. Teal =
+ * verified/links/nav. Ochre = Research Lab, dashed border
+ * + dashed left stripe.
+ * B: bounded dark plates only for code/graph/stage:
+ * near-black ground, elevated, border, ivory, cyan, amber.
+ * Plate cyan/amber never appear
+ * as text on the shell (1.72:1 / 1.83:1 on bone); shell
+ * teal/ochre/vermilion never appear as text on a plate
+ * (2.43:1 / 2.94:1 / 2.96:1). WCAG AA pairs are computed in
+ * cycle20.css. Print stays paper-white (screen-only below;
+ * mono.css @media print is untouched). */
+@media screen{
+/* Token re-assertion (final layer wins over u2/mono). */
+:root{
+  color-scheme:light;
+  --bg:#F4EFE6; --bg-elev:#F4EFE6; --bg2:#EAE3D5;
+  --panel:#F4EFE6; --panel2:#EAE3D5; --panel-hover:#EAE3D5;
+  --stage-bg:#101216; --graph-stage-bg:#101216; --code-bg:#101216; --code-ink:#EDE8DF;
+  --ink:#171614; --ink-dim:#59554E; --ink-faint:#59554E;
+  --line:#D4CCB8; --line-soft:#D4CCB8; --line-glow:rgba(14,91,107,.45);
+  --cyan:#0E5B6B; --cyan-soft:rgba(14,91,107,.10); --cyan-hover:rgba(14,91,107,.16);
+  --cyan-border:rgba(14,91,107,.55); --cyan-dim:#0E5B6B; --cyan-faint:rgba(14,91,107,.06);
+  --teal:#0E5B6B; --phosphor:#0E5B6B; --green:#0E5B6B;
+  --green-soft:rgba(14,91,107,.10); --phosphor-dim:rgba(14,91,107,.06);
+  --phosphor-line:rgba(14,91,107,.45); --green-border:#0E5B6B; --silver:#59554E;
+  --amber:#8C5100; --amber-ink:#8C5100; --amber-soft:rgba(140,81,0,.08);
+  --amber-border:#8C5100; --amber-tint:rgba(140,81,0,.06); --lab-bg:#EAE3D5;
+  --red:#B42318; --red-soft:rgba(180,35,24,.08); --red-border:#B42318; --red-solid:#8F1D13; --alert:#F87171; --plate-muted:#9BA3B0; --plate-silver:#D1CCC4;
+  --human-ink:#171614; --human-soft:rgba(23,22,20,.06); --human-border:#59554E;
+  --seal:#B52A1C; --seal-ink:#F4EFE6; --seal-soft:rgba(181,42,28,.08);
+  --plate:#101216; --plate-elev:#181C22; --plate-border:#2B303B;
+  --plate-ink:#EDE8DF; --plate-cyan:#4CC9D6; --plate-amber:#E6A835;
+  --accent:#0E5B6B; --ink-on-accent:#F4EFE6; --ink-on-danger:#F4EFE6;
+  --bg-elev-glass:rgba(244,239,230,.92); --backdrop:rgba(23,22,20,.55);
+  --header-top:#F4EFE6; --selection-bg:rgba(14,91,107,.22);
+  --focus-ring:#0E5B6B; --focus-outline:#0E5B6B;
+  --sky-a:#101216; --sky-b:#181C22; --nebula:#181C22; --contour:#2B303B;
+  --grid-dot:#4CC9D6; --node-core:#EDE8DF; --node-halo:#4CC9D6; --filament:#4CC9D6;
+  --lm-core:#EDE8DF; --lm-halo:#E6A835; --lm-deep:#E6A835;
+  --challenge:#E6A835; --challenge-deep:#E6A835;
+}
+[data-theme="light"]{
+  color-scheme:light;
+  --bg:#F4EFE6; --bg-elev:#F4EFE6; --bg2:#EAE3D5;
+  --panel:#F4EFE6; --panel2:#EAE3D5; --panel-hover:#EAE3D5;
+  --stage-bg:#101216; --graph-stage-bg:#101216; --code-bg:#101216; --code-ink:#EDE8DF;
+  --ink:#171614; --ink-dim:#59554E; --ink-faint:#59554E;
+  --line:#D4CCB8; --line-soft:#D4CCB8; --line-glow:rgba(14,91,107,.45);
+  --cyan:#0E5B6B; --cyan-soft:rgba(14,91,107,.10); --cyan-hover:rgba(14,91,107,.16);
+  --cyan-border:rgba(14,91,107,.55); --cyan-dim:#0E5B6B; --cyan-faint:rgba(14,91,107,.06);
+  --teal:#0E5B6B; --phosphor:#0E5B6B; --green:#0E5B6B;
+  --green-soft:rgba(14,91,107,.10); --phosphor-dim:rgba(14,91,107,.06);
+  --phosphor-line:rgba(14,91,107,.45); --green-border:#0E5B6B; --silver:#59554E;
+  --amber:#8C5100; --amber-ink:#8C5100; --amber-soft:rgba(140,81,0,.08);
+  --amber-border:#8C5100; --amber-tint:rgba(140,81,0,.06); --lab-bg:#EAE3D5;
+  --red:#B42318; --red-soft:rgba(180,35,24,.08); --red-border:#B42318; --red-solid:#8F1D13; --alert:#F87171; --plate-muted:#9BA3B0; --plate-silver:#D1CCC4;
+  --human-ink:#171614; --human-soft:rgba(23,22,20,.06); --human-border:#59554E;
+  --seal:#B52A1C; --seal-ink:#F4EFE6; --seal-soft:rgba(181,42,28,.08);
+  --plate:#101216; --plate-elev:#181C22; --plate-border:#2B303B;
+  --plate-ink:#EDE8DF; --plate-cyan:#4CC9D6; --plate-amber:#E6A835;
+  --accent:#0E5B6B; --ink-on-accent:#F4EFE6; --ink-on-danger:#F4EFE6;
+  --bg-elev-glass:rgba(244,239,230,.92); --backdrop:rgba(23,22,20,.55);
+  --header-top:#F4EFE6; --selection-bg:rgba(14,91,107,.22);
+  --focus-ring:#0E5B6B; --focus-outline:#0E5B6B;
+  --sky-a:#101216; --sky-b:#181C22; --nebula:#181C22; --contour:#2B303B;
+  --grid-dot:#4CC9D6; --node-core:#EDE8DF; --node-halo:#4CC9D6; --filament:#4CC9D6;
+  --lm-core:#EDE8DF; --lm-halo:#E6A835; --lm-deep:#E6A835;
+  --challenge:#E6A835; --challenge-deep:#E6A835;
+}
+
+/* A — bone shell, every route, permanent (no theme toggle) */
+body{background:var(--bg);color:var(--ink)}
+::selection{background:var(--selection-bg);color:var(--ink)}
+a{color:var(--teal)}
+:focus-visible{outline:2px solid var(--focus-outline);outline-offset:2px;border-radius:4px}
+
+/* Shell navigation */
+header.top,.rail{background:var(--bg-elev-glass);border-bottom:1px solid var(--line)}
+header.top::after{background:linear-gradient(to right,transparent,var(--teal),transparent);opacity:.55}
+h1.title{letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.brand .subtitle{color:var(--ink-dim);letter-spacing:.06em}
+.nav-btn{border-radius:999px;color:var(--ink-dim)}
+.nav-btn:hover{color:var(--ink);background:var(--cyan-faint)}
+.nav-btn[aria-current],.nav-on{color:var(--teal);border-color:var(--teal);background:var(--cyan-soft);box-shadow:inset 0 -2px 0 var(--teal)}
+.bottom-bar{background:var(--bg-elev-glass);border-top:1px solid var(--line);box-shadow:0 -12px 32px var(--shadow-ink)}
+.status-bar{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--panel)}
+.status-bar b{color:var(--teal)}
+
+/* Mastheads: vermilion seal on the Established masthead only.
+ * Sub-mastheads (Lab, Briefings, ...) get a plain ink rule and
+ * no medallion, so Lab is never dressed as Established. */
+.mono-mast{position:relative;padding:34px 0 20px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.mono-mast:not(.mono-mast-sub){border-bottom:3px double var(--seal)}
+.mono-mast:not(.mono-mast-sub)::before{content:"✦";position:absolute;top:30px;right:2px;width:52px;height:52px;
+  display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--seal-ink);
+  background:var(--seal);border:2px solid var(--seal);border-radius:50%;
+  box-shadow:0 6px 18px var(--shadow-ink)}
+.mono-mast h2{font-size:2.35rem;letter-spacing:.01em;max-width:16ch;color:var(--ink)}
+.mono-scope{color:var(--ink-dim)}
+.mono-manifesto{color:var(--ink-dim);font-family:var(--serif)}
+.mono-mast:not(.mono-mast-sub) .mono-manifesto{color:var(--ink)}
+.mono-ledger{border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--ink-dim)}
+.mono-ledger b{color:var(--ink);font-size:.95rem}
+.mono-mast:not(.mono-mast-sub) .mono-ledger b{color:var(--seal)}
+
+/* Established catalogue: bone rows, vermilion left stripe + ID */
+table.mono-cat{background:transparent;border:0;border-collapse:separate;border-spacing:0 10px}
+table.mono-cat th{color:var(--ink-dim);border-bottom:1px solid var(--line)}
+table.mono-cat tbody tr{background:var(--panel);
+  box-shadow:0 1px 2px var(--shadow-ink)}
+table.mono-cat td{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 12px}
+table.mono-cat td:first-child{border-left:3px solid var(--seal);border-radius:12px 0 0 12px}
+table.mono-cat td:last-child{border-right:1px solid var(--line);border-radius:0 12px 12px 0}
+.mono-id{color:var(--seal);letter-spacing:.05em}
+.mono-title{font-size:1.12rem;color:var(--ink)}
+.mono-title:hover{color:var(--teal);text-decoration:underline}
+.mono-badge{border-radius:999px;letter-spacing:.04em;text-transform:uppercase;font-size:.68rem;padding:3px 9px;background:var(--bg)}
+.mono-badge.local{color:var(--teal);border-color:var(--teal);background:var(--cyan-soft)}
+.mono-badge.community{color:var(--ink-dim);border-color:var(--ink-dim)}
+.mono-badge.lab{color:var(--amber);border:1px dashed var(--amber);background:var(--bg)}
+.mono-badge.challenge{color:var(--ink);border:1px dashed var(--ink-dim)}
+
+/* Shell cards and panels */
+.mono-card,.mono-rail,.mono-fig,.sheet-card,.sheet-bigidea,#view-lean .ver-box{
+  background:var(--panel);border:1px solid var(--line);color:var(--ink);
+  border-radius:14px;box-shadow:0 1px 2px var(--shadow-ink),0 10px 26px var(--shadow-ink)}
+.mono-stmtbox{border-left:3px solid var(--seal);background:var(--panel2);color:var(--ink);border-radius:0 14px 14px 0}
+.mono-status{border:1px solid var(--teal);background:var(--cyan-soft);color:var(--ink);border-radius:14px}
+.mono-sec>h3{border-bottom:1px solid var(--line);color:var(--ink)}
+.mono-facets select,.mono-facets input[type="search"]{background:var(--panel2);border:1px solid var(--ink-dim);border-radius:999px;color:var(--ink);padding:10px 14px}
+input[type="search"],input[type="text"],select,textarea{background:var(--panel2);color:var(--ink);border-color:var(--ink-dim)}
+.btn{border-radius:999px}
+.chip,.wow-chip{border-radius:999px;border-color:var(--teal)}
+
+/* Research Lab: ochre dashed border + dashed left stripe,
+ * recessed ground. Never solid, never vermilion. */
+#view-lab .lab-card,.lab-card{background:var(--lab-bg);color:var(--ink);
+  border:1px dashed var(--amber);border-left:3px dashed var(--amber);border-radius:14px}
+#view-lab .lab-banner,.lab-banner{background:var(--amber-tint);color:var(--ink);
+  border:1px dashed var(--amber);border-left:3px dashed var(--amber);border-radius:14px}
+.unref-badge{border:1px dashed var(--amber);color:var(--amber);background:var(--bg)}
+
+/* B — bounded dark plates: code / graph / stage only */
+.graph-stage,.graph-box,#obs-canvas{background:var(--plate);color:var(--plate-ink);
+  border:1px solid var(--plate-border);border-radius:16px;
+  box-shadow:0 14px 34px var(--shadow-ink)}
+.term{background:var(--plate);border:1px solid var(--plate-border);border-radius:12px}
+.term-head{background:var(--plate-elev);color:var(--plate-ink);border-bottom:1px solid var(--plate-border)}
+.term-head .ok{color:var(--plate-cyan)}
+pre,.term pre,.formal-lean pre,.lab-lean pre,.contrib-card pre{
+  background:var(--plate);color:var(--plate-ink);
+  border:1px solid var(--plate-border);border-radius:10px}
+pre code{background:transparent;color:inherit}
+.term pre .kw,pre .kw{color:var(--plate-cyan)}
+.term pre .cm,pre .cm{color:var(--plate-ink)}
+.term pre .good,pre .good{color:var(--plate-cyan)}
+.graph-stage :focus-visible,.graph-box :focus-visible,pre:focus-visible{
+  outline:2px solid var(--plate-cyan);outline-offset:2px}
+
+.plate-head,.term-head{min-height:40px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.plate-status{border:1px solid var(--plate-cyan);color:var(--plate-cyan);border-radius:999px;padding:2px 8px;font-size:.72rem;letter-spacing:.05em}
+.plate-status.lab{border:1px dashed var(--plate-amber);color:var(--plate-amber)}
+.provenance-strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--ink-dim);padding:8px 0;margin:10px 0;font-size:.9rem}
+.phys-split{border-left:3px solid var(--teal);padding:10px 14px;margin:12px 0;background:var(--panel2)}
+.phys-split.bridge{border-left-color:var(--ink-dim)}
+.phys-badge{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--teal);font-weight:700}
+.phys-split.bridge .phys-badge{color:var(--ink-dim)}
+.lab-card::before{content:"◇ UNREFEREED LAB";display:inline-block;border:1px dashed var(--amber);color:var(--amber);padding:2px 8px;margin-bottom:8px;font-size:.72rem;letter-spacing:.06em}
+.theme-toggle{display:none!important}
+.fact-card{border-top:3px solid var(--ink-dim)}
+.ai-card{border-top:3px solid var(--teal)}
+.graph-stage::before{content:"INSTRUMENT PLATE · LEAN-CHECKED ESTABLISHED";display:block;background:var(--plate-elev);color:var(--plate-cyan);padding:8px 12px;font-size:.72rem;letter-spacing:.06em;border-bottom:1px solid var(--plate-border)}
+/* Phone-first */
+@media (max-width:767px){
+  .mono-mast{padding:26px 0 16px}
+  .mono-mast:not(.mono-mast-sub)::before{width:44px;height:44px;top:22px;font-size:19px}
+  .mono-mast h2{font-size:1.85rem;max-width:13ch}
+  table.mono-cat{border-spacing:0}
+  table.mono-cat tbody tr{display:block;margin:0 0 12px;border:1px solid var(--line);border-left:3px solid var(--seal);
+    border-radius:14px;padding:10px 6px;background:var(--panel);
+    box-shadow:0 1px 2px var(--shadow-ink)}
+  table.mono-cat td{border:0;padding:5px 12px}
+  table.mono-cat td:first-child,table.mono-cat td:last-child{border:0;border-radius:0}
+  .mono-title{font-size:1.18rem;min-height:48px}
+  .mono-stmt{font-size:.96rem}
+  .bottom-bar .nav-btn{min-height:52px;font-size:.9rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+
+/* Sealed Instrument Plates (Gemini mandatory, v45): bounded
+ * plate chrome, Expand modal, Lab search toggle, mobile
+ * 1-hop graph. Tokens only; seal never enters Lean/Lab. */
+.instrument-plate{background:var(--plate);color:var(--plate-ink);
+  border:1px solid var(--plate-border);border-radius:14px;
+  overflow:hidden;box-shadow:0 14px 34px var(--shadow-ink)}
+.plate-wrapbox{margin:10px 0}
+.plate-wrapbox pre{border:0;border-radius:0;margin:0;
+  white-space:pre-wrap;overflow-wrap:anywhere}
+.instrument-plate.plate-nowrap pre{white-space:pre;
+  overflow-x:auto;overflow-wrap:normal}
+.plate-head{background:var(--plate-elev);color:var(--plate-ink);
+  border-bottom:1px solid var(--plate-border);
+  padding:8px 12px;min-height:44px}
+.plate-id{font-family:var(--mono);font-size:.74rem;
+  letter-spacing:.06em;color:var(--plate-ink);
+  overflow-wrap:anywhere}
+.plate-actions{margin-left:auto;display:inline-flex;gap:6px;
+  flex-wrap:wrap}
+.plate-btn{background:var(--plate);color:var(--plate-cyan);
+  border:1px solid var(--plate-cyan);border-radius:999px;
+  padding:6px 12px;min-height:36px;cursor:pointer;
+  font-size:.8rem}
+.plate-btn[aria-pressed="false"]{color:var(--plate-muted);
+  border-color:var(--plate-border)}
+.plate-btn:focus-visible{outline:2px solid var(--plate-cyan);
+  outline-offset:2px}
+.graph-stage[data-plated]::before{content:none}
+.graph-stage.instrument-plate{display:flex;flex-direction:column}
+.graph-stage.instrument-plate canvas{flex:1 1 auto;min-height:0}
+#view-lab .plate-status,#view-lean .plate-status{color:var(--plate-cyan)}
+#view-lab .plate-status.lab{color:var(--plate-amber);
+  border:1px dashed var(--plate-amber)}
+#view-lab .mono-id,#view-lean .mono-id{color:var(--amber)}
+#view-lean .mono-id{color:var(--teal)}
+.plate-modal{position:fixed;inset:0;z-index:200;
+  background:var(--plate);color:var(--plate-ink);
+  display:flex;flex-direction:column}
+.plate-modal[hidden]{display:none}
+.plate-modal-bar{display:flex;align-items:center;gap:12px;
+  background:var(--plate-elev);
+  border-bottom:1px solid var(--plate-border);
+  padding:8px 12px;min-height:48px;flex:0 0 auto}
+.plate-modal-return{background:var(--plate);
+  color:var(--plate-cyan);border:1px solid var(--plate-cyan);
+  border-radius:999px;padding:8px 14px;min-height:40px;
+  cursor:pointer;font-size:.9rem}
+.plate-modal-title{font-family:var(--mono);font-size:.78rem;
+  letter-spacing:.05em;color:var(--plate-ink);
+  overflow-wrap:anywhere}
+.plate-modal-body{flex:1 1 auto;overflow:auto;padding:12px}
+.plate-modal-body>*{display:block!important;
+  height:100%;min-height:60vh}
+.plate-modal-clone pre{white-space:pre-wrap;
+  overflow-wrap:anywhere}
+body.plate-modal-open{overflow:hidden}
+.sealed-lab-toggle{display:inline-flex;align-items:center;
+  gap:8px;border:1px dashed var(--amber);color:var(--ink);
+  background:var(--lab-bg);border-radius:999px;
+  padding:8px 14px;min-height:44px;cursor:pointer}
+.sealed-lab-toggle input{width:20px;height:20px;
+  accent-color:var(--amber)}
+.sealed-lab-note{color:var(--ink-dim);font-size:.82rem}
+.cat-lab-results{border:1px dashed var(--amber);
+  border-left:3px dashed var(--amber);background:var(--lab-bg);
+  color:var(--ink);border-radius:14px;padding:12px 16px;
+  margin:12px 0}
+.cat-lab-results[hidden]{display:none}
+.cat-lab-head{color:var(--amber);font-weight:700;
+  letter-spacing:.04em;margin:0 0 8px}
+.cat-lab-list{margin:0;padding-left:18px}
+.cat-lab-list li{margin:6px 0}
+.cat-lab-list a{color:var(--teal)}
+.graph-mobile-local{border:1px solid var(--plate-border);
+  background:var(--plate);color:var(--plate-ink);
+  border-radius:16px;padding:12px;margin:12px 0;
+  box-shadow:0 14px 34px var(--shadow-ink)}
+.graph-mobile-local[hidden]{display:none}
+.graph-local-bar{display:flex;gap:6px;flex-wrap:wrap;
+  margin-bottom:10px}
+.graph-local-bar button{background:var(--plate-elev);
+  color:var(--plate-cyan);border:1px solid var(--plate-cyan);
+  border-radius:999px;padding:8px 14px;min-height:44px;
+  cursor:pointer}
+.graph-local-bar button[aria-pressed="true"]{
+  background:var(--plate-cyan);color:var(--plate)}
+.graph-local-centre-label{display:block;margin:8px 0;
+  color:var(--plate-ink)}
+.graph-local-centre-label select{width:100%;min-height:44px;
+  background:var(--plate-elev);color:var(--plate-ink);
+  border:1px solid var(--plate-border);border-radius:10px;
+  padding:8px}
+.graph-local-head{color:var(--plate-cyan);font-weight:700}
+.graph-mobile-local h4{color:var(--plate-ink);margin:12px 0 6px}
+.graph-local-list{list-style:none;margin:0;padding:0}
+.graph-local-list li{margin:6px 0}
+.graph-local-node{width:100%;text-align:left;
+  background:var(--plate-elev);color:var(--plate-ink);
+  border:1px solid var(--plate-border);border-radius:10px;
+  padding:10px 12px;min-height:48px;cursor:pointer}
+.graph-local-rel{color:var(--plate-cyan);font-size:.85em}
+.graph-local-note{color:var(--plate-muted);font-size:.88rem}
+@media (max-width:639px){
+  .graph-stage.graph-mobile-collapsed{display:none!important}
+  .plate-actions{margin-left:0}
+  .plate-btn{min-height:44px}
+  .sealed-lab-toggle{width:100%}
+}
+}

@@ -1258,7 +1258,34 @@ function wireCommon(container, p) {
   });
 }
 
+var __inspectorGateToken = 0;
 function renderInspector(p) {
+  /* v45a: inspectorHTML->journeyHTML/levelHTML (levels) and
+     route comparator (routes) read lazy fields. Null (boot /
+     deselect) renders immediately and must never fetch. */
+  if (p && !__estDetailLoaded) {
+    var token = ++__inspectorGateToken;
+    inspectorId = p.id;
+    var loadingPanel = document.getElementById('inspector');
+    if (loadingPanel) loadingPanel.innerHTML =
+      '<p class="field">Established record</p><h3>' +
+      escHTML(p.title.split(" — ")[0]) + '</h3>' +
+      '<p class="mount-loading" role="status">' +
+      'Loading proof detail\u2026</p>';
+    ensureEstablishedDetail().then(function () {
+      if (token === __inspectorGateToken) renderInspectorNow(p);
+    }).catch(function () {
+      if (token !== __inspectorGateToken || !loadingPanel) return;
+      loadingPanel.innerHTML = '<p class="field">Established ' +
+        'record</p><h3>Proof detail could not load</h3>' +
+        '<p>Check your connection and tap the node again.</p>';
+    });
+    return;
+  }
+  renderInspectorNow(p);
+}
+
+function renderInspectorNow(p) {
   inspectorId = p ? p.id : null;
   var panel = document.getElementById('inspector');
   if (!panel) return;
@@ -1283,7 +1310,48 @@ function renderInspector(p) {
   wireCommon(panel, p);
 }
 
+var __detailGateToken = 0;
 function openDetail(id, origin, level) {
+  /* v45a: detailHTML/study sheet/constellation/levels read
+     lazy fields (unguarded: p.logical.map, p.buildsOn.length,
+     p.aiDetail.*). Gate before render; once merged, re-entry
+     (chips, journey) renders synchronously, no flash. */
+  if (!__estDetailLoaded) {
+    var p0 = null;
+    PROOFS.forEach(function (x) { if (x.id === id) p0 = x; });
+    if (!p0) return;
+    detailOrigin = origin || 'explore';
+    var token = ++__detailGateToken;
+    var loadingView = document.getElementById('view-detail');
+    if (loadingView) loadingView.innerHTML =
+      '<p class="field">Established record</p><h2>' +
+      escHTML(p0.title.split(" — ")[0]) + '</h2>' +
+      '<p class="mount-loading" role="status">' +
+      'Loading proof detail\u2026</p>';
+    showView('detail');
+    setHash('#proof=' + id);
+    window.scrollTo({ top: 0 });
+    ensureEstablishedDetail().then(function () {
+      if (token === __detailGateToken)
+        renderDetailNow(id, origin, level);
+    }).catch(function () {
+      if (token !== __detailGateToken || !loadingView) return;
+      loadingView.innerHTML = '<p class="field">Established ' +
+        'record</p><h2>Proof detail could not load</h2>' +
+        '<p>Check your connection, then ' +
+        '<button type="button" id="detail-retry">try again' +
+        '</button>.</p>';
+      var retry = document.getElementById('detail-retry');
+      if (retry) retry.addEventListener('click', function () {
+        openDetail(id, origin, level);
+      });
+    });
+    return;
+  }
+  renderDetailNow(id, origin, level);
+}
+
+function renderDetailNow(id, origin, level) {
   detailOrigin = origin || 'explore';
   var p = null;
   PROOFS.forEach(function (x) { if (x.id === id) p = x; });

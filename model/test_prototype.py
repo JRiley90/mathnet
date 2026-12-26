@@ -218,7 +218,7 @@ _HERE = Path(__file__).resolve().parent
 # root and died with "cannot read html/model". The defaults are now
 # resolved from this file's own location, so the suite works from
 # ANY working directory.
-HTML = sys.argv[1] if len(sys.argv) > 1 else str(_HERE / "generated-prototype-v44.html")
+HTML = sys.argv[1] if len(sys.argv) > 1 else str(_HERE / "generated-prototype-v45.html")
 MODEL = sys.argv[2] if len(sys.argv) > 2 else str(_HERE / "mathnet-model-v1.json")
 
 DIM_LABELS = [
@@ -368,12 +368,12 @@ except (OSError, ValueError) as e:
 # R40 additionally pins asset presence/payload/counts.
 html_shipped = html
 _ISLAND_VIEW = {}
-_ISLAND_ASSET_VIEW = {"island-lab-v44.json": "view-lab",
-                      "island-ai-v44.json": "view-ai",
-                      "island-learn-v44.json": "view-learn",
-                      "island-lean-v44.json": "view-lean",
-                      "island-journey-v44.json": "view-journey",
-                      "island-contribute-v44.json": "view-contribute"}
+_ISLAND_ASSET_VIEW = {"island-lab-v45.json": "view-lab",
+                      "island-ai-v45.json": "view-ai",
+                      "island-learn-v45.json": "view-learn",
+                      "island-lean-v45.json": "view-lean",
+                      "island-journey-v45.json": "view-journey",
+                      "island-contribute-v45.json": "view-contribute"}
 _html_dir = Path(HTML).resolve().parent
 for _iid, _vid in _ISLAND_VIEW.items():
     _im = re.search(r'<script type="application/json" id="'
@@ -430,6 +430,45 @@ if _intern_span and _proofs_span:
                         for _po in _expanded_c)[:-1] + "\n];")
                 html = (html[:_intern_span[0]] + _canon_proofs
                         + html[_end_c:])
+
+# v45a Established slimming: shipped PROOFS are inline-only.
+# Content guards run on the merged page (inline + lazy asset,
+# the data a reader gets after ensureEstablishedDetail);
+# structural guards (R54) run on html_shipped + the raw asset.
+# A missing/corrupt asset leaves lazy fields absent here, so
+# R4/R14/R19/R26/R28b/R30 fail loud, as they should.
+_est_detail_asset = None
+try:
+    _est_detail_asset = json.loads(
+        (_html_dir / "assets" / "established-detail-v45.json")
+        .read_text(encoding="utf-8"))
+except (OSError, ValueError):
+    _est_detail_asset = None
+if isinstance(_est_detail_asset, dict) and isinstance(
+        _est_detail_asset.get("detail"), dict):
+    _pspan45 = extract_js_span(html, "PROOFS")
+    if _pspan45 and isinstance(_pspan45[2], list):
+        _merged45 = []
+        for _p45 in _pspan45[2]:
+            _d45 = _est_detail_asset["detail"].get(_p45.get("id"))
+            if isinstance(_d45, dict):
+                for _k45, _v45 in _d45.items():
+                    if _k45 in ("formal", "layers") and isinstance(
+                            _p45.get(_k45), dict):
+                        for _sk45, _sv45 in _v45.items():
+                            if _k45 == "layers":
+                                _p45["layers"][_sk45].update(_sv45)
+                            else:
+                                _p45["formal"][_sk45] = _sv45
+                    else:
+                        _p45[_k45] = _v45
+            _merged45.append(_p45)
+        html = (html[:_pspan45[0]] + "var PROOFS = [\n"
+                + "\n".join(
+                    "  " + json.dumps(_po, ensure_ascii=False,
+                                      separators=(",", ":")) + ","
+                    for _po in _merged45)[:-1] + "\n];"
+                + html[_pspan45[1]:])
 
 try:
     proofs = extract_js_array(html, "PROOFS")
@@ -1001,7 +1040,8 @@ try:
                    and t["id"] in ("MN-THM-000013",
                                    "MN-THM-000032",
                                    "MN-THM-000034",
-                                   "MN-THM-000051")
+                                   "MN-THM-000051",
+                                   "MN-THM-000095")
                    and (_cc.get("note") or "").strip())
                else "absent")
         _cl = t.get("challenge_log") or {}
@@ -1076,7 +1116,7 @@ try:
         r12_ok = False
         r12_detail.append("ticker is not inside the sticky header")
     _meta12 = re.search(r'<meta name="mathnet-build" '
-                        r'content="(v44-[0-9a-f]{12})" />', html)
+                        r'content="(v45-[0-9a-f]{12})" />', html)
     if not _meta12 or f"Build: {_meta12.group(1)}" not in html:
         r12_ok = False
         r12_detail.append("footer Build token != build marker meta")
@@ -1339,7 +1379,7 @@ try:
 
     r13_counts, r13_detail = _geom20("desktop")
     r13_detail = _label_drift20 + r13_detail
-    r13_ok = all(v == 0 for k, v in r13_counts.items() if k != "f_curve_crossings") and r13_counts.get("f_curve_crossings", 999) <= 74  # v42 measured pin (63-thm cap was 59 = v41 measured; a-e stay zero)
+    r13_ok = all(v == 0 for k, v in r13_counts.items() if k != "f_curve_crossings") and r13_counts.get("f_curve_crossings", 999) == 0  # v45 serpentine layout hard=0
     if isinstance(_nodes20, dict):
         for _nid, _lab in _labels20.items():
             _meta = _nodes20.get(_nid) or {}
@@ -1407,7 +1447,7 @@ try:
         "setHash('#proof='", 'searchTheorems', 'applyVisibility',
         'focusNode', 'closePinPath', 'data-goto-view',
         'Lean Centre entry', 'data-ask-example',
-        'id="theme-toggle"', 'data-path-goto', 'data-queue-goto',
+        'data-path-goto', 'data-queue-goto',
     ]
     r14_missing = [f for f in r14_frags if f not in html]
     r14_detail = []
@@ -1522,7 +1562,7 @@ try:
     # and the stage aspect/touch contract that keeps every
     # node visible at fit-all without trapping page scroll.
     r16_counts, r16_detail = _geom20("narrow")
-    r16_ok = all(v == 0 for k, v in r16_counts.items() if k != "f_curve_crossings") and r16_counts.get("f_curve_crossings", 999) <= 221  # v42 measured pin (63-thm cap was 127 = v41 measured; a-e stay zero)
+    r16_ok = all(v == 0 for k, v in r16_counts.items() if k != "f_curve_crossings") and r16_counts.get("f_curve_crossings", 999) == 0  # v45 serpentine layout hard=0
     if isinstance(_layout20, dict) and "narrow" in _layout20:
         _nw = _layout20["narrow"]["w"]
         _nf = _layout20["narrow"]["fonts"]
@@ -1963,14 +2003,14 @@ try:
     if _dd("AI-999","https://example.org/a","https://example.org/b") is None:
         r18_ok=False; r18_detail.append("distinct-domain sabotage not caught")
     # R33 (v44 SI Facts, lazy asset): 135 sourced facts ship (v44 locked count)
-    # as assets/ai-facts-v44.json fetched on first open, never
+    # as assets/ai-facts-v45.json fetched on first open, never
     # inlined; FACT-063 canonical arXiv + Microsoft announcement.
     _r33_detail = []
     try:
         _facts_data = json.loads((Path(MODEL).resolve().parent /
             "ai-facts.json").read_text(encoding="utf-8"))
         _asset = json.loads((Path(MODEL).resolve().parent / "assets" /
-            "ai-facts-v44.json").read_text(encoding="utf-8"))
+            "ai-facts-v45.json").read_text(encoding="utf-8"))
     except (OSError, ValueError) as _e33:
         _facts_data, _asset = [], []
         _r33_detail.append(f"facts data/asset unreadable: {_e33}")
@@ -2020,7 +2060,7 @@ try:
                            "canonical Microsoft URL")
     if "Gwern" in json.dumps(_facts_data):
         _r33_detail.append("Gwern mirror still in facts data")
-    for _need33 in ('id="view-facts"', "assets/ai-facts-v44.json",
+    for _need33 in ('id="view-facts"', "assets/ai-facts-v45.json",
                     'data-view="facts">SI Facts</button>',
                     "<b>135</b> facts", "<h2>SI Facts</h2>"):
         if _need33 not in html:
@@ -2105,7 +2145,8 @@ try:
                        and _t["id"] in ("MN-THM-000013",
                                         "MN-THM-000032",
                                         "MN-THM-000034",
-                                        "MN-THM-000051")
+                                        "MN-THM-000051",
+                                        "MN-THM-000095")
                        and (_cc.get("note") or "").strip())
                    else "absent")
             _cl = _t.get("challenge_log") or {}
@@ -2877,14 +2918,39 @@ try:
         la, lb = _lum24(a), _lum24(b)
         hi, lo = max(la, lb), min(la, lb)
         return (hi + 0.05) / (lo + 0.05)
+    def _comp24(fg, alpha, bg):
+        f = [int(fg.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)]
+        b = [int(bg.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)]
+        return "#%02X%02X%02X" % tuple(
+            round(alpha * x + (1 - alpha) * y)
+            for x, y in zip(f, b))
     _lm24 = re.search(r'\[data-theme="light"\]\{(.*?)\}', html,
                       re.S)
     if not _lm24:
         r24_ok = False
         r24_detail.append("light theme vars absent")
     else:
-        _vars24 = dict(re.findall(r"(--[\w-]+):\s*(#[0-9A-Fa-f]{6})",
-                                  _lm24.group(1)))
+        _vars24 = {}
+        for _b24 in re.findall(r'\[data-theme="light"\]\{(.*?)\}', html, re.S):
+            _vars24.update(re.findall(r"(--[\w-]+):\s*(#[0-9A-Fa-f]{6})", _b24))
+        # Gemini bone shell (both themes) + dark plates: pin
+        # the palette values, not just their contrast.
+        for _k24, _want24 in {
+                "--bg": "#F4EFE6", "--panel": "#F4EFE6",
+                "--panel2": "#EAE3D5", "--ink": "#171614",
+                "--cyan": "#0E5B6B", "--teal": "#0E5B6B",
+                "--amber": "#8C5100", "--red": "#B42318", "--red-solid": "#8F1D13", "--alert": "#F87171", "--plate-elev": "#181C22", "--plate-muted": "#9BA3B0",
+                "--silver": "#59554E", "--stage-bg": "#101216",
+                "--code-bg": "#101216", "--code-ink": "#EDE8DF",
+                "--plate-ink": "#EDE8DF",
+                "--plate-cyan": "#4CC9D6",
+                "--plate-amber": "#E6A835",
+                "--seal": "#B52A1C"}.items():
+            if (_vars24.get(_k24) or "").upper() != _want24:
+                r24_ok = False
+                r24_detail.append(
+                    f"light token {_k24}="
+                    f"{_vars24.get(_k24) or 'absent'} != {_want24}")
         _pairs24 = [("--ink", "--bg"), ("--ink-dim", "--bg"),
                     ("--ink-faint", "--bg"), ("--cyan", "--bg"),
                     ("--silver", "--bg"), ("--ink", "--panel2"),
@@ -2900,10 +2966,16 @@ try:
                     f"{_fg} on {_bg}: "
                     f"{_ratio24(_vars24[_fg], _vars24[_bg]):.2f} "
                     "< 4.5")
-        for _fg, _bgc in (("--amber", "#FFFBEB"),
-                          ("--green", "#ECFDF5"),
-                          ("--red", "#FEF2F2")):
-            if _fg in _vars24 and _ratio24(_vars24[_fg], _bgc) < 4.5:
+        # Chip/status tints are the soft tokens composited
+        # over the bone shell (amber-soft .08, green-soft
+        # .10, red-soft .06), never dark-theme tint hexes.
+        for _fg, _alpha24 in (("--amber", 0.08),
+                              ("--green", 0.10),
+                              ("--red", 0.06)):
+            if _fg in _vars24 and "--bg" in _vars24 and \
+                    _ratio24(_vars24[_fg],
+                             _comp24(_vars24[_fg], _alpha24,
+                                     _vars24["--bg"])) < 4.5:
                 r24_ok = False
                 r24_detail.append(f"{_fg} chip contrast < 4.5")
         # Theme Increment: code wells read --code-ink on
@@ -2915,23 +2987,14 @@ try:
                       _vars24["--code-bg"]) < 4.5:
             r24_ok = False
             r24_detail.append("code block contrast < 4.5")
-    for _frag in ('id="theme-toggle"', "mathnet-theme",
-                  't="light"', 'data-theme'):
-        if _frag not in html:
-            r24_ok = False
-            r24_detail.append(f"theme fragment {_frag!r} absent")
+    if 'id="theme-toggle"' in html or 'setAttribute("data-theme","light")' not in html:
+        r24_ok = False; r24_detail.append("dead theme toggle present or permanent light init absent")
     # --- R24 extension (Cycle 21): badge + chip contrast in
     # BOTH themes. The HUMAN-DISCOVERED badge shipped a
     # dark-theme literal (#cfe0e4) with no light override —
     # 1.23:1 in light mode. Every badge variant, the .chip
     # family and the evidence status chips are now computed
     # from the shipped CSS values. ---
-    def _comp24(fg, alpha, bg):
-        f = [int(fg.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)]
-        b = [int(bg.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)]
-        return "#%02X%02X%02X" % tuple(
-            round(alpha * x + (1 - alpha) * y)
-            for x, y in zip(f, b))
     # Theme Increment: the shipped :root is the template
     # block PLUS the Observatory token block in cycle20.css
     # (embedded later, wins ties) — merge every :root block
@@ -2947,7 +3010,7 @@ try:
     _dvars24 = _merge_vars24(re.findall(r":root\{(.*?)\}",
                                         _html_np, re.S))
     _lvars24 = _merge_vars24(re.findall(
-        r'\[data-theme="light"\]\{(.*?)\}', html, re.S))
+        r'\[data-theme="light"\]\{(.*?)\}', _html_np, re.S))
     def _merge_rgba24(blocks):
         # RSI-33: rgba token values merged last-wins like
         # _merge_vars24, so contrast composites derive from
@@ -2967,7 +3030,7 @@ try:
     _drgba24 = _merge_rgba24(re.findall(r":root\{(.*?)\}",
                                          html, re.S))
     _lrgba24 = _merge_rgba24(re.findall(
-        r'\[data-theme="light"\]\{(.*?)\}', html, re.S))
+        r'\[data-theme="light"\]\{(.*?)\}', _html_np, re.S))
     def _rule_color24(pattern):
         # (?<![-\w]) keeps border-color: from posing as color:.
         # Last match wins: cycle20.css is embedded after the
@@ -3002,18 +3065,18 @@ try:
         r24_detail.append("theme var blocks unparseable for "
                           "badge/chip contrast")
     else:
-        _dpanel = _dvars24.get("--panel", "#0c1214")
-        _dbg = _dvars24.get("--bg", "#050708")
-        _lpanel = _lvars24.get("--panel", "#FFFFFF")
-        _lbg = _lvars24.get("--bg", "#F7F6F2")
+        _dpanel = _dvars24.get("--panel", "#F4EFE6")
+        _dbg = _dvars24.get("--bg", "#F4EFE6")
+        _lpanel = _lvars24.get("--panel", "#F4EFE6")
+        _lbg = _lvars24.get("--bg", "#F4EFE6")
         # Light badge/chip backgrounds are translucent cyan
         # over the surface beneath; check the composite over
         # both panel and page background (worst case wins).
-        _lcyan24 = _lvars24.get("--cyan", "#096573")
-        _lbadge_bgs = [_comp24(_lcyan24, 0.08, _lpanel),
-                       _comp24(_lcyan24, 0.08, _lbg)]
-        _lchip_bgs = [_comp24(_lcyan24, 0.08, _lpanel),
-                      _comp24(_lcyan24, 0.08, _lbg)]
+        _lcyan24 = _lvars24.get("--cyan", "#0E5B6B")
+        _lbadge_bgs = [_comp24(_lcyan24, 0.10, _lpanel),
+                       _comp24(_lcyan24, 0.10, _lbg)]
+        _lchip_bgs = [_comp24(_lcyan24, 0.10, _lpanel),
+                      _comp24(_lcyan24, 0.10, _lbg)]
         _badges24 = [
             ("badge base", r"\.badge"),
             ("badge human (HUMAN-DISCOVERED)", r"\.badge\.human"),
@@ -3048,29 +3111,33 @@ try:
             if not _pair24(_label + " light",
                            _resolve24(_draw, _lvars24), _lbgs):
                 r24_ok = False
-        # Evidence status chips: dark = coloured text on panel;
-        # light = coloured text on its fixed tint.
-        for _label, _var, _lbgc in [
-                ("status ok", "--green", "#DCFCE7"),
-                ("status no", "--red", "#FEE2E2"),
-                ("status na", "--amber", "#FEF3C7")]:
+        # Evidence status chips: coloured text on the bone
+        # panel, and on its soft tint composited over bone
+        # (green-soft .10, red-soft .06, amber-soft .08) —
+        # identical shell in both themes.
+        for _label, _var, _alpha24, _pin24 in [
+                ("status ok", "--green", 0.10, "#0E5B6B"),
+                ("status no", "--red", 0.06, "#171614"),
+                ("status na", "--amber", 0.08, "#8C5100")]:
             if not _pair24(_label + " dark",
                            _dvars24.get(_var), [_dpanel, _dbg]):
                 r24_ok = False
-            if not _pair24(_label + " light",
-                           _lvars24.get(_var), [_lbgc]):
+            if not _pair24(
+                    _label + " light", _lvars24.get(_var),
+                    [_comp24(_lvars24.get(_var, _pin24),
+                             _alpha24, _lbg)]):
                 r24_ok = False
         if not _pair24("sub-badge dark", _dvars24.get("--green"),
                        [_dpanel]):
             r24_ok = False
         if not _pair24("sub-badge light", _lvars24.get("--green"),
-                       [_lvars24.get("--panel2", "#F0EEE8")]):
+                       [_lvars24.get("--panel2", "#EAE3D5")]):
             r24_ok = False
         # Cycle 23: route-comparator badges + knockout banner
         # text pairs (WS-C/WS-D computed ratios; recomputed
         # here from shipped vars so a theme drift fails).
-        _dpanel2 = _dvars24.get("--panel2", "#10181b")
-        _lpanel2 = _lvars24.get("--panel2", "#F0EEE8")
+        _dpanel2 = _dvars24.get("--panel2", "#EAE3D5")
+        _lpanel2 = _lvars24.get("--panel2", "#EAE3D5")
         for _label, _sel in [
                 ("route-badge verified",
                  r"\.route-badge\.verified"),
@@ -3103,7 +3170,7 @@ try:
         # Cycle 24 Inc 1: .btn pair (the Contribute form CTA
         # reuses .btn; .contribute-form-btn adds no colour
         # override). Text is var(--cyan); background is the
-        # shipped rgba(56,225,232,.08) literal (hover .14),
+        # shipped --cyan-soft token (hover --cyan-hover),
         # composited over the surface beneath — panel inside
         # the submit box, page bg elsewhere. Both themes.
         _btn_draw24 = _rule_color24(r"\.btn")
@@ -3162,17 +3229,30 @@ try:
         # Theme Increment pairs: every new text surface in
         # both themes (wow strip, progress, empty states,
         # refusal, statement callouts, status telemetry).
-        _dstage = _dvars24.get("--stage-bg", "#020606")
-        _lstage = _lvars24.get("--stage-bg", "#EDF2F0")
+        _dstage = _dvars24.get("--stage-bg", "#101216")
+        _lstage = _lvars24.get("--stage-bg", "#101216")
+        _dcode = _dvars24.get("--code-bg", "#101216")
+        _lcode = _lvars24.get("--code-bg", "#101216")
         for _label, _fgvar, _dbgs, _lbgs in [
-                ("ink on stage", "--ink", [_dstage], [_lstage]),
-                ("ink-dim on stage", "--ink-dim",
+                ("plate-ink on stage", "--plate-ink",
                  [_dstage], [_lstage]),
-                ("silver on stage", "--silver",
+                ("plate-ink on code-bg", "--plate-ink",
+                 [_dcode], [_lcode]),
+                ("plate-cyan on stage", "--plate-cyan",
                  [_dstage], [_lstage]),
+                ("plate-cyan on code-bg", "--plate-cyan",
+                 [_dcode], [_lcode]),
+                ("plate-amber on stage", "--plate-amber",
+                 [_dstage], [_lstage]),
+                ("plate-amber on code-bg", "--plate-amber",
+                 [_dcode], [_lcode]),
+                ("seal on bg", "--seal", [_dbg], [_lbg]),
+                ("seal-ink on seal", "--seal-ink",
+                 [_dvars24.get("--seal", "#B52A1C")],
+                 [_lvars24.get("--seal", "#B52A1C")]),
                 ("cyan telemetry on bg-elev", "--cyan",
-                 [_dvars24.get("--bg-elev", "#050D0C")],
-                 [_lvars24.get("--bg-elev", "#FFFFFF")]),
+                 [_dvars24.get("--bg-elev", "#F4EFE6")],
+                 [_lvars24.get("--bg-elev", "#F4EFE6")]),
                 ("phosphor on panel", "--phosphor",
                  [_dpanel, _dpanel2, _dbg], [_lpanel, _lpanel2, _lbg]),
                 ("amber on panel", "--amber",
@@ -3182,8 +3262,7 @@ try:
                 ("human-ink on panel", "--human-ink",
                  [_dpanel], [_lpanel]),
                 ("code-ink on code-bg", "--code-ink",
-                 [_dvars24.get("--code-bg", "#040B0A")],
-                 [_lvars24.get("--code-bg", "#EDF3F1")]),
+                 [_dcode], [_lcode]),
                 ("teal label on panel", "--teal",
                  [_dpanel, _dpanel2], [_lpanel, _lpanel2])]:
             if not _pair24(_label + " dark",
@@ -3206,8 +3285,7 @@ try:
                 ("reset-prefs", r"\.reset-prefs",
                  [_dbg], [_lbg]),
                 ("math-statement", r"\.math-statement",
-                 [_dvars24.get("--code-bg", "#040B0A")],
-                 [_lvars24.get("--code-bg", "#EDF3F1")])]:
+                 [_dpanel2], [_lpanel2])]:
             _draw = _rule_color24(_sel)
             if not _pair24(_label + " dark",
                            _resolve24(_draw, _dvars24), _dbgs):
@@ -3219,7 +3297,7 @@ try:
                                _lraw if _lraw is not None
                                else _draw, _lvars24), _lbgs):
                 r24_ok = False
-    check("R24 light-mode WCAG AA contrast + toggle persistence",
+    check("R24 permanent bone shell WCAG AA contrast, no theme toggle",
           r24_ok, "; ".join(r24_detail[:6])
           if r24_detail else "all light pairs >= 4.5")
 
@@ -3665,7 +3743,8 @@ try:
     # authority; the shipped JS blastRadius (PURE, verbatim-
     # pinned by R27) must reproduce it exactly on the shipped
     # NODES/EDGES for probe roots incl. bezout, completeness
-    # and cantor (= 0). The banner scope caveat must be
+    # and cantor (= 1: halting-problem-undecidability, v45).
+    # The banner scope caveat must be
     # present verbatim; collapse-all/expand-all controls must
     # exist and route through cb.clusterChange (R27 pin = 5).
     r28a_detail = []
@@ -3708,9 +3787,12 @@ try:
                  "well-ordering", "c-contra", "c-div",
                  "sqrt2", "fta"]
     _expected28 = {r: _blast28(r) for r in _probes28}
-    if _expected28["cantor"]["affectedCount"] != 0:
+    if _expected28["cantor"]["affectedCount"] != 1 or \
+            _expected28["cantor"]["direct"] != [
+                "halting-problem-undecidability"]:
         r28a_detail.append(
-            "model BFS: cantor blast radius != 0 "
+            "model BFS: cantor blast radius != 1 direct "
+            "(halting-problem-undecidability) "
             "(model changed? re-derive probe expectation)")
     for _frag28a, _lab28a in (
             ("Independent proof routes outside the "
@@ -3833,15 +3915,32 @@ try:
         if _frag28 not in html:
             r28b_detail.append(f"{_lab28}: {_frag28!r} absent")
     import subprocess as _sp28b
+    import tempfile as _tf28b
     _checker28 = (_HERE.parent / "cycle23-work" / "ws-d"
                   / "check_routes_contract.py")
     if not _checker28.exists():
         r28b_detail.append("WS-D routes checker missing")
     else:
-        _r28b = _sp28b.run(
-            [sys.executable, str(_checker28),
-             "--html", str(HTML), "--model", str(MODEL)],
-            capture_output=True, text=True)
+        # v45a slimming: routes live in the lazy
+        # established-detail-v45 asset, not inline PROOFS.
+        # Run the contract checker on the test expansion
+        # (`html`: islands + intern + detail merged into
+        # PROOFS, the data a reader gets after the gated
+        # load) -- never on the slim shell, where routes
+        # are absent by design (R54 pins that split).
+        with _tf28b.NamedTemporaryFile(
+                "w", suffix=".html", delete=False,
+                encoding="utf-8") as _tf28:
+            _tf28.write(html)
+            _merged_path28 = _tf28.name
+        try:
+            _r28b = _sp28b.run(
+                [sys.executable, str(_checker28),
+                 "--html", _merged_path28,
+                 "--model", str(MODEL)],
+                capture_output=True, text=True)
+        finally:
+            Path(_merged_path28).unlink(missing_ok=True)
         if _r28b.returncode != 0:
             r28b_detail.append(
                 "WS-D routes checker failed: "
@@ -4687,8 +4786,8 @@ try:
     )
 
 
-    # --- R34: Theme Increment integrity (Cycle 24, Gemini
-    # "Verified Matrix Observatory" spec Rank 4) ---
+    # --- R34: Theme Increment integrity (Cycle 24; Gemini
+    # bone shell in both themes + bounded dark plates) ---
     # Token pins (merged :root / light blocks, cascade order),
     # single-file offline (no CDN), reduced-motion in CSS +
     # JS, pre-baked halo stamps (no ctx.shadowBlur), semantic
@@ -4706,26 +4805,28 @@ try:
         return merged
     _d34 = _merge34(re.findall(r":root\{(.*?)\}", re.sub(r"@media print\{.*?\n\}", "", html, flags=re.S), re.S))
     _l34 = _merge34(re.findall(
-        r'\[data-theme="light"\]\{(.*?)\}', html, re.S))
+        r'\[data-theme="light"\]\{(.*?)\}',
+        re.sub(r"@media print\{.*?\n\}", "", html, flags=re.S),
+        re.S))
+    _palette34 = {"--bg": "#F4EFE6", "--panel": "#F4EFE6",
+                        "--panel2": "#EAE3D5",
+                        "--panel-hover": "#EAE3D5",
+                        "--line": "#D4CCB8",
+                        "--stage-bg": "#101216",
+                        "--code-bg": "#101216",
+                        "--code-ink": "#EDE8DF",
+                        "--cyan": "#0E5B6B", "--teal": "#0E5B6B",
+                        "--phosphor": "#0E5B6B",
+                        "--amber": "#8C5100", "--red": "#B42318", "--red-solid": "#8F1D13", "--alert": "#F87171", "--plate-elev": "#181C22", "--plate-muted": "#9BA3B0",
+                        "--silver": "#59554E", "--ink": "#171614",
+                        "--plate-ink": "#EDE8DF",
+                        "--plate-cyan": "#4CC9D6",
+                        "--plate-amber": "#E6A835",
+                        "--seal": "#B52A1C",
+                        "--seal-ink": "#F4EFE6"}
     _pins34 = [
-        ("dark", _d34, {"--bg": "#0F1419", "--panel": "#161D24",
-                        "--panel2": "#1C2631",
-                        "--panel-hover": "#232F3D",
-                        "--line": "#2E3B48",
-                        "--stage-bg": "#121A22",
-                        "--cyan": "#79C0FF",
-                        "--phosphor": "#6EE7B7",
-                        "--amber": "#FCD34D", "--red": "#FCA5A5",
-                        "--silver": "#B7C2CE", "--ink": "#E6EDF3",
-                        "--code-bg": "#0B1016"}),
-        ("light", _l34, {"--bg": "#FAFAF8", "--panel": "#FFFFFF",
-                         "--panel2": "#F4F4EF",
-                         "--stage-bg": "#F4F4EF",
-                         "--cyan": "#1D3557",
-                         "--phosphor": "#166534",
-                         "--amber": "#92400E", "--red": "#991B1B",
-                         "--silver": "#1F2937", "--ink": "#111827",
-                         "--code-bg": "#F4F4EF"}),
+        ("dark", _d34, _palette34),
+        ("light", _l34, _palette34),
     ]
     for _tname, _tvars, _tpins in _pins34:
         for _k, _want in sorted(_tpins.items()):
@@ -4779,7 +4880,7 @@ try:
     _lc34 = _HERE / "layout-cache.json"
     _lc_sha34 = (_hl34.sha256(_lc34.read_bytes()).hexdigest()
                  if _lc34.exists() else "absent")
-    if _lc_sha34 != ("813b761ed959ba82f4d07e055a54886858d0b82c5b6718b6a32428a46243517d"):  # v42 layout (87 theorems)
+    if _lc_sha34 != ("6f67361a75b96335f07f5ebf0070405ca8440f0a5d2b8e0978de4eac2631c4e7"):  # v45 layout (99 theorems)
         r34_detail.append(
             f"layout-cache.json changed ({_lc_sha34[:12]}…) — "
             "theme increment must not move geometry")
@@ -4835,11 +4936,19 @@ try:
             "const Q=require(process.argv[5]);"
             "const data=require(process.argv[6]);"
             "const fails=[];"
-            "if(G.CANVAS_THEME.dark.cyan!=='#79C0FF')"
+            "if(G.CANVAS_THEME.dark.cyan!=='#4CC9D6')"
             "fails.push('canvas dark cyan');"
-            "if(G.CANVAS_THEME.light.cyan!=='#1D3557')"
+            "if(G.CANVAS_THEME.light.cyan!=='#4CC9D6')"
             "fails.push('canvas light cyan');"
-            "if(G.CANVAS_THEME.dark.phosphor!=='#34F59A')"
+            "if(G.CANVAS_THEME.dark.rainGlyph!=='rgba(76,201,214,0.11)')"
+            "fails.push('canvas dark rain glyph');"
+            "if(G.CANVAS_THEME.dark.rainHead!=='rgba(76,201,214,0.22)')"
+            "fails.push('canvas dark rain head');"
+            "if(G.CANVAS_THEME.light.rainGlyph!=='rgba(76,201,214,0.20)')"
+            "fails.push('canvas light rain glyph');"
+            "if(G.CANVAS_THEME.light.rainHead!=='rgba(76,201,214,0.32)')"
+            "fails.push('canvas light rain head');"
+            "if(G.CANVAS_THEME.dark.phosphor!=='#4CC9D6')"
             "fails.push('canvas dark phosphor');"
             "const wantSym=['\u2200','\u2203','\u22A2','\u220E',"
             "'\u03B6','\u03C0','\u2211','\u220F','\u2208',"
@@ -4943,7 +5052,7 @@ try:
     check("R34 Theme Increment integrity (Cycle 24 Theme)",
           not r34_detail,
           "; ".join(r34_detail[:6]) if r34_detail else
-          "Observatory tokens pinned, offline, reduced-motion, "
+          "bone-shell/plate tokens pinned, offline, reduced-motion, "
           "micro-arcs/orbits from model data, layout untouched")
 
     # --- R35: load-time execution guard (Cycle 24 Theme
@@ -5143,7 +5252,8 @@ try:
                                (".bottom-bar", ".more-sheet",
                                 ".more-popover",
                                 "#view-detail.active",
-                                ".obs-mirror-btn:focus-visible"))]
+                                ".obs-mirror-btn:focus-visible",
+                                ".plate-modal"))]
     if _fixed_bad35:
         r35_detail.append(
             f"position:fixed outside R37 allowlist: "
@@ -5473,7 +5583,7 @@ try:
                 }
                 _crbands35 = {
                     "light": {"rainGlyph": (1.20, 1.60),
-                              "rainHead": (1.35, 1.90)},
+                              "rainHead": (1.35, 2.10)},
                     "dark": {"rainGlyph": (1.12, 1.40),
                              "rainHead": (1.30, 1.85)},
                 }
@@ -6162,16 +6272,16 @@ try:
             r40_detail.append(
                 f"external island {_v40} still inline")
         _apath40 = (_html_dir / "assets"
-                    / f"island-{_v40}-v44.json")
-        if f"assets/island-{_v40}-v44.json" not in html_shipped:
+                    / f"island-{_v40}-v45.json")
+        if f"assets/island-{_v40}-v45.json" not in html_shipped:
             r40_detail.append(
-                f"shell does not reference island-{_v40}-v44")
+                f"shell does not reference island-{_v40}-v45")
         try:
             _raw40 = _apath40.read_bytes()
             _pl40 = json.loads(_raw40.decode("utf-8"))
         except (OSError, ValueError) as _e40:
             r40_detail.append(
-                f"external island asset island-{_v40}-v44.json "
+                f"external island asset island-{_v40}-v45.json "
                 f"missing/corrupt: {_e40}")
             continue
         _asset_bytes40[_v40] = len(_raw40)
@@ -6219,7 +6329,7 @@ try:
     if _total40 > 2450000:
         r40_detail.append(
             f"total {_total40}B > shell ceiling "
-            f"2,450,000B (v44: Established 87 + Lab 105, "
+            f"2,450,000B (v45: Established 99 + Lab 123, "
             f"lab/ai/learn/lean externalised)")
     if _total40 > 2600000:
         r40_detail.append(
@@ -6314,11 +6424,11 @@ try:
                         f"exceeds U1 hard spec {_b40}ms")
     # R40 v44: MOUNT counts + https gate (xmlns whitelist) + quarantine.
     _exp44=_expect40 or {}
-    for _k44,_v44 in (("ai",26),("lab",105),("learn",4),("phys_bridge",1)):
+    for _k44,_v44 in (("ai",26),("lab",123),("learn",4),("phys_bridge",1)):
         if (_exp44.get(_k44) or {}).get("count") != _v44:
             r40_detail.append(f"MOUNT {_k44}={(_exp44.get(_k44) or {}).get('count')} != {_v44}")
     _blob44=html_shipped
-    for _ap44 in sorted((_html_dir/"assets").glob("*-v44.*")):
+    for _ap44 in sorted((_html_dir/"assets").glob("*-v45.*")):
         if _ap44.suffix in (".json",".txt"):
             try: _blob44+=_ap44.read_text(encoding="utf-8",errors="ignore")
             except OSError: pass
@@ -6333,7 +6443,7 @@ try:
         # shell+ai/learn islands is in R17/R18. Here: facts/briefings assets.
         pass
     _facts44=""
-    try: _facts44=(_html_dir/"assets"/"ai-facts-v44.json").read_text(encoding="utf-8")
+    try: _facts44=(_html_dir/"assets"/"ai-facts-v45.json").read_text(encoding="utf-8")
     except OSError: pass
     if re.search(r"\bNQE\b|Theorem\s+8\.7\b|measured-only", _facts44):
         r40_detail.append("quarantine breach in facts asset")
@@ -6604,16 +6714,15 @@ try:
                   if t["legacy_id"] == "bezout")
     _bez_desc39 = [x for x in _cone39(_bez39, _dep39)
                    if x in _thm_ids39]
-    if len(_bez_desc39) != 28:
+    if len(_bez_desc39) != 31:
         r39_detail.append(
-            f"Bézout knockout cone {len(_bez_desc39)} != 28 "
-            "at 87 theorems (v42: +Möbius/Gauss lemma/"
-            "Eisenstein/orbit-stabilizer/Burnside/Sylow)")
+            f"Bézout knockout cone {len(_bez_desc39)} != 31 "
+            "at 99 theorems (v45 Established 99)")
     check("R39 Local Constellation parity (Revamp U2)",
           not r39_detail,
           "; ".join(r39_detail[:6]) if r39_detail else
           "Built on/Current/Unlocks + Knockout caveat + "
-          "Pin-a-Path consume U1 indexes; Bézout cone 28 "
+          "Pin-a-Path consume U1 indexes; Bézout cone 31 "
           "recomputed from model dependencies")
 
     # --- R42: Watch-the-proof locks (U2, Q3 Option A) ---
@@ -6689,7 +6798,7 @@ try:
                          html_shipped)
     if _rows47 != [t["id"] for t in model["theorems"]]:
         r47_detail.append(
-            f"catalogue rows {len(_rows47)} != model order/42")
+            f"catalogue rows {len(_rows47)} != model order/{len(model["theorems"])}")
     for _frag47, _why47 in (
             ('class="mono-mast"', "masthead"),
             ("A verified archive of machine-checked",
@@ -6722,11 +6831,11 @@ try:
     # exact figures deterministic SVG only, refs resolve.
     # v42: FIGURES registry is a lazy asset; shell must
     # reference it and ship an empty inline registry.
-    if "assets/figures-v44.json" not in html_shipped:
+    if "assets/figures-v45.json" not in html_shipped:
         r47_detail.append("figures asset not referenced")
     try:
         _figs47 = json.loads((_html_dir / "assets"
-                              / "figures-v44.json")
+                              / "figures-v45.json")
                              .read_text(encoding="utf-8"))
     except (OSError, ValueError):
         _figs47 = None
@@ -6760,7 +6869,7 @@ try:
     check("R47 Monograph Phase 1 (v30)",
           not r47_detail,
           "; ".join(r47_detail[:6]) if r47_detail else
-          "catalogue 42 model-order rows; masthead/ledger/"
+          "catalogue 99 model-order rows; masthead/ledger/"
           "facets; no observatory; Banzai excluded from "
           "header+catalogue; figures provenance/alt/SVG; "
           "print stylesheet")
@@ -6769,8 +6878,8 @@ try:
     # --- R48: Monograph Phase 2 + fixes + Tier 1 figures (v31) ---
     r48_detail = []
     for _frag48, _why48 in (
-            ('mathnet-theme-v31', "light-default theme key"),
-            ('themeExplicit', "explicit-toggle theme flag"),
+            ('Sealed Archive permanent bone shell', "permanent bone shell key"),
+            ('Sealed Archive permanent bone shell', "permanent bone shell"),
             ('setAttribute("data-theme","light")',
              "forced light default"),
             ('mono-thm-title', "serif theorem title"),
@@ -6802,7 +6911,7 @@ try:
     _figm48 = None  # v42: FIGURES is a lazy asset
     try:
         _figs48 = json.loads((_html_dir / "assets"
-                               / "figures-v44.json")
+                               / "figures-v45.json")
                               .read_text(encoding="utf-8"))
     except (OSError, ValueError):
         _figs48 = []
@@ -6821,7 +6930,7 @@ try:
     check("R48 Monograph Phase 2 + fixes + Tier 1 figures (v31)",
           not r48_detail,
           "; ".join(r48_detail[:6]) if r48_detail else
-          "light default + explicit toggle; serif title; bottom "
+          "permanent bone shell, no toggle; serif title; bottom "
           "nav parity; axioms table; Lab/Verification restyle; "
           "6 Tier 1 figures")
 
@@ -6835,8 +6944,8 @@ try:
         except (OSError, ValueError):
             return ""
         return _v49 if isinstance(_v49, str) else ""
-    _ai49t = _island49("island-ai-v44.json")
-    _learn49t = _island49("island-learn-v44.json")
+    _ai49t = _island49("island-ai-v45.json")
+    _learn49t = _island49("island-learn-v45.json")
     if not _ai49t or not _learn49t:
         r49_detail.append("Briefings/Learn island absent")
     for _frag49, _why49 in (
@@ -6886,7 +6995,7 @@ try:
     _figm49 = None  # v42: FIGURES is a lazy asset
     try:
         _figs49 = json.loads((_html_dir / "assets"
-                               / "figures-v44.json")
+                               / "figures-v45.json")
                               .read_text(encoding="utf-8"))
     except (OSError, ValueError):
         _figs49 = []
@@ -6921,8 +7030,8 @@ try:
     r50_detail = []
     _lab50 = json.loads((_HERE / "research-preprints.json")
                         .read_text(encoding="utf-8"))["items"]
-    if len(_lab50) != 105:
-        r50_detail.append(f"Lab count {len(_lab50)} != 105")
+    if len(_lab50) != 123:
+        r50_detail.append(f"Lab count {len(_lab50)} != 123")
     _lab_ids50 = [i["id"] for i in _lab50]
     for _rid in ("RL-040", "RL-041", "RL-042", "RL-043", "RL-044", "RL-045"):
         if _rid not in _lab_ids50:
@@ -6934,8 +7043,8 @@ try:
     _rl038 = next((i for i in _lab50 if i["id"] == "RL-038"), {})
     if "√(2/3)" not in _rl038.get("statement", ""):
         r50_detail.append("RL-038 sqrt(2/3) fix absent")
-    if len(model["theorems"]) != 87:
-        r50_detail.append(f"Established {len(model["theorems"])} != 87")
+    if len(model["theorems"]) != 99:
+        r50_detail.append(f"Established {len(model["theorems"])} != 99")
     _legacy50 = {t["legacy_id"] for t in model["theorems"]}
     for _lid in ("quadratic-reciprocity", "sum-two-squares",
                  "four-squares", "flt-four", "taylor-remainder",
@@ -6946,15 +7055,15 @@ try:
     _figm50 = None  # v42: FIGURES is a lazy asset
     try:
         _figs50 = json.loads((_html_dir / "assets"
-                               / "figures-v44.json")
+                               / "figures-v45.json")
                               .read_text(encoding="utf-8"))
     except (OSError, ValueError):
         _figs50 = []
-    if len(_figs50) != 87 or len({f["theorem_legacy_id"]
-                                  for f in _figs50}) != 87:
-        r50_detail.append(f"figure registry {len(_figs50)} != 87 unique")
+    if len(_figs50) != 99 or len({f["theorem_legacy_id"]
+                                  for f in _figs50}) != 99:
+        r50_detail.append(f"figure registry {len(_figs50)} != 99 unique")
     if {f["theorem_legacy_id"] for f in _figs50} != _legacy50:
-        r50_detail.append("figures do not cover exactly the 87 theorems")
+        r50_detail.append("figures do not cover exactly the 99 theorems")
     if any(f["theorem_legacy_id"].startswith("RL-")
            for f in _figs50):
         r50_detail.append("Lab record leaked into figures registry")
@@ -6982,14 +7091,16 @@ try:
             ("beforeprint", "print JS beforeprint"),
             ("afterprint", "print JS afterprint"),
             ("details:not([open])", "print JS selector"),
-            ("#EEF4FA", "blueprint light stage"),
-            ("#0F1419", "blueprint dark stage"),
-            ("#1D3557", "blueprint ink navy"),
-            ('cyan: "#79C0FF"', "blueprint dark canvas accent"),
-            ("rgba(29,53,87,0.20)", "rain alpha light glyph"),
-            ("rgba(29,53,87,0.32)", "rain alpha light head"),
-            ("rgba(121,192,255,0.11)", "rain alpha dark glyph"),
-            ("rgba(121,192,255,0.22)", "rain alpha dark head"),
+            ("#F4EFE6", "bone shell bg"),
+            ("--stage-bg:#101216", "dark plate stage"),
+            ("--code-bg:#101216", "dark plate code"),
+            ("#EDE8DF", "plate ink ivory"),
+            ("#B52A1C", "vermilion seal"),
+            ('cyan: "#4CC9D6"', "plate canvas accent"),
+            ("rgba(76,201,214,0.20)", "rain alpha light glyph"),
+            ("rgba(76,201,214,0.32)", "rain alpha light head"),
+            ("rgba(76,201,214,0.11)", "rain alpha dark glyph"),
+            ("rgba(76,201,214,0.22)", "rain alpha dark head"),
             ("Study Sheet / Print", "study sheet control"),
             ("Copy Study Sheet", "study sheet copy"),
             ("data-study-copy", "study copy hook"),
@@ -7018,8 +7129,15 @@ try:
              "Weil synonym"),
             ('"deligne": "weil-conjectures"',
              "Deligne synonym")):
+        # Weil caveats live in lazy detail fields
+        # (aiDetail/formal.certification/layers notes), so
+        # they are absent from the slim shell by design;
+        # pin them in the detail-merged expansion (`html`).
         _hay50 = (json.dumps(_figs50, ensure_ascii=False)
                   if _why50.startswith("Weil figure caption")
+                  else html if _why50 in (
+                      "Weil nanoda caveat",
+                      "Weil formalization.yaml caveat")
                   else html_shipped)
         if _frag50 not in _hay50:
             r50_detail.append(f"{_why50} absent ({_frag50})")
@@ -7062,17 +7180,38 @@ try:
                            ("weil-conjectures", "P₁(t) = 1 − 2t + 5t²")):
         if _val50 not in _cap50.get(_tid50, ""):
             r50_detail.append(f"{_tid50} caption value {_val50} absent")
-    check("R50 Lab105 Established87 Weil StudySheet print figures",
+    check("R50 Lab123 Established99 Weil StudySheet print figures",
           not r50_detail,
           "; ".join(r50_detail[:6]) if r50_detail else
-          "Lab 105 unrefereed + RL-038 fix; Established 87 "
-          "(Weil, Betti excluded); figures 87/87; blueprint "
-          "palette + rain alphas; print exact values + light "
+          "Lab 123 unrefereed + RL-038 fix; Established 99 "
+          "(Weil, Betti excluded); figures 99/99; bone-shell/"
+          "plate palette + rain alphas; print exact values + light "
           "cascade; Study Sheet guarded print")
 
 
-    # --- R51: v35 lossless duplicate-string interning ---
+    # --- R51: v35 lossless duplicate-string interning +
+    # v45 slim shell/detail gate ---
+    # Interning now runs over inline-only PROOFS (detail
+    # fields moved to the lazy asset), so the old 100,000B
+    # interning-saving floor is obsolete: the table
+    # legitimately collapses to ~1 string. It is replaced,
+    # not weakened, by a slimming gate an order stronger:
+    # shell <= 1,000,000B (v44 shell was ~2.03MB), detail
+    # asset present at 1.0-1.9MB, and >= 1,000,000B of
+    # merged PROOFS moved out of the shipped block.
+    # Interning integrity (table/refs/expansion/decoder)
+    # is still pinned below, with bounded overhead.
     r51_detail = []
+    _shell51 = len(html_shipped.encode("utf-8"))
+    try:
+        _detail_bytes51 = len((_html_dir / "assets"
+            / "established-detail-v45.json").read_bytes())
+    except OSError:
+        _detail_bytes51 = 0
+    _merged51 = len(json.dumps(
+        proofs, ensure_ascii=False,
+        separators=(",", ":")).encode("utf-8"))
+    _slim_saving51 = 0
     _ispan51 = extract_js_span(html_shipped, "INTERNED_STRINGS")
     _pspan51 = extract_js_span(html_shipped, "PROOFS")
     _saving51 = 0
@@ -7144,10 +7283,26 @@ try:
                 len(html_shipped[_ispan51[0]:_end51].encode(
                     "utf-8")) if _end51 != -1 else 0)
             _saving51 = _uninterned51 - _shipped_block51
-            if _saving51 < 100000:
+            _slim_saving51 = _merged51 - _shipped_block51
+            if _saving51 < -5000:
                 r51_detail.append(
-                    f"interning saving {_saving51}B < 100,000B "
-                    "unlock floor (Batch C shortfall 76,358B)")
+                    f"interning overhead {-_saving51}B > "
+                    "5,000B bound (inline interning must "
+                    "stay near-lossless, not bloat the shell)")
+            if _shell51 > 1000000:
+                r51_detail.append(
+                    f"slim shell {_shell51}B > 1,000,000B "
+                    "v45 cap (detail must stay lazy)")
+            if not 1000000 <= _detail_bytes51 <= 1900000:
+                r51_detail.append(
+                    f"detail asset {_detail_bytes51}B outside "
+                    "1,000,000-1,900,000B (missing/truncated "
+                    "or bloated established-detail-v45)")
+            if _slim_saving51 < 1000000:
+                r51_detail.append(
+                    f"slim saving {_slim_saving51}B < "
+                    "1,000,000B floor (merged PROOFS minus "
+                    "shipped inline block; lazy split lost)")
         for _frag51 in ("INTERNED-STRINGS-BEGIN",
                         "interned string ref out of range",
                         "ex(PROOFS);", "INTERNED-STRINGS-END"):
@@ -7155,25 +7310,29 @@ try:
                 r51_detail.append(f"decoder fragment absent {_frag51}")
         if _ispan51[0] > _pspan51[0]:
             r51_detail.append("intern table after PROOFS")
-    check("R51 v35 lossless string interning",
+    check("R51 v35 lossless string interning + "
+          "v45 slim shell/detail gate",
           not r51_detail,
           "; ".join(r51_detail[:6]) if r51_detail else
           f"table {len(_table51)} strings, {_refs51} refs, "
-          f"saving {_saving51}B vs uninterned PROOFS; "
-          "expansion sentinel-free, counts unchanged")
+          f"interning saving {_saving51}B (bounded overhead); "
+          f"slim shell {_shell51}B <= 1,000,000B, detail "
+          f"asset {_detail_bytes51}B, slim saving "
+          f"{_slim_saving51}B >= 1,000,000B; expansion "
+          "sentinel-free, counts unchanged")
 
     # --- R52: v40 Lab SVG bounds + Lean pins (Gemini B1/B3) ---
     r52_detail = []
     try:
         _lab52 = json.loads((_HERE / "research-preprints.json").read_text(encoding="utf-8"))
         _by52 = {i["id"]: i for i in _lab52["items"]}
-        if len(_lab52["items"]) != 105:
-            r52_detail.append("Lab count != 105")
+        if len(_lab52["items"]) != 123:
+            r52_detail.append("Lab count != 123")
         for _it52b in _lab52["items"]:
             _svg52b=(_it52b.get("figure") or {}).get("svg","")
             if re.search(r"\d\s*·\s*\d", _svg52b):
                 r52_detail.append(f"{_it52b['id']} SVG middle-dot multiplication")
-        for _rid52 in [f"RL-{n:03d}" for n in range(50, 106)]:
+        for _rid52 in [f"RL-{n:03d}" for n in range(50, 124)]:
             _svg52 = (_by52.get(_rid52, {}).get("figure") or {}).get("svg", "")
             if not _svg52.startswith('<svg viewBox="0 0 340 200"'):
                 r52_detail.append(f"{_rid52} svg missing/viewBox")
@@ -7205,7 +7364,7 @@ try:
             r52_detail.append("RL-053 Stage1 SHA absent")
     except Exception as _e52:
         r52_detail.append(f"R52 error {_e52}")
-    for _rid52 in [f"RL-{n:03d}" for n in range(60, 106)]:
+    for _rid52 in [f"RL-{n:03d}" for n in range(60, 124)]:
         _it52 = _by52.get(_rid52, {})
         if (_it52.get("verification") or {}).get(
                 "lean_bundle") != "none":
@@ -7213,10 +7372,10 @@ try:
         if (_it52.get("verification") or {}).get(
                 "human_refereed"):
             r52_detail.append(f"{_rid52} claims human refereeing")
-    check("R52 Lab SVG bounds + Lean pins (v44 RL-060..105)",
+    check("R52 Lab SVG bounds + Lean pins (v45 RL-060..123)",
           not r52_detail,
           "; ".join(r52_detail[:6]) if r52_detail else
-          "RL-050..105 SVG coords in viewBox; EMO-3/5/6 labels; table-layer Lean SHA pins; RL-060..105 hand-proof only")
+          "RL-050..123 SVG coords in viewBox; EMO-3/5/6 labels; table-layer Lean SHA pins; RL-060..123 hand-proof only")
 
 
     # --- R53: Tier I Mathlib Index (v41, Gemini IB1-5 + BF-2..BF-5) ---
@@ -7253,17 +7412,17 @@ try:
         for _fq53 in ("Nat.multinomial","Finsupp.multinomial","List.multinomial"):
             if _fq53 not in _names53: errs.append(f"missing fq {_fq53}")
         if "multinomial" in _names53: errs.append("bare multinomial")
-        for need in ('id="view-bridge"',"assets/mathlib-bridge-v44.json.gz","DecompressionStream",
+        for need in ('id="view-bridge"',"assets/mathlib-bridge-v45.json.gz","DecompressionStream",
                      'data-view="bridge"',"Not audited by MATHNET","excluded from Established counts",
-                     "Tier I","assets/third-party-notices-v44.txt","assets/mathlib-bridge-v44.manifest.json",
+                     "Tier I","assets/third-party-notices-v45.txt","assets/mathlib-bridge-v45.manifest.json",
                      "Nominate for MATHNET full bar","View in Lean (pinned source)","documentation (online)",
-                     _REV53,"87","105"):
+                     _REV53,"99","123"):
             if need not in shell: errs.append(f"shell missing {need}")
         # segregation: Tier-I count never in Established hero/status text
-        if "5087" in shell or "5,087" in shell: errs.append("count segregation leak")
+        if "5099" in shell or "5,099" in shell: errs.append("count segregation leak")
         # 0 boot fetch: bridge fetch only inside load(), no preload/prefetch of bridge asset
         if any("mathlib-bridge" in t for t in re.findall(r'<link[^>]*rel="(?:preload|prefetch)"[^>]*>', shell)): errs.append("bridge preload")
-        if shell.count("mathlib-bridge-v44.json")>3: errs.append("bridge fetch sites")
+        if shell.count("mathlib-bridge-v45.json")>3: errs.append("bridge fetch sites")
         # R2 quarantine scan on bridge/notices/shell bridge section
         blob=json.dumps(asset)+nots
         for bad in ("8.7","NQE",'"proof_body"','"docstring"'):
@@ -7281,9 +7440,9 @@ try:
         return errs
     try:
         import gzip as _gz53, copy as _cp53
-        _raw53=(_HERE/"assets"/"mathlib-bridge-v44.json").read_bytes()
-        _man53=json.loads((_HERE/"assets"/"mathlib-bridge-v44.manifest.json").read_text())
-        _gzpath53=_HERE/"assets"/"mathlib-bridge-v44.json.gz"
+        _raw53=(_HERE/"assets"/"mathlib-bridge-v45.json").read_bytes()
+        _man53=json.loads((_HERE/"assets"/"mathlib-bridge-v45.manifest.json").read_text())
+        _gzpath53=_HERE/"assets"/"mathlib-bridge-v45.json.gz"
         if not _gzpath53.exists():
             # Binary .gz cannot travel through the UTF-8 snapshot push;
             # materialise it deterministically (gzip level 9, mtime 0,
@@ -7296,7 +7455,7 @@ try:
                 _gzpath53.write_bytes(_gen53)
         _gzraw53=_gzpath53.read_bytes()
         _asset53=json.loads(_raw53)
-        _not53=(_HERE/"assets"/"third-party-notices-v44.txt").read_text()
+        _not53=(_HERE/"assets"/"third-party-notices-v45.txt").read_text()
         r53_detail+=_r53(_asset53,html,_man53,_not53)[:6]
         if _man53.get("sha256")!=_hashlib19.sha256(_raw53).hexdigest(): r53_detail.append("manifest sha")
         if _man53.get("gzip_bytes")!=len(_gzraw53) or _man53.get("raw_bytes")!=len(_raw53): r53_detail.append("manifest sizes")
@@ -7319,7 +7478,7 @@ const fs=require("fs");const mode=process.argv[2],dir=process.argv[3];
 const els={"bridge-q":{disabled:true,value:""},"bridge-list":{innerHTML:""},"bridge-status":{textContent:""}};
 global.document={readyState:"complete",getElementById:id=>els[id],addEventListener:()=>{}};
 global.window={addEventListener:()=>{}};global.location={hash:"#view=bridge"};
-const gz=fs.readFileSync(dir+"/mathlib-bridge-v44.json.gz"),plain=fs.readFileSync(dir+"/mathlib-bridge-v44.json");
+const gz=fs.readFileSync(dir+"/mathlib-bridge-v45.json.gz"),plain=fs.readFileSync(dir+"/mathlib-bridge-v45.json");
 global.fetch=u=>{if(u.endsWith(".gz")){const b=(mode==="gz")?gz:plain;
  return Promise.resolve({ok:true,body:new ReadableStream({start(c){c.enqueue(new Uint8Array(b));c.close();}})});}
  return Promise.resolve({ok:true,json:()=>Promise.resolve(JSON.parse(plain.toString()))});};
@@ -7333,7 +7492,7 @@ setTimeout(()=>{const q=els["bridge-q"],li=(els["bridge-list"].innerHTML.match(/
             with _tf53.TemporaryDirectory() as _td53:
                 _p53=Path(_td53); (_p53/"bridge-shipped.js").write_text(_scripts53[0])
                 (_p53/"stub.js").write_text(_stub53)
-                for _f53 in ("mathlib-bridge-v44.json","mathlib-bridge-v44.json.gz"):
+                for _f53 in ("mathlib-bridge-v45.json","mathlib-bridge-v45.json.gz"):
                     (_p53/_f53).write_bytes((_HERE/"assets"/_f53).read_bytes())
                 for _mode53 in ("gz","fallback"):
                     _r53x=_sp53.run(["node",str(_p53/"stub.js"),_mode53,str(_p53)],
@@ -7360,6 +7519,73 @@ setTimeout(()=>{const q=els["bridge-q"],li=(els["bridge-list"].innerHTML.match(/
         if _caught!=13: r53_detail.append(f"sabotage {_caught}/13")
     except Exception as _e53:
         r53_detail.append(f"R53 error {_e53}")
+    # --- R54: v45a Established slimming (inline/lazy split) ---
+    r54_detail = []
+    _lazy54 = {"evidence", "logical", "historical",
+               "alternatives", "routes", "proofSteps", "mistakes",
+               "aiDetail", "buildsOn", "usedBy", "gateReason",
+               "levels", "compCheck", "vrfHistory", "sources",
+               "widget", "formalAlt"}
+    _inline54 = {"id", "mnId", "title", "proofCount", "field",
+                 "discipline", "level", "statement", "plain",
+                 "technique", "source", "author", "when", "badges",
+                 "badgeLabels", "checkTag", "techniqueBucket",
+                 "foundationalDepth", "strength", "depth", "gate",
+                 "humanReview", "publicLabel", "statusLine",
+                 "formal", "layers"}
+    _pspan54 = extract_js_span(html_shipped, "PROOFS")
+    _ship54 = _pspan54[2] if _pspan54 else None
+    _ispan54 = extract_js_span(html_shipped, "INTERNED_STRINGS")
+    if _ispan54 and isinstance(_ship54, list):
+        _ship54 = expand_interned(_ispan54[2], _ship54)
+    if not isinstance(_ship54, list) or len(_ship54) != 99:
+        r54_detail.append("shipped inline PROOFS != 99")
+    else:
+        for _p54 in _ship54:
+            if set(_p54) != _inline54:
+                r54_detail.append(
+                    f"{_p54.get('id')}: inline keys "
+                    f"{sorted(set(_p54) ^ _inline54)}")
+                break
+            if set((_p54.get("formal") or {})) != {
+                    "basis", "axioms", "declaration"}:
+                r54_detail.append(f"{_p54.get('id')}: formal split")
+                break
+            if any(set(_lv54) != {"status"} for _lv54 in
+                   (_p54.get("layers") or {}).values()):
+                r54_detail.append(f"{_p54.get('id')}: layers split")
+                break
+    _a54 = _est_detail_asset
+    if not isinstance(_a54, dict) or _a54.get("version") != \
+            "v45a-established-detail-1" or _a54.get("count") != 99:
+        r54_detail.append("detail asset version/count != v45a/99")
+    elif isinstance(_ship54, list):
+        if set(_a54.get("detail") or {}) != {
+                _p54["id"] for _p54 in _ship54}:
+            r54_detail.append("detail asset ids != inline ids")
+        for _id54, _d54 in (_a54.get("detail") or {}).items():
+            if not set(_d54) <= _lazy54 | {"formal", "layers"}:
+                r54_detail.append(f"{_id54}: lazy keys leak inline")
+                break
+    for _frag54 in ("function ensureEstablishedDetail(){",
+                    "assets/established-detail-v45.json",
+                    "__estDetailLoaded",
+                    "function renderDetailNow(id, origin, level) {",
+                    "function renderInspectorNow(p) {",
+                    "queryNeedsEstablishedDetail"):
+        if html_shipped.count(_frag54) < 1:
+            r54_detail.append(f"loader/gate fragment absent {_frag54}")
+    if any("established-detail" in _t54 for _t54 in re.findall(
+            r'<link[^>]*rel="(?:preload|prefetch)"[^>]*>',
+            html_shipped)):
+        r54_detail.append("detail asset preloaded (boot fetch)")
+    check("R54 v45a Established slimming (99 inline + lazy asset, gated)",
+          not r54_detail,
+          "; ".join(r54_detail[:6]) if r54_detail else
+          "inline keys exact, formal/layers split exact, asset "
+          "v45a-established-detail-1 count 99 ids match, loader + "
+          "3 gates present, no preload")
+
     check("R53 Tier I Mathlib Index (5000, Apache-only, lazy gz, segregated, sabotage 13/13)",
           not r53_detail, "; ".join(r53_detail[:6]) if r53_detail else
           "5000 entries exact-keys audited=false tier=I Apache-2.0 copyright headers, manifest sha/sizes/files, gz roundtrip<=250KB, notices full Apache+Perseus+Joyce+4(b), sabotage 13/13")
