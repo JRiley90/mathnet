@@ -55,5 +55,5 @@
 .obs-chip span{color:var(--cyan);font-family:var(--mono)}
 .obs-mirror{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .obs-mirror-btn:focus-visible{position:fixed;top:10px;left:10px;width:auto;height:auto;clip:auto;background:var(--panel);color:var(--ink);z-index:80;padding:8px 14px}
-:root{--sky-a:#040B16;--sky-b:#081529;--nebula:#0D223D;--contour:#234B72;--grid-dot:#4E86B8;--node-core:#F8FEFF;--node-halo:#7DD3FC;--filament:#38BDF8;--lm-core:#FFFBEB;--lm-halo:#FBBF24;--lm-deep:#D97706;--challenge:#FB7185;--challenge-deep:#F43F5E}
-[data-theme="light"]{--sky-a:#EEF4FA;--sky-b:#E2ECF6;--nebula:#D7E6F2;--contour:#9DB8D2;--grid-dot:#7FA3C4;--node-core:#12314E;--node-halo:#2E6DA4;--filament:#2E6DA4;--lm-core:#7A4A00;--lm-halo:#D97706;--lm-deep:#B45309;--challenge:#C81E3A;--challenge-deep:#9F1239}
+:root{--sky-a:#101216;--sky-b:#1D1F22;--nebula:#17282D;--contour:#3C3D3E;--grid-dot:#4CC9D6;--node-core:#EDE8DF;--node-halo:#4CC9D6;--filament:#4CC9D6;--lm-core:#EDE8DF;--lm-halo:#E6A835;--lm-deep:#B45309;--challenge:#F2A19A;--challenge-deep:#C81E3A}
+[data-theme="light"]{--sky-a:#101216;--sky-b:#1D1F22;--nebula:#17282D;--contour:#3C3D3E;--grid-dot:#4CC9D6;--node-core:#EDE8DF;--node-halo:#4CC9D6;--filament:#4CC9D6;--lm-core:#EDE8DF;--lm-halo:#E6A835;--lm-deep:#B45309;--challenge:#F5ACA4;--challenge-deep:#C81E3A}

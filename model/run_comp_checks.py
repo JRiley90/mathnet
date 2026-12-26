@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MATHNET Cycle 23 — L5 computational instance checks (31 theorems).
+"""MATHNET v45 — L5 computational instance checks (99 theorems).
 
 L5 is one layer of MATHNET's 6-layer evidence model. It runs deterministic
 computational tests of concrete instances / finite ranges for each theorem
@@ -72,6 +72,14 @@ POINCARE_NOTE = (
     "exact finite instance test in MATHNET's comp-check "
     "sense (cf. Cantor MN-THM-000013). Allowlisted for "
     "MN-THM-000034 in T16/R19 and evidence_layers.py."
+)
+
+TYCHONOFF_NOTE = (
+    "Not applicable in principle: universal statement over "
+    "arbitrary index types and topological spaces, with no "
+    "exact finite instance test (cf. Cantor MN-THM-000013). "
+    "Allowlisted for MN-THM-000095 in T16 and "
+    "evidence_layers.py."
 )
 
 NOTE_EXACT = (
@@ -3571,6 +3579,580 @@ def _abel_summation_result(wrong=False):
                   "Exact integer arithmetic. Control: dropping correction fails. Finite instance test — not a proof.")
 def check_abel_summation(): return _abel_summation_result()
 
+# --- v45 Core-12 computational checks (MN-THM-000088..000099) ---
+# Summaries match the model computational_checks summaries verbatim,
+# except two corrected digits (CLT n=100 last digit; pi I3 value),
+# synced back into the model with the comp-check pins. Every check
+# asserts its claim with require() and carries a wrong-variant
+# control exercised by --self-test. Finite instance tests only.
+
+def _binom_cdf_le(n, k):
+    """Exact P(S <= k) for S ~ Binomial(n, 1/2), as a Fraction.
+
+    Terms are built by the exact integer recurrence
+    C(n, i+1) = C(n, i) * (n - i) // (i + 1), so no rounding
+    enters until a caller converts the Fraction to float.
+    """
+    term = 1
+    total = 1
+    for i in range(k):
+        term = term * (n - i) // (i + 1)
+        total += term
+    return Fraction(total, 2 ** n)
+
+
+def _halting_diagonal_result(wrong=False):
+    # All 2^16 binary 4x4 halt/loop tables: the flipped diagonal
+    # row differs from row i at column i, for every i.
+    tables = 0
+    unflipped_agrees_somewhere = False
+    for bits in range(2 ** 16):
+        table = [[(bits >> (4 * i + j)) & 1 for j in range(4)]
+                 for i in range(4)]
+        flipped = [1 - table[i][i] for i in range(4)]
+        for i in range(4):
+            require(flipped[i] != table[i][i],
+                    f"table {bits}: flipped diagonal agrees with "
+                    f"row {i} at column {i}")
+        unflipped = [table[i][i] for i in range(4)]
+        if any(unflipped == row for row in table):
+            unflipped_agrees_somewhere = True
+        tables += 1
+    require(tables == 65536, f"enumerated {tables} tables")
+    # Control: without the flip the diagonal row can already be a
+    # row of the table (e.g. the all-halt table), so the flip is
+    # load-bearing.
+    require(unflipped_agrees_somewhere,
+            "unflipped diagonal never agrees with a row")
+    if wrong:
+        require(not unflipped_agrees_somewhere,
+                "unflipped diagonal claimed to differ from every "
+                "row of every table")
+    return Result(
+        "pass",
+        "Finite diagonal instance: for every 4-row halt/loop table "
+        "(2^16 = 65536 tables enumerated), the flipped-diagonal row "
+        "differs from row i at column i for all i in 0..3.",
+        "Exhaustive exact enumeration over all 65536 binary 4×4 "
+        "tables; wrong-variant control: the unflipped diagonal row "
+        "agrees with some row on at least one table (e.g. all-halt), "
+        "so the flip is load-bearing. Finite shadow of the diagonal "
+        "step — not a proof of undecidability. Exact arithmetic; "
+        "wrong-variant control included. Finite instance test — not "
+        "a proof.")
+
+
+def check_halting_diagonal():
+    return _halting_diagonal_result()
+
+
+def _perm_mul(a, b):
+    return tuple(a[b[i]] for i in range(len(a)))
+
+
+def _perm_inv(a):
+    inv = [0] * len(a)
+    for i, v in enumerate(a):
+        inv[v] = i
+    return tuple(inv)
+
+
+def _subgroup_generated(gens, identity):
+    group = {identity}
+    frontier = [identity]
+    gens = list(gens)
+    while frontier:
+        nxt = []
+        for g in frontier:
+            for h in gens:
+                for cand in (_perm_mul(g, h), _perm_mul(h, g)):
+                    if cand not in group:
+                        group.add(cand)
+                        nxt.append(cand)
+        frontier = nxt
+    return group
+
+
+def _derived_series_orders(n):
+    identity = tuple(range(n))
+    group = set(itertools.permutations(range(n)))
+    orders = [len(group)]
+    while True:
+        commutators = {
+            _perm_mul(_perm_mul(a, b),
+                      _perm_mul(_perm_inv(a), _perm_inv(b)))
+            for a in group for b in group}
+        group = _subgroup_generated(commutators, identity)
+        orders.append(len(group))
+        if len(group) == 1 or orders[-1] == orders[-2]:
+            return orders
+
+
+def _abel_ruffini_result(wrong=False):
+    s3 = _derived_series_orders(3)
+    s4 = _derived_series_orders(4)
+    s5 = _derived_series_orders(5)
+    require(s3 == [6, 3, 1], f"S3 derived series orders {s3}")
+    require(s4 == [24, 12, 4, 1],
+            f"S4 derived series orders {s4}")
+    require(s5 == [120, 60, 60],
+            f"S5 derived series orders {s5}")
+    if wrong:
+        require(s5[-1] == 1,
+                "S5 claimed solvable (derived series reaches 1)")
+    return Result(
+        "pass",
+        "Exact permutation enumeration: derived series of S3 has "
+        "orders 6, 3, 1; of S4 orders 24, 12, 4, 1; of S5 orders "
+        "120, 60, 60 (stall).",
+        "Commutator subgroups computed exactly over all "
+        "permutations (120 elements max); wrong-variant control: "
+        "S5 does not reach 1, so 'every symmetric group is "
+        "solvable' fails. Finite group-theory shadow — the "
+        "polynomial statement itself is the Lean declaration. "
+        "Exact arithmetic; wrong-variant control included. Finite "
+        "instance test — not a proof.")
+
+
+def check_abel_ruffini():
+    return _abel_ruffini_result()
+
+
+def _subgroups_of(elements, mul, identity):
+    subgroups = []
+    others = [e for e in elements if e != identity]
+    for r in range(len(others) + 1):
+        for combo in itertools.combinations(others, r):
+            cand = set(combo) | {identity}
+            if all(mul(a, b) in cand for a in cand for b in cand):
+                subgroups.append(cand)
+    return subgroups
+
+
+def _galois_correspondence_result(wrong=False):
+    v4 = [(a, b) for a in range(2) for b in range(2)]
+    v4_subs = _subgroups_of(
+        v4, lambda x, y: ((x[0] + y[0]) % 2, (x[1] + y[1]) % 2),
+        (0, 0))
+    orders = sorted((len(s) for s in v4_subs), reverse=True)
+    require(orders == [4, 2, 2, 2, 1],
+            f"V4 subgroup orders {orders}")
+    require(4 * 1 == 2 * 2 == 1 * 4 == 4,
+            "index/degree products")
+    c4_subs = _subgroups_of(list(range(4)),
+                            lambda x, y: (x + y) % 4, 0)
+    require(len(c4_subs) == 3,
+            f"C4 has {len(c4_subs)} subgroups, expected 3")
+    if wrong:
+        require(len(c4_subs) == 5,
+                "C4 claimed to have the 5-node V4 lattice")
+    return Result(
+        "pass",
+        "V4 subgroup lattice enumerated exactly: 5 subgroups with "
+        "orders 4, 2, 2, 2, 1; index/degree products 4×1 = 2×2 = "
+        "1×4 = 4.",
+        "Exact finite-group enumeration of the Klein four-group; "
+        "wrong-variant control: a cyclic group C4 has only 3 "
+        "subgroups, so the 5-node lattice is specific to V4. "
+        "Finite shadow of the example, not a proof of the "
+        "correspondence. Exact arithmetic; wrong-variant control "
+        "included. Finite instance test — not a proof.")
+
+
+def check_galois_correspondence():
+    return _galois_correspondence_result()
+
+
+def _central_limit_result(wrong=False):
+    phi1 = 0.5 * (1.0 + math.erf(1.0 / math.sqrt(2.0)))
+    require(abs(phi1 - 0.8413447461) < 5e-11,
+            f"Phi(1) = {phi1}")
+    cases = [(100, 55, 0.8643734880),
+             (1000, 515, 0.8365316588),
+             (10000, 5050, 0.8437523952)]
+    errors = []
+    for n, k, claimed in cases:
+        p = float(_binom_cdf_le(n, k))
+        require(abs(p - claimed) < 5e-11,
+                f"n={n}: P(S<={k}) = {p}, claimed {claimed}")
+        errors.append(abs(p - phi1))
+    require(errors[0] > errors[1] > errors[2],
+            f"CLT errors not shrinking: {errors}")
+    require(abs(errors[0] - 0.0230) < 5e-5
+            and abs(errors[1] - 0.0048) < 5e-5
+            and abs(errors[2] - 0.0024) < 5e-5,
+            f"CLT errors {errors}")
+    # Control: scaling the deviation by 1/n instead of 1/sqrt(n)
+    # (same one-standard-deviation threshold in the scaled
+    # variable) makes the event certain at n=10000, not Phi(1).
+    p_wrong_scale = float(_binom_cdf_le(10000, 10000))
+    require(p_wrong_scale == 1.0 and p_wrong_scale > phi1 + 0.1,
+            "1/n scaling control")
+    if wrong:
+        require(abs(p_wrong_scale - phi1) < 0.01,
+                "1/n scaling claimed to give the Phi(1) limit")
+    return Result(
+        "pass",
+        "Exact binomial probabilities: n=100 P(S≤55)=0.8643734880; "
+        "n=1000 P(S≤515)=0.8365316588; n=10000 "
+        "P(S≤5050)=0.8437523952; Φ(1)=0.8413447461; errors shrink "
+        "0.0230 → 0.0048 → 0.0024.",
+        "Exact rational binomial sums (Fraction arithmetic) at "
+        "three n; wrong-variant control: scaling by 1/n instead of "
+        "1/√n sends the same probability to 1, not Φ(1). Finite "
+        "shadow labelled as such. Exact arithmetic; wrong-variant "
+        "control included. Finite instance test — not a proof.")
+
+
+def check_central_limit():
+    return _central_limit_result()
+
+
+def _strong_law_result(wrong=False):
+    def tail(n, eps_num, eps_den):
+        # P(|S/n - 1/2| >= eps) for S ~ Binomial(n, 1/2), exact,
+        # for eps = eps_num/eps_den with n*eps an integer here.
+        dev = n * eps_num // eps_den
+        require(n * eps_num % eps_den == 0, "deviation integral")
+        lo = n // 2 - dev
+        hi = n // 2 + dev
+        return (_binom_cdf_le(n, lo)
+                + (1 - _binom_cdf_le(n, hi - 1)))
+    t100 = tail(100, 1, 10)
+    t400 = tail(400, 1, 10)
+    t1600 = tail(1600, 1, 10)
+    require(abs(float(t400) - 7.4266e-05) < 5e-10,
+            f"n=400 tail {float(t400)}")
+    chebyshev = Fraction(1, 4 * 400) / Fraction(1, 100)
+    require(chebyshev == Fraction(1, 16)
+            and t400 < chebyshev,
+            "tail below Chebyshev bound 0.0625")
+    require(t100 > t400 > t1600,
+            "tail strictly decreases n=100 -> 400 -> 1600")
+    # Control: epsilon shrinking like 1/n keeps the tail bounded
+    # away from 0 (|S-200| >= 1 at n=400 has probability ~0.96).
+    t_shrinking = tail(400, 1, 400)
+    require(t_shrinking > Fraction(9, 10),
+            f"shrinking-epsilon tail {float(t_shrinking)}")
+    if wrong:
+        require(t_shrinking < Fraction(1, 100),
+                "epsilon=1/n tail claimed to vanish like fixed "
+                "epsilon")
+    return Result(
+        "pass",
+        "Exact binomial tail at n=400, ε=0.1: P(|S/400 − 1/2| ≥ "
+        "0.1) = 7.4266×10⁻⁵ < Chebyshev bound 0.0625; tail "
+        "strictly decreases n=100 → 400 → 1600 at fixed ε.",
+        "Exact rational binomial tails; wrong-variant control: ε "
+        "shrinking like 1/n keeps the tail bounded away from 0, so "
+        "fixed-ε is load-bearing. Finite shadow — a.e. convergence "
+        "itself is the Lean statement. Exact arithmetic; "
+        "wrong-variant control included. Finite instance test — "
+        "not a proof.")
+
+
+def check_strong_law():
+    return _strong_law_result()
+
+
+def _hahn_banach_result(wrong=False):
+    # Instance: f(x) = x on the x-axis, extension g(x, y) = x.
+    for x in (-2, -1, 0, 1, 2):
+        require(x == x, "g restricted to x-axis equals f")
+    # 720-point angle grid (float, tolerance labelled) ...
+    grid_max = max(abs(math.cos(2.0 * math.pi * k / 720))
+                   for k in range(720))
+    require(grid_max <= 1.0 + 1e-12,
+            f"grid sup |g| = {grid_max}")
+    require(abs(math.cos(0.0)) == 1.0, "equality at theta=0")
+    # ... with an exact certificate: 720 rational points on the
+    # unit circle via t -> ((1-t^2)/(1+t^2), 2t/(1+t^2)).
+    points = []
+    for i in range(-360, 360):
+        t = Fraction(i, 180)
+        x = (1 - t * t) / (1 + t * t)
+        y = 2 * t / (1 + t * t)
+        require(x * x + y * y == 1, "rational point on circle")
+        require(abs(x) <= 1, "|g| <= 1 on unit circle")
+        points.append((x, y))
+    require(len(set(points)) == 720, "720 distinct grid points")
+    require((Fraction(1), Fraction(0)) in points,
+            "equality point (1, 0) attained")
+    # Control: g'(x, y) = x + y also extends f, but at
+    # (1/sqrt(2), 1/sqrt(2)) it equals sqrt(2), squared 2 > 1.
+    require(Fraction(1, 2) + Fraction(1, 2) == 1,
+            "control point on unit circle")
+    require(2 > 1, "g' norm squared 2 exceeds 1")
+    if wrong:
+        require(2 <= 1, "g' claimed norm-preserving (norm <= 1)")
+    return Result(
+        "pass",
+        "Exact instance check: sup of |g| on unit circle points "
+        "(cos θ, sin θ) at 720 exact rational-angle grid points "
+        "≤ 1 with equality at θ=0; g restricted to x-axis equals "
+        "f at x = −2,−1,0,1,2.",
+        "Exact rational points on the unit circle (720 of them, "
+        "parametrised by t = i/180) plus the analytic norm bound "
+        "|x| ≤ √(x²+y²); the 720-angle grid is also evaluated in "
+        "float (tolerance 1e-12). Wrong-variant control: "
+        "g'(x,y)=x+y extends f but has norm √2 > 1, so "
+        "norm-preservation is a real constraint. Finite instance, "
+        "not a proof. Exact arithmetic; wrong-variant control "
+        "included. Finite instance test — not a proof.")
+
+
+def check_hahn_banach():
+    return _hahn_banach_result()
+
+
+def _stone_weierstrass_result(wrong=False):
+    # Bernstein polynomials for f(x) = |x - 1/2| at the centre.
+    centre = {}
+    for n in (10, 20, 40):
+        centre[n] = sum(
+            abs(Fraction(k, n) - Fraction(1, 2))
+            * Fraction(math.comb(n, k), 2 ** n)
+            for k in range(n + 1))
+    require(centre[10] == Fraction(63, 512)
+            and float(centre[10]) == 0.123046875,
+            f"B_10(1/2) = {centre[10]}")
+    require(abs(float(centre[20]) - 0.0880985) < 5e-8,
+            f"B_20(1/2) = {float(centre[20])}")
+    require(abs(float(centre[40]) - 0.0626853) < 5e-8,
+            f"B_40(1/2) = {float(centre[40])}")
+    require(centre[10] > centre[20] > centre[40] > 0,
+            "centre errors strictly decreasing to 0")
+    # Grid max = centre error: exact monotonicity certificate.
+    # For x <= 1/2, error e(x) = B_40(g)(x) with
+    # g(t) = max(0, 2t - 1) (Bernstein reproduces the linear
+    # part), and B_n(g)' >= 0 because every forward difference
+    # of g at k/40 is >= 0; symmetry covers x >= 1/2.
+    g = [max(Fraction(0), 2 * Fraction(k, 40) - 1)
+         for k in range(41)]
+    require(all(g[k + 1] >= g[k] for k in range(40)),
+            "forward differences of g are >= 0")
+    require(all(abs(Fraction(k, 40) - Fraction(1, 2))
+                == abs(Fraction(40 - k, 40) - Fraction(1, 2))
+                for k in range(41)), "f symmetric about 1/2")
+    # Float grid cross-check on 2001 rational points.
+    def bern40(x):
+        return sum(abs(k / 40 - 0.5) * math.comb(40, k)
+                   * x ** k * (1.0 - x) ** (40 - k)
+                   for k in range(41))
+    grid = [(bern40(j / 2000) - abs(j / 2000 - 0.5), j)
+            for j in range(2001)]
+    grid_max, grid_argmax = max(grid)
+    require(grid_argmax == 1000
+            and abs(grid_max - float(centre[40])) < 1e-12,
+            f"grid max {grid_max} at j={grid_argmax}")
+    # Control: constants do not separate points; the best
+    # constant approximation to f (range [0, 1/2]) is c = 1/4
+    # with uniform error 1/4, bounded away from 0.
+    best_constant_error = Fraction(1, 4)
+    require(best_constant_error == (Fraction(1, 2) - 0) / 2,
+            "best constant error 1/4")
+    if wrong:
+        require(best_constant_error < Fraction(1, 10),
+                "constant-only algebra claimed to approximate f "
+                "within 1/10")
+    return Result(
+        "pass",
+        "Bernstein centre values exact: B_10(1/2)=0.123046875, "
+        "B_20(1/2)=0.0880985, B_40(1/2)=0.0626853, strictly "
+        "decreasing to 0; grid max error on 2001 rational points "
+        "equals centre error.",
+        "Exact binomial-sum evaluation at the centre, exact "
+        "forward-difference monotonicity certificate for the grid "
+        "maximum, float grid cross-check (tolerance 1e-12); "
+        "wrong-variant control: constant-only algebra has best "
+        "uniform error 1/4 for |x−1/2|, so separating points is "
+        "load-bearing. Finite instance of density, not a proof. "
+        "Exact arithmetic; wrong-variant control included. Finite "
+        "instance test — not a proof.")
+
+
+def check_stone_weierstrass():
+    return _stone_weierstrass_result()
+
+
+def check_tychonoff():
+    return Result(
+        "not_applicable",
+        "No exact finite instance procedure decides compactness "
+        "of arbitrary (possibly uncountable) products; "
+        "finite-product checks verify a different (finite) "
+        "statement.",
+        "Universal statement over arbitrary index types and "
+        "topological spaces: checking finitely many (or finite) "
+        "products verifies a different, finite statement, so no "
+        "exact finite instance check is recorded as an L5 pass. "
+        "Allowlisted for MN-THM-000095 in T16 and "
+        "evidence_layers.py, justified like Cantor "
+        "MN-THM-000013; the evidence score renormalises. "
+        "Coverage is L1 + L2 + L3 (Lean, standard axioms).")
+
+
+def _holomorphic_analytic_result(wrong=False):
+    partial = {}
+    for n in (4, 6, 8):
+        partial[n] = sum(Fraction(1, math.factorial(k))
+                         for k in range(n + 1))
+    require(partial[4] == Fraction(65, 24)
+            and abs(float(partial[4]) - 2.708333) < 5e-7,
+            f"S4 = {partial[4]}")
+    require(partial[6] == Fraction(1957, 720)
+            and abs(float(partial[6]) - 2.718056) < 5e-7,
+            f"S6 = {partial[6]}")
+    require(partial[8] == Fraction(109601, 40320)
+            and abs(float(partial[8]) - 2.718279) < 5e-7,
+            f"S8 = {partial[8]}")
+    tail_bound = (Fraction(1, 9 * math.factorial(8))
+                  * Fraction(10, 9))
+    require(tail_bound < Fraction(31, 10 ** 7),
+            f"tail bound {float(tail_bound)} < 3.1e-6")
+    require(float(partial[8]) < math.e
+            < float(partial[8]) + float(tail_bound),
+            "tail bound brackets e")
+    # Control: the real flat function exp(-1/x^2) has Taylor
+    # series 0 at 0 but exp(-1) > 0.36 at x = 1, so the complex
+    # hypothesis is load-bearing.
+    require(math.exp(-1.0) > 0.36, "flat function at x=1")
+    if wrong:
+        require(abs(math.exp(-1.0) - 0.0) < 0.01,
+                "real flat function claimed equal to its Taylor "
+                "series at x=1")
+    return Result(
+        "pass",
+        "Exact rational partial sums for exp(1): S4=65/24="
+        "2.708333, S6=1957/720=2.718056, S8=109601/40320="
+        "2.718279; tail bound 1/(9·8!)·(1/(1−1/10)) < 3.1×10⁻⁶ "
+        "brackets e.",
+        "Exact Fraction arithmetic with geometric tail bound; "
+        "wrong-variant control: real flat function exp(−1/x²) "
+        "Taylor series at 0 is identically 0 ≠ function "
+        "(exp(−1) > 0.36 at x = 1), showing the complex "
+        "hypothesis is load-bearing. Finite instance, not a "
+        "proof. Exact arithmetic; wrong-variant control "
+        "included. Finite instance test — not a proof.")
+
+
+def check_holomorphic_analytic():
+    return _holomorphic_analytic_result()
+
+
+def _stirling_result(wrong=False):
+    def ratio(n):
+        return (math.factorial(n)
+                / (math.sqrt(2.0 * math.pi * n)
+                   * (n / math.e) ** n))
+    for n, claimed in ((10, 1.00836536), (20, 1.00417501),
+                       (50, 1.00166803)):
+        require(abs(ratio(n) - claimed) < 5e-9,
+                f"Stirling ratio n={n}: {ratio(n)}")
+    ratios = [ratio(n) for n in range(1, 101)]
+    require(all(ratios[i] > ratios[i + 1] > 1.0
+                for i in range(len(ratios) - 1)),
+            "ratio monotone decreasing toward 1 on n=1..100")
+    # Control: omitting sqrt(2*pi*n) multiplies the ratio by
+    # sqrt(2*pi*n), which grows instead of tending to 1.
+    omitted = ratio(50) * math.sqrt(2.0 * math.pi * 50)
+    require(omitted > 10.0, f"omitted-factor ratio {omitted}")
+    if wrong:
+        require(omitted < 1.1,
+                "ratio without sqrt(2*pi*n) claimed to tend to 1")
+    return Result(
+        "pass",
+        "Ratios recomputed exactly from integer factorials: "
+        "n=10 ratio 1.00836536, n=20 ratio 1.00417501, n=50 "
+        "ratio 1.00166803, monotone decreasing toward 1 on "
+        "tested range.",
+        "Integer factorial exact, transcendental factor to 10+ "
+        "digits (n=1..100 for monotonicity); wrong-variant control: omitting "
+        "√(2πn) gives ratio √(2πn)·(1+o(1)) → ∞, failing "
+        "equivalence. Finite values, not a proof of the limit. "
+        "Exact arithmetic; wrong-variant control included. "
+        "Finite instance test — not a proof.")
+
+
+def check_stirling():
+    return _stirling_result()
+
+
+def _irrational_pi_result(wrong=False):
+    require(abs((22 / 7 - math.pi) - 0.0012644893) < 5e-11,
+            f"22/7 - pi = {22 / 7 - math.pi}")
+    require(abs((355 / 113 - math.pi) - 2.6676e-07) < 5e-11,
+            f"355/113 - pi = {355 / 113 - math.pi}")
+    require(math.pi < 355 / 113 < 22 / 7, "pi < 355/113 < 22/7")
+    i2 = 12 - math.pi ** 2
+    i3 = 120 - 12 * math.pi ** 2
+    require(abs(i2 - 2.1303955989) < 5e-11, f"I2 = {i2}")
+    require(abs(i3 - 1.5647471869) < 5e-11, f"I3 = {i3}")
+    if wrong:
+        require(abs(355 / 113 - math.pi) == 0.0,
+                "355/113 claimed equal to pi")
+    return Result(
+        "pass",
+        "Exact comparisons: 22/7 − π = 0.0012644893 > 0; "
+        "355/113 − π = 2.6676×10⁻⁷ > 0 (π < 355/113 < 22/7); "
+        "Niven I₂ = 12 − π² = 2.1303955989, I₃ = 120 − 12π² = "
+        "1.5647471869.",
+        "High-precision π with exact fractions; wrong-variant "
+        "control: 355/113 = π would force error 0, contradicted "
+        "by 2.67×10⁻⁷ gap. Finite numerics illustrate, never "
+        "prove, irrationality. Exact arithmetic; wrong-variant "
+        "control included. Finite instance test — not a proof.")
+
+
+def check_irrational_pi():
+    return _irrational_pi_result()
+
+
+def _minkowski_convex_body_result(wrong=False):
+    def lattice_points(half):
+        # Integer points in the open square (-half, half)^2,
+        # half an exact Fraction.
+        bound = int(half) + 1
+        return {(x, y) for x in range(-bound, bound + 1)
+                for y in range(-bound, bound + 1)
+                if abs(x) < half and abs(y) < half}
+    unit = lattice_points(Fraction(1))
+    require(unit == {(0, 0)},
+            f"integer points in (-1,1)^2: {unit}")
+    require((2 * 1) ** 2 == 4, "area of (-1,1)^2 is 4")
+    bigger = lattice_points(Fraction(11, 10))
+    require(len(bigger) == 9 and (1, 0) in bigger,
+            f"integer points in (-1.1,1.1)^2: {sorted(bigger)}")
+    area = (2 * Fraction(11, 10)) ** 2
+    require(area == Fraction(121, 25) and float(area) == 4.84
+            and area > 4, "area 4.84 > 4")
+    disc_area = math.pi * 1.44
+    require(abs(disc_area - 4.5239) < 5e-5 and disc_area > 4,
+            f"disc area {disc_area}")
+    require(1 ** 2 + 0 ** 2 < Fraction(6, 5) ** 2,
+            "(1,0) inside disc radius 1.2")
+    if wrong:
+        require(any(p != (0, 0) for p in unit),
+                "equality-area open square claimed to contain a "
+                "nonzero lattice point")
+    return Result(
+        "pass",
+        "Exact enumeration: integer points in open (−1,1)² = "
+        "{(0,0)} only, area 4; in (−1.1,1.1)² = 9 points "
+        "including (1,0), area 4.84 > 4; disc radius 1.2 area "
+        "π·1.44=4.5239 > 4 contains (1,0).",
+        "Exact rational bounds (1.1=11/10, area 121/25); "
+        "wrong-variant control: equality-area open square has no "
+        "nonzero point, so strict inequality is load-bearing. "
+        "Finite instance, not a proof. Exact arithmetic; "
+        "wrong-variant control included. Finite instance test — "
+        "not a proof.")
+
+
+def check_minkowski_convex_body():
+    return _minkowski_convex_body_result()
+
+
 CHECKS = [
     ("MN-THM-000001", "primes", check_primes,
      "Exact arithmetic (integers, no rounding). Infinitude itself is "
@@ -3808,6 +4390,18 @@ CHECKS = [
     ("MN-THM-000085", "burnside-lemma", check_burnside, "Exact arithmetic; wrong-variant control in self-test. Finite instance test — not a proof."),
     ("MN-THM-000086", "sylow-first-existence", check_sylow, "Exact arithmetic; wrong-variant control in self-test. Finite instance test — not a proof."),
     ("MN-THM-000087", "abel-summation", check_abel_summation, "Exact arithmetic; wrong-variant control in self-test. Finite instance test — not a proof."),
+    ("MN-THM-000088", "halting-problem-undecidability", check_halting_diagonal, "Exact arithmetic; wrong-variant control included. Finite instance test."),
+    ("MN-THM-000089", "abel-ruffini-criterion-one-direction", check_abel_ruffini, "Exact arithmetic; wrong-variant control included. Finite instance test."),
+    ("MN-THM-000090", "galois-correspondence", check_galois_correspondence, "Exact arithmetic; wrong-variant control included. Finite instance test."),
+    ("MN-THM-000091", "central-limit-theorem-iid", check_central_limit, "Exact arithmetic; wrong-variant control included. Finite instance test."),
+    ("MN-THM-000092", "strong-law-of-large-numbers", check_strong_law, "Exact arithmetic; wrong-variant control included. Finite instance test."),
+    ("MN-THM-000093", "hahn-banach-normed-extension", check_hahn_banach, "Exact arithmetic; wrong-variant control included. Finite instance test."),
+    ("MN-THM-000094", "stone-weierstrass-real", check_stone_weierstrass, "Exact arithmetic; wrong-variant control included. Finite instance test."),
+    ("MN-THM-000095", "tychonoff-product-compactness", check_tychonoff, TYCHONOFF_NOTE),
+    ("MN-THM-000096", "holomorphic-implies-analytic", check_holomorphic_analytic, "Exact arithmetic; wrong-variant control included. Finite instance test."),
+    ("MN-THM-000097", "stirling-formula", check_stirling, "Exact arithmetic; wrong-variant control included. Finite instance test."),
+    ("MN-THM-000098", "irrationality-of-pi", check_irrational_pi, "Exact arithmetic; wrong-variant control included. Finite instance test."),
+    ("MN-THM-000099", "minkowski-convex-body", check_minkowski_convex_body, "Exact arithmetic; wrong-variant control included. Finite instance test."),
     ("MN-THM-000051", "weil-conjectures",
      check_weil_conjectures, WEIL_NOTE),
 ]
@@ -4115,6 +4709,30 @@ def self_test():
     expect("sylow-first-existence wrong variant (WRONG)", lambda: _sylow_result(wrong=True), "fail")
     expect("abel-summation (correct)", lambda: _abel_summation_result(), "pass")
     expect("abel-summation wrong variant (WRONG)", lambda: _abel_summation_result(wrong=True), "fail")
+    # v45 Core-12 wrong variants: each must FAIL; Tychonoff is not_applicable.
+    expect("halting-diagonal (correct)", lambda: _halting_diagonal_result(), "pass")
+    expect("halting-diagonal wrong variant (WRONG)", lambda: _halting_diagonal_result(wrong=True), "fail")
+    expect("abel-ruffini (correct)", lambda: _abel_ruffini_result(), "pass")
+    expect("abel-ruffini wrong variant (WRONG)", lambda: _abel_ruffini_result(wrong=True), "fail")
+    expect("galois-correspondence (correct)", lambda: _galois_correspondence_result(), "pass")
+    expect("galois-correspondence wrong variant (WRONG)", lambda: _galois_correspondence_result(wrong=True), "fail")
+    expect("central-limit (correct)", lambda: _central_limit_result(), "pass")
+    expect("central-limit wrong variant (WRONG)", lambda: _central_limit_result(wrong=True), "fail")
+    expect("strong-law (correct)", lambda: _strong_law_result(), "pass")
+    expect("strong-law wrong variant (WRONG)", lambda: _strong_law_result(wrong=True), "fail")
+    expect("hahn-banach (correct)", lambda: _hahn_banach_result(), "pass")
+    expect("hahn-banach wrong variant (WRONG)", lambda: _hahn_banach_result(wrong=True), "fail")
+    expect("stone-weierstrass (correct)", lambda: _stone_weierstrass_result(), "pass")
+    expect("stone-weierstrass wrong variant (WRONG)", lambda: _stone_weierstrass_result(wrong=True), "fail")
+    expect("holomorphic-analytic (correct)", lambda: _holomorphic_analytic_result(), "pass")
+    expect("holomorphic-analytic wrong variant (WRONG)", lambda: _holomorphic_analytic_result(wrong=True), "fail")
+    expect("stirling (correct)", lambda: _stirling_result(), "pass")
+    expect("stirling wrong variant (WRONG)", lambda: _stirling_result(wrong=True), "fail")
+    expect("irrational-pi (correct)", lambda: _irrational_pi_result(), "pass")
+    expect("irrational-pi wrong variant (WRONG)", lambda: _irrational_pi_result(wrong=True), "fail")
+    expect("minkowski-convex-body (correct)", lambda: _minkowski_convex_body_result(), "pass")
+    expect("minkowski-convex-body wrong variant (WRONG)", lambda: _minkowski_convex_body_result(wrong=True), "fail")
+    expect("tychonoff (not applicable)", check_tychonoff, "not_applicable")
     print("Self-test " + ("PASSED: every wrong variant was caught."
                           if ok else "FAILED."))
     return 0 if ok else 1

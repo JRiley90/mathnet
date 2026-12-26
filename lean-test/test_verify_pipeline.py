@@ -276,6 +276,22 @@ class TestParseAxioms(unittest.TestCase):
             "'MulAction.sum_card_fixedBy_eq_card_orbits_mul_card_group' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
             "'Sylow.exists_subgroup_card_pow_prime' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
             "'Finset.sum_range_by_parts' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+            # v45 Core 12: twelve more declarations, axiom sets
+            # observed in the v45 verify-pipeline run (25 Dec 2026,
+            # PASS 133 checks): all twelve depend on exactly the
+            # full standard set, matching VERIFY_MAX_AXIOMS bounds.
+            "'ComputablePred.halting_problem' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+            "'isSolvable_gal_of_irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+            "'IsGalois.intermediateFieldEquivSubgroup' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+            "'ProbabilityTheory.tendstoInDistribution_inv_sqrt_mul_sum_sub' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+            "'ProbabilityTheory.strong_law_ae' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+            "'exists_extension_norm_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+            "'ContinuousMap.subalgebra_topologicalClosure_eq_top_of_separatesPoints' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+            "'isCompact_univ_pi' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+            "'DifferentiableOn.analyticOnNhd' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+            "'Stirling.factorial_isEquivalent_stirling' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+            "'irrational_pi' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+            "'MeasureTheory.exists_ne_zero_mem_lattice_of_measure_mul_two_pow_lt_measure' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
         )
         result = parse_axioms(out)
         self.assertEqual(set(result), set(EXPECTED_DECLS))
@@ -614,7 +630,7 @@ class TestPerDeclMaxAxiomGate(unittest.TestCase):
         # go stale silently.
         self.assertEqual(len(EXPECTED_DECLS),
                          len(VERIFY_MAX_AXIOMS))
-        self.assertEqual(len(EXPECTED_DECLS), 104)  # v42 world-24
+        self.assertEqual(len(EXPECTED_DECLS), 116)  # v45 Core12
         for decl in ("Nat.isEquivalent_primeCounting",
                      "Chebyshev.isEquivalent_theta_id",
                      "Chebyshev.isEquivalent_psi_id",

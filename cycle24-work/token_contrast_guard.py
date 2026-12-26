@@ -2,7 +2,7 @@
 """R36 token-contrast guard (agent-H, 9 Dec 2026; hardened per
 Gemini verdict 12:20pm).
 
-Parses :root (dark) + [data-theme="light"] token blocks from
+Parses :root + [data-theme="light"] token blocks from
 model/cycle20.css (CSS comments stripped first), resolves var()
 chains with real CSS cascade (light inherits :root), composites
 alpha over explicit backing surfaces, and checks declared fg/bg
@@ -11,7 +11,12 @@ UI borders/focus outlines. Missing/unresolvable tokens and
 translucent backgrounds without an explicit @--backdrop fail
 closed (exit 2).
 
-PAIRS are binding now (real v28 tokens). V29A_PAIRS reference Part C
+Bone shell in BOTH themes, dark plates only for code/graph/
+stage: shell ink/teal/ochre/red/silver/focus are never text on a
+plate, and plate ink/cyan/amber are never text on the shell, so
+cross-surface pairs check the plate tokens on --stage-bg/--code-bg
+(plus the vermilion seal on the shell), never shell tokens on a
+plate. PAIRS are binding now (real v28 tokens). V29A_PAIRS reference Part C
 tokens v28 does not define yet: reported as PENDING until every
 referenced token exists, then binding — v29a wiring flips them on
 by adding the tokens, never by editing this list down.
@@ -26,6 +31,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CSS = ROOT / "model/cycle20.css"
+SEALED_CSS = ROOT / "model/sealed.css"
 
 # Binding v28 pairs: (fg, bg, floor, role). Text floors 4.5.
 PAIRS = [
@@ -33,32 +39,45 @@ PAIRS = [
     ("--ink", "--panel", 4.5, "body text on panel"),
     ("--ink", "--panel2", 4.5, "body text on raised panel"),
     ("--ink", "--panel-hover", 4.5, "body text on hover panel"),
-    ("--ink", "--code-bg", 4.5, "text on code surface"),
-    ("--ink", "--stage-bg", 4.5, "stage overlay text"),
     ("--ink-dim", "--bg", 4.5, "secondary text on page"),
     ("--ink-dim", "--panel", 4.5, "secondary text on panel"),
     ("--ink-dim", "--panel2", 4.5, "secondary text on raised panel"),
-    ("--ink-dim", "--stage-bg", 4.5, "stage secondary text"),
     ("--ink-faint", "--bg", 4.5, "faint text on page"),
     ("--ink-faint", "--panel", 4.5, "faint text on panel"),
     ("--ink-faint", "--panel2", 4.5, "faint text on raised panel"),
     ("--code-ink", "--code-bg", 4.5, "code text on code surface"),
+    ("--plate-ink", "--stage-bg", 4.5, "plate text on graph stage"),
+    ("--plate-ink", "--code-bg", 4.5, "plate text on code surface"),
+    ("--plate-cyan", "--stage-bg", 4.5, "plate cyan text on graph stage"),
+    ("--plate-cyan", "--code-bg", 4.5, "plate cyan text on code surface"),
+    ("--plate-amber", "--stage-bg", 4.5, "plate amber text on graph stage"),
+    ("--plate-amber", "--code-bg", 4.5, "plate amber text on code surface"),
+    # Sealed10 (Gemini CHANGES 1): every plate text token AA-checked
+    # on BOTH plate surfaces, hex logged in the role.
+    ("--plate-ink", "--plate", 4.5, "plate text on plate #101216"),
+    ("--plate-ink", "--plate-elev", 4.5, "plate text on plate-elev #181C22"),
+    ("--plate-cyan", "--plate", 4.5, "plate cyan text on plate #101216"),
+    ("--plate-cyan", "--plate-elev", 4.5, "plate cyan text on plate-elev #181C22"),
+    ("--plate-amber", "--plate", 4.5, "plate amber text on plate #101216"),
+    ("--plate-amber", "--plate-elev", 4.5, "plate amber text on plate-elev #181C22"),
+    ("--plate-muted", "--plate", 4.5, "plate muted text on plate #101216"),
+    ("--plate-muted", "--plate-elev", 4.5, "plate muted text on plate-elev #181C22"),
+    ("--alert", "--plate", 4.5, "plate alert text on plate #101216"),
+    ("--alert", "--plate-elev", 4.5, "plate alert text on plate-elev #181C22"),
+    ("--seal", "--bg", 4.5, "vermilion seal text/marker on shell"),
+    ("--seal-ink", "--seal", 4.5, "text on vermilion seal fill"),
     ("--human-ink", "--bg", 4.5, "human-discovered text on page"),
     ("--human-ink", "--panel", 4.5, "human-discovered text on panel"),
     ("--cyan", "--bg", 4.5, "cyan text/UI on page"),
     ("--cyan", "--panel", 4.5, "cyan text/UI on panel"),
-    ("--cyan", "--stage-bg", 4.5, "cyan text on graph stage"),
     ("--phosphor", "--bg", 4.5, "verified/Lean text on page"),
     ("--phosphor", "--panel", 4.5, "verified/Lean text on panel"),
     ("--teal", "--bg", 4.5, "teal text on page"),
     ("--green", "--bg", 4.5, "success text on page"),
     ("--amber", "--bg", 4.5, "amber text on page"),
     ("--amber", "--panel", 4.5, "amber text on panel"),
-    ("--amber", "--stage-bg", 4.5, "amber text on graph stage"),
     ("--red", "--bg", 4.5, "error text on page"),
-    ("--red", "--stage-bg", 4.5, "error text on graph stage"),
     ("--silver", "--bg", 4.5, "silver text on page"),
-    ("--silver", "--stage-bg", 4.5, "silver text on graph stage"),
     ("--green", "--green-soft@--panel", 4.5, "success badge text"),
     ("--red", "--red-soft@--panel", 4.5, "error badge text"),
     ("--amber", "--amber-soft@--panel", 4.5, "amber badge text"),
@@ -82,7 +101,7 @@ V29A_PAIRS = [
     ("--amber-border@--lab-bg", "--lab-bg", 3.0, "Lab border (non-text)"),
     ("--focus-outline", "--bg", 3.0, "focus outline on page (non-text)"),
     ("--focus-outline", "--panel", 3.0, "focus outline on panel (non-text)"),
-    ("--focus-outline", "--stage-bg", 3.0, "focus outline on stage (non-text)"),
+    ("--plate-cyan", "--stage-bg", 3.0, "plate focus outline on stage (non-text)"),
 ]
 
 V29A_REQUIRED = ["--ink-on-accent", "--accent", "--focus-ring",
@@ -209,11 +228,12 @@ def check(themes, pairs=PAIRS):
     """Return (exit_code, lines). Missing/unresolvable -> exit 2."""
     lines, worst = [], 0
     if not themes.get("dark"):
-        return 2, ["FAIL-CLOSED: no dark token block parsed"]
+        return 2, ["FAIL-CLOSED: no root token block parsed"]
     if not themes.get("light"):
         return 2, ["FAIL-CLOSED: no light token block parsed"]
     effective = effective_themes(themes)
     for theme in ("dark", "light"):
+        label = "root" if theme == "dark" else theme  # :root block, not a dark theme
         tokens = effective[theme]
         for fg, bg, floor, role in pairs:
             brgb = resolve_surface(bg, tokens)
@@ -224,14 +244,14 @@ def check(themes, pairs=PAIRS):
                 if frgba is not None and brgb is not None:
                     frgb = composite_over(frgba, brgb)
             if frgb is None or brgb is None:
-                lines.append(f"FAIL-CLOSED {theme} {fg} on {bg} ({role}): unresolvable")
+                lines.append(f"FAIL-CLOSED {label} {fg} on {bg} ({role}): unresolvable")
                 worst = 2
                 continue
             cr = contrast(frgb, brgb)
             ok = cr >= floor
             if not ok and worst == 0:
                 worst = 1
-            lines.append(f"{'PASS' if ok else 'FAIL'} {theme} {fg} on {bg} "
+            lines.append(f"{'PASS' if ok else 'FAIL'} {label} {fg} on {bg} "
                          f"({role}): {cr:.2f}:1 (floor {floor})")
     return worst, lines
 
@@ -264,10 +284,13 @@ def self_test():
             "--green": "#34f59a", "--green-soft": "rgba(52,245,154,.12)",
             "--amber": "#f2c15a", "--amber-soft": "rgba(242,193,90,.13)",
             "--red": "#ff7b7b", "--red-soft": "rgba(255,123,123,.12)",
-            "--human-soft": "rgba(169,190,196,.12)", "--silver": "#a9bec4"}
+            "--human-soft": "rgba(169,190,196,.12)", "--silver": "#a9bec4",
+            "--plate-ink": "#ede8df", "--plate-cyan": "#4cc9d6",
+            "--plate-amber": "#e6a835", "--seal": "#ff9a8a",
+            "--seal-ink": "#2b0a06", "--alert": "#f87171", "--plate": "#101216", "--plate-elev": "#181c22", "--plate-muted": "#9ba3b0", "--red-solid": "#8f1d13", "--ink-on-danger": "#f4efe6"}
     light = {"--bg": "#f4f7f6", "--panel": "#ffffff", "--panel2": "#eaf0ee",
-             "--panel-hover": "#f0f6f4", "--stage-bg": "#edf2f0",
-             "--code-bg": "#edf3f1", "--code-ink": "#132623",
+             "--panel-hover": "#f0f6f4", "--stage-bg": "#101216",
+             "--code-bg": "#101216", "--code-ink": "#ede8df",
              "--ink": "#0b1a18", "--ink-dim": "#2b423e",
              "--ink-faint": "#435e59", "--human-ink": "#2b423e",
              "--cyan": "#096573", "--cyan-soft": "rgba(9,101,115,.08)",
@@ -276,7 +299,10 @@ def self_test():
              "--green": "#0e6f45", "--green-soft": "#dcfce7",
              "--amber": "#8f4700", "--amber-soft": "#fef3c7",
              "--red": "#a61b1b", "--red-soft": "#fee2e2",
-             "--human-soft": "#e4ecea", "--silver": "#425464"}
+             "--human-soft": "#e4ecea", "--silver": "#425464",
+             "--plate-ink": "#ede8df", "--plate-cyan": "#4cc9d6",
+             "--plate-amber": "#e6a835", "--seal": "#b52a1c",
+             "--seal-ink": "#f4efe6", "--alert": "#f87171", "--plate": "#101216", "--plate-elev": "#181c22", "--plate-muted": "#9ba3b0", "--red-solid": "#8f1d13", "--ink-on-danger": "#f4efe6"}
     good = {"dark": base, "light": light}
     fails = 0
 
@@ -291,7 +317,7 @@ def self_test():
     bad["dark"]["--ink"] = "#2a3530"
     code, lines = check(bad)
     report("sabotage/low-contrast-ink",
-           code == 1 and any("FAIL dark --ink" in ln for ln in lines),
+           code == 1 and any("FAIL root --ink" in ln for ln in lines),
            f"exit {code} (want 1)")
     missing = {t: dict(v) for t, v in good.items()}
     del missing["dark"]["--phosphor"], missing["light"]["--phosphor"]
@@ -301,13 +327,20 @@ def self_test():
     chained["dark"]["--ink"] = "var(--ink-dim)"
     code, _ = check(chained)
     report("var-chain-resolution", code == 0, f"exit {code} (want 0)")
+    plate = {t: dict(v) for t, v in good.items()}
+    plate["dark"]["--plate-cyan"] = plate["light"]["--plate-cyan"] = "#0e5b6b"
+    code, lines = check(plate)
+    report("sabotage/shell-teal-on-plate",
+           code == 1 and any("FAIL root --plate-cyan on --stage-bg" in ln
+                             for ln in lines),
+           f"exit {code} (want 1)")
     report("anchor/black-white-21",
            abs(contrast((0, 0, 0), (255, 255, 255)) - 21.0) < 0.01)
     report("anchor/white-white-1",
            abs(contrast((255, 255, 255), (255, 255, 255)) - 1.0) < 0.001)
     # Alpha compositing: cyan on cyan-soft@panel must not be 1.00:1.
     code, lines = check(good, [("--cyan", "--cyan-soft@--panel", 4.5, "badge")])
-    cr_line = [ln for ln in lines if "dark" in ln][0]
+    cr_line = [ln for ln in lines if "root" in ln][0]
     report("alpha-composited-badge", code == 0 and "1.00:1" not in cr_line, cr_line)
     code, _ = check(good, [("--cyan", "--cyan-soft", 4.5, "no backdrop")])
     report("sabotage/translucent-no-backdrop-failclosed", code == 2,
@@ -317,8 +350,21 @@ def self_test():
     parsed = parse_tokens(css)
     report("commented-declaration-ignored",
            parsed["dark"].get("--ink") == "#ffffff",
-           f"dark --ink={parsed['dark'].get('--ink')!r}")
-    print(f"self-test: {9 - fails}/9 PASS")
+           f"root --ink={parsed['dark'].get('--ink')!r}")
+    sealed10 = {(fg, bg) for fg, bg, floor, _ in PAIRS if floor == 4.5}
+    want10 = {(fg, bg) for fg in ("--plate-ink", "--plate-cyan", "--plate-amber",
+              "--plate-muted", "--alert") for bg in ("--plate", "--plate-elev")}
+    report("sealed10-plate-aa-coverage-5x2", want10 <= sealed10,
+           f"missing {sorted(want10 - sealed10)}")
+    for tok, name in (("--plate-muted", "sabotage/low-plate-muted-on-elev"),
+                      ("--alert", "sabotage/low-alert-on-elev")):
+        bad10 = {t: dict(v) for t, v in good.items()}
+        bad10["dark"][tok] = bad10["light"][tok] = "#3a3f47"
+        code, lines = check(bad10)
+        report(name, code == 1 and any(
+            f"FAIL root {tok} on --plate-elev" in ln and "#181C22" in ln
+            for ln in lines), f"exit {code} (want 1)")
+    print(f"self-test: {13 - fails}/13 PASS")
     return 0 if fails == 0 else 1
 
 
@@ -329,8 +375,19 @@ def main(argv):
     if not css_path.is_file():
         print(f"FAIL-CLOSED: missing CSS {css_path}")
         return 2
-    themes = parse_tokens(css_path.read_text(encoding="utf-8", errors="replace"))
-    print(f"tokens parsed: dark={len(themes['dark'])} light={len(themes['light'])}")
+    css_text = css_path.read_text(encoding="utf-8", errors="replace")
+    if css_path == CSS and SEALED_CSS.is_file():
+        css_text += "\n" + SEALED_CSS.read_text(encoding="utf-8", errors="replace")
+    themes = parse_tokens(css_text)
+    eff = effective_themes(themes)
+    print(f"tokens parsed: root={len(themes['dark'])} light={len(themes['light'])} effective-root={len(eff['dark'])} effective-light={len(eff['light'])}")
+    shell_keys = ["--bg","--panel","--ink","--cyan","--amber","--seal","--plate","--plate-elev","--plate-muted","--alert","--red","--red-solid"]
+    same = all(eff["dark"].get(k)==eff["light"].get(k) for k in shell_keys)
+    print(f"sealed shell tokens identical root/light: {same} keys={shell_keys}")
+    distinct = len({eff["light"].get(k) for k in ("--red","--red-solid","--alert")}) == 3
+    print(f"distinct --red/--red-solid/--alert: {distinct} red={eff['light'].get('--red')} red-solid={eff['light'].get('--red-solid')} alert={eff['light'].get('--alert')}")
+    if not same or not distinct:
+        print("FAIL-CLOSED sealed token identity/distinctness"); return 2
     code, lines = check(themes)
     for ln in lines:
         print(ln)
@@ -344,7 +401,7 @@ def main(argv):
         code = max(code, vcode)
     for theme in ("dark", "light"):
         miss = [t for t in V29A_REQUIRED if t not in themes[theme]]
-        print(f"V29A-REQUIRED missing in {theme} (v29a work): "
+        print(f"V29A-REQUIRED missing in {'root' if theme == 'dark' else theme} (v29a work): "
               f"{miss if miss else 'none'}")
     print(f"verdict: exit {code} (0 pass, 1 contrast fail, 2 fail-closed)")
     return code

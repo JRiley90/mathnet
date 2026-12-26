@@ -106,6 +106,20 @@ import Mathlib.Probability.Moments.Variance
 import Mathlib.RingTheory.Polynomial.Content
 import Mathlib.RingTheory.Polynomial.Eisenstein.Criterion
 import Mathlib.RingTheory.Polynomial.Vieta
+-- v45 Core-12 imports (MN-THM-000088..000099)
+import Mathlib.Computability.Halting
+import Mathlib.FieldTheory.AbelRuffini
+import Mathlib.FieldTheory.Galois.Basic
+import Mathlib.Probability.CentralLimitTheorem
+import Mathlib.Probability.StrongLaw
+import Mathlib.Analysis.Normed.Module.HahnBanach
+import Mathlib.Topology.ContinuousMap.StoneWeierstrass
+import Mathlib.Topology.Compactness.Compact
+import Mathlib.Analysis.Complex.CauchyIntegral
+import Mathlib.Analysis.SpecialFunctions.Stirling
+import Mathlib.Analysis.Real.Pi.Irrational
+import Mathlib.MeasureTheory.Group.GeometryOfNumbers
+import Mathlib.FieldTheory.Galois.Notation
 
 open Finset
 
@@ -1248,3 +1262,106 @@ example : ∀ {R : Type*} {M : Type*} [inst : Ring R] [inst_1 : AddCommGroup M] 
 #print axioms MulAction.sum_card_fixedBy_eq_card_orbits_mul_card_group
 #print axioms Sylow.exists_subgroup_card_pow_prime
 #print axioms Finset.sum_range_by_parts
+
+-- v45 Core-12 (MN-THM-000088..000099): example types from the model
+-- formal_proofs lean_source (#check types), proved by @decl itself.
+-- Universes Type u_1/u_2 normalised to Type* (v42 precedent); binder
+-- types the #check pretty-print dropped are restored explicitly
+-- (Nat.Partrec.Code, (n : ℕ) casts, StrongDual 𝕜 E, ∃ x : ↥L) so the
+-- stated types elaborate to the declarations' exact kernel types.
+
+-- MN-THM-000088 halting-problem-undecidability: ComputablePred.halting_problem
+example : ∀ (n : ℕ), ¬ComputablePred fun c : Nat.Partrec.Code => (c.eval n).Dom :=
+  @ComputablePred.halting_problem
+
+-- MN-THM-000089 abel-ruffini-criterion-one-direction: isSolvable_gal_of_irreducible
+example : ∀ {F : Type*} {E : Type*} [inst : Field F] [inst_1 : Field E]
+  [inst_2 : Algebra F E] {x : E},
+  x ∈ solvableByRad F E → ∀ {q : Polynomial F}, Irreducible q → (Polynomial.aeval x) q = 0 → Group.IsSolvable q.Gal :=
+  @isSolvable_gal_of_irreducible
+
+-- MN-THM-000090 galois-correspondence: IsGalois.intermediateFieldEquivSubgroup
+example : {F : Type*} →
+  [inst : Field F] →
+    {E : Type*} →
+      [inst_1 : Field E] →
+        [inst_2 : Algebra F E] →
+          [FiniteDimensional F E] → [IsGalois F E] → IntermediateField F E ≃o (Subgroup Gal(E/F))ᵒᵈ :=
+  @IsGalois.intermediateFieldEquivSubgroup
+
+-- MN-THM-000091 central-limit-theorem-iid: ProbabilityTheory.tendstoInDistribution_inv_sqrt_mul_sum_sub
+example : ∀ {Ω : Type*} {Ω' : Type*}
+  {mΩ : MeasurableSpace Ω} {mΩ' : MeasurableSpace Ω'} {P : MeasureTheory.Measure Ω} {P' : MeasureTheory.Measure Ω'}
+  {X : ℕ → Ω → ℝ} {Y : Ω' → ℝ} [inst : MeasureTheory.IsProbabilityMeasure P]
+  [inst_1 : MeasureTheory.IsProbabilityMeasure P'],
+  ProbabilityTheory.HasLaw Y (ProbabilityTheory.gaussianReal 0 (ProbabilityTheory.variance (X 0) P).toNNReal) P' →
+    MeasureTheory.MemLp (X 0) 2 P →
+      ProbabilityTheory.iIndepFun X P →
+        (∀ (i : ℕ), ProbabilityTheory.IdentDistrib (X i) (X 0) P P) →
+          MeasureTheory.TendstoInDistribution
+            (fun (n : ℕ) ω => (√(n : ℝ))⁻¹ * (∑ k ∈ Finset.range n, X k ω - (n : ℝ) * ∫ (x : Ω), X 0 x ∂P)) Filter.atTop Y (fun x => P)
+            P' :=
+  @ProbabilityTheory.tendstoInDistribution_inv_sqrt_mul_sum_sub
+
+-- MN-THM-000092 strong-law-of-large-numbers: ProbabilityTheory.strong_law_ae
+example : ∀ {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : MeasureTheory.Measure Ω}
+  {E : Type*} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [CompleteSpace E] [inst_3 : MeasurableSpace E]
+  [BorelSpace E] (X : ℕ → Ω → E),
+  MeasureTheory.Integrable (X 0) μ →
+    Pairwise (Function.onFun (fun x1 x2 => ProbabilityTheory.IndepFun x1 x2 μ) X) →
+      (∀ (i : ℕ), ProbabilityTheory.IdentDistrib (X i) (X 0) μ μ) →
+        ∀ᵐ (ω : Ω) ∂μ,
+          Filter.Tendsto (fun (n : ℕ) => ((n : ℝ))⁻¹ • ∑ i ∈ Finset.range n, X i ω) Filter.atTop (nhds (∫ (x : Ω), X 0 x ∂μ)) :=
+  @ProbabilityTheory.strong_law_ae
+
+-- MN-THM-000093 hahn-banach-normed-extension: exists_extension_norm_eq
+example : ∀ {𝕜 : Type*} [inst : NontriviallyNormedField 𝕜] [IsRCLikeNormedField 𝕜] {E : Type*}
+  [inst_2 : SeminormedAddCommGroup E] [inst_3 : NormedSpace 𝕜 E] (p : Subspace 𝕜 E) (f : StrongDual 𝕜 ↥p),
+  ∃ g : StrongDual 𝕜 E, (∀ (x : ↥p), g ↑x = f x) ∧ ‖g‖ = ‖f‖ :=
+  @exists_extension_norm_eq
+
+-- MN-THM-000094 stone-weierstrass-real: ContinuousMap.subalgebra_topologicalClosure_eq_top_of_separatesPoints
+example : ∀ {X : Type*} [inst : TopologicalSpace X]
+  [inst_1 : CompactSpace X] (A : Subalgebra ℝ C(X, ℝ)), A.SeparatesPoints → A.topologicalClosure = ⊤ :=
+  @ContinuousMap.subalgebra_topologicalClosure_eq_top_of_separatesPoints
+
+-- MN-THM-000095 tychonoff-product-compactness: isCompact_univ_pi
+example : ∀ {ι : Type*} {X : ι → Type*} [inst : (i : ι) → TopologicalSpace (X i)]
+  {s : (i : ι) → Set (X i)}, (∀ (i : ι), IsCompact (s i)) → IsCompact (Set.univ.pi s) :=
+  @isCompact_univ_pi
+
+-- MN-THM-000096 holomorphic-implies-analytic: DifferentiableOn.analyticOnNhd
+example : ∀ {E : Type*} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E]
+  [CompleteSpace E] {s : Set ℂ} {f : ℂ → E}, DifferentiableOn ℂ f s → IsOpen s → AnalyticOnNhd ℂ f s :=
+  @DifferentiableOn.analyticOnNhd
+
+-- MN-THM-000097 stirling-formula: Stirling.factorial_isEquivalent_stirling
+example : Asymptotics.IsEquivalent Filter.atTop (fun (n : ℕ) => (n.factorial : ℝ)) fun (n : ℕ) =>
+  √(2 * (n : ℝ) * Real.pi) * ((n : ℝ) / Real.exp 1) ^ n :=
+  @Stirling.factorial_isEquivalent_stirling
+
+-- MN-THM-000098 irrationality-of-pi: irrational_pi
+example : Irrational Real.pi :=
+  @irrational_pi
+
+-- MN-THM-000099 minkowski-convex-body: MeasureTheory.exists_ne_zero_mem_lattice_of_measure_mul_two_pow_lt_measure
+example : ∀ {E : Type*}
+  [inst : MeasurableSpace E] {μ : MeasureTheory.Measure E} {F s : Set E} [inst_1 : NormedAddCommGroup E]
+  [inst_2 : NormedSpace ℝ E] [BorelSpace E] [FiniteDimensional ℝ E] [μ.IsAddHaarMeasure] {L : AddSubgroup E}
+  [Countable ↥L],
+  MeasureTheory.IsAddFundamentalDomain (↥L) F μ →
+    (∀ x ∈ s, -x ∈ s) → Convex ℝ s → μ F * 2 ^ Module.finrank ℝ E < μ s → ∃ x : ↥L, x ≠ 0 ∧ ↑x ∈ s :=
+  @MeasureTheory.exists_ne_zero_mem_lattice_of_measure_mul_two_pow_lt_measure
+
+#print axioms ComputablePred.halting_problem
+#print axioms isSolvable_gal_of_irreducible
+#print axioms IsGalois.intermediateFieldEquivSubgroup
+#print axioms ProbabilityTheory.tendstoInDistribution_inv_sqrt_mul_sum_sub
+#print axioms ProbabilityTheory.strong_law_ae
+#print axioms exists_extension_norm_eq
+#print axioms ContinuousMap.subalgebra_topologicalClosure_eq_top_of_separatesPoints
+#print axioms isCompact_univ_pi
+#print axioms DifferentiableOn.analyticOnNhd
+#print axioms Stirling.factorial_isEquivalent_stirling
+#print axioms irrational_pi
+#print axioms MeasureTheory.exists_ne_zero_mem_lattice_of_measure_mul_two_pow_lt_measure
