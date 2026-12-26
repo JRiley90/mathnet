@@ -417,6 +417,19 @@ EXPECTED_DECLS = [
     "MulAction.sum_card_fixedBy_eq_card_orbits_mul_card_group",
     "Sylow.exists_subgroup_card_pow_prime",
     "Finset.sum_range_by_parts",
+    # v45 Core12 (MN-THM-000088..099, 25 Dec 2026):
+    "ComputablePred.halting_problem",
+    "isSolvable_gal_of_irreducible",
+    "IsGalois.intermediateFieldEquivSubgroup",
+    "ProbabilityTheory.tendstoInDistribution_inv_sqrt_mul_sum_sub",
+    "ProbabilityTheory.strong_law_ae",
+    "exists_extension_norm_eq",
+    "ContinuousMap.subalgebra_topologicalClosure_eq_top_of_separatesPoints",
+    "isCompact_univ_pi",
+    "DifferentiableOn.analyticOnNhd",
+    "Stirling.factorial_isEquivalent_stirling",
+    "irrational_pi",
+    "MeasureTheory.exists_ne_zero_mem_lattice_of_measure_mul_two_pow_lt_measure",
 ]
 TEST_DECLS = [
     "two_plus_two",
@@ -704,6 +717,32 @@ VERIFY_MAX_AXIOMS = {
         ["propext", "Classical.choice", "Quot.sound"],
     "Finset.sum_range_by_parts":
         ["propext", "Classical.choice", "Quot.sound"],
+    "ComputablePred.halting_problem":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "isSolvable_gal_of_irreducible":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "IsGalois.intermediateFieldEquivSubgroup":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "ProbabilityTheory.tendstoInDistribution_inv_sqrt_mul_sum_sub":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "ProbabilityTheory.strong_law_ae":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "exists_extension_norm_eq":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "ContinuousMap.subalgebra_topologicalClosure_eq_top_of_separatesPoints":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "isCompact_univ_pi":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "DifferentiableOn.analyticOnNhd":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "Stirling.factorial_isEquivalent_stirling":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "irrational_pi":
+        ["propext", "Classical.choice", "Quot.sound"],
+    "MeasureTheory.exists_ne_zero_mem_lattice_of_measure_mul_two_pow_lt_measure":
+        ["propext", "Classical.choice", "Quot.sound"],
+
+
 }
 
 ELAN_BIN = Path.home() / ".elan" / "bin"

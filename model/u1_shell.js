@@ -13,12 +13,12 @@ var MOUNT_EXPECT = __MOUNT_EXPECT_JSON__;
 var MOUNTED = {};
 var ISLAND_FOR = {};
 var ISLAND_ASSET = {
-  lab: "assets/island-lab-v44.json",
-  ai: "assets/island-ai-v44.json",
-  learn: "assets/island-learn-v44.json",
-  lean: "assets/island-lean-v44.json",
-  journey: "assets/island-journey-v44.json",
-  contribute: "assets/island-contribute-v44.json"
+  lab: "assets/island-lab-v45.json",
+  ai: "assets/island-ai-v45.json",
+  learn: "assets/island-learn-v45.json",
+  lean: "assets/island-lean-v45.json",
+  journey: "assets/island-journey-v45.json",
+  contribute: "assets/island-contribute-v45.json"
 };
 var MOUNT_WAITERS = {};
 var MOUNT_WANT_COMPLETE = {};

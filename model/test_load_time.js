@@ -656,7 +656,7 @@ function loadPage(storageMap, initialHash, htmlOverride, fetchOverride) {
       }
     },
     devicePixelRatio: 1,
-    innerWidth: 1280, innerHeight: 800,
+    innerWidth: parseInt(process.env.MATHNET_VIEWPORT || "1280", 10), innerHeight: 800,
     scrollTo() {}, alert() {},
     addEventListener(t, fn) { (winListeners[t] = winListeners[t] || []).push(fn); },
     removeEventListener(t, fn) {
@@ -760,15 +760,26 @@ async function main() {
   // v42: external island mounts are async (fetch on first
   // mount). settle() flushes microtasks/file reads and pumps
   // frames until no view is fetching/mounting.
+  // v45a: the first detail/inspector/Ask-explain open is
+  // gated on ensureEstablishedDetail() (lazy
+  // established-detail asset); settle() must also wait
+  // that promise out, or card/chip/detail checks read the
+  // loading placeholder (or crash on lazy fields). A
+  // failed load clears __estDetailPromise, so settle()
+  // still exits and the error state is what gets checked.
   async function settle(pg) {
     for (let i = 0; i < 900; i++) {
       await new Promise(r => setImmediate(r));
       pg.pumpFrames(2);
       const states = Object.values(pg.sandbox.MOUNTED || {});
+      const detailPending = !!pg.sandbox.__estDetailPromise &&
+        !pg.sandbox.__estDetailLoaded;
       if (!states.includes("fetching") &&
-          !states.includes("mounting")) break;
+          !states.includes("mounting") &&
+          !detailPending) break;
     }
     await new Promise(r => setImmediate(r));
+    pg.pumpFrames(2);
   }
   const text = el => (el ? el.textContent : "");
   const titleFrag = p => String(p.title || "").slice(0, 14);
@@ -796,7 +807,7 @@ async function main() {
     railBtns0.map(t => text(t).trim()).join("/") ===
       bottomBtns0.map(t => text(t).trim()).join("/"),
     `rail=${railBtns0.length} bottom=${bottomBtns0.length} labels=${bottomBtns0.map(t => text(t).trim()).join("/")}`);
-  const controls0 = ["theme-toggle", "search-input", "search-field",
+  const controls0 = ["search-input", "search-field",
     "graph-search", "filter-field", "filter-technique",
     "toggle-atmosphere", "toggle-concepts", "zoom-in", "zoom-out",
     "zoom-reset", "ask-input", "ask-btn", "search-pill",
@@ -850,6 +861,17 @@ async function main() {
     doc.documentElement.getAttribute("data-boot") === "ok" &&
     !byId("boot-fail-banner"),
     `ok=${sandbox.MATHNET_BOOT_OK} log=${JSON.stringify(sandbox.MATHNET_BOOT_LOG)} banner=${!!byId("boot-fail-banner")}`);
+  // R40-IDX: emit the boot indexes now (they are boot
+  // truth, frozen above) so a later harness failure can
+  // never starve the Python recomputation of INDEXJSON.
+  {
+    const idx0 = sandbox.MATHNET_INDEX || {};
+    console.log("INDEXJSON " + JSON.stringify({
+      adjOut: idx0.adjOut, adjIn: idx0.adjIn, anc: idx0.anc,
+      desc: idx0.desc, depth: idx0.depth, facets: idx0.facets,
+      tokenIndex: idx0.tokenIndex, tokenList: idx0.tokenList,
+    }));
+  }
   check("boot-indexes-frozen",
     !!sandbox.MATHNET_INDEX &&
     Object.keys(sandbox.MATHNET_INDEX.searchHay).length === EXPECTED &&
@@ -967,20 +989,20 @@ async function main() {
       const vis2 = cardsNow.filter(
         c => !c.classList.contains("hidden")).length;
       flushOk = sandbox.MOUNTED.lab === "ok" &&
-        cardsNow.length === 105 && vis2 === want2 &&
+        cardsNow.length === 123 && vis2 === want2 &&
         text(byId("lab-count")).startsWith(`Showing ${want2} of `);
       flushDetail = `mid=${midState}/${midCards} mounted=${sandbox.MOUNTED.lab} cards=${cardsNow.length} vis=${vis2} want=${want2}`;
       labPart0.value = "all";
       page.fire(labPart0, "change");
       page.pumpFrames(3);
       const cardsAfter = doc.querySelectorAll(".lab-card").length;
-      flushOk = flushOk && cardsAfter === 105 &&
+      flushOk = flushOk && cardsAfter === 123 &&
         sandbox.MOUNTED.lab === "ok" &&
         page.pageerrors.length === 0;
       flushDetail += ` after=${cardsAfter} errors=${page.pageerrors.length}`;
     }
     check("midstream-reentry-flush",
-      midState === "mounting" && midCards > 0 && midCards < 105 &&
+      midState === "mounting" && midCards > 0 && midCards < 123 &&
       flushOk, flushDetail);
   }
   const railDests = ["explore", "journey", "lab", "ai", "contribute"];
@@ -1003,7 +1025,7 @@ async function main() {
   check("tabs-switch", tabsOk, tabDetail);
   check("every-destination-2taps",
     tabsOk && page.pageerrors.length === 0 &&
-    doc.querySelectorAll(".lab-card").length === 105 &&
+    doc.querySelectorAll(".lab-card").length === 123 &&
     doc.querySelectorAll(".ai-card").length >= 1 &&
     doc.querySelectorAll(".guided-path").length === 3 &&
     doc.querySelectorAll(".contrib-card").length === 4,
@@ -1013,61 +1035,16 @@ async function main() {
   if (universeTab) universeTab.click();
   page.pumpFrames(5);
 
-  // Theme toggle flips + persists.
-  const themeBtn = byId("theme-toggle");
-  const themeBefore = doc.documentElement.getAttribute("data-theme");
-  if (themeBtn) themeBtn.click();
-  page.pumpFrames(3);
-  const themeAfter = doc.documentElement.getAttribute("data-theme");
-  check("theme-toggle-flips",
-    !!themeBtn && (themeAfter === "dark" || themeAfter === "light") && themeAfter !== themeBefore,
-    `before=${themeBefore} after=${themeAfter}`);
-  check("theme-toggle-persists",
-    storage.get("mathnet-theme-v31") === themeAfter,
-    `localStorage mathnet-theme-v31=${storage.get("mathnet-theme-v31")} data-theme=${themeAfter}`);
-  if (themeBtn) themeBtn.click();
-  page.pumpFrames(3);
-
-  // Dark-mode capture (fix pass 2): the 6:02pm live check
-  // could not observe dark mode. Assert the executed dark
-  // state: Obsidian tokens resolve, the graph paints, the
-  // counter and Banzai cut-out are present; then the light
-  // tokens; then restore the starting theme.
+  // Sealed Archive: permanent bone shell, no dead toggle.
+  check("sealed-no-theme-toggle", !byId("theme-toggle") && doc.documentElement.getAttribute("data-theme") === "light", `toggle=${!!byId("theme-toggle")} theme=${doc.documentElement.getAttribute("data-theme")}`);
   {
     const cs = () => sandbox.getComputedStyle(doc.documentElement);
     const tok = n => cs().getPropertyValue(n);
-    let guard = 0;
-    while (doc.documentElement.getAttribute("data-theme") !== "dark" &&
-           themeBtn && guard++ < 3) { themeBtn.click(); page.pumpFrames(2); }
-    /* Atmosphere defaults OFF (Jake 12 Dec): enable it
-       explicitly to prove rain still renders on toggle. */
     const atmoBox0 = byId("toggle-atmosphere");
-    if (atmoBox0 && !atmoBox0.checked) {
-      atmoBox0.checked = true; page.fire(atmoBox0, "change");
-    }
-    const drawsDark0 = page.drawCalls();
-    page.pumpFrames(10);
-    const darkOk = doc.documentElement.getAttribute("data-theme") === "dark" &&
-      tok("--bg") === "#0F1419" && tok("--cyan") === "#79C0FF" &&
-      tok("--phosphor") === "#6EE7B7" &&
-      page.drawCalls() > drawsDark0 &&
-      !doc.querySelector(".rail-brand .banzai-avatar") &&
-      (byId("view-universe") || { textContent: "" }).textContent
-        .includes("Established");
-    check("dark-mode-capture", darkOk,
-      `theme=${doc.documentElement.getAttribute("data-theme")} bg=${tok("--bg")} cyan=${tok("--cyan")} phosphor=${tok("--phosphor")} draws ${drawsDark0}->${page.drawCalls()} banzai=${doc.querySelectorAll(".banzai-avatar").length}`);
-    guard = 0;
-    while (doc.documentElement.getAttribute("data-theme") !== "light" &&
-           themeBtn && guard++ < 3) { themeBtn.click(); page.pumpFrames(2); }
-    check("light-mode-capture",
-      doc.documentElement.getAttribute("data-theme") === "light" &&
-      tok("--bg") === "#FAFAF8" && tok("--cyan") === "#1D3557",
-      `theme=${doc.documentElement.getAttribute("data-theme")} bg=${tok("--bg")} cyan=${tok("--cyan")}`);
-    guard = 0;
-    while (doc.documentElement.getAttribute("data-theme") !== themeBefore &&
-           themeBtn && guard++ < 3) { themeBtn.click(); page.pumpFrames(2); }
+    if (atmoBox0 && !atmoBox0.checked) { atmoBox0.checked = true; page.fire(atmoBox0, "change"); }
+    const draws0 = page.drawCalls(); page.pumpFrames(10);
+    check("sealed-bone-plate-capture", tok("--bg") === "#F4EFE6" && tok("--cyan") === "#0E5B6B" && tok("--seal") === "#B52A1C" && tok("--plate") === "#101216" && tok("--plate-cyan") === "#4CC9D6" && page.drawCalls() > draws0, `bg=${tok("--bg")} plate=${tok("--plate")} draws ${draws0}->${page.drawCalls()}`);
   }
-
   // Atmosphere + concept toggles.
   const atmoBox = byId("toggle-atmosphere");
   if (atmoBox) { atmoBox.checked = false; page.fire(atmoBox, "change"); }
@@ -1237,7 +1214,7 @@ async function main() {
     const chip = a4.querySelector("[data-ask-goto]");
     if (chip) {
       const target = proofs.find(p => p.id === chip.getAttribute("data-ask-goto"));
-      chip.click(); page.pumpFrames(3);
+      chip.click(); await settle(page); page.pumpFrames(3);
       const dv = byId("view-detail");
       askGotoOk = !!target && !!dv && dv.classList.contains("active") &&
         text(dv).includes(titleFrag(target));
@@ -1261,7 +1238,7 @@ async function main() {
     const btn = card && card.querySelector("button");
     if (!btn) { cardSweepOk = false; cardSweepDetail = `no card button for ${p.mnId}`; break; }
     const t0 = Date.now();
-    btn.click(); page.pumpFrames(2);
+    btn.click(); await settle(page); page.pumpFrames(2);
     detailOpenMaxMs = Math.max(detailOpenMaxMs, Date.now() - t0);
     if (!detailView.classList.contains("active") ||
         !text(detailView).includes(titleFrag(p)) ||
@@ -1274,11 +1251,12 @@ async function main() {
     for (const targetId of chipTargets) {
       const target = proofs.find(x => x.id === targetId);
       if (!target) { chipsBad.push(`${p.id}->${targetId} (unknown)`); continue; }
-      sandbox.openDetail(p.id, "explore"); page.pumpFrames(1);
+      sandbox.openDetail(p.id, "explore");
+      await settle(page); page.pumpFrames(1);
       const chip = detailView.querySelectorAll("button[data-goto]")
         .find(b => b.getAttribute("data-goto") === targetId);
       if (!chip) { chipsBad.push(`${p.id}->${targetId} (chip vanished)`); continue; }
-      chip.click(); page.pumpFrames(2);
+      chip.click(); await settle(page); page.pumpFrames(2);
       if (detailView.classList.contains("active") &&
           text(detailView).includes(titleFrag(target)) &&
           text(detailView).includes(target.mnId)) chipsVerified++;
@@ -1299,7 +1277,7 @@ async function main() {
     const ref = b.getAttribute("data-learn-goto");
     const target = proofs.find(p => p.id === ref || p.mnId === ref);
     if (!target) { learnOk = false; learnDetail = `unknown learn target ${b.getAttribute("data-learn-goto")}`; break; }
-    b.click(); page.pumpFrames(2); learnCount++;
+    b.click(); await settle(page); page.pumpFrames(2); learnCount++;
     if (!detailView.classList.contains("active") || !text(detailView).includes(titleFrag(target))) {
       learnOk = false; learnDetail = `learn link to ${target.id} did not land`; break;
     }
@@ -1310,7 +1288,7 @@ async function main() {
   for (const b of doc.querySelectorAll("[data-path-goto]")) {
     const target = proofs.find(p => p.id === b.getAttribute("data-path-goto"));
     if (!target) { pathOk = false; pathDetail = `unknown path target ${b.getAttribute("data-path-goto")}`; break; }
-    b.click(); page.pumpFrames(2); pathCount++;
+    b.click(); await settle(page); page.pumpFrames(2); pathCount++;
     if (!detailView.classList.contains("active") || !text(detailView).includes(titleFrag(target))) {
       pathOk = false; pathDetail = `path link to ${target.id} did not land`; break;
     }
@@ -1319,7 +1297,8 @@ async function main() {
     `count=${pathCount} ${pathDetail}`);
 
   // Detail controls: levels, step mode, copy citation.
-  sandbox.openDetail("sqrt2", "explore"); page.pumpFrames(2);
+  sandbox.openDetail("sqrt2", "explore");
+  await settle(page); page.pumpFrames(2);
   const lvl4 = detailView.querySelector('[data-level="4"]');
   if (lvl4) lvl4.click();
   page.pumpFrames(2);
@@ -1350,11 +1329,12 @@ async function main() {
   const firstRowBtn = catRows.length &&
     catRows[0].querySelector("[data-cat-open]");
   if (firstRowBtn) firstRowBtn.click();
-  page.pumpFrames(3);
+  await settle(page); page.pumpFrames(3);
   check("mono-catalogue-open",
     detailView.classList.contains("active"),
     `detail active=${detailView.classList.contains("active")}`);
-  sandbox.openDetail("bezout", "universe"); page.pumpFrames(3);
+  sandbox.openDetail("bezout", "universe");
+  await settle(page); page.pumpFrames(3);
   const dvText = text(detailView);
   const bigIdx = dvText.indexOf("The Big Idea");
   const formalIdx = dvText.indexOf("Formal statement");
@@ -1383,7 +1363,7 @@ async function main() {
   const errBefore = page.pageerrors.length;
   const wowLandmark = byId("wow-landmark");
   if (wowLandmark) wowLandmark.click();
-  page.pumpFrames(5);
+  await settle(page); page.pumpFrames(5);
   const inspector = byId("inspector");
   check("wow-landmark",
     !!wowLandmark && page.pageerrors.length === errBefore &&
@@ -1401,7 +1381,7 @@ async function main() {
     `banner=${banner ? "hidden=" + banner.hidden + " text=" + JSON.stringify(text(banner).slice(0, 80)) : "missing"} errors=${page.pageerrors.slice(errBefore).join(" | ")}`);
   const wowBeginner = byId("wow-beginner");
   if (wowBeginner) wowBeginner.click();
-  page.pumpFrames(5);
+  await settle(page); page.pumpFrames(5);
   const sqrt2 = proofs.find(p => p.id === "sqrt2") || {};
   check("wow-beginner",
     !!wowBeginner && page.pageerrors.length === errBefore &&
@@ -1434,6 +1414,7 @@ async function main() {
     }
     if (sweepBad.length >= 5) break;
   }
+  await settle(page); // flush gated detail/inspector renders
   check("every-control-responds",
     sweepBad.length === 0 && page.pageerrors.length === sweepErr0,
     `buttons=${allButtons.length} bad=${sweepBad.join(" | ")}`);
@@ -1442,7 +1423,7 @@ async function main() {
 
   // Keyboard focus reaches controls.
   const focusTargets = [...doc.querySelectorAll(".nav-btn"),
-    byId("theme-toggle"), byId("search-input"), byId("graph-search"),
+    byId("search-input"), byId("graph-search"),
     byId("wow-landmark"), byId("zoom-in")].filter(Boolean);
   let focusOk = focusTargets.length >= 8, focusDetail = `targets=${focusTargets.length}`;
   for (const el of focusTargets) {
@@ -1461,6 +1442,35 @@ async function main() {
   check("keyboard-focus-reachable", focusOk, focusDetail);
 
   // Atmosphere lifecycle + phone scroll-gesture safety.
+  // Rendered-width section sweep: all 13 nav items work; plate controls exist.
+  {
+    const btns13 = doc.querySelectorAll(".bottom-bar .nav-btn");
+    let ok13 = btns13.length === 13; const seen13 = [];
+    for (const btn of btns13) {
+      const view = btn.getAttribute("data-view");
+      const action = btn.getAttribute("data-action");
+      const label = text(btn).trim();
+      if (view) {
+        await timeTabSwitch(view, () => btn.click());
+        const el = byId("view-" + view);
+        const active = !!(el && el.classList.contains("active"));
+        seen13.push(label + ":" + (active ? "active" : "inactive"));
+        if (!active) ok13 = false;
+      } else if (btn.hasAttribute("data-fullmap-btn")) {
+        btn.click(); page.pumpFrames(3);
+        const ok = !!byId("graph-stage");
+        seen13.push(label + ":" + (ok ? "graph-stage" : "missing")); if (!ok) ok13 = false;
+      } else if (action === "ask") {
+        btn.click(); page.pumpFrames(3);
+        const ok = !!byId("ask-input");
+        seen13.push(label + ":" + (ok ? "ask-ready" : "missing")); if (!ok) ok13 = false;
+      } else if (action === "reset") {
+        seen13.push(label + ":present-not-clicked");
+      } else { seen13.push(label + ":unknown"); ok13 = false; }
+    }
+    const plateControls = ["zoom-in","zoom-out","zoom-reset","graph-search"].filter(id => byId(id));
+    check(`rendered-${sandbox.innerWidth}-13-sections-plate-controls`, ok13 && plateControls.length === 4 && page.pageerrors.length === 0, seen13.join(",") + " plate=" + plateControls.join(",") + " errors=" + page.pageerrors.slice(0,2).join("|"));
+  }
   const drawsAtStart = page.drawCalls();
   check("atmosphere-draws", drawsAtStart > 0, `drawCalls=${drawsAtStart}`);
   if (exploreTab) exploreTab.click();
@@ -2015,7 +2025,7 @@ async function main() {
   // banner persists on revisit.
   {
     const pgC = loadPage(new Map(), "#view=lab", null, url =>
-      url.includes("island-lab-v44")
+      url.includes("island-lab-v45")
         ? Promise.resolve({ ok: false, status: 404,
             json: () => Promise.reject(new Error("404")),
             text: () => Promise.resolve("") })
@@ -2072,7 +2082,7 @@ async function main() {
     };
     const errorsBefore = page.pageerrors.length;
     sandbox.openDetail("weil-conjectures", "explore");
-    page.pumpFrames(2);
+    await settle(page); page.pumpFrames(2);
     const detailView = byId("view-detail");
     const sheetBtn = detailView
       ? detailView.querySelector("[data-study-sheet]") : null;
@@ -2133,16 +2143,10 @@ async function main() {
   check("no-pageerrors-throughout", unexpectedErrors.length === 0,
     unexpectedErrors.slice(0, 3).join(" | "));
 
-  // R40-IDX: emit the boot indexes for Python
-  // recomputation, and prove the query-engine fallback
-  // (index deleted) agrees with the delegated path.
+  // R40-IDX parity: INDEXJSON was emitted at boot (above);
+  // prove the query-engine fallback (index deleted) agrees
+  // with the delegated path.
   {
-    const idx = sandbox.MATHNET_INDEX || {};
-    console.log("INDEXJSON " + JSON.stringify({
-      adjOut: idx.adjOut, adjIn: idx.adjIn, anc: idx.anc,
-      desc: idx.desc, depth: idx.depth, facets: idx.facets,
-      tokenIndex: idx.tokenIndex, tokenList: idx.tokenList,
-    }));
     let parityOk = false, parityDetail = "";
     try {
       const data = { proofs: sandbox.PROOFS,

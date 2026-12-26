@@ -4,7 +4,16 @@
 Replaces the Cycle 19 hand-searched SVG positions with a build-time
 deterministic layout for the Canvas 2D graph (Gemini audit Part 2(b)):
 
-  * Desktop: field columns (canonical order), each stacking its
+  * v45 at scale (>= 40 nodes, repair enabled): a serpentine
+    candidate runs first -- nodes ordered by dependency adjacency
+    (spectral ordering + seeded span annealing), laid out
+    row-major serpentine (desktop 3 columns at w=1150, narrow 2
+    staggered columns at w=560), edges routed by the expanded
+    control-point search -- and ships when it verifies hard == 0
+    on both breakpoints (measured at 99 theorems; see the
+    serpentine section below). The classic layout below is the
+    fallback, re-routed with the same expanded search.
+  * Classic desktop: field columns (canonical order), each stacking its
     theorems by foundational depth, concepts in a top band. Stage
     width is capped for legibility (title font 16 renders >= 11px
     at the real ~804px stage width while w <= 1150; content packs
@@ -23,7 +32,8 @@ deterministic layout for the Canvas 2D graph (Gemini audit Part 2(b)):
     search over (t, perpendicular offset).
 
 Determinism contract: same (model, labels) in -> byte-identical JSON
-out. No randomness, no dict/set iteration order dependence: every
+out. No unseeded randomness (the serpentine anneal uses fixed
+seeds), no dict/set iteration order dependence: every
 iteration that can affect output is over an explicitly sorted list.
 All emitted coordinates are rounded to 2 decimals BEFORE
 verification, so verify_geometry() checks exactly what ships (the
@@ -96,6 +106,7 @@ the model by the fallback rule above.
 """
 import json
 import math
+import random
 import sys
 
 FIELD_ORDER = ["Number theory", "Algebra & series", "Geometry",
@@ -256,6 +267,18 @@ _SHORT_TITLES = {
     "burnside-lemma": "Burnside's Lemma",
     "sylow-first-existence": "Sylow's First Theorem",
     "abel-summation": "Abel Summation",
+    "halting-problem-undecidability": "Halting Problem",
+    "abel-ruffini-criterion-one-direction": "Abel–Ruffini Criterion",
+    "galois-correspondence": "Galois Correspondence",
+    "central-limit-theorem-iid": "Central Limit Theorem",
+    "strong-law-of-large-numbers": "Strong Law",
+    "hahn-banach-normed-extension": "Hahn–Banach Theorem",
+    "stone-weierstrass-real": "Stone–Weierstrass",
+    "tychonoff-product-compactness": "Tychonoff's Theorem",
+    "holomorphic-implies-analytic": "Holomorphic ⇒ Analytic",
+    "stirling-formula": "Stirling's Formula",
+    "irrationality-of-pi": "Irrationality of π",
+    "minkowski-convex-body": "Minkowski Convex Body",
 }
 
 
@@ -714,7 +737,8 @@ def label_candidates(p0, c, p1, dense=True, stage=None):
     return [(t, x, y) for (_s, t, x, y) in cands]
 
 
-def place_edge_labels(edges, nodes_xy, kinds, labels, m, w, h):
+def place_edge_labels(edges, nodes_xy, kinds, labels, m, w, h,
+                      routed=None):
     """Place every edge label. Edges are processed hardest-first
     (widest label, then (from, to)); each takes the first candidate
     satisfying (d)+(e) against node boxes/cores and already-placed
@@ -728,11 +752,12 @@ def place_edge_labels(edges, nodes_xy, kinds, labels, m, w, h):
     inflated = {nid: inflate(b) for nid, b in boxes.items()}
     cores = [(nid, xy[0], xy[1], m["core_r"][kinds[nid]])
              for nid, xy in sorted(nodes_xy.items())]
-    routed = {}
-    for (frm, to, label, dep_id) in edges:
-        p0, p1 = nodes_xy[frm], nodes_xy[to]
-        c = route_edge(p0, p1, nodes_xy, {frm, to}, inflated)
-        routed[(frm, to, dep_id)] = c
+    if routed is None:
+        routed = {}
+        for (frm, to, label, dep_id) in edges:
+            p0, p1 = nodes_xy[frm], nodes_xy[to]
+            c = route_edge(p0, p1, nodes_xy, {frm, to}, inflated)
+            routed[(frm, to, dep_id)] = c
     order = sorted(edges,
                    key=lambda e: (-label_width(e[2], m["w_edge"]),
                                   e[0], e[1], e[3]))
@@ -1985,7 +2010,462 @@ def _label_violations(pos, kinds, labels, m, moved):
     return False
 
 
-def compute_layout(model, labels=None, repair=True):
+# ------------------------------------------- serpentine candidate
+# v45 (99 theorems): the classic field-column layout's long
+# concept edges (mean order span ~37) cannot all be routed clear
+# of foreign label boxes with one quadratic Bezier per edge
+# (desktop f=107, narrow f=315). The serpentine candidate orders
+# every node (theorems + concepts) by dependency adjacency --
+# spectral ordering of the graph Laplacian (deterministic Jacobi
+# eigensolver, stdlib only) refined by seeded simulated annealing
+# on edge order-span -- then lays the order out row-major
+# serpentine (desktop 3 columns at the 1150 cap, narrow 2
+# staggered columns at 560), so graph neighbours sit in adjacent
+# grid cells (mean span ~6-7) and concepts sit among their users
+# instead of in a distant top band. Edges are then routed with
+# the expanded control-point search below. Measured at 99
+# theorems: hard == 0 both layouts, desktop 1150x6120 (classic
+# 1027x12156), curve midpoints outside the stage 9/214 desktop
+# and 73/214 narrow (classic 100/193). The classic pipeline
+# remains the fallback whenever the candidate is not hard-clean,
+# and repair=False (synthetic benchmarks) skips the candidate.
+
+def _jacobi_eigen(matrix):
+    """Eigenpairs of a symmetric matrix by cyclic Jacobi rotation.
+    Deterministic: fixed sweep/rotation order, no randomness.
+    Returns [(value, vector)] sorted by value."""
+    n = len(matrix)
+    a = [row[:] for row in matrix]
+    v = [[1.0 if i == j else 0.0 for j in range(n)]
+         for i in range(n)]
+    for _sweep in range(30):
+        off = sum(a[p][q] ** 2 for p in range(n)
+                  for q in range(p + 1, n))
+        if off < 1e-18:
+            break
+        for p in range(n - 1):
+            for q in range(p + 1, n):
+                apq = a[p][q]
+                if abs(apq) < 1e-14:
+                    continue
+                app, aqq = a[p][p], a[q][q]
+                tau = (aqq - app) / (2 * apq)
+                t = ((1.0 if tau >= 0 else -1.0)
+                     / (abs(tau) + math.sqrt(1 + tau * tau)))
+                c = 1 / math.sqrt(1 + t * t)
+                s = t * c
+                for k in range(n):
+                    akp, akq = a[k][p], a[k][q]
+                    a[k][p] = c * akp - s * akq
+                    a[k][q] = s * akp + c * akq
+                for k in range(n):
+                    apk, aqk = a[p][k], a[q][k]
+                    a[p][k] = c * apk - s * aqk
+                    a[q][k] = s * apk + c * aqk
+                for k in range(n):
+                    vkp, vkq = v[k][p], v[k][q]
+                    v[k][p] = c * vkp - s * vkq
+                    v[k][q] = s * vkp + c * vkq
+    vals = [a[i][i] for i in range(n)]
+    order = sorted(range(n), key=lambda i: (round(vals[i], 9), i))
+    return [(vals[i], [v[r][i] for r in range(n)]) for i in order]
+
+
+def _anneal_order(order, edge_idx, incident, power, seed, iters):
+    """Seeded simulated annealing on sum |span|**power over edges
+    (swap + insertion moves, incremental delta scoring). Fixed
+    seed and sorted affected-edge lists: byte-deterministic."""
+    rng = random.Random(seed)
+    n = len(order)
+    order = list(order)
+    pos = [0] * n
+    for i, a in enumerate(order):
+        pos[a] = i
+    ecost = [abs(pos[a] - pos[b]) ** power for a, b in edge_idx]
+    cur = sum(ecost)
+    best, bestc = list(order), cur
+    t0 = 8.0 if power < 2 else 60.0
+    for it in range(iters):
+        temp = t0 * (0.99997 ** it) + 0.05
+        if rng.random() < 0.55:
+            i, j = rng.randrange(n), rng.randrange(n)
+            if i == j:
+                continue
+            a, b = order[i], order[j]
+            aff = sorted(set(incident[a]) | set(incident[b]))
+            old = sum(ecost[e] for e in aff)
+            pos[a], pos[b] = j, i
+            new = sum(abs(pos[edge_idx[e][0]]
+                          - pos[edge_idx[e][1]]) ** power
+                      for e in aff)
+            delta = new - old
+            if delta <= 0 or rng.random() < math.exp(-delta / temp):
+                order[i], order[j] = b, a
+                cur += delta
+                for e in aff:
+                    ecost[e] = abs(pos[edge_idx[e][0]]
+                                   - pos[edge_idx[e][1]]) ** power
+                if cur < bestc:
+                    bestc, best = cur, list(order)
+            else:
+                pos[a], pos[b] = i, j
+        else:
+            i, j = rng.randrange(n), rng.randrange(n)
+            if i == j:
+                continue
+            lo, hi = min(i, j), max(i, j)
+            aff_set = set()
+            for a in order[lo:hi + 1]:
+                aff_set.update(incident[a])
+            aff = sorted(aff_set)
+            old = sum(ecost[e] for e in aff)
+            neworder = order[:]
+            a = neworder.pop(i)
+            neworder.insert(j, a)
+            for p in range(lo, hi + 1):
+                pos[neworder[p]] = p
+            new = sum(abs(pos[edge_idx[e][0]]
+                          - pos[edge_idx[e][1]]) ** power
+                      for e in aff)
+            delta = new - old
+            if delta <= 0 or rng.random() < math.exp(-delta / temp):
+                order = neworder
+                cur += delta
+                for e in aff:
+                    ecost[e] = abs(pos[edge_idx[e][0]]
+                                   - pos[edge_idx[e][1]]) ** power
+                if cur < bestc:
+                    bestc, best = cur, list(order)
+            else:
+                for p in range(lo, hi + 1):
+                    pos[order[p]] = p
+    return best
+
+
+def _serpentine_orderings(model, kinds):
+    """Two candidate node orderings (span**1.5 and span**2
+    anneals from the best spectral start)."""
+    nodes = sorted(kinds)
+    idx = {nid: i for i, nid in enumerate(nodes)}
+    n = len(nodes)
+    edges = model_edges(model, narrow=False)
+    edge_idx = [(idx[f], idx[t]) for f, t, _l, _d in edges]
+    incident = [[] for _ in range(n)]
+    for ei, (a, b) in enumerate(edge_idx):
+        incident[a].append(ei)
+        incident[b].append(ei)
+    lap = [[0.0] * n for _ in range(n)]
+    deg = [0] * n
+    for a, b in edge_idx:
+        lap[a][b] -= 1
+        lap[b][a] -= 1
+        deg[a] += 1
+        deg[b] += 1
+    for i in range(n):
+        lap[i][i] = deg[i]
+    eig = _jacobi_eigen(lap)
+    starts = []
+    for k in range(1, min(7, n)):
+        vec = eig[k][1]
+        starts.append(sorted(range(n),
+                             key=lambda i: (vec[i], nodes[i])))
+        starts.append(sorted(range(n),
+                             key=lambda i: (-vec[i], nodes[i])))
+
+    def _cost(order):
+        pos = [0] * n
+        for i, a in enumerate(order):
+            pos[a] = i
+        return sum(abs(pos[a] - pos[b]) ** 1.5
+                   for a, b in edge_idx)
+
+    starts.sort(key=_cost)
+    iters = 300000 if n <= 130 else 150000
+    out = []
+    for power, seed in ((1.5, 3000), (2.0, 4000)):
+        best = _anneal_order(starts[0], edge_idx, incident,
+                             power, seed, iters)
+        out.append([nodes[i] for i in best])
+    return out
+
+
+def _route_edge_expanded(p0, p1, pos, incident, inflated, w, h,
+                         bound=1800, safety=1.5):
+    """Expanded deterministic control-point search: dense (s, off)
+    grid, absolute channel/rail candidates beside label boxes and
+    at band-gap heights, then multi-seed hill climbing. Score is
+    (crossing pairs, crossing segments, preference) against boxes
+    inflated by an extra `safety` units, so 2-decimal rounding of
+    the shipped control cannot flip a grazing curve into a
+    crossing. Preference penalises control points (and curve
+    midpoints) outside the stage, so among clean routes the most
+    contained wins. `bound` caps how far outside the stage a
+    control point may lie."""
+    foreign = sorted(
+        (nid, (b[0] - safety, b[1] - safety,
+               b[2] + safety, b[3] + safety))
+        for nid, b in inflated.items() if nid not in incident)
+    dx, dy = p1[0] - p0[0], p1[1] - p0[1]
+    chord = math.hypot(dx, dy) or 1.0
+    px, py = -dy / chord, dx / chord
+    mx, my = (p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2
+
+    def pref(c):
+        ox = max(0.0, -c[0], c[0] - w)
+        oy = max(0.0, -c[1], c[1] - h)
+        mmx = (p0[0] + 2 * c[0] + p1[0]) / 4
+        mmy = (p0[1] + 2 * c[1] + p1[1]) / 4
+        mox = max(0.0, -mmx, mmx - w)
+        moy = max(0.0, -mmy, mmy - h)
+        return ((ox + oy) * 2.0 + (mox + moy) * 6.0
+                + 0.02 * math.hypot(c[0] - mx, c[1] - my))
+
+    cands = set()
+
+    def add(c):
+        if -bound <= c[0] <= w + bound \
+                and -bound <= c[1] <= h + bound:
+            cands.add((round(c[0], 2), round(c[1], 2)))
+
+    add(route_edge(p0, p1, pos, incident, inflated))
+    offs = [0, 10, -10, 20, -20, 35, -35, 55, -55, 85, -85,
+            130, -130, 200, -200, 300, -300, 450, -450, 650,
+            -650, 950, -950, 1400, -1400, 2000, -2000, 2800,
+            -2800, 4000, -4000, 5600, -5600, 8000, -8000,
+            11000, -11000]
+    for si in range(25):
+        s = 0.02 + 0.04 * si
+        for off in offs:
+            add((p0[0] + s * dx + off * px,
+                 p0[1] + s * dy + off * py))
+    gxs = {-12000, -9000, -6000, -4000, -2500, -1800, -1200,
+           -800, -500, -300, -180, -100, -50, -20, 8, 20,
+           w - 20, w - 8, w + 20, w + 50, w + 100, w + 180,
+           w + 300, w + 500, w + 800, w + 1200, w + 1800,
+           w + 2500, w + 4000, w + 6000, w + 9000, w + 12000}
+    for _nid, b in foreign:
+        if b[3] < min(p0[1], p1[1]) - 250 \
+                or b[1] > max(p0[1], p1[1]) + 250:
+            continue
+        for gx in (b[0] - 8, b[2] + 8, b[0] - 18, b[2] + 18,
+                   b[0] - 32, b[2] + 32):
+            if -700 <= gx <= w + 700:
+                gxs.add(round(gx, 1))
+    gys = {p0[1], p1[1], my, (p0[1] + my) / 2, (p1[1] + my) / 2,
+           p0[1] + dy * 0.25, p0[1] + dy * 0.75}
+    bands = sorted({(round(b[1], 1), round(b[3], 1))
+                    for _nid, b in foreign})
+    gaps = []
+    for i in range(len(bands) - 1):
+        gy = (bands[i][1] + bands[i + 1][0]) / 2
+        if min(p0[1], p1[1]) - 100 <= gy \
+                <= max(p0[1], p1[1]) + 100:
+            gaps.append(gy)
+    gaps.sort(key=lambda gy: (abs(gy - my), gy))
+    gys.update(gaps[:8])
+    for gx in gxs:
+        for gy in gys:
+            add((gx, gy))
+    for gy in (-12000, -9000, -6000, -4000, -2500, -1800, -1200,
+               -800, -500, -300, -150, -60, h + 60, h + 150,
+               h + 300, h + 500, h + 800, h + 1200, h + 1800,
+               h + 2500, h + 4000, h + 6000, h + 9000, h + 12000):
+        for gx in (p0[0], p1[0], mx):
+            add((gx, gy))
+    # Candidates in preference order: once a clean (0, 0) route is
+    # found, no later candidate can beat it. The list is capped
+    # by stratified sampling (nearest 450, an even stride through
+    # the rest, farthest 60) so long classic-layout edges, which
+    # stay unclean through most candidates, cannot make the
+    # fallback repair run for many minutes per bound tier.
+    ordered = sorted(cands, key=lambda c: (pref(c), c))
+    cap = 900 if bound <= 3000 else 1800
+    if len(ordered) > cap:
+        n_head, n_tail = cap // 2, cap // 10
+        head, tail = ordered[:n_head], ordered[-n_tail:]
+        mid = ordered[n_head:-n_tail]
+        stride = max(1, len(mid) // (cap - n_head - n_tail))
+        ordered = head + mid[::stride] + tail
+    best = None
+    seeds = []
+    for c in ordered:
+        if best is not None and best[0] == 0 and best[1] == 0 \
+                and pref(c) >= best[2]:
+            break
+        pairs, segs = curve_crossings(
+            p0, c, p1, foreign,
+            limit=best[0] if best else None,
+            seg_limit=best[1] if best else None)
+        cand = (pairs, segs, pref(c), c)
+        if best is None or cand[:3] < best[:3]:
+            best = cand
+        if pairs <= best[0]:
+            seeds.append(cand)
+    seed_list = [best]
+    for cand in sorted(seeds, key=lambda x: x[:3]):
+        if all(math.hypot(cand[3][0] - s[3][0],
+                          cand[3][1] - s[3][1]) > 250
+               for s in seed_list):
+            seed_list.append(cand)
+        if len(seed_list) >= 4:
+            break
+    for seed in seed_list:
+        cur = seed
+        for step in (48, 24, 12, 6, 3, 1.5):
+            improved = True
+            rounds = 0
+            while improved and rounds < 40:
+                improved = False
+                rounds += 1
+                bc = cur[3]
+                for ddx, ddy in (
+                        (step, 0), (-step, 0), (0, step),
+                        (0, -step), (step, step), (step, -step),
+                        (-step, step), (-step, -step),
+                        (step, step / 2), (step, -step / 2),
+                        (-step, step / 2), (-step, -step / 2),
+                        (step / 2, step), (step / 2, -step),
+                        (-step / 2, step), (-step / 2, -step)):
+                    c = (round(bc[0] + ddx, 2),
+                         round(bc[1] + ddy, 2))
+                    if not (-bound <= c[0] <= w + bound
+                            and -bound <= c[1] <= h + bound):
+                        continue
+                    if cur[0] == 0 and cur[1] == 0 \
+                            and pref(c) >= cur[2]:
+                        continue
+                    pairs, segs = curve_crossings(
+                        p0, c, p1, foreign, limit=cur[0],
+                        seg_limit=cur[1])
+                    cand = (pairs, segs, pref(c), c)
+                    if cand[:3] < cur[:3]:
+                        cur = cand
+                        improved = True
+                        break
+        if cur[:3] < best[:3]:
+            best = cur
+    return best[3]
+
+
+def _layout_score(layout, labels):
+    """(hard, max control excursion, curve midpoints outside,
+    controls outside, soft crossings, height): lower is better.
+    Hard cleanliness dominates; containment breaks ties."""
+    rep = verify_geometry(layout, labels)
+    w, h = layout["w"], layout["h"]
+    nodes = layout["nodes"]
+    mid_out = ctrl_out = 0
+    max_out = 0.0
+    for e in layout["edges"]:
+        p0 = nodes[e["from"]]
+        p1 = nodes[e["to"]]
+        mmx = (p0["x"] + 2 * e["cx"] + p1["x"]) / 4
+        mmy = (p0["y"] + 2 * e["cy"] + p1["y"]) / 4
+        if not (0 <= mmx <= w and 0 <= mmy <= h):
+            mid_out += 1
+        if not (0 <= e["cx"] <= w and 0 <= e["cy"] <= h):
+            ctrl_out += 1
+        max_out = max(max_out, -e["cx"], e["cx"] - w,
+                      -e["cy"], e["cy"] - h)
+    return (rep["hard"], round(max_out, 1), mid_out, ctrl_out,
+            rep["soft"]["curve_vs_edge_label"]
+            + rep["soft"]["curve_vs_core"], h)
+
+
+def _expanded_layout(pos, kinds, edges, labels, which, w, h,
+                     bound):
+    """Route every edge with the expanded search at `bound`,
+    place edge labels on those curves, emit."""
+    m = METRICS[which]
+    boxes = {nid: combined_box(nid, xy[0], xy[1], kinds[nid],
+                               labels, m)
+             for nid, xy in pos.items()}
+    inflated = {nid: inflate(b) for nid, b in boxes.items()}
+    routed = {}
+    for (frm, to, _label, dep_id) in edges:
+        routed[(frm, to, dep_id)] = _route_edge_expanded(
+            pos[frm], pos[to], pos, {frm, to}, inflated, w, h,
+            bound=bound)
+    placed = place_edge_labels(edges, pos, kinds, labels, m, w, h,
+                               routed=routed)
+    return _emit(pos, kinds, edges, placed, w, h, which)
+
+
+def _serpentine_layouts(model, labels, kinds):
+    """Best serpentine layout per breakpoint over the candidate
+    orderings, escalating the routing bound only while f > 0."""
+    orderings = _serpentine_orderings(model, kinds)
+    specs = {
+        "desktop": (D_MAX_W, [195, 575, 955], 160, 0),
+        "narrow": (N_W, [175, 385], 190, 95),
+    }
+    out = {}
+    for which in ("desktop", "narrow"):
+        w, cols, pitch, stagger = specs[which]
+        m = METRICS[which]
+        edges = model_edges(model, narrow=(which == "narrow"))
+        best = None
+        for order in orderings:
+            pos = {}
+            for i, nid in enumerate(order):
+                r, c = divmod(i, len(cols))
+                if r % 2 == 1:
+                    c = len(cols) - 1 - c
+                pos[nid] = (cols[c],
+                            90 + r * pitch
+                            + (stagger if c == 1 else 0))
+            rows = (len(order) + len(cols) - 1) // len(cols)
+            h = 90 + (rows - 1) * pitch + stagger + 110
+            # Keep every label box inside the stage horizontally.
+            for nid in list(pos):
+                x, y = pos[nid]
+                b = combined_box(nid, x, y, kinds[nid], labels, m)
+                if b[0] < 2:
+                    x += 2 - b[0]
+                elif b[2] > w - 2:
+                    x -= b[2] - (w - 2)
+                pos[nid] = (x, y)
+            pos = _resolve_collisions(pos, kinds, labels, m, w, h)
+            # Collision nudges may push a label past the bottom;
+            # grow the stage (height is free) rather than clip.
+            h = max(h, max(
+                combined_box(nid, xy[0], xy[1], kinds[nid],
+                             labels, m)[3]
+                for nid, xy in pos.items()) + 30)
+            for bound in (1800, 3000):
+                lay = _expanded_layout(pos, kinds, edges, labels,
+                                       which, w, h, bound)
+                score = _layout_score(lay, labels)
+                if best is None or score < best[0]:
+                    best = (score, lay)
+                if score[0] == 0:
+                    break
+        out[which] = best[1]
+    return out
+
+
+def _expanded_repair(layout, which, model, labels, kinds):
+    """Re-route an existing layout's positions with the expanded
+    search; keep the best-scoring result (never worse than the
+    input). One wide bound tier: the router's preference already
+    penalises excursion, so a single bound=12000 pass finds
+    near-most-contained clean routes without re-routing every
+    edge at each escalating tier (measured minutes per tier on
+    the classic long-edge layout)."""
+    pos = {nid: (nd["x"], nd["y"])
+           for nid, nd in layout["nodes"].items()}
+    edges = model_edges(model, narrow=(which == "narrow"))
+    best = (_layout_score(layout, labels), layout)
+    if best[0][0] == 0:
+        return layout
+    lay = _expanded_layout(pos, kinds, edges, labels, which,
+                           layout["w"], layout["h"], 12000)
+    if _layout_score(lay, labels) < best[0]:
+        best = (_layout_score(lay, labels), lay)
+    return best[1]
+
+
+def _compute_layout_classic(model, labels=None, repair=True):
     """Return {"desktop": {...}, "narrow": {...}} per the WS-D
     contract. Desktop grows deterministically until verify passes
     or the growth cap is hit (best result kept).
@@ -2286,6 +2766,39 @@ def compute_layout(model, labels=None, repair=True):
     return {"desktop": desktop, "narrow": narrow}
 
 
+def compute_layout(model, labels=None, repair=True):
+    """Return {"desktop": ..., "narrow": ...} per the WS-D
+    contract. At scale (>= 40 nodes) with repair enabled the
+    serpentine candidate runs first and ships when it verifies
+    hard == 0 on both breakpoints; otherwise the classic
+    field-column pipeline runs and its result is re-routed with
+    the expanded search, keeping whichever candidate scores
+    best. repair=False is the classic pipeline only (synthetic
+    benchmarks assert a-e and report f)."""
+    resolved = resolve_labels(model, labels)
+    kinds = node_kinds(model)
+    serp = None
+    if repair and len(kinds) >= 40:
+        serp = _serpentine_layouts(model, resolved, kinds)
+        if all(verify_geometry(serp[k], resolved)["hard"] == 0
+               for k in ("desktop", "narrow")):
+            return serp
+    classic = _compute_layout_classic(model, labels,
+                                      repair=repair)
+    if not repair:
+        return classic
+    out = {}
+    for which in ("desktop", "narrow"):
+        cand = _expanded_repair(classic[which], which, model,
+                                resolved, kinds)
+        if serp is not None and _layout_score(
+                serp[which], resolved) < _layout_score(
+                cand, resolved):
+            cand = serp[which]
+        out[which] = cand
+    return out
+
+
 def compute_layout_cached(model, cache_path=None):
     """compute_layout with a model-SHA-keyed disk cache
     (Cycle 23: full layout search at 34 theorems takes
@@ -2328,12 +2841,13 @@ def compute_layout_cached(model, cache_path=None):
                     encoding="utf-8"))
             if _cache.get("model_sha256") == _sha:
                 _lay = _cache["layout"]
-                def _ae_clean(_rep):
-                    return (_rep["hard"]
-                            - _rep["counts"]["f_curve_crossings"]
-                            == 0)
-                if all(_ae_clean(verify_geometry(_lay[k], labels))
-                       for k in ("desktop", "narrow")):
+                # v45: acceptance is hard == 0 on both
+                # breakpoints, f included (the docstring above
+                # always promised this; the code previously
+                # accepted a-e-clean caches with f > 0, which
+                # is how f=107/315 shipped in the cache).
+                if all(verify_geometry(_lay[k], labels)["hard"]
+                       == 0 for k in ("desktop", "narrow")):
                     return _lay
         except (ValueError, KeyError, OSError):
             pass

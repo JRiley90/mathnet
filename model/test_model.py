@@ -983,9 +983,10 @@ check("T15 challenge_log schema on every theorem (L6)",
 # script's SHA-256 is pinned here as a constant (T12e style), not
 # merely cross-checked between two editable files.
 _L5_NA_ALLOWLIST = {"MN-THM-000013", "MN-THM-000032",
-                    "MN-THM-000034", "MN-THM-000051"}
+                    "MN-THM-000034", "MN-THM-000051",
+                    "MN-THM-000095"}
 _COMP_SCRIPT_SHA256_PIN = (
-    "1bb4a50fecf69f8191564d4c491281584f216b7ac08092f9449293189b70e2a8")
+    "2d9ad38458312a266132908b76d1cc09adc2375fa674509fb8585aea805d25ef")
 _t16_bad = []
 try:
     _comp_path = _repo_root / "model" / "comp-checks-run.json"
@@ -1020,7 +1021,8 @@ try:
                 _t16_bad.append(
                     f"{_t['id']}: not_applicable outside the "
                     "allowlist {MN-THM-000013, MN-THM-000032, "
-                    "MN-THM-000034, MN-THM-000051} "
+                    "MN-THM-000034, MN-THM-000051, "
+                    "MN-THM-000095} "
                     "(Q2 guard)")
             if not (_cc.get("note") or "").strip():
                 _t16_bad.append(f"{_t['id']}: N/A with no note")

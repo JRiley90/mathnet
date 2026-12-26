@@ -186,14 +186,8 @@ if (typeof module !== "undefined" && module.exports) {
         : _mq.addListener && _mq.addListener(_rm);
     }
     /* Theme: prefs mirror wins when set. */
-    var themeNow = (p.themeExplicit && p.theme) ? p.theme : "light";
+    var themeNow = "light"; /* Sealed Archive permanent bone shell */
     document.documentElement.setAttribute("data-theme", themeNow);
-    if (p.themeExplicit && p.theme) {
-      try { window.localStorage.setItem("mathnet-theme-v31", p.theme); }
-      catch (e) { /* storage unavailable */ }
-    }
-    var tb = document.getElementById("theme-toggle");
-    if (tb) tb.textContent = themeNow === "light" ? "Dark mode" : "Light mode";
     /* Atmosphere: stored choice wins. */
     var atmo = p.atmosphereSet ? p.atmosphere : false;
     var atmoBox = document.getElementById("toggle-atmosphere");
