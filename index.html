@@ -461,7 +461,7 @@ function initMap(data){
  /* ---- canvas, camera ---- */
  var wrap=$("#mapWrap"),canvas=$("#mapCanvas"),ctx=canvas.getContext("2d");
  var mini=$("#minimap"),mctx=mini.getContext("2d");
- var W=300,H=300,s0=100,anim=null,raf=null,lastDrawnLabels=[];
+ var W=300,H=300,s0=100,anim=null,raf=null,lastDrawnLabels=[],chipZone=null,chipZoneKey="";
  var cam=mapState.cam;
  function resize(){W=wrap.clientWidth;H=wrap.clientHeight;
   s0=Math.min(W/(BW*1.06),H/(BH*1.06));
@@ -549,10 +549,11 @@ function initMap(data){
  function textW(text,font){var key=font+"|"+text;
   if(widthCache[key]==null){ctx.font=font;widthCache[key]=ctx.measureText(text).width}
   return widthCache[key]}
- function placeLabels(cands,cap,reserved){var placed=[],out=[];
-  cands.sort(function(a,b){return b.pri-a.pri});
+ function placeLabels(cands,cap,reserved,order){var placed=[],out=[];
+  var list=order?order.map(function(i){return cands[i]})
+                 :cands.slice().sort(function(a,b){return b.pri-a.pri});
   var maxW=W<480?148:196;
-  for(var n=0;n<cands.length&&out.length<cap;n++){var c=cands[n];
+  for(var n=0;n<list.length&&out.length<cap;n++){var c=list[n];
    var font=(c.bold?"700 ":"600 ")+(c.size||12)+"px system-ui";
    var text=c.text;
    while(text.length>6&&textW(text,font)>maxW)text=text.slice(0,-2).trim()+"…";
@@ -573,7 +574,7 @@ function initMap(data){
       return rect.x<q.x+q.w&&rect.x+rect.w>q.x&&rect.y<q.y+q.h&&rect.y+rect.h>q.y});
      if(clash)continue;
      placed.push(rect);
-     out.push({text:text,sub:useSub,font:font,x:anchors[a][0],y:anchors[a][1],rect:rect,pri:c.pri});
+     out.push({text:text,sub:useSub,font:font,x:anchors[a][0],y:anchors[a][1],rect:rect,pri:c.pri,cx:c.x,cy:c.y});
      done=true;break}
     if(!c.sub)break}}
   return out}
@@ -585,6 +586,46 @@ function initMap(data){
    if(l.sub){ctx.font="700 12px system-ui";ctx.fillStyle=p.copper;
     ctx.strokeText(l.sub,l.x,l.y+9);ctx.fillText(l.sub,l.x,l.y+9)}});
   lastDrawnLabels=labels}
+ /* Territory labels: all ten domains must keep their count line. Greedy
+    priority order can squeeze the last territory (Applied & dynamical at
+    phone width) into dropping its sub-line, so when greedy is imperfect —
+    or shoves a label far from its territory — retry deterministic
+    orderings of the same anchors and keep the placement with the most
+    count lines, then the least total displacement. Cached per camera. */
+ var territoryCache={key:"",labels:null};
+ function territoryLabels(dc,reserved){
+  var key=[W,H,Math.round(cam.x*4000),Math.round(cam.y*4000),Math.round(cam.k*400),
+   reserved.map(function(r){return Math.round(r.x)+","+Math.round(r.y)+","+
+    Math.round(r.w)+","+Math.round(r.h)}).join(";")].join("|");
+  if(territoryCache.key===key)return territoryCache.labels;
+  function score(ls){var subs=0,disp=0,maxDisp=0;
+   ls.forEach(function(l){if(l.sub)subs++;
+    var dd=Math.hypot(l.x-l.cx,l.y-l.cy);disp+=dd;maxDisp=Math.max(maxDisp,dd)});
+   return{subs:subs,n:ls.length,disp:disp,maxDisp:maxDisp}}
+  var labels=placeLabels(dc,10,reserved),best=labels,bestScore=score(labels);
+  if(bestScore.subs<dc.length||bestScore.n<dc.length||bestScore.maxDisp>88){
+   var perfectAt=-1;
+   for(var a=1;a<=96;a++){
+    var order=dc.map(function(c,i){return i}).sort(function(i,j){
+     var hi=Math.abs(Math.sin((i+1)*(a+7)*12.9898)*43758.5453)%1;
+     var hj=Math.abs(Math.sin((j+1)*(a+7)*12.9898)*43758.5453)%1;
+     return hi-hj});
+    var ls=placeLabels(dc,10,reserved,order),sc=score(ls);
+    if(sc.subs>bestScore.subs||(sc.subs===bestScore.subs&&
+       (sc.n>bestScore.n||(sc.n===bestScore.n&&sc.disp<bestScore.disp-1)))){
+     best=ls;bestScore=sc}
+    if(bestScore.subs===dc.length&&bestScore.n===dc.length){
+     if(perfectAt<0)perfectAt=a;else if(a-perfectAt>=16)break}}
+   labels=best}
+  territoryCache={key:key,labels:labels};return labels}
+ /* The related-links chip floats over the canvas; reserve its exact zone
+    (measured, padded) so no canvas label is ever placed underneath it. */
+ function refreshChipZone(){var chip=$("#relatedChip");
+  if(!chip||chip.hidden){chipZone=null;chipZoneKey="";return}
+  var key=W+"x"+H+"|"+chip.textContent;
+  if(key===chipZoneKey)return;chipZoneKey=key;
+  var wr=wrap.getBoundingClientRect(),cr=chip.getBoundingClientRect();
+  chipZone={x:cr.left-wr.left-4,y:cr.top-wr.top-4,w:cr.width+8,h:cr.height+8}}
  function arrowHead(x,y,ang,size,color){ctx.beginPath();
   ctx.moveTo(x,y);ctx.lineTo(x-Math.cos(ang-0.42)*size,y-Math.sin(ang-0.42)*size);
   ctx.lineTo(x-Math.cos(ang+0.42)*size,y-Math.sin(ang+0.42)*size);ctx.closePath();
@@ -714,6 +755,7 @@ function initMap(data){
     labelCands.push({x:pt.x,y:pt.y,r:r+3,text:shortName(i),pri:pri,bold:isF||!!landmarks[i]})})}
   /* labels per tier, hard caps */
   var reserved=[{x:0,y:0,w:Math.min(W-70,330),h:108},{x:W-64,y:0,w:64,h:236}];
+  refreshChipZone();if(chipZone)reserved.push(chipZone);
   var cb=coveredBottom();if(cb>0)reserved.push({x:0,y:H-cb,w:W,h:cb});
   if(tier===2)reserved.push({x:W-120,y:H-104,w:120,h:104});
   reserved.push({x:0,y:H-92,w:Math.min(W*0.78,330),h:92});
@@ -722,9 +764,11 @@ function initMap(data){
      var ox=d.cx-BCX,oy=d.cy-BCY,ol=Math.hypot(ox,oy)||1;
      return{x:sx(d.cx),y:sy(d.cy),r:10,text:d.name,sub:d.count+" theorems",
       pts:[[sx(d.cx+ox/ol*0.045),sy(d.cy+oy/ol*0.045)],[sx(d.cx),sy(d.cy)],
-           [sx(d.cx-ox/ol*0.07),sy(d.cy-oy/ol*0.07)],[sx(d.cx-oy/ol*0.07),sy(d.cy+ox/ol*0.07)]],
+           [sx(d.cx-ox/ol*0.07),sy(d.cy-oy/ol*0.07)],[sx(d.cx-oy/ol*0.07),sy(d.cy+ox/ol*0.07)],
+           [sx(d.cx+oy/ol*0.07),sy(d.cy-ox/ol*0.07)],[sx(d.cx+ox/ol*0.1),sy(d.cy+oy/ol*0.1)],
+           [sx(d.cx-ox/ol*0.12),sy(d.cy-oy/ol*0.12)]],
       pri:1000-d.count*0+ (10-di),bold:true,size:13}});
-   drawLabels(placeLabels(dc,10,reserved),p)}
+   drawLabels(territoryLabels(dc,reserved),p)}
   else if(tier===1){var cd=currentDomain();
    var cc=visClusters.map(function(v){
      return{x:v.x,y:v.y,r:v.r,text:shortName(v.c.landmark),sub:v.c.count+" · "+domains[v.c.dom],
@@ -750,7 +794,9 @@ function initMap(data){
  window.__mapDraw=function(){spriteCache={};draw()};
  window.__MATHNET_MAP__={state:function(){return{tier:mapState.tier,k:cam.k,focus:mapState.focus,
    related:mapState.related,labels:lastDrawnLabels.map(function(l){return l.rect}),
-   labelTexts:lastDrawnLabels.map(function(l){return l.text}),W:W,H:H,
+   labelTexts:lastDrawnLabels.map(function(l){return l.text}),
+   labelSubs:lastDrawnLabels.map(function(l){return l.sub||null}),
+   chipZone:chipZone,W:W,H:H,
    cam:{x:cam.x,y:cam.y}}},
   fly:function(x,y,k){flyTo(x,y,k,0)},focusId:function(id){setFocus(byId[id],true)}};
  /* ---- chrome: breadcrumb, related chip, plate ---- */
@@ -784,18 +830,31 @@ function initMap(data){
    return '<button data-focus="'+i+'">'+esc(shortName(i))+"</button>"}).join("")+"</div>"}
  function conceptChips(list){if(!list.length)return"";
   return '<div class="rel-list">'+list.map(function(i){
-   return "<span>"+esc(nodes[i][1])+" · definition</span>"}).join("")+"</div>"}
+   return "<span>"+esc(nodes[i][1])+" · definition / concept</span>"}).join("")+"</div>"}
  function renderSheet(){var f=mapState.focus;if(f<0){sheet.hidden=true;return}
   var n=nodes[f],pos=est.indexOf(f);
-  var bo=builtOn[f],pw=powers[f],gn=generalises[f],gb=generalisedBy[f],
-      ud=usesDef[f],rl=estOnly(related[f]);
+  /* Dependency edges are stored [theorem, prerequisite]: Built on lists the
+     prerequisite theorems, Powers lists the theorems built on this one.
+     Counts and lists are taken from the same Established-only lists, so
+     they always agree. Definition-use edges — and dependency edges whose
+     prerequisite is a concept, not a theorem — are labelled separately
+     below and never counted as prerequisite theorems. */
+  function uniq(list){var seen={},out=[];
+   list.forEach(function(i){if(!seen[i]){seen[i]=1;out.push(i)}});return out}
+  var bo=estOnly(uniq(builtOn[f])),pw=estOnly(uniq(powers[f])),
+      gn=estOnly(uniq(generalises[f])),gb=estOnly(uniq(generalisedBy[f])),
+      defs=uniq(builtOn[f].filter(function(i){return nodes[i][2]!=="Established"})
+                .concat(usesDef[f])),
+      rl=estOnly(uniq(related[f]));
   var knock=0;if(mapState.knockout){var seen={};seen[f]=1;
    (function wk(i,d){if(d>8)return;powers[i].forEach(function(j){
      if(nodes[j][2]==="Established"&&!seen[j]){seen[j]=1;knock++;wk(j,d+1)}})})(f,0)}
   sheetBody.innerHTML=badgeHtml(n[3],n[2])+'<span class="meta mono">'+esc(n[0])+" · Theorem "+(pos+1)+" of 1,920 · "+esc(domains[n[6]])+"</span>"+
    "<h3>"+txt(n[1])+"</h3>"+
-   '<p class="meta">Built on '+bo.length+" recorded prerequisite"+(bo.length===1?"":"s")+" · powers "+pw.length+
-   " · generalises "+gn.length+" · generalised by "+gb.length+" · "+rl.length+" related (not dependencies)</p>"+
+   '<p class="meta">Built on '+bo.length+" recorded prerequisite theorem"+(bo.length===1?"":"s")+" · powers "+pw.length+
+   " · generalises "+gn.length+" · generalised by "+gb.length+
+   (defs.length?" · "+defs.length+(defs.length===1?" definition/concept":" definitions/concepts")+" used":"")+
+   " · "+rl.length+" related (not dependencies)</p>"+
    '<div class="sheet-actions"><a class="chip" href="'+recordHref(n[2],n[0])+'" style="display:inline-flex;align-items:center;text-decoration:none">Open full record →</a>'+
    (n[0]==="MN-THM-000021"?'<a class="chip" href="#/chamber" style="display:inline-flex;align-items:center;text-decoration:none">Proof Chamber →</a>':"")+
    '<button class="chip" id="knockBtn" aria-pressed="'+mapState.knockout+'">'+(mapState.knockout?"Reset knockout":"Knockout test")+"</button>"+
@@ -805,14 +864,16 @@ function initMap(data){
       " disconnects "+knock+" theorem"+(knock===1?"":"s")+" downstream of it (following Powers arrows).")+"</p>":"")+
    '<div class="sheet-sec">Built on — prerequisites</div>'+
    '<p class="meta">Solid arrows point from each of these into this theorem.</p>'+
-   relButtons(bo,"No recorded prerequisite theorems.")+conceptChips(bo.filter(function(i){return nodes[i][2]!=="Established"}))+
+   relButtons(bo,"No recorded prerequisite theorems.")+
    '<div class="sheet-sec">Powers — what it unlocks</div>'+
    '<p class="meta">Solid arrows point from this theorem into each of these.</p>'+
    relButtons(pw,"Nothing recorded is built on this yet.")+
    ((gn.length||gb.length)?'<div class="sheet-sec">Generalises</div>'+
      (gn.length?'<p class="meta">This theorem generalises:</p>'+relButtons(gn,""):"")+
      (gb.length?'<p class="meta">Generalised by:</p>'+relButtons(gb,""):""):"")+
-   (ud.length?'<div class="sheet-sec">Uses definitions</div>'+conceptChips(ud):"")+
+   (defs.length?'<div class="sheet-sec">Definitions &amp; concepts used</div>'+
+     '<p class="meta">'+defs.length+(defs.length===1?" definition/concept":" definitions/concepts")+
+     ' used. Labelled separately — not counted as prerequisite theorems.</p>'+conceptChips(defs):"")+
    '<div class="sheet-sec">Related — not dependencies</div>'+
    (mapState.related
      ?'<p class="meta">Dashed rose lines on the map. Related means neighbouring ideas, never a proof dependency.</p>'+relButtons(rl,"No related theorems recorded.")
