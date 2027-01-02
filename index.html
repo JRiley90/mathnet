@@ -102,7 +102,7 @@ ol.steps li{margin:10px 0}.math{font-family:Georgia,serif}
 table.ledger-t{width:100%;border-collapse:collapse;margin:12px 0}table.ledger-t td,table.ledger-t th{border-bottom:1px solid var(--line);padding:10px 6px;text-align:left;vertical-align:top}
 .az{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.az button{min-width:44px;min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);font-weight:900;color:var(--ink)}
 .az button[aria-pressed="true"]{background:var(--cta);color:var(--cta-ink)}
-.map-head{padding-bottom:0}
+.map-head{padding-bottom:0}body{overflow-anchor:none}
 .mapbar{position:absolute;top:58px;left:10px;z-index:7;width:min(252px,calc(100% - 76px))}
 .mapbar .searchbox input{min-height:44px;background:color-mix(in srgb,var(--surface) 92%,transparent);border-radius:999px}
 .map-results{position:absolute;top:calc(100% + 4px);left:0;right:0;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 14px 34px rgba(17,14,12,.35)}
@@ -152,7 +152,41 @@ table.ledger-t{width:100%;border-collapse:collapse;margin:12px 0}table.ledger-t 
 .sheet-sec{font-family:Georgia,serif;font-size:1.02rem;margin:16px 0 2px;color:var(--gold)}
 @media(min-width:700px){.mapwrap{margin:0;border:1.5px solid var(--line);border-radius:18px;height:min(78dvh,840px)}.map-sheet{left:auto;width:min(460px,calc(100vw - 24px));right:12px}.map-tour{left:auto;right:12px;width:min(520px,calc(100vw - 24px))}}
 @media(min-width:1024px){.map-tour{bottom:12px}.map-sheet{bottom:78px}.map-sheet.full{height:calc(100dvh - 230px)}}
-@media(max-width:699px){.mapwrap{height:min(72dvh,calc(100dvh - 352px));min-height:400px}}
+@media(max-width:699px){
+ .map-head p{font-size:.92rem}
+ .mapwrap{height:min(60dvh,calc(100dvh - 292px));min-height:300px;max-height:560px}
+ .map-crumb{top:8px;left:8px;right:58px;max-width:none;flex-wrap:nowrap;overflow:hidden}
+ .map-crumb button{min-height:38px;padding:5px 9px;font-size:.76rem;overflow:hidden;text-overflow:ellipsis}
+ .map-crumb button:nth-child(3){flex:1 1 auto;min-width:0}
+ .mapbar{top:52px;left:8px;width:calc(100% - 66px)}
+ .mapbar .searchbox input{min-height:46px;font-size:1rem;background:var(--surface)}
+ .map-tools{top:8px;right:8px;gap:6px}
+ .map-tools button{width:42px;height:42px}
+ .map-related{top:106px;left:8px;min-height:36px;padding:5px 11px;font-size:.74rem;border-radius:999px;max-width:230px;background:var(--surface)}
+ .map-plate{left:8px;bottom:8px;max-width:64%;font-size:.66rem;padding:5px 8px;background:var(--surface)}
+ #minimap{width:84px;height:70px;right:8px;bottom:8px}
+ .map-legend{position:fixed;left:8px;right:8px;top:auto;bottom:calc(var(--dock-h) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 6px);width:auto;max-height:min(44dvh,380px);z-index:72;background:var(--surface);overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+ .map-legend p{font-size:.84rem;margin:6px 0;padding-right:40px}.map-legend h3{padding-right:48px}
+ .map-tour{left:8px;right:8px;padding:4px;bottom:calc(var(--dock-h) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 6px)}
+ .map-tour button{min-height:44px;min-width:74px;padding:7px 10px}
+ .map-tour .pos{font-size:.76rem}
+ .map-sheet{left:8px;right:8px;bottom:calc(var(--dock-h) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 62px)}
+ .map-sheet.peek{height:138px}
+ .map-sheet.half{height:min(44dvh,440px)}
+ .map-sheet.full{height:calc(100dvh - var(--dock-h) - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) - 150px);min-height:260px}
+ .sheet-close{top:36px}
+ .toast{bottom:calc(var(--dock-h) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 66px);max-width:calc(100vw - 32px);text-align:center;font-size:.86rem;padding:10px 16px}
+}
+@media(max-width:699px) and (max-height:700px){
+ .map-head{padding-top:8px}
+ .map-head h2{font-size:1.35rem;display:inline}
+ .map-head p{display:inline;font-size:.82rem;margin-left:8px}
+ .mapwrap{height:calc(100dvh - 196px);min-height:300px}
+ .map-plate,#minimap{display:none}
+ .map-sheet.peek{height:118px}
+ .map-legend{max-height:min(52dvh,340px)}
+}
+.map-sheet.notour{bottom:calc(var(--dock-h) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 6px)}
 @media(max-width:360px){.map-tour button{min-width:74px;padding:8px 8px}.map-plate{max-width:54%}}
 @media(prefers-reduced-motion:reduce){.map-sheet{transition:none}}
 .modal{position:fixed;inset:0;z-index:80;background:#110E0C;display:none;flex-direction:column;padding:max(env(safe-area-inset-top,0px),12px) 16px calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 16px)}
@@ -381,27 +415,27 @@ function renderArchive(){var box=$("#results");if(!box)return;var entries=(windo
    excluded from the Established stars and count. */
 var mapState={centre:"MN-THM-000001",focus:-1,related:false,knockout:false,
  cam:{x:0.02,y:0.02,k:1},tier:0,tour:-1,sheet:"peek",legend:false};
-function mapHtml(){return '<section class="view"><div class="sec-head map-head"><h2>Proof Map</h2><p>1,930 Established stars, ten territories. Zoom: territories → clusters → theorems. Tap a star to focus it.</p></div>'+sheen()+
+function mapHtml(){return '<section class="view"><div class="sec-head map-head"><h2>Proof Map</h2><p>1,930 Established stars. <strong>Tap a territory → tap a cluster → tap a theorem.</strong> Or search by name.</p></div>'+sheen()+
  '<div class="mapwrap" id="mapWrap"><canvas id="mapCanvas" tabindex="0" role="application" aria-label="Interactive proof map. Pinch or use plus and minus buttons to zoom between territory, cluster and theorem views. Tap a star to focus it."></canvas>'+
- '<div class="mapbar"><div class="searchbox" style="flex:1 1 200px;min-width:0"><input id="mapQ" type="search" autocomplete="off" placeholder="Find a theorem…" aria-label="Find an Established theorem on the map"></div><div class="map-results" id="mapResults" hidden></div></div>'+
+ '<div class="mapbar"><div class="searchbox" style="flex:1 1 200px;min-width:0"><input id="mapQ" type="search" autocomplete="off" placeholder="Search theorems…" aria-label="Find an Established theorem on the map"></div><div class="map-results" id="mapResults" hidden></div></div>'+
  '<nav class="map-crumb" id="mapCrumb" aria-label="Map zoom level"></nav>'+
  '<div class="map-tools"><button id="zoomIn" aria-label="Zoom in">+</button><button id="zoomOut" aria-label="Zoom out">−</button><button id="recentre" aria-label="Reset view to whole map">◎</button><button id="legendBtn" aria-label="Map legend" aria-expanded="false">?</button></div>'+
  '<div class="map-plate" id="mapPlate">PLATE · 1,930 Established stars<br>228 local Lean · 3 external · 1,699 Community-certified</div>'+
  '<button class="map-related" id="relatedChip" aria-pressed="false" hidden>Related links (dashed, not dependencies): off</button>'+
  '<canvas id="minimap" width="208" height="176" aria-hidden="true" hidden></canvas>'+
  '<div class="map-legend" id="mapLegend" hidden><button class="sheet-close" id="legendClose" aria-label="Close legend" style="top:8px">✕</button><h3>How to read the Proof Map</h3>'+
- '<p><span class="sw"></span><strong>Solid copper arrow</strong> — logical dependency only. It points prerequisite → theorem: the theorem at the arrowhead is <em>built on</em> the one at the tail, and the tail <em>powers</em> the head. Built-on / Powers always mean logical dependency, never mere historical influence.</p>'+
- '<p><span class="sw gen"></span><strong>Gold arrow with a diamond</strong> — generalises. It points from the more general theorem to the special case it generalises.</p>'+
- '<p><span class="sw rel"></span><strong>Dashed rose line</strong> — related / historical influence only, never logical dependency. Shown solely for a focused star when you switch it on. <strong>Never a dependency.</strong></p>'+
- '<p><span class="sw rib"></span><strong>Wide ribbon</strong> (territory view) — recorded dependencies between two territories, arrow toward the territory whose theorems are built on the other. Width grows with the count.</p>'+
- '<p><strong>Star seals:</strong> double ring with a tick = Locally Lean 4-checked (228). Ring with a diamond = External Lean 4-verified (3). Dotted open ring = Community-certified (1,699): literature-established, recorded with its primary source; MATHNET has not independently reviewed or replayed it and the MATHNET record is not peer-reviewed. Counts never merged.</p>'+
- '<p>Frontier (Riemann Hypothesis, claimed and unrefereed) and the 149 Research Lab records are kept out of these 1,930 stars entirely.</p>'+
- '<p>Every line is a recorded relationship — zooming only changes what is shown, never invents a link.</p></div></div>'+
+ '<p><span class="sw"></span><strong>Solid arrow</strong> — logical dependency: prerequisite → theorem (Built-on / Powers).</p>'+
+ '<p><span class="sw gen"></span><strong>Gold diamond arrow</strong> — generalises: general → special case.</p>'+
+ '<p><span class="sw rel"></span><strong>Dashed line</strong> — related / historical only. <strong>Never a dependency.</strong></p>'+
+ '<p><span class="sw rib"></span><strong>Wide ribbon</strong> — dependencies between territories.</p>'+
+ '<p><strong>Seals:</strong> tick = Locally Lean-checked (228) · diamond = External Lean (3) · dotted = Community-certified (1,699, literature-established, not MATHNET-replayed, record not peer-reviewed).</p>'+
+ '<p>Frontier RH and the 149 Lab records are kept out of these stars.</p>'+
+ '<p>Tap territory → cluster → theorem. Pinch or use + / − to zoom.</p></div></div>'+
  '<div class="map-tour" role="group" aria-label="Guided map tour"><button id="tourPrev">← Previous</button><span class="pos" id="tourPos">Guided tour<small>Tap Next to begin</small></span><button id="tourNext">Next →</button></div>'+
  '<div class="map-sheet peek" id="mapSheet" hidden><button class="sheet-handle" id="sheetHandle" aria-label="Expand or shrink theorem panel">THEOREM</button><button class="sheet-close" id="sheetClose" aria-label="Close theorem panel and clear focus">✕</button><div class="sheet-body" id="sheetBody"></div></div>'+
  '<a class="card frontier-card" id="mapFrontier" href="'+recordHref("Frontier","MN-THM-000032")+'"><span class="badge frontier">Frontier · Claimed · Unrefereed</span><h3>Riemann Hypothesis — kept out of the Established map</h3><p>Frontier is separate: not a node, edge or tour step in the 1,930 Established stars above.</p></a>'+
  footerHtml()+"</section>"}
-function bindMap(){loadChunk("map","map").then(function(data){initMap(data)}).catch(function(){$("#tourPos").innerHTML="Map data could not load.<small>Check connection and reopen Map</small>"})}
+function bindMap(){scrollTo(0,0);requestAnimationFrame(function(){scrollTo(0,0)});setTimeout(function(){if(currentRoute==="map")scrollTo(0,0)},450);loadChunk("map","map").then(function(data){initMap(data);scrollTo(0,0)}).catch(function(){$("#tourPos").innerHTML="Map data could not load.<small>Check connection and reopen Map</small>"})}
 function initMap(data){
  var nodes=data.nodes,edges=data.edges,domains=data.domains;
  var byId={};nodes.forEach(function(n,i){byId[n[0]]=i});
@@ -500,7 +534,8 @@ function initMap(data){
  /* visible rect of canvas not covered by sheet/tour/dock (viewport coords) */
  function coveredBottom(){var r=wrap.getBoundingClientRect(),cover=0;
   [$("#mapSheet"),$(".map-tour")].forEach(function(el){if(!el||el.hidden)return;
-   var er=el.getBoundingClientRect();if(er.top<r.bottom)cover=Math.max(cover,r.bottom-er.top)});
+   var er=el.getBoundingClientRect();if(er.height<4||getComputedStyle(el).display==="none"||getComputedStyle(el).visibility==="hidden")return;
+   if(er.top<r.bottom&&er.bottom>r.top)cover=Math.max(cover,r.bottom-er.top)});
   return Math.max(0,Math.min(H-120,cover))}
  function fitEgo(i){var pts=[i].concat(estOnly(builtOn[i]),estOnly(powers[i]),
     estOnly(generalises[i]),estOnly(generalisedBy[i]));
@@ -508,13 +543,13 @@ function initMap(data){
    var x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
    pts.forEach(function(j){x0=Math.min(x0,nodes[j][4]);x1=Math.max(x1,nodes[j][4]);
     y0=Math.min(y0,nodes[j][5]);y1=Math.max(y1,nodes[j][5])});
-   var availH=H-coveredBottom()-70,availW=W-40;
+   var availH=Math.max(120,H-coveredBottom()-190),availW=W-40;
    var k=Math.min(availW/Math.max(0.12,(x1-x0)*s0),availH/Math.max(0.12,(y1-y0)*s0));
    k=Math.max(2.2,Math.min(9,k));
    var cy=(y0+y1)/2-((coveredBottom()+40)/2)/ (k*s0),cx=(x0+x1)/2;
    var fy=H/2+(nodes[i][5]-cy)*k*s0,fx=W/2+(nodes[i][4]-cx)*k*s0;
    var maxFy=H-coveredBottom()-64;
-   if(fy>maxFy)cy+=(fy-maxFy)/(k*s0);else if(fy<104)cy-=(104-fy)/(k*s0);
+   if(fy>maxFy)cy+=(fy-maxFy)/(k*s0);else if(fy<168)cy-=(168-fy)/(k*s0);
    if(fx>W-56)cx+=(fx-(W-56))/(k*s0);else if(fx<56)cx-=(56-fx)/(k*s0);
    flyTo(cx,cy,k,700)}
  /* ---- pre-rendered node sprites (tier seals), DPR capped at 2 ---- */
@@ -562,7 +597,7 @@ function initMap(data){
    var text=c.text;
    while(text.length>6&&textW(text,font)>maxW)text=text.slice(0,-2).trim()+"…";
    var w=textW(text,font),subW=c.sub?textW(c.sub,"700 12px system-ui"):0;
-   var bw=Math.max(w,subW)+8,bh=c.sub?32:18,r=c.r||6;
+   var bw=Math.max(w,subW)+16,bh=c.sub?36:22,r=c.r||6;
    var dx=(r+5+bw/2)*0.78,dy=(r+5+bh/2)*0.78,anchors=[];
    (c.pts||[[c.x,c.y]]).forEach(function(pt){
     anchors.push([pt[0],pt[1]-r-6-bh/2],[pt[0],pt[1]+r+6+bh/2],
@@ -570,7 +605,7 @@ function initMap(data){
      [pt[0]+dx,pt[1]-dy],[pt[0]-dx,pt[1]-dy],[pt[0]+dx,pt[1]+dy],[pt[0]-dx,pt[1]+dy])});
    var done=false;
    for(var pass=0;pass<2&&!done;pass++){
-    var useSub=pass===0?c.sub:null,useBh=useSub?bh:18;
+    var useSub=pass===0?c.sub:null,useBh=useSub?bh:22;
     for(var a=0;a<anchors.length;a++){
      var rect={x:anchors[a][0]-bw/2,y:anchors[a][1]-useBh/2,w:bw,h:useBh};
      if(rect.x<4||rect.y<4||rect.x+rect.w>W-4||rect.y+rect.h>H-4)continue;
@@ -758,12 +793,13 @@ function initMap(data){
     var pri=isF?1000:inFs?800+deg[i]:landmarks[i]?500+deg[i]:deg[i]*10+(tierOf(i)===0?26:tierOf(i)===1?40:0)-shortName(i).length*0.2;
     labelCands.push({x:pt.x,y:pt.y,r:r+3,text:shortName(i),pri:pri,bold:isF||!!landmarks[i]})})}
   /* labels per tier, hard caps */
-  var reserved=[{x:0,y:0,w:Math.min(W-70,330),h:108},{x:W-64,y:0,w:64,h:236}];
+  var reserved=[{x:0,y:0,w:W,h:104},{x:W-58,y:0,w:58,h:210}];
   refreshChipZone();if(chipZone)reserved.push(chipZone);
   var cb=coveredBottom();if(cb>0)reserved.push({x:0,y:H-cb,w:W,h:cb});
   if(tier===2)reserved.push({x:W-120,y:H-104,w:120,h:104});
-  reserved.push({x:0,y:H-92,w:Math.min(W*0.78,330),h:92});
-  if(fs){drawLabels(placeLabels(labelCands,18,reserved),p)}
+  if(H>380)reserved.push({x:0,y:H-76,w:Math.min(W*0.72,300),h:76});
+  var capL2=(W<480||H<400)?12:18,capL1=(W<480||H<400)?10:14;
+  if(fs){drawLabels(placeLabels(labelCands,capL2,reserved),p)}
   else if(tier===0){var dc=domInfo.map(function(d,di){
      var ox=d.cx-BCX,oy=d.cy-BCY,ol=Math.hypot(ox,oy)||1;
      return{x:sx(d.cx),y:sy(d.cy),r:10,text:d.name,sub:d.count+" theorems",
@@ -778,8 +814,8 @@ function initMap(data){
      return{x:v.x,y:v.y,r:v.r,text:shortName(v.c.landmark),sub:v.c.count+" · "+domains[v.c.dom],
       pri:v.c.count+(v.c.dom===cd?1000:0),bold:false}});
    var bub=visClusters.map(function(v){return{x:v.x-v.r*0.82,y:v.y-v.r*0.82,w:v.r*1.64,h:v.r*1.64}});
-   drawLabels(placeLabels(cc,14,reserved.concat(bub)),p)}
-  else drawLabels(placeLabels(labelCands,18,reserved),p);
+   drawLabels(placeLabels(cc,capL1,reserved.concat(bub)),p)}
+  else drawLabels(placeLabels(labelCands,capL2,reserved),p);
   drawMinimap(p)}
  function drawMinimap(p){if(mapState.tier!==2){mini.hidden=true;return}
   mini.hidden=false;var mw=104,mh=88,dpr=2;
@@ -808,15 +844,16 @@ function initMap(data){
  function currentDomain(){if(mapState.focus>=0)return nodes[mapState.focus][6];
   var best=0,bd=1e18;domInfo.forEach(function(d,di){
    var dd=(d.cx-cam.x)*(d.cx-cam.x)+(d.cy-cam.y)*(d.cy-cam.y);if(dd<bd){bd=dd;best=di}});return best}
- function syncChrome(){var tier=mapState.tier,di=currentDomain();
-  var parts=[["Territory",0],[tier===0&&mapState.focus<0?"10 domains":domains[di],1],["Neighbourhood",2]];
+ function syncChrome(){if(!crumb.isConnected)return;var tier=mapState.tier,di=currentDomain();
+  var shortDom={"Number theory":"Number","Algebra":"Algebra","Analysis":"Analysis","Geometry & topology":"Geometry","Combinatorics":"Combinatorics","Probability & statistics":"Probability","Logic & foundations":"Logic","Physics & quantum":"Physics","Computation & AI":"Computation","Applied & dynamical":"Applied"};
+  var parts=[["Territory",0],[tier===0&&mapState.focus<0?"10 domains":(shortDom[domains[di]]||domains[di]),1],["Theorems",2]];
   crumb.innerHTML=parts.map(function(pt,j){
    return (j?'<span class="sep">›</span>':"")+
     '<button data-tier="'+pt[1]+'" aria-current="'+(tier===pt[1])+'">'+esc(pt[0])+"</button>"}).join("");
   var chip=$("#relatedChip");
   chip.hidden=mapState.focus<0;
   chip.setAttribute("aria-pressed",mapState.related);
-  chip.textContent="Related links (dashed, not dependencies): "+(mapState.related?"on":"off");
+  chip.textContent="Related (not dependencies): "+(mapState.related?"on":"off");
   $("#mapPlate").innerHTML=tier===0
    ?"PLATE · 1,930 Established stars · 10 territories<br>228 local Lean · 3 external · 1,699 Community-certified"
    :tier===1?"PLATE · "+esc(domains[di])+" · "+domInfo[di].count+" theorems<br>Tap a cluster bubble to enter its neighbourhood"
@@ -883,7 +920,9 @@ function initMap(data){
      ?'<p class="meta">Dashed rose lines on the map. Related means historical influence or neighbouring ideas, never a logical proof dependency.</p>'+relButtons(rl,"No related theorems recorded.")
      :'<p class="meta">'+rl.length+" related theorem"+(rl.length===1?"":"s")+' recorded. Switch Related links on to draw them dashed — they are never dependencies.</p>');
   sheet.hidden=false;
-  sheet.className="map-sheet "+mapState.sheet;
+  var tourEl=$(".map-tour"),hideTour=mapState.tour<0;
+  if(tourEl)tourEl.style.display=hideTour?"none":"";
+  sheet.className="map-sheet "+mapState.sheet+(hideTour?" notour":"");
   var kb=$("#knockBtn");if(kb)kb.addEventListener("click",function(){
    mapState.knockout=!mapState.knockout;renderSheet();draw()});
   var sr=$("#sheetRelated");if(sr)sr.addEventListener("click",function(){setRelated(!mapState.related)});
@@ -897,11 +936,12 @@ function initMap(data){
   renderSheet();syncChrome();
   if(fly)fitEgo(i);else draw();kick()}
  function clearFocus(){mapState.focus=-1;mapState.related=false;mapState.knockout=false;
-  sheet.hidden=true;syncChrome();draw()}
+  sheet.hidden=true;var tourEl=$(".map-tour");if(tourEl)tourEl.style.display="";
+  syncChrome();draw()}
  $("#sheetClose").addEventListener("click",clearFocus);
  $("#sheetHandle").addEventListener("click",function(){
   mapState.sheet=mapState.sheet==="peek"?"half":mapState.sheet==="half"?"full":"peek";
-  sheet.className="map-sheet "+mapState.sheet;
+  sheet.className="map-sheet "+mapState.sheet+(mapState.tour<0?" notour":"");
   if(mapState.focus>=0)setTimeout(function(){fitEgo(mapState.focus)},reduced?0:300)});
  $("#relatedChip").addEventListener("click",function(){setRelated(!mapState.related)});
  /* ---- tour: whole sky -> territory -> landmark -> built on -> powers -> seals -> release ---- */
@@ -921,7 +961,9 @@ function initMap(data){
   {cap:"Explore",sub:"Pinch, tap, search",go:function(){
     setLegend(false);clearFocus();flyTo(BCX,BCY,1,850)}}];
  function setLegend(on){mapState.legend=on;$("#mapLegend").hidden=!on;
-  $("#legendBtn").setAttribute("aria-expanded",on)}
+  $("#legendBtn").setAttribute("aria-expanded",on);
+  var tourEl=$(".map-tour");if(tourEl)tourEl.style.visibility=on?"hidden":"";
+  sheet.style.visibility=on?"hidden":""}
  function tourGo(step){mapState.tour=Math.max(0,Math.min(tourSteps.length-1,step));
   var s=tourSteps[mapState.tour];
   $("#tourPos").innerHTML="Step "+(mapState.tour+1)+" of "+tourSteps.length+" · "+esc(s.cap)+
@@ -964,7 +1006,7 @@ function initMap(data){
   est.forEach(function(i){var d=(nodes[i][4]-cam.x)*(nodes[i][4]-cam.x)+
    (nodes[i][5]-cam.y)*(nodes[i][5]-cam.y);if(d<bd){bd=d;best=i}});
   if(best>=0){mapState.sheet="peek";setFocus(best,true);
-   toast("Closest theorem — full card below")}}
+   }}
  $("#zoomIn").addEventListener("click",function(){zoomStep(1.45)});
  $("#zoomOut").addEventListener("click",function(){zoomStep(1/1.45)});
  $("#recentre").addEventListener("click",function(){clearFocus();flyTo(BCX,BCY,1,800)});
@@ -1367,7 +1409,7 @@ function bindChamber(){bindRecord();var canvas=$("#chamberCanvas"),ctx=canvas.ge
 var currentRoute="home";
 function route(){var hash=location.hash||"#/home";scrollMem[currentHash]=scrollY;currentHash=hash;
  var h=hash.replace(/^#\/?/,"");var parts=h.split("/").map(decodeURIComponent);
- var name=parts[0]||"home";currentRoute=name;pendingRestore=(scrollMem[hash]!=null&&name!=="record")?scrollMem[hash]:null;
+ var name=parts[0]||"home";currentRoute=name;pendingRestore=(scrollMem[hash]!=null&&name!=="record"&&name!=="map")?scrollMem[hash]:null;
  var main=$("#main"),html="",bind=null;
  if(name==="archive"){html=archiveHtml();bind=bindArchive}
  else if(name==="map"){html=mapHtml();bind=bindMap}
