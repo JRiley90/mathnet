@@ -1,6 +1,6 @@
 # MATHNET — Mathematical Intelligence Network
 
-Current build **v80** (Hybrid B Observatory Ink + C Museum Atlas boldness, cream/black ink/deep red, grouped nav, dark mode): 244 Established (241 locally Lean 4-checked + 3 external Lean 4-verified, not our local check) / 1 Frontier RH / 123 Research Lab unrefereed / 86 Briefings / 60 Breakthroughs / 61 Physics Bridges / 195 SI (Super Intelligence) Facts / 5,000 Mathlib Index unaudited. Counts never merged.
+Current build **v181** (Charcoal Copper / rose-gold, animated copper, no loading screen, zero blue): 1,920 Established (241 locally Lean 4-checked + 3 external Lean 4-verified, not our local check + 1,676 Community-certified literature, not machine-replayed) / 1 Frontier RH claimed+unrefereed separate / 145 Research Lab unrefereed (31 partial Lean core + RL-036 non-compiling + 113 hand-proof + 0 complete) / 1,346 Briefings / 1,320 Breakthroughs / 1,321 Physics Bridges displayed / 1,405 SI (Super Intelligence) Facts / 5,000 Mathlib Index unaudited. Counts never merged. Live: https://jriley90.github.io/mathnet/
 
 **Riemann Hypothesis is Frontier, not Established.** Certified wording only, not locally replayed, peer-reviewed or CMI-settled. Clay lists RH unsolved. Earlier v45 archive wrongly showed RH Established — corrected.
 
