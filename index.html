@@ -217,6 +217,18 @@ html[data-theme="light"] .hero .spec{background:linear-gradient(115deg,transpare
 
 @media(min-width:1024px){.record{max-width:72ch;margin:0 auto}}
 @media(prefers-reduced-motion:reduce){.sheen::after,.orbit,.hero .spec,.lab-banner rect,.frontier-card::after{animation:none}.view,.enter{animation:none}.dock-pill,.toast,.to-top,summary::after{transition:none}}
+
+/* mn-motion-v188b 2 Jan 2027: light hero stays Charcoal Copper so exact emblem blends unboxed; animated copper every section */
+html[data-theme="light"] .hero{background:var(--hero-bg);color:var(--hero-ink)}
+html[data-theme="light"] .hero h1{color:#EFC07A}
+html[data-theme="light"] .hero p{color:#E3D2C0}
+html[data-theme="light"] .hero .spec{background:linear-gradient(115deg,transparent 42%,rgba(246,205,180,.13) 50%,transparent 58%)}
+.sheen{height:6px}
+.sec-head{position:relative;padding-bottom:14px}
+.sec-head::after{content:"";position:absolute;left:0;bottom:4px;height:3px;width:100%;border-radius:2px;background:linear-gradient(90deg,#8A431C,#E2A278,#F6CDB4,#E9B4A0,#8A431C);transform-origin:left;animation:mnbar 3.2s cubic-bezier(.45,0,.2,1) infinite alternate;will-change:transform,opacity;pointer-events:none}
+.dock::before{content:"";position:absolute;left:0;right:0;top:-1px;height:3px;background:linear-gradient(90deg,#8A431C,#E2A278,#F6CDB4,#E9B4A0,#8A431C);transform-origin:left;animation:mnbar 4.4s cubic-bezier(.45,0,.2,1) infinite alternate;will-change:transform,opacity;pointer-events:none}
+@keyframes mnbar{from{transform:scaleX(.18);opacity:.55}to{transform:scaleX(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){.sec-head::after,.dock::before{animation:none;transform:scaleX(1);opacity:1}}
 </style>
 </head>
 <body>
@@ -243,7 +255,7 @@ html[data-theme="light"] .hero .spec{background:linear-gradient(115deg,transpare
    precomputed coordinates. */
 var COUNTS={est:1934,local:228,external:3,community:1703,frontier:1,lab:149,labPartial:36,labNoncompiling:0,labHand:113,si:1425,briefings:1366,breakthroughs:1340,physicsRecords:1340,physicsDisplayed:1341,mathlib:5000};
 var DOMAINS=["Number theory","Algebra","Analysis","Geometry & topology","Combinatorics","Probability & statistics","Logic & foundations","Physics & quantum","Computation & AI","Applied & dynamical"];
-var SHELVES={si:{key:"si",name:"SI Facts",count:1425,note:"Super Intelligence facts, documented and sourced."},briefings:{key:"briefings",name:"Briefings",count:1366,note:"Documented briefings on machine intelligence milestones."},breakthroughs:{key:"breakthroughs",name:"Breakthroughs",count:1340,note:"Breakthroughs (reported advances): documented reported advances with primary sources and caveats. MATHNET records them; it does not validate them as breakthroughs."},physics:{key:"physics",name:"Physics Bridges",count:1341,note:"1,330 records + 1 essay (PHYS-BRIDGE-001) = 1,331 displayed."}};
+var SHELVES={si:{key:"si",name:"SI Facts",count:1425,note:"Super Intelligence facts, documented and sourced."},briefings:{key:"briefings",name:"Briefings",count:1366,note:"Documented briefings on machine intelligence milestones."},breakthroughs:{key:"breakthroughs",name:"Breakthroughs",count:1340,note:"Breakthroughs (reported advances): documented reported advances with primary sources and caveats. MATHNET records them; it does not validate them as breakthroughs."},physics:{key:"physics",name:"Physics Bridges",count:1341,note:"1,340 records + 1 essay (PHYS-BRIDGE-001) = 1,341 displayed."}};
 var SHELF_BY_NAME={"SI Facts":"si","Briefings":"briefings","Breakthroughs":"breakthroughs","Physics Bridges":"physics"};
 function $(s,r){return (r||document).querySelector(s)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -343,7 +355,7 @@ function homeHtml(){return '<section class="view"><div class="hero"><div class="
  tile("#/shelf/si","1,425","SI Facts","Super Intelligence facts, documented")+
  tile("#/shelf/briefings","1,366","Briefings","Documented briefings")+
  tile("#/shelf/breakthroughs","1,340","Breakthroughs","Reported advances, documented — not MATHNET-validated")+
- tile("#/shelf/physics","1,341","Physics Bridges","1,330 records + 1 essay displayed")+
+ tile("#/shelf/physics","1,341","Physics Bridges","1,340 records + 1 essay displayed")+
  "</div>"+
  '<a class="card" href="#/chamber"><span class="badge">Proof Chamber · Pilot A</span><h3>Cauchy–Schwarz, in your hands</h3><p>Predict, drag the vectors, break it if you can: |⟨x, y⟩| ≤ ‖x‖ ‖y‖, with the Lean receipt.</p><p class="meta">Open Proof Chamber →</p></a>'+
  '<div class="grouphead">Newest Established</div>'+
@@ -1164,7 +1176,7 @@ function bindShelf(key){var st=shelfState[key]=shelfState[key]||{q:"",shown:24};
 function renderShelf(key){var box=$("#shelfResults");if(!box)return;var recs=(window.MNDATA||{})[key];if(!recs)return;setTimeout(function(){applyRestore();gateCheck()},0);var st=shelfState[key],s=SHELVES[key];
  var q=norm(st.q);var list=q?recs.filter(function(r){return norm(r.id+" "+shelfTitle(r)).indexOf(q)>-1}):recs;
  var html=key==="physics"
-  ?'<p class="countline">'+(q?fmt(list.length)+" record match"+(list.length===1?"":"es")+" in Physics Bridges":"1,331 displayed in Physics Bridges")+" · 1,330 records + 1 essay = 1,331 displayed</p>"
+  ?'<p class="countline">'+(q?fmt(list.length)+" record match"+(list.length===1?"":"es")+" in Physics Bridges":"1,341 displayed in Physics Bridges")+" · 1,340 records + 1 essay = 1,341 displayed</p>"
   :'<p class="countline">'+fmt(list.length)+" of "+fmt(s.count)+" shown in "+s.name+"</p>";
  if(key==="physics"&&!q){var ess=(window.MNDATA||{}).essay;if(ess)html+='<a class="card" href="'+recordHref("Physics Bridges","PHYS-BRIDGE-001")+'"><span class="badge">Essay · PHYS-BRIDGE-001</span><h3>'+txt(ess.card.title||"Physics essay")+"</h3><p>"+txt(ess.honesty_banner||"")+"</p></a>"}
  html+=list.slice(0,st.shown).map(function(r,i){return '<a class="card clamp enter" style="--i:'+Math.min(i,4)+'" href="'+recordHref(s.name,r.id)+'"><span class="meta mono">'+esc(r.id)+(r.year?" · "+esc(r.year):"")+"</span><h3>"+txt(shelfTitle(r))+"</h3><p>"+txt(shelfSnippet(r))+"</p></a>"}).join("");
@@ -1177,7 +1189,7 @@ function indexHtml(){return '<section class="view"><div class="sec-head"><h2>Ind
  '<p><strong>Locally Lean 4-checked (228)</strong> — the exact Lean declaration named in the record was type-checked locally by MATHNET against Mathlib v4.36.0 (fc4f59e), using the pre-built cache; upstream Mathlib proofs are not recompiled from source. A Lean check verifies the formal statement as written; it is not peer review.</p>'+
  '<p><strong>External Lean 4-verified (3)</strong> — a named external party is recorded as having checked the formal proof, with attestation evidence in the record. Not our local replay, and not human peer review.</p>'+
  '<p><strong>Community-certified (1,703, including 13 Lean-replay-planned)</strong> — 13 records previously shown as Locally Lean-checked without recorded exit-0 replay evidence were reclassified here on 2 Jan 2027; their Lean declarations are recorded and replay is planned, but no local check is claimed until exit-0 evidence exists.</p><p><strong>Community-certified</strong> — literature-established: the result is established in the published literature and recorded here with its primary source, a precise statement with assumptions and scope, and a proof outline faithful to the literature route. <strong>MATHNET has not independently reviewed, refereed, or machine-replayed these results, and no MATHNET record has been peer-reviewed as a MATHNET record.</strong> The authority lives in the literature, not in a certification performed by MATHNET. Peer review, where it exists, attaches to the cited primary source, never to this record.</p>'+
- '<p><strong>Frontier (1)</strong> — claimed and unrefereed, kept separate from Established. <strong>Research Lab (149)</strong> — unrefereed development records for work in progress, with exact Lean status per record (36 partial cores, 0 non-compiling, 113 hand-proof-only, 0 complete). Lab records are not breakthroughs and never Established. <strong>Breakthroughs (1,330)</strong> — documented reported advances with primary sources and caveats; inclusion means documented and sourced, not MATHNET-validated. <strong>Mathlib Index (5,000)</strong> — unaudited, excluded from counts.</p>'+
+ '<p><strong>Frontier (1)</strong> — claimed and unrefereed, kept separate from Established. <strong>Research Lab (149)</strong> — unrefereed development records for work in progress, with exact Lean status per record (36 partial cores, 0 non-compiling, 113 hand-proof-only, 0 complete). Lab records are not breakthroughs and never Established. <strong>Breakthroughs (1,340)</strong> — documented reported advances with primary sources and caveats; inclusion means documented and sourced, not MATHNET-validated. <strong>Mathlib Index (5,000)</strong> — unaudited, excluded from counts.</p>'+
  '<p><strong>Ancestry:</strong> Built-on / Powers / Used-by mean logical dependency only — the proof actually uses that result. Related means historical influence or neighbouring ideas and is <strong>never</strong> a dependency. The two are never interchangeable.</p>'+
  '<p><strong>AI audit is not human peer review.</strong> MATHNET is built and audited with AI assistance (Muse + Gemini): drafting, source checking, and adversarial challenge rounds inside the production pipeline. That is not refereeing and not independent validation.</p></details>'+
  '<details><summary>Quality control: from a small curated seed to 1,934 Established</summary>'+
@@ -1189,7 +1201,7 @@ function indexHtml(){return '<section class="view"><div class="sec-head"><h2>Ind
  "<tr><td>Research Lab</td><td>149</td><td>Unrefereed development records, not breakthroughs. 36 partial Lean + 0 non-compiling + 113 hand-proof-only + 0 complete.</td></tr>"+
  "<tr><td>SI Facts</td><td>1,425</td><td>Super Intelligence, documented.</td></tr>"+
  "<tr><td>Briefings</td><td>1,366</td><td>Documented briefings on reported milestones.</td></tr><tr><td>Breakthroughs</td><td>1,340</td><td>Documented reported advances, primary sources + caveats; not MATHNET-validated.</td></tr>"+
- "<tr><td>Physics Bridges</td><td>1,331 displayed</td><td>1,330 records + 1 essay.</td></tr>"+
+ "<tr><td>Physics Bridges</td><td>1,341 displayed</td><td>1,340 records + 1 essay.</td></tr>"+
  "<tr><td>Mathlib Index</td><td>5,000</td><td>Unaudited, excluded from Established.</td></tr></table>"+
  '<p><a href="#/chambers">Proof Chambers Index →</a></p>'+
  '<div class="grouphead">Established A–Z</div><div class="az" id="azRow"></div><div id="azResults"><p class="countline">Pick a letter.</p></div>'+
