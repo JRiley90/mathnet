@@ -102,12 +102,58 @@ ol.steps li{margin:10px 0}.math{font-family:Georgia,serif}
 table.ledger-t{width:100%;border-collapse:collapse;margin:12px 0}table.ledger-t td,table.ledger-t th{border-bottom:1px solid var(--line);padding:10px 6px;text-align:left;vertical-align:top}
 .az{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.az button{min-width:44px;min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);font-weight:900;color:var(--ink)}
 .az button[aria-pressed="true"]{background:var(--cta);color:var(--cta-ink)}
-.mapbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
-.mapwrap{position:relative;border:1.5px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface);height:48dvh;min-height:280px;max-height:460px}
-.mapwrap canvas{display:block;width:100%;height:100%;touch-action:none}
-.tourbar{position:sticky;bottom:calc(var(--dock-h) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 8px);z-index:25;display:flex;gap:8px;align-items:center;background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:6px;margin:12px 0}
-.tourbar button{min-height:48px;padding:8px 16px;border-radius:999px;font-weight:900;color:var(--copper)}
-.tourbar .pos{flex:1;text-align:center;font-weight:800;font-size:.85rem}
+.map-head{padding-bottom:0}
+.mapbar{position:absolute;top:58px;left:10px;z-index:7;width:min(252px,calc(100% - 76px))}
+.mapbar .searchbox input{min-height:44px;background:color-mix(in srgb,var(--surface) 92%,transparent);border-radius:999px}
+.map-results{position:absolute;top:calc(100% + 4px);left:0;right:0;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 14px 34px rgba(17,14,12,.35)}
+.map-results button{display:flex;width:100%;min-height:48px;align-items:center;gap:8px;text-align:left;padding:10px 14px;color:var(--ink);font-weight:700;border-bottom:1px solid var(--line)}
+.map-results button:last-child{border-bottom:0}
+.map-results .meta{flex:none}
+.mapwrap{position:relative;margin:0 -16px;border-top:1.5px solid var(--line);border-bottom:1.5px solid var(--line);overflow:hidden;background:var(--surface);height:72dvh;min-height:430px;max-height:920px}
+.mapwrap canvas#mapCanvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.mapwrap canvas#mapCanvas:active{cursor:grabbing}
+.map-crumb{position:absolute;top:10px;left:10px;z-index:6;display:flex;gap:3px;align-items:center;max-width:calc(100% - 66px);flex-wrap:wrap}
+.map-crumb button{min-height:40px;padding:6px 8px;border-radius:999px;border:1.5px solid var(--line);background:color-mix(in srgb,var(--surface) 88%,transparent);color:var(--muted);font-weight:800;font-size:.78rem;white-space:nowrap}
+.map-crumb button[aria-current="true"]{background:var(--cta);color:var(--cta-ink);border-color:var(--cta)}
+.map-crumb .sep{color:var(--copper);font-weight:900}
+.map-tools{position:absolute;top:10px;right:10px;z-index:6;display:flex;flex-direction:column;gap:8px}
+.map-tools button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:color-mix(in srgb,var(--surface) 90%,transparent);color:var(--copper);font-weight:900;font-size:1.05rem;display:flex;align-items:center;justify-content:center}
+.map-plate{position:absolute;left:10px;bottom:10px;z-index:5;max-width:62%;padding:7px 11px;border:1.5px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--surface) 86%,transparent);color:var(--ink2);font-size:.72rem;font-weight:800;letter-spacing:.04em;line-height:1.45}
+.map-related{position:absolute;left:10px;top:112px;max-width:calc(100% - 76px);z-index:6;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px dashed var(--copper);background:color-mix(in srgb,var(--surface) 92%,transparent);color:var(--ink);font-weight:800;font-size:.82rem;white-space:nowrap}
+.map-related[aria-pressed="true"]{background:var(--cta);color:var(--cta-ink);border-style:solid}
+#minimap{position:absolute;right:10px;bottom:10px;z-index:5;width:104px;height:88px;border:1.5px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--surface) 88%,transparent);touch-action:none}
+.map-legend{position:absolute;top:112px;left:10px;z-index:8;width:min(318px,calc(100% - 76px));max-height:min(50dvh,calc(100% - 128px));overflow:auto;background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:0 16px 38px rgba(17,14,12,.4)}
+.map-legend h3{margin:0 0 8px;font-size:1rem}
+.map-legend p{margin:7px 0;color:var(--ink2);font-size:.88rem}
+.map-legend .sw{display:inline-block;width:30px;vertical-align:middle;margin-right:8px;border-top:3px solid var(--copper)}
+.map-legend .sw.gen{border-top:3px solid var(--gold)}
+.map-legend .sw.rel{border-top:3px dashed var(--rose)}
+.map-legend .sw.rib{border-top:6px solid color-mix(in srgb,var(--copper) 45%,transparent);border-radius:3px}
+.map-tour{position:fixed;left:10px;right:10px;bottom:calc(var(--dock-h) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 8px);z-index:45;display:flex;gap:6px;align-items:center;background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:5px;box-shadow:0 12px 30px rgba(17,14,12,.35)}
+.map-tour button{min-height:48px;min-width:86px;padding:8px 14px;border-radius:999px;font-weight:900;color:var(--copper);flex:none}
+.map-tour button:active{background:var(--elev)}
+.map-tour .pos{flex:1;min-width:0;text-align:center;font-weight:800;font-size:.8rem;line-height:1.3}
+.map-tour .pos small{display:block;color:var(--muted);font-weight:700}
+.map-sheet[hidden]{display:none}
+.map-sheet{position:fixed;left:8px;right:8px;bottom:calc(var(--dock-h) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 70px);z-index:46;background:var(--surface);border:1.5px solid var(--line);border-radius:20px;box-shadow:0 18px 44px rgba(17,14,12,.45);display:flex;flex-direction:column;overflow:hidden;transition:height .28s cubic-bezier(.22,1,.36,1)}
+.map-sheet.peek{height:156px}
+.sheet-body .mono{white-space:normal}
+.map-sheet.half{height:min(46dvh,520px)}
+.map-sheet.full{height:calc(100dvh - var(--dock-h) - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) - 216px);min-height:300px}
+.sheet-handle{flex:none;width:100%;min-height:34px;display:flex;align-items:center;justify-content:center;gap:10px;color:var(--muted);font-size:.72rem;font-weight:900;letter-spacing:.08em}
+.sheet-handle::before{content:"";width:52px;height:5px;border-radius:3px;background:var(--copper)}
+.sheet-body{overflow-y:auto;padding:2px 16px 18px;-webkit-overflow-scrolling:touch}
+.sheet-body h3{margin:2px 0 4px;font-size:1.14rem;overflow-wrap:break-word}
+.sheet-close{position:absolute;top:30px;right:10px;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--elev);color:var(--ink);font-weight:900;z-index:2}
+.sheet-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.rel-list{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.rel-list button,.rel-list span{min-height:44px;display:inline-flex;align-items:center;padding:8px 13px;border:1.5px solid var(--line);border-radius:999px;background:var(--elev);color:var(--ink);font-weight:700;font-size:.85rem;text-align:left}
+.rel-list span{border-style:dashed;color:var(--muted)}
+.sheet-sec{font-family:Georgia,serif;font-size:1.02rem;margin:16px 0 2px;color:var(--gold)}
+@media(min-width:700px){.mapwrap{margin:0;border:1.5px solid var(--line);border-radius:18px;height:min(78dvh,840px)}.map-sheet{left:auto;width:min(460px,calc(100vw - 24px));right:12px}.map-tour{left:auto;right:12px;width:min(520px,calc(100vw - 24px))}}
+@media(min-width:1024px){.map-tour{bottom:12px}.map-sheet{bottom:78px}.map-sheet.full{height:calc(100dvh - 230px)}}
+@media(max-width:360px){.map-tour button{min-width:74px;padding:8px 8px}.map-plate{max-width:54%}}
+@media(prefers-reduced-motion:reduce){.map-sheet{transition:none}}
 .modal{position:fixed;inset:0;z-index:80;background:#110E0C;display:none;flex-direction:column;padding:max(env(safe-area-inset-top,0px),12px) 16px calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 16px)}
 .modal.on{display:flex}.modal img{flex:1;min-height:0;width:100%;object-fit:contain}
 .modal .backbtn{align-self:flex-start;color:#E9B4A0;border-color:#E9B4A0;background:#1A1512}
@@ -125,14 +171,14 @@ input[type=range]{width:100%;min-height:48px;accent-color:#8A431C}
 footer{color:var(--muted);font-size:.85rem;padding:28px 0 8px;border-top:1px solid var(--line);margin-top:30px}
 .enter{animation:rise .3s ease-out both;animation-delay:calc(var(--i,0)*18ms)}
 @media(min-width:700px){.ledger{grid-template-columns:repeat(3,1fr)}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}}
-@media(min-width:1024px){.dock{top:0;bottom:auto;border-top:0;border-bottom:1px solid var(--line);padding-bottom:0;padding-left:22vw;padding-right:22vw}body{padding-top:calc(var(--dock-h) + 8px)}.topbar{top:var(--dock-h)}.controls{top:calc(var(--dock-h) + 61px)}.tourbar{bottom:12px}.chamber-sticky{top:calc(var(--dock-h) + 61px)}.toast{bottom:24px}.to-top{bottom:24px}}
-@media(max-width:360px){.ledger{gap:8px}.tile{padding:12px}.tile b{font-size:1.55rem}.dock a{font-size:.62rem}.seg button{font-size:.82rem;padding:8px 2px}.mapbar .chip{padding:8px 10px}.card{padding:13px}span.mono{font-size:.8em}}
+@media(min-width:1024px){.dock{top:0;bottom:auto;border-top:0;border-bottom:1px solid var(--line);padding-bottom:0;padding-left:22vw;padding-right:22vw}body{padding-top:calc(var(--dock-h) + 8px)}.topbar{top:var(--dock-h)}.controls{top:calc(var(--dock-h) + 61px)}.chamber-sticky{top:calc(var(--dock-h) + 61px)}.toast{bottom:24px}.to-top{bottom:24px}}
+@media(max-width:360px){.ledger{gap:8px}.tile{padding:12px}.tile b{font-size:1.55rem}.dock a{font-size:.62rem}.seg button{font-size:.82rem;padding:8px 2px}.card{padding:13px}span.mono{font-size:.8em}}
 html[data-theme="light"] .hero{background:#FDF9F3;color:#1A1410}
 html[data-theme="light"] .hero h1{color:#7A3B18}
 html[data-theme="light"] .hero p{color:#453126}
 html[data-theme="light"] .hero .spec{background:linear-gradient(115deg,transparent 42%,rgba(138,67,28,.10) 50%,transparent 58%)}
 .card:active,.tile:active,.dock a:active,.more:active,.backbtn:active{background:var(--elev)}
-@media(max-width:420px){.tourbar{gap:4px;padding:4px}.tourbar button{padding:8px 10px;font-size:.88rem}.tourbar .pos{white-space:nowrap;font-size:.82rem}.mapwrap{height:42dvh;min-height:260px}}
+
 @media(min-width:1024px){.record{max-width:72ch;margin:0 auto}}
 @media(prefers-reduced-motion:reduce){.sheen::after,.orbit,.hero .spec,.lab-banner rect,.frontier-card::after{animation:none}.view,.enter{animation:none}.dock-pill,.toast,.to-top,summary::after{transition:none}}
 </style>
@@ -321,131 +367,654 @@ function renderArchive(){var box=$("#results");if(!box)return;var entries=(windo
  box.innerHTML=html;
  var lh=$("#labHint");if(lh)lh.addEventListener("click",function(){archiveState.lab=true;var tg=$("#labToggle");if(tg)tg.checked=true;renderArchive()});
  var mb2=$("#moreBtn");if(mb2)mb2.addEventListener("click",function(){archiveState.shown+=24;renderArchive()})}
-/* ---------- proof map (Canvas2D, precomputed coords) ---------- */
-var mapState={mode:"hop",centre:"MN-THM-000001",related:false,knockout:false,scale:1,ox:0,oy:0};
-function mapHtml(){return '<section class="view"><div class="sec-head"><h2>Proof Map</h2><p>1,920 Established stars, precomputed — no physics on your phone. Solid copper = dependency, separate stroke = generalises, dashed = related (never a dependency).</p></div>'+sheen()+
- '<div class="mapbar"><div class="searchbox" style="flex:1 1 180px;min-width:0"><input id="mapQ" type="search" placeholder="Find an Established theorem…" aria-label="Find an Established theorem on the map"></div><button class="chip" id="zoomOut" aria-label="Zoom out">−</button><button class="chip" id="zoomIn" aria-label="Zoom in">+</button><button class="chip" id="recentre">Recentre</button></div>'+
- '<div class="seg" role="group" aria-label="Map mode"><button data-mode="hop" aria-pressed="true">1-Hop</button><button data-mode="path" aria-pressed="false">Proof Path</button><button data-mode="full" aria-pressed="false">Full Map</button></div>'+
- '<label class="toggle"><input type="checkbox" id="relatedToggle" aria-label="Show related links"> Show related links (dashed) <span class="badge" id="relatedState">off</span></label>'+
- '<div class="mapwrap"><canvas id="mapCanvas" aria-label="Interactive proof map canvas"></canvas></div>'+
- '<div class="tourbar"><button id="tourPrev">← Previous</button><span class="pos" id="tourPos">Loading map…</span><button id="tourNext">Next →</button></div>'+
- '<div id="mapCard"></div>'+
- '<a class="card frontier-card" id="mapFrontier" href="'+recordHref("Frontier","MN-THM-000032")+'"><span class="badge frontier">Frontier · Claimed · Unrefereed</span><h3>Riemann Hypothesis — kept out of the Established map</h3><p>Frontier is separate: not a node, edge or tour step in the 1,920 Established Full Map.</p></a>'+
+/* ---------- proof map: Proof Astrolabe (semantic zoom) ----------
+   Three tiers by zoom: L0 Territory, L1 Domain/cluster, L2 Neighbourhood.
+   Focus is an orthogonal state at any tier. Edge truth, from the data:
+   dependency edges are stored [theorem, prerequisite]; arrows are drawn
+   prerequisite -> theorem ("Built on" / "Powers"). Generalises edges are
+   stored [general, specific]. Related edges are dashed, focus-only, off
+   by default, and are never dependencies. Frontier and Research Lab are
+   excluded from the Established stars and count. */
+var mapState={centre:"MN-THM-000001",focus:-1,related:false,knockout:false,
+ cam:{x:0.02,y:0.02,k:1},tier:0,tour:-1,sheet:"peek",legend:false};
+function mapHtml(){return '<section class="view"><div class="sec-head map-head"><h2>Proof Map</h2><p>1,920 Established stars, ten territories. Zoom: territories → clusters → theorems. Tap a star to focus it.</p></div>'+sheen()+
+ '<div class="mapwrap" id="mapWrap"><canvas id="mapCanvas" tabindex="0" role="application" aria-label="Interactive proof map. Pinch or use plus and minus buttons to zoom between territory, cluster and theorem views. Tap a star to focus it."></canvas>'+
+ '<div class="mapbar"><div class="searchbox" style="flex:1 1 200px;min-width:0"><input id="mapQ" type="search" autocomplete="off" placeholder="Find an Established theorem…" aria-label="Find an Established theorem on the map"></div><div class="map-results" id="mapResults" hidden></div></div>'+
+ '<nav class="map-crumb" id="mapCrumb" aria-label="Map zoom level"></nav>'+
+ '<div class="map-tools"><button id="zoomIn" aria-label="Zoom in">+</button><button id="zoomOut" aria-label="Zoom out">−</button><button id="recentre" aria-label="Reset view to whole map">◎</button><button id="legendBtn" aria-label="Map legend" aria-expanded="false">?</button></div>'+
+ '<div class="map-plate" id="mapPlate">PLATE · 1,920 Established stars<br>241 local Lean · 3 external · 1,676 Community-certified</div>'+
+ '<button class="map-related" id="relatedChip" aria-pressed="false" hidden>Related links (dashed, not dependencies): off</button>'+
+ '<canvas id="minimap" width="208" height="176" aria-hidden="true" hidden></canvas>'+
+ '<div class="map-legend" id="mapLegend" hidden><button class="sheet-close" id="legendClose" aria-label="Close legend" style="top:8px">✕</button><h3>How to read the Proof Map</h3>'+
+ '<p><span class="sw"></span><strong>Solid copper arrow</strong> — dependency. It points prerequisite → theorem: the theorem at the arrowhead is <em>built on</em> the one at the tail, and the tail <em>powers</em> the head.</p>'+
+ '<p><span class="sw gen"></span><strong>Gold arrow with a diamond</strong> — generalises. It points from the more general theorem to the special case it generalises.</p>'+
+ '<p><span class="sw rel"></span><strong>Dashed rose line</strong> — related only. Shown solely for a focused star when you switch it on. <strong>Never a dependency.</strong></p>'+
+ '<p><span class="sw rib"></span><strong>Wide ribbon</strong> (territory view) — recorded dependencies between two territories, arrow toward the territory whose theorems are built on the other. Width grows with the count.</p>'+
+ '<p><strong>Star seals:</strong> double ring with a tick = Locally Lean 4-checked (241). Ring with a diamond = External Lean 4-verified (3). Dotted open ring = Community-certified, literature-verified, not machine-replayed (1,676). Counts never merged.</p>'+
+ '<p>Frontier (Riemann Hypothesis, claimed and unrefereed) and the 145 Research Lab records are kept out of these 1,920 stars entirely.</p>'+
+ '<p>Every line is a recorded relationship — zooming only changes what is shown, never invents a link.</p></div></div>'+
+ '<div class="map-tour" role="group" aria-label="Guided map tour"><button id="tourPrev">← Previous</button><span class="pos" id="tourPos">Guided tour<small>Tap Next to begin</small></span><button id="tourNext">Next →</button></div>'+
+ '<div class="map-sheet peek" id="mapSheet" hidden><button class="sheet-handle" id="sheetHandle" aria-label="Expand or shrink theorem panel">THEOREM</button><button class="sheet-close" id="sheetClose" aria-label="Close theorem panel and clear focus">✕</button><div class="sheet-body" id="sheetBody"></div></div>'+
+ '<a class="card frontier-card" id="mapFrontier" href="'+recordHref("Frontier","MN-THM-000032")+'"><span class="badge frontier">Frontier · Claimed · Unrefereed</span><h3>Riemann Hypothesis — kept out of the Established map</h3><p>Frontier is separate: not a node, edge or tour step in the 1,920 Established stars above.</p></a>'+
  footerHtml()+"</section>"}
-function bindMap(){loadChunk("map","map").then(function(data){initMap(data)}).catch(function(){$("#tourPos").textContent="Map data could not load."})}
-function initMap(data){var nodes=data.nodes,edges=data.edges;
+function bindMap(){loadChunk("map","map").then(function(data){initMap(data)}).catch(function(){$("#tourPos").innerHTML="Map data could not load.<small>Check connection and reopen Map</small>"})}
+function initMap(data){
+ var nodes=data.nodes,edges=data.edges,domains=data.domains;
  var byId={};nodes.forEach(function(n,i){byId[n[0]]=i});
- var estList=nodes.map(function(n,i){return i}).filter(function(i){return nodes[i][2]==="Established"});
- if(!byId[mapState.centre]&&byId[mapState.centre]!==0)mapState.centre="MN-THM-000001";
- var adj=nodes.map(function(){return[]});edges.forEach(function(e){adj[e[0]].push(e);adj[e[1]].push(e)});
- var canvas=$("#mapCanvas"),ctx=canvas.getContext("2d"),view={pts:[],labels:[]},pulse=0,raf=null;
- function neighbours(idx){var depIn=[],depOut=[],gen=[],rel=[];
-  adj[idx].forEach(function(e){var other=e[0]===idx?e[1]:e[0];
-   if(e[2]===0){if(e[1]===idx)depIn.push(other);else depOut.push(other)}
-   else if(e[2]===1)gen.push(other);else rel.push(other)});return{depIn:depIn,depOut:depOut,gen:gen,rel:rel}}
- function layout(){var W=canvas.clientWidth,H=canvas.clientHeight,cx=W/2,cy=H/2,pts=[],es=[];
-  var ci=byId[mapState.centre];
-  if(mapState.mode==="full"){var s=Math.min(W,H)*0.46;
-   nodes.forEach(function(n,i){if(n[2]!=="Established")return;pts.push({i:i,x:cx+n[4]*s,y:cy+n[5]*s,r:i===ci?7:2.2})});
-   var pos={};pts.forEach(function(p){pos[p.i]=p});
-   edges.forEach(function(e){if(e[2]>=2&&!mapState.related)return;if(pos[e[0]]&&pos[e[1]])es.push({a:pos[e[0]],b:pos[e[1]],t:e[2]})});
-  }else if(mapState.mode==="path"){var anc=[],desc=[],seen={};seen[ci]=1;
-   (function walk(i,dir,out,depth){if(depth>6)return;adj[i].forEach(function(e){if(e[2]!==0)return;var o=dir<0?(e[1]===i?e[0]:-1):(e[0]===i?e[1]:-1);if(o>=0&&!seen[o]){seen[o]=1;out.push(o);walk(o,dir,out,depth+1)}})})(ci,-1,anc,0);
-   seen={};seen[ci]=1;(function walk2(i,depth){if(depth>6)return;adj[i].forEach(function(e){if(e[2]!==0)return;var o=e[0]===i?e[1]:-1;if(o>=0&&!seen[o]){seen[o]=1;desc.push(o);walk2(o,depth+1)}})})(ci,0);
-   var cols=[anc.slice(0,24),[ci],desc.slice(0,24)];
-   cols.forEach(function(col,c){col.forEach(function(i,k){pts.push({i:i,x:W*(0.18+0.32*c),y:H*(col.length===1?0.5:(0.12+0.76*k/Math.max(1,col.length-1))),r:i===ci?8:4.5})})});
-   var pos2={};pts.forEach(function(p){pos2[p.i]=p});
-   edges.forEach(function(e){if(e[2]!==0)return;if(pos2[e[0]]&&pos2[e[1]])es.push({a:pos2[e[0]],b:pos2[e[1]],t:0})});
-   if(mapState.related){var nb2=neighbours(ci);nb2.rel.slice(0,10).forEach(function(i,k){var a=Math.PI*(0.15+0.7*(nb2.rel.length===1?0.5:k/Math.max(1,Math.min(10,nb2.rel.length)-1)));var rp={i:i,x:cx+Math.cos(a)*Math.min(W,H)*0.44,y:cy+Math.sin(a)*Math.min(H,W)*0.4,r:4};pts.push(rp);es.push({a:pos2[ci],b:rp,t:2})})}
-   view.knock=mapState.knockout?desc:[];
-  }else{var nb=neighbours(ci);pts.push({i:ci,x:cx,y:cy,r:9});
-   function ring(list,ang0,ang1,rad){list.slice(0,14).forEach(function(i,k){var a=list.length===1?(ang0+ang1)/2:ang0+(ang1-ang0)*k/(list.length-1);pts.push({i:i,x:cx+Math.cos(a)*rad,y:cy+Math.sin(a)*rad*0.78,r:5})})}
-   ring(nb.depIn,Math.PI*0.62,Math.PI*1.38,Math.min(W,H)*0.38);
-   ring(nb.depOut,-Math.PI*0.38,Math.PI*0.38,Math.min(W,H)*0.38);
-   ring(nb.gen,Math.PI*1.15,Math.PI*1.85,Math.min(W,H)*0.34);
-   if(mapState.related)ring(nb.rel,Math.PI*0.15,Math.PI*0.85,Math.min(W,H)*0.42);
-   var pos3={};pts.forEach(function(p){pos3[p.i]=p});
-   adj[ci].forEach(function(e){if(e[2]>=2&&!mapState.related)return;var o=e[0]===ci?e[1]:e[0];if(pos3[o])es.push({a:pos3[e[0]]||pos3[ci],b:pos3[e[1]]||pos3[ci],t:e[2]})});
-   view.nb=nb}
-  pts.forEach(function(p){p.x=cx+(p.x-cx)*mapState.scale+mapState.ox;p.y=cy+(p.y-cy)*mapState.scale+mapState.oy;p.r=p.r*Math.min(1.6,Math.max(.7,mapState.scale))});
-  view.pts=pts;view.edges=es}
- function draw(){if(!canvas.isConnected)return;var dpr=Math.min(2,devicePixelRatio||1),W=canvas.clientWidth,H=canvas.clientHeight;
-  if(canvas.width!==W*dpr){canvas.width=W*dpr;canvas.height=H*dpr}
-  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
-  var dark=document.documentElement.dataset.theme==="dark";
-  var ink=dark?"#F3ECE3":"#1A1410",copper=dark?"#E2A278":"#8A431C",gold=dark?"#EFC07A":"#7A3B18",faint=dark?"rgba(184,168,152,.5)":"rgba(89,70,57,.55)";
-  layout();
-  view.edges.forEach(function(e){ctx.beginPath();ctx.moveTo(e.a.x,e.a.y);ctx.lineTo(e.b.x,e.b.y);
-   if(e.t>=2){ctx.setLineDash([4,5]);ctx.strokeStyle=faint}else if(e.t===1){ctx.setLineDash([1,3]);ctx.strokeStyle=gold}else{ctx.setLineDash([]);ctx.strokeStyle=copper}
-   ctx.lineWidth=e.t===0?1.6:1;ctx.stroke();ctx.setLineDash([]);
-   if(e.t===0&&mapState.mode!=="full"){var t=(pulse%1600)/1600,px=e.a.x+(e.b.x-e.a.x)*t,py=e.a.y+(e.b.y-e.a.y)*t;ctx.beginPath();ctx.arc(px,py,2.6,0,7);ctx.fillStyle=gold;ctx.fill()}});
-  var ci=byId[mapState.centre];
-  view.pts.forEach(function(p){var n=nodes[p.i],isC=p.i===ci,knocked=view.knock&&view.knock.indexOf(p.i)>-1;
-   if(isC){var halo=14+3*Math.sin(pulse/450);ctx.beginPath();ctx.arc(p.x,p.y,halo,0,7);ctx.fillStyle=dark?"rgba(226,162,120,.22)":"rgba(138,67,28,.18)";ctx.fill()}
-   ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fillStyle=knocked?"#FF9D8A":isC?gold:n[2]==="Frontier"?"#FF9D8A":n[2]==="Research Lab"?faint:copper;ctx.fill();
-   p.__label=(mapState.mode!=="full"||isC||mapState.scale>2.2)?n[1]:null;p.__centre=isC});
-  var placed=[];
-  view.pts.slice().sort(function(a,b){return (b.__centre?1:0)-(a.__centre?1:0)}).forEach(function(p){
-   if(!p.__label||p.x<-20||p.x>W+20||p.y<-10||p.y>H+10)return;
-   ctx.font=(p.__centre?"700 ":"")+"11px system-ui";
-   var label=p.__label.length>30?p.__label.slice(0,29)+"…":p.__label;
-   var w=ctx.measureText(label).width;
-   var lx=Math.max(w/2+4,Math.min(W-w/2-4,p.x));
-   var ly=Math.max(14,Math.min(H-6,p.y-p.r-6));
-   var rect={x:lx-w/2,y:ly-11,w:w,h:14};
-   var clash=placed.some(function(r){return rect.x<r.x+r.w&&rect.x+rect.w>r.x&&rect.y<r.y+r.h&&rect.y+rect.h>r.y});
-   if(clash&&!p.__centre)return;
-   placed.push(rect);ctx.textAlign="center";ctx.lineWidth=3;ctx.strokeStyle=dark?"#1A1512":"#FDF9F3";ctx.strokeText(label,lx,ly);ctx.fillStyle=ink;ctx.fillText(label,lx,ly)});
-  if(mapState.mode==="full"&&mapState.scale<=2.2){ctx.fillStyle=ink;ctx.font="700 11px system-ui";ctx.textAlign="center";
-   var dplaced=[];
-   data.domains.forEach(function(d,di){var a=di/10*2*Math.PI,s=Math.min(W,H)*0.46*mapState.scale;
-    var dx=W/2+Math.cos(a)*0.62*s+mapState.ox,dy=H/2+Math.sin(a)*0.62*s+mapState.oy-14;
-    var dw=ctx.measureText(d).width;dx=Math.max(dw/2+4,Math.min(W-dw/2-4,dx));dy=Math.max(14,Math.min(H-6,dy));
-    var dr={x:dx-dw/2,y:dy-11,w:dw,h:14};
-    if(dplaced.some(function(r){return dr.x<r.x+r.w&&dr.x+dr.w>r.x&&dr.y<r.y+r.h&&dr.y+dr.h>r.y}))return;
-    dplaced.push(dr);ctx.lineWidth=3;ctx.strokeStyle=dark?"#1A1512":"#FDF9F3";ctx.strokeText(d,dx,dy);ctx.fillStyle=ink;ctx.fillText(d,dx,dy)})}}
- window.__mapDraw=draw;
- function loop(ts){pulse=ts;draw();if(mapState.mode!=="full"&&!document.hidden&&canvas.isConnected)raf=setTimeout(function(){requestAnimationFrame(loop)},80);else raf=null}
- function kick(){if(raf){cancelAnimationFrame(raf);clearTimeout(raf)}if(matchMedia("(prefers-reduced-motion: reduce)").matches){draw();return}raf=requestAnimationFrame(loop)}
- function card(){var ci=byId[mapState.centre],n=nodes[ci],nb=neighbours(ci),pos=estList.indexOf(ci);
-  var knockCount=0;if(mapState.knockout){var seenK={};seenK[ci]=1;(function wk(i,d){if(d>6)return;adj[i].forEach(function(e){if(e[2]!==0)return;var o=e[0]===i?e[1]:-1;if(o>=0&&!seenK[o]){seenK[o]=1;knockCount++;wk(o,d+1)}})})(ci,0)}
-  $("#tourPos").textContent=n[2]==="Established"?("Theorem "+(pos+1)+" of 1,920"):n[2];
-  $("#mapCard").innerHTML='<div class="card">'+badgeHtml(n[3],n[2])+'<span class="meta mono">'+esc(n[0])+"</span><h3>"+txt(n[1])+"</h3>"+
-   '<p class="meta">'+nb.depIn.length+" recorded prerequisites · "+nb.depOut.length+" unlocked · "+nb.gen.length+" generalisation links · "+nb.rel.length+" related (not dependencies)</p>"+
-   '<p><a href="'+recordHref(n[2],n[0])+'">Open full record →</a>'+(n[0]==="MN-THM-000021"?' · <a href="#/chamber">Open Proof Chamber →</a>':"")+"</p>"+
-   '<button class="chip" id="knockBtn" aria-pressed="'+mapState.knockout+'">'+(mapState.knockout?"Reset knockout":"Knockout test")+'</button> <span class="meta">Highlights what falls if this theorem is removed (Proof Path).</span>'+
-   (mapState.knockout?'<p class="locked" id="knockResult" aria-live="polite">Knockout: removing '+txt(n[1])+(knockCount===0?" disconnects nothing recorded.":" disconnects "+knockCount+" theorem"+(knockCount===1?"":"s")+" (highlighted on the Proof Path).")+'</p>':"")+"</div>";
-  $("#knockBtn").addEventListener("click",function(){mapState.knockout=!mapState.knockout;if(mapState.knockout)setMode("path");card();kick();
-   if(mapState.knockout){var el=$("#knockResult")||$(".mapwrap");if(el)el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"})}})}
- function setMode(m){mapState.mode=m;document.querySelectorAll("[data-mode]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.mode===m)});kick()}
- document.querySelectorAll("[data-mode]").forEach(function(b){b.addEventListener("click",function(){setMode(b.dataset.mode)})});
- $("#relatedToggle").checked=mapState.related;
- $("#relatedState").textContent=mapState.related?"on":"off";
- $("#relatedToggle").addEventListener("change",function(e){mapState.related=e.target.checked;$("#relatedState").textContent=mapState.related?"on":"off";kick()});
- $("#recentre").addEventListener("click",function(){mapState.scale=1;mapState.ox=0;mapState.oy=0;kick()});
- $("#zoomIn").addEventListener("click",function(){mapState.scale=Math.min(6,mapState.scale*1.25);kick()});
- $("#zoomOut").addEventListener("click",function(){mapState.scale=Math.max(.5,mapState.scale/1.25);kick()});
- function tour(step){var ci=byId[mapState.centre],pos=estList.indexOf(ci);if(pos<0)pos=0;pos=(pos+step+estList.length)%estList.length;mapState.centre=nodes[estList[pos]][0];mapState.knockout=false;card();kick()}
- $("#tourPrev").addEventListener("click",function(){tour(-1)});
- $("#tourNext").addEventListener("click",function(){tour(1)});
- var deb;$("#mapQ").addEventListener("input",function(e){clearTimeout(deb);deb=setTimeout(function(){var q=norm(e.target.value);if(q.length<3)return;
-  var hit=nodes.find(function(n){return n[2]==="Established"&&(norm(n[0])===q||norm(n[1]).indexOf(q)>-1)});
-  if(hit){mapState.centre=hit[0];mapState.ox=0;mapState.oy=0;card();kick()}
-  else if(/riemann|frontier/.test(q)){var fc=$("#mapFrontier");if(fc)fc.scrollIntoView({behavior:"smooth",block:"center"});toast("Frontier is kept out of the Established map")}},200)});
- var pointers={},lastDist=0,moved=0;
- canvas.addEventListener("pointerdown",function(e){canvas.setPointerCapture(e.pointerId);pointers[e.pointerId]={x:e.offsetX,y:e.offsetY};moved=0});
- canvas.addEventListener("pointermove",function(e){if(!pointers[e.pointerId])return;var p=pointers[e.pointerId];
-  if(Object.keys(pointers).length===2){pointers[e.pointerId]={x:e.offsetX,y:e.offsetY};var ps=Object.values(pointers);var d=Math.hypot(ps[0].x-ps[1].x,ps[0].y-ps[1].y);
-   if(lastDist)mapState.scale=Math.max(.5,Math.min(6,mapState.scale*d/lastDist));lastDist=d;moved=9;kick();return}
-  var dx=e.offsetX-p.x,dy=e.offsetY-p.y;moved+=Math.abs(dx)+Math.abs(dy);
-  if(moved>4){mapState.ox=Math.max(-canvas.clientWidth*.75,Math.min(canvas.clientWidth*.75,mapState.ox+dx));mapState.oy=Math.max(-canvas.clientHeight*.75,Math.min(canvas.clientHeight*.75,mapState.oy+dy));kick()}
-  pointers[e.pointerId]={x:e.offsetX,y:e.offsetY}});
- canvas.addEventListener("pointerup",function(e){delete pointers[e.pointerId];lastDist=0;
-  if(moved<6){var best=null,bd=24;view.pts.forEach(function(p){var d=Math.hypot(p.x-e.offsetX,p.y-e.offsetY);if(d<bd){bd=d;best=p}});
-   if(best){mapState.centre=nodes[best.i][0];mapState.knockout=false;card();kick()}}});
- canvas.addEventListener("dblclick",function(){mapState.scale=mapState.scale>1.4?1:2.5;if(mapState.scale===1){mapState.ox=0;mapState.oy=0}kick()});
- canvas.addEventListener("wheel",function(e){e.preventDefault();mapState.scale=Math.max(.5,Math.min(6,mapState.scale*(e.deltaY<0?1.12:0.89)));if(mapState.mode!=="full")setMode("full");kick()},{passive:false});
- setMode(mapState.mode);card();kick()}
+ var est=[];nodes.forEach(function(n,i){if(n[2]==="Established")est.push(i)});
+ var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ /* ---- adjacency with correct direction ---- */
+ var builtOn=nodes.map(function(){return[]}),powers=nodes.map(function(){return[]}),
+     generalises=nodes.map(function(){return[]}),generalisedBy=nodes.map(function(){return[]}),
+     usesDef=nodes.map(function(){return[]}),related=nodes.map(function(){return[]});
+ edges.forEach(function(e){
+  if(e[2]===0){builtOn[e[0]].push(e[1]);powers[e[1]].push(e[0])}        /* stored [theorem, prerequisite] */
+  else if(e[2]===1){generalises[e[0]].push(e[1]);generalisedBy[e[1]].push(e[0])} /* stored [general, specific] */
+  else if(e[2]===3){usesDef[e[0]].push(e[1])}
+  else{related[e[0]].push(e[1]);related[e[1]].push(e[0])}});
+ function estOnly(list){return list.filter(function(i){return nodes[i][2]==="Established"})}
+ var deg=nodes.map(function(_,i){return builtOn[i].length+powers[i].length+generalises[i].length+generalisedBy[i].length});
+ var tierOf=function(i){var b=nodes[i][3]||"";return b.indexOf("Locally")===0?0:b.indexOf("External")===0?1:2};
+ function shortName(i){var t=nodes[i][1].replace(/\s*\([^)]*\)\s*/g," ").replace(/\s+/g," ").trim();
+  if(t.length>44)t=t.slice(0,43).trim()+"…";return t}
+ /* ---- content bounds, territories, clusters (deterministic) ---- */
+ var minX=1e9,maxX=-1e9,minY=1e9,maxY=-1e9;
+ est.forEach(function(i){var n=nodes[i];minX=Math.min(minX,n[4]);maxX=Math.max(maxX,n[4]);minY=Math.min(minY,n[5]);maxY=Math.max(maxY,n[5])});
+ var BW=maxX-minX,BH=maxY-minY,BCX=(minX+maxX)/2,BCY=(minY+maxY)/2;
+ function hull(pts){pts=pts.slice().sort(function(a,b){return a[0]-b[0]||a[1]-b[1]});
+  function cross(o,a,b){return(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0])}
+  var lo=[],hi=[],i,p;
+  for(i=0;i<pts.length;i++){p=pts[i];while(lo.length>1&&cross(lo[lo.length-2],lo[lo.length-1],p)<=0)lo.pop();lo.push(p)}
+  for(i=pts.length-1;i>=0;i--){p=pts[i];while(hi.length>1&&cross(hi[hi.length-2],hi[hi.length-1],p)<=0)hi.pop();hi.push(p)}
+  lo.pop();hi.pop();return lo.concat(hi)}
+ var domInfo=domains.map(function(name,d){
+  var mem=est.filter(function(i){return nodes[i][6]===d});
+  var cx=0,cy=0;mem.forEach(function(i){cx+=nodes[i][4];cy+=nodes[i][5]});cx/=mem.length;cy/=mem.length;
+  var landmark=mem.slice().sort(function(a,b){return deg[b]-deg[a]||related[b].length-related[a].length||a-b})[0];
+  return{name:name,members:mem,count:mem.length,cx:cx,cy:cy,landmark:landmark,
+   hull:hull(mem.map(function(i){return[nodes[i][4],nodes[i][5]]}))}});
+ var landmarks={};domInfo.forEach(function(d){landmarks[d.landmark]=1});
+ /* seeded k-means clusters per domain */
+ var clusters=[];
+ domInfo.forEach(function(d,di){
+  var k=Math.max(2,Math.min(14,Math.round(d.count/26))),mem=d.members;
+  var seeds=[d.landmark];
+  while(seeds.length<k){var best=-1,bd=-1;mem.forEach(function(i){var md=1e18;
+    seeds.forEach(function(s){var dx=nodes[i][4]-nodes[s][4],dy=nodes[i][5]-nodes[s][5];md=Math.min(md,dx*dx+dy*dy)});
+    if(md>bd){bd=md;best=i}});seeds.push(best)}
+  var cen=seeds.map(function(s){return[nodes[s][4],nodes[s][5]]}),assign={};
+  for(var it=0;it<24;it++){assign={};
+   mem.forEach(function(i){var bj=0,bdd=1e18;cen.forEach(function(c,j){var dx=nodes[i][4]-c[0],dy=nodes[i][5]-c[1],dd=dx*dx+dy*dy;if(dd<bdd){bdd=dd;bj=j}});assign[i]=bj});
+   var sx=new Array(k).fill(0),sy=new Array(k).fill(0),ct=new Array(k).fill(0);
+   mem.forEach(function(i){var j=assign[i];sx[j]+=nodes[i][4];sy[j]+=nodes[i][5];ct[j]++});
+   cen=cen.map(function(c,j){return ct[j]?[sx[j]/ct[j],sy[j]/ct[j]]:c})}
+  for(var j=0;j<k;j++){var cm=mem.filter(function(i){return assign[i]===j});if(!cm.length)continue;
+   var lm=cm.slice().sort(function(a,b){return deg[b]-deg[a]||related[b].length-related[a].length||a-b})[0];
+   clusters.push({dom:di,cx:cen[j][0],cy:cen[j][1],count:cm.length,members:cm,landmark:lm})}});
+ /* inter-territory dependency ribbons: prerequisite domain -> theorem domain */
+ var ribMap={};
+ edges.forEach(function(e){if(e[2]!==0)return;var th=nodes[e[0]],pr=nodes[e[1]];
+  if(th[2]!=="Established"||pr[2]!=="Established"||th[6]===pr[6])return;
+  var key=pr[6]+">"+th[6];ribMap[key]=(ribMap[key]||0)+1});
+ var ribbons=Object.keys(ribMap).map(function(key){var p=key.split(">");
+  return{from:+p[0],to:+p[1],n:ribMap[key]}}).sort(function(a,b){return b.n-a.n});
+ /* ---- canvas, camera ---- */
+ var wrap=$("#mapWrap"),canvas=$("#mapCanvas"),ctx=canvas.getContext("2d");
+ var mini=$("#minimap"),mctx=mini.getContext("2d");
+ var W=300,H=300,s0=100,anim=null,raf=null,lastDrawnLabels=[];
+ var cam=mapState.cam;
+ function resize(){W=wrap.clientWidth;H=wrap.clientHeight;
+  s0=Math.min(W/(BW*1.06),H/(BH*1.06));
+  var dpr=Math.min(2,window.devicePixelRatio||1);
+  if(canvas.width!==Math.round(W*dpr)||canvas.height!==Math.round(H*dpr)){canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr)}
+  clampCam();draw()}
+ function scale(){return cam.k*s0}
+ function sx(wx){return W/2+(wx-cam.x)*scale()}
+ function sy(wy){return H/2+(wy-cam.y)*scale()}
+ function wx(px){return cam.x+(px-W/2)/scale()}
+ function wy(py){return cam.y+(py-H/2)/scale()}
+ function clampCam(){cam.k=Math.max(0.92,Math.min(14,cam.k));
+  var hw=W/2/scale(),hh=H/2/scale();
+  var loX=minX-BW*0.1+hw,hiX=maxX+BW*0.1-hw,loY=minY-BH*0.1+hh,hiY=maxY+BH*0.1-hh;
+  cam.x=loX>hiX?BCX:Math.max(loX,Math.min(hiX,cam.x));
+  cam.y=loY>hiY?BCY:Math.max(loY,Math.min(hiY,cam.y));
+  var t=cam.k<1.7?0:cam.k<3.8?1:2;
+  if(t!==mapState.tier){ /* hysteresis +-8% */
+   var up=mapState.tier===0?1.7*1.08:3.8*1.08,down=mapState.tier===2?3.8/1.08:1.7/1.08;
+   if((t>mapState.tier&&cam.k>=up)||(t<mapState.tier&&cam.k<=down))mapState.tier=t;
+   else if(Math.abs(cam.k-(t>mapState.tier?up:down))>0.6)mapState.tier=t}
+  syncChrome()}
+ function flyTo(x,y,k,dur){dur=reduced?0:(dur==null?750:dur);
+  var from={x:cam.x,y:cam.y,k:cam.k},to={x:x,y:y,k:Math.max(0.92,Math.min(14,k))};
+  if(anim)cancelAnimationFrame(anim);
+  if(!dur){cam.x=to.x;cam.y=to.y;cam.k=to.k;clampCam();draw();return}
+  var t0=performance.now();
+  (function step(t){var u=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-u,3);
+   cam.x=from.x+(to.x-from.x)*e;cam.y=from.y+(to.y-from.y)*e;
+   cam.k=Math.exp(Math.log(from.k)+(Math.log(to.k)-Math.log(from.k))*e);
+   clampCam();draw();if(u<1)anim=requestAnimationFrame(step);else anim=null})(t0)}
+ /* visible rect of canvas not covered by sheet/tour/dock (viewport coords) */
+ function coveredBottom(){var r=wrap.getBoundingClientRect(),cover=0;
+  [$("#mapSheet"),$(".map-tour")].forEach(function(el){if(!el||el.hidden)return;
+   var er=el.getBoundingClientRect();if(er.top<r.bottom)cover=Math.max(cover,r.bottom-er.top)});
+  return Math.max(0,Math.min(H-120,cover))}
+ function fitEgo(i){var pts=[i].concat(estOnly(builtOn[i]),estOnly(powers[i]),
+    estOnly(generalises[i]),estOnly(generalisedBy[i]));
+   if(mapState.related)pts=pts.concat(estOnly(related[i]).slice(0,14));
+   var x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+   pts.forEach(function(j){x0=Math.min(x0,nodes[j][4]);x1=Math.max(x1,nodes[j][4]);
+    y0=Math.min(y0,nodes[j][5]);y1=Math.max(y1,nodes[j][5])});
+   var availH=H-coveredBottom()-70,availW=W-40;
+   var k=Math.min(availW/Math.max(0.12,(x1-x0)*s0),availH/Math.max(0.12,(y1-y0)*s0));
+   k=Math.max(2.2,Math.min(9,k));
+   var cy=(y0+y1)/2-((coveredBottom()+40)/2)/ (k*s0),cx=(x0+x1)/2;
+   var fy=H/2+(nodes[i][5]-cy)*k*s0,fx=W/2+(nodes[i][4]-cx)*k*s0;
+   var maxFy=H-coveredBottom()-64;
+   if(fy>maxFy)cy+=(fy-maxFy)/(k*s0);else if(fy<104)cy-=(104-fy)/(k*s0);
+   if(fx>W-56)cx+=(fx-(W-56))/(k*s0);else if(fx<56)cx-=(56-fx)/(k*s0);
+   flyTo(cx,cy,k,700)}
+ /* ---- pre-rendered node sprites (tier seals), DPR capped at 2 ---- */
+ var spriteCache={};
+ function palette(){var dark=document.documentElement.dataset.theme==="dark";
+  return{dark:dark,ink:dark?"#F3ECE3":"#1A1410",ink2:dark?"#D8C6B2":"#453126",
+   copper:dark?"#E2A278":"#8A431C",rose:dark?"#E9B4A0":"#9C4A24",gold:dark?"#EFC07A":"#7A3B18",
+   faint:dark?"rgba(184,168,152,.55)":"rgba(89,70,57,.6)",
+   halo:dark?"#1A1512":"#FDF9F3",bg:dark?"#1A1512":"#FDF9F3"}}
+ function sprite(tier,r,focus){var p=palette(),key=(p.dark?"d":"l")+tier+"_"+r+"_"+(focus?1:0);
+  if(spriteCache[key])return spriteCache[key];
+  var dpr=Math.min(2,window.devicePixelRatio||1),pad=8,size=(r+pad)*2;
+  var c=document.createElement("canvas");c.width=size*dpr;c.height=size*dpr;
+  var g=c.getContext("2d");g.scale(dpr,dpr);var cx=size/2,cy=size/2;
+  g.beginPath();g.arc(cx,cy,Math.max(1.6,r*0.42),0,7);
+  g.fillStyle=focus?p.gold:tier===0?p.gold:tier===1?p.rose:p.copper;g.fill();
+  g.lineWidth=1.4;
+  if(tier===0){g.strokeStyle=p.gold;g.beginPath();g.arc(cx,cy,r*0.78,0,7);g.stroke();
+   g.beginPath();g.arc(cx,cy,r,0,7);g.stroke();
+   g.beginPath();g.moveTo(cx+r*0.55,cy);g.lineTo(cx+r*0.78,cy+r*0.3);g.lineTo(cx+r*1.05,cy-r*0.45);
+   g.lineWidth=1.6;g.stroke()}
+  else if(tier===1){g.strokeStyle=p.rose;g.beginPath();g.arc(cx,cy,r*0.85,0,7);g.stroke();
+   g.beginPath();g.moveTo(cx,cy-r-2);g.lineTo(cx+3.4,cy-r+2);g.lineTo(cx,cy-r+6);g.lineTo(cx-3.4,cy-r+2);
+   g.closePath();g.fillStyle=p.rose;g.fill()}
+  else{g.strokeStyle=p.copper;g.setLineDash([2.2,2.6]);g.beginPath();g.arc(cx,cy,r*0.85,0,7);g.stroke();g.setLineDash([])}
+  var out={c:c,size:size};spriteCache[key]=out;return out}
+ function dotSprite(){var p=palette(),key="dot"+(p.dark?"d":"l");
+  if(spriteCache[key])return spriteCache[key];
+  var dpr=Math.min(2,window.devicePixelRatio||1),c=document.createElement("canvas");
+  c.width=8*dpr;c.height=8*dpr;var g=c.getContext("2d");g.scale(dpr,dpr);
+  g.beginPath();g.arc(4,4,1.7,0,7);g.fillStyle=p.copper;g.fill();
+  g.beginPath();g.arc(4,4,3.2,0,7);g.fillStyle=p.dark?"rgba(226,162,120,.16)":"rgba(138,67,28,.14)";g.fill();
+  var out={c:c,size:8};spriteCache[key]=out;return out}
+ /* ---- label engine: caps, 12px floor, hide never shrink, zero collisions ---- */
+ var widthCache={};
+ function textW(text,font){var key=font+"|"+text;
+  if(widthCache[key]==null){ctx.font=font;widthCache[key]=ctx.measureText(text).width}
+  return widthCache[key]}
+ function placeLabels(cands,cap,reserved){var placed=[],out=[];
+  cands.sort(function(a,b){return b.pri-a.pri});
+  var maxW=W<480?148:196;
+  for(var n=0;n<cands.length&&out.length<cap;n++){var c=cands[n];
+   var font=(c.bold?"700 ":"600 ")+(c.size||12)+"px system-ui";
+   var text=c.text;
+   while(text.length>6&&textW(text,font)>maxW)text=text.slice(0,-2).trim()+"…";
+   var w=textW(text,font),subW=c.sub?textW(c.sub,"700 12px system-ui"):0;
+   var bw=Math.max(w,subW)+8,bh=c.sub?32:18,r=c.r||6;
+   var dx=(r+5+bw/2)*0.78,dy=(r+5+bh/2)*0.78,anchors=[];
+   (c.pts||[[c.x,c.y]]).forEach(function(pt){
+    anchors.push([pt[0],pt[1]-r-6-bh/2],[pt[0],pt[1]+r+6+bh/2],
+     [pt[0]+r+6+bw/2,pt[1]],[pt[0]-r-6-bw/2,pt[1]],
+     [pt[0]+dx,pt[1]-dy],[pt[0]-dx,pt[1]-dy],[pt[0]+dx,pt[1]+dy],[pt[0]-dx,pt[1]+dy])});
+   var done=false;
+   for(var pass=0;pass<2&&!done;pass++){
+    var useSub=pass===0?c.sub:null,useBh=useSub?bh:18;
+    for(var a=0;a<anchors.length;a++){
+     var rect={x:anchors[a][0]-bw/2,y:anchors[a][1]-useBh/2,w:bw,h:useBh};
+     if(rect.x<4||rect.y<4||rect.x+rect.w>W-4||rect.y+rect.h>H-4)continue;
+     var clash=placed.concat(reserved).some(function(q){
+      return rect.x<q.x+q.w&&rect.x+rect.w>q.x&&rect.y<q.y+q.h&&rect.y+rect.h>q.y});
+     if(clash)continue;
+     placed.push(rect);
+     out.push({text:text,sub:useSub,font:font,x:anchors[a][0],y:anchors[a][1],rect:rect,pri:c.pri});
+     done=true;break}
+    if(!c.sub)break}}
+  return out}
+ function drawLabels(labels,p){labels.forEach(function(l){
+   ctx.textAlign="center";ctx.textBaseline="middle";
+   ctx.lineWidth=3.5;ctx.strokeStyle=p.halo;ctx.fillStyle=p.ink;
+   var y=l.sub?l.y-7:l.y;
+   ctx.font=l.font;ctx.strokeText(l.text,l.x,y);ctx.fillText(l.text,l.x,y);
+   if(l.sub){ctx.font="700 12px system-ui";ctx.fillStyle=p.copper;
+    ctx.strokeText(l.sub,l.x,l.y+9);ctx.fillText(l.sub,l.x,l.y+9)}});
+  lastDrawnLabels=labels}
+ function arrowHead(x,y,ang,size,color){ctx.beginPath();
+  ctx.moveTo(x,y);ctx.lineTo(x-Math.cos(ang-0.42)*size,y-Math.sin(ang-0.42)*size);
+  ctx.lineTo(x-Math.cos(ang+0.42)*size,y-Math.sin(ang+0.42)*size);ctx.closePath();
+  ctx.fillStyle=color;ctx.fill()}
+ function edgeLine(ax,ay,bx,by,type,alpha,p,packets,now){
+  var dx=bx-ax,dy=by-ay,len=Math.hypot(dx,dy);if(len<4)return;
+  var ux=dx/len,uy=dy/len,trim=8;
+  var x0=ax+ux*trim,y0=ay+uy*trim,x1=bx-ux*trim,y1=by-uy*trim;
+  ctx.globalAlpha=alpha;ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);
+  if(type===2){ctx.setLineDash([5,5]);ctx.strokeStyle=p.rose;ctx.lineWidth=1.3}
+  else if(type===1){ctx.setLineDash([]);ctx.strokeStyle=p.gold;ctx.lineWidth=1.7}
+  else{ctx.setLineDash([]);ctx.strokeStyle=p.copper;ctx.lineWidth=1.8}
+  ctx.stroke();ctx.setLineDash([]);
+  if(type!==2)arrowHead(x1,y1,Math.atan2(dy,dx),7,type===1?p.gold:p.copper);
+  if(type===1){var mx=(x0+x1)/2,my=(y0+y1)/2;
+   ctx.beginPath();ctx.moveTo(mx,my-4);ctx.lineTo(mx+4,my);ctx.lineTo(mx,my+4);ctx.lineTo(mx-4,my);
+   ctx.closePath();ctx.fillStyle=p.gold;ctx.fill()}
+  if(packets&&!reduced){var t=((now/1400)+(ax+ay)/900)%1;
+   ctx.beginPath();ctx.arc(x0+(x1-x0)*t,y0+(y1-y0)*t,2.6,0,7);
+   ctx.fillStyle=p.gold;ctx.fill()}
+  ctx.globalAlpha=1}
+ function focusSet(){if(mapState.focus<0)return null;var f=mapState.focus,s={};
+  s[f]=2;estOnly(builtOn[f]).concat(estOnly(powers[f]),estOnly(generalises[f]),
+   estOnly(generalisedBy[f])).forEach(function(i){if(!s[i])s[i]=1});
+  if(mapState.related)estOnly(related[f]).forEach(function(i){if(!s[i])s[i]=1});
+  return s}
+ function draw(){if(!canvas.isConnected)return;
+  var dpr=Math.min(2,window.devicePixelRatio||1),p=palette(),now=performance.now();
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.fillStyle=p.bg;ctx.fillRect(0,0,W,H);
+  var tier=mapState.tier,fs=focusSet(),f=mapState.focus;
+  /* astrolabe graticule: faint sector ring + ticks, functional frame */
+  ctx.save();ctx.strokeStyle=p.dark?"rgba(226,162,120,.13)":"rgba(138,67,28,.16)";ctx.lineWidth=1;
+  [0.36,0.62,0.92].forEach(function(rr){ctx.beginPath();
+   ctx.arc(sx(BCX),sy(BCY),rr*s0*cam.k,0,7);ctx.stroke()});
+  for(var ti=0;ti<36;ti++){var ta=ti/36*Math.PI*2,r1=0.92*s0*cam.k,r2=r1+(ti%9===0?12:6);
+   ctx.beginPath();ctx.moveTo(sx(BCX)+Math.cos(ta)*r1,sy(BCY)+Math.sin(ta)*r1);
+   ctx.lineTo(sx(BCX)+Math.cos(ta)*r2,sy(BCY)+Math.sin(ta)*r2);ctx.stroke()}
+  ctx.restore();
+  /* territories */
+  domInfo.forEach(function(d,di){
+   ctx.beginPath();
+   d.hull.forEach(function(pt,j){var X=sx(pt[0]),Y=sy(pt[1]);
+    if(j===0)ctx.moveTo(X,Y);else{var pr=d.hull[j-1];
+     ctx.quadraticCurveTo(sx(pr[0]),sy(pr[1]),(sx(pr[0])+X)/2,(sy(pr[1])+Y)/2)}});
+   ctx.closePath();
+   var inFocusDom=f>=0&&nodes[f][6]===di;
+   ctx.fillStyle=p.dark?("rgba(226,162,120,"+(inFocusDom?0.13:0.045+di%3*0.014)+")")
+                       :("rgba(138,67,28,"+(inFocusDom?0.14:0.065+di%3*0.02)+")");
+   ctx.fill();
+   ctx.strokeStyle=p.dark?"rgba(233,180,160,.34)":"rgba(138,67,28,.4)";
+   ctx.lineWidth=inFocusDom?2:1.2;
+   if(!reduced&&tier===0)ctx.setLineDash([7,6]),ctx.lineDashOffset=-(now/90)%13;
+   ctx.stroke();ctx.setLineDash([]);ctx.lineDashOffset=0});
+  /* L0 dependency ribbons between territories */
+  if(tier===0&&!fs){ribbons.forEach(function(rb){
+   var a=domInfo[rb.from],b=domInfo[rb.to];
+   var ax=sx(a.cx),ay=sy(a.cy),bx=sx(b.cx),by=sy(b.cy);
+   var mx=(ax+bx)/2-(by-ay)*0.14,my=(ay+by)/2+(bx-ax)*0.14;
+   ctx.beginPath();ctx.moveTo(ax,ay);ctx.quadraticCurveTo(mx,my,bx,by);
+   ctx.strokeStyle=p.dark?"rgba(239,192,122,.42)":"rgba(122,59,24,.45)";
+   ctx.lineWidth=2+Math.sqrt(rb.n)*1.5;ctx.lineCap="round";ctx.stroke();
+   var ang=Math.atan2(by-my,bx-mx);
+   arrowHead(bx-Math.cos(ang)*16,by-Math.sin(ang)*16,ang,8,p.copper)})}
+  /* density stars */
+  var dot=dotSprite();
+  est.forEach(function(i){var X=sx(nodes[i][4]),Y=sy(nodes[i][5]);
+   if(X<-8||X>W+8||Y<-8||Y>H+8)return;
+   ctx.globalAlpha=fs?(fs[i]?0.95:0.16):tier===2?0.5:tier===0?0.72:0.85;
+   var s=tier===2?6:8;ctx.drawImage(dot.c,X-s/2,Y-s/2,s,s)});
+  ctx.globalAlpha=1;
+  /* non-focus dependency / generalises edges (never related) */
+  if(tier>0){edges.forEach(function(e){if(e[2]===2||e[2]===3)return;
+   var a=nodes[e[0]],b=nodes[e[1]];
+   if(a[2]!=="Established"||b[2]!=="Established")return;
+   var ax=sx(a[4]),ay=sy(a[5]),bx=sx(b[4]),by=sy(b[5]);
+   if((ax<-30&&bx<-30)||(ax>W+30&&bx>W+30)||(ay<-30&&by<-30)||(ay>H+30&&by>H+30))return;
+   if(fs&&(e[0]===f||e[1]===f))return; /* focus edges drawn brighter below */
+   /* dependency: arrow prerequisite(e[1]) -> theorem(e[0]); generalises: general(e[0]) -> specific(e[1]) */
+   if(e[2]===0)edgeLine(bx,by,ax,ay,0,fs?0.07:tier===1?0.12:0.3,p,false,now);
+   else edgeLine(ax,ay,bx,by,1,fs?0.07:0.55,p,false,now)})}
+  /* focus edges */
+  if(fs){var fx=sx(nodes[f][4]),fy=sy(nodes[f][5]);
+   estOnly(builtOn[f]).forEach(function(i){ /* prerequisite -> focus */
+    edgeLine(sx(nodes[i][4]),sy(nodes[i][5]),fx,fy,0,0.95,p,true,now)});
+   estOnly(powers[f]).forEach(function(i){ /* focus -> what it powers */
+    edgeLine(fx,fy,sx(nodes[i][4]),sy(nodes[i][5]),0,0.95,p,true,now)});
+   estOnly(generalises[f]).forEach(function(i){
+    edgeLine(fx,fy,sx(nodes[i][4]),sy(nodes[i][5]),1,0.95,p,false,now)});
+   estOnly(generalisedBy[f]).forEach(function(i){
+    edgeLine(sx(nodes[i][4]),sy(nodes[i][5]),fx,fy,1,0.95,p,false,now)});
+   if(mapState.related)estOnly(related[f]).forEach(function(i){
+    edgeLine(fx,fy,sx(nodes[i][4]),sy(nodes[i][5]),2,0.8,p,false,now)})}
+  /* cluster bubbles at L1 */
+  var visClusters=[];
+  if(tier===1&&!fs){clusters.forEach(function(c){var X=sx(c.cx),Y=sy(c.cy);
+    if(X<-50||X>W+50||Y<-50||Y>H+50)return;
+    var r=11+Math.sqrt(c.count)*1.7;visClusters.push({c:c,x:X,y:Y,r:r});
+    ctx.beginPath();ctx.arc(X,Y,r,0,7);
+    ctx.fillStyle=p.dark?"rgba(36,29,24,.82)":"rgba(253,249,243,.85)";ctx.fill();
+    ctx.strokeStyle=p.copper;ctx.lineWidth=1.6;ctx.stroke();
+    ctx.beginPath();ctx.arc(X,Y,r-4.5,0,7);
+    ctx.strokeStyle=p.dark?"rgba(239,192,122,.4)":"rgba(122,59,24,.4)";ctx.lineWidth=1;ctx.stroke();
+    ctx.fillStyle=p.ink;ctx.font="800 13px system-ui";ctx.textAlign="center";ctx.textBaseline="middle";
+    ctx.fillText(String(c.count),X,Y)})}
+  /* theorem stars with seals at L2, landmarks + focus neighbourhood at any tier */
+  var labelCands=[];
+  function star(i,r,alpha){var X=sx(nodes[i][4]),Y=sy(nodes[i][5]);
+   if(X<-24||X>W+24||Y<-24||Y>H+24)return null;
+   var sp=sprite(tierOf(i),Math.round(r),i===f);
+   ctx.globalAlpha=alpha;ctx.drawImage(sp.c,X-sp.size/2,Y-sp.size/2,sp.size,sp.size);
+   ctx.globalAlpha=1;return{x:X,y:Y}}
+  if(tier===2||fs){est.forEach(function(i){
+    var isF=i===f,inFs=fs&&fs[i];
+    if(tier<2&&!inFs&&!landmarks[i])return;
+    var r=isF?10:Math.min(8.5,4.3+deg[i]*0.55+(landmarks[i]?1.6:0));
+    var pt=star(i,r,fs?(inFs?1:0.22):1);
+    if(!pt)return;
+    if(isF){ /* animated copper focus ring */
+     ctx.beginPath();ctx.arc(pt.x,pt.y,17+(reduced?0:2.2*Math.sin(now/420)),0,7);
+     ctx.strokeStyle=p.gold;ctx.lineWidth=2;
+     if(!reduced){ctx.setLineDash([6,5]);ctx.lineDashOffset=-(now/60)%11}
+     ctx.stroke();ctx.setLineDash([]);ctx.lineDashOffset=0;
+     ctx.beginPath();ctx.arc(pt.x,pt.y,23,0,7);
+     ctx.strokeStyle=p.dark?"rgba(233,180,160,.45)":"rgba(156,74,36,.45)";ctx.lineWidth=1.2;ctx.stroke()}
+    var pri=isF?1000:inFs?800+deg[i]:landmarks[i]?500+deg[i]:deg[i]*10+(tierOf(i)===0?26:tierOf(i)===1?40:0)-shortName(i).length*0.2;
+    labelCands.push({x:pt.x,y:pt.y,r:r+3,text:shortName(i),pri:pri,bold:isF||!!landmarks[i]})})}
+  /* labels per tier, hard caps */
+  var reserved=[{x:0,y:0,w:Math.min(W-70,330),h:108},{x:W-64,y:0,w:64,h:236}];
+  var cb=coveredBottom();if(cb>0)reserved.push({x:0,y:H-cb,w:W,h:cb});
+  if(tier===2)reserved.push({x:W-120,y:H-104,w:120,h:104});
+  reserved.push({x:0,y:H-92,w:Math.min(W*0.78,330),h:92});
+  if(fs){drawLabels(placeLabels(labelCands,18,reserved),p)}
+  else if(tier===0){var dc=domInfo.map(function(d,di){
+     var ox=d.cx-BCX,oy=d.cy-BCY,ol=Math.hypot(ox,oy)||1;
+     return{x:sx(d.cx),y:sy(d.cy),r:10,text:d.name,sub:d.count+" theorems",
+      pts:[[sx(d.cx+ox/ol*0.045),sy(d.cy+oy/ol*0.045)],[sx(d.cx),sy(d.cy)],
+           [sx(d.cx-ox/ol*0.07),sy(d.cy-oy/ol*0.07)],[sx(d.cx-oy/ol*0.07),sy(d.cy+ox/ol*0.07)]],
+      pri:1000-d.count*0+ (10-di),bold:true,size:13}});
+   drawLabels(placeLabels(dc,10,reserved),p)}
+  else if(tier===1){var cd=currentDomain();
+   var cc=visClusters.map(function(v){
+     return{x:v.x,y:v.y,r:v.r,text:shortName(v.c.landmark),sub:v.c.count+" · "+domains[v.c.dom],
+      pri:v.c.count+(v.c.dom===cd?1000:0),bold:false}});
+   var bub=visClusters.map(function(v){return{x:v.x-v.r*0.82,y:v.y-v.r*0.82,w:v.r*1.64,h:v.r*1.64}});
+   drawLabels(placeLabels(cc,14,reserved.concat(bub)),p)}
+  else drawLabels(placeLabels(labelCands,18,reserved),p);
+  drawMinimap(p)}
+ function drawMinimap(p){if(mapState.tier!==2){mini.hidden=true;return}
+  mini.hidden=false;var mw=104,mh=88,dpr=2;
+  mctx.setTransform(dpr,0,0,dpr,0,0);mctx.clearRect(0,0,mw,mh);
+  var ms=Math.min(mw/(BW*1.1),mh/(BH*1.1));
+  function mx(x){return mw/2+(x-BCX)*ms}function my(y){return mh/2+(y-BCY)*ms}
+  mctx.fillStyle=p.copper;
+  est.forEach(function(i){mctx.globalAlpha=0.55;
+   mctx.fillRect(mx(nodes[i][4])-0.7,my(nodes[i][5])-0.7,1.4,1.4)});
+  mctx.globalAlpha=1;mctx.strokeStyle=p.gold;mctx.lineWidth=1.6;
+  var hw=W/2/scale(),hh=H/2/scale();
+  mctx.strokeRect(mx(cam.x-hw),my(cam.y-hh),hw*2*ms,hh*2*ms);
+  if(mapState.focus>=0){mctx.beginPath();
+   mctx.arc(mx(nodes[mapState.focus][4]),my(nodes[mapState.focus][5]),3,0,7);
+   mctx.fillStyle=p.gold;mctx.fill()}}
+ window.__mapDraw=function(){spriteCache={};draw()};
+ window.__MATHNET_MAP__={state:function(){return{tier:mapState.tier,k:cam.k,focus:mapState.focus,
+   related:mapState.related,labels:lastDrawnLabels.map(function(l){return l.rect}),
+   labelTexts:lastDrawnLabels.map(function(l){return l.text}),W:W,H:H,
+   cam:{x:cam.x,y:cam.y}}},
+  fly:function(x,y,k){flyTo(x,y,k,0)},focusId:function(id){setFocus(byId[id],true)}};
+ /* ---- chrome: breadcrumb, related chip, plate ---- */
+ var crumb=$("#mapCrumb");
+ function currentDomain(){if(mapState.focus>=0)return nodes[mapState.focus][6];
+  var best=0,bd=1e18;domInfo.forEach(function(d,di){
+   var dd=(d.cx-cam.x)*(d.cx-cam.x)+(d.cy-cam.y)*(d.cy-cam.y);if(dd<bd){bd=dd;best=di}});return best}
+ function syncChrome(){var tier=mapState.tier,di=currentDomain();
+  var parts=[["Territory",0],[tier===0&&mapState.focus<0?"10 domains":domains[di],1],["Neighbourhood",2]];
+  crumb.innerHTML=parts.map(function(pt,j){
+   return (j?'<span class="sep">›</span>':"")+
+    '<button data-tier="'+pt[1]+'" aria-current="'+(tier===pt[1])+'">'+esc(pt[0])+"</button>"}).join("");
+  var chip=$("#relatedChip");
+  chip.hidden=mapState.focus<0;
+  chip.setAttribute("aria-pressed",mapState.related);
+  chip.textContent="Related links (dashed, not dependencies): "+(mapState.related?"on":"off");
+  $("#mapPlate").innerHTML=tier===0
+   ?"PLATE · 1,920 Established stars · 10 territories<br>241 local Lean · 3 external · 1,676 Community-certified"
+   :tier===1?"PLATE · "+esc(domains[di])+" · "+domInfo[di].count+" theorems<br>Tap a cluster bubble to enter its neighbourhood"
+   :"PLATE · Neighbourhood · "+esc(domains[di])+"<br>Tap a star to focus · arrows point prerequisite → theorem"}
+ crumb.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+  var t=+b.dataset.tier,di=currentDomain();
+  if(t===0)flyTo(BCX,BCY,1,800);
+  else if(t===1)flyTo(domInfo[di].cx,domInfo[di].cy,2.4,800);
+  else flyTo(cam.x,cam.y,Math.max(cam.k,4.6),700)});
+ /* ---- focus + bottom sheet ---- */
+ var sheet=$("#mapSheet"),sheetBody=$("#sheetBody");
+ function relButtons(list,empty){var es=estOnly(list);
+  if(!es.length)return '<p class="meta">'+empty+"</p>";
+  return '<div class="rel-list">'+es.map(function(i){
+   return '<button data-focus="'+i+'">'+esc(shortName(i))+"</button>"}).join("")+"</div>"}
+ function conceptChips(list){if(!list.length)return"";
+  return '<div class="rel-list">'+list.map(function(i){
+   return "<span>"+esc(nodes[i][1])+" · definition</span>"}).join("")+"</div>"}
+ function renderSheet(){var f=mapState.focus;if(f<0){sheet.hidden=true;return}
+  var n=nodes[f],pos=est.indexOf(f);
+  var bo=builtOn[f],pw=powers[f],gn=generalises[f],gb=generalisedBy[f],
+      ud=usesDef[f],rl=estOnly(related[f]);
+  var knock=0;if(mapState.knockout){var seen={};seen[f]=1;
+   (function wk(i,d){if(d>8)return;powers[i].forEach(function(j){
+     if(nodes[j][2]==="Established"&&!seen[j]){seen[j]=1;knock++;wk(j,d+1)}})})(f,0)}
+  sheetBody.innerHTML=badgeHtml(n[3],n[2])+'<span class="meta mono">'+esc(n[0])+" · Theorem "+(pos+1)+" of 1,920 · "+esc(domains[n[6]])+"</span>"+
+   "<h3>"+txt(n[1])+"</h3>"+
+   '<p class="meta">Built on '+bo.length+" recorded prerequisite"+(bo.length===1?"":"s")+" · powers "+pw.length+
+   " · generalises "+gn.length+" · generalised by "+gb.length+" · "+rl.length+" related (not dependencies)</p>"+
+   '<div class="sheet-actions"><a class="chip" href="'+recordHref(n[2],n[0])+'" style="display:inline-flex;align-items:center;text-decoration:none">Open full record →</a>'+
+   (n[0]==="MN-THM-000021"?'<a class="chip" href="#/chamber" style="display:inline-flex;align-items:center;text-decoration:none">Proof Chamber →</a>':"")+
+   '<button class="chip" id="knockBtn" aria-pressed="'+mapState.knockout+'">'+(mapState.knockout?"Reset knockout":"Knockout test")+"</button>"+
+   '<button class="chip" id="sheetRelated" aria-pressed="'+mapState.related+'">Related links: '+(mapState.related?"on":"off")+"</button></div>"+
+   (mapState.knockout?'<p class="locked" aria-live="polite">Knockout: removing '+esc(shortName(f))+
+     (knock===0?" disconnects nothing recorded downstream.":
+      " disconnects "+knock+" theorem"+(knock===1?"":"s")+" downstream of it (following Powers arrows).")+"</p>":"")+
+   '<div class="sheet-sec">Built on — prerequisites</div>'+
+   '<p class="meta">Solid arrows point from each of these into this theorem.</p>'+
+   relButtons(bo,"No recorded prerequisite theorems.")+conceptChips(bo.filter(function(i){return nodes[i][2]!=="Established"}))+
+   '<div class="sheet-sec">Powers — what it unlocks</div>'+
+   '<p class="meta">Solid arrows point from this theorem into each of these.</p>'+
+   relButtons(pw,"Nothing recorded is built on this yet.")+
+   ((gn.length||gb.length)?'<div class="sheet-sec">Generalises</div>'+
+     (gn.length?'<p class="meta">This theorem generalises:</p>'+relButtons(gn,""):"")+
+     (gb.length?'<p class="meta">Generalised by:</p>'+relButtons(gb,""):""):"")+
+   (ud.length?'<div class="sheet-sec">Uses definitions</div>'+conceptChips(ud):"")+
+   '<div class="sheet-sec">Related — not dependencies</div>'+
+   (mapState.related
+     ?'<p class="meta">Dashed rose lines on the map. Related means neighbouring ideas, never a proof dependency.</p>'+relButtons(rl,"No related theorems recorded.")
+     :'<p class="meta">'+rl.length+" related theorem"+(rl.length===1?"":"s")+' recorded. Switch Related links on to draw them dashed — they are never dependencies.</p>');
+  sheet.hidden=false;
+  sheet.className="map-sheet "+mapState.sheet;
+  var kb=$("#knockBtn");if(kb)kb.addEventListener("click",function(){
+   mapState.knockout=!mapState.knockout;renderSheet();draw()});
+  var sr=$("#sheetRelated");if(sr)sr.addEventListener("click",function(){setRelated(!mapState.related)});
+  sheetBody.querySelectorAll("[data-focus]").forEach(function(b){
+   b.addEventListener("click",function(){setFocus(+b.dataset.focus,true)})})}
+ function setRelated(on){mapState.related=on;renderSheet();syncChrome();
+  if(mapState.focus>=0)fitEgo(mapState.focus);draw()}
+ function setFocus(i,fly){if(i==null||i<0||nodes[i][2]!=="Established")return;
+  mapState.focus=i;mapState.centre=nodes[i][0];mapState.knockout=false;
+  if(mapState.sheet==="full")mapState.sheet="half";
+  renderSheet();syncChrome();
+  if(fly)fitEgo(i);else draw();kick()}
+ function clearFocus(){mapState.focus=-1;mapState.related=false;mapState.knockout=false;
+  sheet.hidden=true;syncChrome();draw()}
+ $("#sheetClose").addEventListener("click",clearFocus);
+ $("#sheetHandle").addEventListener("click",function(){
+  mapState.sheet=mapState.sheet==="peek"?"half":mapState.sheet==="half"?"full":"peek";
+  sheet.className="map-sheet "+mapState.sheet;
+  if(mapState.focus>=0)setTimeout(function(){fitEgo(mapState.focus)},reduced?0:300)});
+ $("#relatedChip").addEventListener("click",function(){setRelated(!mapState.related)});
+ /* ---- tour: whole sky -> territory -> landmark -> built on -> powers -> seals -> release ---- */
+ var completeness=est.filter(function(i){return nodes[i][1].indexOf("Completeness of the Real Numbers")===0})[0];
+ var tourSteps=[
+  {cap:"Whole sky",sub:"1,920 stars · 10 territories",go:function(){clearFocus();flyTo(BCX,BCY,1,850)}},
+  {cap:"Territory",sub:"Analysis clusters",go:function(){clearFocus();
+    flyTo(domInfo[2].cx,domInfo[2].cy,2.4,850)}},
+  {cap:"Landmark",sub:"Completeness of ℝ",go:function(){
+    mapState.sheet="peek";setFocus(completeness,true)}},
+  {cap:"Built on",sub:"Arrows flow in",go:function(){
+    mapState.sheet="half";setFocus(completeness,true)}},
+  {cap:"Powers",sub:"Arrows flow out",go:function(){
+    mapState.sheet="half";setFocus(completeness,true)}},
+  {cap:"Seals",sub:"How stars were checked",go:function(){
+    setLegend(true);mapState.sheet="peek";renderSheet();draw()}},
+  {cap:"Explore",sub:"Pinch, tap, search",go:function(){
+    setLegend(false);clearFocus();flyTo(BCX,BCY,1,850)}}];
+ function setLegend(on){mapState.legend=on;$("#mapLegend").hidden=!on;
+  $("#legendBtn").setAttribute("aria-expanded",on)}
+ function tourGo(step){mapState.tour=Math.max(0,Math.min(tourSteps.length-1,step));
+  var s=tourSteps[mapState.tour];
+  $("#tourPos").innerHTML="Step "+(mapState.tour+1)+" of "+tourSteps.length+" · "+esc(s.cap)+
+   "<small>"+esc(s.sub)+"</small>";
+  s.go();kick()}
+ $("#tourNext").addEventListener("click",function(){
+  tourGo(mapState.tour<0?0:mapState.tour>=tourSteps.length-1?0:mapState.tour+1)});
+ $("#tourPrev").addEventListener("click",function(){
+  tourGo(mapState.tour<=0?tourSteps.length-1:mapState.tour-1)});
+ /* ---- search lands in focus ---- */
+ var qEl=$("#mapQ"),resEl=$("#mapResults"),deb=null;
+ qEl.addEventListener("input",function(){clearTimeout(deb);deb=setTimeout(function(){
+  var q=norm(qEl.value);
+  if(q.length<2){resEl.hidden=true;return}
+  if(/riemann|frontier/.test(q)){resEl.hidden=true;
+   toast("Frontier is kept out of the Established map");
+   var fc=$("#mapFrontier");if(fc)fc.scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});return}
+  if(/^rl /.test(q)||/^rl-/.test(qEl.value.toLowerCase())){resEl.hidden=true;
+   toast("Research Lab is kept out of the Established map");return}
+  var hits=est.filter(function(i){return norm(nodes[i][0])===q||norm(nodes[i][1]).indexOf(q)>-1})
+   .sort(function(a,b){return norm(nodes[a][1]).indexOf(q)-norm(nodes[b][1]).indexOf(q)||deg[b]-deg[a]})
+   .slice(0,8);
+  if(!hits.length){resEl.innerHTML='<button disabled>No Established theorem matches — try a name or MN-THM ID</button>';
+   resEl.hidden=false;return}
+  resEl.innerHTML=hits.map(function(i){
+   return '<button data-hit="'+i+'"><span class="meta mono">'+esc(nodes[i][0])+"</span><span>"+
+    esc(shortName(i))+'</span><span class="meta">'+esc(domains[nodes[i][6]])+"</span></button>"}).join("");
+  resEl.hidden=false;
+  resEl.querySelectorAll("[data-hit]").forEach(function(b){
+   b.addEventListener("click",function(){resEl.hidden=true;qEl.blur();
+    mapState.sheet="peek";setFocus(+b.dataset.hit,true)})})},140)});
+ qEl.addEventListener("keydown",function(e){if(e.key==="Enter"){
+  var first=resEl.querySelector("[data-hit]");if(first)first.click()}});
+ /* ---- tools ---- */
+ function zoomStep(fac,px,py){var wx0=wx(px==null?W/2:px),wy0=wy(py==null?H/2:py);
+  var nk=Math.max(0.92,Math.min(14,cam.k*fac));
+  flyTo(wx0-((px==null?W/2:px)-W/2)/(nk*s0),wy0-((py==null?H/2:py)-H/2)/(nk*s0),nk,420);
+  if(nk>=13.9&&mapState.focus<0)setTimeout(focusNearestCentre,450)}
+ function focusNearestCentre(){var best=-1,bd=1e18;
+  est.forEach(function(i){var d=(nodes[i][4]-cam.x)*(nodes[i][4]-cam.x)+
+   (nodes[i][5]-cam.y)*(nodes[i][5]-cam.y);if(d<bd){bd=d;best=i}});
+  if(best>=0){mapState.sheet="peek";setFocus(best,true);
+   toast("Closest theorem — full card below")}}
+ $("#zoomIn").addEventListener("click",function(){zoomStep(1.45)});
+ $("#zoomOut").addEventListener("click",function(){zoomStep(1/1.45)});
+ $("#recentre").addEventListener("click",function(){clearFocus();flyTo(BCX,BCY,1,800)});
+ $("#legendBtn").addEventListener("click",function(){setLegend(!mapState.legend)});
+ $("#legendClose").addEventListener("click",function(){setLegend(false)});
+ canvas.addEventListener("keydown",function(e){
+  var step=60/scale();
+  if(e.key==="ArrowLeft"){flyTo(cam.x-step,cam.y,cam.k,200);e.preventDefault()}
+  else if(e.key==="ArrowRight"){flyTo(cam.x+step,cam.y,cam.k,200);e.preventDefault()}
+  else if(e.key==="ArrowUp"){flyTo(cam.x,cam.y-step,cam.k,200);e.preventDefault()}
+  else if(e.key==="ArrowDown"){flyTo(cam.x,cam.y+step,cam.k,200);e.preventDefault()}
+  else if(e.key==="+"||e.key==="="){zoomStep(1.4);e.preventDefault()}
+  else if(e.key==="-"){zoomStep(1/1.4);e.preventDefault()}
+  else if(e.key==="Escape"){clearFocus();setLegend(false)}});
+ /* ---- gestures: tap / pan with inertia / pinch at centroid / double-tap ---- */
+ var pointers={},pinchDist=0,pinchMid=null,downAt=0,downXY=null,movedPx=0,vel={x:0,y:0},lastMoveT=0;
+ function nearestNode(px,py,maxD){var best=-1,bd=maxD,second=1e9;
+  est.forEach(function(i){var d=Math.hypot(sx(nodes[i][4])-px,sy(nodes[i][5])-py);
+   if(d<bd){second=bd;bd=d;best=i}else if(d<second)second=d});
+  return{i:best,d:bd,second:second}}
+ function tapAt(px,py){var tier=mapState.tier;
+  if(tier===2||mapState.focus>=0){var hit=nearestNode(px,py,26);
+   if(hit.i>=0){
+    if(hit.second-hit.d<3&&hit.d>8){zoomStep(1.7,px,py);toast("Stars are dense here — zoomed in");return}
+    mapState.sheet="peek";setFocus(hit.i,true);return}
+   if(mapState.focus>=0){clearFocus();return}
+   return}
+  if(tier===1){var hitL=nearestNode(px,py,18);
+   if(hitL.i>=0&&landmarks[hitL.i]){mapState.sheet="peek";setFocus(hitL.i,true);return}
+   var bestC=null,bd=1e18;clusters.forEach(function(c){
+    var d=Math.hypot(sx(c.cx)-px,sy(c.cy)-py);if(d<bd){bd=d;bestC=c}});
+   if(bestC&&bd<70){flyTo(bestC.cx,bestC.cy,4.8,800);return}
+   return}
+  /* L0: landmark star focuses, otherwise fly into the territory */
+  var hit0=nearestNode(px,py,16);
+  if(hit0.i>=0&&landmarks[hit0.i]){mapState.sheet="peek";setFocus(hit0.i,true);return}
+  var wxp=wx(px),wyp=wy(py),bestD=0,bdd=1e18;
+  domInfo.forEach(function(d,di){var dd=(d.cx-wxp)*(d.cx-wxp)+(d.cy-wyp)*(d.cy-wyp);
+   if(dd<bdd){bdd=dd;bestD=di}});
+  flyTo(domInfo[bestD].cx,domInfo[bestD].cy,2.4,800)}
+ canvas.addEventListener("pointerdown",function(e){
+  canvas.setPointerCapture(e.pointerId);
+  pointers[e.pointerId]={x:e.offsetX,y:e.offsetY};
+  if(Object.keys(pointers).length===1){downAt=performance.now();
+   downXY={x:e.offsetX,y:e.offsetY};movedPx=0;vel={x:0,y:0}}
+  if(anim)cancelAnimationFrame(anim),anim=null});
+ canvas.addEventListener("pointermove",function(e){
+  var prev=pointers[e.pointerId];if(!prev)return;
+  pointers[e.pointerId]={x:e.offsetX,y:e.offsetY};
+  var ps=Object.values(pointers);
+  if(ps.length===2){var d=Math.hypot(ps[0].x-ps[1].x,ps[0].y-ps[1].y);
+   var mid={x:(ps[0].x+ps[1].x)/2,y:(ps[0].y+ps[1].y)/2};
+   if(pinchDist>0){var wx0=wx(mid.x),wy0=wy(mid.y);
+    cam.k=Math.max(0.92,Math.min(14,cam.k*d/pinchDist));
+    cam.x=wx0-(mid.x-W/2)/scale();cam.y=wy0-(mid.y-H/2)/scale();
+    if(pinchMid){cam.x-=(mid.x-pinchMid.x)/scale();cam.y-=(mid.y-pinchMid.y)/scale()}
+    clampCam();draw()}
+   pinchDist=d;pinchMid=mid;movedPx=99;return}
+  var dx=e.offsetX-prev.x,dy=e.offsetY-prev.y;
+  movedPx+=Math.abs(dx)+Math.abs(dy);
+  if(movedPx>7){cam.x-=dx/scale();cam.y-=dy/scale();clampCam();draw();
+   var t=performance.now(),dt=Math.max(8,t-lastMoveT);lastMoveT=t;
+   vel={x:-dx/scale()/dt*16,y:-dy/scale()/dt*16}}});
+ function endPointer(e){var wasPinch=Object.keys(pointers).length===2;
+  delete pointers[e.pointerId];
+  if(wasPinch){pinchDist=0;pinchMid=null;
+   var rest=Object.values(pointers);
+   if(rest.length===1)downXY={x:rest[0].x,y:rest[0].y},movedPx=99;
+   if(cam.k>=13.9&&mapState.focus<0)focusNearestCentre();
+   return}
+  if(movedPx<9&&performance.now()-downAt<350){tapAt(e.offsetX,e.offsetY);return}
+  if(!reduced&&(Math.abs(vel.x)>0.0004||Math.abs(vel.y)>0.0004)){
+   (function glide(){cam.x+=vel.x;cam.y+=vel.y;vel.x*=0.92;vel.y*=0.92;
+    clampCam();draw();
+    if(Math.abs(vel.x)>0.00008||Math.abs(vel.y)>0.00008)anim=requestAnimationFrame(glide)})()}}
+ canvas.addEventListener("pointerup",endPointer);
+ canvas.addEventListener("pointercancel",function(e){
+  delete pointers[e.pointerId];pinchDist=0;pinchMid=null;movedPx=99});
+ var lastTap=0;
+ canvas.addEventListener("dblclick",function(e){e.preventDefault();
+  if(cam.k>4)flyTo(cam.x,cam.y,Math.max(1,cam.k/2.2),600);
+  else zoomStep(2.1,e.offsetX,e.offsetY)});
+ canvas.addEventListener("wheel",function(e){e.preventDefault();
+  var fac=e.deltaY<0?1.14:0.88,wx0=wx(e.offsetX),wy0=wy(e.offsetY);
+  cam.k=Math.max(0.92,Math.min(14,cam.k*fac));
+  cam.x=wx0-(e.offsetX-W/2)/scale();cam.y=wy0-(e.offsetY-H/2)/scale();
+  clampCam();draw();
+  if(cam.k>=13.9&&mapState.focus<0)focusNearestCentre()},{passive:false});
+ mini.addEventListener("pointerdown",function(e){
+  var r=mini.getBoundingClientRect(),ms=Math.min(104/(BW*1.1),88/(BH*1.1));
+  var tx=BCX+((e.clientX-r.left)-52)/ms,ty=BCY+((e.clientY-r.top)-44)/ms;
+  flyTo(tx,ty,cam.k,500)});
+ /* ---- animation loop: animated copper, paused offscreen/hidden ---- */
+ var visible=true,lastFrame=0;
+ new IntersectionObserver(function(es){visible=es[0].isIntersecting;
+  if(visible)kick()},{rootMargin:"60px"}).observe(wrap);
+ function loop(t){raf=null;if(!canvas.isConnected||document.hidden||!visible)return;
+  if(t-lastFrame>33){lastFrame=t;draw()}
+  raf=requestAnimationFrame(loop)}
+ function kick(){if(reduced){draw();return}
+  if(!raf&&canvas.isConnected)raf=requestAnimationFrame(loop)}
+ document.addEventListener("visibilitychange",function(){if(!document.hidden)kick()});
+ var resizeT=null;
+ addEventListener("resize",function(){if(!canvas.isConnected)return;
+  clearTimeout(resizeT);resizeT=setTimeout(resize,120)});
+ /* ---- init ---- */
+ if(mapState.focus>=0&&nodes[mapState.focus][2]!=="Established")mapState.focus=-1;
+ resize();renderSheet();syncChrome();kick();
+ requestAnimationFrame(function(){if(!canvas.isConnected)return;
+  var top=wrap.getBoundingClientRect().top+scrollY-64;
+  if(scrollY<top-40)scrollTo(0,top)});
+ if(mapState.tour>=0){var s=tourSteps[mapState.tour];
+  $("#tourPos").innerHTML="Step "+(mapState.tour+1)+" of "+tourSteps.length+" · "+esc(s.cap)+
+   "<small>"+esc(s.sub)+"</small>"}
+}
 /* ---------- lab ---------- */
 var labState={q:"",shown:24};
 function labBanner(){return '<div class="lab-banner" data-motion><svg aria-hidden="true"><rect x="2" y="2" width="calc(100% - 4px)" height="calc(100% - 4px)" rx="12"/></svg><strong>Research Lab · Unrefereed.</strong> 145 records: 31 partial Lean cores, 1 non-compiling bundle (RL-036), 113 hand-proof-only, 0 complete proofs. Not human-refereed. Nothing here is Established.</div>'}
