@@ -119,7 +119,7 @@ table.ledger-t{width:100%;border-collapse:collapse;margin:12px 0}table.ledger-t 
 .map-tools{position:absolute;top:10px;right:10px;z-index:6;display:flex;flex-direction:column;gap:8px}
 .map-tools button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:color-mix(in srgb,var(--surface) 90%,transparent);color:var(--copper);font-weight:900;font-size:1.05rem;display:flex;align-items:center;justify-content:center}
 .map-plate{position:absolute;left:10px;bottom:10px;z-index:5;max-width:62%;padding:7px 11px;border:1.5px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--surface) 86%,transparent);color:var(--ink2);font-size:.72rem;font-weight:800;letter-spacing:.04em;line-height:1.45}
-.map-related{position:absolute;left:10px;top:112px;max-width:calc(100% - 76px);z-index:6;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px dashed var(--copper);background:color-mix(in srgb,var(--surface) 92%,transparent);color:var(--ink);font-weight:800;font-size:.82rem;white-space:nowrap}
+.map-related{position:absolute;left:10px;top:112px;max-width:calc(100% - 76px);z-index:6;min-height:44px;padding:8px 16px;border-radius:22px;border:1.5px dashed var(--copper);background:color-mix(in srgb,var(--surface) 92%,transparent);color:var(--ink);font-weight:800;font-size:.82rem;line-height:1.3;text-align:left;white-space:normal;overflow-wrap:break-word}
 .map-related[aria-pressed="true"]{background:var(--cta);color:var(--cta-ink);border-style:solid}
 #minimap{position:absolute;right:10px;bottom:10px;z-index:5;width:104px;height:88px;border:1.5px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--surface) 88%,transparent);touch-action:none}
 .map-legend{position:absolute;top:112px;left:10px;z-index:8;width:min(318px,calc(100% - 76px));max-height:min(50dvh,calc(100% - 128px));overflow:auto;background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:0 16px 38px rgba(17,14,12,.4)}
@@ -622,7 +622,7 @@ function initMap(data){
     (measured, padded) so no canvas label is ever placed underneath it. */
  function refreshChipZone(){var chip=$("#relatedChip");
   if(!chip||chip.hidden){chipZone=null;chipZoneKey="";return}
-  var key=W+"x"+H+"|"+chip.textContent;
+  var key=W+"x"+H+"|"+chip.textContent+"|"+chip.offsetWidth+"x"+chip.offsetHeight;
   if(key===chipZoneKey)return;chipZoneKey=key;
   var wr=wrap.getBoundingClientRect(),cr=chip.getBoundingClientRect();
   chipZone={x:cr.left-wr.left-4,y:cr.top-wr.top-4,w:cr.width+8,h:cr.height+8}}
